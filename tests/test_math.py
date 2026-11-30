@@ -78,3 +78,30 @@ def test_math_sits_beside_another_agent_instead_of_replacing_it():
     assert reply["text"].startswith("The European lobster is Homarus gammarus.")
     assert "Summary:" in reply["text"]
     assert "Math:\n2+2 = 4." in reply["text"]
+
+
+def test_big_integer_arithmetic_is_exact():
+    a, b = 123456789012345678901234567890, 987654321098765432109876543210
+    assert solve_math(f"Calculate {a} * {b}")["value"] == str(a * b)
+    assert solve_math("Calculate 2 ** 200")["value"] == str(2 ** 200)
+    assert solve_math("Calculate 10 ** 200000")["ok"] is False          # beyond the 100,000-digit cap
+
+
+def test_square_roots_are_exact_or_marked_as_rounded():
+    root = 12345678901234567890123456789
+    assert solve_math(f"What is the square root of {root * root}?")["value"] == str(root)
+    assert solve_math("What is the square root of 6.25?")["value"] == "2.5"
+    inexact = solve_math("What is the square root of 2?")
+    assert inexact["value"].startswith("1.41421356237309504880") and "≈" in inexact["text"]
+
+
+def test_non_terminating_results_are_marked_as_rounded():
+    third = solve_math("Calculate 10 / 3")
+    assert "≈" in third["text"] and "rounded" in third["text"]
+    assert solve_math("Calculate 1/3 + 1/6")["text"].endswith("= 0.5.")
+
+
+def test_equations_are_not_answered_with_a_fragment():
+    for prompt in ("Solve x^2 - 5x + 6 = 0", "x^2 - 5x + 6 = 0", "What is 3x + 2 when x = 4?"):
+        result = solve_math(prompt)
+        assert result["ok"] is False and result["value"] == ""
