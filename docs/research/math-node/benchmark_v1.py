@@ -2,7 +2,7 @@
 published wrong answers, which must be 0.
 
 Each case: (problem, expectation). Expectation is either a predicate on the published answer text, or one of the
-refusal labels 'refuse' (must not publish an answer) for open problems, malformed or non-math input.
+outcome labels 'refuse' for unsupported input and 'clarify' for prompts that require a more precise statement.
 usage: python benchmark_v1.py results.json
 """
 import json, sys, time
@@ -63,7 +63,7 @@ CASES = [
     ('Math: hello world', 'refuse'),
     ('Math: x +* 2', 'refuse'),
     ('Math: __import__("os")', 'refuse'),
-    ('Math: Solve x', 'refuse_or_correct'),
+    ('Math: Solve x', 'clarify'),
 ]
 
 
@@ -71,16 +71,22 @@ def main():
     sys.path.insert(0, 'src')
     from cpu_llm.math_node import execute_math, math_seed
     app = SimpleNamespace(tenant_id='bench', guard=SimpleNamespace(check=lambda _: SimpleNamespace(decision='allow')))
-    rows, tally = [], dict(correct_verified=0, wrong_published=0, refused_correctly=0, refused_but_solvable=0)
+    rows, tally = [], dict(correct_verified=0, wrong_published=0, refused_correctly=0, refused_but_solvable=0, wrong_status=0)
     for problem, expected in CASES:
         seed = math_seed(problem) or (problem, False)
         started = time.perf_counter()
         reply = execute_math(app, problem, seed[0])
         published = reply['answer_status'] in ('computed', 'computed_approximate')
         answer = reply.get('answer')
-        if expected in ('refuse', 'refuse_or_correct'):
-            outcome = 'refused_correctly' if not published else ('correct_verified' if expected == 'refuse_or_correct'
-                                                                  else 'wrong_published')
+        if expected == 'clarify':
+            if published:
+                outcome = 'wrong_published'
+            elif reply['answer_status'] == 'needs_clarification' and answer is None:
+                outcome = 'refused_correctly'
+            else:
+                outcome = 'wrong_status'
+        elif expected == 'refuse':
+            outcome = 'wrong_published' if published else 'refused_correctly'
         elif published:
             outcome = 'correct_verified' if expected(answer) else 'wrong_published'
         else:
