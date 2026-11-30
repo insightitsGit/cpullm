@@ -582,6 +582,15 @@
             "description": "Opt in to the Deepen node for one hypothesis: evidence for and against each link, source predictions, existing setups, confounders and a test plan. Pass the hypothesis text (Frontier forms or plain forms such as 'A may reduce C', 'A limits C via B', 'C may grow exponentially with A'), a hypothesis object from a Frontier receipt, true to read the message as the hypothesis, or an envelope {hypothesis, definitions, protocol, novelty, external_review, axiom_sources}. definitions[term] may set measurement, unit, levels, feasible and type (intervention, observable_property, noise_channel, outcome_metric, unknown). The receipt carries lead_status (testable, needs_semantic_resolution, contested_tension, coverage_gap, insufficient_evidence, needs_review, incomplete); contested and meaning-mismatched leads get a resolve_first plan instead of an experiment. external_review calls an operator-registered literature reviewer (for example cpu_llm.literature_arxiv.ArxivReviewer) and reports prior_art_status. Malformed hypothesis objects request clarification. Shared budget expiry produces partial output with an incomplete receipt. Results stay unverified and are never written to the index. Strict evidence disables this path.",
             "oneOf": [{"type": "boolean"}, {"type": "string", "minLength": 1}, {"type": "object"}]
           },
+          "compute": {
+            "description": "Opt in to the Math node: exact computation published only after an independent check. Natural forms (Solve ..., Differentiate ..., Integrate ..., Limit of ..., Factor ..., cube or k-th root of N, Is N prime?, gcd, factorial, modular inverse, matrix determinant/eigenvalues/inverse/rank, Sum ... for n from a to b, Simplify ...) and the Math:/Compute: prefixes route here without the flag. answer_status is computed (exact check), computed_approximate (numeric or probabilistic check), unverified (check failed; no answer), partial (budget), needs_clarification or unsupported (for example proofs and open problems). The receipt is returned under math. Strict evidence publishes only computed results.",
+            "oneOf": [
+              {"type": "boolean"},
+              {"type": "object", "additionalProperties": false, "properties": {
+                "problem": {"type": "string", "minLength": 1},
+                "max_seconds": {"type": "number", "default": 20, "exclusiveMinimum": 0, "maximum": 120}}}
+            ]
+          },
           "frontier": {
             "description": "Opt in to the Frontier node: 10 to 50 ranked UNVERIFIED_HYPOTHESIS entries (hard cap 50) built from relation combinations across the caller's authorized snapshot. true uses default budgets; an object may name the topic and limits. Results are never promoted or written to the index. Strict evidence disables this path.",
             "oneOf": [
