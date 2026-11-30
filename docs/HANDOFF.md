@@ -6,15 +6,15 @@ to `insightitsGit/cpullm`.
 ## 1. Branches: where things are
 
 ```
-main (bb4c4a9) ──► research/math-node (c9695c7) ──► research/derive-node (6af59b4 + this handoff)
+main (Math node merged 2026-11-30) ──► research/derive-node (Derive node in progress, kept up to date with main)
 ```
 
-Each branch contains the one before it. **Start from `research/derive-node`**; it has everything.
+**Start from `research/derive-node`** for the Derive node. It contains all of `main`.
 
 | Branch | What it has | State |
 |---|---|---|
 | `main` | Released work up to 1.16.0, plus: Frontier/Deepen v2 (screening, `lead_status`, composition gate, variable typing, free-form Deepen, arXiv prior-art reviewer, axiom sources, scale warnings); usability (`unavailable` status, `state_dir`, `cpu-llm-doctor`, `cpu-llm-ask`, `cpu_llm.results`); source-backed percentage comparisons (owner's commit); quantum computing corpus and research leads QC-1 to QC-7; preprint with Zenodo DOI 10.5281/zenodo.24453546 | Stable; tests green apart from 3 known failures |
-| `research/math-node` | **Arithmetic bug fixes** (exact big numbers, exact square roots, no answers to equations) and the **Math node** (`compute=`, `Math:` prefix, natural forms): exact computation published only after an independent check | Complete; **not merged** to `main` |
+| `research/math-node` | **Arithmetic bug fixes** (exact big numbers, exact square roots, no answers to equations) and the **Math node** (`compute=`, `Math:` prefix, natural forms): exact computation published only after an independent check | **Merged into `main`** on 2026-11-30. Merged `main` result: 1,476 passed with the 3 known failures; math benchmark 42/42, 0 wrong. The branch can be deleted |
 | `research/derive-node` | **Derive node** milestones 1 and 2: OpenStax first-edition definition knowledge base, and cited, checked derivations | M1–M2 done; **M3–M5 open** |
 | `feature/frontier-deepen-v2`, `feature/quantum-computing-kb`, `paper/cpu-llm-preprint`, `feature/frontier-node` | Identical to `main` (all merged) | Can be deleted |
 | `codex/*`, `dependabot/*` | Old or superseded (`codex/agent-source-comparisons` duplicates two commits already on `main`) | Leave or delete; do not merge |
@@ -123,7 +123,7 @@ The Math node's wiring is the template: see `pipeline.py` around `math_seed` and
 
 ### Other open items
 
-1. **Release 1.17.0.** Merge `research/math-node` (and later Derive) into `main`, bump the version in
+1. **Release 1.17.0.** The Math node is on `main`; Derive merges later, after milestone 5. Bump the version in
    `pyproject.toml`, `src/cpu_llm/__init__.py` and `docs/agent-tool-schema.json`, write
    `docs/releases/1.17.0*.md` following the 1.16.0 files, and build the wheel and sdist. The owner publishes to
    PyPI; never upload yourself.
