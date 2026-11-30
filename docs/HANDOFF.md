@@ -15,7 +15,7 @@ Each branch contains the one before it. **Start from `research/derive-node`**; i
 |---|---|---|
 | `main` | Released work up to 1.16.0, plus: Frontier/Deepen v2 (screening, `lead_status`, composition gate, variable typing, free-form Deepen, arXiv prior-art reviewer, axiom sources, scale warnings); usability (`unavailable` status, `state_dir`, `cpu-llm-doctor`, `cpu-llm-ask`, `cpu_llm.results`); source-backed percentage comparisons (owner's commit); quantum computing corpus and research leads QC-1 to QC-7; preprint with Zenodo DOI 10.5281/zenodo.24453546 | Stable; tests green apart from 3 known failures |
 | `research/math-node` | **Arithmetic bug fixes** (exact big numbers, exact square roots, no answers to equations) and the **Math node** (`compute=`, `Math:` prefix, natural forms): exact computation published only after an independent check | Complete; **not merged** to `main` |
-| `research/derive-node` | **Derive node** milestones 1 and 2: OpenStax first-edition definition knowledge base, and cited, checked derivations | M1–M2 done; **M3–M5 open** |
+| `research/derive-node` | **Derive node** milestones 1–3: OpenStax first-edition definition knowledge base, cited derivations, and reframing | M1–M3 done; **M4–M5 open** |
 | `feature/frontier-deepen-v2`, `feature/quantum-computing-kb`, `paper/cpu-llm-preprint`, `feature/frontier-node` | Identical to `main` (all merged) | Can be deleted |
 | `codex/*`, `dependabot/*` | Old or superseded (`codex/agent-source-comparisons` duplicates two commits already on `main`) | Leave or delete; do not merge |
 
@@ -56,7 +56,7 @@ pipeline, statuses, domains, evaluation and milestones.
 | Extractor: OpenStax CNXML/MathML to candidate formulas, glossary entries and prose | `tools/openstax_rules.py` |
 | Knowledge-base builder and loader | `src/cpu_llm/derive_kb.py`; rebuild with `tools/build_derive_kb.py <college-algebra-bundle@1e> <prealgebra-bundle@1e>` |
 | Knowledge base (155 entries; every identity checked; book derivations as numbered steps) | `src/cpu_llm/data/derive_kb_openstax_1e.json` |
-| Derive search: unfold, connect, check, answer | `src/cpu_llm/derive_node.py` (`derive(problem)`, `format_derivation`) |
+| Derive search: unfold, connect, check, answer, reframe | `src/cpu_llm/derive_node.py` (`derive(problem)`, `derive_reframe`, `format_derivation`) |
 | Benchmark (M2) and results | `docs/research/derive-node/benchmark_m2.py`, `benchmark_m2_results.json` |
 | Tests | `tests/test_derive_kb.py`, `tests/test_derive_node.py` |
 | Attribution | `THIRD_PARTY_NOTICES.md` (OpenStax section) |
@@ -72,14 +72,19 @@ the GitHub source repositories work.
 - 4 of 4 false statements were refuted with counterexamples;
 - the ablation without the knowledge-base rules derived 0 of 22.
 
+**M3.** Reframing is implemented: exponential form (curated; not in the extracted 1e modules), residue case splits, pairing, geometric series, telescoping, and repeated-addition explanations capped at 12 copies. The next milestone is the frozen pilot benchmark.
+
 The Derive node is **not wired into `Appliance.ask`** yet; that is milestone 5.
 
 ## 4. Next work, in order
 
 ### Derive milestone 3: reframing (the change of perspective)
 
-Add `derive_reframe`: generate alternative representations of a problem, search in each, and report which reframing
-made the derivation possible.
+**Done** in `derive_reframe` / `derive(..., reframe=True)`. The written form is searched first. Each reframing below
+is searched only when that is incomplete, and the receipt names the one that made the derivation possible.
+`reframe=False` is the ablation. Details are in `docs/derive-node-design.md`.
+
+The original requirements, kept here so the result can be checked against them:
 - **Trigonometry:** exponential (Euler) form. Rules for sin and cos in terms of `exp(I*x)` are not in the 1e text
   extracted so far. Check `m51290`/`m51289` and other modules; if absent, add a `representation` entry labelled
   `curated`, never presented as a textbook quote.

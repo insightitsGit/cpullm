@@ -35,7 +35,7 @@ def run(label, rules):
     cases = [(p, e, 'simplify') for p, e in SIMPLIFY] + [(p, None, 'show') for p in SHOW] + [(p, None, 'false') for p in FALSE]
     for problem, expected, kind in cases:
         t = time.perf_counter()
-        r = derive(problem, kb=kb, rules=rules, seconds=10)
+        r = derive(problem, kb=kb, rules=rules, seconds=10, reframe=False)
         published = r['status'] in ('derived', 'derived_approximate')
         if kind == 'false':
             outcome = 'refuted_correctly' if r['status'] == 'refuted' else ('wrong_published' if published else 'incomplete_but_true')

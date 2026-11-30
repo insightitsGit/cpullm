@@ -10,6 +10,10 @@ Entries (docs/derive-node-design.md, section 3):
 
 Every entry keeps the book, edition, module, section, the exact source sentence and the licence. ``build`` turns
 the candidates produced by ``tools/openstax_rules.py`` into entries; ``load_kb`` reads the shipped file.
+
+``load_kb`` also attaches ``curated`` representations that are not in those books. They are maintainer-written,
+checked when used, and never presented as textbook quotations. The OpenStax first-edition modules extracted for
+this knowledge base (including ``m51289`` and ``m51290``) do not state the exponential forms of sine and cosine.
 """
 from __future__ import annotations
 
@@ -168,8 +172,57 @@ def build(candidates):
     return dict(schema='derive-kb-v1', attribution=ATTRIBUTION, licence=LICENCE, entries=entries)
 
 
+# Maintainer-written representations. Not quotations: do not put them in ``entries`` or give them an OpenStax licence.
+CURATED_REPRESENTATIONS = (
+    {
+        'kind': 'representation',
+        'role': 'representation',
+        'id': 'curated-euler-sin',
+        'concept': 'Euler form of sine',
+        'lhs': 'sin(x)',
+        'rhs': '(exp(I*x) - exp(-I*x))/(2*I)',
+        'representation': 'exponential',
+        'origin': 'curated',
+        'note': ('Maintainer-written. The extracted OpenStax first-edition modules, including m51289 and m51290, '
+                 'do not state this identity.'),
+        'source': {'book': None, 'book_key': None, 'module': None, 'section': 'Euler form', 'heading': None,
+                   'quote': None, 'licence': None, 'origin': 'curated'},
+    },
+    {
+        'kind': 'representation',
+        'role': 'representation',
+        'id': 'curated-euler-cos',
+        'concept': 'Euler form of cosine',
+        'lhs': 'cos(x)',
+        'rhs': '(exp(I*x) + exp(-I*x))/2',
+        'representation': 'exponential',
+        'origin': 'curated',
+        'note': ('Maintainer-written. The extracted OpenStax first-edition modules, including m51289 and m51290, '
+                 'do not state this identity.'),
+        'source': {'book': None, 'book_key': None, 'module': None, 'section': 'Euler form', 'heading': None,
+                   'quote': None, 'licence': None, 'origin': 'curated'},
+    },
+    {
+        'kind': 'representation',
+        'role': 'representation',
+        'id': 'curated-residues',
+        'concept': 'residue classes',
+        'lhs': None,
+        'rhs': None,
+        'representation': 'residues',
+        'origin': 'curated',
+        'note': ('Every integer equals m*k + r for exactly one residue r with 0 <= r < m and some integer k. '
+                 'A universal claim is established only for the residues that are checked.'),
+        'source': {'book': None, 'book_key': None, 'module': None, 'section': 'Residues', 'heading': None,
+                   'quote': None, 'licence': None, 'origin': 'curated'},
+    },
+)
+
+
 def load_kb(path=KB_PATH):
-    return json.loads(Path(path).read_text(encoding='utf-8'))
+    kb = json.loads(Path(path).read_text(encoding='utf-8'))
+    kb['curated'] = [{**item, 'source': dict(item['source'])} for item in CURATED_REPRESENTATIONS]
+    return kb
 
 
 def definition_sentence(term, description):

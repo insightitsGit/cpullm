@@ -1,6 +1,6 @@
 # Derive node: solving by definition and change of perspective
 
-Status: design, branch `research/derive-node` (based on `research/math-node`). Nothing is implemented yet.
+Status: milestones 1–3 are implemented on branch `research/derive-node` (based on `research/math-node`). Milestone 4 (frozen pilot) and milestone 5 (wiring into `ask`) are not done.
 
 ## 1. Idea
 
@@ -191,6 +191,22 @@ claim a general proof system: such a result is labelled with the cases and repre
      - with algebra moves only (no textbook rules), 0 of 22: the definitions and relations make the connection.
    - **Tests** are in `tests/test_derive_node.py`.
 3. **Reframing:** exponential form, residues mod n, pairing and telescoping.
+   **Done:**
+   - **`derive_reframe`** lists the representation a problem can move to. `derive` searches the written form
+     first and, when that is incomplete, searches each reframing. The receipt names the one that made the
+     derivation possible. `reframe=False` keeps the milestone-2 search.
+   - **Exponential form.** Sine and cosine as `exp(I*x)` are not in the extracted first-edition modules
+     (`m51289`, `m51290`, and the other modules in the knowledge base). They are curated representations,
+     checked exactly, and never cited as textbook quotations.
+   - **Residues.** "For all n" is a case split `n = m*k + r`. Each residue is checked by polynomial division,
+     and the result is labelled as covering exactly those residues. The words "divisible" and "multiple" are
+     the Prealgebra definitions in `m53009`. A false claim is refuted with an integer counterexample.
+   - **Sums.** Subscripted definition formulas are loaded (`S_n`, the geometric formula) but are not used as
+     ordinary rewrite rules. An arithmetic series is paired and then cites the series formula; a geometric
+     series cites its formula and records `r != 1`; a partial-fraction telescope is checked term by term.
+   - **Arithmetic meaning.** "Multiplication is a way to represent repeated addition" (`m52998`) is an
+     explanation step. A product is unfolded only for 2 to 12 copies. `(a + b)**2` is expanded from the
+     distributive property (`m53099`), with like terms collected as algebra.
 4. **Frozen pilot benchmark**, baselines and ablations, then a report.
 5. **Decision:** wire it into `ask` as `Derive: <problem>` and `derive=`, or iterate.
 
