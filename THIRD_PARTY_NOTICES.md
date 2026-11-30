@@ -34,3 +34,21 @@ Python dependencies likewise retain their licenses.
 The published 1.11.1 artifacts already include the two dataset provenance files.
 This consolidated notice adds visibility in the repository and future builds;
 it does not rewrite already published distribution bytes or claim a legal audit.
+
+## OpenStax first editions (Derive knowledge base)
+
+`src/cpu_llm/data/derive_kb_openstax_1e.json` contains short quoted sentences, glossary definitions and formulas from:
+
+- OpenStax, *Algebra and Trigonometry* (first edition), by Jay Abramson et al.;
+- OpenStax, *Precalculus* (first edition), by Jay Abramson et al.;
+- OpenStax, *Prealgebra* (first edition), by Lynn Marecek, MaryAnne Anthony-Smith and Andrea Honeycutt Mathis.
+
+All are published by OpenStax, Rice University, under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Access for free at https://openstax.org.
+
+Source repositories (branch `1e`, CNXML): https://github.com/openstax/osbooks-college-algebra-bundle and
+https://github.com/openstax/osbooks-prealgebra-bundle; the commits are recorded in the file's `provenance`.
+
+Changes: formulas were converted from MathML to linear text, parsed, checked and de-duplicated; each entry cites its
+module and section. Quoted sentences are otherwise unchanged. The second editions (CC BY-NC-SA 4.0) are not used.
+

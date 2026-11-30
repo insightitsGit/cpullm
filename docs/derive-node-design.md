@@ -159,6 +159,21 @@ claim a general proof system: such a result is labelled with the cases and repre
 ## 8. Milestones
 
 1. **Knowledge-base format and loader**, ingested as chunks, with rule tests. Seed with trigonometry and sums.
+   **Done:**
+   - **Source.** `src/cpu_llm/data/derive_kb_openstax_1e.json` holds 155 entries from OpenStax first editions
+     (CC BY 4.0). The second editions are CC BY-NC-SA and are not used.
+   - **Contents:**
+     - 70 identities, each checked true (most exactly);
+     - book derivations kept as numbered steps;
+     - 21 definition formulas;
+     - 32 glossary definitions and one prose definition ("Multiplication is a way to represent repeated
+       addition.");
+     - 31 numeric instances.
+   - **Build.** It is reproducible with `tools/build_derive_kb.py` against pinned commits. Attribution is in
+     `THIRD_PARTY_NOTICES.md`, and tests are in `tests/test_derive_kb.py`.
+   - **Ingestion.** Once ingested, definition questions ("What is the sine function?", "What is multiplication?")
+     are answered from these sources. Glossary entries are framed as "The X is …" sentences; the definition text
+     is verbatim.
 2. **Unfold and connect** in one representation, with step checks and receipts.
 3. **Reframing:** exponential form, residues mod n, pairing and telescoping.
 4. **Frozen pilot benchmark**, baselines and ablations, then a report.
