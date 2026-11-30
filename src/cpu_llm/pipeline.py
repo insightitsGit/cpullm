@@ -1295,6 +1295,33 @@ class Appliance:
                 result['status'] = 'evidence_quote'
                 judgment['outcome'] = 'evidence_quote'
             result.setdefault('routing', {}).setdefault('post_stages', []).append('finalize_turn')
+            # Use literal attribution for a recognized unresolved comparison.
+            from cpu_llm.source_comparison import comparison_request, select_comparison
+            request = comparison_request(message)
+            if (request and result.get("answer_status") in {"unsupported", "insufficient_evidence"}
+                    and result.get("guard_decision") == "allow" and not result.get("delivery_blocked")
+                    and not result.get("shine_enforced")
+                    and not result.get("__partial__") and not result.get("__node_error__")):
+                from cpu_llm.evidence_judge import _blank, _publish
+
+                try:
+                    rows, _ = self.index.strict_source_rows(
+                        None if context is None else context.allowed_sources, as_of=as_of)
+                except ValueError:
+                    rows = []
+                evidence = select_comparison(request, rows)
+                if evidence:
+                    result = _publish(
+                        result, text=f'From {evidence["document_id"]}:\n{evidence["span"]}',
+                        status="evidence_quote", evidence=[evidence], supporting=[],
+                        scope="source_attribution", answer=evidence["span"],
+                    )
+                    result["judgment"] = _blank(
+                        outcome="evidence_quote", evidence=[evidence], verification="literal_comparison")
+                    result["status"] = "evidence_quote"
+                    result["shine_final"] = {"role": "final_deliverable", "applied": False,
+                                             "reason": "literal_source_attribution"}
+                    result["routing"]["post_stages"].append("source_comparison")
             from cpu_llm.response_repair import inspect_gap
             gap = inspect_gap(message, result, confirmed=bool(plan.get('repair_confirmed')))
             if gap is not None:
