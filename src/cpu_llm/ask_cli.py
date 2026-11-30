@@ -20,13 +20,15 @@ def build_options(args):
         options['strict_evidence'] = True
     if args.session_id:
         options['session_id'] = args.session_id
-    if args.screen or args.frontier or args.max_seconds:
+    if args.screen or args.frontier or (args.max_seconds and not args.compute):
         frontier = {}
         if args.screen:
             frontier['screen'] = True if args.shortlist is None else {'shortlist': args.shortlist}
         if args.max_seconds:
             frontier['limits'] = {'max_seconds': args.max_seconds}
         options['frontier'] = frontier or True
+    if args.compute:
+        options['compute'] = True if args.max_seconds is None else {'max_seconds': args.max_seconds}
     if args.deepen:
         options['deepen'] = {'hypothesis': args.message, 'novelty': args.novelty} if args.novelty else True
     return options
@@ -34,10 +36,10 @@ def build_options(args):
 
 def exit_code(result):
     status = result.get('answer_status')
-    receipt = result.get('frontier') or result.get('deepen') or {}
+    receipt = result.get('frontier') or result.get('deepen') or result.get('math') or {}
     if status in ('unavailable', 'blocked'):
         return 2
-    if status == 'partial' or receipt.get('incomplete'):
+    if status in ('partial', 'unverified') or receipt.get('incomplete'):
         return 3
     return 0
 
@@ -56,11 +58,12 @@ def main(argv=None):
     parser.add_argument('--max-seconds', type=float, help='Frontier time budget (at most 120)')
     parser.add_argument('--deepen', action='store_true', help='run Deepen on the message as a hypothesis')
     parser.add_argument('--novelty', action='store_true', help='with --deepen, add the novelty review')
+    parser.add_argument('--compute', action='store_true', help='run the Math node on the message')
     args = parser.parse_args(argv)
     if args.novelty and not args.deepen:
         parser.error('--novelty needs --deepen')
-    if args.deepen and (args.screen or args.frontier):
-        parser.error('send one specialist request per call: --deepen or --frontier, not both')
+    if sum(bool(v) for v in (args.deepen, args.screen or args.frontier, args.compute)) > 1:
+        parser.error('send one specialist request per call: --deepen, --frontier or --compute')
 
     from cpu_llm.pipeline import Appliance
     with Appliance(namespace=args.namespace, state_dir=args.state_dir) as app:

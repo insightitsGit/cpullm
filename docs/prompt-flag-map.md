@@ -105,6 +105,15 @@ authorized snapshot. It is disabled by a strict request/operator floor. See
 [usage and limits](research-cycle-user-guide.md). New flags do not change the
 number of ordinary graph nodes.
 
+## Math node (1.17.0)
+
+`request.compute` is selected by `Math: <problem>`, `Compute: <problem>`, a recognized natural form (solve,
+differentiate, integrate, limit, factor, k-th root, primality, gcd, factorial, modular inverse, matrix, sum,
+simplify) whose expression parses, or `ask(..., compute=True | {"problem", "max_seconds"})` and `"compute"` on
+`/v1/ask`. Stages: `math_parse` (AST allow-list, no eval), `math_solve` (budgeted worker process) and `math_verify`
+(an independent check). Statuses: `computed`, `computed_approximate`, `unverified`, `partial`, `needs_clarification`,
+`unsupported`. Plain square roots and arithmetic stay with the `math` graph node. Strict publishes only `computed`.
+
 ## Frontier hypotheses (1.15.0)
 
 `request.frontier` is selected by `Frontier: <topic>.`, `ask(..., frontier=True)`

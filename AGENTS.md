@@ -27,6 +27,7 @@ and proposes cited hypotheses that are clearly labelled unverified.
 | Cited report, article or email | `ask("Write a detailed report about <topic>")` |
 | Rule proof | `ask("Infer whether <A> is bigger than <C>.")` or `ask(q, inference={"subject":..., "relation":..., "object":...})` |
 | Arithmetic | `ask("Calculate 17 times 24")` |
+| Mathematics with a checked answer (equations, calculus, roots, primes, factoring, matrices) | `ask("Solve x^2 - 5x + 6 = 0")`, `ask("Math: <problem>")` or `compute=True` |
 | Untested connections across the whole knowledge base | `ask("Frontier: <topic>.", session_id=s)` |
 | Check one hypothesis with evidence and a test plan | `ask("Deepen idea 3", session_id=s)`, `ask("Check this hypothesis: <A> may constrain <C> through <B>.")`, or `deepen=<entry>` |
 | Literature synthesis on a topic | `ask("Research <topic>")` |
@@ -36,6 +37,8 @@ and proposes cited hypotheses that are clearly labelled unverified.
 ## Branch on `answer_status`
 
 - `answered`, `evidence_quote`, `derived_inference`: source-backed or derived. Use it and cite `answer_evidence`.
+- `computed`: a Math answer with an exact independent check; `computed_approximate`: a numeric or probabilistic
+  check. Report `math.verification.method`. `unverified`: the check failed and no answer is given.
 - `hypotheses`, `shortage`, `research_question`, `deepened`: unverified. Present as candidates with their
   citations and tests; never as facts.
 - `insufficient_evidence`, `unsupported`: a correct refusal. Say the sources do not settle it.

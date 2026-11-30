@@ -134,3 +134,31 @@ Benchmarks from `exact_roots.py` on this CPU. Every row passed its certificate c
    budget-exceeding inputs.
 3. Measure on a frozen benchmark: correct and verified, wrong (this must be 0), refused-correctly, and refused
    but solvable.
+
+## 6. Implemented (branch `research/math-node`)
+
+- **Arithmetic node fixed.**
+  - Exact rationals; exact big products and powers up to 100,000 digits.
+  - Exact square roots of perfect squares.
+  - "≈ … (rounded to 50 significant digits)" for non-terminating results.
+  - Equations and variables are refused instead of answered with a fragment.
+  - Regression tests are in `tests/test_math.py`.
+- **Math node** in `src/cpu_llm/math_node.py`, following section 3:
+  - safe AST parsing;
+  - the classes in the README table;
+  - a budgeted worker process for symbolic work;
+  - independent checks;
+  - the statuses `computed`, `computed_approximate`, `unverified`, `partial`, `needs_clarification` and
+    `unsupported`.
+
+  It is wired into `ask(compute=...)`, `/v1/ask`, the flag contract and `cpu-llm-ask --compute`. Tests are in
+  `tests/test_math_node.py`.
+- **Frozen benchmark v1** (`benchmark_v1.py`, results in `benchmark_v1_results.json`):
+  - 42 of 42 solvable problems correct and verified: 34 exactly checked, 8 with a numeric or probabilistic check;
+  - **0 wrong answers published**;
+  - 5 of 5 correct refusals (two open problems or proofs, two malformed inputs, one code-injection attempt).
+
+  The first run had one budget stop: the limit of (1 + 1/n)^n. The cause was the check, which evaluated a huge
+  exact power, not the solver. The check now uses 60-digit floating point.
+- **Cost.** Through `Appliance.ask`, a symbolic problem takes about 2.5 s, most of it starting the worker process
+  and importing SymPy. Number problems are instant. A persistent worker would remove the start-up cost.

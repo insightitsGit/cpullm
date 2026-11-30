@@ -135,6 +135,7 @@ body. Most can be triggered by the prompt itself or by an explicit option.
 | Rule proof (transitivity, membership, parts, requirements) | "Infer whether A is bigger than C" | `inference={...}` | `inference` (proof) | derived |
 | Dated intervals, proportions, explanation comparison | "Temporal: sources: a-p0000, b-p0001" | `inference={"mode": ...}` | `inference` | derived / unverified |
 | Arithmetic | "Calculate 17 times 24" | `math=True` | `math_result` | derived |
+| Mathematics with a checked answer | "Solve x^2 - 5x + 6 = 0", "Integrate x e^x", "Is 2^127 - 1 prime?", "Math: ..." | `compute=True` | `math` | computed (checked) |
 | Covenant and refund checks | "Decide this LedgerCovenant test …" | `finance=True` | `finance_result` | derived |
 | Interval check across knowledge bases | "Constraint Check: X using KBs: a, b" | — | `invention` (`node: constraint_check`) | derived |
 | Join premises across knowledge bases | "CrossDomain: X using KBs: a, b" | — | `invention` (`node: crossdomin`) | unverified |
@@ -291,6 +292,39 @@ Helios stores encrypted backups and uses PostgreSQL for metadata.
   Call them with, for example, `ask("Compare the two intervals.", inference={"mode": "temporal", "source_ids": [...]})`.
 
 Strict mode refuses derived answers. [Inference guide](https://github.com/insightitsGit/cpullm/blob/main/inference-guide.md) · [Design](https://github.com/insightitsGit/cpullm/blob/main/docs/inference-node-design.md).
+
+### Math: exact computation with an independent check
+
+Added in 1.17.0. The Math node solves well-defined problems and publishes an answer only after a check that does not
+reuse the solver passes. It never proves theorems or attacks open problems; those get `unsupported`.
+
+```python
+reply = app.ask("Solve x^2 - 5x + 6 = 0")            # natural form, or "Math: ...", or compute=True
+reply["answer_status"]      # computed (exact check), computed_approximate (numeric/probabilistic check),
+                            # unverified (check failed: no answer), partial (budget), needs_clarification, unsupported
+reply["answer"]             # "x = 3 or x = 2"
+reply["math"]["verification"]   # {strength, passed, method}, e.g. "the product of (x - root) expands back..."
+```
+
+| Class | Examples | Check |
+|---|---|---|
+| Roots of numbers | "cube root of N", "7th root of N to 40 decimal places" | `r^k <= N < (r+1)^k`, or a certified interval (exact) |
+| Primality, factorization | "Is 2^127 - 1 prime?", "Factor 1234567" | deterministic Miller–Rabin below 3.3e24 (exact), BPSW above (probabilistic); factors multiply back |
+| Number theory | gcd, lcm, n!, "inverse of 7 mod 101" | definitional checks (exact) |
+| Equations | "Solve x^2 - 5x + 6 = 0", systems, quintics (exact algebraic roots) | substitution; polynomial completeness |
+| Inequalities | "Solve x^2 < 4" | exact evaluation at probe points (numeric) |
+| Calculus | "Differentiate x^3 sin x", "Integrate x e^x", definite integrals, limits, sums | limit definition, differentiating back (exact); quadrature, series (numeric) |
+| Algebra | "Factor x^2 - 5x + 6", "Simplify (x^2 - 1)/(x - 1)" | multiply or subtract back (exact) |
+| Matrices | determinant, eigenvalues, inverse, rank of `[[...]]` | independent recomputation (exact) |
+
+- **Safe input.** Problems are parsed from an allow-list (numbers, single-letter variables, `+ - * / ^ %`, comparisons,
+  standard functions); nothing is passed to `eval`. Integers may have up to 100,000 digits.
+- **Budgets.** Symbolic work runs in a worker process stopped at `compute={"max_seconds": n}` (default 20, at most
+  120). A factorization that runs out of time returns the small factors and the unfactored remainder.
+- **Strict mode** publishes only `computed` (exactly checked) results.
+- **Limits.** Factoring products of two large primes is practical to about 40–50 digits; cryptographic sizes are
+  infeasible for any classical computer. Completeness of solutions is established for single-variable polynomials,
+  not for transcendental equations or systems. [Investigation and design](https://github.com/insightitsGit/cpullm/blob/main/docs/research/math-node/README.md).
 
 ### Research, invention and comparison
 

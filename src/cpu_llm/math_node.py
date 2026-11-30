@@ -642,19 +642,26 @@ def _limit(fields):
     point = parse(fields['p'])
     side = {'left': '-', 'right': '+'}.get((fields.get('side') or '').lower(), '+-')
     value = sp.limit(expr, x, point, dir=side)
+    import mpmath
+    f = sp.lambdify(x, expr, 'mpmath')
     passed = False
-    if value.is_finite:
-        steps = [sp.Rational(1, 10**k) for k in (12, 18)] if point.is_finite else [sp.Integer(10)**k for k in (12, 18)]
-        samples = []
-        for step in steps:
-            for direction in ([1, -1] if side == '+-' else [1] if side == '+' else [-1]):
-                at = point + direction * step if point.is_finite else (step if point == sp.oo else -step)
-                samples.append(sp.N(expr.subs(x, at), 60))
-        target = sp.N(value, 60)
-        passed = all(abs(s - target) <= sp.Float(10) ** -6 * max(1, abs(target)) for s in samples)
-    elif value in (sp.oo, -sp.oo):
-        at = point + sp.Rational(1, 10**12) if point.is_finite else sp.Integer(10) ** 12
-        passed = bool(sp.N(expr.subs(x, at), 30) * (1 if value == sp.oo else -1) > 10**6)
+    with mpmath.workdps(60):
+        if point.is_finite:
+            base = mpmath.mpmathify(sp.N(point, 60))
+            directions = [1, -1] if side == '+-' else [1] if side == '+' else [-1]
+            at = [base + d * mpmath.mpf(10) ** -k for k in (12, 18) for d in directions]
+        else:
+            sign = 1 if point == sp.oo else -1
+            at = [sign * mpmath.mpf(10) ** k for k in (12, 18)]
+        try:
+            samples = [f(a) for a in at]
+            if value.is_finite:
+                target = mpmath.mpmathify(sp.N(value, 60))
+                passed = all(abs(s - target) <= mpmath.mpf(10) ** -6 * max(1, abs(target)) for s in samples)
+            elif value in (sp.oo, -sp.oo):
+                passed = all((s if value == sp.oo else -s) > 10 ** 6 for s in samples)
+        except (TypeError, ValueError, ZeroDivisionError, OverflowError):
+            passed = False
     return dict(answer=str(value), verification=dict(strength='numeric', passed=passed,
                 method='the expression approaches the value at points 10^-12 and 10^-18 from the limit point'))
 
