@@ -30,6 +30,17 @@ Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md),
   `prior_art_status`, which is never a finding.
 - **Scale warnings.** Adjacent links at time scales 1,000× apart, or two abstraction levels apart, are flagged
   for review.
+- **Math node.** `Math: <problem>`, natural forms ("Solve ...", "Integrate ...", "Is N prime?", "cube root of N")
+  or `compute=`.
+  - Covers equations and systems, inequalities, derivatives, integrals, limits, sums, algebra, k-th roots of numbers
+    with up to 100,000 digits, primality, factorization, gcd, factorials, modular inverses and matrices.
+  - Answers are published only after an independent check (`computed` or `computed_approximate`). Failed checks
+    are never published.
+- **Arithmetic fixes.**
+  - Exact rational arithmetic: big products and powers were rounded after 50 digits.
+  - Exact square roots: a 57-digit perfect square returned the wrong last digit.
+  - Non-terminating results are marked as rounded.
+  - Equations are refused instead of answered with a fragment ("Solve x^2 - 5x + 6 = 0" returned "2-5 = -3").
 - **Usability.**
   - Frontier, Deepen, invention and CrossDomain return `answer_status: "unavailable"` with an `error` record (and log a
     warning) when the database cannot be read, instead of an empty `partial` result.

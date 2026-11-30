@@ -86,7 +86,7 @@ def test_doctor_encoder_and_state_dir(tmp_path):
 def test_ask_cli_options_and_exit_codes():
     parse = lambda *argv: ask_cli.build_options(SimpleNamespace(**{**dict(
         strict=False, session_id=None, screen=False, frontier=False, max_seconds=None, shortlist=None,
-        deepen=False, novelty=False, message='m'), **dict(argv)}))
+        deepen=False, novelty=False, compute=False, message='m'), **dict(argv)}))
     assert parse(('screen', True), ('shortlist', 8)) == {'frontier': {'screen': {'shortlist': 8}}}
     assert parse(('frontier', True)) == {'frontier': True}
     assert parse(('deepen', True), ('novelty', True)) == {'deepen': {'hypothesis': 'm', 'novelty': True}}

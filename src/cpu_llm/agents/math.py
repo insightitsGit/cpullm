@@ -8,10 +8,31 @@ missing. It is not guessed.
 from __future__ import annotations
 
 import ast
+import math
 import re
+import sys
+from contextlib import contextmanager
 from decimal import Decimal, DivisionByZero, InvalidOperation, localcontext
+from fractions import Fraction
 
-_MAX_EXPONENT = 64
+MAX_RESULT_DIGITS = 100_000     # exact integer results up to this many digits
+_SHOWN_DIGITS = 50             # significant digits shown for a non-terminating quotient
+_EQUATION = re.compile(r"=|\bsolve\b|\d\s*[a-z]\b|\b[a-z]\s*(?:\^|\*\*)\s*\d|\b[a-z]\s*[+\-*/]\s*\d", re.IGNORECASE)
+
+
+@contextmanager
+def big_int_text():
+    """Allow str()/int() on exact integers beyond Python's default 4,300-digit guard, up to our own cap."""
+    get = getattr(sys, "get_int_max_str_digits", None)
+    if get is None:
+        yield
+        return
+    previous = get()
+    sys.set_int_max_str_digits(max(previous, MAX_RESULT_DIGITS + 10) if previous else 0)
+    try:
+        yield
+    finally:
+        sys.set_int_max_str_digits(previous)
 _LIST = re.compile(
     r"\b(sum|product|average|mean)\s+of\s+"
     r"((?:\d+(?:\.\d+)?)(?:\s*(?:,\s*(?:and\s+)?|and\s+)\d+(?:\.\d+)?)+)",
@@ -38,7 +59,19 @@ def solve_math(message: str) -> dict[str, str | bool]:
     comparison = compare_prompt(message or '')
     if comparison is not None:
         return comparison
+    if _EQUATION.search(re.sub(r"\b(?:what|is|the|of|and|to|by|a|an)\b", " ", message or "", flags=re.I)):
+        return {
+            "ok": False,
+            "expression": "",
+            "value": "",
+            "text": "This is an equation or uses variables; arithmetic does not solve it (use \"Math: ...\").",
+        }
     text = _normalize(message or "")
+    with big_int_text():
+        return _solve(text)
+
+
+def _solve(text: str) -> dict[str, str | bool]:
     special = _special(text)
     if special is not None:
         return special
@@ -52,7 +85,7 @@ def solve_math(message: str) -> dict[str, str | bool]:
         }
     try:
         value = _evaluate(expression)
-    except (ValueError, DivisionByZero, InvalidOperation, OverflowError):
+    except (ValueError, DivisionByZero, InvalidOperation, OverflowError, ZeroDivisionError):
         return {
             "ok": False,
             "expression": expression,
@@ -60,11 +93,13 @@ def solve_math(message: str) -> dict[str, str | bool]:
             "text": f"Cannot evaluate {expression}.",
         }
     shown = _format(value)
+    exact = is_exact(value)
     return {
         "ok": True,
         "expression": expression,
         "value": shown,
-        "text": f"{expression} = {shown}.",
+        "text": f"{expression} = {shown}." if exact else
+                f"{expression} ≈ {shown} (rounded to {_SHOWN_DIGITS} significant digits).",
     }
 
 
@@ -86,8 +121,8 @@ def _normalize(message: str) -> str:
 def _special(text: str) -> dict[str, str | bool] | None:
     percent = _PERCENT.search(text)
     if percent:
-        rate = Decimal(percent.group(1)) / Decimal(100)
-        whole = Decimal(percent.group(2))
+        rate = Fraction(Decimal(percent.group(1))) / 100
+        whole = Fraction(Decimal(percent.group(2)))
         value = rate * whole
         expression = f"{percent.group(1)}% of {percent.group(2)}"
         shown = _format(value)
@@ -102,24 +137,32 @@ def _special(text: str) -> dict[str, str | bool] | None:
                 "value": "",
                 "text": "Cannot take the square root of a negative number.",
             }
-        shown = _format(number.sqrt())
         expression = f"sqrt({root.group(1)})"
-        return {"ok": True, "expression": expression, "value": shown, "text": f"{expression} = {shown}."}
+        exact = _exact_sqrt(root.group(1))
+        if exact is not None:
+            return {"ok": True, "expression": expression, "value": exact, "text": f"{expression} = {exact}."}
+        with localcontext() as ctx:
+            ctx.prec = _SHOWN_DIGITS
+            shown = _format(number.sqrt())
+        return {"ok": True, "expression": expression, "value": shown,
+                "text": f"{expression} ≈ {shown} (rounded to {_SHOWN_DIGITS} significant digits)."}
     listed = _LIST.search(text)
     if listed:
         kind = listed.group(1).casefold()
-        numbers = [Decimal(item) for item in _NUMBER.findall(listed.group(2))]
+        numbers = [Fraction(Decimal(item)) for item in _NUMBER.findall(listed.group(2))]
         if kind == "product":
-            value = Decimal(1)
+            value = Fraction(1)
             for item in numbers:
                 value *= item
         elif kind in {"average", "mean"}:
-            value = sum(numbers, Decimal(0)) / Decimal(len(numbers))
+            value = sum(numbers, Fraction(0)) / len(numbers)
         else:
-            value = sum(numbers, Decimal(0))
+            value = sum(numbers, Fraction(0))
         expression = f"{kind} of {', '.join(_format(item) for item in numbers)}"
         shown = _format(value)
-        return {"ok": True, "expression": expression, "value": shown, "text": f"{expression} = {shown}."}
+        return {"ok": True, "expression": expression, "value": shown,
+                "text": f"{expression} = {shown}." if is_exact(value) else
+                        f"{expression} ≈ {shown} (rounded to {_SHOWN_DIGITS} significant digits)."}
     return None
 
 
@@ -151,16 +194,25 @@ def _expression(text: str) -> str | None:
     return best
 
 
-def _evaluate(expression: str) -> Decimal:
+def _exact_sqrt(literal: str) -> str | None:
+    """The exact square root when the literal is a perfect square of an integer or of a terminating decimal."""
+    value = Fraction(Decimal(literal))
+    if value < 0:
+        return None
+    top, bottom = math.isqrt(value.numerator), math.isqrt(value.denominator)
+    if top * top != value.numerator or bottom * bottom != value.denominator:
+        return None
+    return _format(Fraction(top, bottom))
+
+
+def _evaluate(expression: str) -> Fraction:
     tree = ast.parse(expression, mode="eval")
-    with localcontext() as ctx:
-        ctx.prec = 50
-        return _walk(tree.body)
+    return _walk(tree.body)
 
 
-def _walk(node: ast.AST) -> Decimal:
+def _walk(node: ast.AST) -> Fraction:
     if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
-        return Decimal(str(node.value))
+        return Fraction(Decimal(str(node.value)) if isinstance(node.value, float) else node.value)
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
         value = _walk(node.operand)
         return value if isinstance(node.op, ast.UAdd) else -value
@@ -180,7 +232,7 @@ def _walk(node: ast.AST) -> Decimal:
         if isinstance(node.op, ast.FloorDiv):
             if right == 0:
                 raise DivisionByZero
-            return left // right
+            return Fraction(left // right)
         if isinstance(node.op, ast.Mod):
             if right == 0:
                 raise DivisionByZero
@@ -189,19 +241,45 @@ def _walk(node: ast.AST) -> Decimal:
     raise ValueError("unsupported expression")
 
 
-def _power(left: Decimal, right: Decimal) -> Decimal:
-    if right != right.to_integral_value():
+def _power(left: Fraction, right: Fraction) -> Fraction:
+    if right.denominator != 1:
         raise ValueError("fractional powers are limited to square root")
     exponent = int(right)
-    if abs(exponent) > _MAX_EXPONENT:
-        raise ValueError("exponent is too large")
+    if left == 0 and exponent < 0:
+        raise DivisionByZero
+    size = max(abs(left.numerator), abs(left.denominator), 2)
+    if abs(exponent) * math.log10(size) > MAX_RESULT_DIGITS:
+        raise ValueError("result is too large")
     return left ** exponent
 
 
-def _format(value: Decimal) -> str:
+def _format(value) -> str:
+    """Exact text for integers and terminating decimals; 50 significant digits otherwise (marked by the caller)."""
+    value = Fraction(value) if not isinstance(value, Fraction) else value
     if value == 0:
         return "0"
-    text = format(value.normalize(), "f")
+    if value.denominator == 1:
+        return str(value.numerator)
+    denominator = value.denominator
+    for prime in (2, 5):
+        while denominator % prime == 0:
+            denominator //= prime
+    if denominator == 1:
+        with localcontext() as ctx:
+            ctx.prec = len(str(abs(value.numerator))) + len(str(value.denominator)) + 5
+            text = format(Decimal(value.numerator) / Decimal(value.denominator), "f")
+    else:
+        with localcontext() as ctx:
+            ctx.prec = _SHOWN_DIGITS
+            text = format(Decimal(value.numerator) / Decimal(value.denominator), "f")
     if "." in text:
         text = text.rstrip("0").rstrip(".")
     return text or "0"
+
+
+def is_exact(value: Fraction) -> bool:
+    denominator = value.denominator
+    for prime in (2, 5):
+        while denominator % prime == 0:
+            denominator //= prime
+    return denominator == 1

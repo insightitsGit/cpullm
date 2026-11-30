@@ -692,6 +692,7 @@ class Appliance:
         inference: dict | None = None,
         frontier: bool | dict | None = None,
         deepen: bool | dict | str | None = None,
+        compute: bool | dict | None = None,
     ) -> dict[str, Any]:
         """Separate explicit compound requests; each task uses the full pipeline."""
         from cpu_llm.request_planner import dispatch_request
@@ -751,6 +752,8 @@ class Appliance:
             if deepen_target is None:
                 return finish_deepen_response(clarification(self, raw_message, reason))
         if deepen_target is not None:
+            if compute not in (None, False):
+                raise ValueError('Submit Deepen and other specialist requests separately.')
             if frontier not in (None, False) or any((invent, nammade, imagine, math, finance)) or cycle_search is not None \
                     or inference is not None or any(value is not None for value in (
                         payment, authority, objective, hypothesis, causal_graph)):
@@ -763,6 +766,19 @@ class Appliance:
         # A different request supersedes Deepen's follow-up focus in this session.
         if hypothesis_key is not None and not enabled:
             forget_deepen(self, hypothesis_key)
+        from cpu_llm.math_node import execute_math, math_seed, validate_compute_option
+        compute_options = validate_compute_option(compute)
+        math_target = None
+        if compute_options is not None or (compute is None and frontier in (None, False) and not math):
+            math_target = math_seed(content, forced=compute_options is not None)
+        if math_target is not None:
+            if frontier not in (None, False) or any((invent, nammade, imagine, math, finance)) or cycle_search is not None \
+                    or inference is not None or any(value is not None for value in (
+                        payment, authority, objective, hypothesis, causal_graph)):
+                raise ValueError('Submit Math and other specialist requests separately.')
+            from cpu_llm.output_rendering import render_response
+            return render_response(execute_math(self, raw_message, math_target[0], options=compute_options,
+                                                strict=enabled))
         from cpu_llm.frontier import execute_frontier, finish_frontier_response, frontier_seed, validate_frontier_option
         frontier_options = validate_frontier_option(frontier)
         frontier_topic = frontier_seed(content, forced=frontier_options is not None)

@@ -128,6 +128,10 @@ FLAG_BINDINGS += (
         ('deepen_snapshot', 'deepen_links', 'deepen_evidence', 'deepen_plan'), 'pre_graph',
         'Own route over one authorized snapshot; evidence for and against each link of one hypothesis, source predictions naming two or more of its terms, existing setups, confounders, and a test plan; stays UNVERIFIED_HYPOTHESIS, never promoted or indexed; strict disables.',
         'Deepen: weight decay may constrain grokking through learning rate.'),
+    FlagBinding('request.compute', 'explicit Math:/Compute: prompt, a recognized natural problem form (solve, differentiate, integrate, limit, factor, k-th root, primality, gcd, factorial, modular inverse, matrix, sum, simplify), or Python/HTTP compute flag',
+        ('math_parse', 'math_solve', 'math_verify'), 'pre_graph',
+        'Own route; allow-listed AST parsing (no eval), classification, budgeted solving in a worker process, and publication only after an independent check: computed (exact check) or computed_approximate (numeric or probabilistic check); failed checks are unverified and unpublished; strict publishes only computed; nothing is indexed.',
+        'Solve x^2 - 5x + 6 = 0'),
 )
 OPTIONAL_ORDER = ('deep', 'gather', 'compare', 'brief', 'math', 'finance', 'frame')
 _AFTER = {'shine': -1, 'deep': 0, 'imagine': 1, 'compare': 2, 'brief': 3, 'math': 4, 'finance': 5, 'frame': 6}
@@ -175,7 +179,8 @@ def validate_graph_consumers(nodes):
                 'chunk_inventory', 'chunk_delete', 'nammade_equilibrium', 'inference',
                 'frontier_snapshot', 'frontier_generate', 'frontier_abductive', 'frontier_deductive',
                 'frontier_pre_thinker', 'frontier_rank',
-                'deepen_snapshot', 'deepen_links', 'deepen_evidence', 'deepen_plan'}
+                'deepen_snapshot', 'deepen_links', 'deepen_evidence', 'deepen_plan',
+                'math_parse', 'math_solve', 'math_verify'}
     expected = {node for binding in FLAG_BINDINGS for node in binding.consumers} - external
     if missing := expected - set(nodes):
         raise ValueError('Flag consumers missing from graph: ' + ', '.join(sorted(missing)))

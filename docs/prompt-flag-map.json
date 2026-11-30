@@ -501,5 +501,17 @@
     "stage": "pre_graph",
     "behavior": "Own route over one authorized snapshot; evidence for and against each link of one hypothesis, source predictions naming two or more of its terms, existing setups, confounders, and a test plan; stays UNVERIFIED_HYPOTHESIS, never promoted or indexed; strict disables.",
     "example": "Deepen: weight decay may constrain grokking through learning rate."
+  },
+  {
+    "path": "request.compute",
+    "origin": "explicit Math:/Compute: prompt, a recognized natural problem form (solve, differentiate, integrate, limit, factor, k-th root, primality, gcd, factorial, modular inverse, matrix, sum, simplify), or Python/HTTP compute flag",
+    "consumers": [
+      "math_parse",
+      "math_solve",
+      "math_verify"
+    ],
+    "stage": "pre_graph",
+    "behavior": "Own route; allow-listed AST parsing (no eval), classification, budgeted solving in a worker process, and publication only after an independent check: computed (exact check) or computed_approximate (numeric or probabilistic check); failed checks are unverified and unpublished; strict publishes only computed; nothing is indexed.",
+    "example": "Solve x^2 - 5x + 6 = 0"
   }
 ]
