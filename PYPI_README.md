@@ -121,6 +121,8 @@ To serve the same API over HTTP, see [HTTP service](#http-service). For agents, 
 
 ## Capability map
 
+For the complete node graph, call examples, and a workflow for generating, reviewing, and testing hypotheses, see the [node graph and research playbook](https://github.com/insightitsGit/cpullm/blob/main/docs/node-graph-research-playbook.md).
+
 Every capability goes through `app.ask(message, **options)`, or `POST /v1/ask` with the same options in the JSON
 body. Most can be triggered by the prompt itself or by an explicit option.
 
