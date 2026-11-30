@@ -175,6 +175,21 @@ claim a general proof system: such a result is labelled with the cases and repre
      are answered from these sources. Glossary entries are framed as "The X is …" sentences; the definition text
      is verbatim.
 2. **Unfold and connect** in one representation, with step checks and receipts.
+   **Done:**
+   - **Implementation.** `src/cpu_llm/derive_node.py` has:
+     - rules from the knowledge base in both directions and rearranged;
+     - premise selection by function symbol plus one hop;
+     - best-first search over rule applications to subexpressions, sub-sums and sub-products, plus algebra steps
+       labelled as algebra;
+     - an exact or 25-digit check of every step, and a final check;
+     - the statuses `derived`, `derived_approximate`, `incomplete`, `refuted` (with a counterexample) and
+       `needs_clarification`.
+   - **Frozen benchmark** (`docs/research/derive-node/benchmark_m2.py`):
+     - 22 of 22 true trigonometric simplifications and identities derived, every step checked and cited;
+     - **0 wrong derivations**;
+     - 4 of 4 false statements refuted;
+     - with algebra moves only (no textbook rules), 0 of 22: the definitions and relations make the connection.
+   - **Tests** are in `tests/test_derive_node.py`.
 3. **Reframing:** exponential form, residues mod n, pairing and telescoping.
 4. **Frozen pilot benchmark**, baselines and ablations, then a report.
 5. **Decision:** wire it into `ask` as `Derive: <problem>` and `derive=`, or iterate.
