@@ -100,6 +100,11 @@ The original requirements, kept here so the result can be checked against them:
 
 ### Derive milestone 4: frozen pilot benchmark
 
+**Milestone 3 is done** (`328f01f`, verified: full suite 1,498 passed with the 3 known failures; the milestone 2
+benchmark is unchanged). The detailed milestone 4 handoff, with the candidate cases, configurations and report
+outline, is **[docs/research/derive-node/M4-HANDOFF.md](research/derive-node/M4-HANDOFF.md)**. The summary below is
+the original plan.
+
 About 40 problems, 10 per domain, plus traps:
 - a false identity;
 - a problem needing a missing definition;
