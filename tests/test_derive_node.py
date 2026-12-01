@@ -136,3 +136,22 @@ def test_derive_reframe_lists_candidates_without_publishing_a_derivation(kb):
     assert derive_reframe('Show cos(x) + I*sin(x) = exp(I*x)', kb=kb)[0]['name'] == 'exponential'
     assert derive_reframe('Show n**2 - n is even', kb=kb)[0]['name'] == 'residues'
     assert derive_reframe('Show sum of k for k from 1 to n = n*(n+1)/2', kb=kb)[0]['name'] == 'series'
+
+
+def test_pairing_is_labelled_mixed_because_the_pair_step_is_curated(kb, rules):
+    receipt = derive('Show sum of k for k from 1 to n = n*(n+1)/2', kb=kb, rules=rules)
+    assert receipt['status'] == 'derived' and receipt['reframing']['origin'] == 'mixed'
+    origins = {(step.get('source') or {}).get('origin') for step in receipt['steps']}
+    assert 'curated' in origins and 'openstax' in origins
+    assert 'pairing (mixed)' in format_derivation(receipt)
+
+
+def test_a_reframe_set_keeps_only_the_named_families(kb, rules):
+    problem = 'Show sum of k for k from 1 to n = n*(n+1)/2'
+    assert derive(problem, kb=kb, rules=rules, reframe=True)['representation'] == 'pairing'
+    assert derive(problem, kb=kb, rules=rules, reframe=False)['status'] == 'incomplete'
+    assert derive(problem, kb=kb, rules=rules, reframe={'pairing'})['representation'] == 'pairing'
+    assert derive(problem, kb=kb, rules=rules, reframe={'geometric', 'telescoping'})['status'] == 'incomplete'
+    assert derive('Show n**2 - n is even', kb=kb, rules=rules, reframe={'exponential'})['status'] == 'incomplete'
+    with pytest.raises(ValueError):
+        derive(problem, kb=kb, rules=rules, reframe={'not-a-family'})

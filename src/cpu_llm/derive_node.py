@@ -32,6 +32,9 @@ MAX_DEPTH = 10
 DEFAULT_SECONDS = 15.0
 MAX_UNFOLD = 12          # copies in an explanation; a longer product is never expanded into a sum
 MAX_MODULUS = 12         # residues checked in one divisibility argument
+REFRAME_FAMILIES = frozenset({
+    'exponential', 'residues', 'pairing', 'telescoping', 'geometric', 'repeated_addition', 'distributivity',
+})
 _FUNCTIONS = ('sin', 'cos', 'tan', 'cot', 'sec', 'csc')
 _CONCEPT_OF = {'sin': 'sine function', 'cos': 'cosine function', 'tan': 'quotient identities',
                'cot': 'quotient identities', 'sec': 'reciprocal identities', 'csc': 'reciprocal identities'}
@@ -930,7 +933,7 @@ def _explain_square(expr, rhs, kb):
                                rule_id=distributive['id']))
 
 
-def _solve_explain(parsed, kb):
+def _solve_explain(parsed, kb, families):
     from cpu_llm.math_node import MathInputError, parse
     import sympy as sp
     rhs = None
@@ -941,14 +944,14 @@ def _solve_explain(parsed, kb):
             return dict(status='needs_clarification', reason=str(exc), steps=[])
         if not isinstance(rhs, sp.Expr):
             return dict(status='needs_clarification', reason='Expected an expression.', steps=[])
-    product = _explain_product(parsed['text'], rhs, kb)
+    product = _explain_product(parsed['text'], rhs, kb) if 'repeated_addition' in families else None
     if product is not None:
         return product
     try:
         expr = parse(parsed['text'])
     except MathInputError as exc:
         return dict(status='needs_clarification', reason=str(exc), steps=[])
-    square = _explain_square(expr, rhs, kb) if isinstance(expr, sp.Expr) else None
+    square = _explain_square(expr, rhs, kb) if 'distributivity' in families and isinstance(expr, sp.Expr) else None
     if square is not None:
         return square
     return dict(status='incomplete', steps=[], result=None,
@@ -982,14 +985,14 @@ def _solve_divisible(parsed, kb):
                                detail='n = m*k + r, with each residue checked by polynomial division'))
 
 
-def _solve_sum(parsed, kb):
+def _solve_sum(parsed, kb, families):
     import sympy as sp
     body, index, lower, upper = parsed['start'], parsed['index'], parsed['lower'], parsed['upper']
     rhs = parsed.get('target')
     total = sp.Sum(body, (index, lower, upper))
     arithmetic = _arithmetic_closed(body, index, lower, upper)
     found = None
-    if arithmetic is not None:
+    if arithmetic is not None and 'pairing' in families:
         identity = _sum_identity(body, index, lower, upper, arithmetic['closed'])
         entry = _series_entry(kb, 'arithmetic')
         if identity is not None and entry is not None:
@@ -1003,7 +1006,7 @@ def _solve_sum(parsed, kb):
                            rule_id=entry['id'], direction='forward', source=_source_view(entry['source']))
             if pair is not None and identity[0] == 'exact':
                 found = ('pairing', [pair, formula], arithmetic['closed'], identity[1], entry)
-    if found is None:
+    if found is None and 'geometric' in families:
         geometric = _geometric_closed(body, index, lower, upper)
         if geometric is not None:
             identity = _sum_identity(body, index, lower, upper, geometric['closed'])
@@ -1013,7 +1016,7 @@ def _solve_sum(parsed, kb):
                                rule=entry.get('source_formula') or f'{entry["lhs"]} = {entry["rhs"]}',
                                rule_id=entry['id'], direction='forward', source=_source_view(entry['source']))
                 found = ('geometric', [formula], geometric['closed'], identity[1], entry)
-    if found is None:
+    if found is None and 'telescoping' in families:
         poles = _pole_coefficients(body, index)
         telescope = _as_telescope(poles, index) if poles else None
         if telescope is not None:
@@ -1084,17 +1087,47 @@ def _solve_exponential(parsed, kb):
                                rule_id='curated-euler-sin'))
 
 
-def _solve_parsed(parsed, kb):
+def _solve_parsed(parsed, kb, families):
     kind = parsed['kind']
     if kind in ('show', 'simplify'):
-        return _solve_exponential(parsed, kb)
+        return _solve_exponential(parsed, kb) if 'exponential' in families else None
     if kind == 'divisible':
-        return _solve_divisible(parsed, kb)
+        return _solve_divisible(parsed, kb) if 'residues' in families else None
     if kind == 'sum':
-        return _solve_sum(parsed, kb)
+        return _solve_sum(parsed, kb, families)
     if kind == 'explain':
-        return _solve_explain(parsed, kb)
+        return _solve_explain(parsed, kb, families)
     return None
+
+
+def _origins_label(steps):
+    """'openstax', 'curated', or 'mixed' from the steps that were actually published."""
+    found = set()
+    for step in steps:
+        source = step.get('source') or {}
+        if source.get('origin') == 'curated':
+            found.add('curated')
+        elif source.get('book') or source.get('origin') == 'openstax':
+            found.add('openstax')
+    if found == {'curated', 'openstax'}:
+        return 'mixed'
+    if len(found) == 1:
+        return next(iter(found))
+    return None
+
+
+def _families_of(reframe):
+    """Every family, none, or the named subset. ``True`` and ``False`` keep their existing meaning."""
+    if reframe is True:
+        return REFRAME_FAMILIES
+    if reframe is False or reframe is None or reframe == set() or reframe == frozenset():
+        return frozenset()
+    if isinstance(reframe, (set, frozenset)):
+        unknown = set(reframe) - REFRAME_FAMILIES
+        if unknown:
+            raise ValueError(f'Unknown reframing family: {", ".join(sorted(unknown))}.')
+        return frozenset(reframe)
+    raise TypeError('reframe must be True, False, or a set of family names.')
 
 
 def _attach(receipt, solved, kb):
@@ -1105,6 +1138,10 @@ def _attach(receipt, solved, kb):
     receipt['coverage'] = solved.get('coverage')
     receipt['representation'] = solved.get('representation')
     receipt['reframing'] = solved.get('reframing')
+    if receipt.get('reframing') and receipt['steps']:
+        label = _origins_label(receipt['steps'])
+        if label:
+            receipt['reframing'] = dict(receipt['reframing'], origin=label)
     receipt['concepts'] = _concepts_named(kb, solved.get('concepts') or [])
     if solved.get('counterexample'):
         receipt['counterexample'] = solved['counterexample']
@@ -1171,11 +1208,15 @@ def _derive_written(parsed, kb, rules, seconds, max_states):
 def derive(problem, *, kb=None, rules=None, seconds=DEFAULT_SECONDS, max_states=MAX_STATES, reframe=True):
     """The Derive receipt for one problem (pure; no database).
 
-    The written form is searched first. When that is incomplete and ``reframe`` is true, ``derive_reframe``
+    The written form is searched first. When that is incomplete and reframing is on, ``derive_reframe``
     supplies the other representations and each is searched. A published derivation names the representation
-    that made it possible. ``reframe=False`` is the ablation that measures the written form alone.
+    that made it possible, and ``reframing.origin`` is ``openstax``, ``curated``, or ``mixed`` according to
+    the steps that were published. ``reframe=False`` measures the written form alone. A set of family names
+    keeps only those families: exponential, residues, pairing, telescoping, geometric, repeated_addition,
+    distributivity.
     """
     from cpu_llm.derive_kb import load_kb
+    families = _families_of(reframe)
     kb = kb or load_kb()
     rules = rules if rules is not None else load_rules(kb)
     started = time.monotonic()
@@ -1191,15 +1232,15 @@ def derive(problem, *, kb=None, rules=None, seconds=DEFAULT_SECONDS, max_states=
         written = _derive_written(parsed, kb, rules, seconds, max_states)
         written['problem'] = problem
         written['seconds'] = round(time.monotonic() - started, 3)
-        if written['status'] in ('derived', 'derived_approximate', 'refuted') or not reframe:
+        if written['status'] in ('derived', 'derived_approximate', 'refuted') or not families:
             return written
-    elif not reframe:
+    elif not families:
         receipt = _blank(problem)
         receipt.update(goal=parsed.get('goal'), status='incomplete', stop_reason='reframing_disabled',
                        seconds=round(time.monotonic() - started, 3),
                        reason='This problem needs a change of representation, and reframing is switched off.')
         return receipt
-    solved = _solve_parsed(parsed, kb) if reframe else None
+    solved = _solve_parsed(parsed, kb, families) if families else None
     if solved is not None and solved.get('status') in ('derived', 'derived_approximate', 'refuted', 'needs_clarification'):
         receipt = _blank(problem)
         receipt['goal'] = parsed.get('goal')
