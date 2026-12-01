@@ -80,6 +80,11 @@ the GitHub source repositories work.
 - `Show <E> is prime` and `Check <claim> for <n> from <a> to <b>` (Goldbach, Collatz, Robin) are in
   `src/cpu_llm/derive_check.py`;
 - the open-problem run is in `docs/research/derive-node/open-problems.md`.
+- **Milestone 6, proof methods** (`src/cpu_llm/derive_proof.py`; `derive(..., proofs=True|False|set)`):
+  - induction, a prime parameter (Fermat's little theorem), and contradiction (Euclid, root irrationality);
+  - frozen benchmark: 19/20 true derived, 11/11 refuted, 0 wrong (`docs/research/derive-node/M6-REPORT.md`);
+  - **open decision:** with proofs on, the frozen M4 scorer flags 19 cases. They are true results with
+    `final_check: with_lemmas`, plus `7**n - 1` proved for n >= 0. The report lists the options.
 
 The Derive node is on `main` as a Python API (`cpu_llm.derive_node.derive`) and is **not wired into `Appliance.ask`** yet; that is milestone 5.
 

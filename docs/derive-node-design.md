@@ -224,7 +224,7 @@ claim a general proof system: such a result is labelled with the cases and repre
    - The Math node verifies the 10 trigonometric statements and does not take the sums, divisibility claims, or explanations.
 5. **Decision:** wire it into `ask` as `Derive: <problem>` and `derive=`. The pilot supports that. Merging to `main` needs the owner's approval. The four incomplete true statements (sum of squares, a general product, difference of squares, a short power) stay open as follow-ups.
 
-6. **Proof methods** (planned 2026-12-01; benchmark frozen before any code). Rewriting and residues cannot prove
+6. **Proof methods** (2026-12-01; benchmark frozen at `c474f4c` before any code; implemented at `b618c49`; results in `docs/research/derive-node/M6-REPORT.md`: 19/20 true derived, 11/11 refuted, 0 wrong). Rewriting and residues cannot prove
    classical theorems that need a method: induction, a prime parameter, or contradiction. Milestone 6 adds three
    methods, each a sequence of checked steps:
    - **Induction.**
