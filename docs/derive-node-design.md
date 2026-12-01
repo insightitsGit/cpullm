@@ -1,6 +1,6 @@
 # Derive node: solving by definition and change of perspective
 
-Status: milestones 1–3 are implemented on branch `research/derive-node` (based on `research/math-node`). Milestone 4 (frozen pilot) and milestone 5 (wiring into `ask`) are not done.
+Status: milestones 1–4 are implemented on branch `research/derive-node`. Milestone 4's frozen pilot published 0 wrong derivations (`docs/research/derive-node/M4-REPORT.md`). Milestone 5 (wiring into `ask`) is the next step and needs the owner's approval before it merges to `main`.
 
 ## 1. Idea
 
@@ -208,7 +208,14 @@ claim a general proof system: such a result is labelled with the cases and repre
      explanation step. A product is unfolded only for 2 to 12 copies. `(a + b)**2` is expanded from the
      distributive property (`m53099`), with like terms collected as algebra.
 4. **Frozen pilot benchmark**, baselines and ablations, then a report.
-5. **Decision:** wire it into `ask` as `Derive: <problem>` and `derive=`, or iterate.
+   **Done** (`80af26f` freezes the cases, `f29e358` is the recorded run, report in
+   `docs/research/derive-node/M4-REPORT.md`):
+   - 49 cases across trigonometry, sums, divisibility, arithmetic meaning, and traps.
+   - **Wrong published: 0.**
+   - 33 derived and correct, 4 true but incomplete, 5 refuted, 4 not-derivable handled, 3 rejected.
+   - 24 of the 33 derivations appear only with reframing. The written-form search derives 9 trigonometric identities.
+   - The Math node verifies the 10 trigonometric statements and does not take the sums, divisibility claims, or explanations.
+5. **Decision:** wire it into `ask` as `Derive: <problem>` and `derive=`. The pilot supports that. Merging to `main` needs the owner's approval. The four incomplete true statements (sum of squares, a general product, difference of squares, a short power) stay open as follow-ups.
 
 ## References
 

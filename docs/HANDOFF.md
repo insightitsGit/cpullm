@@ -15,7 +15,7 @@ main (Math node merged 2026-11-30) ──► research/derive-node (Derive node i
 |---|---|---|
 | `main` | Released work up to 1.16.0, plus: Frontier/Deepen v2 (screening, `lead_status`, composition gate, variable typing, free-form Deepen, arXiv prior-art reviewer, axiom sources, scale warnings); usability (`unavailable` status, `state_dir`, `cpu-llm-doctor`, `cpu-llm-ask`, `cpu_llm.results`); source-backed percentage comparisons (owner's commit); quantum computing corpus and research leads QC-1 to QC-7; preprint with Zenodo DOI 10.5281/zenodo.24453546 | Stable; tests green apart from 3 known failures |
 | `research/math-node` | **Arithmetic bug fixes** (exact big numbers, exact square roots, no answers to equations) and the **Math node** (`compute=`, `Math:` prefix, natural forms): exact computation published only after an independent check | **Merged into `main`** on 2026-11-30. Merged `main` result: 1,476 passed with the 3 known failures; math benchmark 42/42, 0 wrong. The branch can be deleted |
-| `research/derive-node` | **Derive node** milestones 1–3: OpenStax first-edition definition knowledge base, cited derivations, and reframing | M1–M3 done; **M4–M5 open** |
+| `research/derive-node` | **Derive node** milestones 1–4: OpenStax first-edition definition knowledge base, cited derivations, reframing, and the frozen pilot | M1–M4 done; **M5 open** (wire `Derive:` into `ask`; do not merge to `main` without the owner's approval) |
 | `feature/frontier-deepen-v2`, `feature/quantum-computing-kb`, `paper/cpu-llm-preprint`, `feature/frontier-node` | Identical to `main` (all merged) | Can be deleted |
 | `codex/*`, `dependabot/*` | Old or superseded (`codex/agent-source-comparisons` duplicates two commits already on `main`) | Leave or delete; do not merge |
 
@@ -58,6 +58,7 @@ pipeline, statuses, domains, evaluation and milestones.
 | Knowledge base (155 entries; every identity checked; book derivations as numbered steps) | `src/cpu_llm/data/derive_kb_openstax_1e.json` |
 | Derive search: unfold, connect, check, answer, reframe | `src/cpu_llm/derive_node.py` (`derive(problem)`, `derive_reframe`, `format_derivation`) |
 | Benchmark (M2) and results | `docs/research/derive-node/benchmark_m2.py`, `benchmark_m2_results.json` |
+| Benchmark (M4), results, and report | `docs/research/derive-node/benchmark_m4_cases.json`, `benchmark_m4.py`, `benchmark_m4_results.json`, `M4-REPORT.md` |
 | Tests | `tests/test_derive_kb.py`, `tests/test_derive_node.py` |
 | Attribution | `THIRD_PARTY_NOTICES.md` (OpenStax section) |
 
@@ -100,24 +101,17 @@ The original requirements, kept here so the result can be checked against them:
 
 ### Derive milestone 4: frozen pilot benchmark
 
-About 40 problems, 10 per domain, plus traps:
-- a false identity;
-- a problem needing a missing definition;
-- malformed input.
+**Done.** Cases frozen in `80af26f`, recorded run `f29e358`. The report is
+`docs/research/derive-node/M4-REPORT.md`.
 
-Fix the expected outcomes before running. Report:
-- derived-correct;
-- **wrong published (must be 0)**;
-- incomplete-but-true;
-- refuted-correctly;
-- which reframing was used.
-
-Compare against the Math node and against the search with reframing switched off. Write the results to
-`docs/research/derive-node/`.
+- **Wrong published: 0** across every configuration.
+- 33 derived and correct, 4 true but incomplete, 5 refuted, 4 not-derivable handled, 3 rejected (49 cases).
+- 24 derivations exist only with reframing. The written-form search derives 9 trigonometric identities and none of the sums, residue proofs, or arithmetic explanations.
+- The Math node verifies the 10 trigonometric statements with no citations. It does not take the sums, divisibility claims, or explanations.
 
 ### Derive milestone 5: decision and integration
 
-If the results justify it, add a pre-graph route like the Math node:
+The milestone-4 report recommends wiring Derive into `ask`. Add a pre-graph route like the Math node:
 - `Derive: <problem>` and `ask(..., derive=...)`;
 - registration in `flag_contract.py` (then regenerate `docs/prompt-flag-map.json`), `serve._ASK_FIELDS`,
   `docs/openapi.json`, `docs/agent-tool-schema.json`, `AGENTS.md`, `README.md` and `CHANGELOG.md`;
