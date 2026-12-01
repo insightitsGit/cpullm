@@ -30,6 +30,12 @@ Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md),
   `prior_art_status`, which is never a finding.
 - **Scale warnings.** Adjacent links at time scales 1,000× apart, or two abstraction levels apart, are flagged
   for review.
+- **Derive node (experimental, Python API).** `cpu_llm.derive_node.derive(problem)` derives statements step by
+  step from cited definitions (OpenStax first editions, CC BY 4.0), with reframing (exponential form, residues,
+  pairing, telescoping, geometric series, repeated addition, distributivity), a check on every step, and
+  refutation by counterexample.
+  - Frozen pilot: 49 cases, 0 wrong derivations, 33 derived, 5 refuted.
+  - Not yet routed from `ask`.
 - **Math node.** `Math: <problem>`, natural forms ("Solve ...", "Integrate ...", "Is N prime?", "cube root of N")
   or `compute=`.
   - Covers equations and systems, inequalities, derivatives, integrals, limits, sums, algebra, k-th roots of numbers
