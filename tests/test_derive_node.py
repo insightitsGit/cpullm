@@ -146,6 +146,12 @@ def test_pairing_is_labelled_mixed_because_the_pair_step_is_curated(kb, rules):
     assert 'pairing (mixed)' in format_derivation(receipt)
 
 
+def test_a_symbolic_product_is_not_called_too_long_to_unfold(kb, rules):
+    receipt = derive('Explain a*(b + c) = a*b + a*c', kb=kb, rules=rules)
+    assert receipt['status'] == 'incomplete'
+    assert 'above' not in receipt['reason']
+
+
 def test_an_exponential_is_not_proved_by_residues(kb, rules):
     receipt = derive('Show 7**n - 1 is divisible by 6', kb=kb, rules=rules)
     assert receipt['status'] == 'incomplete'

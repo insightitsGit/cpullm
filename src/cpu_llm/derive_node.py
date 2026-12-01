@@ -872,9 +872,11 @@ def _explain_product(text, rhs, kb):
     if count is None:
         count, addend, number = _as_count(left), right, left
     if count is None:
-        return dict(status='incomplete', steps=[], result=None,
-                    reason=(f'Multiplication is not unfolded when the number of copies is above {MAX_UNFOLD}. '
-                            'A large product is not expanded into a sum.'))
+        too_big = any(getattr(side, 'is_Integer', False) and int(side) > MAX_UNFOLD for side in (left, right))
+        reason = (f'Multiplication is not unfolded when the number of copies is above {MAX_UNFOLD}. '
+                  'A large product is not expanded into a sum.') if too_big else (
+                  'Multiplication is unfolded only when one factor is an integer from 2 to 12.')
+        return dict(status='incomplete', steps=[], result=None, reason=reason)
     concept = _concept(kb, 'multiplication')
     if concept is None:
         return None
