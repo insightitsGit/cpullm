@@ -156,3 +156,11 @@ def test_ask_routes_math_and_refuses_combined_specialists():
     assert appliance().ask('2^10 + 1', compute=True)['answer'] == '1025'
     with pytest.raises(ValueError):
         appliance().ask('Solve x^2 = 4', compute=True, frontier=True)
+
+
+@pytest.mark.parametrize("prompt", ["Math: Solve x", "Solve x", "Math: Solve x + 1", "Math: Solve x = 2 and y"])
+def test_solve_requires_an_explicit_relation(prompt):
+    reply = appliance().ask(prompt)
+    assert reply["answer_status"] == "needs_clarification"
+    assert reply["answer"] is None
+    assert "equation or inequality" in reply["reply"]["text"]

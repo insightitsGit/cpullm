@@ -464,7 +464,9 @@ def _solve(fields):
     relations = [parse(p, real=any(op in p for op in '<>')) for p in parts]
     if any(isinstance(r, (sp.StrictLessThan, sp.LessThan, sp.StrictGreaterThan, sp.GreaterThan)) for r in relations):
         return _inequality(relations)
-    equations = [r.lhs - r.rhs if isinstance(r, sp.Equality) else r for r in relations]
+    if not all(isinstance(relation, sp.Equality) for relation in relations):
+        raise MathInputError('Please provide an equation or inequality to solve, for example "Solve x = 0".')
+    equations = [relation.lhs - relation.rhs for relation in relations]
     free = sorted(set().union(*[e.free_symbols for e in equations]), key=lambda s: s.name)
     if fields.get('vars'):
         names = re.split(r'\s*(?:,|and)\s*', fields['vars'])
