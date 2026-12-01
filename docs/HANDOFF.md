@@ -6,7 +6,7 @@ to `insightitsGit/cpullm`.
 ## 1. Branches: where things are
 
 ```
-main (Math node merged 2026-11-30) ──► research/derive-node (Derive node in progress, kept up to date with main)
+main (Math node 2026-11-30; Derive milestones 1–4 2026-12-01) ──► research/derive-node (Derive milestone 5 and later)
 ```
 
 **Start from `research/derive-node`** for the Derive node. It contains all of `main`.
@@ -15,7 +15,7 @@ main (Math node merged 2026-11-30) ──► research/derive-node (Derive node i
 |---|---|---|
 | `main` | Released work up to 1.16.0, plus: Frontier/Deepen v2 (screening, `lead_status`, composition gate, variable typing, free-form Deepen, arXiv prior-art reviewer, axiom sources, scale warnings); usability (`unavailable` status, `state_dir`, `cpu-llm-doctor`, `cpu-llm-ask`, `cpu_llm.results`); source-backed percentage comparisons (owner's commit); quantum computing corpus and research leads QC-1 to QC-7; preprint with Zenodo DOI 10.5281/zenodo.24453546 | Stable; tests green apart from 3 known failures |
 | `research/math-node` | **Arithmetic bug fixes** (exact big numbers, exact square roots, no answers to equations) and the **Math node** (`compute=`, `Math:` prefix, natural forms): exact computation published only after an independent check | **Merged into `main`** on 2026-11-30. Merged `main` result: 1,476 passed with the 3 known failures; math benchmark 42/42, 0 wrong. The branch can be deleted |
-| `research/derive-node` | **Derive node** milestones 1–4: OpenStax first-edition definition knowledge base, cited derivations, reframing, and the frozen pilot | M1–M4 done; **M5 open** (wire `Derive:` into `ask`; do not merge to `main` without the owner's approval) |
+| `research/derive-node` | **Derive node** milestones 1–4: OpenStax first-edition definition knowledge base, cited derivations, reframing, and the frozen pilot | **M1–M4 merged into `main`** (2026-12-01, up to `da55c47`). **M5 open**: wire `Derive:` into `ask`. The branch also holds four later commits with electricity-discovery outputs, Bitcoin research scripts and reviews, and binary appliance state (`dff188c`…`d974a6a`). They are **not on `main`**, pending the owner's decision |
 | `feature/frontier-deepen-v2`, `feature/quantum-computing-kb`, `paper/cpu-llm-preprint`, `feature/frontier-node` | Identical to `main` (all merged) | Can be deleted |
 | `codex/*`, `dependabot/*` | Old or superseded (`codex/agent-source-comparisons` duplicates two commits already on `main`) | Leave or delete; do not merge |
 
@@ -75,7 +75,7 @@ the GitHub source repositories work.
 
 **M3.** Reframing is implemented: exponential form (curated; not in the extracted 1e modules), residue case splits, pairing, geometric series, telescoping, and repeated-addition explanations capped at 12 copies. The next milestone is the frozen pilot benchmark.
 
-The Derive node is **not wired into `Appliance.ask`** yet; that is milestone 5.
+The Derive node is on `main` as a Python API (`cpu_llm.derive_node.derive`) and is **not wired into `Appliance.ask`** yet; that is milestone 5.
 
 ## 4. Next work, in order
 

@@ -135,6 +135,7 @@ body. Most can be triggered by the prompt itself or by an explicit option.
 | Rule proof (transitivity, membership, parts, requirements) | "Infer whether A is bigger than C" | `inference={...}` | `inference` (proof) | derived |
 | Dated intervals, proportions, explanation comparison | "Temporal: sources: a-p0000, b-p0001" | `inference={"mode": ...}` | `inference` | derived / unverified |
 | Arithmetic | "Calculate 17 times 24" | `math=True` | `math_result` | derived |
+| Derivation from cited definitions (experimental, Python only) | `derive("Show n**3 - n is divisible by 6")` | — | Derive receipt | derived / refuted |
 | Mathematics with a checked answer | "Solve x^2 - 5x + 6 = 0", "Integrate x e^x", "Is 2^127 - 1 prime?", "Math: ..." | `compute=True` | `math` | computed (checked) |
 | Covenant and refund checks | "Decide this LedgerCovenant test …" | `finance=True` | `finance_result` | derived |
 | Interval check across knowledge bases | "Constraint Check: X using KBs: a, b" | — | `invention` (`node: constraint_check`) | derived |
@@ -325,6 +326,51 @@ reply["math"]["verification"]   # {strength, passed, method}, e.g. "the product 
 - **Limits.** Factoring products of two large primes is practical to about 40–50 digits; cryptographic sizes are
   infeasible for any classical computer. Completeness of solutions is established for single-variable polynomials,
   not for transcendental equations or systems. [Investigation and design](https://github.com/insightitsGit/cpullm/blob/main/docs/research/math-node/README.md).
+
+### Derive (experimental): solving by definition and change of perspective
+
+The Derive node answers *why* a mathematical statement holds. It goes back to the definitions of the symbols and,
+when the problem as written gets stuck, looks at it through another representation. Every step cites the definition
+or relation it uses, and every step is checked.
+
+It is **not wired into `ask` yet**; that is the next milestone. Call it from Python:
+
+```python
+from cpu_llm.derive_node import derive, format_derivation
+
+receipt = derive("Show n**3 - n is divisible by 6")
+receipt["status"]           # derived, derived_approximate, incomplete, refuted, needs_clarification
+receipt["representation"]   # e.g. "residues": the representation that made the derivation possible
+print(format_derivation(receipt))
+```
+
+- **Sources.** Definitions and identities come from OpenStax first editions (*Algebra and Trigonometry*,
+  *Precalculus* and *Prealgebra*, CC BY 4.0): 155 entries in `src/cpu_llm/data/derive_kb_openstax_1e.json`, each
+  with its section and exact sentence. Two representations that the books do not state (Euler's formulas) are
+  labelled `curated` and are never cited as textbook quotations.
+- **Reframing:**
+  - exponential form for trigonometry;
+  - residues mod n for divisibility (a case split covering every integer);
+  - pairing, telescoping and the geometric formula for sums;
+  - repeated addition and distributivity for the meaning of arithmetic. "Explain 3*2 = 6" gives 3 + 3, citing
+    "Multiplication is a way to represent repeated addition."
+- **Forms:**
+  - `Simplify <expr>`;
+  - `Show <lhs> = <rhs>`;
+  - `Show sum of <term> for k from <a> to <b> = <closed form>`;
+  - `Show <expr> is even`;
+  - `Show <expr> is divisible by <m>`;
+  - `Explain <a>*<b> = <c>`.
+- **Frozen pilot** (49 cases, [report](https://github.com/insightitsGit/cpullm/blob/main/docs/research/derive-node/M4-REPORT.md)):
+  - **0 wrong derivations published**;
+  - 33 derived;
+  - 5 false statements refuted with counterexamples;
+  - 7 correctly not derived or rejected;
+  - 4 true statements left incomplete.
+
+  24 of the derivations exist only through reframing.
+- **Open:** sums of squares; symbolic products in explanations (a(b + c), (a + b)(a − b)); powers as repeated
+  multiplication. [Design](https://github.com/insightitsGit/cpullm/blob/main/docs/derive-node-design.md).
 
 ### Research, invention and comparison
 

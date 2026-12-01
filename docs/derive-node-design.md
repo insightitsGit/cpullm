@@ -1,6 +1,6 @@
 # Derive node: solving by definition and change of perspective
 
-Status: milestones 1–4 are implemented on branch `research/derive-node`. Milestone 4's frozen pilot published 0 wrong derivations (`docs/research/derive-node/M4-REPORT.md`). Milestone 5 (wiring into `ask`) is the next step and needs the owner's approval before it merges to `main`.
+Status: milestones 1–4 are implemented and merged into `main` (2026-12-01). Milestone 4's frozen pilot published 0 wrong derivations (`docs/research/derive-node/M4-REPORT.md`). Milestone 5, wiring `Derive:` into `ask`, is next; until then the node is a Python API (`cpu_llm.derive_node.derive`).
 
 ## 1. Idea
 
