@@ -145,6 +145,17 @@ def main():
             }
     with Appliance(namespace=f"electricity-science-{uuid4().hex[:12]}", state_dir=ROOT / "state") as app:
         app.ingest(documents)
+        if "--verify-two" in sys.argv:
+            for label, (source, outcome, bridge) in {
+                "solar-pumping": ("surplus renewable electricity", "later hydroelectric generation", "pumped storage"),
+                "hydro-constraints": ("net head and water flow", "hydroelectric power", "hydraulic power"),
+            }.items():
+                save(f"verify-two-{label}", app.ask(
+                    "Examine this.",
+                    deepen={"pattern": "chain", "anchors": [source, outcome], "via": [bridge],
+                            "text": f"{source} may increase {outcome} through {bridge}."},
+                ))
+            return
         if "--research-two" in sys.argv:
             for label, subject in {
                 "solar-pumping": "floating photovoltaic DC output, surplus renewable electricity and pumped storage pumping",
