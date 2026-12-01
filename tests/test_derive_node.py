@@ -146,6 +146,12 @@ def test_pairing_is_labelled_mixed_because_the_pair_step_is_curated(kb, rules):
     assert 'pairing (mixed)' in format_derivation(receipt)
 
 
+def test_an_exponential_is_not_proved_by_residues(kb, rules):
+    receipt = derive('Show 7**n - 1 is divisible by 6', kb=kb, rules=rules)
+    assert receipt['status'] == 'incomplete'
+    assert receipt['steps'] == []
+
+
 def test_a_reframe_set_keeps_only_the_named_families(kb, rules):
     problem = 'Show sum of k for k from 1 to n = n*(n+1)/2'
     assert derive(problem, kb=kb, rules=rules, reframe=True)['representation'] == 'pairing'

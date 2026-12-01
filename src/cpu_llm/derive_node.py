@@ -595,12 +595,20 @@ def _fresh_symbol(preferred, used):
 
 
 def _integer_quotient(expr, modulus, symbol):
-    """The quotient of an exact division, when it is a polynomial with integer coefficients."""
+    """The quotient of an exact division, when it is a polynomial with integer coefficients.
+
+    An exponential such as ``7**(6*k)`` is not a polynomial in the case variable. That is incomplete,
+    not a derivation.
+    """
     import sympy as sp
-    quotient, remainder = sp.div(sp.expand(expr), modulus, domain='QQ')
-    if sp.expand(remainder) != 0:
+    from sympy.polys.polyerrors import PolynomialError
+    try:
+        quotient, remainder = sp.div(sp.expand(expr), modulus, domain='QQ')
+        if sp.expand(remainder) != 0:
+            return None
+        polynomial = sp.Poly(sp.together(sp.expand(quotient)), symbol)
+    except (PolynomialError, TypeError, ValueError):
         return None
-    polynomial = sp.Poly(sp.together(sp.expand(quotient)), symbol)
     if any(not coefficient.is_integer for coefficient in polynomial.coeffs()):
         return None
     return sp.expand(quotient)
