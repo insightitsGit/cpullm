@@ -1,0 +1,352 @@
+{
+  "message": "Frontier: salinity gradient, membrane resistance and low-grade heat for electricity generation.",
+  "tenant_id": "electricity_science_0534b27564ad",
+  "status": "shortage",
+  "answer_status": "shortage",
+  "answer": null,
+  "audit_passed": false,
+  "answer_evidence": [
+    {
+      "document_id": "dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001",
+      "quote": "The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.",
+      "start": 158,
+      "end": 310,
+      "chunk_sha256": "c5858e499f1bd4912c16ceb5273b0bc7c2d77a2b0b9f8147546db5c06c420bff",
+      "relation": "increases",
+      "subject": "coordinating generation",
+      "object": "reliability",
+      "hedged": true,
+      "origin": "frontier_lexicon"
+    },
+    {
+      "document_id": "sources-iea-integrating-solar-and-wind-p0001",
+      "quote": "Variability of solar and wind generation increases the need for system flexibility.",
+      "start": 0,
+      "end": 83,
+      "chunk_sha256": "a8d17276a17c82ccdcf7bae23d95ee1fc39f2b8ba4ed2a480ae9b7f63a1ae6dc",
+      "relation": "increases",
+      "subject": "wind generation",
+      "object": "need for system flexibility",
+      "hedged": false,
+      "origin": "frontier_lexicon"
+    }
+  ],
+  "reply": {
+    "text": "Frontier hypotheses for salinity gradient, membrane resistance and low-grade heat for electricity generation. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 4. Passed abductive check: 4; deductive check: 4; pre-thinker validation: 2.\nScreened: 1 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. reliability and need for system flexibility may move together because both depend on coordinating generation.\n[dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001] The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.\n[sources-iea-integrating-solar-and-wind-p0001] Variability of solar and wind generation increases the need for system flexibility.\nFalsification test: Track reliability and need for system flexibility across periods where coordinating generation changes and where it does not. The hypothesis fails if they co-vary just as strongly when coordinating generation is held fixed.\nDeepen check: all links supported (coordinating generation -> reliability: supported, coordinating generation -> need for system flexibility: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.40, novelty 0.65.\n\nOnly 1 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+    "body": "Frontier hypotheses for salinity gradient, membrane resistance and low-grade heat for electricity generation. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 4. Passed abductive check: 4; deductive check: 4; pre-thinker validation: 2.\nScreened: 1 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. reliability and need for system flexibility may move together because both depend on coordinating generation.\n[dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001] The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.\n[sources-iea-integrating-solar-and-wind-p0001] Variability of solar and wind generation increases the need for system flexibility.\nFalsification test: Track reliability and need for system flexibility across periods where coordinating generation changes and where it does not. The hypothesis fails if they co-vary just as strongly when coordinating generation is held fixed.\nDeepen check: all links supported (coordinating generation -> reliability: supported, coordinating generation -> need for system flexibility: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.40, novelty 0.65.\n\nOnly 1 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+  },
+  "needs_clarification": false,
+  "judgment": {
+    "outcome": "shortage",
+    "complete": false
+  },
+  "routing": {
+    "schema": "flag-routing-contract-v1",
+    "executed_nodes": [],
+    "post_stages": [
+      "frontier_snapshot",
+      "frontier_generate",
+      "frontier_abductive",
+      "frontier_deductive",
+      "frontier_pre_thinker",
+      "frontier_rank"
+    ]
+  },
+  "frontier": {
+    "schema": "frontier-v1",
+    "triggered": true,
+    "topic": "salinity gradient, membrane resistance and low-grade heat for electricity generation",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "potentially_nondeterministic": true,
+    "limits": {
+      "max_rounds": 1000,
+      "max_candidates": 200000,
+      "max_edges": 50000,
+      "max_bytes": 67108864,
+      "max_seconds": 60.0,
+      "batch_size": 256,
+      "max_path_edges": 2,
+      "max_results": 50,
+      "min_results": 10
+    },
+    "topic_terms": [
+      "salinity",
+      "gradient",
+      "membrane",
+      "resistance",
+      "low-grade",
+      "heat",
+      "electricity",
+      "generation"
+    ],
+    "focus_terms": [
+      "salinity",
+      "gradient",
+      "membrane",
+      "resistance",
+      "low-grade",
+      "heat",
+      "electricity",
+      "generation"
+    ],
+    "chunk_count": 31,
+    "candidate_search_complete": true,
+    "deepened": 1,
+    "leading_check": {
+      "requested": 1,
+      "checked": 1,
+      "complete": true,
+      "stop_reason": null
+    },
+    "parser": "regex",
+    "bridge_check": "encoder",
+    "encoded_terms": 5,
+    "hub_deferred": 0,
+    "screen": {
+      "applied": true,
+      "shortlist": 15,
+      "dropped_generic": 1,
+      "dropped_ids": [
+        "87d0aee61e09"
+      ],
+      "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+      "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+    },
+    "topic_match": {
+      "focus_terms": [
+        "electricity",
+        "generation",
+        "gradient",
+        "heat",
+        "low-grade",
+        "membrane",
+        "resistance",
+        "salinity"
+      ],
+      "matched_chunks": 23,
+      "on_topic_share": 1.0,
+      "drift_warning": null
+    },
+    "status": "shortage",
+    "hypotheses": [
+      {
+        "id": "c658584432b4",
+        "text": "reliability and need for system flexibility may move together because both depend on coordinating generation.",
+        "pattern": "divergent",
+        "relation": "common_driver",
+        "anchors": [
+          "reliability",
+          "need for system flexibility",
+          "coordinating generation"
+        ],
+        "via": [],
+        "claim_status": "UNVERIFIED_HYPOTHESIS",
+        "promotion": "blocked",
+        "source_ids": [
+          "dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001",
+          "sources-iea-integrating-solar-and-wind-p0001"
+        ],
+        "citations": [
+          {
+            "document_id": "dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001",
+            "quote": "The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.",
+            "start": 158,
+            "end": 310,
+            "chunk_sha256": "c5858e499f1bd4912c16ceb5273b0bc7c2d77a2b0b9f8147546db5c06c420bff",
+            "relation": "increases",
+            "subject": "coordinating generation",
+            "object": "reliability",
+            "hedged": true,
+            "origin": "frontier_lexicon"
+          },
+          {
+            "document_id": "sources-iea-integrating-solar-and-wind-p0001",
+            "quote": "Variability of solar and wind generation increases the need for system flexibility.",
+            "start": 0,
+            "end": 83,
+            "chunk_sha256": "a8d17276a17c82ccdcf7bae23d95ee1fc39f2b8ba4ed2a480ae9b7f63a1ae6dc",
+            "relation": "increases",
+            "subject": "wind generation",
+            "object": "need for system flexibility",
+            "hedged": false,
+            "origin": "frontier_lexicon"
+          }
+        ],
+        "scores": {
+          "source_support": 0.55,
+          "deductive_relevance": 0.4,
+          "novelty": 0.65
+        },
+        "falsification_test": "Track reliability and need for system flexibility across periods where coordinating generation changes and where it does not. The hypothesis fails if they co-vary just as strongly when coordinating generation is held fixed.",
+        "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+        "supporting_paths": 1,
+        "rule_verdict": null,
+        "hub": "coordinating generation",
+        "check": {
+          "verdict": "all_links_supported",
+          "lead_status": "needs_semantic_resolution",
+          "incomplete": false,
+          "direction_check": {
+            "requested": "common_driver",
+            "status": "unspecified",
+            "observed": []
+          },
+          "composition": {
+            "status": "requires_review",
+            "bridges": [
+              {
+                "link": 1,
+                "requested": "coordinating generation",
+                "source_term": "wind generation",
+                "citation": {
+                  "document_id": "sources-iea-integrating-solar-and-wind-p0001",
+                  "quote": "Variability of solar and wind generation increases the need for system flexibility.",
+                  "start": 0,
+                  "end": 83,
+                  "chunk_sha256": "a8d17276a17c82ccdcf7bae23d95ee1fc39f2b8ba4ed2a480ae9b7f63a1ae6dc",
+                  "relation": "increases",
+                  "subject": "wind generation",
+                  "object": "need for system flexibility",
+                  "hedged": false,
+                  "endpoint_match": "similar"
+                },
+                "status": "requires_review",
+                "kind": "meaning",
+                "reason": "Different terms joined by similarity; similarity is not identity."
+              }
+            ],
+            "qualifications": [
+              {
+                "link": 0,
+                "citation": {
+                  "document_id": "dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001",
+                  "quote": "The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.",
+                  "start": 158,
+                  "end": 310,
+                  "chunk_sha256": "c5858e499f1bd4912c16ceb5273b0bc7c2d77a2b0b9f8147546db5c06c420bff",
+                  "relation": "increases",
+                  "subject": "coordinating generation",
+                  "object": "reliability",
+                  "hedged": true,
+                  "endpoint_match": "exact"
+                },
+                "instruction": "Retain this full qualified statement; do not treat it as universal."
+              }
+            ],
+            "source_contexts": [],
+            "scope_differences": [],
+            "context_coverage": "not_recorded",
+            "interaction": {
+              "status": "not_applicable",
+              "reason": "Individual effects do not establish a joint interaction."
+            },
+            "assumptions": [
+              "Source terms denote compatible quantities and settings.",
+              "Composed source relationships are not causal identification."
+            ],
+            "scientific_validity": "not_established"
+          },
+          "plan_readiness": "needs_input",
+          "design": "resolve_first",
+          "novelty_kb": "no_overlap_found_in_snapshot",
+          "links": [
+            {
+              "source": "coordinating generation",
+              "target": "reliability",
+              "status": "supported",
+              "counter": []
+            },
+            {
+              "source": "coordinating generation",
+              "target": "need for system flexibility",
+              "status": "supported",
+              "counter": []
+            }
+          ]
+        }
+      }
+    ],
+    "survivors": 2,
+    "candidates_generated": 4,
+    "candidates_passed": {
+      "abductive": 4,
+      "deductive": 4,
+      "pre_thinker": 2
+    },
+    "candidates_rejected": {
+      "pre_thinker:malformed": 2
+    },
+    "relation_edges": 20,
+    "scoped_edges": 12,
+    "budget_used": {
+      "rounds": 1,
+      "candidates": 4,
+      "edges": 20,
+      "bytes": 9209,
+      "seconds": 0.875
+    },
+    "incomplete": false,
+    "stop_reason": null,
+    "shortage": {
+      "returned": 1,
+      "target_min": 10,
+      "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+    },
+    "snapshot": {
+      "as_of": 1796110345,
+      "chunk_count": 31
+    }
+  },
+  "response_plan": {
+    "schema": "response-plan-v1",
+    "detail": "standard",
+    "explicit": false,
+    "mode": "existing_task",
+    "format": "prose",
+    "output_media": "text/markdown",
+    "sentence_budget": 3,
+    "item_budget": 8,
+    "requested_limits": {},
+    "content_query": "Frontier: salinity gradient, membrane resistance and low-grade heat for electricity generation.",
+    "retrieval_budget": 5,
+    "flags": {
+      "long_response": false,
+      "expand_retrieval": false,
+      "extended_overview": false,
+      "table": false,
+      "bullets": false,
+      "numbered": false,
+      "report": false,
+      "html": false,
+      "markdown": true,
+      "template_requested": false
+    },
+    "reasons": [],
+    "budget_scope": "optional overview/list sentences; required proof is preserved",
+    "word_limit_enforced": false
+  },
+  "evidence_panel": {
+    "schema": "evidence-panel-v1",
+    "sources": [
+      {
+        "document_id": "dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001",
+        "excerpt": "The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.",
+        "role": "answer",
+        "start": 158,
+        "end": 310,
+        "chunk_sha256": "c5858e499f1bd4912c16ceb5273b0bc7c2d77a2b0b9f8147546db5c06c420bff"
+      },
+      {
+        "document_id": "sources-iea-integrating-solar-and-wind-p0001",
+        "excerpt": "Variability of solar and wind generation increases the need for system flexibility.",
+        "role": "answer",
+        "start": 0,
+        "end": 83,
+        "chunk_sha256": "a8d17276a17c82ccdcf7bae23d95ee1fc39f2b8ba4ed2a480ae9b7f63a1ae6dc"
+      }
+    ],
+    "calculations": []
+  }
+}

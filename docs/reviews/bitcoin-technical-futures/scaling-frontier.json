@@ -1,0 +1,286 @@
+{
+  "message": "Frontier: Lightning payment channels, block space, and channel liquidity.",
+  "tenant_id": "bitcoin_futures_40d86df5a4",
+  "status": "shortage",
+  "answer_status": "shortage",
+  "answer": null,
+  "audit_passed": false,
+  "answer_evidence": [
+    {
+      "document_id": "bitcoin-future-segwit-p0001",
+      "quote": "Bitcoin limits total block weight, so transaction construction affects how much block space each payment consumes.",
+      "start": 78,
+      "end": 192,
+      "chunk_sha256": "44cf0d1581709d1e6483482796c47d6b8e00a7ced8272eaa88ce0203e62f0ab1",
+      "relation": "increases",
+      "subject": "payment",
+      "object": "block space",
+      "hedged": false,
+      "origin": "dependency_parse"
+    },
+    {
+      "document_id": "bitcoin-future-lightning-p0001",
+      "quote": "Opening and settling channels can require Bitcoin block space.",
+      "start": 80,
+      "end": 142,
+      "chunk_sha256": "145a0d8239782e513a531310e6c8ccee309bbe21d6839149b98916ab0bfb64e2",
+      "relation": "constrains",
+      "subject": "Bitcoin block space",
+      "object": "Opening channels",
+      "hedged": true,
+      "origin": "dependency_parse"
+    }
+  ],
+  "reply": {
+    "text": "Frontier hypotheses for Lightning payment channels, block space, and channel liquidity. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 1. Passed abductive check: 1; deductive check: 1; pre-thinker validation: 1.\nScreened: 0 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty.\n\nMechanism shortlist (grouped by proposed cause or intervention):\n- payment (representative idea 1; ideas 1)\n  [bitcoin-future-segwit-p0001] Bitcoin limits total block weight, so transaction construction affects how much block space each payment consumes.\n\nFull candidate list:\n\n1. payment may affect Opening channels through block space (read as Bitcoin block space).\n[bitcoin-future-segwit-p0001] Bitcoin limits total block weight, so transaction construction affects how much block space each payment consumes.\n[bitcoin-future-lightning-p0001] Opening and settling channels can require Bitcoin block space.\nFalsification test: Compare settings where payment differs while other inputs are matched. The hypothesis fails if Opening channels does not change with payment, or if fixing block space (read as Bitcoin block space) removes no part of the effect.\nScores: source support 0.55, deductive relevance 0.54, novelty 0.52.\n\nOnly 1 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+    "body": "Frontier hypotheses for Lightning payment channels, block space, and channel liquidity. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 1. Passed abductive check: 1; deductive check: 1; pre-thinker validation: 1.\nScreened: 0 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty.\n\nMechanism shortlist (grouped by proposed cause or intervention):\n- payment (representative idea 1; ideas 1)\n  [bitcoin-future-segwit-p0001] Bitcoin limits total block weight, so transaction construction affects how much block space each payment consumes.\n\nFull candidate list:\n\n1. payment may affect Opening channels through block space (read as Bitcoin block space).\n[bitcoin-future-segwit-p0001] Bitcoin limits total block weight, so transaction construction affects how much block space each payment consumes.\n[bitcoin-future-lightning-p0001] Opening and settling channels can require Bitcoin block space.\nFalsification test: Compare settings where payment differs while other inputs are matched. The hypothesis fails if Opening channels does not change with payment, or if fixing block space (read as Bitcoin block space) removes no part of the effect.\nScores: source support 0.55, deductive relevance 0.54, novelty 0.52.\n\nOnly 1 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+  },
+  "needs_clarification": false,
+  "judgment": {
+    "outcome": "shortage",
+    "complete": false
+  },
+  "routing": {
+    "schema": "flag-routing-contract-v1",
+    "executed_nodes": [],
+    "post_stages": [
+      "frontier_snapshot",
+      "frontier_generate",
+      "frontier_abductive",
+      "frontier_deductive",
+      "frontier_pre_thinker",
+      "frontier_rank"
+    ]
+  },
+  "frontier": {
+    "schema": "frontier-v1",
+    "triggered": true,
+    "topic": "Lightning payment channels, block space, and channel liquidity",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "potentially_nondeterministic": true,
+    "limits": {
+      "max_rounds": 1000,
+      "max_candidates": 200000,
+      "max_edges": 50000,
+      "max_bytes": 67108864,
+      "max_seconds": 60.0,
+      "batch_size": 256,
+      "max_path_edges": 2,
+      "max_results": 50,
+      "min_results": 10
+    },
+    "topic_terms": [
+      "lightning",
+      "payment",
+      "channel",
+      "block",
+      "space",
+      "liquidity"
+    ],
+    "focus_terms": [
+      "lightning",
+      "payment",
+      "channel",
+      "block",
+      "space",
+      "liquidity"
+    ],
+    "chunk_count": 13,
+    "candidate_search_complete": true,
+    "deepened": 0,
+    "leading_check": {
+      "requested": 0,
+      "checked": 0,
+      "complete": true,
+      "stop_reason": null
+    },
+    "parser": "en_core_web_lg",
+    "bridge_check": "encoder",
+    "encoded_terms": 2,
+    "hub_deferred": 0,
+    "screen": {
+      "applied": true,
+      "shortlist": 15,
+      "dropped_generic": 0,
+      "dropped_ids": [],
+      "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+      "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+    },
+    "topic_match": {
+      "focus_terms": [
+        "block",
+        "channel",
+        "lightning",
+        "liquidity",
+        "payment",
+        "space"
+      ],
+      "matched_chunks": 9,
+      "on_topic_share": 1.0,
+      "drift_warning": null
+    },
+    "status": "shortage",
+    "hypotheses": [
+      {
+        "id": "f5a7ae8a1659",
+        "text": "payment may affect Opening channels through block space (read as Bitcoin block space).",
+        "pattern": "chain",
+        "relation": "affects",
+        "anchors": [
+          "payment",
+          "Opening channels"
+        ],
+        "via": [
+          "block space (read as Bitcoin block space)"
+        ],
+        "claim_status": "UNVERIFIED_HYPOTHESIS",
+        "promotion": "blocked",
+        "source_ids": [
+          "bitcoin-future-segwit-p0001",
+          "bitcoin-future-lightning-p0001"
+        ],
+        "citations": [
+          {
+            "document_id": "bitcoin-future-segwit-p0001",
+            "quote": "Bitcoin limits total block weight, so transaction construction affects how much block space each payment consumes.",
+            "start": 78,
+            "end": 192,
+            "chunk_sha256": "44cf0d1581709d1e6483482796c47d6b8e00a7ced8272eaa88ce0203e62f0ab1",
+            "relation": "increases",
+            "subject": "payment",
+            "object": "block space",
+            "hedged": false,
+            "origin": "dependency_parse"
+          },
+          {
+            "document_id": "bitcoin-future-lightning-p0001",
+            "quote": "Opening and settling channels can require Bitcoin block space.",
+            "start": 80,
+            "end": 142,
+            "chunk_sha256": "145a0d8239782e513a531310e6c8ccee309bbe21d6839149b98916ab0bfb64e2",
+            "relation": "constrains",
+            "subject": "Bitcoin block space",
+            "object": "Opening channels",
+            "hedged": true,
+            "origin": "dependency_parse"
+          }
+        ],
+        "scores": {
+          "source_support": 0.55,
+          "deductive_relevance": 0.54,
+          "novelty": 0.522
+        },
+        "falsification_test": "Compare settings where payment differs while other inputs are matched. The hypothesis fails if Opening channels does not change with payment, or if fixing block space (read as Bitcoin block space) removes no part of the effect.",
+        "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+        "supporting_paths": 1,
+        "rule_verdict": null,
+        "hub": "block space"
+      }
+    ],
+    "mechanism_shortlist": [
+      {
+        "label": "payment",
+        "representative_id": "f5a7ae8a1659",
+        "representative_rank": 1,
+        "citation": {
+          "document_id": "bitcoin-future-segwit-p0001",
+          "quote": "Bitcoin limits total block weight, so transaction construction affects how much block space each payment consumes.",
+          "start": 78,
+          "end": 192,
+          "chunk_sha256": "44cf0d1581709d1e6483482796c47d6b8e00a7ced8272eaa88ce0203e62f0ab1",
+          "relation": "increases",
+          "subject": "payment",
+          "object": "block space",
+          "hedged": false,
+          "origin": "dependency_parse"
+        },
+        "candidate_ids": [
+          "f5a7ae8a1659"
+        ],
+        "candidate_ranks": [
+          1
+        ]
+      }
+    ],
+    "survivors": 1,
+    "candidates_generated": 1,
+    "candidates_passed": {
+      "abductive": 1,
+      "deductive": 1,
+      "pre_thinker": 1
+    },
+    "candidates_rejected": {},
+    "relation_edges": 6,
+    "scoped_edges": 5,
+    "budget_used": {
+      "rounds": 1,
+      "candidates": 1,
+      "edges": 6,
+      "bytes": 2954,
+      "seconds": 1.75
+    },
+    "incomplete": false,
+    "stop_reason": null,
+    "shortage": {
+      "returned": 1,
+      "target_min": 10,
+      "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+    },
+    "snapshot": {
+      "as_of": 1796019833,
+      "chunk_count": 13
+    }
+  },
+  "response_plan": {
+    "schema": "response-plan-v1",
+    "detail": "standard",
+    "explicit": false,
+    "mode": "existing_task",
+    "format": "prose",
+    "output_media": "text/markdown",
+    "sentence_budget": 3,
+    "item_budget": 8,
+    "requested_limits": {},
+    "content_query": "Frontier: Lightning payment channels, block space, and channel liquidity.",
+    "retrieval_budget": 5,
+    "flags": {
+      "long_response": false,
+      "expand_retrieval": false,
+      "extended_overview": false,
+      "table": false,
+      "bullets": false,
+      "numbered": false,
+      "report": false,
+      "html": false,
+      "markdown": true,
+      "template_requested": false
+    },
+    "reasons": [],
+    "budget_scope": "optional overview/list sentences; required proof is preserved",
+    "word_limit_enforced": false
+  },
+  "evidence_panel": {
+    "schema": "evidence-panel-v1",
+    "sources": [
+      {
+        "document_id": "bitcoin-future-segwit-p0001",
+        "excerpt": "Bitcoin limits total block weight, so transaction construction affects how much block space each payment consumes.",
+        "role": "answer",
+        "start": 78,
+        "end": 192,
+        "chunk_sha256": "44cf0d1581709d1e6483482796c47d6b8e00a7ced8272eaa88ce0203e62f0ab1"
+      },
+      {
+        "document_id": "bitcoin-future-lightning-p0001",
+        "excerpt": "Opening and settling channels can require Bitcoin block space.",
+        "role": "answer",
+        "start": 80,
+        "end": 142,
+        "chunk_sha256": "145a0d8239782e513a531310e6c8ccee309bbe21d6839149b98916ab0bfb64e2"
+      }
+    ],
+    "calculations": []
+  }
+}

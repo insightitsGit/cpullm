@@ -1,0 +1,32 @@
+{
+  "namespace": "bitcoin_defensive_bee4024d34",
+  "rows": 5,
+  "sources": {
+    "transactions": [
+      "https://developer.bitcoin.org/devguide/transactions.html",
+      [
+        "Bitcoin transaction inputs refer to previous outputs by transaction ID and output index. Outputs contain an amount in satoshis and a spending condition. Unspent outputs form the UTXO set. A wallet balance represents spendable outputs rather than an account field on the ledger.",
+        "Transaction identifiers and output amounts belong to the public ledger. Wallet-side identities, labels and private keys are maintained separately. Applications should avoid including private customer metadata in public transaction data."
+      ]
+    ],
+    "peers": [
+      "https://developer.bitcoin.org/devguide/p2p_network.html",
+      [
+        "Full nodes independently validate blocks and transactions. Peer networking distributes this data, while consensus rules determine validity. A pruned node still validates the chain while retaining less historical block data."
+      ]
+    ],
+    "transport": [
+      "https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki",
+      [
+        "BIP324 defines encrypted Bitcoin peer-to-peer transport. Transport encryption protects message contents against passive observation on a link. It does not remove public ledger data, conceal all connection metadata, or provide authenticated peer identity."
+      ]
+    ],
+    "rpc": [
+      "https://bitcoincore.org/en/doc/",
+      [
+        "Bitcoin Core exposes separate RPC interfaces for node operation and wallet operations. Applications should treat wallet access, credentials, backups and operational logs as sensitive. Use synthetic secrets when checking that redaction and access policies are enforced."
+      ]
+    ]
+  },
+  "content_type": "curated notes and clearly identified defensive guidance"
+}

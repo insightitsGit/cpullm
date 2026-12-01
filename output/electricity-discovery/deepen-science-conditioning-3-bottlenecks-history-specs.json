@@ -1,0 +1,372 @@
+{
+  "message": "Deepen idea 3",
+  "tenant_id": "electricity_science_304ef681a3d8",
+  "status": "deepened",
+  "answer_status": "deepened",
+  "answer": null,
+  "audit_passed": false,
+  "answer_evidence": [
+    {
+      "document_id": "generation-history-la-rance-tidal-deployment-p0002",
+      "quote": "Operating mode determines net generation from a tidal cycle.",
+      "start": 99,
+      "end": 159,
+      "chunk_sha256": "3151878470a801233eda487bb186209b6e5041dec24700ff7f6446ea7a440e69",
+      "relation": "constrains",
+      "subject": "Operating mode",
+      "object": "net generation",
+      "hedged": false,
+      "endpoint_match": "exact"
+    },
+    {
+      "document_id": "dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001",
+      "quote": "The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.",
+      "start": 158,
+      "end": 310,
+      "chunk_sha256": "c5858e499f1bd4912c16ceb5273b0bc7c2d77a2b0b9f8147546db5c06c420bff",
+      "relation": "increases",
+      "subject": "coordinating generation",
+      "object": "reliability",
+      "hedged": true,
+      "endpoint_match": "similar"
+    }
+  ],
+  "reply": {
+    "text": "Deepen: Operating mode may constrain reliability through net generation (read as coordinating generation).\nOverall: all links supported. This remains an unverified hypothesis; the evidence below is what the authorized sources state about each link.\nLead status: needs semantic resolution. The linked sources may use different meanings; resolve them before any experiment is planned.\nEnd-to-end direction: consistent.\nComposition assessment: requires review. Component support does not establish a joint effect or causal validity.\n  Review meaning: coordinating generation versus net generation.\n  Retain qualification [dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001]: The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.\n\nLink Operating mode -> net generation: supported (1 supporting, 0 contrary).\n  + [generation-history-la-rance-tidal-deployment-p0002] Operating mode determines net generation from a tidal cycle.\n\nLink net generation -> reliability: supported (1 supporting, 0 contrary).\n  + [dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001] The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.\n\nTest plan (resolve_first):\n  1. Confirm whether \"coordinating generation\" [dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001] denotes the same quantity as \"net generation\".\n  2. If the meanings differ, restate the hypothesis in the sources' own terms and run Deepen again.\nPlan readiness: needs input; experiment not executed.\n  Required: replicates.\n  Required: acceptance_criterion.\n  Required: Resolve semantic, scope or evidence concerns.\nNovelty: not requested; external review: not requested. Scientific novelty not established.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+    "body": "Deepen: Operating mode may constrain reliability through net generation (read as coordinating generation).\nOverall: all links supported. This remains an unverified hypothesis; the evidence below is what the authorized sources state about each link.\nLead status: needs semantic resolution. The linked sources may use different meanings; resolve them before any experiment is planned.\nEnd-to-end direction: consistent.\nComposition assessment: requires review. Component support does not establish a joint effect or causal validity.\n  Review meaning: coordinating generation versus net generation.\n  Retain qualification [dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001]: The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.\n\nLink Operating mode -> net generation: supported (1 supporting, 0 contrary).\n  + [generation-history-la-rance-tidal-deployment-p0002] Operating mode determines net generation from a tidal cycle.\n\nLink net generation -> reliability: supported (1 supporting, 0 contrary).\n  + [dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001] The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.\n\nTest plan (resolve_first):\n  1. Confirm whether \"coordinating generation\" [dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001] denotes the same quantity as \"net generation\".\n  2. If the meanings differ, restate the hypothesis in the sources' own terms and run Deepen again.\nPlan readiness: needs input; experiment not executed.\n  Required: replicates.\n  Required: acceptance_criterion.\n  Required: Resolve semantic, scope or evidence concerns.\nNovelty: not requested; external review: not requested. Scientific novelty not established.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+  },
+  "needs_clarification": false,
+  "judgment": {
+    "outcome": "deepened",
+    "complete": true
+  },
+  "routing": {
+    "schema": "flag-routing-contract-v1",
+    "executed_nodes": [],
+    "post_stages": [
+      "deepen_snapshot",
+      "deepen_links",
+      "deepen_evidence",
+      "deepen_plan"
+    ]
+  },
+  "deepen": {
+    "schema": "deepen-v1",
+    "triggered": true,
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "potentially_nondeterministic": true,
+    "pattern": "chain",
+    "terms": {
+      "a": "Operating mode",
+      "b": "net generation",
+      "c": "reliability"
+    },
+    "path_nodes": [
+      "Operating mode",
+      "net generation",
+      "reliability"
+    ],
+    "links": [
+      {
+        "source": "Operating mode",
+        "target": "net generation",
+        "expected_relation": "constrains",
+        "status": "supported",
+        "support": [
+          {
+            "document_id": "generation-history-la-rance-tidal-deployment-p0002",
+            "quote": "Operating mode determines net generation from a tidal cycle.",
+            "start": 99,
+            "end": 159,
+            "chunk_sha256": "3151878470a801233eda487bb186209b6e5041dec24700ff7f6446ea7a440e69",
+            "relation": "constrains",
+            "subject": "Operating mode",
+            "object": "net generation",
+            "hedged": false,
+            "endpoint_match": "exact"
+          }
+        ],
+        "counter": [],
+        "co_mentions": [
+          {
+            "document_id": "generation-history-la-rance-tidal-deployment-p0002",
+            "quote": "Operating mode determines net generation from a tidal cycle.",
+            "start": 99,
+            "end": 159,
+            "chunk_sha256": "3151878470a801233eda487bb186209b6e5041dec24700ff7f6446ea7a440e69"
+          }
+        ],
+        "support_count": 1,
+        "counter_count": 0,
+        "negations": [],
+        "observed_relations": [
+          "constrains"
+        ],
+        "exact_observed_relations": [
+          "constrains"
+        ]
+      },
+      {
+        "source": "net generation",
+        "target": "reliability",
+        "expected_relation": "increases",
+        "status": "supported",
+        "support": [
+          {
+            "document_id": "dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001",
+            "quote": "The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.",
+            "start": 158,
+            "end": 310,
+            "chunk_sha256": "c5858e499f1bd4912c16ceb5273b0bc7c2d77a2b0b9f8147546db5c06c420bff",
+            "relation": "increases",
+            "subject": "coordinating generation",
+            "object": "reliability",
+            "hedged": true,
+            "endpoint_match": "similar"
+          }
+        ],
+        "counter": [],
+        "co_mentions": [],
+        "support_count": 1,
+        "counter_count": 0,
+        "negations": [],
+        "observed_relations": [
+          "increases"
+        ],
+        "exact_observed_relations": [
+          "increases"
+        ]
+      }
+    ],
+    "expected_relation": "constrains",
+    "direction_check": {
+      "requested": "constrains",
+      "status": "consistent",
+      "observed": [
+        "constrains"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+    },
+    "verdict": "all_links_supported",
+    "lead_status": "needs_semantic_resolution",
+    "predictions": [],
+    "setups": [],
+    "confounders": [],
+    "composition": {
+      "status": "requires_review",
+      "bridges": [
+        {
+          "link": 1,
+          "requested": "net generation",
+          "source_term": "coordinating generation",
+          "citation": {
+            "document_id": "dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001",
+            "quote": "The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.",
+            "start": 158,
+            "end": 310,
+            "chunk_sha256": "c5858e499f1bd4912c16ceb5273b0bc7c2d77a2b0b9f8147546db5c06c420bff",
+            "relation": "increases",
+            "subject": "coordinating generation",
+            "object": "reliability",
+            "hedged": true,
+            "endpoint_match": "similar"
+          },
+          "status": "requires_review",
+          "kind": "meaning",
+          "reason": "Different terms joined by similarity; similarity is not identity."
+        }
+      ],
+      "qualifications": [
+        {
+          "link": 1,
+          "citation": {
+            "document_id": "dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001",
+            "quote": "The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.",
+            "start": 158,
+            "end": 310,
+            "chunk_sha256": "c5858e499f1bd4912c16ceb5273b0bc7c2d77a2b0b9f8147546db5c06c420bff",
+            "relation": "increases",
+            "subject": "coordinating generation",
+            "object": "reliability",
+            "hedged": true,
+            "endpoint_match": "similar"
+          },
+          "instruction": "Retain this full qualified statement; do not treat it as universal."
+        }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+        "status": "not_applicable",
+        "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+        "Source terms denote compatible quantities and settings.",
+        "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+    },
+    "novelty_review": {
+      "requested": false,
+      "kb_status": "not_requested",
+      "matches": [],
+      "external_status": "not_requested",
+      "external_matches": [],
+      "prior_art_status": "not_checked",
+      "scientific_novelty": "not_established"
+    },
+    "research_actions": [
+      {
+        "id": "bridge_review",
+        "kind": "semantic",
+        "instruction": "Resolve the listed endpoint meanings and source-setting differences."
+      },
+      {
+        "id": "qualification_review",
+        "kind": "scope",
+        "instruction": "Restrict the proposal to the cited conditions and quantifiers."
+      },
+      {
+        "id": "ed73fcf363a41e96",
+        "kind": "protocol",
+        "requirement": "replicates",
+        "instruction": "Supply replicates."
+      },
+      {
+        "id": "152d768f932c8895",
+        "kind": "protocol",
+        "requirement": "acceptance_criterion",
+        "instruction": "Supply acceptance_criterion."
+      },
+      {
+        "id": "575285a148363b8f",
+        "kind": "composition",
+        "requirement": "Resolve semantic, scope or evidence concerns.",
+        "instruction": "Supply Resolve semantic, scope or evidence concerns."
+      },
+      {
+        "id": "novelty_review",
+        "kind": "novelty",
+        "instruction": "Compare this exact proposal with current literature; inspect overlap candidates and document coverage."
+      },
+      {
+        "id": "execute_reviewed_plan",
+        "kind": "execution",
+        "instruction": "After resolving requirements, execute the reviewed protocol and supply measurements; this node has not run an experiment."
+      }
+    ],
+    "test_plan": {
+      "design": "resolve_first",
+      "blocked_design": "mediation",
+      "manipulate": [],
+      "measure": [],
+      "mediator": null,
+      "controls": [],
+      "steps": [
+        "Confirm whether \"coordinating generation\" [dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001] denotes the same quantity as \"net generation\".",
+        "If the meanings differ, restate the hypothesis in the sources' own terms and run Deepen again."
+      ],
+      "fails_if": null,
+      "reason": "meaning differences between linked sources",
+      "variables": [],
+      "protocol": {},
+      "missing_requirements": [
+        {
+          "kind": "protocol",
+          "requirement": "replicates"
+        },
+        {
+          "kind": "protocol",
+          "requirement": "acceptance_criterion"
+        },
+        {
+          "kind": "composition",
+          "requirement": "Resolve semantic, scope or evidence concerns."
+        }
+      ],
+      "readiness": "needs_input",
+      "executed": false,
+      "control_policy": "Candidate controls require causal review; do not adjust automatically.",
+      "statistical_validity": "not_established",
+      "suggested_procedures": {}
+    },
+    "relation_edges": 54,
+    "bridge_check": "encoder",
+    "encoded_terms": 38,
+    "graph_reused": false,
+    "incomplete": false,
+    "stop_reason": null,
+    "budget_used": {
+      "rounds": 0,
+      "candidates": 0,
+      "edges": 54,
+      "bytes": 20468,
+      "seconds": 0.703
+    },
+    "snapshot": {
+      "as_of": 1796111922,
+      "chunk_count": 94,
+      "fingerprint": "baf18c4201e4f0e3fc5f9bd6de537ce52338bd6f9fd4bdd967e15999466f3ebe"
+    },
+    "progress": {
+      "status": "initial_review",
+      "focus": null,
+      "new_source_evidence": null,
+      "requirements_resolved": false,
+      "reviewed_action_count": 0
+    }
+  },
+  "response_plan": {
+    "schema": "response-plan-v1",
+    "detail": "standard",
+    "explicit": false,
+    "mode": "existing_task",
+    "format": "prose",
+    "output_media": "text/markdown",
+    "sentence_budget": 3,
+    "item_budget": 8,
+    "requested_limits": {},
+    "content_query": "Deepen idea 3",
+    "retrieval_budget": 5,
+    "flags": {
+      "long_response": false,
+      "expand_retrieval": false,
+      "extended_overview": false,
+      "table": false,
+      "bullets": false,
+      "numbered": false,
+      "report": false,
+      "html": false,
+      "markdown": true,
+      "template_requested": false
+    },
+    "reasons": [],
+    "budget_scope": "optional overview/list sentences; required proof is preserved",
+    "word_limit_enforced": false
+  },
+  "evidence_panel": {
+    "schema": "evidence-panel-v1",
+    "sources": [
+      {
+        "document_id": "generation-history-la-rance-tidal-deployment-p0002",
+        "excerpt": "Operating mode determines net generation from a tidal cycle.",
+        "role": "answer",
+        "start": 99,
+        "end": 159,
+        "chunk_sha256": "3151878470a801233eda487bb186209b6e5041dec24700ff7f6446ea7a440e69"
+      },
+      {
+        "document_id": "dispatch-studies-alpine-floating-solar-and-pumped-hydropower-simulation-p0001",
+        "excerpt": "The analysis found that coordinating generation can improve reliability in the modeled facility while providing opportunities to change summer releases.",
+        "role": "answer",
+        "start": 158,
+        "end": 310,
+        "chunk_sha256": "c5858e499f1bd4912c16ceb5273b0bc7c2d77a2b0b9f8147546db5c06c420bff"
+      }
+    ],
+    "calculations": []
+  }
+}

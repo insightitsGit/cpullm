@@ -1,0 +1,712 @@
+{
+  "message": "Frontier: What combination of fast storage and water storage could reduce shortfall hours when wind or floating solar output drops and pumping or hydro response is constrained?",
+  "tenant_id": "electricity_science_792b69833574",
+  "status": "shortage",
+  "answer_status": "shortage",
+  "answer": null,
+  "audit_passed": false,
+  "answer_evidence": [
+    {
+      "document_id": "sources-federal-reservoir-floating-pv-assessment-p0001",
+      "quote": "Floating photovoltaic systems produce electricity on reservoir surfaces.",
+      "start": 0,
+      "end": 72,
+      "chunk_sha256": "088eacf904f5f43702e7ae84f824fde981e66e03cba47e0098f9f9b06e75d267",
+      "relation": "causes",
+      "subject": "Floating photovoltaic systems",
+      "object": "electricity",
+      "hedged": false,
+      "origin": "frontier_lexicon"
+    },
+    {
+      "document_id": "hybrid-systems-alqueva-pumping-and-battery-design-p0001",
+      "quote": "Surplus renewable electricity can drive pumping to move water upstream.",
+      "start": 0,
+      "end": 71,
+      "chunk_sha256": "065a91d4ef7e2405892130fa42a1396d8b127b4a99ea87c5721783f3961b483a",
+      "relation": "increases",
+      "subject": "Surplus renewable electricity",
+      "object": "pumping",
+      "hedged": true,
+      "origin": "frontier_lexicon"
+    },
+    {
+      "document_id": "hybrid-systems-shared-inverter-solar-storage-curtailment-simulation-p0001",
+      "quote": "The inverter rating constrains combined AC output.",
+      "start": 102,
+      "end": 152,
+      "chunk_sha256": "381ad3b57cfe36217f577ce813cd9df0d7fee88c96ee0dfaf7ac3fcff9f14c43",
+      "relation": "constrains",
+      "subject": "inverter rating",
+      "object": "combined AC output",
+      "hedged": false,
+      "origin": "frontier_lexicon"
+    },
+    {
+      "document_id": "chemistry-sulfate-and-anion-exchange-membranes-p0001",
+      "quote": "Membrane resistance reduces power output under load.",
+      "start": 119,
+      "end": 171,
+      "chunk_sha256": "c63bc386449f26fde229ed11beceb30cd3776ece9e31fa27b74d56790c493ddd",
+      "relation": "decreases",
+      "subject": "Membrane resistance",
+      "object": "power output",
+      "hedged": false,
+      "origin": "frontier_lexicon"
+    },
+    {
+      "document_id": "generation-history-natural-water-reverse-electrodialysis-scale-up-p0002",
+      "quote": "Net power depends on hydraulic pumping power as well as gross stack power.",
+      "start": 0,
+      "end": 74,
+      "chunk_sha256": "a812b3af74846fd60cc8bec27e82a4c2b6ef5a5834185dff36c828c826d4268f",
+      "relation": "constrains",
+      "subject": "hydraulic pumping power",
+      "object": "Net power",
+      "hedged": false,
+      "origin": "frontier_lexicon"
+    },
+    {
+      "document_id": "generation-specifications-hydro-runner-and-alternator-p0001",
+      "quote": "Hydraulic power scales with water density, gravity, flow and net head.",
+      "start": 0,
+      "end": 70,
+      "chunk_sha256": "57beceb16acc42f4c3d0d704068761473752d074c354b6ca31cc6dee9b2eea89",
+      "relation": "increases",
+      "subject": "water density",
+      "object": "Hydraulic power",
+      "hedged": false,
+      "origin": "frontier_lexicon"
+    }
+  ],
+  "reply": {
+    "text": "Frontier hypotheses for What combination of fast storage and water storage could reduce shortfall hours when wind or floating solar output drops and pumping or hydro response is constrained. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 8. Passed abductive check: 8; deductive check: 8; pre-thinker validation: 4.\nScreened: 1 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. Floating photovoltaic systems may increase pumping through electricity (read as Surplus renewable electricity).\n[sources-federal-reservoir-floating-pv-assessment-p0001] Floating photovoltaic systems produce electricity on reservoir surfaces.\n[hybrid-systems-alqueva-pumping-and-battery-design-p0001] Surplus renewable electricity can drive pumping to move water upstream.\nFalsification test: Compare settings where Floating photovoltaic systems differs while other inputs are matched. The hypothesis fails if pumping does not rise with Floating photovoltaic systems, or if fixing electricity (read as Surplus renewable electricity) removes no part of the effect.\nDeepen check: all links supported (Floating photovoltaic systems -> electricity: supported, electricity -> pumping: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.48, novelty 0.65.\n\n2. inverter rating and Membrane resistance may jointly constrain combined AC output, so relieving one may shift the bottleneck to the other.\n[hybrid-systems-shared-inverter-solar-storage-curtailment-simulation-p0001] The inverter rating constrains combined AC output.\n[chemistry-sulfate-and-anion-exchange-membranes-p0001] Membrane resistance reduces power output under load.\nFalsification test: Relieve inverter rating alone while measuring combined AC output. The hypothesis fails if combined AC output keeps improving without Membrane resistance becoming the binding limit, or if relieving Membrane resistance alone has no effect.\nDeepen check: all links supported (inverter rating -> combined AC output: supported, Membrane resistance -> combined AC output: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.45, novelty 0.62.\n\n3. hydraulic pumping power and water density may interact in their effect on Net power.\n[generation-history-natural-water-reverse-electrodialysis-scale-up-p0002] Net power depends on hydraulic pumping power as well as gross stack power.\n[generation-specifications-hydro-runner-and-alternator-p0001] Hydraulic power scales with water density, gravity, flow and net head.\nFalsification test: Vary hydraulic pumping power and water density separately and together. The hypothesis fails if the joint change in Net power equals the sum of the separate changes.\nDeepen check: all links supported (hydraulic pumping power -> Net power: supported, water density -> Net power: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.36, novelty 0.54.\n\nOnly 3 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+    "body": "Frontier hypotheses for What combination of fast storage and water storage could reduce shortfall hours when wind or floating solar output drops and pumping or hydro response is constrained. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 8. Passed abductive check: 8; deductive check: 8; pre-thinker validation: 4.\nScreened: 1 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. Floating photovoltaic systems may increase pumping through electricity (read as Surplus renewable electricity).\n[sources-federal-reservoir-floating-pv-assessment-p0001] Floating photovoltaic systems produce electricity on reservoir surfaces.\n[hybrid-systems-alqueva-pumping-and-battery-design-p0001] Surplus renewable electricity can drive pumping to move water upstream.\nFalsification test: Compare settings where Floating photovoltaic systems differs while other inputs are matched. The hypothesis fails if pumping does not rise with Floating photovoltaic systems, or if fixing electricity (read as Surplus renewable electricity) removes no part of the effect.\nDeepen check: all links supported (Floating photovoltaic systems -> electricity: supported, electricity -> pumping: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.48, novelty 0.65.\n\n2. inverter rating and Membrane resistance may jointly constrain combined AC output, so relieving one may shift the bottleneck to the other.\n[hybrid-systems-shared-inverter-solar-storage-curtailment-simulation-p0001] The inverter rating constrains combined AC output.\n[chemistry-sulfate-and-anion-exchange-membranes-p0001] Membrane resistance reduces power output under load.\nFalsification test: Relieve inverter rating alone while measuring combined AC output. The hypothesis fails if combined AC output keeps improving without Membrane resistance becoming the binding limit, or if relieving Membrane resistance alone has no effect.\nDeepen check: all links supported (inverter rating -> combined AC output: supported, Membrane resistance -> combined AC output: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.45, novelty 0.62.\n\n3. hydraulic pumping power and water density may interact in their effect on Net power.\n[generation-history-natural-water-reverse-electrodialysis-scale-up-p0002] Net power depends on hydraulic pumping power as well as gross stack power.\n[generation-specifications-hydro-runner-and-alternator-p0001] Hydraulic power scales with water density, gravity, flow and net head.\nFalsification test: Vary hydraulic pumping power and water density separately and together. The hypothesis fails if the joint change in Net power equals the sum of the separate changes.\nDeepen check: all links supported (hydraulic pumping power -> Net power: supported, water density -> Net power: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.36, novelty 0.54.\n\nOnly 3 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+  },
+  "needs_clarification": false,
+  "judgment": {
+    "outcome": "shortage",
+    "complete": false
+  },
+  "routing": {
+    "schema": "flag-routing-contract-v1",
+    "executed_nodes": [],
+    "post_stages": [
+      "frontier_snapshot",
+      "frontier_generate",
+      "frontier_abductive",
+      "frontier_deductive",
+      "frontier_pre_thinker",
+      "frontier_rank"
+    ]
+  },
+  "frontier": {
+    "schema": "frontier-v1",
+    "triggered": true,
+    "topic": "What combination of fast storage and water storage could reduce shortfall hours when wind or floating solar output drops and pumping or hydro response is constrained",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "potentially_nondeterministic": true,
+    "limits": {
+      "max_rounds": 1000,
+      "max_candidates": 200000,
+      "max_edges": 50000,
+      "max_bytes": 67108864,
+      "max_seconds": 60.0,
+      "batch_size": 256,
+      "max_path_edges": 2,
+      "max_results": 50,
+      "min_results": 10
+    },
+    "topic_terms": [
+      "combination",
+      "fast",
+      "storage",
+      "water",
+      "could",
+      "reduce",
+      "shortfall",
+      "hour",
+      "wind",
+      "floating",
+      "solar",
+      "output",
+      "drop",
+      "pumping",
+      "hydro",
+      "response",
+      "constrained"
+    ],
+    "focus_terms": [
+      "fast",
+      "storage",
+      "water",
+      "reduce",
+      "hour",
+      "wind",
+      "floating",
+      "solar",
+      "output",
+      "drop",
+      "pumping",
+      "hydro",
+      "response"
+    ],
+    "chunk_count": 113,
+    "candidate_search_complete": true,
+    "deepened": 3,
+    "leading_check": {
+      "requested": 3,
+      "checked": 3,
+      "complete": true,
+      "stop_reason": null
+    },
+    "parser": "regex",
+    "bridge_check": "encoder",
+    "encoded_terms": 7,
+    "hub_deferred": 0,
+    "screen": {
+      "applied": true,
+      "shortlist": 15,
+      "dropped_generic": 1,
+      "dropped_ids": [
+        "6ebb58b8dc9f"
+      ],
+      "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+      "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+    },
+    "topic_match": {
+      "focus_terms": [
+        "drop",
+        "fast",
+        "floating",
+        "hour",
+        "hydro",
+        "output",
+        "pumping",
+        "reduce",
+        "response",
+        "solar",
+        "storage",
+        "water",
+        "wind"
+      ],
+      "matched_chunks": 59,
+      "on_topic_share": 1.0,
+      "drift_warning": null
+    },
+    "status": "shortage",
+    "hypotheses": [
+      {
+        "id": "c42efec95a35",
+        "text": "Floating photovoltaic systems may increase pumping through electricity (read as Surplus renewable electricity).",
+        "pattern": "chain",
+        "relation": "increases",
+        "anchors": [
+          "Floating photovoltaic systems",
+          "pumping"
+        ],
+        "via": [
+          "electricity (read as Surplus renewable electricity)"
+        ],
+        "claim_status": "UNVERIFIED_HYPOTHESIS",
+        "promotion": "blocked",
+        "source_ids": [
+          "sources-federal-reservoir-floating-pv-assessment-p0001",
+          "hybrid-systems-alqueva-pumping-and-battery-design-p0001"
+        ],
+        "citations": [
+          {
+            "document_id": "sources-federal-reservoir-floating-pv-assessment-p0001",
+            "quote": "Floating photovoltaic systems produce electricity on reservoir surfaces.",
+            "start": 0,
+            "end": 72,
+            "chunk_sha256": "088eacf904f5f43702e7ae84f824fde981e66e03cba47e0098f9f9b06e75d267",
+            "relation": "causes",
+            "subject": "Floating photovoltaic systems",
+            "object": "electricity",
+            "hedged": false,
+            "origin": "frontier_lexicon"
+          },
+          {
+            "document_id": "hybrid-systems-alqueva-pumping-and-battery-design-p0001",
+            "quote": "Surplus renewable electricity can drive pumping to move water upstream.",
+            "start": 0,
+            "end": 71,
+            "chunk_sha256": "065a91d4ef7e2405892130fa42a1396d8b127b4a99ea87c5721783f3961b483a",
+            "relation": "increases",
+            "subject": "Surplus renewable electricity",
+            "object": "pumping",
+            "hedged": true,
+            "origin": "frontier_lexicon"
+          }
+        ],
+        "scores": {
+          "source_support": 0.55,
+          "deductive_relevance": 0.482,
+          "novelty": 0.65
+        },
+        "falsification_test": "Compare settings where Floating photovoltaic systems differs while other inputs are matched. The hypothesis fails if pumping does not rise with Floating photovoltaic systems, or if fixing electricity (read as Surplus renewable electricity) removes no part of the effect.",
+        "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+        "supporting_paths": 1,
+        "rule_verdict": null,
+        "hub": "electricity",
+        "check": {
+          "verdict": "all_links_supported",
+          "lead_status": "needs_review",
+          "incomplete": false,
+          "direction_check": {
+            "requested": "increases",
+            "status": "consistent",
+            "observed": [
+              "increases"
+            ],
+            "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+          },
+          "composition": {
+            "status": "requires_review",
+            "bridges": [
+              {
+                "link": 1,
+                "requested": "electricity",
+                "source_term": "Surplus renewable electricity",
+                "citation": {
+                  "document_id": "hybrid-systems-alqueva-pumping-and-battery-design-p0001",
+                  "quote": "Surplus renewable electricity can drive pumping to move water upstream.",
+                  "start": 0,
+                  "end": 71,
+                  "chunk_sha256": "065a91d4ef7e2405892130fa42a1396d8b127b4a99ea87c5721783f3961b483a",
+                  "relation": "increases",
+                  "subject": "Surplus renewable electricity",
+                  "object": "pumping",
+                  "hedged": true,
+                  "endpoint_match": "contained"
+                },
+                "status": "requires_review",
+                "kind": "modifier",
+                "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+              }
+            ],
+            "qualifications": [
+              {
+                "link": 1,
+                "citation": {
+                  "document_id": "hybrid-systems-alqueva-pumping-and-battery-design-p0001",
+                  "quote": "Surplus renewable electricity can drive pumping to move water upstream.",
+                  "start": 0,
+                  "end": 71,
+                  "chunk_sha256": "065a91d4ef7e2405892130fa42a1396d8b127b4a99ea87c5721783f3961b483a",
+                  "relation": "increases",
+                  "subject": "Surplus renewable electricity",
+                  "object": "pumping",
+                  "hedged": true,
+                  "endpoint_match": "contained"
+                },
+                "instruction": "Retain this full qualified statement; do not treat it as universal."
+              }
+            ],
+            "source_contexts": [],
+            "scope_differences": [],
+            "context_coverage": "not_recorded",
+            "interaction": {
+              "status": "not_applicable",
+              "reason": "Individual effects do not establish a joint interaction."
+            },
+            "assumptions": [
+              "Source terms denote compatible quantities and settings.",
+              "Composed source relationships are not causal identification."
+            ],
+            "scientific_validity": "not_established"
+          },
+          "plan_readiness": "needs_input",
+          "design": "mediation",
+          "novelty_kb": "no_overlap_found_in_snapshot",
+          "links": [
+            {
+              "source": "Floating photovoltaic systems",
+              "target": "electricity",
+              "status": "supported",
+              "counter": []
+            },
+            {
+              "source": "electricity",
+              "target": "pumping",
+              "status": "supported",
+              "counter": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "09664c6dcd27",
+        "text": "inverter rating and Membrane resistance may jointly constrain combined AC output, so relieving one may shift the bottleneck to the other.",
+        "pattern": "convergent",
+        "relation": "co_constrain",
+        "anchors": [
+          "inverter rating",
+          "Membrane resistance",
+          "combined AC output"
+        ],
+        "via": [],
+        "claim_status": "UNVERIFIED_HYPOTHESIS",
+        "promotion": "blocked",
+        "source_ids": [
+          "hybrid-systems-shared-inverter-solar-storage-curtailment-simulation-p0001",
+          "chemistry-sulfate-and-anion-exchange-membranes-p0001"
+        ],
+        "citations": [
+          {
+            "document_id": "hybrid-systems-shared-inverter-solar-storage-curtailment-simulation-p0001",
+            "quote": "The inverter rating constrains combined AC output.",
+            "start": 102,
+            "end": 152,
+            "chunk_sha256": "381ad3b57cfe36217f577ce813cd9df0d7fee88c96ee0dfaf7ac3fcff9f14c43",
+            "relation": "constrains",
+            "subject": "inverter rating",
+            "object": "combined AC output",
+            "hedged": false,
+            "origin": "frontier_lexicon"
+          },
+          {
+            "document_id": "chemistry-sulfate-and-anion-exchange-membranes-p0001",
+            "quote": "Membrane resistance reduces power output under load.",
+            "start": 119,
+            "end": 171,
+            "chunk_sha256": "c63bc386449f26fde229ed11beceb30cd3776ece9e31fa27b74d56790c493ddd",
+            "relation": "decreases",
+            "subject": "Membrane resistance",
+            "object": "power output",
+            "hedged": false,
+            "origin": "frontier_lexicon"
+          }
+        ],
+        "scores": {
+          "source_support": 0.8,
+          "deductive_relevance": 0.449,
+          "novelty": 0.619
+        },
+        "falsification_test": "Relieve inverter rating alone while measuring combined AC output. The hypothesis fails if combined AC output keeps improving without Membrane resistance becoming the binding limit, or if relieving Membrane resistance alone has no effect.",
+        "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+        "supporting_paths": 1,
+        "rule_verdict": null,
+        "hub": "combined ac output",
+        "check": {
+          "verdict": "all_links_supported",
+          "lead_status": "needs_semantic_resolution",
+          "incomplete": false,
+          "direction_check": {
+            "requested": "co_constrain",
+            "status": "unspecified",
+            "observed": []
+          },
+          "composition": {
+            "status": "requires_review",
+            "bridges": [
+              {
+                "link": 1,
+                "requested": "combined AC output",
+                "source_term": "power output",
+                "citation": {
+                  "document_id": "chemistry-sulfate-and-anion-exchange-membranes-p0001",
+                  "quote": "Membrane resistance reduces power output under load.",
+                  "start": 119,
+                  "end": 171,
+                  "chunk_sha256": "c63bc386449f26fde229ed11beceb30cd3776ece9e31fa27b74d56790c493ddd",
+                  "relation": "decreases",
+                  "subject": "Membrane resistance",
+                  "object": "power output",
+                  "hedged": false,
+                  "endpoint_match": "similar"
+                },
+                "status": "requires_review",
+                "kind": "meaning",
+                "reason": "Different terms joined by similarity; similarity is not identity."
+              }
+            ],
+            "qualifications": [
+              {
+                "link": 1,
+                "citation": {
+                  "document_id": "chemistry-sulfate-and-anion-exchange-membranes-p0001",
+                  "quote": "Membrane resistance reduces power output under load.",
+                  "start": 119,
+                  "end": 171,
+                  "chunk_sha256": "c63bc386449f26fde229ed11beceb30cd3776ece9e31fa27b74d56790c493ddd",
+                  "relation": "decreases",
+                  "subject": "Membrane resistance",
+                  "object": "power output",
+                  "hedged": false,
+                  "endpoint_match": "similar"
+                },
+                "instruction": "Retain this full qualified statement; do not treat it as universal."
+              }
+            ],
+            "source_contexts": [],
+            "scope_differences": [],
+            "context_coverage": "not_recorded",
+            "interaction": {
+              "status": "untested",
+              "reason": "Individual effects do not establish a joint interaction."
+            },
+            "assumptions": [
+              "Source terms denote compatible quantities and settings.",
+              "Composed source relationships are not causal identification."
+            ],
+            "scientific_validity": "not_established"
+          },
+          "plan_readiness": "needs_input",
+          "design": "resolve_first",
+          "novelty_kb": "no_overlap_found_in_snapshot",
+          "links": [
+            {
+              "source": "inverter rating",
+              "target": "combined AC output",
+              "status": "supported",
+              "counter": []
+            },
+            {
+              "source": "Membrane resistance",
+              "target": "combined AC output",
+              "status": "supported",
+              "counter": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "acb8cd01d870",
+        "text": "hydraulic pumping power and water density may interact in their effect on Net power.",
+        "pattern": "convergent",
+        "relation": "jointly_affect",
+        "anchors": [
+          "hydraulic pumping power",
+          "water density",
+          "Net power"
+        ],
+        "via": [],
+        "claim_status": "UNVERIFIED_HYPOTHESIS",
+        "promotion": "blocked",
+        "source_ids": [
+          "generation-history-natural-water-reverse-electrodialysis-scale-up-p0002",
+          "generation-specifications-hydro-runner-and-alternator-p0001"
+        ],
+        "citations": [
+          {
+            "document_id": "generation-history-natural-water-reverse-electrodialysis-scale-up-p0002",
+            "quote": "Net power depends on hydraulic pumping power as well as gross stack power.",
+            "start": 0,
+            "end": 74,
+            "chunk_sha256": "a812b3af74846fd60cc8bec27e82a4c2b6ef5a5834185dff36c828c826d4268f",
+            "relation": "constrains",
+            "subject": "hydraulic pumping power",
+            "object": "Net power",
+            "hedged": false,
+            "origin": "frontier_lexicon"
+          },
+          {
+            "document_id": "generation-specifications-hydro-runner-and-alternator-p0001",
+            "quote": "Hydraulic power scales with water density, gravity, flow and net head.",
+            "start": 0,
+            "end": 70,
+            "chunk_sha256": "57beceb16acc42f4c3d0d704068761473752d074c354b6ca31cc6dee9b2eea89",
+            "relation": "increases",
+            "subject": "water density",
+            "object": "Hydraulic power",
+            "hedged": false,
+            "origin": "frontier_lexicon"
+          }
+        ],
+        "scores": {
+          "source_support": 0.8,
+          "deductive_relevance": 0.36,
+          "novelty": 0.538
+        },
+        "falsification_test": "Vary hydraulic pumping power and water density separately and together. The hypothesis fails if the joint change in Net power equals the sum of the separate changes.",
+        "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+        "supporting_paths": 1,
+        "rule_verdict": null,
+        "hub": "net power",
+        "check": {
+          "verdict": "all_links_supported",
+          "lead_status": "needs_semantic_resolution",
+          "incomplete": false,
+          "direction_check": {
+            "requested": "jointly_affect",
+            "status": "unspecified",
+            "observed": []
+          },
+          "composition": {
+            "status": "requires_review",
+            "bridges": [
+              {
+                "link": 1,
+                "requested": "Net power",
+                "source_term": "Hydraulic power",
+                "citation": {
+                  "document_id": "generation-specifications-hydro-runner-and-alternator-p0001",
+                  "quote": "Hydraulic power scales with water density, gravity, flow and net head.",
+                  "start": 0,
+                  "end": 70,
+                  "chunk_sha256": "57beceb16acc42f4c3d0d704068761473752d074c354b6ca31cc6dee9b2eea89",
+                  "relation": "increases",
+                  "subject": "water density",
+                  "object": "Hydraulic power",
+                  "hedged": false,
+                  "endpoint_match": "similar"
+                },
+                "status": "requires_review",
+                "kind": "meaning",
+                "reason": "Different terms joined by similarity; similarity is not identity."
+              }
+            ],
+            "qualifications": [],
+            "source_contexts": [],
+            "scope_differences": [],
+            "context_coverage": "not_recorded",
+            "interaction": {
+              "status": "untested",
+              "reason": "Individual effects do not establish a joint interaction."
+            },
+            "assumptions": [
+              "Source terms denote compatible quantities and settings.",
+              "Composed source relationships are not causal identification."
+            ],
+            "scientific_validity": "not_established"
+          },
+          "plan_readiness": "needs_input",
+          "design": "resolve_first",
+          "novelty_kb": "no_overlap_found_in_snapshot",
+          "links": [
+            {
+              "source": "hydraulic pumping power",
+              "target": "Net power",
+              "status": "supported",
+              "counter": []
+            },
+            {
+              "source": "water density",
+              "target": "Net power",
+              "status": "supported",
+              "counter": []
+            }
+          ]
+        }
+      }
+    ],
+    "survivors": 4,
+    "candidates_generated": 8,
+    "candidates_passed": {
+      "abductive": 8,
+      "deductive": 8,
+      "pre_thinker": 4
+    },
+    "candidates_rejected": {
+      "pre_thinker:artefact": 1,
+      "pre_thinker:circular": 2,
+      "pre_thinker:restates_source": 1
+    },
+    "relation_edges": 61,
+    "scoped_edges": 24,
+    "budget_used": {
+      "rounds": 1,
+      "candidates": 8,
+      "edges": 61,
+      "bytes": 25717,
+      "seconds": 0.781
+    },
+    "incomplete": false,
+    "stop_reason": null,
+    "shortage": {
+      "returned": 3,
+      "target_min": 10,
+      "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+    },
+    "snapshot": {
+      "as_of": 1796112466,
+      "chunk_count": 113
+    }
+  },
+  "response_plan": {
+    "schema": "response-plan-v1",
+    "detail": "standard",
+    "explicit": false,
+    "mode": "existing_task",
+    "format": "prose",
+    "output_media": "text/markdown",
+    "sentence_budget": 3,
+    "item_budget": 8,
+    "requested_limits": {},
+    "content_query": "Frontier: What combination of fast storage and water storage could reduce shortfall hours when wind or floating solar output drops and pumping or hydro response is constrained?",
+    "retrieval_budget": 5,
+    "flags": {
+      "long_response": false,
+      "expand_retrieval": false,
+      "extended_overview": false,
+      "table": false,
+      "bullets": false,
+      "numbered": false,
+      "report": false,
+      "html": false,
+      "markdown": true,
+      "template_requested": false
+    },
+    "reasons": [],
+    "budget_scope": "optional overview/list sentences; required proof is preserved",
+    "word_limit_enforced": false
+  },
+  "evidence_panel": {
+    "schema": "evidence-panel-v1",
+    "sources": [
+      {
+        "document_id": "sources-federal-reservoir-floating-pv-assessment-p0001",
+        "excerpt": "Floating photovoltaic systems produce electricity on reservoir surfaces.",
+        "role": "answer",
+        "start": 0,
+        "end": 72,
+        "chunk_sha256": "088eacf904f5f43702e7ae84f824fde981e66e03cba47e0098f9f9b06e75d267"
+      },
+      {
+        "document_id": "hybrid-systems-alqueva-pumping-and-battery-design-p0001",
+        "excerpt": "Surplus renewable electricity can drive pumping to move water upstream.",
+        "role": "answer",
+        "start": 0,
+        "end": 71,
+        "chunk_sha256": "065a91d4ef7e2405892130fa42a1396d8b127b4a99ea87c5721783f3961b483a"
+      },
+      {
+        "document_id": "hybrid-systems-shared-inverter-solar-storage-curtailment-simulation-p0001",
+        "excerpt": "The inverter rating constrains combined AC output.",
+        "role": "answer",
+        "start": 102,
+        "end": 152,
+        "chunk_sha256": "381ad3b57cfe36217f577ce813cd9df0d7fee88c96ee0dfaf7ac3fcff9f14c43"
+      },
+      {
+        "document_id": "chemistry-sulfate-and-anion-exchange-membranes-p0001",
+        "excerpt": "Membrane resistance reduces power output under load.",
+        "role": "answer",
+        "start": 119,
+        "end": 171,
+        "chunk_sha256": "c63bc386449f26fde229ed11beceb30cd3776ece9e31fa27b74d56790c493ddd"
+      },
+      {
+        "document_id": "generation-history-natural-water-reverse-electrodialysis-scale-up-p0002",
+        "excerpt": "Net power depends on hydraulic pumping power as well as gross stack power.",
+        "role": "answer",
+        "start": 0,
+        "end": 74,
+        "chunk_sha256": "a812b3af74846fd60cc8bec27e82a4c2b6ef5a5834185dff36c828c826d4268f"
+      },
+      {
+        "document_id": "generation-specifications-hydro-runner-and-alternator-p0001",
+        "excerpt": "Hydraulic power scales with water density, gravity, flow and net head.",
+        "role": "answer",
+        "start": 0,
+        "end": 70,
+        "chunk_sha256": "57beceb16acc42f4c3d0d704068761473752d074c354b6ca31cc6dee9b2eea89"
+      }
+    ],
+    "calculations": []
+  }
+}

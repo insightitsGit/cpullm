@@ -1,0 +1,493 @@
+{
+  "message": "Deepen idea 5",
+  "tenant_id": "electricity_science_66729cfa0b4e",
+  "status": "deepened",
+  "answer_status": "deepened",
+  "answer": null,
+  "audit_passed": false,
+  "answer_evidence": [
+    {
+      "document_id": "generation-specifications-geothermal-heat-exchanger-and-generator-p0001",
+      "quote": "Dry steam and flash steam drive steam turbines.",
+      "start": 0,
+      "end": 47,
+      "chunk_sha256": "3f0298b800bf13fd1d11ccedc6900b914abdafe1642830ba803057d1901b5e22",
+      "relation": "increases",
+      "subject": "flash steam",
+      "object": "steam turbines",
+      "hedged": false,
+      "endpoint_match": "exact"
+    },
+    {
+      "document_id": "generation-specifications-steam-and-combustion-generator-chains-p0001",
+      "quote": "A steam turbine drives a generator in coal, nuclear and other steam-electric plants.",
+      "start": 0,
+      "end": 84,
+      "chunk_sha256": "e8c33d8f1564c389310bc1f2f434a96bf00e054cfe5b6861e0d15eb03e3d43a7",
+      "relation": "increases",
+      "subject": "steam turbine",
+      "object": "generator",
+      "hedged": false,
+      "endpoint_match": "exact"
+    }
+  ],
+  "reply": {
+    "text": "Deepen: flash steam may increase generator through steam turbines.\nOverall: all links supported. This remains an unverified hypothesis; the evidence below is what the authorized sources state about each link.\nLead status: testable.\nEnd-to-end direction: consistent.\nComposition assessment: conditional. Component support does not establish a joint effect or causal validity.\n\nLink flash steam -> steam turbines: supported (1 supporting, 0 contrary).\n  + [generation-specifications-geothermal-heat-exchanger-and-generator-p0001] Dry steam and flash steam drive steam turbines.\n\nLink steam turbines -> generator: supported (1 supporting, 0 contrary).\n  + [generation-specifications-steam-and-combustion-generator-chains-p0001] A steam turbine drives a generator in coal, nuclear and other steam-electric plants.\n\nCandidate controls (review before adjustment):\n  rotating shaft: outcome_predictor [gravity-geomagnetism-gravity-and-hydropower-p0001]\n\nTest plan (mediation):\n  1. Vary flash steam across matched settings and measure generator.\n  2. Review candidate controls (rotating shaft) for timing, feasibility and causal role before adjustment.\n  3. Repeat with steam turbines held fixed or blocked to test whether it carries the effect.\n  Fails if: generator does not change when flash steam varies with the controls fixed, or holding steam turbines fixed leaves the effect unchanged.\nPlan readiness: needs input; experiment not executed.\n  Suggested procedure for generator (not validated): [generation-specifications-eia-tested-generator-heat-rates-p0001] Generator heat rate is measured in Btu per kilowatt-hour.\n  Required: intervention levels for flash steam.\n  Required: feasible intervention or justified observational design for flash steam.\n  Required: measurement procedure for generator.\n  Required: unit or explicit categorical scale for generator.\n  Required: a measurable outcome (this term is not a metric) for generator.\n  Required: measurement procedure for steam turbines.\n  Required: unit or explicit categorical scale for steam turbines.\n  Required: replicates.\n  Required: acceptance_criterion.\nNovelty: not requested; external review: not requested. Scientific novelty not established.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+    "body": "Deepen: flash steam may increase generator through steam turbines.\nOverall: all links supported. This remains an unverified hypothesis; the evidence below is what the authorized sources state about each link.\nLead status: testable.\nEnd-to-end direction: consistent.\nComposition assessment: conditional. Component support does not establish a joint effect or causal validity.\n\nLink flash steam -> steam turbines: supported (1 supporting, 0 contrary).\n  + [generation-specifications-geothermal-heat-exchanger-and-generator-p0001] Dry steam and flash steam drive steam turbines.\n\nLink steam turbines -> generator: supported (1 supporting, 0 contrary).\n  + [generation-specifications-steam-and-combustion-generator-chains-p0001] A steam turbine drives a generator in coal, nuclear and other steam-electric plants.\n\nCandidate controls (review before adjustment):\n  rotating shaft: outcome_predictor [gravity-geomagnetism-gravity-and-hydropower-p0001]\n\nTest plan (mediation):\n  1. Vary flash steam across matched settings and measure generator.\n  2. Review candidate controls (rotating shaft) for timing, feasibility and causal role before adjustment.\n  3. Repeat with steam turbines held fixed or blocked to test whether it carries the effect.\n  Fails if: generator does not change when flash steam varies with the controls fixed, or holding steam turbines fixed leaves the effect unchanged.\nPlan readiness: needs input; experiment not executed.\n  Suggested procedure for generator (not validated): [generation-specifications-eia-tested-generator-heat-rates-p0001] Generator heat rate is measured in Btu per kilowatt-hour.\n  Required: intervention levels for flash steam.\n  Required: feasible intervention or justified observational design for flash steam.\n  Required: measurement procedure for generator.\n  Required: unit or explicit categorical scale for generator.\n  Required: a measurable outcome (this term is not a metric) for generator.\n  Required: measurement procedure for steam turbines.\n  Required: unit or explicit categorical scale for steam turbines.\n  Required: replicates.\n  Required: acceptance_criterion.\nNovelty: not requested; external review: not requested. Scientific novelty not established.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+  },
+  "needs_clarification": false,
+  "judgment": {
+    "outcome": "deepened",
+    "complete": true
+  },
+  "routing": {
+    "schema": "flag-routing-contract-v1",
+    "executed_nodes": [],
+    "post_stages": [
+      "deepen_snapshot",
+      "deepen_links",
+      "deepen_evidence",
+      "deepen_plan"
+    ]
+  },
+  "deepen": {
+    "schema": "deepen-v1",
+    "triggered": true,
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "potentially_nondeterministic": true,
+    "pattern": "chain",
+    "terms": {
+      "a": "flash steam",
+      "b": "steam turbines",
+      "c": "generator"
+    },
+    "path_nodes": [
+      "flash steam",
+      "steam turbines",
+      "generator"
+    ],
+    "links": [
+      {
+        "source": "flash steam",
+        "target": "steam turbines",
+        "expected_relation": "increases",
+        "status": "supported",
+        "support": [
+          {
+            "document_id": "generation-specifications-geothermal-heat-exchanger-and-generator-p0001",
+            "quote": "Dry steam and flash steam drive steam turbines.",
+            "start": 0,
+            "end": 47,
+            "chunk_sha256": "3f0298b800bf13fd1d11ccedc6900b914abdafe1642830ba803057d1901b5e22",
+            "relation": "increases",
+            "subject": "flash steam",
+            "object": "steam turbines",
+            "hedged": false,
+            "endpoint_match": "exact"
+          }
+        ],
+        "counter": [],
+        "co_mentions": [
+          {
+            "document_id": "generation-specifications-geothermal-heat-exchanger-and-generator-p0001",
+            "quote": "Dry steam and flash steam drive steam turbines.",
+            "start": 0,
+            "end": 47,
+            "chunk_sha256": "3f0298b800bf13fd1d11ccedc6900b914abdafe1642830ba803057d1901b5e22"
+          }
+        ],
+        "support_count": 1,
+        "counter_count": 0,
+        "negations": [],
+        "observed_relations": [
+          "increases"
+        ],
+        "exact_observed_relations": [
+          "increases"
+        ]
+      },
+      {
+        "source": "steam turbines",
+        "target": "generator",
+        "expected_relation": "increases",
+        "status": "supported",
+        "support": [
+          {
+            "document_id": "generation-specifications-steam-and-combustion-generator-chains-p0001",
+            "quote": "A steam turbine drives a generator in coal, nuclear and other steam-electric plants.",
+            "start": 0,
+            "end": 84,
+            "chunk_sha256": "e8c33d8f1564c389310bc1f2f434a96bf00e054cfe5b6861e0d15eb03e3d43a7",
+            "relation": "increases",
+            "subject": "steam turbine",
+            "object": "generator",
+            "hedged": false,
+            "endpoint_match": "exact"
+          }
+        ],
+        "counter": [],
+        "co_mentions": [
+          {
+            "document_id": "generation-specifications-steam-and-combustion-generator-chains-p0001",
+            "quote": "A steam turbine drives a generator in coal, nuclear and other steam-electric plants.",
+            "start": 0,
+            "end": 84,
+            "chunk_sha256": "e8c33d8f1564c389310bc1f2f434a96bf00e054cfe5b6861e0d15eb03e3d43a7"
+          }
+        ],
+        "support_count": 1,
+        "counter_count": 0,
+        "negations": [],
+        "observed_relations": [
+          "increases"
+        ],
+        "exact_observed_relations": [
+          "increases"
+        ]
+      }
+    ],
+    "expected_relation": "increases",
+    "direction_check": {
+      "requested": "increases",
+      "status": "consistent",
+      "observed": [
+        "increases"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+    },
+    "verdict": "all_links_supported",
+    "lead_status": "testable",
+    "predictions": [],
+    "setups": [],
+    "confounders": [
+      {
+        "term": "rotating shaft",
+        "relation": "increases",
+        "citation": {
+          "document_id": "gravity-geomagnetism-gravity-and-hydropower-p0001",
+          "quote": "A rotating shaft drives an electromagnetic generator.",
+          "start": 79,
+          "end": 132,
+          "chunk_sha256": "9f000ed883f90726ac62c07a487155b3bd1cb783ded22221144118fd1dfcbb04",
+          "relation": "increases",
+          "subject": "rotating shaft",
+          "object": "electromagnetic generator",
+          "hedged": false
+        },
+        "role": "outcome_predictor",
+        "recommended_action": "Review before adjustment; not an established confounder.",
+        "exposure_evidence": [],
+        "downstream_evidence": []
+      }
+    ],
+    "composition": {
+      "status": "conditional",
+      "bridges": [],
+      "qualifications": [],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+        "status": "not_applicable",
+        "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+        "Source terms denote compatible quantities and settings.",
+        "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+    },
+    "novelty_review": {
+      "requested": false,
+      "kb_status": "not_requested",
+      "matches": [],
+      "external_status": "not_requested",
+      "external_matches": [],
+      "prior_art_status": "not_checked",
+      "scientific_novelty": "not_established"
+    },
+    "research_actions": [
+      {
+        "id": "9d69899c4bf7b2ef",
+        "kind": "variable",
+        "term": "flash steam",
+        "requirement": "intervention levels",
+        "instruction": "Supply intervention levels for flash steam."
+      },
+      {
+        "id": "092d552621f81bc8",
+        "kind": "variable",
+        "term": "flash steam",
+        "requirement": "feasible intervention or justified observational design",
+        "instruction": "Supply feasible intervention or justified observational design for flash steam."
+      },
+      {
+        "id": "994bbf5088d368c5",
+        "kind": "variable",
+        "term": "generator",
+        "requirement": "measurement procedure",
+        "instruction": "Supply measurement procedure for generator."
+      },
+      {
+        "id": "9cf6763c1ec62ef0",
+        "kind": "variable",
+        "term": "generator",
+        "requirement": "unit or explicit categorical scale",
+        "instruction": "Supply unit or explicit categorical scale for generator."
+      },
+      {
+        "id": "0399b06541669b1e",
+        "kind": "variable",
+        "term": "generator",
+        "requirement": "a measurable outcome (this term is not a metric)",
+        "instruction": "Supply a measurable outcome (this term is not a metric) for generator."
+      },
+      {
+        "id": "a6791db5df4ba069",
+        "kind": "variable",
+        "term": "steam turbines",
+        "requirement": "measurement procedure",
+        "instruction": "Supply measurement procedure for steam turbines."
+      },
+      {
+        "id": "e1f7af66a1c6830f",
+        "kind": "variable",
+        "term": "steam turbines",
+        "requirement": "unit or explicit categorical scale",
+        "instruction": "Supply unit or explicit categorical scale for steam turbines."
+      },
+      {
+        "id": "ed73fcf363a41e96",
+        "kind": "protocol",
+        "requirement": "replicates",
+        "instruction": "Supply replicates."
+      },
+      {
+        "id": "152d768f932c8895",
+        "kind": "protocol",
+        "requirement": "acceptance_criterion",
+        "instruction": "Supply acceptance_criterion."
+      },
+      {
+        "id": "novelty_review",
+        "kind": "novelty",
+        "instruction": "Compare this exact proposal with current literature; inspect overlap candidates and document coverage."
+      },
+      {
+        "id": "execute_reviewed_plan",
+        "kind": "execution",
+        "instruction": "After resolving requirements, execute the reviewed protocol and supply measurements; this node has not run an experiment."
+      }
+    ],
+    "test_plan": {
+      "design": "mediation",
+      "manipulate": [
+        "flash steam"
+      ],
+      "measure": [
+        "generator"
+      ],
+      "mediator": "steam turbines",
+      "controls": [
+        "rotating shaft"
+      ],
+      "steps": [
+        "Vary flash steam across matched settings and measure generator.",
+        "Review candidate controls (rotating shaft) for timing, feasibility and causal role before adjustment.",
+        "Repeat with steam turbines held fixed or blocked to test whether it carries the effect."
+      ],
+      "fails_if": "generator does not change when flash steam varies with the controls fixed, or holding steam turbines fixed leaves the effect unchanged.",
+      "variable_types": {
+        "a": "unknown",
+        "b": "unknown",
+        "c": "unknown"
+      },
+      "design_reason": "The exposure can be manipulated directly.",
+      "variables": [
+        {
+          "term": "flash steam",
+          "role": "intervention",
+          "definition": {},
+          "missing": [
+            "intervention levels",
+            "feasible intervention or justified observational design"
+          ],
+          "source_hints": [],
+          "provenance": "not_defined"
+        },
+        {
+          "term": "generator",
+          "role": "outcome",
+          "definition": {},
+          "missing": [
+            "measurement procedure",
+            "unit or explicit categorical scale",
+            "a measurable outcome (this term is not a metric)"
+          ],
+          "source_hints": [
+            {
+              "document_id": "generation-specifications-eia-tested-generator-heat-rates-p0001",
+              "quote": "Generator heat rate is measured in Btu per kilowatt-hour.",
+              "start": 0,
+              "end": 57,
+              "chunk_sha256": "e3dc9a006e5bd59b30860924cba7c7831bc0924eebfcd18fd3f577f3ab549a9f",
+              "qualification": "measurement_hint_not_validated_definition"
+            }
+          ],
+          "provenance": "not_defined"
+        },
+        {
+          "term": "steam turbines",
+          "role": "mediator",
+          "definition": {},
+          "missing": [
+            "measurement procedure",
+            "unit or explicit categorical scale"
+          ],
+          "source_hints": [],
+          "provenance": "not_defined"
+        }
+      ],
+      "protocol": {},
+      "missing_requirements": [
+        {
+          "kind": "variable",
+          "term": "flash steam",
+          "requirement": "intervention levels"
+        },
+        {
+          "kind": "variable",
+          "term": "flash steam",
+          "requirement": "feasible intervention or justified observational design"
+        },
+        {
+          "kind": "variable",
+          "term": "generator",
+          "requirement": "measurement procedure"
+        },
+        {
+          "kind": "variable",
+          "term": "generator",
+          "requirement": "unit or explicit categorical scale"
+        },
+        {
+          "kind": "variable",
+          "term": "generator",
+          "requirement": "a measurable outcome (this term is not a metric)"
+        },
+        {
+          "kind": "variable",
+          "term": "steam turbines",
+          "requirement": "measurement procedure"
+        },
+        {
+          "kind": "variable",
+          "term": "steam turbines",
+          "requirement": "unit or explicit categorical scale"
+        },
+        {
+          "kind": "protocol",
+          "requirement": "replicates"
+        },
+        {
+          "kind": "protocol",
+          "requirement": "acceptance_criterion"
+        }
+      ],
+      "readiness": "needs_input",
+      "executed": false,
+      "control_policy": "Candidate controls require causal review; do not adjust automatically.",
+      "statistical_validity": "not_established",
+      "mediators": [
+        "steam turbines"
+      ],
+      "suggested_procedures": {
+        "generator": [
+          {
+            "document_id": "generation-specifications-eia-tested-generator-heat-rates-p0001",
+            "quote": "Generator heat rate is measured in Btu per kilowatt-hour.",
+            "source": "measurement_hint",
+            "qualification": "suggested_not_validated"
+          }
+        ]
+      }
+    },
+    "relation_edges": 71,
+    "bridge_check": "encoder",
+    "encoded_terms": 46,
+    "graph_reused": false,
+    "incomplete": false,
+    "stop_reason": null,
+    "budget_used": {
+      "rounds": 0,
+      "candidates": 0,
+      "edges": 71,
+      "bytes": 26972,
+      "seconds": 0.875
+    },
+    "snapshot": {
+      "as_of": 1796114884,
+      "chunk_count": 130,
+      "fingerprint": "aa40f83474ef48b04060881f965eb29b35cd7e3cdfc5c0e2deae5808e20c2eff"
+    },
+    "progress": {
+      "status": "initial_review",
+      "focus": null,
+      "new_source_evidence": null,
+      "requirements_resolved": false,
+      "reviewed_action_count": 0
+    }
+  },
+  "response_plan": {
+    "schema": "response-plan-v1",
+    "detail": "standard",
+    "explicit": false,
+    "mode": "existing_task",
+    "format": "prose",
+    "output_media": "text/markdown",
+    "sentence_budget": 3,
+    "item_budget": 8,
+    "requested_limits": {},
+    "content_query": "Deepen idea 5",
+    "retrieval_budget": 5,
+    "flags": {
+      "long_response": false,
+      "expand_retrieval": false,
+      "extended_overview": false,
+      "table": false,
+      "bullets": false,
+      "numbered": false,
+      "report": false,
+      "html": false,
+      "markdown": true,
+      "template_requested": false
+    },
+    "reasons": [],
+    "budget_scope": "optional overview/list sentences; required proof is preserved",
+    "word_limit_enforced": false
+  },
+  "evidence_panel": {
+    "schema": "evidence-panel-v1",
+    "sources": [
+      {
+        "document_id": "generation-specifications-geothermal-heat-exchanger-and-generator-p0001",
+        "excerpt": "Dry steam and flash steam drive steam turbines.",
+        "role": "answer",
+        "start": 0,
+        "end": 47,
+        "chunk_sha256": "3f0298b800bf13fd1d11ccedc6900b914abdafe1642830ba803057d1901b5e22"
+      },
+      {
+        "document_id": "generation-specifications-steam-and-combustion-generator-chains-p0001",
+        "excerpt": "A steam turbine drives a generator in coal, nuclear and other steam-electric plants.",
+        "role": "answer",
+        "start": 0,
+        "end": 84,
+        "chunk_sha256": "e8c33d8f1564c389310bc1f2f434a96bf00e054cfe5b6861e0d15eb03e3d43a7"
+      }
+    ],
+    "calculations": []
+  }
+}

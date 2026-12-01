@@ -1,0 +1,646 @@
+{
+  "message": "Frontier: hydropower turbine efficiency and net head.",
+  "tenant_id": "electricity_science_e2732a045382",
+  "status": "shortage",
+  "answer_status": "shortage",
+  "answer": null,
+  "audit_passed": false,
+  "answer_evidence": [
+    {
+      "document_id": "generation-history-niagara-hydropower-generators-p0002",
+      "quote": "Commercial hydropower required both hydraulic machinery and electrical equipment capable of supplying the grid.",
+      "start": 0,
+      "end": 111,
+      "chunk_sha256": "76494e32a22a49ae2e6dc65419afe717e62f121615fb24992e9d7104c60fe2d2",
+      "relation": "constrains",
+      "subject": "hydraulic machinery",
+      "object": "Commercial hydropower",
+      "hedged": false,
+      "origin": "frontier_lexicon"
+    },
+    {
+      "document_id": "gravity-geomagnetism-gravity-and-hydropower-p0002",
+      "quote": "Continuous conventional hydropower requires replenishment of the elevated water supply.",
+      "start": 98,
+      "end": 185,
+      "chunk_sha256": "11fa1bbf5602534477ef34e53c490984ca062cdf132c1f6c788fbbbfe10ecdd7",
+      "relation": "constrains",
+      "subject": "replenishment of the elevated water supply",
+      "object": "Continuous conventional hydropower",
+      "hedged": false,
+      "origin": "frontier_lexicon"
+    },
+    {
+      "document_id": "generation-specifications-geothermal-heat-exchanger-and-generator-p0001",
+      "quote": "Dry steam and flash steam drive steam turbines.",
+      "start": 0,
+      "end": 47,
+      "chunk_sha256": "3f0298b800bf13fd1d11ccedc6900b914abdafe1642830ba803057d1901b5e22",
+      "relation": "increases",
+      "subject": "flash steam",
+      "object": "steam turbines",
+      "hedged": false,
+      "origin": "frontier_lexicon"
+    },
+    {
+      "document_id": "physics-doe-geothermal-electricity-generation-p0001",
+      "quote": "Working fluid vapor drives a turbine.",
+      "start": 117,
+      "end": 154,
+      "chunk_sha256": "7500e345b06006726311a158532e9979eab54c262c94b31db5b640b086691df2",
+      "relation": "increases",
+      "subject": "Working fluid vapor",
+      "object": "turbine",
+      "hedged": false,
+      "origin": "frontier_lexicon"
+    },
+    {
+      "document_id": "generation-history-natural-water-reverse-electrodialysis-scale-up-p0002",
+      "quote": "Net power depends on hydraulic pumping power as well as gross stack power.",
+      "start": 0,
+      "end": 74,
+      "chunk_sha256": "a812b3af74846fd60cc8bec27e82a4c2b6ef5a5834185dff36c828c826d4268f",
+      "relation": "constrains",
+      "subject": "hydraulic pumping power",
+      "object": "Net power",
+      "hedged": false,
+      "origin": "frontier_lexicon"
+    },
+    {
+      "document_id": "generation-specifications-hydro-runner-and-alternator-p0001",
+      "quote": "Hydraulic power scales with water density, gravity, flow and net head.",
+      "start": 0,
+      "end": 70,
+      "chunk_sha256": "57beceb16acc42f4c3d0d704068761473752d074c354b6ca31cc6dee9b2eea89",
+      "relation": "increases",
+      "subject": "water density",
+      "object": "Hydraulic power",
+      "hedged": false,
+      "origin": "frontier_lexicon"
+    }
+  ],
+  "reply": {
+    "text": "Frontier hypotheses for hydropower turbine efficiency and net head. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 10. Passed abductive check: 8; deductive check: 8; pre-thinker validation: 4.\nScreened: 1 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. hydraulic machinery and replenishment of the elevated water supply may jointly constrain Commercial hydropower, so relieving one may shift the bottleneck to the other.\n[generation-history-niagara-hydropower-generators-p0002] Commercial hydropower required both hydraulic machinery and electrical equipment capable of supplying the grid.\n[gravity-geomagnetism-gravity-and-hydropower-p0002] Continuous conventional hydropower requires replenishment of the elevated water supply.\nFalsification test: Relieve hydraulic machinery alone while measuring Commercial hydropower. The hypothesis fails if Commercial hydropower keeps improving without replenishment of the elevated water supply becoming the binding limit, or if relieving replenishment of the elevated water supply alone has no effect.\nDeepen check: all links supported (hydraulic machinery -> Commercial hydropower: supported, replenishment of the elevated water supply -> Commercial hydropower: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.50, novelty 0.67.\n\n2. flash steam and Working fluid vapor may jointly drive steam turbines, and their effects may compound.\n[generation-specifications-geothermal-heat-exchanger-and-generator-p0001] Dry steam and flash steam drive steam turbines.\n[physics-doe-geothermal-electricity-generation-p0001] Working fluid vapor drives a turbine.\nFalsification test: Vary flash steam and Working fluid vapor separately and together. The hypothesis fails if the joint change in steam turbines equals the sum of the separate changes.\nDeepen check: all links supported (flash steam -> steam turbines: supported, Working fluid vapor -> steam turbines: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.45, novelty 0.60.\n\n3. hydraulic pumping power and water density may interact in their effect on Net power.\n[generation-history-natural-water-reverse-electrodialysis-scale-up-p0002] Net power depends on hydraulic pumping power as well as gross stack power.\n[generation-specifications-hydro-runner-and-alternator-p0001] Hydraulic power scales with water density, gravity, flow and net head.\nFalsification test: Vary hydraulic pumping power and water density separately and together. The hypothesis fails if the joint change in Net power equals the sum of the separate changes.\nDeepen check: all links supported (hydraulic pumping power -> Net power: supported, water density -> Net power: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.43, novelty 0.54.\n\nOnly 3 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+    "body": "Frontier hypotheses for hydropower turbine efficiency and net head. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 10. Passed abductive check: 8; deductive check: 8; pre-thinker validation: 4.\nScreened: 1 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. hydraulic machinery and replenishment of the elevated water supply may jointly constrain Commercial hydropower, so relieving one may shift the bottleneck to the other.\n[generation-history-niagara-hydropower-generators-p0002] Commercial hydropower required both hydraulic machinery and electrical equipment capable of supplying the grid.\n[gravity-geomagnetism-gravity-and-hydropower-p0002] Continuous conventional hydropower requires replenishment of the elevated water supply.\nFalsification test: Relieve hydraulic machinery alone while measuring Commercial hydropower. The hypothesis fails if Commercial hydropower keeps improving without replenishment of the elevated water supply becoming the binding limit, or if relieving replenishment of the elevated water supply alone has no effect.\nDeepen check: all links supported (hydraulic machinery -> Commercial hydropower: supported, replenishment of the elevated water supply -> Commercial hydropower: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.50, novelty 0.67.\n\n2. flash steam and Working fluid vapor may jointly drive steam turbines, and their effects may compound.\n[generation-specifications-geothermal-heat-exchanger-and-generator-p0001] Dry steam and flash steam drive steam turbines.\n[physics-doe-geothermal-electricity-generation-p0001] Working fluid vapor drives a turbine.\nFalsification test: Vary flash steam and Working fluid vapor separately and together. The hypothesis fails if the joint change in steam turbines equals the sum of the separate changes.\nDeepen check: all links supported (flash steam -> steam turbines: supported, Working fluid vapor -> steam turbines: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.45, novelty 0.60.\n\n3. hydraulic pumping power and water density may interact in their effect on Net power.\n[generation-history-natural-water-reverse-electrodialysis-scale-up-p0002] Net power depends on hydraulic pumping power as well as gross stack power.\n[generation-specifications-hydro-runner-and-alternator-p0001] Hydraulic power scales with water density, gravity, flow and net head.\nFalsification test: Vary hydraulic pumping power and water density separately and together. The hypothesis fails if the joint change in Net power equals the sum of the separate changes.\nDeepen check: all links supported (hydraulic pumping power -> Net power: supported, water density -> Net power: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.43, novelty 0.54.\n\nOnly 3 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+  },
+  "needs_clarification": false,
+  "judgment": {
+    "outcome": "shortage",
+    "complete": false
+  },
+  "routing": {
+    "schema": "flag-routing-contract-v1",
+    "executed_nodes": [],
+    "post_stages": [
+      "frontier_snapshot",
+      "frontier_generate",
+      "frontier_abductive",
+      "frontier_deductive",
+      "frontier_pre_thinker",
+      "frontier_rank"
+    ]
+  },
+  "frontier": {
+    "schema": "frontier-v1",
+    "triggered": true,
+    "topic": "hydropower turbine efficiency and net head",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "potentially_nondeterministic": true,
+    "limits": {
+      "max_rounds": 1000,
+      "max_candidates": 200000,
+      "max_edges": 50000,
+      "max_bytes": 67108864,
+      "max_seconds": 60.0,
+      "batch_size": 256,
+      "max_path_edges": 2,
+      "max_results": 50,
+      "min_results": 10
+    },
+    "topic_terms": [
+      "hydropower",
+      "turbine",
+      "efficiency",
+      "net",
+      "head"
+    ],
+    "focus_terms": [
+      "hydropower",
+      "turbine",
+      "efficiency",
+      "net",
+      "head"
+    ],
+    "chunk_count": 130,
+    "candidate_search_complete": true,
+    "deepened": 3,
+    "leading_check": {
+      "requested": 3,
+      "checked": 3,
+      "complete": true,
+      "stop_reason": null
+    },
+    "parser": "regex",
+    "bridge_check": "encoder",
+    "encoded_terms": 10,
+    "hub_deferred": 0,
+    "screen": {
+      "applied": true,
+      "shortlist": 15,
+      "dropped_generic": 1,
+      "dropped_ids": [
+        "4e97c0a9495e"
+      ],
+      "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+      "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+    },
+    "topic_match": {
+      "focus_terms": [
+        "efficiency",
+        "head",
+        "hydropower",
+        "net",
+        "turbine"
+      ],
+      "matched_chunks": 45,
+      "on_topic_share": 1.0,
+      "drift_warning": null
+    },
+    "status": "shortage",
+    "hypotheses": [
+      {
+        "id": "fc1c50ed9a47",
+        "text": "hydraulic machinery and replenishment of the elevated water supply may jointly constrain Commercial hydropower, so relieving one may shift the bottleneck to the other.",
+        "pattern": "convergent",
+        "relation": "co_constrain",
+        "anchors": [
+          "hydraulic machinery",
+          "replenishment of the elevated water supply",
+          "Commercial hydropower"
+        ],
+        "via": [],
+        "claim_status": "UNVERIFIED_HYPOTHESIS",
+        "promotion": "blocked",
+        "source_ids": [
+          "generation-history-niagara-hydropower-generators-p0002",
+          "gravity-geomagnetism-gravity-and-hydropower-p0002"
+        ],
+        "citations": [
+          {
+            "document_id": "generation-history-niagara-hydropower-generators-p0002",
+            "quote": "Commercial hydropower required both hydraulic machinery and electrical equipment capable of supplying the grid.",
+            "start": 0,
+            "end": 111,
+            "chunk_sha256": "76494e32a22a49ae2e6dc65419afe717e62f121615fb24992e9d7104c60fe2d2",
+            "relation": "constrains",
+            "subject": "hydraulic machinery",
+            "object": "Commercial hydropower",
+            "hedged": false,
+            "origin": "frontier_lexicon"
+          },
+          {
+            "document_id": "gravity-geomagnetism-gravity-and-hydropower-p0002",
+            "quote": "Continuous conventional hydropower requires replenishment of the elevated water supply.",
+            "start": 98,
+            "end": 185,
+            "chunk_sha256": "11fa1bbf5602534477ef34e53c490984ca062cdf132c1f6c788fbbbfe10ecdd7",
+            "relation": "constrains",
+            "subject": "replenishment of the elevated water supply",
+            "object": "Continuous conventional hydropower",
+            "hedged": false,
+            "origin": "frontier_lexicon"
+          }
+        ],
+        "scores": {
+          "source_support": 0.8,
+          "deductive_relevance": 0.498,
+          "novelty": 0.671
+        },
+        "falsification_test": "Relieve hydraulic machinery alone while measuring Commercial hydropower. The hypothesis fails if Commercial hydropower keeps improving without replenishment of the elevated water supply becoming the binding limit, or if relieving replenishment of the elevated water supply alone has no effect.",
+        "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+        "supporting_paths": 1,
+        "rule_verdict": null,
+        "hub": "commercial hydropower",
+        "check": {
+          "verdict": "all_links_supported",
+          "lead_status": "needs_semantic_resolution",
+          "incomplete": false,
+          "direction_check": {
+            "requested": "co_constrain",
+            "status": "unspecified",
+            "observed": []
+          },
+          "composition": {
+            "status": "requires_review",
+            "bridges": [
+              {
+                "link": 1,
+                "requested": "Commercial hydropower",
+                "source_term": "Continuous conventional hydropower",
+                "citation": {
+                  "document_id": "gravity-geomagnetism-gravity-and-hydropower-p0002",
+                  "quote": "Continuous conventional hydropower requires replenishment of the elevated water supply.",
+                  "start": 98,
+                  "end": 185,
+                  "chunk_sha256": "11fa1bbf5602534477ef34e53c490984ca062cdf132c1f6c788fbbbfe10ecdd7",
+                  "relation": "constrains",
+                  "subject": "replenishment of the elevated water supply",
+                  "object": "Continuous conventional hydropower",
+                  "hedged": false,
+                  "endpoint_match": "similar"
+                },
+                "status": "requires_review",
+                "kind": "meaning",
+                "reason": "Different terms joined by similarity; similarity is not identity."
+              }
+            ],
+            "qualifications": [],
+            "source_contexts": [],
+            "scope_differences": [],
+            "context_coverage": "not_recorded",
+            "interaction": {
+              "status": "untested",
+              "reason": "Individual effects do not establish a joint interaction."
+            },
+            "assumptions": [
+              "Source terms denote compatible quantities and settings.",
+              "Composed source relationships are not causal identification."
+            ],
+            "scientific_validity": "not_established"
+          },
+          "plan_readiness": "needs_input",
+          "design": "resolve_first",
+          "novelty_kb": "no_overlap_found_in_snapshot",
+          "links": [
+            {
+              "source": "hydraulic machinery",
+              "target": "Commercial hydropower",
+              "status": "supported",
+              "counter": []
+            },
+            {
+              "source": "replenishment of the elevated water supply",
+              "target": "Commercial hydropower",
+              "status": "supported",
+              "counter": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "5d914a9e2924",
+        "text": "flash steam and Working fluid vapor may jointly drive steam turbines, and their effects may compound.",
+        "pattern": "convergent",
+        "relation": "jointly_drive",
+        "anchors": [
+          "flash steam",
+          "Working fluid vapor",
+          "steam turbines"
+        ],
+        "via": [],
+        "claim_status": "UNVERIFIED_HYPOTHESIS",
+        "promotion": "blocked",
+        "source_ids": [
+          "generation-specifications-geothermal-heat-exchanger-and-generator-p0001",
+          "physics-doe-geothermal-electricity-generation-p0001"
+        ],
+        "citations": [
+          {
+            "document_id": "generation-specifications-geothermal-heat-exchanger-and-generator-p0001",
+            "quote": "Dry steam and flash steam drive steam turbines.",
+            "start": 0,
+            "end": 47,
+            "chunk_sha256": "3f0298b800bf13fd1d11ccedc6900b914abdafe1642830ba803057d1901b5e22",
+            "relation": "increases",
+            "subject": "flash steam",
+            "object": "steam turbines",
+            "hedged": false,
+            "origin": "frontier_lexicon"
+          },
+          {
+            "document_id": "physics-doe-geothermal-electricity-generation-p0001",
+            "quote": "Working fluid vapor drives a turbine.",
+            "start": 117,
+            "end": 154,
+            "chunk_sha256": "7500e345b06006726311a158532e9979eab54c262c94b31db5b640b086691df2",
+            "relation": "increases",
+            "subject": "Working fluid vapor",
+            "object": "turbine",
+            "hedged": false,
+            "origin": "frontier_lexicon"
+          }
+        ],
+        "scores": {
+          "source_support": 0.8,
+          "deductive_relevance": 0.447,
+          "novelty": 0.6
+        },
+        "falsification_test": "Vary flash steam and Working fluid vapor separately and together. The hypothesis fails if the joint change in steam turbines equals the sum of the separate changes.",
+        "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+        "supporting_paths": 1,
+        "rule_verdict": null,
+        "hub": "steam turbine",
+        "check": {
+          "verdict": "all_links_supported",
+          "lead_status": "needs_review",
+          "incomplete": false,
+          "direction_check": {
+            "requested": "jointly_drive",
+            "status": "unspecified",
+            "observed": []
+          },
+          "composition": {
+            "status": "requires_review",
+            "bridges": [
+              {
+                "link": 1,
+                "requested": "steam turbines",
+                "source_term": "turbine",
+                "citation": {
+                  "document_id": "physics-doe-geothermal-electricity-generation-p0001",
+                  "quote": "Working fluid vapor drives a turbine.",
+                  "start": 117,
+                  "end": 154,
+                  "chunk_sha256": "7500e345b06006726311a158532e9979eab54c262c94b31db5b640b086691df2",
+                  "relation": "increases",
+                  "subject": "Working fluid vapor",
+                  "object": "turbine",
+                  "hedged": false,
+                  "endpoint_match": "contained"
+                },
+                "status": "requires_review",
+                "kind": "modifier",
+                "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+              }
+            ],
+            "qualifications": [],
+            "source_contexts": [],
+            "scope_differences": [],
+            "context_coverage": "not_recorded",
+            "interaction": {
+              "status": "untested",
+              "reason": "Individual effects do not establish a joint interaction."
+            },
+            "assumptions": [
+              "Source terms denote compatible quantities and settings.",
+              "Composed source relationships are not causal identification."
+            ],
+            "scientific_validity": "not_established"
+          },
+          "plan_readiness": "needs_input",
+          "design": "2x2 factorial",
+          "novelty_kb": "no_overlap_found_in_snapshot",
+          "links": [
+            {
+              "source": "flash steam",
+              "target": "steam turbines",
+              "status": "supported",
+              "counter": []
+            },
+            {
+              "source": "Working fluid vapor",
+              "target": "steam turbines",
+              "status": "supported",
+              "counter": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "acb8cd01d870",
+        "text": "hydraulic pumping power and water density may interact in their effect on Net power.",
+        "pattern": "convergent",
+        "relation": "jointly_affect",
+        "anchors": [
+          "hydraulic pumping power",
+          "water density",
+          "Net power"
+        ],
+        "via": [],
+        "claim_status": "UNVERIFIED_HYPOTHESIS",
+        "promotion": "blocked",
+        "source_ids": [
+          "generation-history-natural-water-reverse-electrodialysis-scale-up-p0002",
+          "generation-specifications-hydro-runner-and-alternator-p0001"
+        ],
+        "citations": [
+          {
+            "document_id": "generation-history-natural-water-reverse-electrodialysis-scale-up-p0002",
+            "quote": "Net power depends on hydraulic pumping power as well as gross stack power.",
+            "start": 0,
+            "end": 74,
+            "chunk_sha256": "a812b3af74846fd60cc8bec27e82a4c2b6ef5a5834185dff36c828c826d4268f",
+            "relation": "constrains",
+            "subject": "hydraulic pumping power",
+            "object": "Net power",
+            "hedged": false,
+            "origin": "frontier_lexicon"
+          },
+          {
+            "document_id": "generation-specifications-hydro-runner-and-alternator-p0001",
+            "quote": "Hydraulic power scales with water density, gravity, flow and net head.",
+            "start": 0,
+            "end": 70,
+            "chunk_sha256": "57beceb16acc42f4c3d0d704068761473752d074c354b6ca31cc6dee9b2eea89",
+            "relation": "increases",
+            "subject": "water density",
+            "object": "Hydraulic power",
+            "hedged": false,
+            "origin": "frontier_lexicon"
+          }
+        ],
+        "scores": {
+          "source_support": 0.8,
+          "deductive_relevance": 0.429,
+          "novelty": 0.538
+        },
+        "falsification_test": "Vary hydraulic pumping power and water density separately and together. The hypothesis fails if the joint change in Net power equals the sum of the separate changes.",
+        "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+        "supporting_paths": 1,
+        "rule_verdict": null,
+        "hub": "net power",
+        "check": {
+          "verdict": "all_links_supported",
+          "lead_status": "needs_semantic_resolution",
+          "incomplete": false,
+          "direction_check": {
+            "requested": "jointly_affect",
+            "status": "unspecified",
+            "observed": []
+          },
+          "composition": {
+            "status": "requires_review",
+            "bridges": [
+              {
+                "link": 1,
+                "requested": "Net power",
+                "source_term": "Hydraulic power",
+                "citation": {
+                  "document_id": "generation-specifications-hydro-runner-and-alternator-p0001",
+                  "quote": "Hydraulic power scales with water density, gravity, flow and net head.",
+                  "start": 0,
+                  "end": 70,
+                  "chunk_sha256": "57beceb16acc42f4c3d0d704068761473752d074c354b6ca31cc6dee9b2eea89",
+                  "relation": "increases",
+                  "subject": "water density",
+                  "object": "Hydraulic power",
+                  "hedged": false,
+                  "endpoint_match": "similar"
+                },
+                "status": "requires_review",
+                "kind": "meaning",
+                "reason": "Different terms joined by similarity; similarity is not identity."
+              }
+            ],
+            "qualifications": [],
+            "source_contexts": [],
+            "scope_differences": [],
+            "context_coverage": "not_recorded",
+            "interaction": {
+              "status": "untested",
+              "reason": "Individual effects do not establish a joint interaction."
+            },
+            "assumptions": [
+              "Source terms denote compatible quantities and settings.",
+              "Composed source relationships are not causal identification."
+            ],
+            "scientific_validity": "not_established"
+          },
+          "plan_readiness": "needs_input",
+          "design": "resolve_first",
+          "novelty_kb": "no_overlap_found_in_snapshot",
+          "links": [
+            {
+              "source": "hydraulic pumping power",
+              "target": "Net power",
+              "status": "supported",
+              "counter": []
+            },
+            {
+              "source": "water density",
+              "target": "Net power",
+              "status": "supported",
+              "counter": []
+            }
+          ]
+        }
+      }
+    ],
+    "survivors": 4,
+    "candidates_generated": 10,
+    "candidates_passed": {
+      "abductive": 8,
+      "deductive": 8,
+      "pre_thinker": 4
+    },
+    "candidates_rejected": {
+      "abductive:unrelated_bridge": 2,
+      "pre_thinker:malformed": 2,
+      "pre_thinker:restates_source": 2
+    },
+    "relation_edges": 71,
+    "scoped_edges": 15,
+    "budget_used": {
+      "rounds": 1,
+      "candidates": 10,
+      "edges": 71,
+      "bytes": 29577,
+      "seconds": 1.719
+    },
+    "incomplete": false,
+    "stop_reason": null,
+    "shortage": {
+      "returned": 3,
+      "target_min": 10,
+      "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+    },
+    "snapshot": {
+      "as_of": 1796114175,
+      "chunk_count": 130
+    }
+  },
+  "response_plan": {
+    "schema": "response-plan-v1",
+    "detail": "standard",
+    "explicit": false,
+    "mode": "existing_task",
+    "format": "prose",
+    "output_media": "text/markdown",
+    "sentence_budget": 3,
+    "item_budget": 8,
+    "requested_limits": {},
+    "content_query": "Frontier: hydropower turbine efficiency and net head.",
+    "retrieval_budget": 5,
+    "flags": {
+      "long_response": false,
+      "expand_retrieval": false,
+      "extended_overview": false,
+      "table": false,
+      "bullets": false,
+      "numbered": false,
+      "report": false,
+      "html": false,
+      "markdown": true,
+      "template_requested": false
+    },
+    "reasons": [],
+    "budget_scope": "optional overview/list sentences; required proof is preserved",
+    "word_limit_enforced": false
+  },
+  "evidence_panel": {
+    "schema": "evidence-panel-v1",
+    "sources": [
+      {
+        "document_id": "generation-history-niagara-hydropower-generators-p0002",
+        "excerpt": "Commercial hydropower required both hydraulic machinery and electrical equipment capable of supplying the grid.",
+        "role": "answer",
+        "start": 0,
+        "end": 111,
+        "chunk_sha256": "76494e32a22a49ae2e6dc65419afe717e62f121615fb24992e9d7104c60fe2d2"
+      },
+      {
+        "document_id": "gravity-geomagnetism-gravity-and-hydropower-p0002",
+        "excerpt": "Continuous conventional hydropower requires replenishment of the elevated water supply.",
+        "role": "answer",
+        "start": 98,
+        "end": 185,
+        "chunk_sha256": "11fa1bbf5602534477ef34e53c490984ca062cdf132c1f6c788fbbbfe10ecdd7"
+      },
+      {
+        "document_id": "generation-specifications-geothermal-heat-exchanger-and-generator-p0001",
+        "excerpt": "Dry steam and flash steam drive steam turbines.",
+        "role": "answer",
+        "start": 0,
+        "end": 47,
+        "chunk_sha256": "3f0298b800bf13fd1d11ccedc6900b914abdafe1642830ba803057d1901b5e22"
+      },
+      {
+        "document_id": "physics-doe-geothermal-electricity-generation-p0001",
+        "excerpt": "Working fluid vapor drives a turbine.",
+        "role": "answer",
+        "start": 117,
+        "end": 154,
+        "chunk_sha256": "7500e345b06006726311a158532e9979eab54c262c94b31db5b640b086691df2"
+      },
+      {
+        "document_id": "generation-history-natural-water-reverse-electrodialysis-scale-up-p0002",
+        "excerpt": "Net power depends on hydraulic pumping power as well as gross stack power.",
+        "role": "answer",
+        "start": 0,
+        "end": 74,
+        "chunk_sha256": "a812b3af74846fd60cc8bec27e82a4c2b6ef5a5834185dff36c828c826d4268f"
+      },
+      {
+        "document_id": "generation-specifications-hydro-runner-and-alternator-p0001",
+        "excerpt": "Hydraulic power scales with water density, gravity, flow and net head.",
+        "role": "answer",
+        "start": 0,
+        "end": 70,
+        "chunk_sha256": "57beceb16acc42f4c3d0d704068761473752d074c354b6ca31cc6dee9b2eea89"
+      }
+    ],
+    "calculations": []
+  }
+}

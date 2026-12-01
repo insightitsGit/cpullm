@@ -1,0 +1,343 @@
+{
+  "message": "Deepen idea 1",
+  "tenant_id": "electricity_science_e2732a045382",
+  "status": "deepened",
+  "answer_status": "deepened",
+  "answer": null,
+  "audit_passed": false,
+  "answer_evidence": [
+    {
+      "document_id": "chemistry-activity-regulated-redox-flow-cell-p0002",
+      "quote": "Low power density limits practical heat conversion.",
+      "start": 118,
+      "end": 169,
+      "chunk_sha256": "825a6a48608476a2fdd8ac6566d8b7c1ddba52ea6bfc94c45577600443e58bfe",
+      "relation": "constrains",
+      "subject": "Low power density",
+      "object": "practical heat conversion",
+      "hedged": false,
+      "endpoint_match": "exact"
+    },
+    {
+      "document_id": "generation-specifications-hydro-runner-and-alternator-p0001",
+      "quote": "Hydraulic power scales with water density, gravity, flow and net head.",
+      "start": 0,
+      "end": 70,
+      "chunk_sha256": "57beceb16acc42f4c3d0d704068761473752d074c354b6ca31cc6dee9b2eea89",
+      "relation": "increases",
+      "subject": "water density",
+      "object": "Hydraulic power",
+      "hedged": false,
+      "endpoint_match": "similar"
+    }
+  ],
+  "reply": {
+    "text": "Deepen: practical heat conversion and Hydraulic power may move together because both depend on Low power density.\nOverall: all links supported. This remains an unverified hypothesis; the evidence below is what the authorized sources state about each link.\nLead status: needs semantic resolution. The linked sources may use different meanings; resolve them before any experiment is planned.\nEnd-to-end direction: unspecified.\nComposition assessment: requires review. Component support does not establish a joint effect or causal validity.\n  Review meaning: water density versus Low power density.\n\nLink Low power density -> practical heat conversion: supported (1 supporting, 0 contrary).\n  + [chemistry-activity-regulated-redox-flow-cell-p0002] Low power density limits practical heat conversion.\n\nLink Low power density -> Hydraulic power: supported (1 supporting, 0 contrary).\n  + [generation-specifications-hydro-runner-and-alternator-p0001] Hydraulic power scales with water density, gravity, flow and net head.\n\nTest plan (resolve_first):\n  1. Confirm whether \"water density\" [generation-specifications-hydro-runner-and-alternator-p0001] denotes the same quantity as \"Low power density\".\n  2. If the meanings differ, restate the hypothesis in the sources' own terms and run Deepen again.\nPlan readiness: needs input; experiment not executed.\n  Required: replicates.\n  Required: acceptance_criterion.\n  Required: Resolve semantic, scope or evidence concerns.\nNovelty: not requested; external review: not requested. Scientific novelty not established.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+    "body": "Deepen: practical heat conversion and Hydraulic power may move together because both depend on Low power density.\nOverall: all links supported. This remains an unverified hypothesis; the evidence below is what the authorized sources state about each link.\nLead status: needs semantic resolution. The linked sources may use different meanings; resolve them before any experiment is planned.\nEnd-to-end direction: unspecified.\nComposition assessment: requires review. Component support does not establish a joint effect or causal validity.\n  Review meaning: water density versus Low power density.\n\nLink Low power density -> practical heat conversion: supported (1 supporting, 0 contrary).\n  + [chemistry-activity-regulated-redox-flow-cell-p0002] Low power density limits practical heat conversion.\n\nLink Low power density -> Hydraulic power: supported (1 supporting, 0 contrary).\n  + [generation-specifications-hydro-runner-and-alternator-p0001] Hydraulic power scales with water density, gravity, flow and net head.\n\nTest plan (resolve_first):\n  1. Confirm whether \"water density\" [generation-specifications-hydro-runner-and-alternator-p0001] denotes the same quantity as \"Low power density\".\n  2. If the meanings differ, restate the hypothesis in the sources' own terms and run Deepen again.\nPlan readiness: needs input; experiment not executed.\n  Required: replicates.\n  Required: acceptance_criterion.\n  Required: Resolve semantic, scope or evidence concerns.\nNovelty: not requested; external review: not requested. Scientific novelty not established.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+  },
+  "needs_clarification": false,
+  "judgment": {
+    "outcome": "deepened",
+    "complete": true
+  },
+  "routing": {
+    "schema": "flag-routing-contract-v1",
+    "executed_nodes": [],
+    "post_stages": [
+      "deepen_snapshot",
+      "deepen_links",
+      "deepen_evidence",
+      "deepen_plan"
+    ]
+  },
+  "deepen": {
+    "schema": "deepen-v1",
+    "triggered": true,
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "potentially_nondeterministic": true,
+    "pattern": "divergent",
+    "terms": {
+      "a": "practical heat conversion",
+      "b": "Hydraulic power",
+      "c": "Low power density"
+    },
+    "path_nodes": null,
+    "links": [
+      {
+        "source": "Low power density",
+        "target": "practical heat conversion",
+        "expected_relation": "constrains",
+        "status": "supported",
+        "support": [
+          {
+            "document_id": "chemistry-activity-regulated-redox-flow-cell-p0002",
+            "quote": "Low power density limits practical heat conversion.",
+            "start": 118,
+            "end": 169,
+            "chunk_sha256": "825a6a48608476a2fdd8ac6566d8b7c1ddba52ea6bfc94c45577600443e58bfe",
+            "relation": "constrains",
+            "subject": "Low power density",
+            "object": "practical heat conversion",
+            "hedged": false,
+            "endpoint_match": "exact"
+          }
+        ],
+        "counter": [],
+        "co_mentions": [
+          {
+            "document_id": "chemistry-activity-regulated-redox-flow-cell-p0002",
+            "quote": "Low power density limits practical heat conversion.",
+            "start": 118,
+            "end": 169,
+            "chunk_sha256": "825a6a48608476a2fdd8ac6566d8b7c1ddba52ea6bfc94c45577600443e58bfe"
+          }
+        ],
+        "support_count": 1,
+        "counter_count": 0,
+        "negations": [],
+        "observed_relations": [
+          "constrains"
+        ],
+        "exact_observed_relations": [
+          "constrains"
+        ]
+      },
+      {
+        "source": "Low power density",
+        "target": "Hydraulic power",
+        "expected_relation": "increases",
+        "status": "supported",
+        "support": [
+          {
+            "document_id": "generation-specifications-hydro-runner-and-alternator-p0001",
+            "quote": "Hydraulic power scales with water density, gravity, flow and net head.",
+            "start": 0,
+            "end": 70,
+            "chunk_sha256": "57beceb16acc42f4c3d0d704068761473752d074c354b6ca31cc6dee9b2eea89",
+            "relation": "increases",
+            "subject": "water density",
+            "object": "Hydraulic power",
+            "hedged": false,
+            "endpoint_match": "similar"
+          }
+        ],
+        "counter": [],
+        "co_mentions": [],
+        "support_count": 1,
+        "counter_count": 0,
+        "negations": [],
+        "observed_relations": [
+          "increases"
+        ],
+        "exact_observed_relations": [
+          "increases"
+        ]
+      }
+    ],
+    "expected_relation": "common_driver",
+    "direction_check": {
+      "requested": "common_driver",
+      "status": "unspecified",
+      "observed": []
+    },
+    "verdict": "all_links_supported",
+    "lead_status": "needs_semantic_resolution",
+    "predictions": [],
+    "setups": [],
+    "confounders": [],
+    "composition": {
+      "status": "requires_review",
+      "bridges": [
+        {
+          "link": 1,
+          "requested": "Low power density",
+          "source_term": "water density",
+          "citation": {
+            "document_id": "generation-specifications-hydro-runner-and-alternator-p0001",
+            "quote": "Hydraulic power scales with water density, gravity, flow and net head.",
+            "start": 0,
+            "end": 70,
+            "chunk_sha256": "57beceb16acc42f4c3d0d704068761473752d074c354b6ca31cc6dee9b2eea89",
+            "relation": "increases",
+            "subject": "water density",
+            "object": "Hydraulic power",
+            "hedged": false,
+            "endpoint_match": "similar"
+          },
+          "status": "requires_review",
+          "kind": "meaning",
+          "reason": "Different terms joined by similarity; similarity is not identity."
+        }
+      ],
+      "qualifications": [],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+        "status": "not_applicable",
+        "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+        "Source terms denote compatible quantities and settings.",
+        "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+    },
+    "novelty_review": {
+      "requested": false,
+      "kb_status": "not_requested",
+      "matches": [],
+      "external_status": "not_requested",
+      "external_matches": [],
+      "prior_art_status": "not_checked",
+      "scientific_novelty": "not_established"
+    },
+    "research_actions": [
+      {
+        "id": "bridge_review",
+        "kind": "semantic",
+        "instruction": "Resolve the listed endpoint meanings and source-setting differences."
+      },
+      {
+        "id": "ed73fcf363a41e96",
+        "kind": "protocol",
+        "requirement": "replicates",
+        "instruction": "Supply replicates."
+      },
+      {
+        "id": "152d768f932c8895",
+        "kind": "protocol",
+        "requirement": "acceptance_criterion",
+        "instruction": "Supply acceptance_criterion."
+      },
+      {
+        "id": "575285a148363b8f",
+        "kind": "composition",
+        "requirement": "Resolve semantic, scope or evidence concerns.",
+        "instruction": "Supply Resolve semantic, scope or evidence concerns."
+      },
+      {
+        "id": "novelty_review",
+        "kind": "novelty",
+        "instruction": "Compare this exact proposal with current literature; inspect overlap candidates and document coverage."
+      },
+      {
+        "id": "execute_reviewed_plan",
+        "kind": "execution",
+        "instruction": "After resolving requirements, execute the reviewed protocol and supply measurements; this node has not run an experiment."
+      }
+    ],
+    "test_plan": {
+      "design": "resolve_first",
+      "blocked_design": "common cause",
+      "manipulate": [],
+      "measure": [],
+      "mediator": null,
+      "controls": [],
+      "steps": [
+        "Confirm whether \"water density\" [generation-specifications-hydro-runner-and-alternator-p0001] denotes the same quantity as \"Low power density\".",
+        "If the meanings differ, restate the hypothesis in the sources' own terms and run Deepen again."
+      ],
+      "fails_if": null,
+      "reason": "meaning differences between linked sources",
+      "variables": [],
+      "protocol": {},
+      "missing_requirements": [
+        {
+          "kind": "protocol",
+          "requirement": "replicates"
+        },
+        {
+          "kind": "protocol",
+          "requirement": "acceptance_criterion"
+        },
+        {
+          "kind": "composition",
+          "requirement": "Resolve semantic, scope or evidence concerns."
+        }
+      ],
+      "readiness": "needs_input",
+      "executed": false,
+      "control_policy": "Candidate controls require causal review; do not adjust automatically.",
+      "statistical_validity": "not_established",
+      "suggested_procedures": {}
+    },
+    "relation_edges": 71,
+    "bridge_check": "encoder",
+    "encoded_terms": 46,
+    "graph_reused": false,
+    "incomplete": false,
+    "stop_reason": null,
+    "budget_used": {
+      "rounds": 0,
+      "candidates": 0,
+      "edges": 71,
+      "bytes": 26972,
+      "seconds": 0.656
+    },
+    "snapshot": {
+      "as_of": 1796114183,
+      "chunk_count": 130,
+      "fingerprint": "aa40f83474ef48b04060881f965eb29b35cd7e3cdfc5c0e2deae5808e20c2eff"
+    },
+    "progress": {
+      "status": "initial_review",
+      "focus": null,
+      "new_source_evidence": null,
+      "requirements_resolved": false,
+      "reviewed_action_count": 0
+    }
+  },
+  "response_plan": {
+    "schema": "response-plan-v1",
+    "detail": "standard",
+    "explicit": false,
+    "mode": "existing_task",
+    "format": "prose",
+    "output_media": "text/markdown",
+    "sentence_budget": 3,
+    "item_budget": 8,
+    "requested_limits": {},
+    "content_query": "Deepen idea 1",
+    "retrieval_budget": 5,
+    "flags": {
+      "long_response": false,
+      "expand_retrieval": false,
+      "extended_overview": false,
+      "table": false,
+      "bullets": false,
+      "numbered": false,
+      "report": false,
+      "html": false,
+      "markdown": true,
+      "template_requested": false
+    },
+    "reasons": [],
+    "budget_scope": "optional overview/list sentences; required proof is preserved",
+    "word_limit_enforced": false
+  },
+  "evidence_panel": {
+    "schema": "evidence-panel-v1",
+    "sources": [
+      {
+        "document_id": "chemistry-activity-regulated-redox-flow-cell-p0002",
+        "excerpt": "Low power density limits practical heat conversion.",
+        "role": "answer",
+        "start": 118,
+        "end": 169,
+        "chunk_sha256": "825a6a48608476a2fdd8ac6566d8b7c1ddba52ea6bfc94c45577600443e58bfe"
+      },
+      {
+        "document_id": "generation-specifications-hydro-runner-and-alternator-p0001",
+        "excerpt": "Hydraulic power scales with water density, gravity, flow and net head.",
+        "role": "answer",
+        "start": 0,
+        "end": 70,
+        "chunk_sha256": "57beceb16acc42f4c3d0d704068761473752d074c354b6ca31cc6dee9b2eea89"
+      }
+    ],
+    "calculations": []
+  }
+}

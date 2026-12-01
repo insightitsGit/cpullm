@@ -1,0 +1,55 @@
+{
+  "namespace": "bitcoin_futures_40d86df5a4",
+  "rows": 13,
+  "sources": {
+    "transactions": [
+      "https://developer.bitcoin.org/devguide/transactions.html",
+      [
+        "Bitcoin transaction inputs refer to previous outputs by transaction ID and output index. Outputs contain an amount in satoshis and a spending condition. Unspent outputs form the UTXO set. A wallet balance represents spendable outputs rather than an account field on the ledger.",
+        "Transaction identifiers and output amounts belong to the public ledger. Wallet-side identities, labels and private keys are maintained separately. Applications should avoid including private customer metadata in public transaction data."
+      ]
+    ],
+    "peers": [
+      "https://developer.bitcoin.org/devguide/p2p_network.html",
+      [
+        "Full nodes independently validate blocks and transactions. Peer networking distributes this data, while consensus rules determine validity. A pruned node still validates the chain while retaining less historical block data."
+      ]
+    ],
+    "transport": [
+      "https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki",
+      [
+        "BIP324 defines encrypted Bitcoin peer-to-peer transport. Transport encryption protects message contents against passive observation on a link. It does not remove public ledger data, conceal all connection metadata, or provide authenticated peer identity."
+      ]
+    ],
+    "rpc": [
+      "https://bitcoincore.org/en/doc/",
+      [
+        "Bitcoin Core exposes separate RPC interfaces for node operation and wallet operations. Applications should treat wallet access, credentials, backups and operational logs as sensitive. Use synthetic secrets when checking that redaction and access policies are enforced."
+      ]
+    ],
+    "lightning": [
+      "https://lightning.network/lightning-network-paper.pdf",
+      [
+        "Lightning payment channels allow repeated transfers off the Bitcoin blockchain. Opening and settling channels can require Bitcoin block space.",
+        "Payment channels can reduce the number of on-chain transactions per payment. The benefit depends on how many transfers share the on-chain cost of establishing and settling a channel.",
+        "Lightning participants commit funds to channels. Payment feasibility depends on usable channel balances along a route, so off-chain payment scaling introduces liquidity management."
+      ]
+    ],
+    "segwit": [
+      "https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki",
+      [
+        "Segregated Witness assigns different weight to witness and non-witness bytes. Bitcoin limits total block weight, so transaction construction affects how much block space each payment consumes.",
+        "Segregated Witness changes transaction identifier construction to exclude witness data. Removing third-party witness malleability simplifies unconfirmed transaction chains used by payment channels."
+      ]
+    ],
+    "filters": [
+      "https://github.com/bitcoin/bips/blob/master/bip-0157.mediawiki",
+      [
+        "Compact block filters let lightweight Bitcoin clients match wallet interests locally. The client downloads relevant blocks after matching compact filters instead of submitting a wallet-specific filter to peers.",
+        "Compact block filters trade bandwidth and local processing for improved query privacy relative to server-side wallet filtering. False positives can require extra block downloads.",
+        "A lightweight wallet can use compact block filters without locally validating the complete blockchain. Full nodes independently enforce consensus rules, whereas light-client synchronization offers a different security model."
+      ]
+    ]
+  },
+  "content_type": "curated source paraphrases and defensive guidance"
+}
