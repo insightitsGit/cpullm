@@ -102,7 +102,8 @@ The original requirements, kept here so the result can be checked against them:
 ### Derive milestone 4: frozen pilot benchmark
 
 **Done.** Cases frozen in `80af26f`, recorded run `f29e358`. The report is
-`docs/research/derive-node/M4-REPORT.md`.
+`docs/research/derive-node/M4-REPORT.md`. The plan that was followed is
+[docs/research/derive-node/M4-HANDOFF.md](research/derive-node/M4-HANDOFF.md).
 
 - **Wrong published: 0** across every configuration.
 - 33 derived and correct, 4 true but incomplete, 5 refuted, 4 not-derivable handled, 3 rejected (49 cases).
