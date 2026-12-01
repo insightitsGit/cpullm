@@ -148,3 +148,22 @@ These four true statements stayed incomplete. Each was an accepted outcome for t
 Wire `Derive:` into `ask`. The pilot's safety property holds, and reframing is the part that produces cited sums, residue proofs, and arithmetic explanations. The Math node verifies the trigonometric identities and does not explain those other three domains.
 
 Keep the route on the forms the parser already accepts. Do not describe the four incomplete true statements as solved. The follow-ups that should travel with the wiring are: explain `a*(b + c)` from the distributive property itself, explain a short power as repeated multiplication, and cite a sum-of-squares formula. Merging to `main` stays with the owner.
+
+## Independent check (2026-12-01, Linux cloud container)
+
+- **Freeze order verified.** The cases and runner were committed in `80af26f` before the results (`1b7153e`). The
+  canonical SHA-256 of the cases equals the recorded `cases_sha256` (`d54d8c7d…`). The results field
+  `freeze_commit` records the code commit of the run (`f29e358`), not the case freeze (`80af26f`).
+- **Recorded results re-scored** with an independent scorer against the frozen expectations: the same totals in
+  every configuration, and **0 wrong published in all ten configurations**.
+- **Partial re-run on slower hardware:**
+  - the first 7 cases ran before the run was stopped for time;
+  - 6 of 7 matched;
+  - `Show sec(x)**2 + csc(x)**2 = sec(x)**2*csc(x)**2` was **incomplete** (21.7 s against the 10 s budget), where
+    the recorded run derived it.
+
+  Results under a wall-clock budget depend on machine speed. An incomplete result is never wrong, but derived
+  counts can be lower on slower machines. A state budget (`max_states`) instead of a time budget would make runs
+  reproducible across machines.
+- **Frozen injection trap.** It reads `Show import('os') = 1`: the underscores of `__import__` were lost when the
+  case was copied from the markdown handoff. It was still rejected. A v2 should restore the dunder form.
