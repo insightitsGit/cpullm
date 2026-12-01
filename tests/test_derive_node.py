@@ -167,3 +167,57 @@ def test_a_reframe_set_keeps_only_the_named_families(kb, rules):
     assert derive('Show n**2 - n is even', kb=kb, rules=rules, reframe={'exponential'})['status'] == 'incomplete'
     with pytest.raises(ValueError):
         derive(problem, kb=kb, rules=rules, reframe={'not-a-family'})
+
+
+def test_larger_moduli_prove_known_theorems_and_refute_false_claims(kb, rules):
+    for problem in ('Show n**5 - n is divisible by 30', 'Show n**7 - n is divisible by 42',
+                    'Show (6*k + 1)**2 - 1 is divisible by 24'):
+        receipt = derive(problem, kb=kb, rules=rules)
+        assert receipt['status'] == 'derived', problem
+        assert all(step['check'] == 'exact' for step in receipt['steps'])
+    thirty = derive('Show n**5 - n is divisible by 30', kb=kb, rules=rules)
+    assert len([s for s in thirty['steps'] if s['kind'] == 'case']) == 30
+    assert 'modulo 30' in thirty['coverage']
+    assert derive('Show n**2 + n + 41 is divisible by 41', kb=kb, rules=rules)['counterexample']['at'] == {'n': '1'}
+    false = derive('Show n**5 - n is divisible by 60', kb=kb, rules=rules)
+    assert false['status'] == 'refuted'
+    assert derive('Show n**3 - n is divisible by 101', kb=kb, rules=rules)['status'] == 'needs_clarification'
+
+
+def test_two_variable_residue_cases_and_the_case_limit(kb, rules):
+    receipt = derive('Show (2*a + 1) + (2*b + 1) is even', kb=kb, rules=rules)
+    assert receipt['status'] == 'derived'
+    assert 'the 4 combinations' in receipt['coverage']
+    assert derive('Show a**2 + b**2 is even', kb=kb, rules=rules)['status'] == 'refuted'
+    assert derive('Show a*b*c is divisible by 11', kb=kb, rules=rules)['status'] == 'needs_clarification'
+    assert derive('Show a*b*c*d is even', kb=kb, rules=rules)['status'] == 'needs_clarification'
+
+
+def test_prime_claims_are_refuted_or_left_incomplete(kb, rules):
+    euler = derive('Show n**2 + n + 41 is prime', kb=kb, rules=rules)
+    assert euler['status'] == 'refuted' and euler['counterexample']['at'] == {'n': '40'}
+    fermat = derive('Show 2**(2**n) + 1 is prime', kb=kb, rules=rules)
+    assert fermat['status'] == 'refuted' and fermat['counterexample']['lhs'] == '4294967297'
+    assert derive('Show 97 is prime', kb=kb, rules=rules)['status'] == 'checked'
+    assert derive('Show 91 is prime', kb=kb, rules=rules)['status'] == 'refuted'
+    open_ended = derive('Show 2*n + 3 is prime', kb=kb, rules=rules)
+    assert open_ended['status'] == 'refuted'          # n = 3 gives 9
+
+
+def test_finite_range_checks_say_exactly_what_they_cover(kb, rules):
+    ok = derive('Check n**2 + n + 41 is prime for n from 0 to 39', kb=kb, rules=rules)
+    assert ok['status'] == 'checked' and 'exactly the 40 integers' in ok['coverage']
+    assert 'not a proof' in ok['coverage']
+    bad = derive('Check n**2 + n + 41 is prime for n from 0 to 40', kb=kb, rules=rules)
+    assert bad['status'] == 'refuted' and bad['counterexample']['at'] == {'n': '40'}
+    assert derive('Check n*(n + 1) = n**2 + n for n from -5 to 5', kb=kb, rules=rules)['status'] == 'checked'
+    assert derive('Check n**2 = n for n from 0 to 5', kb=kb, rules=rules)['status'] == 'refuted'
+    goldbach = derive('Check Goldbach for n from 4 to 10000', kb=kb, rules=rules)
+    assert goldbach['status'] == 'checked' and goldbach['examples'][0] == '4 = 2 + 2'
+    collatz = derive('Check Collatz for n from 1 to 10000', kb=kb, rules=rules)
+    assert collatz['status'] == 'checked'
+    robin = derive('Check Robin for n from 5041 to 20000', kb=kb, rules=rules)
+    assert robin['status'] == 'checked_approximate' and 'not a proof' in robin['coverage']
+    assert derive('Check Robin for n from 1 to 5040', kb=kb, rules=rules)['status'] == 'needs_clarification'
+    assert derive('Check Goldbach for n from 4 to 10**9', kb=kb, rules=rules)['status'] == 'needs_clarification'
+    assert derive('Prove the Collatz conjecture', kb=kb, rules=rules)['status'] == 'needs_clarification'

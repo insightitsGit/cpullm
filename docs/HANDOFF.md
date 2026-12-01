@@ -75,6 +75,12 @@ the GitHub source repositories work.
 
 **M3.** Reframing is implemented: exponential form (curated; not in the extracted 1e modules), residue case splits, pairing, geometric series, telescoping, and repeated-addition explanations capped at 12 copies. The next milestone is the frozen pilot benchmark.
 
+**After M4 (2026-12-01, `research/derive-node`):**
+- residue proofs take moduli up to 100 and up to 3 variables;
+- `Show <E> is prime` and `Check <claim> for <n> from <a> to <b>` (Goldbach, Collatz, Robin) are in
+  `src/cpu_llm/derive_check.py`;
+- the open-problem run is in `docs/research/derive-node/open-problems.md`.
+
 The Derive node is on `main` as a Python API (`cpu_llm.derive_node.derive`) and is **not wired into `Appliance.ask`** yet; that is milestone 5.
 
 ## 4. Next work, in order

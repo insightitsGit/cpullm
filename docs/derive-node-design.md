@@ -201,6 +201,13 @@ claim a general proof system: such a result is labelled with the cases and repre
    - **Residues.** "For all n" is a case split `n = m*k + r`. Each residue is checked by polynomial division,
      and the result is labelled as covering exactly those residues. The words "divisible" and "multiple" are
      the Prealgebra definitions in `m53009`. A false claim is refuted with an integer counterexample.
+     *Extended on 2026-12-01:* moduli up to 100, up to 3 integer variables, and at most 1,000 residue cases per
+     argument, within the time budget. See `docs/research/derive-node/open-problems.md`.
+   - **Primes and finite checks** (2026-12-01, `src/cpu_llm/derive_check.py`):
+     - `Show <E> is prime` is refuted by a value that is not prime, and is otherwise `incomplete`;
+     - `Check <claim> for <n> from <a> to <b>` checks every integer in the range;
+     - the named checks are `Goldbach`, `Collatz` and `Robin`;
+     - statuses are `checked` and `checked_approximate`, with coverage that says it is not a proof for every n.
    - **Sums.** Subscripted definition formulas are loaded (`S_n`, the geometric formula) but are not used as
      ordinary rewrite rules. An arithmetic series is paired and then cites the series formula; a geometric
      series cites its formula and records `r != 1`; a partial-fraction telescope is checked term by term.
