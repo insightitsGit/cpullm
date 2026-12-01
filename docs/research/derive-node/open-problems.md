@@ -86,7 +86,14 @@ a Riemann-hypothesis check that reduces to integers, but a finite range is evide
 ## 5. Safety checks
 
 - Frozen milestone-2 benchmark, re-run after the change: 22/22 derived, **0 wrong**, 4/4 refuted; algebra-only 0/22.
-- The frozen milestone-4 benchmark result is in section 6.
+- Frozen milestone-4 benchmark, re-run after the change (49 cases, 10 configurations; the recorded results file is
+  unchanged):
+  - **0 wrong published** in every configuration;
+  - every outcome matches the recorded run except `sec(x)**2 + csc(x)**2 = sec(x)**2*csc(x)**2`, which is
+    `incomplete_but_true` here in each configuration. It ran out of its 10-second budget on this machine, as in the
+    independent check before this change. It is trigonometry search, which this change does not touch.
+- Full suite: 1,510 passed, with the 3 known failures (`test_cycle_composition.py` ×2,
+  `test_request_pipeline_benchmark.py::test_fresh_corpus_keeps_the_counts_and_drops_known_names`).
 - New tests in `tests/test_derive_node.py`:
   - false claims at larger moduli and with two variables are refuted;
   - the limits return `needs_clarification`;
