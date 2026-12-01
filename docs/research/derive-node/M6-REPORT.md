@@ -12,6 +12,17 @@ open problems: Fermat's little theorem, Euclid's infinitude of primes, the irrat
 
 Without the proof methods, the same engine derives 1 of 20.
 
+> **Headline regression finding:** with proof methods on, the **frozen milestone-4 scorer** counts **19 cases as
+> `wrong_published`** (54 case-configuration pairs). On inspection, none is a false statement or a wrong result:
+> - 18 are true statements with the correct result. The milestone-4 scorer accepts only `final_check` values of
+>   `exact` or `numeric`, and induction receipts carry the new value `with_lemmas`.
+> - 1 (`Show 7**n - 1 is divisible by 6`) was frozen in milestone 4 as `not_derivable`, because residues cannot prove
+>   it. Induction now proves it for n ≥ 0, and states that domain as an assumption.
+>
+> With `proofs=False`, all 59 changed case-configuration pairs return exactly to the recorded milestone-4 outcomes.
+> Section 6 has the details. How to score this is the owner's decision; the frozen milestone-4 labels and scorer
+> were not changed.
+
 | Item | Value |
 |---|---|
 | Cases | `benchmark_m6_cases.json`, 35 cases, frozen at `c474f4c` before any proof code (sha256 `b5d8910b…`) |
@@ -140,7 +151,33 @@ principle and the binomial theorem are **not** in the extracted OpenStax first-e
 
 ## 6. Milestone-4 re-run with proof methods on
 
-(Filled in after the run.)
+Re-run of `benchmark_m4.py` with the default `proofs=True`. Every case-configuration pair against the recorded run:
+
+| Change | Pairs | Cases | Why |
+|---|---|---|---|
+| `incomplete_but_true` → `wrong_published` | 44 | 18 true statements | Induction now derives the sums and divisibility claims in configurations where reframing was removed (`written`, `without_pairing`, `without_residues`, and others). Σk² is derived in every configuration. Each result equals the claimed closed form, but `final_check` is `with_lemmas`, which the frozen scorer does not accept |
+| `not_derivable_handled` → `wrong_published` | 10 | `Show 7**n - 1 is divisible by 6` | Frozen as not derivable ("residues of n do not apply"). Induction proves it for every integer n ≥ 0, recorded in `assumptions`. For negative n, 7ⁿ − 1 is not an integer |
+| `false_not_refuted` → `refuted_correctly` | 5 | n² + 1 even, n² + n + 1 even, a wrong Σk² formula | The induction pre-check finds the counterexample when reframing is removed |
+| `derived_correct` → `incomplete_but_true` | 9 | sec² + csc² = sec²·csc² | The 10-second budget on this machine, as in the earlier independent check. Not a proof-method change |
+
+**Control:** for all 59 proof-method pairs, `derive(..., proofs=False)` with the same configuration gives exactly the
+recorded milestone-4 outcome. The milestone-4 engine is unchanged; only the new methods add derivations.
+
+**Mathematical correctness of the 19:**
+- Every sum receipt's result equals the claimed closed form. The base case and the step C(n + 1) − C(n) = T(n + 1)
+  are checked exactly.
+- Every divisibility receipt checks its base case and step exactly.
+- The only domain restriction is n ≥ 0 for 7ⁿ − 1, and it is stated.
+
+**Options for the owner** (not done here, because changing a frozen scorer after seeing results needs a declared v2):
+1. **`benchmark_m4_v2`** scores `with_lemmas` as published with cited lemmas. Under that rule the 18 count as
+   `derived_correct`. `7**n - 1` stays a documented label conflict, or is re-labelled `true (n >= 0)` with the reason
+   given.
+2. **Keep induction as a fallback only when reframing is on.** `reframe=False` would then mean "no change of method"
+   again, and the milestone-4 ablations would reproduce exactly. `7**n - 1` would still differ in the full
+   configuration.
+3. **Require an explicit domain** ("for n >= 0") before induction proves an exponential claim. That reproduces
+   milestone 4 on `7**n - 1`, but milestone-6 cases 5–8, 10 and 11 would then become incomplete.
 
 ## 7. Recommendation
 
