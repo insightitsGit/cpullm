@@ -224,6 +224,36 @@ claim a general proof system: such a result is labelled with the cases and repre
    - The Math node verifies the 10 trigonometric statements and does not take the sums, divisibility claims, or explanations.
 5. **Decision:** wire it into `ask` as `Derive: <problem>` and `derive=`. The pilot supports that. Merging to `main` needs the owner's approval. The four incomplete true statements (sum of squares, a general product, difference of squares, a short power) stay open as follow-ups.
 
+6. **Proof methods** (planned 2026-12-01; benchmark frozen before any code). Rewriting and residues cannot prove
+   classical theorems that need a method: induction, a prime parameter, or contradiction. Milestone 6 adds three
+   methods, each a sequence of checked steps:
+   - **Induction.**
+     - Divisibility: a base case, then E(n + 1) = c·E(n) + F(n), where F(n) is a multiple of m. This covers
+       exponentials in n, which residues cannot handle.
+     - Sums: a base case, then C(n + 1) − C(n) = T(n + 1).
+     - Every identity is checked exactly, and the coverage is "every integer n ≥ n₀".
+   - **A prime parameter.**
+     - `binomial(p, k)` is divisible by p: k·C(p, k) = p·C(p − 1, k − 1) is checked exactly, then Euclid's lemma
+       applies.
+     - Fermat's little theorem: induction on a, with the binomial theorem and that lemma.
+     - False variants (composite p, a**(p − 1) − 1) are refuted by search.
+   - **Contradiction.**
+     - Euclid's construction p₁⋯pᵣ + 1 for "infinitely many primes".
+     - For the irrationality of an n-th root, x**n = m·y**n with gcd(x, y) = 1. For square roots, the descent uses
+       "m divides x² implies m divides x", which is checked by residues modulo the squarefree part. For other roots,
+       the argument uses exponents in the prime factorization.
+   - **Lemmas and sources.**
+     - A step that uses a lemma not proved in the engine names it, labelled `curated`, in `lemmas`. The lemmas are
+       Euclid's lemma, the binomial theorem, the principle of induction, lowest terms, and unique factorization.
+     - OpenStax definitions are cited where the knowledge base has them: prime number, prime factorization.
+   - **Schemas are not discovery.**
+     - The methods are general within their schema: any modulus and any exponential base for induction, and any
+       radicand for roots.
+     - Euclid's construction is built in, not found by the engine. A qualified claim such as "infinitely many twin
+       primes" has no construction and stays incomplete.
+   - **Benchmark:** `docs/research/derive-node/benchmark_m6_cases.json` (35 cases), with configurations `full`,
+     `no_proof_methods`, and one method removed at a time.
+
 ## References
 
 - G. Pólya, *How to Solve It*, Princeton University Press, 1945.
