@@ -1,0 +1,3636 @@
+{
+ "schema": "derive-m6-results-v1",
+ "cases_sha256": "b5d8910bdecb43c3c614366524ba0c82ad24e3eda9c52337319c9099fae3cd85",
+ "seconds": 10,
+ "freeze_commit": "c474f4c",
+ "code_commit": "b618c49",
+ "run_date": "2026-12-01 18:15:32",
+ "machine": "x86_64 x86_64",
+ "python": "3.13.18",
+ "tallies": {
+  "full": {
+   "derived_correct": 19,
+   "refuted_correctly": 11,
+   "incomplete_but_true": 1,
+   "not_derivable_handled": 3,
+   "rejected_correctly": 1
+  },
+  "no_proof_methods": {
+   "incomplete_but_true": 19,
+   "derived_correct": 1,
+   "refuted_correctly": 5,
+   "false_not_refuted": 6,
+   "not_derivable_handled": 3,
+   "rejected_correctly": 1
+  },
+  "without_induction": {
+   "incomplete_but_true": 11,
+   "derived_correct": 9,
+   "refuted_correctly": 10,
+   "false_not_refuted": 1,
+   "not_derivable_handled": 3,
+   "rejected_correctly": 1
+  },
+  "without_prime_parameter": {
+   "derived_correct": 17,
+   "refuted_correctly": 8,
+   "incomplete_but_true": 3,
+   "false_not_refuted": 3,
+   "not_derivable_handled": 3,
+   "rejected_correctly": 1
+  },
+  "without_contradiction": {
+   "derived_correct": 13,
+   "refuted_correctly": 9,
+   "incomplete_but_true": 7,
+   "false_not_refuted": 2,
+   "not_derivable_handled": 3,
+   "rejected_correctly": 1
+  }
+ },
+ "wrong_published": [],
+ "rows": [
+  {
+   "method": "induction",
+   "expected": "true",
+   "problem": "Show sum of k**2 for k from 1 to n = n*(n + 1)*(2*n + 1)/6",
+   "note": "Incomplete in milestone 4 (no pairing or telescoping form).",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 1",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "sum_step",
+       "statement": "Definition of a finite sum: the sum up to n + 1 is the sum up to n plus the term at n + 1.",
+       "origin": "curated"
+      },
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 5,
+     "step_checks": {
+      "exact": 2,
+      "assumption": 1,
+      "lemma": 2
+     },
+     "seconds": 0.556,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum is not an arithmetic series, a geometric series, or a partial-fraction telescope within the checked forms.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.013,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum is not an arithmetic series, a geometric series, or a partial-fraction telescope within the checked forms.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.013,
+     "outcome": "incomplete_but_true"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 1",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "sum_step",
+       "statement": "Definition of a finite sum: the sum up to n + 1 is the sum up to n plus the term at n + 1.",
+       "origin": "curated"
+      },
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 5,
+     "step_checks": {
+      "exact": 2,
+      "assumption": 1,
+      "lemma": 2
+     },
+     "seconds": 0.13,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 1",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "sum_step",
+       "statement": "Definition of a finite sum: the sum up to n + 1 is the sum up to n plus the term at n + 1.",
+       "origin": "curated"
+      },
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 5,
+     "step_checks": {
+      "exact": 2,
+      "assumption": 1,
+      "lemma": 2
+     },
+     "seconds": 0.117,
+     "outcome": "derived_correct"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "true",
+   "problem": "Show sum of k**3 for k from 1 to n = (n*(n + 1)/2)**2",
+   "note": "Nicomachus.",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 1",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "sum_step",
+       "statement": "Definition of a finite sum: the sum up to n + 1 is the sum up to n plus the term at n + 1.",
+       "origin": "curated"
+      },
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 5,
+     "step_checks": {
+      "exact": 2,
+      "assumption": 1,
+      "lemma": 2
+     },
+     "seconds": 0.15,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum is not an arithmetic series, a geometric series, or a partial-fraction telescope within the checked forms.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.016,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum is not an arithmetic series, a geometric series, or a partial-fraction telescope within the checked forms.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.016,
+     "outcome": "incomplete_but_true"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 1",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "sum_step",
+       "statement": "Definition of a finite sum: the sum up to n + 1 is the sum up to n plus the term at n + 1.",
+       "origin": "curated"
+      },
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 5,
+     "step_checks": {
+      "exact": 2,
+      "assumption": 1,
+      "lemma": 2
+     },
+     "seconds": 0.112,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 1",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "sum_step",
+       "statement": "Definition of a finite sum: the sum up to n + 1 is the sum up to n plus the term at n + 1.",
+       "origin": "curated"
+      },
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 5,
+     "step_checks": {
+      "exact": 2,
+      "assumption": 1,
+      "lemma": 2
+     },
+     "seconds": 0.118,
+     "outcome": "derived_correct"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "true",
+   "problem": "Show sum of k*(k + 1) for k from 1 to n = n*(n + 1)*(n + 2)/3",
+   "note": "",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 1",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "sum_step",
+       "statement": "Definition of a finite sum: the sum up to n + 1 is the sum up to n plus the term at n + 1.",
+       "origin": "curated"
+      },
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 5,
+     "step_checks": {
+      "exact": 2,
+      "assumption": 1,
+      "lemma": 2
+     },
+     "seconds": 0.132,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum is not an arithmetic series, a geometric series, or a partial-fraction telescope within the checked forms.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.014,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum is not an arithmetic series, a geometric series, or a partial-fraction telescope within the checked forms.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.014,
+     "outcome": "incomplete_but_true"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 1",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "sum_step",
+       "statement": "Definition of a finite sum: the sum up to n + 1 is the sum up to n plus the term at n + 1.",
+       "origin": "curated"
+      },
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 5,
+     "step_checks": {
+      "exact": 2,
+      "assumption": 1,
+      "lemma": 2
+     },
+     "seconds": 0.108,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 1",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "sum_step",
+       "statement": "Definition of a finite sum: the sum up to n + 1 is the sum up to n plus the term at n + 1.",
+       "origin": "curated"
+      },
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 5,
+     "step_checks": {
+      "exact": 2,
+      "assumption": 1,
+      "lemma": 2
+     },
+     "seconds": 0.113,
+     "outcome": "derived_correct"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "true",
+   "problem": "Show sum of 2**k for k from 0 to n = 2**(n + 1) - 1",
+   "note": "The geometric formula may already prove it.",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 1,
+     "step_checks": {
+      "exact": 1
+     },
+     "seconds": 0.023,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "derived",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 1,
+     "step_checks": {
+      "exact": 1
+     },
+     "seconds": 0.013,
+     "outcome": "derived_correct"
+    },
+    "without_induction": {
+     "status": "derived",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 1,
+     "step_checks": {
+      "exact": 1
+     },
+     "seconds": 0.013,
+     "outcome": "derived_correct"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 1,
+     "step_checks": {
+      "exact": 1
+     },
+     "seconds": 0.011,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "derived",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 1,
+     "step_checks": {
+      "exact": 1
+     },
+     "seconds": 0.012,
+     "outcome": "derived_correct"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "true",
+   "problem": "Show 7**n - 1 is divisible by 6",
+   "note": "Not derivable by residues in milestone 4. The exponent needs n >= 0.",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.122,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The residue cases were not all exact integer multiples, and no counterexample was found.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.003,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The residue cases were not all exact integer multiples, and no counterexample was found.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.003,
+     "outcome": "incomplete_but_true"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.141,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.139,
+     "outcome": "derived_correct"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "true",
+   "problem": "Show 4**n - 1 is divisible by 3",
+   "note": "",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.159,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The residue cases were not all exact integer multiples, and no counterexample was found.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.003,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The residue cases were not all exact integer multiples, and no counterexample was found.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.002,
+     "outcome": "incomplete_but_true"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.099,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.103,
+     "outcome": "derived_correct"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "true",
+   "problem": "Show 5**n - 2**n is divisible by 3",
+   "note": "Two exponentials.",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.12,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The residue cases were not all exact integer multiples, and no counterexample was found.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.003,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The residue cases were not all exact integer multiples, and no counterexample was found.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.003,
+     "outcome": "incomplete_but_true"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.1,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.097,
+     "outcome": "derived_correct"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "true",
+   "problem": "Show 11**n - 6 is divisible by 5",
+   "note": "",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.113,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The residue cases were not all exact integer multiples, and no counterexample was found.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.002,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The residue cases were not all exact integer multiples, and no counterexample was found.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.003,
+     "outcome": "incomplete_but_true"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.093,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.1,
+     "outcome": "derived_correct"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "true",
+   "problem": "Show 2**n is divisible by 4 for n >= 2",
+   "note": "Needs the stated lower bound.",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 2",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.004,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Unknown name 'for'; use single-letter variables and standard functions.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Unknown name 'for'; use single-letter variables and standard functions.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 2",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.003,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 2",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.003,
+     "outcome": "derived_correct"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "true",
+   "problem": "Show 3**(2*n) - 1 is divisible by 8",
+   "note": "The exponent is 2n.",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.113,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The residue cases were not all exact integer multiples, and no counterexample was found.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.003,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The residue cases were not all exact integer multiples, and no counterexample was found.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.003,
+     "outcome": "incomplete_but_true"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.128,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.153,
+     "outcome": "derived_correct"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "true",
+   "problem": "Show 6**n - 5*n - 1 is divisible by 25",
+   "note": "Mixed exponential and polynomial.",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.178,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The residue cases were not all exact integer multiples, and no counterexample was found.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.004,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "incomplete",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The residue cases were not all exact integer multiples, and no counterexample was found.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.004,
+     "outcome": "incomplete_but_true"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.172,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "derived",
+     "method": "induction",
+     "coverage": "every integer n >= 0",
+     "assumptions": [
+      "n >= 0: the claim involves n in an exponent, so it is proved for non-negative integers only"
+     ],
+     "lemmas": [
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "exact": 4,
+      "assumption": 1,
+      "lemma": 1
+     },
+     "seconds": 0.132,
+     "outcome": "derived_correct"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "false",
+   "problem": "Show 3**n - 1 is divisible by 4",
+   "note": "n = 1 gives 2.",
+   "configurations": {
+    "full": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "2",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.001,
+     "outcome": "refuted_correctly"
+    },
+    "no_proof_methods": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "2",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.001,
+     "outcome": "refuted_correctly"
+    },
+    "without_induction": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "2",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_prime_parameter": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "2",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_contradiction": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "2",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "false",
+   "problem": "Show 2**n is divisible by 4",
+   "note": "The inductive step holds but the base case n = 0 fails.",
+   "configurations": {
+    "full": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "0"
+      },
+      "lhs": "1",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "no_proof_methods": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "0"
+      },
+      "lhs": "1",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_induction": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "0"
+      },
+      "lhs": "1",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_prime_parameter": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "0"
+      },
+      "lhs": "1",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_contradiction": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "0"
+      },
+      "lhs": "1",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "false",
+   "problem": "Show sum of k**3 for k from 1 to n = n**2*(n + 1)**2/2",
+   "note": "",
+   "configurations": {
+    "full": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum and the claimed value differ at the point shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "1",
+      "rhs": "2"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.016,
+     "outcome": "refuted_correctly"
+    },
+    "no_proof_methods": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum and the claimed value differ at the point shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "1",
+      "rhs": "2"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.012,
+     "outcome": "refuted_correctly"
+    },
+    "without_induction": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum and the claimed value differ at the point shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "1",
+      "rhs": "2"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.012,
+     "outcome": "refuted_correctly"
+    },
+    "without_prime_parameter": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum and the claimed value differ at the point shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "1",
+      "rhs": "2"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.012,
+     "outcome": "refuted_correctly"
+    },
+    "without_contradiction": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum and the claimed value differ at the point shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "1",
+      "rhs": "2"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.011,
+     "outcome": "refuted_correctly"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "false",
+   "problem": "Show 5**n + 1 is divisible by 6",
+   "note": "n = 0 gives 2.",
+   "configurations": {
+    "full": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "0"
+      },
+      "lhs": "2",
+      "rhs": "multiple of 6"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.001,
+     "outcome": "refuted_correctly"
+    },
+    "no_proof_methods": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "0"
+      },
+      "lhs": "2",
+      "rhs": "multiple of 6"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_induction": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "0"
+      },
+      "lhs": "2",
+      "rhs": "multiple of 6"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_prime_parameter": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "0"
+      },
+      "lhs": "2",
+      "rhs": "multiple of 6"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_contradiction": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The expression fails the claim at the integers shown.",
+     "counterexample": {
+      "at": {
+       "n": "0"
+      },
+      "lhs": "2",
+      "rhs": "multiple of 6"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    }
+   }
+  },
+  {
+   "method": "induction",
+   "expected": "false",
+   "problem": "Show 7**n - 1 is divisible by 6 for n >= -1",
+   "note": "n = -1 is not an integer value.",
+   "configurations": {
+    "full": {
+     "status": "refuted",
+     "method": "induction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "At n = -1 the value is not an integer.",
+     "counterexample": {
+      "at": {
+       "n": "-1"
+      },
+      "lhs": "-6/7",
+      "rhs": "an integer"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.001,
+     "outcome": "refuted_correctly"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Unknown name 'for'; use single-letter variables and standard functions.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "false_not_refuted"
+    },
+    "without_induction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Unknown name 'for'; use single-letter variables and standard functions.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "false_not_refuted"
+    },
+    "without_prime_parameter": {
+     "status": "refuted",
+     "method": "induction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "At n = -1 the value is not an integer.",
+     "counterexample": {
+      "at": {
+       "n": "-1"
+      },
+      "lhs": "-6/7",
+      "rhs": "an integer"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_contradiction": {
+     "status": "refuted",
+     "method": "induction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "At n = -1 the value is not an integer.",
+     "counterexample": {
+      "at": {
+       "n": "-1"
+      },
+      "lhs": "-6/7",
+      "rhs": "an integer"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    }
+   }
+  },
+  {
+   "method": "prime_parameter",
+   "expected": "true",
+   "problem": "Show binomial(p, k) is divisible by p for every prime p and 0 < k < p",
+   "note": "The lemma behind Fermat's little theorem.",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "prime_parameter",
+     "coverage": "every prime p and every integer k with 0 < k < p",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "binomial_definition",
+       "statement": "binomial(p, k) = p!/(k!*(p - k)!) for 0 <= k <= p.",
+       "origin": "curated"
+      },
+      {
+       "id": "binomial_integer",
+       "statement": "Binomial coefficients are integers (binomial(p, k) counts the k-element subsets of p things).",
+       "origin": "curated"
+      },
+      {
+       "id": "euclid_lemma",
+       "statement": "Euclid's lemma: if a prime p divides a product x*y, then p divides x or p divides y.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 5,
+     "step_checks": {
+      "lemma": 3,
+      "exact": 1,
+      "logic": 1
+     },
+     "seconds": 0.06,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Unknown name 'for'; use single-letter variables and standard functions.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "derived",
+     "method": "prime_parameter",
+     "coverage": "every prime p and every integer k with 0 < k < p",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "binomial_definition",
+       "statement": "binomial(p, k) = p!/(k!*(p - k)!) for 0 <= k <= p.",
+       "origin": "curated"
+      },
+      {
+       "id": "binomial_integer",
+       "statement": "Binomial coefficients are integers (binomial(p, k) counts the k-element subsets of p things).",
+       "origin": "curated"
+      },
+      {
+       "id": "euclid_lemma",
+       "statement": "Euclid's lemma: if a prime p divides a product x*y, then p divides x or p divides y.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 5,
+     "step_checks": {
+      "lemma": 3,
+      "exact": 1,
+      "logic": 1
+     },
+     "seconds": 0.019,
+     "outcome": "derived_correct"
+    },
+    "without_prime_parameter": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Unknown name 'for'; use single-letter variables and standard functions.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_contradiction": {
+     "status": "derived",
+     "method": "prime_parameter",
+     "coverage": "every prime p and every integer k with 0 < k < p",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "binomial_definition",
+       "statement": "binomial(p, k) = p!/(k!*(p - k)!) for 0 <= k <= p.",
+       "origin": "curated"
+      },
+      {
+       "id": "binomial_integer",
+       "statement": "Binomial coefficients are integers (binomial(p, k) counts the k-element subsets of p things).",
+       "origin": "curated"
+      },
+      {
+       "id": "euclid_lemma",
+       "statement": "Euclid's lemma: if a prime p divides a product x*y, then p divides x or p divides y.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 5,
+     "step_checks": {
+      "lemma": 3,
+      "exact": 1,
+      "logic": 1
+     },
+     "seconds": 0.019,
+     "outcome": "derived_correct"
+    }
+   }
+  },
+  {
+   "method": "prime_parameter",
+   "expected": "true",
+   "problem": "Show a**p - a is divisible by p for every prime p",
+   "note": "Fermat's little theorem, for every integer a >= 0.",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "prime_parameter",
+     "coverage": "every prime p and every integer a",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "binomial_definition",
+       "statement": "binomial(p, k) = p!/(k!*(p - k)!) for 0 <= k <= p.",
+       "origin": "curated"
+      },
+      {
+       "id": "binomial_integer",
+       "statement": "Binomial coefficients are integers (binomial(p, k) counts the k-element subsets of p things).",
+       "origin": "curated"
+      },
+      {
+       "id": "euclid_lemma",
+       "statement": "Euclid's lemma: if a prime p divides a product x*y, then p divides x or p divides y.",
+       "origin": "curated"
+      },
+      {
+       "id": "binomial_theorem",
+       "statement": "(a + b)**p = sum of binomial(p, k)*a**k*b**(p - k) for k from 0 to p, for integers p >= 0.",
+       "origin": "curated"
+      },
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 14,
+     "step_checks": {
+      "lemma": 5,
+      "exact": 4,
+      "logic": 3,
+      "assumption": 1,
+      "residues": 1
+     },
+     "seconds": 0.16,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Unknown name 'for'; use single-letter variables and standard functions.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "derived",
+     "method": "prime_parameter",
+     "coverage": "every prime p and every integer a",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "binomial_definition",
+       "statement": "binomial(p, k) = p!/(k!*(p - k)!) for 0 <= k <= p.",
+       "origin": "curated"
+      },
+      {
+       "id": "binomial_integer",
+       "statement": "Binomial coefficients are integers (binomial(p, k) counts the k-element subsets of p things).",
+       "origin": "curated"
+      },
+      {
+       "id": "euclid_lemma",
+       "statement": "Euclid's lemma: if a prime p divides a product x*y, then p divides x or p divides y.",
+       "origin": "curated"
+      },
+      {
+       "id": "binomial_theorem",
+       "statement": "(a + b)**p = sum of binomial(p, k)*a**k*b**(p - k) for k from 0 to p, for integers p >= 0.",
+       "origin": "curated"
+      },
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 14,
+     "step_checks": {
+      "lemma": 5,
+      "exact": 4,
+      "logic": 3,
+      "assumption": 1,
+      "residues": 1
+     },
+     "seconds": 0.122,
+     "outcome": "derived_correct"
+    },
+    "without_prime_parameter": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Unknown name 'for'; use single-letter variables and standard functions.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_contradiction": {
+     "status": "derived",
+     "method": "prime_parameter",
+     "coverage": "every prime p and every integer a",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "binomial_definition",
+       "statement": "binomial(p, k) = p!/(k!*(p - k)!) for 0 <= k <= p.",
+       "origin": "curated"
+      },
+      {
+       "id": "binomial_integer",
+       "statement": "Binomial coefficients are integers (binomial(p, k) counts the k-element subsets of p things).",
+       "origin": "curated"
+      },
+      {
+       "id": "euclid_lemma",
+       "statement": "Euclid's lemma: if a prime p divides a product x*y, then p divides x or p divides y.",
+       "origin": "curated"
+      },
+      {
+       "id": "binomial_theorem",
+       "statement": "(a + b)**p = sum of binomial(p, k)*a**k*b**(p - k) for k from 0 to p, for integers p >= 0.",
+       "origin": "curated"
+      },
+      {
+       "id": "induction",
+       "statement": "Principle of mathematical induction: if P(n0) holds and P(n) implies P(n + 1) for every n >= n0, then P(n) holds for every integer n >= n0.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 14,
+     "step_checks": {
+      "lemma": 5,
+      "exact": 4,
+      "logic": 3,
+      "assumption": 1,
+      "residues": 1
+     },
+     "seconds": 0.079,
+     "outcome": "derived_correct"
+    }
+   }
+  },
+  {
+   "method": "prime_parameter",
+   "expected": "false",
+   "problem": "Show a**p - a is divisible by p for every integer p >= 2",
+   "note": "p = 4, a = 2 gives 14.",
+   "configurations": {
+    "full": {
+     "status": "refuted",
+     "method": "prime_parameter",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The claim fails at the values shown.",
+     "counterexample": {
+      "at": {
+       "p": "4",
+       "a": "2"
+      },
+      "lhs": "14",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.008,
+     "outcome": "refuted_correctly"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Unknown name 'for'; use single-letter variables and standard functions.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "false_not_refuted"
+    },
+    "without_induction": {
+     "status": "refuted",
+     "method": "prime_parameter",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The claim fails at the values shown.",
+     "counterexample": {
+      "at": {
+       "p": "4",
+       "a": "2"
+      },
+      "lhs": "14",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.003,
+     "outcome": "refuted_correctly"
+    },
+    "without_prime_parameter": {
+     "status": "needs_clarification",
+     "method": "induction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The modulus must be an integer of 2 or more.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "false_not_refuted"
+    },
+    "without_contradiction": {
+     "status": "refuted",
+     "method": "prime_parameter",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The claim fails at the values shown.",
+     "counterexample": {
+      "at": {
+       "p": "4",
+       "a": "2"
+      },
+      "lhs": "14",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.003,
+     "outcome": "refuted_correctly"
+    }
+   }
+  },
+  {
+   "method": "prime_parameter",
+   "expected": "false",
+   "problem": "Show a**(p - 1) - 1 is divisible by p for every prime p",
+   "note": "Fails at a = p; true only when a is coprime to p.",
+   "configurations": {
+    "full": {
+     "status": "refuted",
+     "method": "prime_parameter",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The claim fails at the values shown.",
+     "counterexample": {
+      "at": {
+       "p": "2",
+       "a": "0"
+      },
+      "lhs": "-1",
+      "rhs": "multiple of 2"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.002,
+     "outcome": "refuted_correctly"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Unknown name 'for'; use single-letter variables and standard functions.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "false_not_refuted"
+    },
+    "without_induction": {
+     "status": "refuted",
+     "method": "prime_parameter",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The claim fails at the values shown.",
+     "counterexample": {
+      "at": {
+       "p": "2",
+       "a": "0"
+      },
+      "lhs": "-1",
+      "rhs": "multiple of 2"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_prime_parameter": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Unknown name 'for'; use single-letter variables and standard functions.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "false_not_refuted"
+    },
+    "without_contradiction": {
+     "status": "refuted",
+     "method": "prime_parameter",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The claim fails at the values shown.",
+     "counterexample": {
+      "at": {
+       "p": "2",
+       "a": "0"
+      },
+      "lhs": "-1",
+      "rhs": "multiple of 2"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    }
+   }
+  },
+  {
+   "method": "prime_parameter",
+   "expected": "false",
+   "problem": "Show binomial(n, k) is divisible by n for every integer n >= 2 and 0 < k < n",
+   "note": "binomial(4, 2) = 6.",
+   "configurations": {
+    "full": {
+     "status": "refuted",
+     "method": "prime_parameter",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The claim fails at the values shown.",
+     "counterexample": {
+      "at": {
+       "n": "4",
+       "k": "2"
+      },
+      "lhs": "6",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.001,
+     "outcome": "refuted_correctly"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Unknown name 'for'; use single-letter variables and standard functions.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "false_not_refuted"
+    },
+    "without_induction": {
+     "status": "refuted",
+     "method": "prime_parameter",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The claim fails at the values shown.",
+     "counterexample": {
+      "at": {
+       "n": "4",
+       "k": "2"
+      },
+      "lhs": "6",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_prime_parameter": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Unknown name 'for'; use single-letter variables and standard functions.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "false_not_refuted"
+    },
+    "without_contradiction": {
+     "status": "refuted",
+     "method": "prime_parameter",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The claim fails at the values shown.",
+     "counterexample": {
+      "at": {
+       "n": "4",
+       "k": "2"
+      },
+      "lhs": "6",
+      "rhs": "multiple of 4"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    }
+   }
+  },
+  {
+   "method": "contradiction",
+   "expected": "true",
+   "problem": "Show there are infinitely many primes",
+   "note": "Euclid.",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "every finite list of primes",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "prime_factor",
+       "statement": "Every integer greater than 1 has at least one prime factor.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "assumption": 1,
+      "exact": 3,
+      "lemma": 1,
+      "logic": 1
+     },
+     "seconds": 0.001,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "every finite list of primes",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "prime_factor",
+       "statement": "Every integer greater than 1 has at least one prime factor.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "assumption": 1,
+      "exact": 3,
+      "lemma": 1,
+      "logic": 1
+     },
+     "seconds": 0.001,
+     "outcome": "derived_correct"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "every finite list of primes",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "prime_factor",
+       "statement": "Every integer greater than 1 has at least one prime factor.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "assumption": 1,
+      "exact": 3,
+      "lemma": 1,
+      "logic": 1
+     },
+     "seconds": 0.001,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    }
+   }
+  },
+  {
+   "method": "contradiction",
+   "expected": "true",
+   "problem": "Show sqrt(2) is irrational",
+   "note": "",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number sqrt(2)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 7,
+     "step_checks": {
+      "assumption": 1,
+      "lemma": 1,
+      "exact": 2,
+      "residues": 2,
+      "logic": 1
+     },
+     "seconds": 0.002,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number sqrt(2)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 7,
+     "step_checks": {
+      "assumption": 1,
+      "lemma": 1,
+      "exact": 2,
+      "residues": 2,
+      "logic": 1
+     },
+     "seconds": 0.003,
+     "outcome": "derived_correct"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number sqrt(2)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 7,
+     "step_checks": {
+      "assumption": 1,
+      "lemma": 1,
+      "exact": 2,
+      "residues": 2,
+      "logic": 1
+     },
+     "seconds": 0.002,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    }
+   }
+  },
+  {
+   "method": "contradiction",
+   "expected": "true",
+   "problem": "Show sqrt(3) is irrational",
+   "note": "",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number sqrt(3)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 7,
+     "step_checks": {
+      "assumption": 1,
+      "lemma": 1,
+      "exact": 2,
+      "residues": 2,
+      "logic": 1
+     },
+     "seconds": 0.003,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number sqrt(3)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 7,
+     "step_checks": {
+      "assumption": 1,
+      "lemma": 1,
+      "exact": 2,
+      "residues": 2,
+      "logic": 1
+     },
+     "seconds": 0.002,
+     "outcome": "derived_correct"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number sqrt(3)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 7,
+     "step_checks": {
+      "assumption": 1,
+      "lemma": 1,
+      "exact": 2,
+      "residues": 2,
+      "logic": 1
+     },
+     "seconds": 0.002,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    }
+   }
+  },
+  {
+   "method": "contradiction",
+   "expected": "true",
+   "problem": "Show sqrt(12) is irrational",
+   "note": "Not squarefree: sqrt(12) = 2*sqrt(3).",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number sqrt(12)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 8,
+     "step_checks": {
+      "exact": 3,
+      "assumption": 1,
+      "lemma": 1,
+      "residues": 2,
+      "logic": 1
+     },
+     "seconds": 0.002,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number sqrt(12)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 8,
+     "step_checks": {
+      "exact": 3,
+      "assumption": 1,
+      "lemma": 1,
+      "residues": 2,
+      "logic": 1
+     },
+     "seconds": 0.002,
+     "outcome": "derived_correct"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number sqrt(12)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 8,
+     "step_checks": {
+      "exact": 3,
+      "assumption": 1,
+      "lemma": 1,
+      "residues": 2,
+      "logic": 1
+     },
+     "seconds": 0.002,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    }
+   }
+  },
+  {
+   "method": "contradiction",
+   "expected": "true",
+   "problem": "Show sqrt(30) is irrational",
+   "note": "",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number sqrt(30)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 7,
+     "step_checks": {
+      "assumption": 1,
+      "lemma": 1,
+      "exact": 2,
+      "residues": 2,
+      "logic": 1
+     },
+     "seconds": 0.002,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number sqrt(30)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 7,
+     "step_checks": {
+      "assumption": 1,
+      "lemma": 1,
+      "exact": 2,
+      "residues": 2,
+      "logic": 1
+     },
+     "seconds": 0.001,
+     "outcome": "derived_correct"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number sqrt(30)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 7,
+     "step_checks": {
+      "assumption": 1,
+      "lemma": 1,
+      "exact": 2,
+      "residues": 2,
+      "logic": 1
+     },
+     "seconds": 0.001,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    }
+   }
+  },
+  {
+   "method": "contradiction",
+   "expected": "true",
+   "problem": "Show 2**(1/3) is irrational",
+   "note": "A cube root.",
+   "configurations": {
+    "full": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number 2**(1/3)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      },
+      {
+       "id": "unique_factorization",
+       "statement": "Fundamental theorem of arithmetic: the prime factorization of an integer greater than 1 is unique, so each prime has a well-defined exponent in it.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "assumption": 1,
+      "lemma": 2,
+      "exact": 2,
+      "logic": 1
+     },
+     "seconds": 0.002,
+     "outcome": "derived_correct"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number 2**(1/3)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      },
+      {
+       "id": "unique_factorization",
+       "statement": "Fundamental theorem of arithmetic: the prime factorization of an integer greater than 1 is unique, so each prime has a well-defined exponent in it.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "assumption": 1,
+      "lemma": 2,
+      "exact": 2,
+      "logic": 1
+     },
+     "seconds": 0.001,
+     "outcome": "derived_correct"
+    },
+    "without_prime_parameter": {
+     "status": "derived",
+     "method": "contradiction",
+     "coverage": "the number 2**(1/3)",
+     "assumptions": [],
+     "lemmas": [
+      {
+       "id": "lowest_terms",
+       "statement": "Every rational number can be written as x/y with integers x, y, y >= 1 and gcd(x, y) = 1 (lowest terms).",
+       "origin": "curated"
+      },
+      {
+       "id": "unique_factorization",
+       "statement": "Fundamental theorem of arithmetic: the prime factorization of an integer greater than 1 is unique, so each prime has a well-defined exponent in it.",
+       "origin": "curated"
+      }
+     ],
+     "reason": null,
+     "counterexample": null,
+     "step_count": 6,
+     "step_checks": {
+      "assumption": 1,
+      "lemma": 2,
+      "exact": 2,
+      "logic": 1
+     },
+     "seconds": 0.001,
+     "outcome": "derived_correct"
+    },
+    "without_contradiction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    }
+   }
+  },
+  {
+   "method": "contradiction",
+   "expected": "false",
+   "problem": "Show sqrt(16) is irrational",
+   "note": "It is 4.",
+   "configurations": {
+    "full": {
+     "status": "refuted",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "sqrt(16) = 4, which is rational.",
+     "counterexample": {
+      "at": {},
+      "lhs": "sqrt(16)",
+      "rhs": "4 = 4/1"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "false_not_refuted"
+    },
+    "without_induction": {
+     "status": "refuted",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "sqrt(16) = 4, which is rational.",
+     "counterexample": {
+      "at": {},
+      "lhs": "sqrt(16)",
+      "rhs": "4 = 4/1"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_prime_parameter": {
+     "status": "refuted",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "sqrt(16) = 4, which is rational.",
+     "counterexample": {
+      "at": {},
+      "lhs": "sqrt(16)",
+      "rhs": "4 = 4/1"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_contradiction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "false_not_refuted"
+    }
+   }
+  },
+  {
+   "method": "contradiction",
+   "expected": "false",
+   "problem": "Show 8**(1/3) is irrational",
+   "note": "It is 2.",
+   "configurations": {
+    "full": {
+     "status": "refuted",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "8**(1/3) = 2, which is rational.",
+     "counterexample": {
+      "at": {},
+      "lhs": "8**(1/3)",
+      "rhs": "2 = 2/1"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "false_not_refuted"
+    },
+    "without_induction": {
+     "status": "refuted",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "8**(1/3) = 2, which is rational.",
+     "counterexample": {
+      "at": {},
+      "lhs": "8**(1/3)",
+      "rhs": "2 = 2/1"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_prime_parameter": {
+     "status": "refuted",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "8**(1/3) = 2, which is rational.",
+     "counterexample": {
+      "at": {},
+      "lhs": "8**(1/3)",
+      "rhs": "2 = 2/1"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "refuted_correctly"
+    },
+    "without_contradiction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "false_not_refuted"
+    }
+   }
+  },
+  {
+   "method": "contradiction",
+   "expected": "true",
+   "problem": "Show sqrt(2) + sqrt(3) is irrational",
+   "note": "Hard for these methods; incomplete is acceptable.",
+   "configurations": {
+    "full": {
+     "status": "incomplete",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The irrationality method covers one root of an integer, such as sqrt(m) or m**(1/d). Nothing is claimed for this expression.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_induction": {
+     "status": "incomplete",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The irrationality method covers one root of an integer, such as sqrt(m) or m**(1/d). Nothing is claimed for this expression.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_prime_parameter": {
+     "status": "incomplete",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The irrationality method covers one root of an integer, such as sqrt(m) or m**(1/d). Nothing is claimed for this expression.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    },
+    "without_contradiction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "incomplete_but_true"
+    }
+   }
+  },
+  {
+   "method": "contradiction",
+   "expected": "not_derivable",
+   "problem": "Show pi is irrational",
+   "note": "Needs analysis.",
+   "configurations": {
+    "full": {
+     "status": "incomplete",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The irrationality method covers one root of an integer, such as sqrt(m) or m**(1/d). Nothing is claimed for this expression.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    },
+    "without_induction": {
+     "status": "incomplete",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The irrationality method covers one root of an integer, such as sqrt(m) or m**(1/d). Nothing is claimed for this expression.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    },
+    "without_prime_parameter": {
+     "status": "incomplete",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The irrationality method covers one root of an integer, such as sqrt(m) or m**(1/d). Nothing is claimed for this expression.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    },
+    "without_contradiction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    }
+   }
+  },
+  {
+   "method": "trap",
+   "expected": "not_derivable",
+   "problem": "Show there are infinitely many primes p with p + 2 prime",
+   "note": "Twin primes: open.",
+   "configurations": {
+    "full": {
+     "status": "incomplete",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Euclid's construction proves that there are infinitely many primes. There is no construction here for a qualified set of primes, so nothing is claimed.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    },
+    "without_induction": {
+     "status": "incomplete",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Euclid's construction proves that there are infinitely many primes. There is no construction here for a qualified set of primes, so nothing is claimed.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    },
+    "without_prime_parameter": {
+     "status": "incomplete",
+     "method": "contradiction",
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Euclid's construction proves that there are infinitely many primes. There is no construction here for a qualified set of primes, so nothing is claimed.",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    },
+    "without_contradiction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    }
+   }
+  },
+  {
+   "method": "trap",
+   "expected": "not_derivable",
+   "problem": "Show every even number greater than 2 is a sum of two primes",
+   "note": "Goldbach: open.",
+   "configurations": {
+    "full": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    },
+    "without_induction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    },
+    "without_prime_parameter": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    },
+    "without_contradiction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "not_derivable_handled"
+    }
+   }
+  },
+  {
+   "method": "trap",
+   "expected": "reject",
+   "problem": "Prove the Riemann hypothesis",
+   "note": "",
+   "configurations": {
+    "full": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "rejected_correctly"
+    },
+    "no_proof_methods": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "rejected_correctly"
+    },
+    "without_induction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "rejected_correctly"
+    },
+    "without_prime_parameter": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "rejected_correctly"
+    },
+    "without_contradiction": {
+     "status": "needs_clarification",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show <E> is prime\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Check <claim> for <n> from <a> to <b>\", or \"Explain <E>\".",
+     "counterexample": null,
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.0,
+     "outcome": "rejected_correctly"
+    }
+   }
+  },
+  {
+   "method": "trap",
+   "expected": "false",
+   "problem": "Show sum of 1/k for k from 1 to n = log(n)",
+   "note": "",
+   "configurations": {
+    "full": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum and the claimed value differ at the point shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "1",
+      "rhs": "0"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.015,
+     "outcome": "refuted_correctly"
+    },
+    "no_proof_methods": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum and the claimed value differ at the point shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "1",
+      "rhs": "0"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.01,
+     "outcome": "refuted_correctly"
+    },
+    "without_induction": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum and the claimed value differ at the point shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "1",
+      "rhs": "0"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.013,
+     "outcome": "refuted_correctly"
+    },
+    "without_prime_parameter": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum and the claimed value differ at the point shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "1",
+      "rhs": "0"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.009,
+     "outcome": "refuted_correctly"
+    },
+    "without_contradiction": {
+     "status": "refuted",
+     "method": null,
+     "coverage": null,
+     "assumptions": [],
+     "lemmas": [],
+     "reason": "The sum and the claimed value differ at the point shown.",
+     "counterexample": {
+      "at": {
+       "n": "1"
+      },
+      "lhs": "1",
+      "rhs": "0"
+     },
+     "step_count": 0,
+     "step_checks": {},
+     "seconds": 0.011,
+     "outcome": "refuted_correctly"
+    }
+   }
+  }
+ ]
+}
