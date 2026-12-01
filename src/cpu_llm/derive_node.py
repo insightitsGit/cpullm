@@ -1263,7 +1263,47 @@ def _derive_written(parsed, kb, rules, seconds, max_states):
     return receipt
 
 
-def derive(problem, *, kb=None, rules=None, seconds=DEFAULT_SECONDS, max_states=MAX_STATES, reframe=True):
+def derive(problem, *, kb=None, rules=None, seconds=DEFAULT_SECONDS, max_states=MAX_STATES, reframe=True,
+           proofs=True):
+    """The Derive receipt for one problem: rewriting and reframing, then the milestone-6 proof methods.
+
+    ``proofs`` is True (all methods), False (none), or a set drawn from ``induction``, ``prime_parameter`` and
+    ``contradiction``. Contradiction and prime-parameter forms, and divisibility "for n >= c", go straight to their
+    method. A sum or divisibility claim that rewriting and reframing leave incomplete is tried by induction.
+    """
+    from cpu_llm import derive_proof
+    methods = derive_proof.methods_of(proofs)
+    method = derive_proof.match(problem, methods)
+    if method:
+        return derive_proof.prove(problem, method, seconds=seconds)
+    started = time.monotonic()
+    receipt = _derive_core(problem, kb=kb, rules=rules, seconds=seconds, max_states=max_states, reframe=reframe)
+    if 'induction' not in methods or receipt.get('status') != 'incomplete':
+        return receipt
+    parsed = _parse_problem(problem)
+    remaining = max(1.0, seconds - (time.monotonic() - started))
+    proved = None
+    if parsed.get('kind') == 'sum' and parsed.get('target') is not None:
+        proved = derive_proof.induction_sum(problem, parsed['start'], parsed['index'], parsed['lower'],
+                                            parsed['upper'], parsed['target'], seconds=remaining)
+    elif parsed.get('kind') == 'divisible':
+        symbols = sorted(parsed['start'].free_symbols, key=lambda symbol: symbol.name)
+        if len(symbols) == 1:
+            proved = derive_proof.induction_divisible(
+                parsed['start'] - 1 if parsed.get('parity') == 'odd' else parsed['start'], symbols[0],
+                parsed['modulus'], 0, derive_proof._blank(problem, 'induction'), time.monotonic(), remaining,
+                shown=parsed['start'])
+            if proved.get('status') == 'derived':
+                proved['assumptions'] = [f'{symbols[0]} >= 0: the claim involves {symbols[0]} in an exponent, so '
+                                         'it is proved for non-negative integers only']
+    if proved is not None and proved.get('status') in ('derived', 'refuted'):
+        proved['reframings_tried'] = list(receipt.get('reframings_tried') or []) + ['induction']
+        proved['seconds'] = round(time.monotonic() - started, 3)
+        return proved
+    return receipt
+
+
+def _derive_core(problem, *, kb=None, rules=None, seconds=DEFAULT_SECONDS, max_states=MAX_STATES, reframe=True):
     """The Derive receipt for one problem (pure; no database).
 
     The written form is searched first. When that is incomplete and reframing is on, ``derive_reframe``
@@ -1354,6 +1394,10 @@ def format_derivation(receipt):
 
 
 def _format_step(number, step):
+    if 'text' in step:
+        label = {'lemma': f'lemma: {step.get("lemma")} (curated)', 'logic': 'stated inference, not machine-checked',
+                 'assumption': 'assumption'}.get(step['check'], f'check: {step["check"]}')
+        return f'{number}. [{step["kind"]}] {step["text"]}   ({label})'
     source = step.get('source')
     if source and source.get('origin') == 'curated':
         cite = ' [curated representation; not a textbook quotation]'

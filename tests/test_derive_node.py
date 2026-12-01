@@ -153,18 +153,26 @@ def test_a_symbolic_product_is_not_called_too_long_to_unfold(kb, rules):
 
 
 def test_an_exponential_is_not_proved_by_residues(kb, rules):
-    receipt = derive('Show 7**n - 1 is divisible by 6', kb=kb, rules=rules)
+    receipt = derive('Show 7**n - 1 is divisible by 6', kb=kb, rules=rules, proofs=False)
     assert receipt['status'] == 'incomplete'
     assert receipt['steps'] == []
+    # Milestone 6: induction proves it, for n >= 0 only, and says so.
+    proved = derive('Show 7**n - 1 is divisible by 6', kb=kb, rules=rules)
+    assert proved['status'] == 'derived' and proved['method'] == 'induction'
+    assert proved['coverage'] == 'every integer n >= 0'
 
 
 def test_a_reframe_set_keeps_only_the_named_families(kb, rules):
     problem = 'Show sum of k for k from 1 to n = n*(n+1)/2'
     assert derive(problem, kb=kb, rules=rules, reframe=True)['representation'] == 'pairing'
-    assert derive(problem, kb=kb, rules=rules, reframe=False)['status'] == 'incomplete'
+    assert derive(problem, kb=kb, rules=rules, reframe=False, proofs=False)['status'] == 'incomplete'
     assert derive(problem, kb=kb, rules=rules, reframe={'pairing'})['representation'] == 'pairing'
-    assert derive(problem, kb=kb, rules=rules, reframe={'geometric', 'telescoping'})['status'] == 'incomplete'
-    assert derive('Show n**2 - n is even', kb=kb, rules=rules, reframe={'exponential'})['status'] == 'incomplete'
+    assert derive(problem, kb=kb, rules=rules, reframe={'geometric', 'telescoping'},
+                  proofs=False)['status'] == 'incomplete'
+    assert derive('Show n**2 - n is even', kb=kb, rules=rules, reframe={'exponential'},
+                  proofs=False)['status'] == 'incomplete'
+    # Reframing switched off still leaves induction, which proves the sum.
+    assert derive(problem, kb=kb, rules=rules, reframe=False)['method'] == 'induction'
     with pytest.raises(ValueError):
         derive(problem, kb=kb, rules=rules, reframe={'not-a-family'})
 
