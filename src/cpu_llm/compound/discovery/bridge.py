@@ -112,7 +112,8 @@ class Vocabulary:
         for sentence in self.sentences:
             if sentence & terms:
                 counts.update(t for t in sentence - terms if t not in _RELATION_WORDS)
-        return [t for t, _ in counts.most_common(limit)]
+        # ties broken by term so the result does not depend on set iteration order (hash seed)
+        return [t for t, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]]
 
     def stem_matches(self, term: str) -> list[str]:
         """Lexical variants in the snapshot sharing a 4-letter prefix (deterministic synonym proxy)."""
@@ -329,13 +330,18 @@ def run_bridge(objective: str, rows: list[dict], *, node: str = "frontier", app=
         if clock() - started > opts["max_seconds"]:
             stop = "deadline"
             break
-        raw: list[Any] = list(deterministic_repairs(current, objective, vocabulary))
+        deterministic = list(deterministic_repairs(current, objective, vocabulary))
+        external: list[Any] = []
         external_error = None
         if planner is not None:
             try:
-                raw.extend(planner(current))
+                external = list(planner(current))
             except Exception as exc:  # provider failure never erases results
                 external_error = type(exc).__name__
+        # Interleave, so a valid external repair gets a slot in this round; every item is still CPU-validated.
+        raw: list[Any] = []
+        for index in range(max(len(deterministic), len(external))):
+            raw.extend(source[index] for source in (deterministic, external) if index < len(source))
         accepted = []
         for item in raw:
             proposal, reason = validate_proposal(item, diag=current, objective=objective, vocabulary=vocabulary,

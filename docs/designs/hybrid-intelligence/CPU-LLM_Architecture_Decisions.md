@@ -89,6 +89,14 @@ is separate and tenant-scoped; an application's existing `generate(prompt, token
 provider through `CallableProvider`. *(Owner review: Design 06 says "extending the existing ExternalLLMFallback";
 extending by composition was chosen to avoid changing its public contract.)*
 
+**Update (owner direction: "the fallback should be adjustable with the meta orchestrator").** The orchestrator now
+controls the application's `ExternalLLMFallback` through `orchestration={"fallback": {"enabled": true, "on": [...]}}`.
+It runs only after the CPU answer and hybrid stage, and only for the selected statuses (`unsupported`,
+`insufficient_evidence`, `partial`). It never runs in strict mode, for healthcare or finance requests, or past the
+external-call budget. It keeps the CPU text and appends the model text, labelled unverified (`external_unverified`).
+Each decision, including why the fallback did not run, is in the sidecar and the audit log (`fallback.call`). The
+fallback's own contract is unchanged; `generate_text()` was added for this use.
+
 ## ADR-011: API keys first; OAuth/OIDC is an extension point that fails closed
 
 **Decision.** The credential broker supports API keys and local endpoints without credentials. The credential type
@@ -102,7 +110,7 @@ dependency and now declared explicitly). The key comes from `CPU_LLM_VAULT_KEY` 
 group- or world-readable. Without a key the broker refuses to store secrets. Hosted deployments should implement the
 `SecretStore` protocol over a managed secret manager. The registry stores opaque references only.
 
-## ADR-013: Healthcare assistant is a contract plus a disabled-by-default adapter
+## ADR-013: Healthcare assistant is a contract plus an adapter to the Hello Doctor AI physician
 
 **Context.** The Hello Doctor implementation is not in this repository. A private `insightitsGit/HelloDoctor`
 repository exists, but attaching it to this session was refused by the session's permission policy.
@@ -113,6 +121,19 @@ escalation, missing-information detection, physician review, PHI isolation, audi
 reference graph for tests only. The capability is unvalidated, disabled by default and refused in production.
 **Owner review / blocker:** grant access to the Hello Doctor repository (or vendor its package) so the adapter can be
 bound to the real interface and validated with clinicians.
+
+**Update (owner direction: use only the AI physician part, not the whole app; clinician validation is out of scope
+for the prototype).** `assistants/ai_doctor.py` runs the Hello Doctor **AI Doctor Engine** in-process. It is
+located through `CPU_LLM_AI_DOCTOR_PATH` or an installed package, and no other part of the Hello Doctor app is used.
+- **Tenancy and data:** each CPU-LLM tenant maps to its own engine tenant (`cpullm:<tenant>`), and patient ids are
+  derived from the tenant and chart.
+- **Output:** findings, escalation, missing evidence and questions come only from the engine. CPU-LLM adds no
+  clinical logic, and every run is `execution_mode=synthetic`.
+- **Defaults and safeguards:** the feature is now **on by default** as a prototype when the engine is installed.
+  Without it, the assistant is refused and never impersonated. It is still refused for production requests, still
+  needs `healthcare.review` approval, and health data is still denied to external models (the `health` data class).
+- **Clinician validation:** deferred by the owner, not done. The engine's clinical content is placeholder and
+  unsigned.
 
 ## ADR-014: Urgent red flags notify; they never wait for approval
 
@@ -126,7 +147,7 @@ only to consequential actions, which the initial release does not perform.
 authorized snapshot) and `run_history`. Worldwide novelty is never claimed; external literature review remains the
 existing opt-in `literature_reviewer` hook.
 
-## ADR-016: Discovery Synthesis is a registry engine behind an explicit prompt prefix
+## ADR-016: Discovery Synthesis is a registry engine, scheduled by the orchestrator
 
 **Context.** Design 03 describes a coordinator "beneath" orchestration. Under ADR-001 there is only one outer
 coordinator.
@@ -135,7 +156,13 @@ coordinator.
 `discovery_synthesis`). It is planned only when the prompt starts with `Synthesize:` or `Discovery synthesis:`
 inside orchestration; no new public flag was added. It reads the run's frozen snapshot, is seeded by Frontier and
 Invention outputs, and runs the Design 04 investigation only when the hybrid gateway is available. All output is
-`UNVERIFIED_HYPOTHESIS` with promotion blocked. **Owner review:** confirm the prefix rather than a public flag.
+`UNVERIFIED_HYPOTHESIS` with promotion blocked.
+
+**Update (owner direction: "the meta orchestrator should make decisions").** The prefix is still accepted but is no
+longer needed. After a Frontier result with hypotheses, the follow-up policy schedules synthesis by itself when the
+request is in research mode, has a research intent or a research input, and there are at least two seeds. The
+`orchestration.synthesis` option (`auto`, `always`, `never`) overrides this. The decision is recorded as a
+`discovery_synthesis` event in the run trace.
 
 ## ADR-017: The bridge runs as a follow-up, not as a retry loop
 
@@ -157,5 +184,5 @@ refused) and needs an explicitly sourced FX rate. Healthcare follows ADR-013 and
 cases, the follow-up did not change the answer.
 
 **Decision.** Keep the single bounded follow-up (ADR-007) and document the cost. A predictor that skips the
-follow-up when a deeper search cannot change the outcome is follow-up work. **Owner review:** acceptable latency
-budget for adaptive mode.
+follow-up when a deeper search cannot change the outcome is follow-up work. **Owner decision:** the extra time is
+accepted.

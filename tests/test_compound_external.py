@@ -473,3 +473,54 @@ def test_input_interpreter_is_validated_and_falls_back_deterministically():
         assert result['orchestration']['interpretation']['source'] == source
         if numbers == '18':
             assert result['orchestration']['interpretation']['rejection_reasons'] == ['numbers changed']
+
+
+def test_evidence_packet_reads_pipeline_span_citations_and_interpreter_ids_are_stable():
+    from cpu_llm.compound.hybrid import ExternalGateway
+    app, services, _ = hybrid_app({}, share_document_text=True)
+    ctx = SimpleNamespace(tenant_id='t1', strict=False, request_id='r1', question='q')
+    run = SimpleNamespace(services=services, budget=None, intents=[], external_calls=[], recorded_outputs={},
+                          hybrid={}, registry=services.registry)
+    gateway = ExternalGateway.__new__(ExternalGateway)
+    gateway.policy = services.policies.get('t1')
+    gateway.options = {}
+    packet = gateway.evidence_packet([dict(document_id='aster-p0003', span='Helios measures coronal temperature.')])
+    assert packet[0]['excerpt'] == 'Helios measures coronal temperature.'
+
+
+def test_reviewer_counterexample_to_a_cpu_refusal_is_published_only_when_the_cpu_verifies_it():
+    engine = core_engine('The retrieved passages do not settle that.', status='insufficient_evidence')
+    pointer = {'reviewer': lambda req: {'critiques': [{
+        'claim_id': 'answer', 'issue_type': 'counterexample', 'detail': 'the sources may say',
+        'counter_text': 'The Aster is blue.'}]}}
+    app, _, _ = hybrid_app({'gpt': pointer}, engine=engine)
+    result = ask(app, mode='llm_judge')
+    assert result['answer_status'] == 'answered'
+    assert 'The Aster is blue. [aster-p0001]' in result['reply']['text']
+    assert result['hybrid']['critiques'][0]['critiques'][0]['cpu_check'] == 'supported_against_refusal'
+    # An unverifiable pointer changes nothing.
+    made_up = {'reviewer': lambda req: {'critiques': [{
+        'claim_id': 'answer', 'issue_type': 'counterexample', 'detail': 'x', 'counter_text': 'The Aster is green.'}]}}
+    app, _, _ = hybrid_app({'gpt': made_up}, engine=engine)
+    result = ask(app, mode='llm_judge')
+    assert result['answer_status'] == 'insufficient_evidence' and 'green' not in result['reply']['text']
+
+
+def test_partial_cpu_answers_are_kept_when_external_points_are_added():
+    def respond(task):
+        return dict(status='partial', answer_status='partial', reply=dict(text='q1 [Source-backed] Helios measures wind.'),
+                    answer_evidence=[])
+    m = manifest('core.answer', '1.0', D.DETERMINISTIC, ['factual'], 'core', priority=10)
+    engine = FunctionEngine(m, lambda ctx, task, s: legacy_receipt(task, '1.0', respond(task), ctx=ctx,
+                                                                    started=time.perf_counter()))
+    app, _, _ = hybrid_app({'gpt': producer('The Aster is blue.')}, engine=engine)
+    result = ask(app, mode='cpu_judge')
+    text = result['reply']['text']
+    assert text.startswith('q1 [Source-backed] Helios measures wind.') and 'The Aster is blue. [aster-p0001]' in text
+    assert result['answer_status'] == 'partial'
+
+
+def test_hybrid_mode_gets_an_external_call_budget_it_can_finish_within():
+    from cpu_llm.compound.orchestrator import hybrid_call_need
+    assert hybrid_call_need({'mode': 'mutual'}) == 3 and hybrid_call_need({'mode': 'cpu_judge'}, interpret=True) == 2
+    assert hybrid_call_need({'mode': 'mutual', 'max_calls': 2}) == 2

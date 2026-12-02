@@ -82,7 +82,10 @@ def _investigate(ctx, run, gateway, topic, snapshot, options):
     seeds.extend(found)
     found, receipts["invention"] = invention_candidates(run.app, topic, snapshot.rows)
     seeds.extend(found)
-    packages = [build_package(c, snapshot, objective=topic, run_id=ctx.request_id) for c in seeds]
+    # Packages carry a content-derived run id: the provider never sees internal request ids, and replay is exact.
+    from cpu_llm.compound.schemas import digest
+    seed_run = "seedrun-" + digest([getattr(snapshot, "snapshot_id", ""), topic], length=16)
+    packages = [build_package(c, snapshot, objective=topic, run_id=seed_run) for c in seeds]
     limit = int(options.get("external_calls", 6))
     outcome = investigate(packages, gateway, ClaimVerifier(snapshot),
                           limits=dict(max_calls=limit, max_concurrent=min(4, int(run.budget.limits.get("max_parallel", 2)))),

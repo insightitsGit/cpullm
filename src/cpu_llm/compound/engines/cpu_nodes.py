@@ -103,6 +103,8 @@ def legacy_receipt(task: TaskEnvelope, version: str, response: dict[str, Any], *
     elif epistemic is EpistemicStatus.SUPPORTED:
         # The exact quotes are the factual atoms; the reply only presents them.
         for ref in receipt.evidence:
+            if not ref.quote.strip():          # a citation without its text is not a factual atom
+                continue
             claims.append(Claim(text=ref.quote, status=EpistemicStatus.SUPPORTED, provenance=prov, evidence=(ref,),
                                 **Claim.surface_features(ref.quote)))
     elif epistemic is EpistemicStatus.CONFLICTING_EVIDENCE:

@@ -30,7 +30,7 @@ from cpu_llm.compound.claims import ClaimVerifier, Verdict, summarize
 from cpu_llm.compound.ledger import Conflict
 from cpu_llm.compound.policy import DataClass, Feature
 from cpu_llm.compound.providers import ExternalResult, ProviderRegistry, ProviderRequest
-from cpu_llm.compound.schemas import EpistemicStatus, Provenance, canonical_json, digest
+from cpu_llm.compound.schemas import EpistemicStatus, Provenance, canonical_json, citation_text, digest
 
 HYBRID_SCHEMA = "compound-hybrid-v1"
 MODES = ("standalone", "cpu_judge", "llm_judge", "mutual", "parallel", "cross_critique", "collaborative")
@@ -146,10 +146,10 @@ class ExternalGateway:
         share = disclosure.share_document_text and self.options.get("share_evidence", True)
         packet = []
         for item in items[:12]:
-            entry = dict(evidence_id=item.get("evidence_id") or digest([item.get("document_id"), item.get("quote")]),
+            entry = dict(evidence_id=item.get("evidence_id") or digest([item.get("document_id"), citation_text(item)]),
                          document_id=item.get("document_id"))
             if share:
-                quote = str(item.get("quote") or "")[: disclosure.max_excerpt_chars]
+                quote = citation_text(item)[: disclosure.max_excerpt_chars]
                 entry["excerpt"] = GLOBAL_REDACTOR.scrub(quote, identifiers=disclosure.redact_identifiers)
             packet.append(entry)
         return packet
@@ -309,7 +309,13 @@ def _review(gateway: ExternalGateway, adapter, question: str, claims: list[dict]
             check["cpu_check"] = verdict.claim.status.value
             check["evidence"] = [e.document_id for e in verdict.supporting]
             target = run.ledger.claims.get(critique["claim_id"])
-            if verdict.claim.status is EpistemicStatus.SUPPORTED and target is not None:
+            if verdict.claim.status is EpistemicStatus.SUPPORTED and target is None \
+                    and critique["claim_id"] == "answer":
+                # The CPU refused, and the reviewer pointed to a statement the CPU itself verified in the
+                # authorized sources. It is published like any CPU-verified claim, with its citation.
+                report.setdefault("verified_against_refusal", []).append(verdict)
+                check["cpu_check"] = "supported_against_refusal"
+            elif verdict.claim.status is EpistemicStatus.SUPPORTED and target is not None:
                 run.ledger.replace(verdict.claim)
                 run.ledger.conflicts.append(Conflict(target.claim_id, verdict.claim.claim_id, "external_counterexample",
                                                      f"{target.text!r} vs {verdict.claim.text!r}"))
@@ -394,6 +400,9 @@ def apply_hybrid(response: dict[str, Any], *, ctx, run, options: Mapping[str, An
         claims = _cpu_claims(response, run)
         if claims:
             sidecar["critiques"].append(_review(gateway, reviewers[0], question, claims, evidence, verifier, ctx, run))
+    for report in sidecar["critiques"]:
+        for verdict in report.pop("verified_against_refusal", []):
+            all_verdicts.append((report["provider_id"], verdict))
     # Agreement is recorded, never counted as evidence.
     groups: dict[str, set[str]] = {}
     for provider_id, verdict in all_verdicts:
@@ -403,7 +412,7 @@ def apply_hybrid(response: dict[str, Any], *, ctx, run, options: Mapping[str, An
     sidecar["verdicts"] = [dict(v.public(), provider_id=p) for p, v in all_verdicts]
     publishable = []
     seen = set()
-    existing = {(e.get("document_id"), e.get("quote")) for e in response.get("answer_evidence") or []}
+    existing = {(e.get("document_id"), citation_text(e)) for e in response.get("answer_evidence") or []}
     for provider_id, verdict in all_verdicts:
         if verdict.claim.status in PUBLISHABLE and verdict.claim.claim_id not in disputed:
             key = verdict.claim.text.casefold()
@@ -437,7 +446,8 @@ def _publish(response, sidecar, publishable, all_verdicts, existing, options, ru
                          for _, v in new_points)
         evidence = [dict(document_id=e.document_id, quote=e.quote, start=e.start, end=e.end,
                          chunk_sha256=e.chunk_sha256) for _, v in new_points for e in v.claim.evidence]
-        if status in ("answered", "evidence_quote", "computed", "computed_approximate", "derived_inference"):
+        if status in ("answered", "evidence_quote", "computed", "computed_approximate", "derived_inference",
+                      "partial", "conflicting", "hypotheses"):
             text += ("\n\nAdditional source-supported points (proposed by an external model, each checked by "
                      "CPU-LLM against your sources):\n" + body)
             sidecar["publication"] = "cpu_result_plus_verified_external_claims"
@@ -476,7 +486,9 @@ def interpret_input(ctx, run, options: Mapping[str, Any]):
     if not interpreters:
         return fallback
     manifests = [m.describe() for m in run.registry.manifests() if not m.external]
-    request = InterpretationRequest(request_id=ctx.request_id, original_input=ctx.question,
+    # The model sees a content-derived id, not the run's request id: nothing internal leaks, and replay works.
+    request = InterpretationRequest(request_id="int-" + digest([ctx.question], length=16),
+                                    original_input=ctx.question,
                                     allowed_capabilities=tuple(manifests))
     envelope = request.envelope()
     result = gateway.call(interpreters[0], ProviderRequest(

@@ -300,3 +300,22 @@ def test_meta_orchestrator_controls_the_external_fallback():
         'enabled': True, 'on': ['insufficient_evidence']}})['orchestration']['fallback']['used']
     with pytest.raises(ValueError, match='fallback'):
         validate_orchestration({'fallback': {'on': ['answered']}})
+
+
+def test_pipeline_span_evidence_becomes_claim_text_and_conflicts_are_detected():
+    """The live pipeline cites with ``span`` (not ``quote``); claims and conflict checks must still see the text."""
+    from cpu_llm.compound.schemas import EvidenceRef, citation_text
+    assert citation_text({'document_id': 'd', 'span': 'Helios measures coronal temperature.'}) == \
+        'Helios measures coronal temperature.'
+    assert EvidenceRef.from_citation({'document_id': 'd', 'span': 'X is 12.'}).quote == 'X is 12.'
+
+    def spans(text, doc):
+        return dict(status='answered', answer_status='answered', reply=dict(text=text),
+                    answer_evidence=[dict(document_id=doc, span=text)])
+    answers = {'How tall is the Aster?': spans('The Aster is 12 meters tall.', 'a-p0001'),
+               'How tall is the Aster really?': spans('The Aster is 15 meters tall.', 'b-p0001')}
+    app, _ = make([node('core.answer', ['factual'], lambda t: answers[
+        'How tall is the Aster really?' if 'really' in t.typed_input['query'] else 'How tall is the Aster?'])])
+    result = run_orchestrated(app, 'How tall is the Aster? How tall is the Aster really?', {'mode': 'adaptive'})
+    assert result['answer_status'] == 'conflicting'
+    assert result['orchestration']['ledger']['claims'] == 2

@@ -16,7 +16,7 @@ from __future__ import annotations
 import copy
 from typing import Any
 
-from cpu_llm.compound.schemas import NodeReceipt, ReceiptStatus
+from cpu_llm.compound.schemas import NodeReceipt, ReceiptStatus, citation_text
 
 ORCHESTRATION_SCHEMA = "compound-orchestration-v1"
 
@@ -147,7 +147,7 @@ def arbitrate(*, ctx, plan, receipts: dict[str, NodeReceipt], executed: list, ru
     text = "\n\n".join(sections)
     seen, unique = set(), []
     for item in evidence:
-        key = (item.get("document_id"), item.get("start"), item.get("end"), item.get("quote"))
+        key = (item.get("document_id"), item.get("start"), item.get("end"), citation_text(item))
         if key not in seen:
             seen.add(key)
             unique.append(item)

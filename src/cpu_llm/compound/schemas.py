@@ -160,12 +160,21 @@ class EvidenceRef:
     def from_citation(item: Mapping[str, Any], *, source_class: str | None = None) -> "EvidenceRef":
         return EvidenceRef(
             document_id=str(item.get("document_id") or ""),
-            quote=str(item.get("quote") or item.get("text") or ""),
+            quote=citation_text(item),
             start=item.get("start") if isinstance(item.get("start"), int) else None,
             end=item.get("end") if isinstance(item.get("end"), int) else None,
             chunk_sha256=item.get("chunk_sha256") if isinstance(item.get("chunk_sha256"), str) else None,
             source_class=source_class or str(item.get("qualification") or "source_statement"),
         )
+
+
+def citation_text(item: Mapping[str, Any]) -> str:
+    """The cited sentence of a legacy evidence item. The pipeline uses ``span``; other routes ``quote``/``text``."""
+    for key in ("quote", "span", "text", "excerpt"):
+        value = item.get(key)
+        if isinstance(value, str) and value.strip():
+            return value
+    return ""
 
 
 @dataclass(frozen=True)

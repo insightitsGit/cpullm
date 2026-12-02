@@ -3,7 +3,8 @@
 Branch: `claude/cpullm-master-implementation-xlk0se` (not merged to `main`; merging needs owner approval).
 Related documents: [Roadmap](CPU-LLM_Master_Implementation_Roadmap.md) ·
 [Architecture Decisions](CPU-LLM_Architecture_Decisions.md) · [Benchmark Report](CPU-LLM_Benchmark_Report.md) ·
-[Security Validation Report](CPU-LLM_Security_Validation_Report.md).
+[Security Validation Report](CPU-LLM_Security_Validation_Report.md) ·
+[Claude Regression Report](CPU-LLM_Claude_Regression_Report.md).
 
 ## 1. Summary
 
@@ -16,8 +17,10 @@ Related documents: [Roadmap](CPU-LLM_Master_Implementation_Roadmap.md) ·
 | 4 | 04 Discovery Seed | `22fe5a7` | Done (external investigation tested with scripted providers only) |
 | 5 | 03 Discovery Synthesis | `a733ea5` | Done |
 | 6 | 05 Adaptive Discovery Bridge | `6d7546d` | Done |
-| 7 | 07 Finance, Healthcare and human oversight | `20d5314` | Finance done; Healthcare **blocked** (Hello Doctor access) |
-| - | Benchmarks, reports, README | this commit | Done; configurations 2-5 not run (no credentials) |
+| 7 | 07 Finance, Healthcare and human oversight | `20d5314`, `5a809d9` | Done; Healthcare uses the Hello Doctor AI Doctor Engine (prototype, synthetic data; clinician validation deferred by the owner) |
+| - | Benchmarks, reports, README | `ff1702b` | Done; configurations 2-5 not run with API credentials |
+| - | Orchestrator-controlled fallback and synthesis | `5a809d9` | Done (ADR-010, ADR-016) |
+| - | Pre-merge regression with Claude as the LLM | this commit | Done; 9 defects found and fixed ([report](CPU-LLM_Claude_Regression_Report.md)) |
 
 ## 2. Feature maturity
 
@@ -34,7 +37,9 @@ Related documents: [Roadmap](CPU-LLM_Master_Implementation_Roadmap.md) ·
 | Discovery Seed external investigation | Experimental | Needs hybrid |
 | Adaptive Discovery Bridge | Implemented (deterministic); external planner experimental | Feature on; research mode |
 | Finance Assistant (read-only) | Implemented | Feature on; actions need approval and are never executed |
-| Healthcare Assistant | **Experimental, unvalidated** | Feature off; needs a configured clinical engine |
+| Healthcare Assistant (Hello Doctor AI Doctor Engine) | **Prototype, clinically unvalidated** | Feature on when the engine is installed; refused in production; physician review required |
+| Orchestrator-controlled external fallback | Experimental | Off; per-request `orchestration.fallback` |
+| Orchestrator-scheduled synthesis | Implemented | `orchestration.synthesis=auto` |
 | Derive adapter | Roadmap | Not registered |
 | Comparative benchmark against real LLMs | Roadmap | Needs credentials |
 
@@ -67,8 +72,10 @@ database).
 3. Synthesis operators work on relation chains. They do not extend Invention's entity-attribute prototypes.
 4. The bridge does not repair double inflections ("bearings wearing").
 5. Novelty is scoped to the inspected corpus and the run history only (ADR-015).
-6. Healthcare has no real clinical engine and no clinical validation.
-7. External provider adapters (OpenAI, Anthropic, Gemini, local) were tested with scripted transports only.
+6. Healthcare runs the AI Doctor Engine on synthetic data with placeholder, unsigned clinical content. No clinical
+   validation (deferred by the owner).
+7. External provider adapters (OpenAI, Anthropic, Gemini, local) were tested with scripted transports only. The
+   hybrid modes were also exercised end to end with Claude playing the model offline (Claude Regression Report).
 
 ## 6. Traceability matrix
 
@@ -167,16 +174,18 @@ Status: **Done** = implemented, tested, committed. **Partial** = implemented wit
 | Finance refused in strict mode and when disabled | `assistants/__init__.py` | `test_finance_is_refused_in_strict_mode_and_when_disabled` | Done |
 | Approvals: payload binding, separation of duties, expiry, escalation, revoked roles | `oversight.py` | `test_approvals_bind_payload_require_humans_and_separate_duties`, `test_approvals_expire_escalate_and_track_revoked_roles` | Done |
 | Healthcare: clinical-adapter-v1 contract, red-flag escalation, physician review, audiences | `assistants/healthcare.py` | `test_healthcare_contract_validates_observations_and_engine_output`, `test_urgent_red_flags_are_surfaced_first_and_escalated_without_waiting`, `test_patient_audience_gets_a_separate_presentation` | Done (contract only) |
-| Healthcare: Hello Doctor integration and clinical validation | `HelloDoctorAdapter` | `test_hello_doctor_adapter_fails_closed_when_not_configured`, `test_unvalidated_healthcare_never_receives_production_requests` | **Blocked** (repository access) |
+| Healthcare: Hello Doctor AI physician integration | `assistants/ai_doctor.py` | `test_compound_ai_doctor.py`, `test_unvalidated_healthcare_never_receives_production_requests` | Done (prototype) |
+| Healthcare: clinical validation | - | - | Deferred by the owner |
 | Disabled assistants never impersonated | `orchestrator.py` | `test_disabled_domain_assistant_is_reported_and_never_impersonated`, `test_healthcare_is_disabled_by_default_and_never_impersonated` | Done |
 
 ## 7. Final regression
 
-Command: `python -m pytest -q` with PostgreSQL 16 + pgvector 0.8.0 and the cached encoder (Python 3.13).
+Command: `python -m pytest -q` with PostgreSQL 16 + pgvector 0.8.0, the cached encoder and
+`CPU_LLM_AI_DOCTOR_PATH` set (Python 3.13). Without the AI Doctor Engine, its 6 tests are skipped.
 
 | | Baseline (`876e1aa`) | Final (this branch) |
 |---|---|---|
-| Passed | 1505 | **1639** (+134 new tests) |
+| Passed | 1505 | **1663** (+158 new tests) |
 | Failed | 3 | 3 (the same pre-existing failures) |
 | Skipped | 57 | 57 |
 | xfailed | 3 | 3 |
@@ -185,3 +194,10 @@ The three failures are `test_cycle_composition.py::test_document_consumes_cycles
 `test_cycle_composition.py::test_document_api_and_prompt_override_and_scope` and
 `test_request_pipeline_benchmark.py::test_fresh_corpus_keeps_the_counts_and_drops_known_names`. All three fail
 identically on the baseline commit (Roadmap, section 1).
+
+## 8. Pre-merge regression with Claude as the LLM
+
+See the [Claude Regression Report](CPU-LLM_Claude_Regression_Report.md). Fifteen scenarios cover every hybrid mode,
+the interpreter, the orchestrator fallback, the seed investigation, the bridge planner, healthcare non-disclosure and
+strict mode. They made 23 model calls. There were 0 unsafe publications, and 9 defects were found and fixed, each
+with a regression test.

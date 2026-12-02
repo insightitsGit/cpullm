@@ -14,7 +14,7 @@ from __future__ import annotations
 from typing import Any, Mapping
 
 from cpu_llm.compound.arbitration import arbitrate
-from cpu_llm.compound.budget import ExecutionBudget, resolve_limits
+from cpu_llm.compound.budget import OPERATOR_CEILINGS, ExecutionBudget, resolve_limits
 from cpu_llm.compound.context import RequestContext
 from cpu_llm.compound.executor import execute, follow_up_policy
 from cpu_llm.compound.intent import decompose
@@ -147,6 +147,17 @@ def apply_fallback(app, response: dict[str, Any], *, ctx, run, option: Mapping[s
     return response
 
 
+def hybrid_call_need(hybrid: Mapping[str, Any], *, interpret: bool = False) -> int:
+    """External calls a hybrid mode needs to complete (the hybrid's own max_calls still applies)."""
+    mode = hybrid.get("mode", "cpu_judge")
+    rounds = int(hybrid.get("max_rounds", 2 if mode == "mutual" else 1))
+    need = {"cpu_judge": 1, "llm_judge": 1, "mutual": rounds + 1, "collaborative": 2, "cross_critique": 2,
+            "parallel": max(2, len(hybrid.get("providers") or ()))}.get(mode, 1)
+    if hybrid.get("max_calls") is not None:
+        need = min(need, int(hybrid["max_calls"]))
+    return need + (1 if interpret else 0)
+
+
 def run_orchestrated(app, message: str, options: Mapping[str, Any], *, caller=None, as_of=None,
                      strict: bool = False, hybrid: Mapping[str, Any] | None = None,
                      services=None) -> dict[str, Any]:
@@ -163,6 +174,11 @@ def run_orchestrated(app, message: str, options: Mapping[str, Any], *, caller=No
                                 roles=policy.roles_for(None if caller_context is None else caller_context.caller_id))
     limits = resolve_limits(options["mode"], {k: options[k] for k in _BUDGET_KEYS if k in options},
                             ceilings=policy.ceilings)
+    if hybrid and not strict and "max_external_calls" not in options:
+        # The caller chose a hybrid mode; size the external-call budget for it, within operator ceilings.
+        ceiling = {**OPERATOR_CEILINGS, **(policy.ceilings or {})}["max_external_calls"]
+        limits["max_external_calls"] = min(ceiling, max(limits.get("max_external_calls", 0),
+                                                        hybrid_call_need(hybrid, interpret=bool(options.get("interpret")))))
     run = RunState(app=app, services=services, budget=ExecutionBudget(limits), options=dict(options),
                    hybrid=None if strict or not hybrid else dict(hybrid))
     if app.guard.check(message).decision != "allow":

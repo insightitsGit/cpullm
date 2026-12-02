@@ -383,3 +383,35 @@ def test_frontier_shortage_in_research_mode_triggers_the_bridge_follow_up():
     follow = [f['task_id'] for f in result['orchestration']['follow_ups']]
     assert any(t.endswith('.bridge') for t in follow)
     assert result['orchestration']['ledger']['hypotheses_promoted'] == 0
+
+
+def test_external_conclusions_are_written_in_base_form():
+    from cpu_llm.compound.discovery.synthesis import _sentence
+    assert _sentence(['Battery storage'], 'increases', 'interconnection capacity', ['grid congestion']) == \
+        'Battery storage may increase interconnection capacity through grid congestion.'
+
+
+def test_valid_external_repairs_get_a_slot_alongside_deterministic_ones():
+    seen = []
+
+    def planner(diag):
+        seen.append(diag.attempt_id)
+        return [dict(query_id='ext-1', parent_attempt_id=diag.attempt_id, target_node='frontier',
+                     query_text='water use liquid cooling', repair_strategy='synonym_expansion', rationale='source terms')]
+    result = run_bridge('cooler water', ROWS, planner=planner)
+    tried = [a for r in result['rounds'] for a in r.get('accepted', [])]
+    assert seen and any((a.get('source') if isinstance(a, dict) else None) == 'external' or 'water use liquid cooling'
+                        in json.dumps(a) for a in tried)
+
+
+def test_bridge_neighbours_are_independent_of_the_hash_seed():
+    import subprocess
+    import sys
+    code = ("from cpu_llm.compound.discovery.bridge import Vocabulary\n"
+            "v = Vocabulary.__new__(Vocabulary)\n"
+            "v.sentences = [{'chip', 'efficiency', 'density', 'power', 'water', 'heat'}]\n"
+            "print(v.neighbours({'chip'}, limit=2))")
+    outputs = {subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True,
+                              env={**__import__('os').environ, "PYTHONHASHSEED": str(seed)}).stdout
+               for seed in (1, 2, 3, 4)}
+    assert outputs == {"['density', 'efficiency']\n"}

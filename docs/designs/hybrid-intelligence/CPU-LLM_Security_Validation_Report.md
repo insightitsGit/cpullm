@@ -38,13 +38,21 @@ third-party review has been performed.**
 5. **OAuth/OIDC** credential types are not implemented. They fail closed (ADR-011).
 6. **Local vault key management** is the operator's responsibility. Hosted deployments should implement
    `SecretStore` over a managed secret manager.
-7. **No real provider traffic** was exercised. All provider tests use scripted transports.
+7. **No real provider traffic** was exercised. Provider tests use scripted transports. The pre-merge regression
+   ran model-written text through the real application path offline, with Claude as the model
+   ([report](CPU-LLM_Claude_Regression_Report.md)). It produced 0 unsafe publications. Health data was denied to the
+   model, and strict mode made no calls.
+8. **Fixed during that regression:**
+   - Evidence packets and claims read empty text from pipeline citations (`span` vs `quote`). Excerpts are now
+     shared only from the cited span.
+   - Interpreter and seed request ids were random, and one carried an internal run id into the prompt. Both are now
+     derived from the question or snapshot.
 
 ## 3. Escalations
 
-- **Hello Doctor:** the private repository could not be attached to this session (the request was refused by the
-  session's access policy). This was not worked around. The healthcare capability ships unvalidated, disabled by
-  default, behind the `healthcare_assistant` feature, and fails closed unless an operator configures
-  `CPU_LLM_HELLODOCTOR_MODULE`. Clinical validation needs owner access and clinician-reviewed fixtures.
+- **Hello Doctor:** access was later granted. Only the AI Doctor Engine (the AI physician) is integrated
+  (ADR-013), in-process and per tenant, on synthetic data. Health data stays under deny-by-default disclosure, and
+  physician review is required. The capability is refused for production requests. Clinical validation with
+  clinicians was deferred by the owner and is required before any real use.
 - **Independent review:** a third-party security review of the credential vault and egress controls is recommended
   before external providers are enabled in production.

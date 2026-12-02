@@ -169,6 +169,11 @@ Branch work on Designs 01-07 in [docs/designs/hybrid-intelligence/](docs/designs
   `UNVERIFIED_HYPOTHESIS`.
 - Adaptive Discovery Bridge (research mode): diagnoses a Frontier shortage and repairs the query within the corpus
   vocabulary, or asks for sources.
+- The orchestrator decides follow-ups. It schedules Discovery Synthesis after a Frontier result in research work
+  (`orchestration={"synthesis": "auto"|"always"|"never"}`), and it can call the application's external fallback
+  for selected weak statuses (`orchestration={"fallback": {"enabled": true, "on": ["insufficient_evidence"]}}`).
+  Fallback output is labelled `external_unverified`, and the fallback never runs in strict mode or for healthcare
+  or finance requests.
 - Read-only Finance Assistant: exact minor-unit arithmetic, balance checks, reconciliation, journals, cash flow and
   rule checks. Requested actions become approval requests and are never executed.
 - Human approval service, a hash-chained audit log, and an AES-256-GCM credential vault for provider API keys.
@@ -177,13 +182,15 @@ Branch work on Designs 01-07 in [docs/designs/hybrid-intelligence/](docs/designs
 - `ask(q, hybrid={...})`: external LLMs (OpenAI, Anthropic, Gemini, local) as contributors under CPU judgment. Modes
   are `cpu_judge`, `llm_judge`, `mutual`, `parallel`, `cross_critique` and `collaborative`. Only claims the CPU
   verifies against your sources are published, and disclosure is deny-by-default per tenant. Tested with scripted
-  providers only.
-- Healthcare Assistant contract (`clinical-adapter-v1`): unvalidated and disabled. It needs a configured clinical
-  engine and physician review.
+  providers and an offline pre-merge regression with Claude as the model
+  ([report](docs/designs/hybrid-intelligence/CPU-LLM_Claude_Regression_Report.md)).
+- Healthcare Assistant (prototype): runs the Hello Doctor AI Doctor Engine (`CPU_LLM_AI_DOCTOR_PATH`) on synthetic
+  data, for physician review only. It is not clinically validated, is refused in production, and health data is
+  never sent to external models.
 
 **Roadmap**
-- Comparative benchmarks against real LLMs, OAuth/OIDC credentials, a Derive adapter, a validated Hello Doctor
-  integration, and write adapters for approved actions.
+- Comparative benchmarks against real LLMs, OAuth/OIDC credentials, a Derive adapter, clinician validation of the
+  healthcare prototype, and write adapters for approved actions.
 
 [Benchmark Report](docs/designs/hybrid-intelligence/CPU-LLM_Benchmark_Report.md) ·
 [Security Validation](docs/designs/hybrid-intelligence/CPU-LLM_Security_Validation_Report.md) ·

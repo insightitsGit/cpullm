@@ -216,8 +216,8 @@ def _child(package: DiscoverySeedPackage, parsed: dict[str, Any], verdicts, prov
     obj = conclusion.get("object") or parent.object
     predicate = conclusion.get("predicate") or parent.predicate
     via = tuple(conclusion.get("via") or parent.via)
-    text = (f"{' and '.join(subjects)} may {predicate.replace('_', ' ')} {obj}"
-            + (f" through {', '.join(via)}" if via else "") + ".") if conclusion else parent.text
+    from cpu_llm.compound.discovery.synthesis import _sentence
+    text = _sentence(subjects, predicate, obj, via) if conclusion else parent.text
     unverified = [v.claim.text for v in verdicts if v.claim.status is not EpistemicStatus.SUPPORTED]
     return Candidate(subjects=subjects, predicate=predicate, object=obj, via=via, pattern=parent.pattern, text=text,
                      producer="external:" + provider_id, model=model, operator="external_investigation",
