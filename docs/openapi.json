@@ -591,6 +591,10 @@
                 "max_seconds": {"type": "number", "default": 20, "exclusiveMinimum": 0, "maximum": 120}}}
             ]
           },
+          "orchestration": {
+            "description": "Opt in to the Meta-Intelligence Orchestrator (experimental). It decomposes the request, selects eligible engines from the capability registry under tenant policy, runs a bounded task graph, records a claim ledger, detects aligned contradictions and returns one response with an `orchestration` sidecar (plan, receipts, stop reason, budget use). `legacy` (or omitting the field) keeps the existing path. A single-task request returns the standalone route's own response. Strict evidence still wins. Combining it with another specialist flag is rejected.",
+            "oneOf": [{"type": "boolean", "default": false}, {"type": "object", "additionalProperties": false, "properties": {"mode": {"type": "string", "enum": ["legacy", "adaptive", "research"], "default": "adaptive"}, "deepen_top": {"type": "integer", "minimum": 0, "maximum": 5}, "trace": {"type": "boolean"}, "interpret": {"type": "boolean"}, "max_rounds": {"type": "number", "minimum": 0}, "max_node_calls": {"type": "number", "minimum": 0}, "max_seconds": {"type": "number", "minimum": 0}, "max_parallel": {"type": "number", "minimum": 0}, "max_external_calls": {"type": "number", "minimum": 0}, "max_tokens_out": {"type": "number", "minimum": 0}, "max_tokens_in": {"type": "number", "minimum": 0}, "max_cost_micro_usd": {"type": "number", "minimum": 0}, "max_claims": {"type": "number", "minimum": 0}, "max_candidates": {"type": "number", "minimum": 0}}}]
+          },
           "frontier": {
             "description": "Opt in to the Frontier node: 10 to 50 ranked UNVERIFIED_HYPOTHESIS entries (hard cap 50) built from relation combinations across the caller's authorized snapshot. true uses default budgets; an object may name the topic and limits. Results are never promoted or written to the index. Strict evidence disables this path.",
             "oneOf": [

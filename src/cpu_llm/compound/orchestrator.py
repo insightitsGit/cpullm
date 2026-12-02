@@ -1,0 +1,99 @@
+"""Meta-Intelligence Orchestrator (Design 01).
+
+Request -> guard and authorization -> intent and decomposition -> meta-planner ->
+bounded DAG execution -> claim ledger -> arbitration -> one response.
+
+It is opt-in: ``app.ask(question, orchestration={"mode": "adaptive"})``. The
+default ``ask`` path is untouched. Strict evidence always wins: under strict mode
+only strict-compatible engines are eligible and no external or hypothesis
+capability is ever planned.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Mapping
+
+from cpu_llm.compound.arbitration import arbitrate
+from cpu_llm.compound.budget import ExecutionBudget, resolve_limits
+from cpu_llm.compound.context import RequestContext
+from cpu_llm.compound.executor import execute, follow_up_policy
+from cpu_llm.compound.intent import decompose
+from cpu_llm.compound.planner import build_plan
+from cpu_llm.compound.policy import Feature
+from cpu_llm.compound.services import RunState, services_for
+
+MODES = ("legacy", "adaptive", "research")
+_BUDGET_KEYS = ("max_rounds", "max_node_calls", "max_seconds", "max_parallel", "max_external_calls",
+                "max_tokens_out", "max_tokens_in", "max_cost_micro_usd", "max_claims", "max_candidates")
+_OPTION_KEYS = frozenset({"mode", "deepen_top", "trace", "interpret", *_BUDGET_KEYS})
+# Specialist flags that already own a standalone route. Combining them with orchestration is rejected
+# before retrieval, as the existing one-specialist-per-call rule requires.
+CONFLICTING_FLAGS = ("frontier", "deepen", "invent", "nammade", "cycle_search", "inference", "compute",
+                     "payment", "authority", "objective", "hypothesis", "causal_graph")
+
+
+def validate_orchestration(option: Any) -> dict[str, Any] | None:
+    """Validate the public option. ``None`` or mode ``legacy`` means the existing path."""
+    if option is None or option is False:
+        return None
+    if option is True:
+        option = {"mode": "adaptive"}
+    if not isinstance(option, Mapping):
+        raise ValueError("orchestration must be a boolean or an object")
+    unknown = set(option) - _OPTION_KEYS
+    if unknown:
+        raise ValueError("unknown orchestration option: " + ", ".join(sorted(unknown)))
+    mode = option.get("mode", "adaptive")
+    if mode not in MODES:
+        raise ValueError("orchestration mode must be legacy, adaptive or research")
+    if mode == "legacy":
+        return None
+    deepen_top = option.get("deepen_top")
+    if deepen_top is not None and (type(deepen_top) is not int or not 0 <= deepen_top <= 5):
+        raise ValueError("deepen_top must be an integer from 0 to 5")
+    for key in ("trace", "interpret"):
+        if key in option and type(option[key]) is not bool:
+            raise ValueError(f"{key} must be a boolean")
+    return dict(option, mode=mode)
+
+
+def run_orchestrated(app, message: str, options: Mapping[str, Any], *, caller=None, as_of=None,
+                     strict: bool = False, hybrid: Mapping[str, Any] | None = None,
+                     services=None) -> dict[str, Any]:
+    from cpu_llm.pipeline import _caller_for
+
+    services = services or services_for(app)
+    if not services.flags.enabled(Feature.ORCHESTRATION):
+        raise ValueError("orchestration is disabled by the operator")
+    caller_context = _caller_for(app, caller)          # authentication happens before any engine call
+    policy = services.policies.get(app.tenant_id)
+    ctx = RequestContext.create(tenant_id=app.tenant_id, question=message, caller_context=caller_context,
+                                caller=caller, strict=strict, policy_version=policy.policy_version, as_of=as_of,
+                                mode=options["mode"],
+                                roles=policy.roles_for(None if caller_context is None else caller_context.caller_id))
+    limits = resolve_limits(options["mode"], {k: options[k] for k in _BUDGET_KEYS if k in options},
+                            ceilings=policy.ceilings)
+    run = RunState(app=app, services=services, budget=ExecutionBudget(limits), options=dict(options))
+    if app.guard.check(message).decision != "allow":
+        return dict(message=message, tenant_id=app.tenant_id, status="blocked", answer_status="blocked",
+                    reply=dict(text="Request blocked."), answer_evidence=[],
+                    orchestration=dict(schema="compound-orchestration-v1", mode=ctx.mode, stop_reason="blocked",
+                                       request=ctx.public()))
+    interpretation = None
+    if options.get("interpret") and not strict:
+        from cpu_llm.compound.hybrid import interpret_input
+        interpretation = interpret_input(ctx, run, hybrid or {})
+    specs, intent_receipt = decompose(message)
+    run.event("intent", **intent_receipt)
+    plan = build_plan(specs, ctx=ctx, services=services, options=options)
+    run.event("plan", digest=plan.digest)
+    receipts, executed, stop = execute(plan.tasks, ctx, run, follow_up=follow_up_policy)
+    response = arbitrate(ctx=ctx, plan=plan, receipts=receipts, executed=executed, run=run, stop_reason=stop,
+                         interpretation=None if interpretation is None else interpretation.public())
+    if hybrid and not strict:
+        from cpu_llm.compound.hybrid import apply_hybrid
+        response = apply_hybrid(response, ctx=ctx, run=run, options=hybrid)
+    if options.get("trace"):
+        response["orchestration"]["trace"] = list(run.events)
+    response["orchestration"]["intent"] = intent_receipt
+    return response
