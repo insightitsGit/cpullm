@@ -85,3 +85,32 @@ def test_frontier_adapter_returns_labelled_unverified_output(app):
     assert side["plan"]["tasks"][0]["capability"] == "discovery.frontier"
     assert side["hypotheses_promoted"] == 0
     assert result["answer_status"] in {"hypotheses", "insufficient_evidence", "partial", "needs_clarification"}
+
+
+def test_hybrid_cpu_judge_verifies_external_claims_against_the_real_snapshot(app):
+    from cpu_llm.compound.policy import DataClass, DisclosurePolicy, Feature, TenantPolicy
+    from cpu_llm.compound.providers import ProviderConfig, ProviderKind, ProviderRegistry, ScriptedProvider
+    from cpu_llm.compound.services import services_for
+
+    services = services_for(app)
+    saved = (services.policies.flags, services.providers, services.policies.get(app.tenant_id))
+    try:
+        services.policies.flags = services.flags.with_overrides({Feature.EXTERNAL_INTELLIGENCE.value: True})
+        services.policies.put(TenantPolicy(tenant_id=app.tenant_id, disclosure=DisclosurePolicy(
+            allow_external=True, allowed_providers=frozenset({"scripted"}),
+            allowed_data_classes=frozenset({DataClass.PUBLIC, DataClass.INTERNAL}))))
+        services.providers = ProviderRegistry()
+        config = ProviderConfig(provider_id="scripted", tenant_id=app.tenant_id, kind=ProviderKind.SCRIPTED,
+                                model="fixture")
+        services.providers.add(config, adapter=ScriptedProvider(config, {"producer": {
+            "answer": "a", "claims": [{"text": "The Aster carries twelve scientists and a crew of eight."},
+                                      {"text": "The Aster was launched in 1990."}]}}))
+        result = app.ask("What is the Aster?", hybrid={"mode": "cpu_judge"})
+        verdicts = {v["text"]: v["verdict"] for v in result["hybrid"]["verdicts"]}
+        assert verdicts["The Aster carries twelve scientists and a crew of eight."] == "supported"
+        assert verdicts["The Aster was launched in 1990."] in ("insufficient_evidence", "partially_supported")
+        assert "1990" not in result["reply"]["text"]
+        assert result["answer_status"] == "answered"
+    finally:
+        services.policies.flags, services.providers = saved[0], saved[1]
+        services.policies.put(saved[2])

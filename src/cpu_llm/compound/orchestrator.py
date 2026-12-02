@@ -83,7 +83,20 @@ def run_orchestrated(app, message: str, options: Mapping[str, Any], *, caller=No
     if options.get("interpret") and not strict:
         from cpu_llm.compound.hybrid import interpret_input
         interpretation = interpret_input(ctx, run, hybrid or {})
-    specs, intent_receipt = decompose(message)
+        if interpretation.needs_clarification and interpretation.ambiguities:
+            question = "Please clarify: " + "; ".join(interpretation.ambiguities[:3])
+            return dict(message=message, tenant_id=app.tenant_id, status="needs_clarification",
+                        answer_status="needs_clarification", reply=dict(text=question), answer_evidence=[],
+                        orchestration=dict(schema="compound-orchestration-v1", mode=ctx.mode,
+                                           stop_reason="needs_clarification", request=ctx.public(),
+                                           interpretation=interpretation.public(),
+                                           external_calls=list(run.external_calls)))
+    # A validated interpretation may normalize spelling; numbers, units, negations and entities are
+    # guaranteed unchanged by validate_interpretation. The original text stays in ctx and the receipt.
+    routed = interpretation.normalized_input if interpretation is not None and interpretation.normalized_input \
+        else message
+    specs, intent_receipt = decompose(routed)
+    run.intents = [s.intent for s in specs]
     run.event("intent", **intent_receipt)
     plan = build_plan(specs, ctx=ctx, services=services, options=options)
     run.event("plan", digest=plan.digest)

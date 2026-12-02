@@ -58,6 +58,7 @@ class CompoundServices:
     providers: Any = None          # ProviderRegistry (Phase 3), created on demand
     credentials: Any = None        # CredentialBroker (Phase 3), configured by the operator
     healthcare_engine: Any = None  # ClinicalDecisionEngine adapter (Phase 7)
+    snapshot_loader: Any = None    # optional override of the authorized snapshot reader (tests, benchmarks)
 
     @property
     def flags(self) -> FeatureFlags:
@@ -113,7 +114,20 @@ class RunState:
     events: list[dict[str, Any]] = field(default_factory=list)
     external_calls: list[dict[str, Any]] = field(default_factory=list)
     recorded_outputs: dict[str, Any] = field(default_factory=dict)   # replay store for provider outputs
+    intents: list[str] = field(default_factory=list)
+    snapshot_loader: Any = None    # callable(app, ctx) -> claims.Snapshot; defaults to the authorized reader
+    _snapshot: Any = None
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+
+    def snapshot(self, ctx):
+        """One frozen authorized snapshot per run, loaded on first use."""
+        with self._lock:
+            if self._snapshot is None:
+                loader = self.snapshot_loader or getattr(self.services, "snapshot_loader", None)
+                if loader is None:
+                    from cpu_llm.compound.claims import snapshot_for as loader
+                self._snapshot = loader(self.app, ctx)
+            return self._snapshot
 
     def event(self, kind: str, **details: Any) -> None:
         with self._lock:

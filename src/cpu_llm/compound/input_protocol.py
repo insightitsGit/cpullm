@@ -25,7 +25,7 @@ MAX_ITEM_CHARS = 600
 
 KNOWN_INTENTS = frozenset({
     "factual", "strict_lookup", "math", "inference", "comparison", "document", "frontier", "deepen", "invention",
-    "cross_domain", "research", "finance", "healthcare", "conversation", "unknown",
+    "cross_domain", "research", "arithmetic", "nammade", "finance", "healthcare", "conversation", "unknown",
 })
 
 RESPONSE_FIELDS: Mapping[str, type] = {
