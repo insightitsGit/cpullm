@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import concurrent.futures as futures
 import dataclasses
+import threading
 from typing import Any, Mapping
 
 from cpu_llm.compound.audit import GLOBAL_REDACTOR
@@ -102,6 +103,7 @@ class ExternalGateway:
             services.providers = ProviderRegistry(broker=services.credentials)
         self.providers: ProviderRegistry = services.providers
         self.policy = services.policies.get(ctx.tenant_id)
+        self._lock = threading.Lock()
         self.calls = 0
         self.tokens = 0
         self.cost = 0
@@ -162,9 +164,11 @@ class ExternalGateway:
         if missing:
             return self._record(config, request, ExternalResult(
                 "denied", error="provider not approved for data class " + ", ".join(sorted(c.value for c in missing))))
-        max_calls = self.options.get("max_calls")
-        if max_calls is not None and self.calls >= max_calls:
-            return self._record(config, request, ExternalResult("budget", error="hybrid call budget reached"))
+        with self._lock:
+            max_calls = self.options.get("max_calls")
+            if max_calls is not None and self.calls >= max_calls:
+                return self._record(config, request, ExternalResult("budget", error="hybrid call budget reached"))
+            self.calls += 1   # reserved before dispatch so parallel branches cannot overshoot
         tokens_out = request.tokens_out
         if tokens_out > config.max_tokens_out:
             return self._record(config, request, ExternalResult("budget", error="request exceeds the provider's token limit"))
@@ -187,8 +191,8 @@ class ExternalGateway:
                 self.run.budget.charge("cost_micro_usd", estimate)
         except BudgetExceeded as exc:
             return self._record(config, request, ExternalResult("budget", error=str(exc)))
-        self.calls += 1
-        self.tokens += tokens_out
+        with self._lock:
+            self.tokens += tokens_out
         self.cost += estimate or 0
         remaining = self.run.budget.token.remaining()
         if deadline_ms is not None:
