@@ -153,6 +153,156 @@ Natural wording routes to the specialist nodes only when the prompt clearly asks
 the normal answer path. The full trigger list is the [prompt-to-node map](docs/prompt-flag-map.md), and a
 machine-readable copy is [prompt-flag-map.json](docs/prompt-flag-map.json).
 
+## Compound intelligence (opt-in)
+
+Designs 01-07 in [docs/designs/hybrid-intelligence/](docs/designs/hybrid-intelligence/) add an orchestration layer
+over the existing nodes. **Without `orchestration` or `hybrid`, `ask` behaves exactly as before.** The new options
+work in Python and in the `POST /v1/ask` body ([OpenAPI](docs/openapi.json)). Status, tests and traceability are in
+the [Implementation Status](docs/designs/hybrid-intelligence/CPU-LLM_Implementation_Status.md).
+
+### What is available
+
+| Capability | Maturity | Default |
+|---|---|---|
+| Meta-Orchestrator (`orchestration=...`, adaptive or research) | Implemented | On; per-request opt-in |
+| Orchestrator-scheduled Discovery Synthesis | Implemented; output is always `UNVERIFIED_HYPOTHESIS` | `synthesis="auto"` |
+| Adaptive Discovery Bridge (query repair after a Frontier shortage) | Implemented; external planner experimental | Research mode |
+| Orchestrator-controlled external fallback | Experimental | Off; per request |
+| External LLMs under CPU judgment (`hybrid=...`) | **Experimental** | Off; deny-by-default disclosure |
+| Input interpreter (an external model normalises the question) | Experimental | Off |
+| Read-only Finance Assistant | Implemented | On; actions become approvals and are never executed |
+| Healthcare Assistant (Hello Doctor AI physician) | **Prototype, clinically unvalidated** | On when the engine is installed; refused in production |
+| Human approvals, hash-chained audit log, AES-256-GCM credential vault | Implemented | Internal |
+
+### The Meta-Orchestrator
+
+```python
+reply = app.ask("What does Helios measure, and calculate 17 times 24", orchestration={"mode": "adaptive"})
+reply["orchestration"]      # plan, receipts per node, decisions, budgets, external calls, follow-ups
+```
+
+The orchestrator plans across the existing nodes through a capability registry. It applies tenant policy, budgets
+and cancellation, and quarantines contradicting claims. It also decides the follow-up work, such as:
+
+- One deeper retrieval when the first answer is insufficient. This costs about 60 ms; the owner accepted the cost.
+- Deepening the top Frontier entries (`deepen_top`).
+- Repairing a Frontier shortage with the bridge (research mode).
+- **Discovery Synthesis** after a Frontier result, in research work with at least two seeds.
+  - `orchestration={"synthesis": "auto" | "always" | "never"}` overrides that decision.
+  - The `"Synthesize: <topic>"` prefix still works.
+- The **external fallback** for weak answers, only if you ask for it:
+  `orchestration={"fallback": {"enabled": True, "on": ["insufficient_evidence", "unsupported"]}}`.
+  - The CPU answer is kept, and the model's text is appended under "[External model output, unverified]" with
+    `answer_status="external_unverified"`.
+  - It never runs in strict mode, for healthcare or finance requests, or past the external-call budget.
+  - Each decision, including the reason it did not run, is in `orchestration.fallback` and the audit log.
+
+Budgets: `max_rounds`, `max_node_calls`, `max_seconds`, `max_external_calls`, `max_tokens_*` and
+`max_cost_micro_usd`, all capped by operator ceilings. Strict evidence dominates every path.
+
+### External LLMs under CPU judgment (experimental)
+
+```python
+reply = app.ask("Why does radio noise limit telescope sensitivity?",
+                hybrid={"mode": "cpu_judge", "advisory_appendix": True})
+reply["hybrid"]["verdicts"]  # each model claim with its CPU verdict: supported, partially_supported, ...
+```
+
+**Modes**
+
+| Mode | What it does |
+|---|---|
+| `cpu_judge` | A model proposes; the CPU checks every claim |
+| `llm_judge` | A model critiques the CPU answer; the CPU checks each critique |
+| `mutual` | Rounds of proposal and review |
+| `parallel` | Several providers answer independently |
+| `cross_critique` | Providers review each other |
+| `collaborative` | Produce, then review |
+
+**Rules that always apply**
+
+- **Publication:** only claims the CPU verifies against your sources are published, each with a citation.
+  - Agreement between models is never counted as evidence.
+  - Everything else appears only in an appendix labelled "NOT verified", and only when you ask for it.
+- **Disclosure** is deny-by-default per tenant:
+  - The operator enables the `external_intelligence` feature (`CPU_LLM_FEATURES=external_intelligence`).
+  - The tenant policy must allow the provider and the data classes.
+  - Document text is shared only with `share_document_text`, and only the cited span, redacted.
+  - Health and finance requests are tagged with the `phi` and `confidential` data classes automatically. They are
+    refused unless the tenant explicitly allows those classes, which no default does. The fallback never runs
+    for them.
+- **Credentials** live in the encrypted vault. They never reach prompts, logs or outputs.
+- **Strict mode** makes no external calls.
+- **Providers:** OpenAI, Anthropic, Gemini, an OpenAI-compatible local server, or your own `generate(prompt, token)`
+  function:
+
+```python
+from cpu_llm.compound.policy import DataClass, DisclosurePolicy, Feature, TenantPolicy
+from cpu_llm.compound.providers import CallableProvider, ProviderConfig, ProviderKind, ProviderRegistry
+from cpu_llm.compound.services import services_for
+
+services = services_for(app)
+services.policies.flags = services.flags.with_overrides({Feature.EXTERNAL_INTELLIGENCE.value: True})
+services.policies.put(TenantPolicy(tenant_id=app.tenant_id, disclosure=DisclosurePolicy(
+    allow_external=True, allowed_providers=frozenset({"mymodel"}), share_document_text=True,
+    allowed_data_classes=frozenset({DataClass.PUBLIC, DataClass.INTERNAL}))))
+config = ProviderConfig(provider_id="mymodel", tenant_id=app.tenant_id, kind=ProviderKind.CALLABLE, model="my-model",
+                        roles=frozenset({"producer", "reviewer"}))
+services.providers = ProviderRegistry()
+services.providers.add(config, adapter=CallableProvider(config, my_generate))
+```
+
+Hosted adapters and the credential vault are described in the
+[External Intelligence design](docs/designs/hybrid-intelligence/CPU-LLM_External_Intelligence_Design.md).
+
+**Validation so far:**
+- Scripted providers.
+- An offline pre-merge regression with Claude playing the model
+  ([report](docs/designs/hybrid-intelligence/CPU-LLM_Claude_Regression_Report.md)). It covered 15 scenarios with
+  23 model calls and produced 0 unsafe publications.
+
+**No comparison against real LLMs over their APIs has been run yet**, so no superiority is claimed.
+
+### Healthcare Assistant (prototype)
+
+The assistant runs only the **AI Doctor Engine** (the AI physician) from Hello Doctor, in-process. To enable it:
+
+1. Install the engine, or set `CPU_LLM_AI_DOCTOR_PATH=<hellodoctor>/ai-doctor-engine/src`.
+2. Send the patient's message with orchestration (or `hybrid`).
+
+```python
+reply = app.ask("I have been dizzy since this morning when I stand up.", orchestration=True)
+reply["healthcare_assistant"]   # engine status, findings, red flags, missing evidence, questions, review request
+```
+
+You can also send JSON in the message: `{"patient_message": ..., "records": {...}, "chart": ..., "audience": "patient"}`.
+
+**What it guarantees**
+- Findings, red flags, missing evidence and questions come only from the engine. CPU-LLM adds no clinical logic.
+- Urgent red flags are shown first and are never held for approval.
+- Every run creates a `healthcare.review` approval for a physician.
+- Each tenant has its own engine tenant. Health data is not sent to an external model unless a tenant explicitly
+  allows the `phi` class.
+
+**What it is not**
+- **Not for clinical use.** The engine runs on synthetic data, and its clinical content is placeholder and
+  unsigned. It is not clinically validated; clinician validation is planned after the prototype.
+- Not available in production: requests to it are refused there.
+- Slow to start: the first call takes about 20 s while the engine starts.
+
+### Roadmap
+
+- Comparative benchmarks against real LLMs.
+- OAuth/OIDC credentials.
+- A Derive adapter.
+- Clinician validation of the healthcare prototype.
+- Write adapters for approved actions.
+
+[Benchmark Report](docs/designs/hybrid-intelligence/CPU-LLM_Benchmark_Report.md) ·
+[Claude Regression Report](docs/designs/hybrid-intelligence/CPU-LLM_Claude_Regression_Report.md) ·
+[Security Validation](docs/designs/hybrid-intelligence/CPU-LLM_Security_Validation_Report.md) ·
+[Architecture Decisions](docs/designs/hybrid-intelligence/CPU-LLM_Architecture_Decisions.md)
+
 ## Reading a result
 
 `ask` returns a dictionary. These fields are present on almost every result:
@@ -164,6 +314,7 @@ machine-readable copy is [prompt-flag-map.json](docs/prompt-flag-map.json).
 | `answer_evidence` | The source spans behind the reply: `document_id`, quote, offsets, `chunk_sha256` |
 | `judgment` | The delivery judgment: `outcome`, verification scope, accepted and rejected spans |
 | `routing` | `executed_nodes` (graph stages that ran) and `post_stages` (routes outside the graph) |
+| `orchestration`, `hybrid`, `healthcare_assistant` | Only with the compound options: the orchestration trace, the per-claim CPU verdicts on model output, and the clinical receipt |
 | node receipt | `frontier`, `deepen`, `inference`, `invention` (also CrossDomain and Constraint Check), `nammade`, `document`, `cycle_exploration`, `math_result`, `finance_result`: the full structured output of the node that answered |
 
 | `answer_status` | What it means | What to do |
@@ -184,7 +335,7 @@ machine-readable copy is [prompt-flag-map.json](docs/prompt-flag-map.json).
 | `unavailable` | The database could not be read; `error.kind` is `storage_unavailable` | Fix the database (run `cpu-llm-doctor`) and retry; never treat as an empty result |
 | `blocked` | The guard or access policy refused the request | Do not retry the same request |
 | `conversation` | A built-in social reply ("Who are you?") | No evidence involved |
-| `external_unverified` | The optional external-LLM fallback answered (off by default) | Treat as unverified |
+| `external_unverified` | The optional external-LLM fallback answered (off by default; also orchestrator-controlled) | Treat as unverified; the CPU text above it is unchanged |
 
 There is no single "verified" flag. For a production integration, read the layers in order: transport errors,
 delivery holds, the producing node, then evidence. The [consumer guide](docs/library-consumer-guide.md#result-routing-for-an-agent)
@@ -626,7 +777,9 @@ simplifies a small set of context-checked expressions. Quotations and evidence a
 ### Optional external LLM fallback
 
 Off by default. A configured provider adapter can answer eligible unsupported standalone requests. Those replies
-are labelled `external_unverified`; strict mode bypasses it.
+are labelled `external_unverified`; strict mode bypasses it. With orchestration, the fallback is used only when the
+request asks for it: `orchestration={"fallback": {...}}`, described in
+[Compound intelligence](#compound-intelligence-opt-in).
 [Configuration](docs/library-consumer-guide.md#optional-external-llm-fallback).
 
 ## HTTP service
@@ -661,7 +814,9 @@ curl -s http://127.0.0.1:8765/v1/ask -H "Authorization: Bearer $CPU_LLM_TOKEN" \
   - the `all-mpnet-base-v2` encoder cache (a one-time download, or prepared offline).
 - **Optional:**
   - the `prompt_nlp` extra and a spaCy English model, for better Frontier and Deepen extraction and prompt parsing;
-  - the `coreference` and `fastcoreference` extras, for reference resolution.
+  - the `coreference` and `fastcoreference` extras, for reference resolution;
+  - the Hello Doctor AI Doctor Engine (`CPU_LLM_AI_DOCTOR_PATH`), for the healthcare prototype;
+  - provider API keys in the encrypted vault (`CPU_LLM_VAULT_KEY`), for the experimental external-LLM modes.
 - **Scripts:** construct and call the appliance under `if __name__ == "__main__":` on every platform; otherwise the
   worker pool fails to start, and the error says so.
 - **Language:** English, with bounded grammars. Topic matching is lexical, and aliases, joins and conflict detection
@@ -676,6 +831,11 @@ The repository suite for 1.16.0 reports **1,343 passed, 56 skipped, 3 xfailed an
 predate this release (`test_cycle_composition` ×2 and `test_request_pipeline_benchmark`). The run used a disposable
 PostgreSQL 16 with pgvector 0.8. The installed wheel was checked in a clean environment.
 [1.16.0 build validation](docs/releases/1.16.0-build-validation.md) · [Testing results](docs/testing-results.md).
+
+The compound-intelligence work, which is not yet in a PyPI release, reports **1,663 passed, 57 skipped, 3 xfailed
+and the same 3 pre-existing failures**. That run used the AI Doctor Engine installed, PostgreSQL 16 with pgvector
+0.8 and the cached encoder.
+[Implementation Status](docs/designs/hybrid-intelligence/CPU-LLM_Implementation_Status.md).
 
 Demos (after database and encoder setup):
 
@@ -714,6 +874,10 @@ workflow adapters. These are integration opportunities, not claims of deployed r
   - [Frontier design](docs/frontier-node-design.md);
   - [Deepen node](docs/deepen-node.md);
   - [Evaluations](docs/reviews/2026-11-21-frontier-v3/report.md).
+- **Compound intelligence:**
+  - [Design documents and reports](docs/designs/hybrid-intelligence/);
+  - [Implementation Status](docs/designs/hybrid-intelligence/CPU-LLM_Implementation_Status.md);
+  - [Claude Regression Report](docs/designs/hybrid-intelligence/CPU-LLM_Claude_Regression_Report.md).
 - **Operations:**
   - [Database](docs/development-database.md);
   - [Offline encoder](docs/offline-setup.md);

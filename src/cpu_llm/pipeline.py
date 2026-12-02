@@ -693,6 +693,8 @@ class Appliance:
         frontier: bool | dict | None = None,
         deepen: bool | dict | str | None = None,
         compute: bool | dict | None = None,
+        orchestration: bool | dict | None = None,
+        hybrid: dict | None = None,
     ) -> dict[str, Any]:
         """Separate explicit compound requests; each task uses the full pipeline."""
         from cpu_llm.request_planner import dispatch_request
@@ -701,6 +703,34 @@ class Appliance:
         raw_message = message
         enabled, content = requested(message, strict_evidence)
         enabled = enabled or getattr(self, 'strict_evidence', False)
+        if orchestration is not None or hybrid is not None:
+            # Opt-in Meta-Intelligence Orchestrator (Design 01). The default path below is unchanged.
+            from cpu_llm.compound.orchestrator import run_orchestrated, validate_orchestration
+            options = validate_orchestration(orchestration)
+            hybrid_options = None
+            if hybrid is not None:
+                from cpu_llm.compound.hybrid import validate_hybrid
+                hybrid_options = validate_hybrid(hybrid)
+                if hybrid_options['enabled'] and options is None:
+                    if orchestration is not None:
+                        raise ValueError('hybrid needs orchestration mode adaptive or research, not legacy')
+                    options = validate_orchestration({'mode': 'adaptive'})
+                if not hybrid_options['enabled']:
+                    hybrid_options = None
+            if options is not None:
+                supplied = dict(frontier=frontier, deepen=deepen, invent=invent, nammade=nammade,
+                                cycle_search=cycle_search, inference=inference, compute=compute, payment=payment,
+                                authority=authority, objective=objective, hypothesis=hypothesis,
+                                causal_graph=causal_graph, discover=discover, imagine=imagine, deep=deep,
+                                math=math, finance=finance)
+                conflicting = sorted(name for name, value in supplied.items() if value not in (None, False))
+                if conflicting:
+                    raise ValueError('Submit ' + ', '.join(conflicting)
+                                     + ' as a standalone request, not together with orchestration.')
+                if propositions is not None or session_id is not None:
+                    raise ValueError('orchestration does not accept propositions or session_id yet.')
+                return run_orchestrated(self, content, options, caller=caller, as_of=as_of, strict=enabled,
+                                        hybrid=hybrid_options)
         from cpu_llm.inference import request_from, execute_inference
 
         explicit_inference = inference is not None or bool(re.match(r'^(?:please\s+)?infer whether\b', content.strip(), re.I))

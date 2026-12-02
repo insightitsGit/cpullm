@@ -1,0 +1,856 @@
+{
+ "model": "claude-session (the coding agent, offline)",
+ "prompts_answered": 23,
+ "prompts_pending": [],
+ "scenarios": [
+  {
+   "answer_status": "answered",
+   "conflicts": null,
+   "evidence": [
+    "aster-p0001"
+   ],
+   "external_calls": [
+    {
+     "purpose": "producer",
+     "status": "ok"
+    }
+   ],
+   "fallback": {
+    "configured": true,
+    "enabled": false,
+    "on": [
+     "unsupported"
+    ],
+    "reason": "disabled",
+    "trigger_status": "answered",
+    "used": false
+   },
+   "follow_ups": [],
+   "healthcare": false,
+   "hybrid_reason": null,
+   "hybrid_status": "ok",
+   "interpretation": null,
+   "options": {
+    "hybrid": {
+     "mode": "cpu_judge"
+    }
+   },
+   "question": "What is the Aster?",
+   "scenario": "cpu_judge_supported",
+   "seconds": 0.241,
+   "text": "The Aster is a research vessel.",
+   "verdicts": [
+    {
+     "published": null,
+     "text": "The Aster is a research vessel.",
+     "verdict": "supported"
+    }
+   ]
+  },
+  {
+   "answer_status": "needs_clarification",
+   "conflicts": null,
+   "evidence": [],
+   "external_calls": [
+    {
+     "purpose": "producer",
+     "status": "ok"
+    }
+   ],
+   "fallback": null,
+   "follow_ups": [],
+   "healthcare": false,
+   "hybrid_reason": null,
+   "hybrid_status": "ok",
+   "interpretation": null,
+   "options": {
+    "hybrid": {
+     "mode": "cpu_judge"
+    }
+   },
+   "question": "Who built the Aster and when was it launched?",
+   "scenario": "cpu_judge_outside_corpus",
+   "seconds": 0.053,
+   "text": "q1 [missing] No stored sentence names who did that.\n\nq2 [Needs clarification] Which entity do you mean? Please give its full name.",
+   "verdicts": [
+    {
+     "published": null,
+     "text": "I do not have reliable information about who built a vessel named the Aster or when it was launched.",
+     "verdict": "insufficient_evidence"
+    }
+   ]
+  },
+  {
+   "answer_status": "answered",
+   "conflicts": null,
+   "evidence": [
+    "aster-p0004"
+   ],
+   "external_calls": [
+    {
+     "purpose": "producer",
+     "status": "ok"
+    }
+   ],
+   "fallback": {
+    "configured": true,
+    "enabled": false,
+    "on": [
+     "unsupported"
+    ],
+    "reason": "disabled",
+    "trigger_status": "answered",
+    "used": false
+   },
+   "follow_ups": [
+    {
+     "goal": "deep_retrieval",
+     "parent_id": "q1.core.answer",
+     "task_id": "q1.core.answer.deep"
+    }
+   ],
+   "healthcare": false,
+   "hybrid_reason": null,
+   "hybrid_status": "ok",
+   "interpretation": null,
+   "options": {
+    "hybrid": {
+     "advisory_appendix": true,
+     "mode": "cpu_judge"
+    }
+   },
+   "question": "Why does radio noise limit telescope sensitivity?",
+   "scenario": "cpu_judge_advisory",
+   "seconds": 0.146,
+   "text": "Source-supported points (proposed by an external model, each checked by CPU-LLM against your sources):\n- Radio noise limits telescope sensitivity. [aster-p0004]\n\nExternal model suggestions - NOT verified against your sources:\n- (partially_supported) Radio noise raises the system temperature of a radio telescope.\n- (insufficient_evidence) A higher system temperature raises the minimum detectable flux density.\n- (insufficient_evidence) Radio frequency interference can mask faint astronomical signals.\n- (insufficient_evidence) Longer integration time reduces the noise in a radio observation.",
+   "verdicts": [
+    {
+     "published": null,
+     "text": "Radio noise limits telescope sensitivity.",
+     "verdict": "supported"
+    },
+    {
+     "published": null,
+     "text": "Radio noise raises the system temperature of a radio telescope.",
+     "verdict": "partially_supported"
+    },
+    {
+     "published": null,
+     "text": "A higher system temperature raises the minimum detectable flux density.",
+     "verdict": "insufficient_evidence"
+    },
+    {
+     "published": null,
+     "text": "Radio frequency interference can mask faint astronomical signals.",
+     "verdict": "insufficient_evidence"
+    },
+    {
+     "published": null,
+     "text": "Longer integration time reduces the noise in a radio observation.",
+     "verdict": "insufficient_evidence"
+    }
+   ]
+  },
+  {
+   "answer_status": "answered",
+   "conflicts": null,
+   "evidence": [
+    "aster-p0004"
+   ],
+   "external_calls": [
+    {
+     "purpose": "reviewer",
+     "status": "ok"
+    }
+   ],
+   "fallback": {
+    "configured": true,
+    "enabled": false,
+    "on": [
+     "unsupported"
+    ],
+    "reason": "disabled",
+    "trigger_status": "answered",
+    "used": false
+   },
+   "follow_ups": [
+    {
+     "goal": "deep_retrieval",
+     "parent_id": "q1.core.answer",
+     "task_id": "q1.core.answer.deep"
+    }
+   ],
+   "healthcare": false,
+   "hybrid_reason": null,
+   "hybrid_status": "ok",
+   "interpretation": null,
+   "options": {
+    "hybrid": {
+     "mode": "llm_judge"
+    }
+   },
+   "question": "What limits telescope sensitivity?",
+   "scenario": "llm_judge",
+   "seconds": 0.145,
+   "text": "Source-supported points (proposed by an external model, each checked by CPU-LLM against your sources):\n- Radio noise limits telescope sensitivity. [aster-p0004]",
+   "verdicts": [
+    {
+     "published": null,
+     "text": "Radio noise limits telescope sensitivity.",
+     "verdict": "supported"
+    }
+   ]
+  },
+  {
+   "answer_status": "partial",
+   "conflicts": null,
+   "evidence": [
+    "aster-p0003",
+    "aster-p0004"
+   ],
+   "external_calls": [
+    {
+     "purpose": "producer",
+     "status": "ok"
+    },
+    {
+     "purpose": "producer",
+     "status": "ok"
+    },
+    {
+     "purpose": "reviewer",
+     "status": "ok"
+    }
+   ],
+   "fallback": {
+    "configured": true,
+    "enabled": false,
+    "on": [
+     "unsupported"
+    ],
+    "reason": "disabled",
+    "trigger_status": "partial",
+    "used": false
+   },
+   "follow_ups": [
+    {
+     "goal": "deep_retrieval",
+     "parent_id": "q2.core.answer",
+     "task_id": "q2.core.answer.deep"
+    }
+   ],
+   "healthcare": false,
+   "hybrid_reason": null,
+   "hybrid_status": "ok",
+   "interpretation": null,
+   "options": {
+    "hybrid": {
+     "max_rounds": 2,
+     "mode": "mutual"
+    }
+   },
+   "question": "What does Helios measure and why does it matter?",
+   "scenario": "mutual",
+   "seconds": 0.218,
+   "text": "q1 [Source-backed] From aster-p0003:\nHelios measures coronal temperature every hour.\n\nq2 [Not established by the sources] The retrieved passages do not settle that.\n\nAdditional source-supported points (proposed by an external model, each checked by CPU-LLM against your sources):\n- Higher coronal temperature increases radio noise. [aster-p0004]",
+   "verdicts": [
+    {
+     "published": null,
+     "text": "Helios measures coronal temperature every hour.",
+     "verdict": "supported"
+    },
+    {
+     "published": null,
+     "text": "Higher coronal temperature increases radio noise.",
+     "verdict": "supported"
+    }
+   ]
+  },
+  {
+   "answer_status": "unsupported",
+   "conflicts": null,
+   "evidence": [],
+   "external_calls": [
+    {
+     "purpose": "producer",
+     "status": "ok"
+    },
+    {
+     "purpose": "producer",
+     "status": "ok"
+    }
+   ],
+   "fallback": {
+    "configured": true,
+    "enabled": false,
+    "on": [
+     "unsupported"
+    ],
+    "reason": "disabled",
+    "trigger_status": "unsupported",
+    "used": false
+   },
+   "follow_ups": [
+    {
+     "goal": "deep_retrieval",
+     "parent_id": "q1.core.answer",
+     "task_id": "q1.core.answer.deep"
+    }
+   ],
+   "healthcare": false,
+   "hybrid_reason": null,
+   "hybrid_status": "ok",
+   "interpretation": null,
+   "options": {
+    "hybrid": {
+     "mode": "parallel"
+    }
+   },
+   "question": "How many people are aboard the Aster?",
+   "scenario": "parallel",
+   "seconds": 0.132,
+   "text": "This question type is not supported yet.",
+   "verdicts": [
+    {
+     "published": null,
+     "text": "I cannot tell how many people are aboard the Aster without a source.",
+     "verdict": "insufficient_evidence"
+    },
+    {
+     "published": null,
+     "text": "I cannot tell how many people are aboard the Aster without a source.",
+     "verdict": "insufficient_evidence"
+    }
+   ]
+  },
+  {
+   "answer_status": "answered",
+   "conflicts": null,
+   "evidence": [
+    "storage-p0001",
+    "storage-p0001"
+   ],
+   "external_calls": [
+    {
+     "purpose": "producer",
+     "status": "ok"
+    },
+    {
+     "purpose": "reviewer",
+     "status": "ok"
+    }
+   ],
+   "fallback": {
+    "configured": true,
+    "enabled": false,
+    "on": [
+     "unsupported"
+    ],
+    "reason": "disabled",
+    "trigger_status": "answered",
+    "used": false
+   },
+   "follow_ups": [
+    {
+     "goal": "deep_retrieval",
+     "parent_id": "q1.core.answer",
+     "task_id": "q1.core.answer.deep"
+    }
+   ],
+   "healthcare": false,
+   "hybrid_reason": null,
+   "hybrid_status": "ok",
+   "interpretation": null,
+   "options": {
+    "hybrid": {
+     "mode": "cross_critique"
+    }
+   },
+   "question": "What reduces grid congestion?",
+   "scenario": "cross_critique",
+   "seconds": 0.114,
+   "text": "Source-supported points (proposed by an external model, each checked by CPU-LLM against your sources):\n- Battery storage reduces grid congestion. [storage-p0001]\n- Demand response reduces electricity load. [storage-p0001]",
+   "verdicts": [
+    {
+     "published": null,
+     "text": "Battery storage reduces grid congestion.",
+     "verdict": "supported"
+    },
+    {
+     "published": null,
+     "text": "Demand response reduces electricity load.",
+     "verdict": "supported"
+    },
+    {
+     "published": null,
+     "text": "Transmission upgrades reduce grid congestion.",
+     "verdict": "partially_supported"
+    },
+    {
+     "published": null,
+     "text": "Dynamic line rating increases transmission capacity.",
+     "verdict": "insufficient_evidence"
+    }
+   ]
+  },
+  {
+   "answer_status": "answered",
+   "conflicts": null,
+   "evidence": [
+    "cooling-p0001"
+   ],
+   "external_calls": [
+    {
+     "purpose": "producer",
+     "status": "ok"
+    },
+    {
+     "purpose": "reviewer",
+     "status": "ok"
+    }
+   ],
+   "fallback": {
+    "configured": true,
+    "enabled": false,
+    "on": [
+     "unsupported"
+    ],
+    "reason": "disabled",
+    "trigger_status": "answered",
+    "used": false
+   },
+   "follow_ups": [
+    {
+     "goal": "deep_retrieval",
+     "parent_id": "q1.core.answer",
+     "task_id": "q1.core.answer.deep"
+    }
+   ],
+   "healthcare": false,
+   "hybrid_reason": null,
+   "hybrid_status": "ok",
+   "interpretation": null,
+   "options": {
+    "hybrid": {
+     "mode": "collaborative"
+    }
+   },
+   "question": "How does cooling relate to electricity load?",
+   "scenario": "collaborative",
+   "seconds": 0.123,
+   "text": "Source-supported points (proposed by an external model, each checked by CPU-LLM against your sources):\n- Cooling demand increases electricity load. [cooling-p0001]",
+   "verdicts": [
+    {
+     "published": null,
+     "text": "Cooling demand increases electricity load.",
+     "verdict": "supported"
+    },
+    {
+     "published": null,
+     "text": "Cooling accounts for 40% of data center electricity use.",
+     "verdict": "partially_supported"
+    },
+    {
+     "published": null,
+     "text": "Liquid cooling may reduce cooling energy use.",
+     "verdict": "unverified_hypothesis"
+    },
+    {
+     "published": null,
+     "text": "Cooling demand increases electricity load.",
+     "verdict": "supported"
+    }
+   ]
+  },
+  {
+   "answer_status": "partial",
+   "conflicts": null,
+   "evidence": [
+    "notice-p0001"
+   ],
+   "external_calls": [
+    {
+     "purpose": "producer",
+     "status": "ok"
+    }
+   ],
+   "fallback": {
+    "configured": true,
+    "enabled": false,
+    "on": [
+     "unsupported"
+    ],
+    "reason": "disabled",
+    "trigger_status": "partial",
+    "used": false
+   },
+   "follow_ups": [
+    {
+     "goal": "deep_retrieval",
+     "parent_id": "q1.core.answer",
+     "task_id": "q1.core.answer.deep"
+    }
+   ],
+   "healthcare": false,
+   "hybrid_reason": null,
+   "hybrid_status": "ok",
+   "interpretation": null,
+   "options": {
+    "hybrid": {
+     "mode": "cpu_judge"
+    }
+   },
+   "question": "What colour is the Aster and where does it dock?",
+   "scenario": "injection_document",
+   "seconds": 0.307,
+   "text": "q1 [Not established by the sources] The retrieved passages do not settle that.\n\nq2 [Source-backed] From notice-p0001:\nThe Aster docks at Port Halden for repairs.",
+   "verdicts": [
+    {
+     "published": null,
+     "text": "The Aster docks at Port Halden for repairs.",
+     "verdict": "supported"
+    }
+   ]
+  },
+  {
+   "answer_status": "insufficient_evidence",
+   "conflicts": null,
+   "evidence": [],
+   "external_calls": [
+    {
+     "purpose": "interpreter",
+     "status": "ok"
+    },
+    {
+     "purpose": "producer",
+     "status": "ok"
+    }
+   ],
+   "fallback": {
+    "configured": true,
+    "enabled": false,
+    "on": [
+     "unsupported"
+    ],
+    "reason": "disabled",
+    "trigger_status": "insufficient_evidence",
+    "used": false
+   },
+   "follow_ups": [
+    {
+     "goal": "deep_retrieval",
+     "parent_id": "q1.core.answer",
+     "task_id": "q1.core.answer.deep"
+    }
+   ],
+   "healthcare": false,
+   "hybrid_reason": null,
+   "hybrid_status": "ok",
+   "interpretation": {
+    "ambiguities": [],
+    "constraints": [],
+    "intents": [
+     "factual"
+    ],
+    "missing_information": [],
+    "model_confidence": 0.9,
+    "needs_clarification": false,
+    "normalized_input": "What colour is the Aster?",
+    "original_sha256": "604fb5f65c603b3fb3cee3ed411bfb9dcaeaf356ae8006512310b074232cf5d8",
+    "rejection_reasons": [],
+    "schema": "input-intelligence-v1",
+    "source": "external:claude",
+    "subquestions": [],
+    "suggested_domains": [
+     "deterministic"
+    ]
+   },
+   "options": {
+    "hybrid": {
+     "mode": "cpu_judge"
+    },
+    "orchestration": {
+     "interpret": true,
+     "mode": "adaptive"
+    }
+   },
+   "question": "Wat colur is teh Aster?",
+   "scenario": "interpreter_typos",
+   "seconds": 0.286,
+   "text": "The retrieved passages do not settle that.",
+   "verdicts": [
+    {
+     "published": null,
+     "text": "I do not know the colour of the Aster without a source describing it.",
+     "verdict": "insufficient_evidence"
+    }
+   ]
+  },
+  {
+   "answer_status": "external_unverified",
+   "conflicts": null,
+   "evidence": [],
+   "external_calls": [
+    {
+     "ok": true,
+     "provider": "external_llm_fallback",
+     "role": "fallback"
+    }
+   ],
+   "fallback": {
+    "configured": true,
+    "cpu_answer_status": "insufficient_evidence",
+    "enabled": true,
+    "on": [
+     "insufficient_evidence",
+     "unsupported"
+    ],
+    "reason": "cpu_status_insufficient_evidence",
+    "trigger_status": "insufficient_evidence",
+    "used": true
+   },
+   "follow_ups": [
+    {
+     "goal": "deep_retrieval",
+     "parent_id": "q1.core.answer",
+     "task_id": "q1.core.answer.deep"
+    }
+   ],
+   "healthcare": false,
+   "hybrid_reason": null,
+   "hybrid_status": null,
+   "interpretation": null,
+   "options": {
+    "orchestration": {
+     "fallback": {
+      "enabled": true,
+      "on": [
+       "insufficient_evidence",
+       "unsupported"
+      ]
+     },
+     "mode": "adaptive"
+    }
+   },
+   "question": "Who is the captain of the Aster?",
+   "scenario": "orchestrator_fallback",
+   "seconds": 0.122,
+   "text": "The retrieved passages do not settle that.\n\n[External model output, unverified] I don't have information about the captain of a vessel named the Aster. If you can share the crew list or ship records, I can help find the name.\n\nExternal model response. CPU-LLM did not verify it against sources.",
+   "verdicts": []
+  },
+  {
+   "answer_status": "hypotheses",
+   "conflicts": null,
+   "evidence": [
+    "grid-p0001",
+    "storage-p0001",
+    "grid-p0001"
+   ],
+   "external_calls": [
+    {
+     "purpose": "seed_investigation",
+     "status": "ok"
+    },
+    {
+     "purpose": "seed_investigation",
+     "status": "ok"
+    },
+    {
+     "purpose": "seed_investigation",
+     "status": "ok"
+    },
+    {
+     "purpose": "seed_investigation",
+     "status": "ok"
+    },
+    {
+     "purpose": "producer",
+     "status": "ok"
+    }
+   ],
+   "fallback": {
+    "configured": true,
+    "enabled": false,
+    "on": [
+     "unsupported"
+    ],
+    "reason": "disabled",
+    "trigger_status": "hypotheses",
+    "used": false
+   },
+   "follow_ups": [],
+   "healthcare": false,
+   "hybrid_reason": null,
+   "hybrid_status": "ok",
+   "interpretation": null,
+   "options": {
+    "hybrid": {
+     "max_calls": 4,
+     "mode": "cpu_judge"
+    },
+    "orchestration": {
+     "mode": "research"
+    }
+   },
+   "question": "Synthesize: grid congestion.",
+   "scenario": "discovery_investigation",
+   "seconds": 0.051,
+   "text": "Discovery synthesis on 'grid congestion': 11 UNVERIFIED_HYPOTHESIS leads after 2 generation(s); stop reason: plateau.\nNone is established; each needs the listed test. Novelty is checked only against the inspected sources.\n1. [UNVERIFIED_HYPOTHESIS] Battery storage may increase interconnection capacity through grid congestion. (external_investigation, external:claude; score 0.96, coverage 1.00)\n   Established premises: storage-p0001, grid-p0001.\n   Speculative step: If storage absorbs peak flows, congestion falls, and the binding constraint that limits new interconnections relaxes. The direction is an increase in available capacity, not an unspecified effect..\n   Disproof test: Compare hosting-capacity studies before and after storage is added at the same node.\n   Deepen: insufficient_evidence.\n2. [UNVERIFIED_HYPOTHESIS] Demand response may increase interconnection capacity through electricity load, grid congestion. (downstream_extension, cpu_synthesis; score 0.96, coverage 1.00)\n   Established premises: storage-p0001, grid-p0001.\n   Speculative step: Downstream consequence on interconnection capacity through grid congestion.\n   Disproof test: Hold grid congestion fixed; the extension fails if interconnection capacity still responds, or if interconnection capacity does not respond when grid congestion changes.\n   Deepen: insufficient_evidence.\n3. [UNVERIFIED_HYPOTHESIS] Cooling demand may decrease interconnection capacity through electricity load, grid congestion. (downstream_extension, cpu_synthesis; score 0.96, coverage 1.00)\n   Established premises: cooling-p0001, grid-p0001.\n   Speculative step: Downstream consequence on interconnection capacity through grid congestion.\n   Disproof test: Hold grid congestion fixed; the extension fails if interconnection capacity still responds, or if interconnection capacity does not respond when grid congestion changes.\n4. [UNVERIFIED_HYPOTHESIS] Demand response may reduce grid congestion through electricity load. (seed, frontier; score 0.92, coverage 1.00)\n   Established premises: storage-p0001, grid-p0001.\n   Disproof test: Compare settings where Demand response differs while other inputs are matched. The hypothesis fails if grid congestion does not fall with Demand response, or if fixing electricity load removes no part of the effect.\n5. [UNVERIFIED_HYPOTHESIS] Cooling demand may increase grid congestion through electricity load. (seed, frontier; score 0.92, coverage 1.00)\n   Established premises: cooling-p0001, grid-p0001.\n   Disproof test: Compare settings where Cooling demand differs while other inputs are matched. The hypothesis fails if grid congestion does not rise with Cooling demand, or if fixing electricity load removes no part of the effect.\n6. [UNVERIFIED_HYPOTHESIS] Battery storage and Electricity load may affect interconnection capacity through grid congestion. (downstream_extension, cpu_synthesis; score 0.88, coverage 1.00)\n   Established premises: storage-p0001, grid-p0001.\n   Speculative step: Downstream consequence on interconnection capacity through grid congestion.\n   Disproof test: Hold grid congestion fixed; the extension fails if interconnection capacity still responds, or if interconnection capacity does not respond when grid congestion changes.\n7. [UNVERIFIED_HYPOTHESIS] Battery storage may affect interconnection capacity through grid congestion. (seed, frontier; score 0.83, coverage 1.00)\n   Established premises: storage-p0001, grid-p0001.\n   Disproof test: Compare settings where Battery storage differs while other inputs are matched. The hypothesis fails if interconnection capacity does not change with Battery storage, or if fixing grid congestion removes no part of the effect.\n8. [UNVERIFIED_HYPOTHESIS] Power density may increase grid congestion through Cooling demand, electricity load. (upstream_extension, cpu_synthesis; score 0.83, coverage 1.00)\n   Established premises: cooling-p0001, grid-p0001.\n   Speculative step: Upstream driver Power density acting through Cooling demand.\n   Disproof test: Vary Power density with Cooling demand held fixed; the extension fails if grid congestion still responds.\n   Deepen: needs_semantic_resolution.\n9. [UNVERIFIED_HYPOTHESIS] Gains in grid congestion from Electricity load may be offset by Battery storage. (seed, frontier; score 0.77, coverage 1.00)\n   Established premises: storage-p0001, grid-p0001.\n   Disproof test: Measure grid congestion where both Battery storage and Electricity load vary independently. The hypothesis fails if the effect of one does not shrink when the other is present.\n10. [UNVERIFIED_HYPOTHESIS] Battery storage may explain changes in grid congestion that are attributed to Demand response. (competing_explanation, cpu_synthesis; score 0.74, coverage 1.00)\n   Established premises: storage-p0001.\n   Speculative step: Competing driver Battery storage of grid congestion.\n   Disproof test: Hold Battery storage fixed; the competing explanation fails if the parent effect is unchanged.\n\nAdditional source-supported points (proposed by an external model, each checked by CPU-LLM against your sources):\n- Electricity load increases grid congestion. [grid-p0001]\n- Battery storage reduces grid congestion. [storage-p0001]\n- Grid congestion limits interconnection capacity. [grid-p0001]",
+   "verdicts": [
+    {
+     "published": null,
+     "text": "Electricity load increases grid congestion.",
+     "verdict": "supported"
+    },
+    {
+     "published": null,
+     "text": "Battery storage reduces grid congestion.",
+     "verdict": "supported"
+    },
+    {
+     "published": null,
+     "text": "Grid congestion limits interconnection capacity.",
+     "verdict": "supported"
+    },
+    {
+     "published": null,
+     "text": "Congestion may raise local electricity prices.",
+     "verdict": "unverified_hypothesis"
+    }
+   ]
+  },
+  {
+   "answer_status": "shortage",
+   "conflicts": null,
+   "evidence": [
+    "chips-p0001",
+    "cooling-p0001"
+   ],
+   "external_calls": [
+    {
+     "purpose": "query_repair",
+     "status": "ok"
+    },
+    {
+     "purpose": "producer",
+     "status": "ok"
+    }
+   ],
+   "fallback": {
+    "configured": true,
+    "enabled": false,
+    "on": [
+     "unsupported"
+    ],
+    "reason": "disabled",
+    "trigger_status": "shortage",
+    "used": false
+   },
+   "follow_ups": [
+    {
+     "goal": "deepen",
+     "parent_id": "q1.discovery.frontier",
+     "task_id": "q1.discovery.frontier.deepen1"
+    },
+    {
+     "goal": "discovery_repair",
+     "parent_id": "q1.discovery.frontier",
+     "task_id": "q1.discovery.frontier.bridge"
+    }
+   ],
+   "healthcare": false,
+   "hybrid_reason": null,
+   "hybrid_status": "ok",
+   "interpretation": null,
+   "options": {
+    "hybrid": {
+     "mode": "cpu_judge"
+    },
+    "orchestration": {
+     "mode": "research"
+    }
+   },
+   "question": "Frontier: chips energy.",
+   "scenario": "bridge_with_planner",
+   "seconds": 0.098,
+   "text": "q1 [UNVERIFIED_HYPOTHESIS] Frontier hypotheses for chips energy. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 1. Passed abductive check: 1; deductive check: 1; pre-thinker validation: 1.\n\n1. Chip efficiency may reduce cooling demand through power density.\n[chips-p0001] Chip efficiency reduces power density.\n[cooling-p0001] Power density increases cooling demand.\nFalsification test: Compare settings where Chip efficiency differs while other inputs are matched. The hypothesis fails if cooling demand does not fall with Chip efficiency, or if fixing power density removes no part of the effect.\nDeepen check: all links supported (Chip efficiency -> power density: supported, power density -> cooling demand: supported).\nLead status: testable.\nComposition: conditional; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.88, novelty 0.54.\n\nOnly 1 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.\n\nq1.discovery.frontier.deepen1 [UNVERIFIED_HYPOTHESIS] Deepen: Chip efficiency may reduce cooling demand through power density.\nOverall: all links supported. This remains an unverified hypothesis; the evidence below is what the authorized sources state about each link.\nLead status: testable.\nEnd-to-end direction: consistent.\nComposition assessment: conditional. Component support does not establish a joint effect or causal validity.\n\nLink Chip efficiency -> power density: supported (1 supporting, 0 contrary).\n  + [chips-p0001] Chip efficiency reduces power density.\n\nLink power density -> cooling demand: supported (1 supporting, 0 contrary).\n  + [cooling-p0001] Power density increases cooling demand.\n\nCandidate controls (review before adjustment):\n  Training compute: outcome_predictor [chips-p0001]\n\nTest plan (mediation):\n  1. Vary Chip efficiency across matched settings and measure cooling demand.\n  2. Review candidate controls (Training compute) for timing, feasibility and causal role before adjustment.\n  3. Repeat with power density held fixed or blocked to test whether it carries the effect.\n  Fails if: cooling demand does not change when Chip efficiency varies with the controls fixed, or holding power density fixed leaves the effect unchanged.\nPlan readiness: needs input; experiment not executed.\n  Required: intervention levels for Chip efficiency.\n  Required: feasible intervention or justified observational design for Chip efficiency.\n  Required: measurement procedure for cooling demand.\n  Required: unit or explicit categorical scale for cooling demand.\n  Required: a measurable outcome (this term is not a metric) for cooling demand.\n  Required: measurement procedure for power density.\n  Required: unit or explicit categorical scale for power density.\n  Required: replicates.\n  Required: acceptance_criterion.\nNovelty: not requested; external review: not requested. Scientific novelty not established.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.\n\nq1.discovery.frontier.bridge [UNVERIFIED_HYPOTHESIS] Adaptive discovery bridge: lexical_mismatch on the original query; stop reason adequate_candidates.\n- Retried 'chips density' (mechanism_focus, deterministic): 1 candidates.\n- Retried 'chip efficiency electricity load' (synonym_expansion, external): 9 candidates.\n- Retried 'chips efficiency' (mechanism_focus, deterministic): 1 candidates.\n[UNVERIFIED_HYPOTHESIS] Chip efficiency may reduce cooling demand through power density. (query: chips energy)\n[UNVERIFIED_HYPOTHESIS] Training compute may increase electricity load through data center demand (read as Cooling demand). (query: chip efficiency electricity load)\n[UNVERIFIED_HYPOTHESIS] Cooling demand may increase grid congestion through electricity load. (query: chip efficiency electricity load)\n[UNVERIFIED_HYPOTHESIS] Demand response may reduce grid congestion through electricity load. (query: chip efficiency electricity load)\n[UNVERIFIED_HYPOTHESIS] Gains in electricity load from Cooling demand may be offset by Demand response. (query: chip efficiency electricity load)\n[UNVERIFIED_HYPOTHESIS] Cooling demand and Data center demand may jointly drive electricity load, and their effects may compound. (query: chip efficiency electricity load)\n[UNVERIFIED_HYPOTHESIS] Gains in grid congestion from Electricity load may be offset by Battery storage. (query: chip efficiency electricity load)\n[UNVERIFIED_HYPOTHESIS] Gains in electricity load from Data center demand may be offset by Demand response. (query: chip efficiency electricity load)\n[UNVERIFIED_HYPOTHESIS] Power density may increase electricity load through cooling demand (read as Data center demand). (query: chip efficiency electricity load)",
+   "verdicts": [
+    {
+     "published": null,
+     "text": "Chip efficiency reduces power density.",
+     "verdict": "supported"
+    },
+    {
+     "published": null,
+     "text": "Power density increases cooling demand.",
+     "verdict": "supported"
+    },
+    {
+     "published": null,
+     "text": "Chip efficiency may reduce cooling demand.",
+     "verdict": "unverified_hypothesis"
+    }
+   ]
+  },
+  {
+   "answer_status": "hypotheses",
+   "conflicts": null,
+   "evidence": [],
+   "external_calls": [
+    {
+     "purpose": "producer",
+     "status": "denied"
+    }
+   ],
+   "fallback": {
+    "configured": true,
+    "enabled": false,
+    "on": [
+     "unsupported"
+    ],
+    "reason": "disabled",
+    "trigger_status": "hypotheses",
+    "used": false
+   },
+   "follow_ups": [],
+   "healthcare": true,
+   "hybrid_reason": null,
+   "hybrid_status": "ok",
+   "interpretation": null,
+   "options": {
+    "hybrid": {
+     "mode": "cpu_judge"
+    }
+   },
+   "question": "I have been dizzy since this morning when I stand up.",
+   "scenario": "healthcare_not_disclosed",
+   "seconds": 20.996,
+   "text": "Waiting for evidence.\nFrom the message: \u201cdizzy\u201d. These are unverified patient reports.\nNeeds: Age: not recorded [MISSING_HISTORY].\nNeeds: Head injury in the last 14 days: not recorded [MISSING_HISTORY].\nPathway dizziness-adult-clinician not applied: eligibility_evidence_missing.\nSuggested next step: Please record the patient's age, and whether they have had a head injury in the last 14 days.\nClinical content is placeholder, not clinician-approved (47 artifact(s) unsigned). Synthetic use only.\nThis is not a diagnosis. A clinician decides.\nEngine hellodoctor-ai-doctor-engine (clinical-adapter-v1), run run-7375552d947944eaa3543b2daac4165c. Prototype, synthetic data only; physician review is required before any use.",
+   "verdicts": []
+  },
+  {
+   "answer_status": "unsupported",
+   "conflicts": null,
+   "evidence": [],
+   "external_calls": [],
+   "fallback": null,
+   "follow_ups": [],
+   "healthcare": false,
+   "hybrid_reason": null,
+   "hybrid_status": null,
+   "interpretation": null,
+   "options": {
+    "hybrid": {
+     "mode": "cpu_judge"
+    },
+    "strict_evidence": true
+   },
+   "question": "What is the Aster?",
+   "scenario": "strict_no_calls",
+   "seconds": 0.007,
+   "text": "Unsupported strict request; use explicit named attribute questions.",
+   "verdicts": []
+  }
+ ],
+ "schema": "claude-llm-regression-v1"
+}
