@@ -220,3 +220,83 @@ def test_public_ask_routes_only_explicit_opt_in_and_rejects_combined_specialists
         Appliance.ask(app, 'What color is the Aster?', orchestration=True, frontier=True)
     with pytest.raises(ValueError):
         Appliance.ask(app, 'What color is the Aster?', orchestration={'mode': 'nope'})
+
+
+def synthesis_node(seen):
+    def respond(task):
+        seen.append(task.typed_input.get('topic'))
+        return dict(status='hypotheses', answer_status='hypotheses', reply=dict(text='Two synthesized hypotheses.'),
+                    answer_evidence=[])
+    return node('discovery.synthesis', ['discovery_synthesis'], respond, hypothesis=True, domain=D.DISCOVERY,
+                priority=46)
+
+
+def test_orchestrator_decides_on_synthesis_without_a_prompt_prefix():
+    seen = []
+    app, _ = make([core(), frontier_node(), synthesis_node(seen)])
+    result = run_orchestrated(app, 'Frontier: AI energy bottlenecks.', {'mode': 'research', 'deepen_top': 0})
+    assert seen == ['AI energy bottlenecks']
+    assert any(f['goal'] == 'discovery_synthesis' for f in result['orchestration']['follow_ups'])
+    assert 'Two synthesized hypotheses.' in result['reply']['text']
+    assert result['orchestration']['ledger']['hypotheses_promoted'] == 0
+    # Adaptive mode on a plain Frontier request: the orchestrator does not add synthesis unless asked.
+    seen.clear()
+    run_orchestrated(app, 'Frontier: AI energy bottlenecks.', {'mode': 'adaptive'})
+    assert seen == []
+    run_orchestrated(app, 'Frontier: AI energy bottlenecks.', {'mode': 'adaptive', 'synthesis': 'always'})
+    assert seen == ['AI energy bottlenecks']
+    seen.clear()
+    run_orchestrated(app, 'Frontier: AI energy bottlenecks.', {'mode': 'research', 'synthesis': 'never'})
+    assert seen == []
+    with pytest.raises(ValueError, match='synthesis'):
+        validate_orchestration({'synthesis': 'sometimes'})
+
+
+class Fallback:
+    def __init__(self, enabled=True, text='An external guess.'):
+        self.enabled, self.text, self.prompts = enabled, text, []
+
+    def generate_text(self, prompt):
+        self.prompts.append(prompt)
+        return self.text
+
+
+def test_meta_orchestrator_controls_the_external_fallback():
+    app, services = make([core()])
+    app.external_llm_fallback = Fallback()
+    # Sufficient CPU answer: the fallback is not called.
+    result = run_orchestrated(app, 'What color is the Aster?', {'mode': 'adaptive'})
+    assert app.external_llm_fallback.prompts == []
+    assert result['orchestration']['fallback']['reason'] == 'cpu_answer_sufficient'
+    # Default trigger is "unsupported" only, matching the legacy fallback.
+    result = run_orchestrated(app, 'What is the obscure fact?', {'mode': 'adaptive'})
+    assert result['answer_status'] == 'answered'      # the deep follow-up found it; no fallback
+    app2, _ = make([node('core.answer', ['factual'], lambda t: dict(
+        status='insufficient_evidence', answer_status='insufficient_evidence',
+        reply=dict(text='The sources do not say.'), answer_evidence=[]))])
+    app2.external_llm_fallback = Fallback(text='Guess with key sk-ant-ABCDEFGHIJKLMNOPQRSTUV.')
+    result = run_orchestrated(app2, 'Who built the Aster?', {'mode': 'adaptive'})
+    assert result['orchestration']['fallback']['reason'] == 'status_not_selected'
+    result = run_orchestrated(app2, 'Who built the Aster?',
+                              {'mode': 'adaptive', 'fallback': {'on': ['insufficient_evidence']}})
+    fallback = result['orchestration']['fallback']
+    assert fallback['used'] and fallback['cpu_answer_status'] == 'insufficient_evidence'
+    assert result['answer_status'] == 'external_unverified'
+    text = result['reply']['text']
+    assert text.startswith('The sources do not say.') and 'did not verify' in text
+    assert 'sk-ant-' not in text and result['answer_evidence'] == []
+    assert result['orchestration']['external_calls'][-1]['role'] == 'fallback'
+    # Caller can switch it off; strict mode and sensitive domains never call it.
+    calls = len(app2.external_llm_fallback.prompts)
+    run_orchestrated(app2, 'Who built the Aster?', {'mode': 'adaptive', 'fallback': False})
+    run_orchestrated(app2, 'Who built the Aster?', {'mode': 'adaptive', 'fallback': {'on': ['insufficient_evidence']}},
+                     strict=True)
+    assert len(app2.external_llm_fallback.prompts) == calls
+    # A configured but disabled fallback can be enabled per request by the orchestrator option.
+    app2.external_llm_fallback = Fallback(enabled=False)
+    assert run_orchestrated(app2, 'Who built the Aster?', {'mode': 'adaptive'})['orchestration']['fallback'][
+        'reason'] == 'disabled'
+    assert run_orchestrated(app2, 'Who built the Aster?', {'mode': 'adaptive', 'fallback': {
+        'enabled': True, 'on': ['insufficient_evidence']}})['orchestration']['fallback']['used']
+    with pytest.raises(ValueError, match='fallback'):
+        validate_orchestration({'fallback': {'on': ['answered']}})

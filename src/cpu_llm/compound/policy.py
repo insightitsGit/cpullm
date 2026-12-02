@@ -70,7 +70,8 @@ class Feature(str, Enum):
     HEALTHCARE_ASSISTANT = "healthcare_assistant"
 
 
-# Opt-in request parameters still need their feature on. External and healthcare default off.
+# Opt-in request parameters still need their feature on. External intelligence defaults off. The healthcare
+# prototype is on; its capability is unvalidated, so the registry refuses it in production environments.
 DEFAULT_FEATURES: Mapping[Feature, bool] = {
     Feature.ORCHESTRATION: True,
     Feature.EXTERNAL_INTELLIGENCE: False,
@@ -79,7 +80,7 @@ DEFAULT_FEATURES: Mapping[Feature, bool] = {
     Feature.DISCOVERY_SYNTHESIS: True,
     Feature.ADAPTIVE_BRIDGE: True,
     Feature.FINANCE_ASSISTANT: True,
-    Feature.HEALTHCARE_ASSISTANT: False,
+    Feature.HEALTHCARE_ASSISTANT: True,
 }
 
 

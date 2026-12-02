@@ -187,4 +187,37 @@ def follow_up_policy(ready: list[TaskEnvelope], receipts: dict[str, NodeReceipt]
                     task_id=f"{task.task_id}.bridge", capability_id="discovery.bridge", goal="discovery_repair",
                     typed_input=dict(task.typed_input, intent="discovery_repair"), parent_id=task.task_id,
                     priority=manifest.priority, origin="follow_up", policy_ref=task.policy_ref))
+        # 4. The orchestrator decides on Discovery Synthesis (no prompt prefix needed): enough Frontier seeds in
+        #    research mode or for a research request, or always when the caller asks. Never under strict mode.
+        if task.capability_id == "discovery.frontier" and receipt.answer_status == "hypotheses" \
+                and _wants_synthesis(task, receipt, ctx, run) and run.registry.has("discovery.synthesis"):
+            policy = run.services.policies.get(ctx.tenant_id)
+            manifest = run.registry.get("discovery.synthesis").manifest
+            if run.registry.authorize(manifest, policy=policy, flags=run.services.flags, strict=ctx.strict,
+                                      caller_roles=ctx.roles):
+                run.event("decision", decision="discovery_synthesis", parent=task.task_id,
+                          seeds=len(receipt.typed_output.get("hypotheses") or []))
+                tasks.append(TaskEnvelope(
+                    task_id=f"{task.task_id}.synthesis", capability_id="discovery.synthesis",
+                    goal="discovery_synthesis",
+                    typed_input=dict(topic=task.typed_input.get("topic") or task.typed_input.get("query"),
+                                     query=task.typed_input.get("query"), intent="discovery_synthesis"),
+                    parent_id=task.task_id, priority=manifest.priority, origin="follow_up",
+                    policy_ref=task.policy_ref))
     return tasks
+
+
+SYNTHESIS_MIN_SEEDS = 2
+
+
+def _wants_synthesis(task, receipt, ctx, run) -> bool:
+    policy = run.options.get("synthesis", "auto")
+    if policy == "never":
+        return False
+    if any(t == "discovery_synthesis" for t in run.intents):   # already planned explicitly
+        return False
+    seeds = len(receipt.typed_output.get("hypotheses") or [])
+    if policy == "always":
+        return seeds >= 1
+    research = ctx.mode == "research" or task.typed_input.get("intent") == "research" or "research" in run.intents
+    return research and seeds >= SYNTHESIS_MIN_SEEDS

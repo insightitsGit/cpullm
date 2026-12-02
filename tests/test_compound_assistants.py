@@ -205,12 +205,32 @@ def test_hello_doctor_adapter_fails_closed_when_not_configured(monkeypatch):
         HelloDoctorAdapter('no_such_module_xyz:engine')
 
 
-def test_healthcare_is_disabled_by_default_and_never_impersonated():
-    app, _ = appliance(engine=FictionalReferenceEngine())
+def test_healthcare_is_refused_without_an_engine_or_when_switched_off(monkeypatch):
+    from cpu_llm.compound.assistants import ai_doctor
+    monkeypatch.delenv('CPU_LLM_HELLODOCTOR_MODULE', raising=False)
+    monkeypatch.setattr(ai_doctor, 'available', lambda: False)
     message = 'Patient observations for clinician review: ' + json.dumps(dict(observations=OBS))
+    app, _ = appliance()
     result = run_orchestrated(app, message, {'mode': 'adaptive'})
     assert result['orchestration']['plan']['tasks'] == []
     assert result['orchestration']['plan']['gaps'][0]['intent'] == 'healthcare'
+    flags = FeatureFlags().with_overrides({Feature.HEALTHCARE_ASSISTANT.value: False})
+    app, _ = appliance(flags=flags, engine=FictionalReferenceEngine())
+    assert run_orchestrated(app, message, {'mode': 'adaptive'})['orchestration']['plan']['tasks'] == []
+
+
+@pytest.mark.parametrize('message', ["I've been dizzy since this morning when I stand up.", 'My chest hurts.',
+                                     'I have pain in my lower back', 'My head is pounding and I threw up'])
+def test_patient_style_messages_route_to_healthcare(message):
+    from cpu_llm.compound.intent import _classify_one
+    assert _classify_one(message)[0] == 'healthcare'
+
+
+@pytest.mark.parametrize('message', ['What is the Aster?', 'My code hurts my brain?',
+                                     'I am tired of reconciling this ledger', 'What limits telescope sensitivity?'])
+def test_ordinary_messages_do_not_route_to_healthcare(message):
+    from cpu_llm.compound.intent import _classify_one
+    assert _classify_one(message)[0] != 'healthcare'
 
 
 def enabled_health(engine=None):

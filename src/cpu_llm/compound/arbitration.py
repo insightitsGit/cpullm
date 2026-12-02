@@ -128,7 +128,7 @@ def arbitrate(*, ctx, plan, receipts: dict[str, NodeReceipt], executed: list, ru
                                 query=spec.query, status=status, result=receipt._legacy or _plain_response(ctx, receipt)))
     # Follow-up research checks (Deepen) are reported as their own, labelled section.
     for task in executed:
-        if task.origin == "follow_up" and task.goal == "deepen":
+        if task.origin == "follow_up" and task.goal in ("deepen", "discovery_repair", "discovery_synthesis"):
             receipt = receipts[task.task_id]
             sections.append(f"{task.task_id} [{_LABEL.get(receipt.answer_status or '', 'UNVERIFIED_HYPOTHESIS')}] "
                             f"{receipt.text.strip() or 'No result.'}")

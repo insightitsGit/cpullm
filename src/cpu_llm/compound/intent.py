@@ -22,6 +22,17 @@ _HEALTH = re.compile(
     r"\b(?:patient|symptoms?|vital signs?|differential(?: diagnosis)?|clinical|triage|red[- ]flags?|"
     r"chest pain|shortness of breath|fever|blood pressure|heart rate|spo2|oxygen saturation|diagnos(?:e|is|tic)|"
     r"physician|clinician)\b", re.I)
+# First-person symptom reports from patients: an unambiguous symptom word, or pain in a named body part.
+_BODY = (r"(?:head|chest|stomach|belly|abdomen|back|neck|throat|ear|ears|eye|eyes|leg|legs|arm|arms|knee|knees|"
+         r"joints?|foot|feet|ankle|hip|shoulder|tooth|teeth|skin|heart)")
+_PATIENT_REPORT = re.compile(
+    r"\b(?:i|i'm|i've|im|ive|my|me)\b[^.?!]{0,60}?\b(?:dizz(?:y|iness)|light-?headed|faint(?:ed|ing)?|"
+    r"nause(?:a|ous)|vomit(?:ing|ed)?|threw up|throwing up|rash|diarrh(?:o)?ea|headaches?|migraines?|fever(?:ish)?|"
+    r"cough(?:ing)?|sore throat|short of breath|breathless|can'?t breathe|palpitations?|numbness|tingling|slurred|"
+    r"blurr(?:y|ed) vision|swollen)\b"
+    r"|\bmy " + _BODY + r"\b[^.?!]{0,20}?\b(?:hurts?|hurting|aches?|aching|pain|is sore|is swollen|feels tight|"
+    r"is pounding|pounds)\b"
+    r"|\b(?:pain|ache|tightness) in my (?:\w+ )?" + _BODY + r"\b", re.I)
 _FINANCE = re.compile(
     r"\b(?:reconcil(?:e|iation)|ledger|journal entr(?:y|ies)|trial balance|balance sheet|closing balance|"
     r"opening balance|cash[- ]flow|bank statement|transactions?|debits?|credits?|accounts? payable|"
@@ -88,7 +99,7 @@ def _classify_one(query: str) -> tuple[str, dict[str, Any]]:
         return "invention", dict(seed=seeds["invention"])
     if seeds.get("nammade"):
         return "nammade", dict(seed=seeds["nammade"])
-    if _HEALTH.search(text):
+    if _HEALTH.search(text) or _PATIENT_REPORT.search(text):
         return "healthcare", {}
     if finance_trigger(text) or _FINANCE.search(text):
         return "finance", dict(existing_checks=bool(finance_trigger(text)))

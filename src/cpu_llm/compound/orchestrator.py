@@ -25,7 +25,12 @@ from cpu_llm.compound.services import RunState, services_for
 MODES = ("legacy", "adaptive", "research")
 _BUDGET_KEYS = ("max_rounds", "max_node_calls", "max_seconds", "max_parallel", "max_external_calls",
                 "max_tokens_out", "max_tokens_in", "max_cost_micro_usd", "max_claims", "max_candidates")
-_OPTION_KEYS = frozenset({"mode", "deepen_top", "trace", "interpret", *_BUDGET_KEYS})
+_OPTION_KEYS = frozenset({"mode", "deepen_top", "trace", "interpret", "synthesis", "fallback", *_BUDGET_KEYS})
+SYNTHESIS_POLICIES = ("auto", "always", "never")
+# Statuses after which the orchestrator may call the application's ExternalLLMFallback.
+FALLBACK_TRIGGERS = ("unsupported", "insufficient_evidence", "partial")
+_FALLBACK_KEYS = frozenset({"enabled", "on"})
+_SENSITIVE_INTENTS = frozenset({"healthcare", "finance"})
 # Specialist flags that already own a standalone route. Combining them with orchestration is rejected
 # before retrieval, as the existing one-specialist-per-call rule requires.
 CONFLICTING_FLAGS = ("frontier", "deepen", "invent", "nammade", "cycle_search", "inference", "compute",
@@ -54,7 +59,92 @@ def validate_orchestration(option: Any) -> dict[str, Any] | None:
     for key in ("trace", "interpret"):
         if key in option and type(option[key]) is not bool:
             raise ValueError(f"{key} must be a boolean")
-    return dict(option, mode=mode)
+    if option.get("synthesis", "auto") not in SYNTHESIS_POLICIES:
+        raise ValueError("synthesis must be auto, always or never")
+    out = dict(option, mode=mode)
+    if "fallback" in option:
+        out["fallback"] = validate_fallback(option["fallback"])
+    return out
+
+
+def validate_fallback(option: Any) -> dict[str, Any]:
+    """``fallback``: true/false or {"enabled": bool, "on": [statuses]}. Default trigger: unsupported."""
+    if type(option) is bool:
+        option = {"enabled": option}
+    if not isinstance(option, Mapping):
+        raise ValueError("fallback must be a boolean or an object")
+    unknown = set(option) - _FALLBACK_KEYS
+    if unknown:
+        raise ValueError("unknown fallback option: " + ", ".join(sorted(unknown)))
+    enabled = option.get("enabled", True)
+    if type(enabled) is not bool:
+        raise ValueError("fallback.enabled must be a boolean")
+    on = option.get("on", ["unsupported"])
+    if not isinstance(on, (list, tuple)) or not on or any(s not in FALLBACK_TRIGGERS for s in on):
+        raise ValueError("fallback.on must list statuses from: " + ", ".join(FALLBACK_TRIGGERS))
+    return dict(enabled=enabled, on=sorted(set(on)))
+
+
+def apply_fallback(app, response: dict[str, Any], *, ctx, run, option: Mapping[str, Any] | None) -> dict[str, Any]:
+    """The Meta-Orchestrator decides whether the application's ExternalLLMFallback runs (ADR-010).
+
+    The CPU answer is kept; the external text is appended as a labelled, unverified section. Never in
+    strict mode, never for healthcare or finance requests, at most one call, inside the run budget.
+    """
+    import time
+
+    from cpu_llm.compound.audit import GLOBAL_REDACTOR
+    fallback = getattr(app, "external_llm_fallback", None)
+    status = response.get("answer_status")
+    decision = dict(configured=fallback is not None, trigger_status=status, used=False)
+    sidecar = response.setdefault("orchestration", {})
+    sidecar["fallback"] = decision
+    if fallback is None:
+        decision["reason"] = "not_configured"
+        return response
+    option = None if option is None else validate_fallback(option)
+    enabled = fallback.enabled if option is None else option["enabled"]
+    triggers = ["unsupported"] if option is None else option["on"]
+    decision.update(enabled=enabled, on=list(triggers))
+    reason = None
+    if not enabled:
+        reason = "disabled"
+    elif ctx.strict:
+        reason = "strict_evidence"
+    elif status not in triggers:
+        reason = "cpu_answer_sufficient" if status not in FALLBACK_TRIGGERS else "status_not_selected"
+    elif _SENSITIVE_INTENTS & set(run.intents):
+        reason = "sensitive_domain"
+    elif not run.budget.can_afford("external_calls"):
+        reason = "budget_exhausted"
+    if reason is not None:
+        decision["reason"] = reason
+        return response
+    run.budget.charge("external_calls")
+    started = time.perf_counter()
+    text = fallback.generate_text(ctx.question)
+    elapsed = round((time.perf_counter() - started) * 1000, 1)
+    call = dict(provider="external_llm_fallback", role="fallback", ok=text is not None, latency_ms=elapsed,
+                verification="unverified")
+    run.external_calls.append(call)
+    sidecar["external_calls"] = list(run.external_calls)
+    run.services.audit.append("fallback.call", tenant_id=ctx.tenant_id, outcome="ok" if text is not None else "failed",
+                              trigger_status=status, request_id=ctx.request_id)
+    if text is None:
+        decision["reason"] = "provider_failed"
+        return response
+    text = GLOBAL_REDACTOR.scrub(text.strip())
+    decision.update(used=True, reason="cpu_status_" + str(status), cpu_answer_status=status)
+    note = "External model response. CPU-LLM did not verify it against sources."
+    cpu_text = (response.get("reply") or {}).get("text") or ""
+    combined = (cpu_text + "\n\n" if cpu_text else "") + f"[External model output, unverified] {text}\n\n{note}"
+    response.update(status="external_unverified", answer_status="external_unverified", audit_passed=False,
+                    external_llm=dict(used=True, verification="unverified", via="meta_orchestrator"))
+    response["reply"] = dict(response.get("reply") or {}, text=combined, body=combined,
+                             answer_status="external_unverified")
+    if isinstance(response.get("judgment"), dict):
+        response["judgment"] = dict(response["judgment"], outcome="external_unverified")
+    return response
 
 
 def run_orchestrated(app, message: str, options: Mapping[str, Any], *, caller=None, as_of=None,
@@ -107,6 +197,8 @@ def run_orchestrated(app, message: str, options: Mapping[str, Any], *, caller=No
     if hybrid and not strict:
         from cpu_llm.compound.hybrid import apply_hybrid
         response = apply_hybrid(response, ctx=ctx, run=run, options=hybrid)
+    if not strict and response.get("answer_status") not in ("blocked", "needs_clarification"):
+        response = apply_fallback(app, response, ctx=ctx, run=run, option=options.get("fallback"))
     if options.get("trace"):
         response["orchestration"]["trace"] = list(run.events)
     response["orchestration"]["intent"] = intent_receipt

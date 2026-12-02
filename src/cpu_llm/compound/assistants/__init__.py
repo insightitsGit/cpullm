@@ -2,9 +2,10 @@
 
 ``domain.finance`` is read-only and validated against its own exact-arithmetic
 tests; requested actions only create payload-bound approval requests.
-``domain.healthcare`` is a contract around an external deterministic clinical
-engine; it is unvalidated, disabled by default and needs explicit tenant
-enablement plus the ``healthcare_assistant`` feature.
+``domain.healthcare`` runs Hello Doctor's AI physician (the AI Doctor Engine) when
+it is installed or ``CPU_LLM_AI_DOCTOR_PATH`` points at it, else an injected or
+module-configured ``clinical-adapter-v1`` engine. It is an unvalidated prototype on
+synthetic data: available in development and pilot, refused in production.
 """
 
 from __future__ import annotations
@@ -96,14 +97,14 @@ class FinanceAssistant(Engine):
 class HealthcareAssistant(Engine):
     manifest = manifest(
         "domain.healthcare", "0.1.0", D.HEALTHCARE, ["healthcare"],
-        "Differential considerations for clinician review from a deterministic clinical decision engine "
-        "(clinical-adapter-v1), with red-flag escalation and physician review. Not a diagnosis.",
+        "Hello Doctor AI physician (AI Doctor Engine): reads the patient's message and chart, returns candidate "
+        "findings, missing evidence, questions or an escalation for clinician review. Not a diagnosis.",
         input_schema="clinical-observations-v1", output_schema="healthcare-assistant-v1",
         required_evidence="supplied_fields", produces=["unverified_hypothesis"], hypothesis=True,
-        feature=Feature.HEALTHCARE_ASSISTANT, validation=ValidationStatus.UNVALIDATED, default_enabled=False,
+        feature=Feature.HEALTHCARE_ASSISTANT, validation=ValidationStatus.UNVALIDATED,
         risk_tier=RiskTier.REVIEW_REQUIRED, data_classes=[DataClass.HEALTH], priority=30,
-        limitations=["Hello Doctor integration not yet verified with its owners",
-                     "Not clinically validated; never for production use until validated"])
+        limitations=["Prototype: AI Doctor Engine content is placeholder and synthetic-only",
+                     "Not clinically validated; refused in production environments"])
 
     def __init__(self, services) -> None:
         self.services = services
@@ -113,8 +114,18 @@ class HealthcareAssistant(Engine):
         engine = getattr(self.services, "healthcare_engine", None)
         return engine if engine is not None else HelloDoctorAdapter()
 
+    def _ai_doctor(self):
+        if getattr(self.services, "healthcare_engine", None) is not None:
+            return None
+        from cpu_llm.compound.assistants import ai_doctor
+        if os.environ.get("CPU_LLM_HELLODOCTOR_MODULE") or not ai_doctor.available():
+            return None
+        return ai_doctor.AiDoctorEngineAdapter()
+
     def health(self) -> str:
-        if getattr(self.services, "healthcare_engine", None) is not None or os.environ.get("CPU_LLM_HELLODOCTOR_MODULE"):
+        from cpu_llm.compound.assistants import ai_doctor
+        if getattr(self.services, "healthcare_engine", None) is not None or os.environ.get("CPU_LLM_HELLODOCTOR_MODULE") \
+                or ai_doctor.available():
             return "ok"
         return "clinical engine not configured"
 
@@ -122,8 +133,11 @@ class HealthcareAssistant(Engine):
         from cpu_llm.compound.assistants.healthcare import ClinicalEngineError, assess, render
         started = time.perf_counter()
         data = _records(task, ctx, "clinical")
-        observations = data.get("observations") if isinstance(data, dict) else None
         audience = str((data or {}).get("audience") or ctx.presentation.get("audience") or "clinician")
+        adapter = self._ai_doctor()
+        if adapter is not None:
+            return self._run_ai_doctor(ctx, task, run, adapter, data, audience, started)
+        observations = data.get("observations") if isinstance(data, dict) else None
         if not observations:
             text = ("Send observations as JSON: {\"observations\": [{\"name\", \"value\", \"unit\", \"timestamp\", "
                     "\"source\"}], \"audience\": \"clinician\" or \"patient\"}.")
@@ -136,18 +150,40 @@ class HealthcareAssistant(Engine):
             return legacy_receipt(task, self.manifest.version, dict(
                 status="unsupported", answer_status="unsupported", reply=dict(text=f"Clinical assessment unavailable: {exc}."),
                 answer_evidence=[]), ctx=ctx, started=started)
+        return self._respond(ctx, task, run, receipt, render(receipt), started)
+
+    def _run_ai_doctor(self, ctx, task, run, adapter, data, audience, started):
+        from cpu_llm.compound.assistants import ai_doctor
+        from cpu_llm.compound.assistants.healthcare import AUDIENCES, ClinicalEngineError
+        data = data if isinstance(data, dict) else {}
+        message = data.get("patient_message")
+        if message is None and not data:
+            message = task.typed_input.get("query") or ctx.question
+        if audience not in AUDIENCES:
+            audience = "clinician"
+        try:
+            outcome = adapter.run(tenant_id=ctx.tenant_id, patient_message=message, records=data.get("records"),
+                                  chart=data.get("chart"), level=data.get("level"))
+        except (ValueError, ClinicalEngineError) as exc:
+            return legacy_receipt(task, self.manifest.version, dict(
+                status="unsupported", answer_status="unsupported", answer_evidence=[],
+                reply=dict(text=f"Clinical assessment unavailable: {exc}.")), ctx=ctx, started=started)
+        receipt = ai_doctor.to_receipt(outcome, audience=audience, engine_version=adapter.engine_version)
+        return self._respond(ctx, task, run, receipt, ai_doctor.render(receipt), started)
+
+    def _respond(self, ctx, task, run, receipt, text, started):
         priority = "urgent" if receipt["urgent"] else "routine"
         item = run.services.approvals.request(
             tenant_id=ctx.tenant_id, requested_by=_requester(ctx), action="healthcare.review",
             payload=dict(observations_digest=receipt["observations_digest"], engine=receipt["engine_version"],
                          considerations=[c["name"] for c in receipt["considerations"]]),
-            summary="Physician review of differential considerations",
+            summary="Physician review of the clinical engine's output",
             rationale="Deterministic rule paths are listed with each consideration.",
             uncertainty="; ".join(receipt["missing_information"][:5]) or "none recorded",
             consequences="Unreviewed output must not guide care.", evidence_snapshot=receipt["observations_digest"],
             policy_version=ctx.policy_version, risk_tier=RiskTier.REVIEW_REQUIRED, priority=priority)
         receipt["review"] = item.public()
-        response = dict(status="hypotheses", answer_status="hypotheses", reply=dict(text=render(receipt)),
+        response = dict(status="hypotheses", answer_status="hypotheses", reply=dict(text=text),
                         answer_evidence=[], healthcare_assistant=receipt, review_status=item.state.value,
                         judgment=dict(outcome="hypotheses", complete=True))
         return legacy_receipt(task, self.manifest.version, response, ctx=ctx, started=started)
