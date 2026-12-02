@@ -120,8 +120,11 @@ class ExternalGateway:
 
     def data_classes(self, extra: tuple[DataClass, ...] = ()) -> set[DataClass]:
         classes = set(self.policy.data_classes) | set(extra)
-        if "healthcare" in set(getattr(self.run, "intents", ()) or ()):
+        intents = set(getattr(self.run, "intents", ()) or ())
+        if "healthcare" in intents:
             classes.add(DataClass.HEALTH)
+        if "finance" in intents:
+            classes.add(DataClass.CONFIDENTIAL)
         return classes
 
     def select(self, role: str, ids: list[str]) -> list[Any]:
