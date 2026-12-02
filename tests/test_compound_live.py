@@ -114,3 +114,14 @@ def test_hybrid_cpu_judge_verifies_external_claims_against_the_real_snapshot(app
     finally:
         services.policies.flags, services.providers = saved[0], saved[1]
         services.policies.put(saved[2])
+
+
+def test_orchestrated_discovery_synthesis_over_the_real_snapshot(app):
+    result = app.ask("Synthesize: coronal temperature and telescope sensitivity.", orchestration={"mode": "research"})
+    assert result["orchestration"]["plan"]["tasks"][0]["capability"] == "discovery.synthesis"
+    synthesis = result["discovery_synthesis"]
+    assert synthesis["claim_status"] == "UNVERIFIED_HYPOTHESIS" and synthesis["index_write"] is False
+    for hypothesis in synthesis["hypotheses"]:
+        assert hypothesis["promotion"] == "blocked"
+        assert all(p["evidence"]["document_id"] for p in hypothesis["premises"])
+    assert result["orchestration"]["ledger"]["hypotheses_promoted"] == 0

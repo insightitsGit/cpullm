@@ -176,4 +176,15 @@ def follow_up_policy(ready: list[TaskEnvelope], receipts: dict[str, NodeReceipt]
                     typed_input=dict(query=f"Deepen: {item['text']}", hypothesis=item, intent="deepen"),
                     parent_id=task.task_id, priority=manifest.priority, origin="follow_up",
                     policy_ref=task.policy_ref))
+        # 3. Research: a Frontier shortage is diagnosed and repaired by the Adaptive Discovery Bridge.
+        if task.capability_id == "discovery.frontier" and ctx.mode == "research" \
+                and receipt.answer_status in ("shortage", "insufficient_evidence") and run.registry.has("discovery.bridge"):
+            policy = run.services.policies.get(ctx.tenant_id)
+            manifest = run.registry.get("discovery.bridge").manifest
+            if run.registry.authorize(manifest, policy=policy, flags=run.services.flags, strict=ctx.strict,
+                                      caller_roles=ctx.roles):
+                tasks.append(TaskEnvelope(
+                    task_id=f"{task.task_id}.bridge", capability_id="discovery.bridge", goal="discovery_repair",
+                    typed_input=dict(task.typed_input, intent="discovery_repair"), parent_id=task.task_id,
+                    priority=manifest.priority, origin="follow_up", policy_ref=task.policy_ref))
     return tasks
