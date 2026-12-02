@@ -153,6 +153,42 @@ Natural wording routes to the specialist nodes only when the prompt clearly asks
 the normal answer path. The full trigger list is the [prompt-to-node map](https://github.com/insightitsGit/cpullm/blob/main/docs/prompt-flag-map.md), and a
 machine-readable copy is [prompt-flag-map.json](https://github.com/insightitsGit/cpullm/blob/main/docs/prompt-flag-map.json).
 
+## Compound intelligence (opt-in)
+
+Branch work on Designs 01-07 in [docs/designs/hybrid-intelligence/](https://github.com/insightitsGit/cpullm/blob/main/docs/designs/hybrid-intelligence/). Without
+`orchestration` or `hybrid`, `ask` behaves exactly as before. Status, tests and traceability are in the
+[Implementation Status](https://github.com/insightitsGit/cpullm/blob/main/docs/designs/hybrid-intelligence/CPU-LLM_Implementation_Status.md).
+
+**Implemented**
+- `ask(q, orchestration={"mode": "adaptive"})` or `"research"`: a Meta-Orchestrator that plans across the existing
+  nodes through a capability registry. It applies tenant policy, budgets and cancellation, quarantines
+  contradictions, runs one targeted follow-up, and attaches an `orchestration` sidecar with receipts. Strict
+  evidence still dominates.
+- `"Synthesize: <topic>"` inside orchestration: CPU Discovery Synthesis over the knowledge base. It recombines and
+  extends Frontier and Invention candidates, gates them against the sources, and scores them. Output is always
+  `UNVERIFIED_HYPOTHESIS`.
+- Adaptive Discovery Bridge (research mode): diagnoses a Frontier shortage and repairs the query within the corpus
+  vocabulary, or asks for sources.
+- Read-only Finance Assistant: exact minor-unit arithmetic, balance checks, reconciliation, journals, cash flow and
+  rule checks. Requested actions become approval requests and are never executed.
+- Human approval service, a hash-chained audit log, and an AES-256-GCM credential vault for provider API keys.
+
+**Experimental (off by default)**
+- `ask(q, hybrid={...})`: external LLMs (OpenAI, Anthropic, Gemini, local) as contributors under CPU judgment. Modes
+  are `cpu_judge`, `llm_judge`, `mutual`, `parallel`, `cross_critique` and `collaborative`. Only claims the CPU
+  verifies against your sources are published, and disclosure is deny-by-default per tenant. Tested with scripted
+  providers only.
+- Healthcare Assistant contract (`clinical-adapter-v1`): unvalidated and disabled. It needs a configured clinical
+  engine and physician review.
+
+**Roadmap**
+- Comparative benchmarks against real LLMs, OAuth/OIDC credentials, a Derive adapter, a validated Hello Doctor
+  integration, and write adapters for approved actions.
+
+[Benchmark Report](https://github.com/insightitsGit/cpullm/blob/main/docs/designs/hybrid-intelligence/CPU-LLM_Benchmark_Report.md) ·
+[Security Validation](https://github.com/insightitsGit/cpullm/blob/main/docs/designs/hybrid-intelligence/CPU-LLM_Security_Validation_Report.md) ·
+[Architecture Decisions](https://github.com/insightitsGit/cpullm/blob/main/docs/designs/hybrid-intelligence/CPU-LLM_Architecture_Decisions.md)
+
 ## Reading a result
 
 `ask` returns a dictionary. These fields are present on almost every result:

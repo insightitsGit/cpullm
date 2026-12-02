@@ -125,3 +125,37 @@ only to consequential actions, which the initial release does not perform.
 **Decision.** Discovery outputs report `novelty_scope` as `inspected_corpus` (explicit-claim absence in the
 authorized snapshot) and `run_history`. Worldwide novelty is never claimed; external literature review remains the
 existing opt-in `literature_reviewer` hook.
+
+## ADR-016: Discovery Synthesis is a registry engine behind an explicit prompt prefix
+
+**Context.** Design 03 describes a coordinator "beneath" orchestration. Under ADR-001 there is only one outer
+coordinator.
+
+**Decision.** Synthesis is the `discovery.synthesis` engine (task `discovery_synthesis`, feature
+`discovery_synthesis`). It is planned only when the prompt starts with `Synthesize:` or `Discovery synthesis:`
+inside orchestration; no new public flag was added. It reads the run's frozen snapshot, is seeded by Frontier and
+Invention outputs, and runs the Design 04 investigation only when the hybrid gateway is available. All output is
+`UNVERIFIED_HYPOTHESIS` with promotion blocked. **Owner review:** confirm the prefix rather than a public flag.
+
+## ADR-017: The bridge runs as a follow-up, not as a retry loop
+
+**Decision.** In research mode, a Frontier `shortage` or `insufficient_evidence` schedules one `discovery.bridge`
+task through the existing follow-up policy (ADR-007). The bridge diagnoses first. It repairs only within the corpus
+vocabulary, never retries access denials, and turns missing coverage into a source request. An external planner is
+optional; its proposals are validated against drift, injection and vocabulary.
+
+## ADR-018: Domain assistants are read-only registry engines; actions become approvals
+
+**Decision.** `domain.finance` and `domain.healthcare` are ordinary registry engines with risk tier
+`review_required`. A requested financial action creates a payload-bound `finance.action` approval. No write adapter
+exists, so approval executes nothing in this release. Finance uses integer minor units (floats in input are
+refused) and needs an explicitly sourced FX rate. Healthcare follows ADR-013 and ADR-014.
+
+## ADR-019: Deep-retrieval follow-up cost is accepted for now
+
+**Context.** The live benchmark shows about +60 ms when the first `core.answer` is insufficient. In the measured
+cases, the follow-up did not change the answer.
+
+**Decision.** Keep the single bounded follow-up (ADR-007) and document the cost. A predictor that skips the
+follow-up when a deeper search cannot change the outcome is follow-up work. **Owner review:** acceptable latency
+budget for adaptive mode.

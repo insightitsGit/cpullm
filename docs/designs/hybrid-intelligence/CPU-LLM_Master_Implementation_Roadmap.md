@@ -93,7 +93,13 @@ Module map (`src/cpu_llm/compound/`): `schemas`, `budget`, `context`, `domains`,
 4. **ADR-010** interpretation of "extend ExternalLLMFallback" needs confirmation.
 5. **Pre-existing test failures** (3) in cycle composition and benchmark fixtures should be triaged by their owners.
 
-## 6. Traceability matrix
+## 6. Delivery status
+
+All seven phases are committed on the work branch (see the Implementation Status, section 1). Reports:
+[Benchmark](CPU-LLM_Benchmark_Report.md), [Security Validation](CPU-LLM_Security_Validation_Report.md).
+ADR-016 to ADR-019 record decisions taken during Phases 5-7 and the benchmark.
+
+## 7. Traceability matrix
 
 Status legend: **Done** = implemented, tested, committed. **Partial** = implemented with a documented limitation.
 **Blocked** = needs an owner action. **Deferred** = intentionally not in this release.
