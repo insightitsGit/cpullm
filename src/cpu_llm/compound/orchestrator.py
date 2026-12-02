@@ -73,7 +73,8 @@ def run_orchestrated(app, message: str, options: Mapping[str, Any], *, caller=No
                                 roles=policy.roles_for(None if caller_context is None else caller_context.caller_id))
     limits = resolve_limits(options["mode"], {k: options[k] for k in _BUDGET_KEYS if k in options},
                             ceilings=policy.ceilings)
-    run = RunState(app=app, services=services, budget=ExecutionBudget(limits), options=dict(options))
+    run = RunState(app=app, services=services, budget=ExecutionBudget(limits), options=dict(options),
+                   hybrid=None if strict or not hybrid else dict(hybrid))
     if app.guard.check(message).decision != "allow":
         return dict(message=message, tenant_id=app.tenant_id, status="blocked", answer_status="blocked",
                     reply=dict(text="Request blocked."), answer_evidence=[],

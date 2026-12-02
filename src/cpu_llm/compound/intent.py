@@ -30,7 +30,8 @@ _COMPARE = re.compile(r"^\s*(?:please\s+)?(?:compare|contrast)\b|\bdiffer(?:ence
 _RESEARCH = re.compile(r"^\s*(?:please\s+)?(?:research|investigate|explore)\b(?!.*\busing kbs?\b)", re.I)
 # Explicit specialist commands inside one sentence group start their own task.
 _COMMAND_SPLIT = re.compile(r"(?<=[.?!;])\s+(?:(?:also|and|then)\s*,?\s+)?(?=(?:frontier|deepen|math|compute|"
-                            r"crossdomain|constraint check|nammade|research)\s*:)", re.I)
+                            r"crossdomain|constraint check|nammade|research|synthesi[sz]e|discovery synthesis)\s*:)", re.I)
+_SYNTHESIS = re.compile(r"^\s*(?:please\s+)?(?:synthesi[sz]e|discovery synthesis)\s*:\s*", re.I)
 _DISCOVER = re.compile(r"^\s*(?:please\s+)?(?:discover|find)\s+(?:new\s+|untested\s+|novel\s+)?"
                        r"(?:hypothes[ie]s|connections|mechanisms|explanations)\b", re.I)
 
@@ -58,6 +59,8 @@ def _classify_one(query: str) -> tuple[str, dict[str, Any]]:
     from cpu_llm.math_node import math_seed
 
     text = query.strip()
+    if _SYNTHESIS.match(text):
+        return "discovery_synthesis", dict(topic=_SYNTHESIS.sub("", text).strip(" .?!") or text)
     target = deepen_seed(text)
     if target is None:
         natural = natural_deepen_target(text)

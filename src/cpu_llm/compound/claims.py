@@ -50,8 +50,10 @@ _OPS = {"+": "add", "plus": "add", "-": "sub", "minus": "sub", "*": "mul", "x": 
 
 
 def _stem(token: str) -> str:
-    for suffix in ("ing", "ed", "es", "s"):
-        if len(token) > len(suffix) + 3 and token.endswith(suffix):
+    if len(token) > 5 and token.endswith(("sses", "shes", "ches", "xes", "zes")):
+        return token[:-2]
+    for suffix in ("ing", "ed", "s"):
+        if len(token) > len(suffix) + 3 and token.endswith(suffix) and not token.endswith("ss"):
             return token[: -len(suffix)]
     return token
 

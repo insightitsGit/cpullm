@@ -115,6 +115,7 @@ class RunState:
     external_calls: list[dict[str, Any]] = field(default_factory=list)
     recorded_outputs: dict[str, Any] = field(default_factory=dict)   # replay store for provider outputs
     intents: list[str] = field(default_factory=list)
+    hybrid: dict[str, Any] | None = None      # validated hybrid options; discovery engines use them for external work
     snapshot_loader: Any = None    # callable(app, ctx) -> claims.Snapshot; defaults to the authorized reader
     _snapshot: Any = None
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)

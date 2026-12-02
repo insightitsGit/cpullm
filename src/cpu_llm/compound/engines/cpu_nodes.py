@@ -75,6 +75,13 @@ def legacy_receipt(task: TaskEnvelope, version: str, response: dict[str, Any], *
             if text:
                 claims.append(Claim(text=text, status=EpistemicStatus.UNVERIFIED_HYPOTHESIS, provenance=prov,
                                     evidence=tuple(_evidence(item.get("premises"))), modality="hypothetical"))
+    elif response.get("compound_hypotheses"):
+        # Discovery Synthesis and Bridge: typed candidates whose premises are exact source spans.
+        receipt.typed_output["hypotheses"] = list(response["compound_hypotheses"])
+        for item in response["compound_hypotheses"]:
+            claims.append(Claim(text=item["text"], status=EpistemicStatus.UNVERIFIED_HYPOTHESIS, provenance=prov,
+                                evidence=tuple(_evidence(p.get("evidence") for p in item.get("premises") or ())),
+                                modality="hypothetical"))
     elif response.get("deepen"):
         receipt.typed_output["deepen"] = response["deepen"]
         hypothesis = response["deepen"].get("hypothesis")
