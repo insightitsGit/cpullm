@@ -1,5 +1,5 @@
 # CPU-LLM Compound Intelligence Architecture
-Design 06 | v0.1 | 2026-12-02 | Proposed architecture, pending implementation and validation
+Design 06 | v0.2 | 2026-12-02 | Proposed architecture, pending implementation and validation
 
 ## Purpose
 Extend CPU-LLM into a compound intelligence platform without replacing its CPU-first evidence engine. Language models are optional collaborators, not authorities. This umbrella design coordinates the five companion designs in this directory: Meta Orchestration, External Intelligence, Discovery Synthesis, Discovery Seed Node, and Adaptive Discovery Bridge. Preserve existing public behavior unless explicitly opted in.
@@ -15,6 +15,9 @@ flowchart TD
  O --> D[Deterministic and symbolic engines]
  O --> L[Optional multi LLM adapters]
  O --> X[Other intelligence domains]
+ O --> A[Domain-specific assistants]
+ A --> H[Human review and approval policy]
+ H --> V
  D --> V[Evidence and policy verification]
  L --> V
  X --> V
@@ -74,3 +77,6 @@ Task envelope: task_id, parent_id, snapshot_id, capability_id, typed_input, evid
 Compare CPU-only, single LLM, multi-LLM and compound plans on identical authorized snapshots and tasks. Measure factual support, contradiction detection, abstention quality, intent preservation, calibration, task success, latency, CPU/GPU usage, token cost and reproducibility. Use ablations to justify each domain. Research novelty is not established by model agreement.
 Security tests: cross-tenant credential access, secret leakage in prompts/logs/errors, unauthorized egress, malicious provider output, expired/revoked tokens, wrong issuer/audience, rotation, backup recovery, cancellation and budget enforcement. Verify strict mode makes no external calls, disabled providers are never contacted, and no secrets are committed. Verify schema-invalid input falls back or abstains and all five companion designs retain their evidence boundaries.
 Release gate: no unverified claims presented as verified, no unauthorized secret/data disclosure in tests, and measurable improvement over appropriate baselines. Exact thresholds and algorithms require benchmark evidence and owner approval.
+
+## Domain-specific intelligence assistants
+Design 07 ([Domain-Specific Intelligence Registry and Routing](CPU-LLM_Domain_Specific_Intelligence_Registry_Design.md)) extends the Capability Registry with Financial and Healthcare Intelligence Assistants. Route by validated intent, eligibility, risk and tenant policy. Reuse existing finance nodes and Hello Doctor clinical decision graphs through versioned adapters after interface review. Human review and approval are mandatory for consequential decisions; no autonomous clinical or financial actions. Initial integrations are read-only and require domain-specific validation before commercial release. API keys are the initial credential priority; provider-specific OAuth/OIDC verification is deferred. Design 07 defines integration, approval and release gates.
