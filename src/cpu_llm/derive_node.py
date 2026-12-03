@@ -117,6 +117,8 @@ def load_rules(kb=None):
     kb = kb or load_kb()
     rules, seen = [], set()
     for entry in kb['entries']:
+        if entry.get('conditions') or entry.get('duplicate_of'):
+            continue                        # holds only under conditions Derive's symbols do not carry
         if entry['kind'] == 'identity':
             role = 'identity'
         elif entry['kind'] == 'definition_formula' and entry.get('symbols'):
@@ -249,8 +251,11 @@ def check_equal(a, b):
     rng = random.Random(11)
     free = sorted((a - b).free_symbols, key=lambda s: s.name)
     try:
-        for _ in range(6):
-            point = {s: sp.Rational(rng.randint(3, 14), 10) for s in free}
+        # Both signs and values above 1: sampling only (0.3, 1.4) passed sqrt(a**2) = a. Complex values are
+        # compared as complex numbers (principal branch), so a branch mismatch is a difference.
+        for index in range(8):
+            sign = (-1, 1)[index % 2] if len(free) == 1 else rng.choice((-1, 1))
+            point = {s: sp.Rational(sign * rng.randint(3, 29), 10) for s in free}
             va, vb = sp.N(a.subs(point), 30), sp.N(b.subs(point), 30)
             if not (va.is_finite and vb.is_finite) or abs(va - vb) > 1e-25 * max(1, abs(va)):
                 return None
@@ -263,8 +268,8 @@ def counterexample(a, b):
     import sympy as sp
     rng = random.Random(5)
     free = sorted((a - b).free_symbols, key=lambda s: s.name)
-    for _ in range(12):
-        point = {s: sp.Rational(rng.randint(1, 30), 10) for s in free}
+    for _ in range(24):
+        point = {s: sp.Rational(rng.choice((-1, 1)) * rng.randint(1, 30), 10) for s in free}
         try:
             va, vb = sp.N(a.subs(point), 20), sp.N(b.subs(point), 20)
         except Exception:
@@ -338,9 +343,13 @@ _DIVISIBLE = re.compile(r'^\s*(?:please\s+)?(?:show|prove|verify)(?:\s+that)?\s+
 _SUM = re.compile(r'^\s*(?:please\s+)?(?:show|prove|verify|simplify|reduce)(?:\s+that)?\s+(?:the\s+)?sum(?:\s+of)?\s+'
                   r'(?P<body>.+?)\s+for\s+(?P<var>[A-Za-z])\s+from\s+(?P<lower>.+?)\s+to\s+(?P<upper>.+?)'
                   r'(?:\s*=\s*(?P<rhs>.+?))?\s*[.!?]*\s*$', re.I)
+_RESIDUE = re.compile(r'^\s*(?:please\s+)?(?:show|prove|verify)(?:\s+that)?\s+(?P<r>-?\d+)\s+is\s+(?P<neg>not\s+)?'
+                      r'a\s+quadratic\s+(?P<kind>residue|non-?residue)\s+(?:mod|modulo)\s+(?P<m>\d+)\s*[.!?]*\s*$', re.I)
+MAX_RESIDUE_MODULUS = 100_000
 _EXPLAIN = re.compile(r'^\s*(?:please\s+)?explain(?:\s+why)?\s+(?P<body>.+?)(?:\s*=\s*(?P<rhs>.+?))?\s*[.!?]*\s*$', re.I)
 _CLARIFY = ('Write "Simplify <expression>", "Show <A> = <B>", "Show <E> is divisible by <m>", '
-            '"Show sum of <E> for <k> from <a> to <b> = <R>", or "Explain <E>".')
+            '"Show sum of <E> for <k> from <a> to <b> = <R>", "Show <r> is a quadratic residue mod <m>", '
+            'or "Explain <E>".')
 
 
 def concepts_for(expr, kb):
@@ -403,6 +412,14 @@ def _parse_problem(problem):
     import sympy as sp
     from cpu_llm.math_node import MathInputError, parse
     text = problem.strip()
+    residue = _RESIDUE.match(text)
+    if residue:
+        modulus = int(residue['m'])
+        if not 2 <= modulus <= MAX_RESIDUE_MODULUS:
+            return dict(error=f'The modulus must be from 2 to {MAX_RESIDUE_MODULUS}.')
+        wanted = (residue['kind'].lower() == 'residue') != bool(residue['neg'])
+        return dict(kind='quadratic_residue', start=None, value=int(residue['r']), modulus=modulus, residue=wanted,
+                    goal=dict(kind='quadratic_residue', value=int(residue['r']), modulus=modulus, residue=wanted))
     try:
         divisible, summation, explain = _DIVISIBLE.match(text), _SUM.match(text), _EXPLAIN.match(text)
         if divisible:
@@ -468,6 +485,8 @@ def _candidates(parsed):
         if expr.has(sp.sin) or expr.has(sp.cos):
             return [dict(name='exponential', origin='curated',
                          detail='sine and cosine written as exp(I*x)')]
+    elif kind == 'quadratic_residue':
+        return [dict(name='residues', origin='curated', detail='squares modulo m')]
     elif kind == 'divisible':
         return [dict(name='residues', origin='curated', detail='case split over residues'),
                 dict(name='factoring', origin='curated', detail='a**n - b**n has the factor a - b')]
@@ -1240,10 +1259,47 @@ def _solve_exponential(parsed, kb):
                                rule_id='curated-euler-sin'))
 
 
+def _solve_quadratic_residue(parsed, kb):
+    """A witness x with x**2 = r (mod m), or every residue x = 0..m-1 checked when there is none."""
+    value, modulus, wanted = parsed['value'], parsed['modulus'], parsed['residue']
+    entry = _curated(kb, 'curated-quadratic-residue')
+    if entry is None:
+        return dict(status='incomplete', steps=[], reason='The knowledge base has no definition of a quadratic residue.')
+    target = value % modulus
+    witness = next((x for x in range(modulus) if x * x % modulus == target), None)
+    source = _source_view(entry['source'])
+    if witness is not None:
+        quotient = (witness * witness - value) // modulus
+        step = dict(kind='witness', before=f'{witness}**2', after=f'{value} + {modulus}*{quotient}', check='exact',
+                    rule=entry['note'], rule_id=entry['id'], direction='forward', source=source, residue=None)
+        if witness * witness != value + modulus * quotient:
+            return dict(status='incomplete', steps=[], reason='The witness failed its check.')
+        if not wanted:
+            return dict(status='refuted', steps=[], counterexample=dict(at={'x': str(witness)}, lhs=f'{witness}**2',
+                        rhs=f'{value} (mod {modulus})'), reason='A square is congruent to the value, so it is a residue.')
+        return dict(status='derived', steps=[step], result=str(value), concepts=['quadratic residue'],
+                    representation='residues', coverage=f'one witness, x = {witness}',
+                    reframing=dict(name='residues', origin='curated', made_derivation_possible=True,
+                                   detail='a square congruent to the value'))
+    if wanted:
+        return dict(status='refuted', steps=[], counterexample=dict(at={'x': f'0..{modulus - 1}'}, lhs='x**2',
+                    rhs=f'never {target} (mod {modulus})'), reason='No square is congruent to the value.')
+    squares = sorted({x * x % modulus for x in range(modulus)})
+    step = dict(kind='exhaustive', before=f'x**2 (mod {modulus}) for x = 0..{modulus - 1}',
+                after=f'{len(squares)} distinct squares; {target} is not among them', check='exact',
+                rule=entry['note'], rule_id=entry['id'], direction='forward', source=source, residue=None)
+    return dict(status='derived', steps=[step], result=str(value), concepts=['quadratic residue'],
+                representation='residues', coverage=_residue_coverage(modulus),
+                reframing=dict(name='residues', origin='curated', made_derivation_possible=True,
+                               detail='every residue checked'))
+
+
 def _solve_parsed(parsed, kb, families):
     kind = parsed['kind']
     if kind in ('show', 'simplify'):
         return _solve_exponential(parsed, kb) if 'exponential' in families else None
+    if kind == 'quadratic_residue':
+        return _solve_quadratic_residue(parsed, kb) if 'residues' in families else None
     if kind == 'divisible':
         if not families & {'residues', 'factoring'}:
             return None

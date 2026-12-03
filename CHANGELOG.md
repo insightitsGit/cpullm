@@ -17,6 +17,25 @@ Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md),
   - Strict mode and deny-by-default disclosure make no call.
   - Claim-ledger value-conflict heuristics now skip formal statements, which read "divisible by 3" and "divisible
     by 4" as conflicting.
+- **Derive knowledge-base audit (`audit_kb`) and a correctness fix.**
+  - Every entry is re-checked instead of trusting its stored check. No stored value was wrong, but
+    (a**m)**n = a**(m*n) and (a*b)**m = a**m*b**m were stored without their conditions (a, b > 0). Derive
+    published "Show sqrt(a**2) = a" as `derived_approximate`.
+  - These rules now carry their conditions and are not used for rewriting.
+  - The step checker and counterexample search sample negative values, so both statements are refuted.
+  - 30 table-caption concept names are now terms, 79 formula-only entries are labelled, and one duplicate is
+    marked.
+  - New curated entries: unit fraction, Egyptian fraction, quadratic residue, the multiples lemma, and Mordell's
+    obstruction (cited, not re-proved). New Derive form: "Show r is (not) a quadratic residue mod m".
+  - Frozen M4 benchmark, rerun in this container:
+    - "Show 7**n - 1 is divisible by 6" (frozen as `not_derivable` before the factoring rule) now derives by
+      factoring with the assumption n >= 1. The frozen label scores it `wrong_published`; the label was not
+      edited after seeing results.
+    - The sec/csc identity times out at seconds=10 here before and after this change (31 states, 11-13 s); it
+      took 8.8 s on the machine that froze the benchmark.
+- **Erdős–Straus, round 2.** 57 more families for moduli 4q, 8q and 24q (q <= 97), all derived by Derive, cover
+  18,057 of the 20,513 hard-class primes below 10^7. Mordell's obstruction means no finite list covers them all.
+  The proposer shape found families almost only for q = 3 (mod 4).
 - **Erdős–Straus run.**
   - Derive derived 8 residue-class identity families, proposed by Claude acting as the model. They leave exactly
     Mordell's six classes mod 840 open.

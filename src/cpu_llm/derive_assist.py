@@ -29,7 +29,8 @@ MAX_STATEMENT = 300
 PROPOSAL_SECONDS = 6.0
 ROLES = ('lemma', 'special_case', 'necessary_condition', 'reformulation', 'formalization')
 GRAMMAR = ('Simplify <expression>', 'Show <A> = <B>', 'Show <E> is divisible by <m>', 'Show <E> is even',
-           'Show <E> is odd', 'Show sum of <E> for <k> from <a> to <b> = <R>', 'Explain <expression> = <value>')
+           'Show <E> is odd', 'Show sum of <E> for <k> from <a> to <b> = <R>', 'Explain <expression> = <value>',
+           'Show <r> is a quadratic residue mod <m>', 'Show <r> is a quadratic non-residue mod <m>')
 STRATEGIES = ('residues (case split n = m*k + r, modulus <= 30, all variables combined <= 64 cases)',
               'factoring (a**n - b**n has the factor a - b)', 'direct (already m times an integer polynomial)',
               'pairing, geometric and telescoping sums', 'trigonometric identities from the knowledge base')

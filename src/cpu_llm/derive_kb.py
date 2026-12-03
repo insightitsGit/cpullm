@@ -281,11 +281,118 @@ CURATED_REPRESENTATIONS = (
         'source': {'book': None, 'book_key': None, 'module': None, 'section': 'Induction', 'heading': None,
                    'quote': None, 'licence': None, 'origin': 'curated'},
     },
+    {
+        'kind': 'representation',
+        'role': 'definition',
+        'id': 'curated-unit-fraction',
+        'concept': 'unit fraction',
+        'lhs': None,
+        'rhs': None,
+        'representation': 'fractions',
+        'origin': 'curated',
+        'note': ('Maintainer-written definition. A unit fraction is 1/n for an integer n >= 1.'),
+        'source': {'book': None, 'book_key': None, 'module': None, 'section': 'Unit fractions', 'heading': None,
+                   'quote': None, 'licence': None, 'origin': 'curated'},
+    },
+    {
+        'kind': 'representation',
+        'role': 'definition',
+        'id': 'curated-egyptian-fraction',
+        'concept': 'egyptian fraction',
+        'lhs': None,
+        'rhs': None,
+        'representation': 'fractions',
+        'origin': 'curated',
+        'note': ('Maintainer-written definition. An Egyptian fraction representation writes a positive rational number as a sum of unit fractions. The Erdős–Straus statement 4/n = 1/x + 1/y + 1/z allows equal denominators.'),
+        'source': {'book': None, 'book_key': None, 'module': None, 'section': 'Unit fractions', 'heading': None,
+                   'quote': None, 'licence': None, 'origin': 'curated'},
+    },
+    {
+        'kind': 'representation',
+        'role': 'definition',
+        'id': 'curated-quadratic-residue',
+        'concept': 'quadratic residue',
+        'lhs': None,
+        'rhs': None,
+        'representation': 'residues',
+        'origin': 'curated',
+        'note': ('Maintainer-written definition. An integer r is a quadratic residue modulo m when x**2 = r (mod m) for some integer x; otherwise it is a quadratic non-residue modulo m.'),
+        'source': {'book': None, 'book_key': None, 'module': None, 'section': 'Quadratic residues', 'heading': None,
+                   'quote': None, 'licence': None, 'origin': 'curated'},
+    },
+    {
+        'kind': 'representation',
+        'role': 'lemma',
+        'id': 'curated-egyptian-multiples',
+        'concept': 'multiples of an Egyptian fraction',
+        'lhs': None,
+        'rhs': None,
+        'representation': 'fractions',
+        'origin': 'curated',
+        'note': ('Maintainer-written lemma. If 4/n = 1/x + 1/y + 1/z, then 4/(m*n) = 1/(m*x) + 1/(m*y) + 1/(m*z) for every integer m >= 1 (divide both sides by m). So 4/n has such a representation whenever 4/p does for some prime factor p of n.'),
+        'source': {'book': None, 'book_key': None, 'module': None, 'section': 'Unit fractions', 'heading': None,
+                   'quote': None, 'licence': None, 'origin': 'curated'},
+    },
+    {
+        'kind': 'representation',
+        'role': 'cited_theorem',
+        'id': 'curated-mordell-obstruction',
+        'concept': 'mordell obstruction',
+        'lhs': None,
+        'rhs': None,
+        'representation': 'residues',
+        'origin': 'curated',
+        'note': ('Cited result, not re-proved here (L. J. Mordell, Diophantine Equations, 1969; K. Yamamoto, 1965). A polynomial identity 4/n = 1/x(k) + 1/y(k) + 1/z(k) valid for every n = M*k + r cannot exist when r is a quadratic residue modulo M. The six classes mod 840 left by such identities, 1, 121, 169, 289, 361 and 529, are the squares of the units mod 840.'),
+        'source': {'book': None, 'book_key': None, 'module': None, 'section': 'Erdős–Straus', 'heading': None,
+                   'quote': None, 'licence': None, 'origin': 'curated'},
+    },
 )
+
+
+# Corrections found by ``audit_kb`` (2026-12-03). Applied on load so a rebuild of the JSON cannot lose them; the
+# extracted value is kept beside each correction (``concept_raw``).
+# - 0153 and 0154 hold only under conditions: ((-1)**2)**(1/2) = 1, not -1. They were sampled at positive points
+#   only. A conditional rule is not used for rewriting, because Derive's symbols carry no sign assumptions.
+# - Nine concept names were table descriptions ("Table labeled ...", "... with three cells. First: ...").
+# - 0006 repeats 0005 (two steps of one worked example).
+KB_CORRECTIONS = {
+    'openstax-1e-0153': dict(conditions='a > 0, or m and n integers'),
+    'openstax-1e-0154': dict(conditions='a > 0 and b > 0, or m an integer'),
+    'openstax-1e-0006': dict(duplicate_of='openstax-1e-0005'),
+}
+CONCEPT_NAMES = (
+    ('"Even-Odd Identities" with three cells', 'Even-odd identities'),
+    ('"Pythagorean Identities" with three cells', 'Pythagorean identities'),
+    ('Table labeled "Quotient Identities."', 'Quotient identities'),
+    ('Table labeled "Reciprocal Identities."', 'Reciprocal identities'),
+    ('Three rows, two columns/ The table has ordered pairs of these row values: (sin(theta) = cos(pi/2 - theta)',
+     'Cofunction identities'),
+    ('Two rows, two columns. The table has ordered pairs of these row values: (Sum formula for cosine',
+     'Sum and difference formulas for cosine'),
+    ('Objective 1: Determine if a sequence is arithmetic', 'Arithmetic sequence'),
+    ('Objective 1: Determine if a sequence is geometric', 'Geometric sequence'),
+    ('The table has nine rows and three columns.', None),   # resolved below from the entry's section heading
+)
+
+
+def _correct(entry):
+    entry.update(KB_CORRECTIONS.get(entry.get('id'), {}))
+    name = str(entry.get('concept') or '')
+    for prefix, clean in CONCEPT_NAMES:
+        if name.startswith(prefix):
+            entry['concept_raw'] = name
+            entry['concept'] = clean or entry['source'].get('section')
+            break
+    source = entry.get('source') or {}
+    if not source.get('quote') and entry.get('source_formula'):
+        # Shown in a table or display equation with no surrounding sentence; the formula itself is the citation.
+        entry['quote_status'] = 'formula_only'
+    return entry
 
 
 def load_kb(path=KB_PATH):
     kb = json.loads(Path(path).read_text(encoding='utf-8'))
+    kb['entries'] = [_correct(entry) for entry in kb['entries']]
     kb['curated'] = [{**item, 'source': dict(item['source'])} for item in CURATED_REPRESENTATIONS]
     return kb
 
@@ -323,3 +430,141 @@ def kb_documents(kb=None):
                     + f'. Context: {source["quote"][:300]} (Source: {source["book"]}, {source["section"]}.)')
         by_module.setdefault(f'derive-{source["book_key"]}-{source["module"]}', []).append(text)
     return [SourceDocument(name, tuple(paragraphs)) for name, paragraphs in by_module.items()]
+
+
+def audit_kb(kb=None):
+    """Re-check every entry instead of trusting its stored ``check``. Returns a report; changes nothing.
+
+    - identities and instances are re-proved: an exact proof, or 20-digit agreement at 24 points (four times the
+      build-time sampling);
+    - definition formulas must still have the shape of a definition;
+    - concepts need a description, a source sentence and a clean name (no table captions or quoted cells);
+    - every OpenStax entry needs its book, module, section, quote and licence;
+    - curated entries must say they are curated, carry no quote or licence, and any formula they state must check;
+    - duplicates (same two sides) are reported.
+    """
+    import sympy as sp
+    kb = kb or load_kb()
+    problems, numeric_only, seen = [], [], {}
+    counts = dict(entries=len(kb['entries']), curated=len(kb.get('curated', [])), rechecked=0)
+
+    def flag(entry, issue):
+        problems.append(dict(id=entry.get('id'), kind=entry.get('kind'), concept=entry.get('concept'), issue=issue))
+
+    for entry in kb['entries']:
+        source = entry.get('source') or {}
+        for field in ('book', 'book_key', 'module', 'section'):
+            if not source.get(field):
+                flag(entry, f'source.{field} missing')
+        if not source.get('quote'):
+            if entry.get('quote_status') == 'formula_only':
+                counts['formula_only'] = counts.get('formula_only', 0) + 1
+            else:
+                flag(entry, 'no source sentence and no source formula')
+        if entry.get('licence', source.get('licence')) not in (None, LICENCE) or source.get('licence') != LICENCE:
+            flag(entry, 'licence is not ' + LICENCE)
+        name = str(entry.get('concept') or '')
+        if not name or len(name) > 60 or '"' in name or re.search(r'\bcells?\b|\bfirst:|\bsecond:', name, re.I):
+            flag(entry, 'concept name is not a clean term')
+        if entry['kind'] == 'concept':
+            if not str(entry.get('description') or '').strip():
+                flag(entry, 'concept without a description')
+            continue
+        key = (entry.get('lhs'), entry.get('rhs'))
+        if key in seen and entry.get('duplicate_of') != seen[key]:
+            flag(entry, f'duplicate of {seen[key]}')
+        seen.setdefault(key, entry.get('id'))
+        try:
+            lhs, rhs = parse_side(_clean(entry['lhs'])), parse_side(_clean(entry['rhs']))
+        except Exception as exc:                 # a stored side that no longer parses is a defect
+            flag(entry, f'does not parse: {type(exc).__name__}')
+            continue
+        counts['rechecked'] += 1
+        if entry['kind'] == 'definition_formula':
+            if classify(lhs, rhs) is None:
+                flag(entry, 'no longer has the shape of a definition')
+            continue
+        verdict = _recheck(lhs, rhs)
+        stored = (entry.get('check') or {}).get('strength')
+        if verdict == 'numeric' and _recheck(lhs, rhs, signed=True) is None and not entry.get('conditions'):
+            flag(entry, 'holds only under conditions (fails at negative values) but states none')
+        if verdict is None:
+            flag(entry, f'stored as {stored}, but the two sides differ')
+        elif verdict == 'numeric':
+            numeric_only.append(entry.get('id'))
+            if stored == 'exact':
+                flag(entry, 'stored as exact, but only numeric agreement was re-established')
+    for item in kb.get('curated', []):
+        source = item.get('source') or {}
+        if item.get('origin') != 'curated' or source.get('origin') != 'curated':
+            flag(item, 'curated entry is not labelled curated')
+        if source.get('quote') or source.get('licence'):
+            flag(item, 'curated entry carries a quotation or a licence')
+        if not str(item.get('note') or '').strip():
+            flag(item, 'curated entry without a note')
+        if item.get('lhs') and item.get('rhs'):
+            try:
+                lhs, rhs = _sympify_curated(item['lhs']), _sympify_curated(item['rhs'])
+            except Exception as exc:
+                flag(item, f'does not parse: {type(exc).__name__}')
+                continue
+            if _recheck_curated(lhs, rhs) is None:
+                flag(item, 'stated formula does not check')
+    return dict(schema='derive-kb-audit-v1', counts=counts, problems=problems, numeric_only=numeric_only,
+                ok=not problems)
+
+
+def _recheck(lhs, rhs, signed=False):
+    """'exact', 'numeric' or None (the sides differ). ``signed`` samples negative values too, numerically only."""
+    import sympy as sp
+    free = lhs.free_symbols | rhs.free_symbols
+    try:
+        difference = (lhs - rhs).doit()
+        for simplify in (sp.simplify, lambda e: sp.simplify(sp.expand_trig(e)), lambda e: sp.trigsimp(sp.expand(e)),
+                         lambda e: sp.simplify(sp.expand_trig(e).rewrite(sp.cos))):
+            if not signed and simplify(difference) == 0:
+                return 'exact'
+    except Exception:
+        pass
+    if not free:
+        try:
+            return 'numeric' if abs(sp.N(lhs - rhs, 40)) < sp.Float('1e-30') else None
+        except Exception:
+            return None
+    sums = {s for e in (lhs, rhs) for node in sp.preorder_traversal(e) if isinstance(node, sp.Sum)
+            for s in node.free_symbols}
+    rng = random.Random(11)
+    for _ in range(24):
+        sign = rng.choice((-1, 1)) if signed else 1
+        point = {s: (sp.Integer(rng.randint(1, 12)) if s in sums or s.is_integer else
+                     sp.Rational(sign * rng.randint(2, 29), 10)) for s in free}
+        try:
+            a, b = sp.N(lhs.subs(point).doit(), 30), sp.N(rhs.subs(point).doit(), 30)
+        except Exception:
+            return None
+        if not (a.is_finite and b.is_finite) or abs(a - b) > 1e-20 * max(1, abs(a)):
+            return None
+    return 'numeric'
+
+
+def _sympify_curated(text):
+    from cpu_llm.derive_node import _sympify
+    return _sympify(text)
+
+
+def _recheck_curated(lhs, rhs):
+    """Curated formulas may hold only for integer n >= 1 (difference of powers): check those exactly."""
+    import sympy as sp
+    verdict = _recheck(lhs, rhs)
+    if verdict is not None:
+        return verdict
+    n = next((s for s in (lhs.free_symbols | rhs.free_symbols) if s.name == 'n'), None)
+    if n is None:
+        return None
+    rng = random.Random(5)
+    for value in range(1, 13):
+        point = {s: sp.Integer(rng.randint(-9, 9)) for s in (lhs.free_symbols | rhs.free_symbols) if s != n}
+        point[n] = sp.Integer(value)
+        if sp.simplify(lhs.subs(point).doit() - rhs.subs(point).doit()) != 0:
+            return None
+    return 'exact_for_integer_n'

@@ -55,11 +55,70 @@ What the run did establish:
 - **Knowledge-base gaps named by the model:** Egyptian fraction, unit fraction, quadratic residue. The Derive
   knowledge base has no definitions for them; the identities were proved by algebra steps alone.
 
+## Round 2: where it failed, and what changed
+
+We looked for the points where the process fell short and fixed what could be fixed. The conjecture is still
+open.
+
+### 1. Why the six classes cannot be reached by this method
+
+The six classes are the squares mod 840: 1 = 1², 121 = 11², 169 = 13², 289 = 17², 361 = 19², 529 = 23². They are
+exactly the squares of the units mod 840. Derive now proves each one (for example "Show 121 is a quadratic residue
+mod 840", with witness x = 11).
+
+Mordell's obstruction is now in the knowledge base as a cited result, labelled "not re-proved here": no
+polynomial identity of this kind exists for a residue class that is a square mod its modulus. So the first run did
+not fail by missing an identity; the method itself cannot cover those classes.
+
+### 2. Going past modulus 840
+
+A hard prime p can still be covered modulo a larger M if p is a non-residue modulo some prime q dividing M.
+`tools/research/erdos_straus/extend_families.py` searches M = 4q, 8q and 24q for primes q = 11…97. It found
+**57 more families, and Derive derived all 57 exactly**. Only derived families are counted.
+
+| Hard-class primes below 10^7 (Mordell's six classes) | Covered |
+|---|---|
+| 8 families mod divisors of 840 | 0 of 20,513 |
+| + 57 families, q ≤ 97 | 18,057 of 20,513 (88%) |
+
+The 2,456 left start 2521, 3361, 18481, 19441, … Each is a square modulo every q used. More moduli shrink the
+remainder, but by Mordell's obstruction no finite list of identities covers every prime: by Dirichlet's theorem,
+infinitely many primes are squares modulo all of them. Every n ≤ 10^5, and every hard-class prime below 10^7, still
+has an explicit solution by direct search (evidence only).
+
+### 3. A second failure: the shape of our proposals
+
+Families appeared almost only for q ≡ 3 (mod 4): 11, 19, 23, 31, 43, 47, 59, 67, 71 and 79. Apart from two classes
+at 13, none appeared for q ≡ 1 (mod 4): 17, 29, 37, 41, … This is a limit of the proposer's shape, not of Derive.
+The shape is x = (n + a)/4, with the remainder split through u = c·{1, n, x, nx, n², x²}. Other known shapes,
+such as the Type I and Type II parametrisations in the literature, are the next thing to propose.
+
+### 4. Knowledge-base audit (`cpu_llm.derive_kb.audit_kb`)
+
+Every entry was re-checked instead of trusting its stored check.
+- **No stored value was wrong**, but two rules were incomplete. (a**m)**n = a**(m*n) and (a*b)**m = a**m*b**m
+  hold only for a, b > 0 or integer exponents. The build had sampled positive points only, and Derive then published
+  "Show sqrt(a**2) = a" as `derived_approximate`, which is false for a < 0.
+- **Fixed:**
+  - The rules carry their conditions and are not used for rewriting.
+  - Derive's step checker and counterexample search also sample negative values, so both statements are now
+    refuted with counterexamples.
+- **Other defects:**
+  - 30 concept names were table captions ("Table labeled …", "… with three cells"); they are now terms, with the
+    extracted text kept in `concept_raw`.
+  - One duplicate is marked.
+  - 79 formulas shown in tables or display equations have no surrounding sentence. They are now labelled
+    `formula_only`, and the formula itself is the citation.
+- **New curated entries:** unit fraction, Egyptian fraction, quadratic residue, the multiples lemma
+  (4/(mn) from 4/n), and Mordell's obstruction. With these, the Erdős–Straus run reports no missing concepts.
+
 ## Reproduce
 
 ```bash
 python tools/research/erdos_straus/search_families.py families.json   # proposer side (slow: about 10 minutes)
 python tools/research/erdos_straus/check_solutions.py all 100000      # evidence: every n <= 100,000 (about 12 s)
 python tools/research/erdos_straus/check_solutions.py hard 10000000   # evidence: hard-class primes < 10^7 (about 30 s)
+python tools/research/erdos_straus/extend_families.py extended.json 10000000   # moduli up to 24*97 (about 20 min)
 pytest tests/test_derive_assist.py -k erdos_straus                     # Derive checks the families
+pytest tests/test_derive_kb_audit.py                                   # knowledge-base audit
 ```

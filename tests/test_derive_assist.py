@@ -215,12 +215,14 @@ def test_erdos_straus_families_are_derived_and_the_conjecture_stays_open(kb, rul
     statements = [f'Show 4/({m}*k + {r}) = 1/({x}) + 1/({y}) + 1/({z})' for m, r, x, y, z in ERDOS_STRAUS_FAMILIES]
     wrong = 'Show 4/(840*k + 1) = 1/(210*k + 1) + 1/(840*k + 1) + 1/((210*k + 1)*(840*k + 1))'
     receipt = assist('Prove the Erdős–Straus conjecture', lambda task: dict(proposals=[
-        dict(statement=s, role='special_case') for s in statements[:7]] + [dict(statement=wrong, role='lemma')]),
+        dict(statement=s, role='special_case') for s in statements[:7]] + [dict(statement=wrong, role='lemma')],
+        missing_concepts=['egyptian fraction', 'unit fraction', 'quadratic residue']),
         kb=kb, rules=rules)
     assert receipt['status'] == 'open_problem' and receipt['open_problem'] == 'erdos_straus'
     statuses = {p['statement']: p['status'] for p in receipt['proposals']}
     assert all(statuses[s] == 'derived' for s in statements[:7])
     assert statuses[wrong] == 'refuted' and receipt['false_proposals_caught'] == 1
+    assert receipt['kb_coverage']['missing'] == []        # the concepts the model asked for are now defined
     last = assist(statements[7], None, kb=kb, rules=rules)
     assert last['status'] == 'derived'
     # Coverage of the derived families, computed here (not claimed by the model): Mordell's six classes remain.
