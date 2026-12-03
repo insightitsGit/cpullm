@@ -13,6 +13,20 @@ calculations deterministically, and proposes cited, unverified research hypothes
 Author **Amin Parva, Independent Engineer**. Code under Apache 2.0; free for individuals and teams.
 [Enterprise enquiries](https://www.insightits.com/research-tools/cpu-llm).
 
+**New on main (not yet released on PyPI):**
+
+- **[Compound intelligence](#compound-intelligence-opt-in) (opt-in):** a
+  [Meta-Orchestrator](#the-meta-orchestrator) that plans and budgets multi-node work, optional
+  [external LLMs under CPU judgment](#external-llms-under-cpu-judgment-experimental) (contributors, never the final
+  authority), and a [Healthcare Assistant prototype](#healthcare-assistant-prototype) (clinically unvalidated).
+- **[Knowledge-base validation](#knowledge-base-validation):** `app.validate_kb("topic")` grades the stored corpus
+  for the reasoning engines (PDF extraction damage, bibliography and table noise, duplicates, topic coverage,
+  usable relations), and `ingest(..., validate="repair")` fixes extraction breaks the corpus itself attests.
+- **Faster and cleaner Frontier:** on 6,033 full-text chunks a screened run went from about 160 s with no
+  leading checks finished to 64 s with all 15 (22 s when repeated); ingestion is about 2x faster on large
+  knowledge bases; sign-flipping bridges and fragment terms found in a live test on two open AI problems are
+  fixed.
+
 **For scientific research:** [Frontier](#frontier-ranked-hypotheses-across-a-knowledge-base)
 combines relationships across ingested papers into proposed explanations that
 need not appear in any single passage. [Deepen](#deepen-examine-one-hypothesis)
