@@ -55,6 +55,14 @@ def _receipt(engine, ctx, task, assisted: dict, started: float) -> NodeReceipt:
             claims.append(Claim(text=f"Derived lemma: {item['statement']}", status=EpistemicStatus.DERIVED,
                                 provenance=prov, scope=FORMAL_SCOPE, conditions=tuple(item.get('assumptions') or ()),
                                 proof_ids=('derive:' + digest([item['statement'], item['rules']], length=16),)))
+        elif item['status'] == 'computed':
+            claims.append(Claim(text=f"Computed, for this range only: {item['reason']}",
+                                status=EpistemicStatus.COMPUTED_VERIFIED, provenance=prov, scope=FORMAL_SCOPE,
+                                conditions=(f"only the integers in {item['statement']}",),
+                                proof_ids=('probe:' + digest([item['probe']], length=16),)))
+        elif item['status'] == 'counterexample':
+            claims.append(Claim(text=f"Counterexample computed, needs independent review: {item['reason']}",
+                                status=EpistemicStatus.REVIEW_REQUIRED, provenance=prov, scope=FORMAL_SCOPE))
         elif item['status'] != 'refuted':
             claims.append(Claim(text=f"Proposed, not derived: {item['statement']}",
                                 status=EpistemicStatus.EXTERNAL_UNVERIFIED, provenance=prov, modality='hypothetical',
@@ -72,6 +80,8 @@ def _receipt(engine, ctx, task, assisted: dict, started: float) -> NodeReceipt:
                                           proposals=len(assisted['proposals']),
                                           derived=sum(p['status'] == 'derived' for p in assisted['proposals']),
                                           false_proposals_caught=assisted['false_proposals_caught'],
+                                          caught_by_math_node=assisted.get('caught_by_math_node', 0),
+                                          computations=assisted.get('computations', 0),
                                           kb_coverage=assisted['kb_coverage'])
     receipt.assumptions = list(direct.get('assumptions') or [])
     if status == 'open_problem':
@@ -100,10 +110,13 @@ class LLMDeriveEngine(Engine):
 
     manifest = manifest(
         "symbolic.llm_derive", "1.0.0", D.SYMBOLIC, ["derive"],
-        "Derive first; when it does not settle the problem, an external model proposes lemmas and formal "
-        "restatements in the Derive grammar and Derive checks each one. The model's labels are never trusted.",
-        produces=["derived", "contradicted", "external_unverified"], verification="checked_derivation",
-        limitations=["The problem is derived only by Derive itself", "At most two proposal rounds",
+        "Derive first; when it does not settle the problem, an external model proposes lemmas, formal "
+        "restatements and bounded computations. The Math node runs the computations and screens each statement "
+        "at small integers; Derive proves the survivors. The model's labels are never trusted.",
+        produces=["derived", "contradicted", "computed_verified", "external_unverified"],
+        verification="checked_derivation",
+        limitations=["The problem is derived only by Derive itself", "At most three proposal rounds",
+                     "Computations are evidence for their range only",
                      "Open problems are never marked derived"],
         failure_codes=("needs_clarification", "incomplete", "denied", "budget"), priority=19, external=True,
         hypothesis=True, feature=Feature.EXTERNAL_INTELLIGENCE, estimated_latency_ms=20000)

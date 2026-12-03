@@ -210,7 +210,13 @@ def run_orchestrated(app, message: str, options: Mapping[str, Any], *, caller=No
     receipts, executed, stop = execute(plan.tasks, ctx, run, follow_up=follow_up_policy)
     response = arbitrate(ctx=ctx, plan=plan, receipts=receipts, executed=executed, run=run, stop_reason=stop,
                          interpretation=None if interpretation is None else interpretation.public())
-    if hybrid and not strict:
+    if hybrid and not strict and specs and all(spec.intent == "derive" for spec in specs):
+        # Derive asked its own bounded proposer and checked every proposal; a generic producer answer about a
+        # proof could only ever be published as unverified, so it is not requested.
+        response["hybrid"] = dict(schema="compound-hybrid-v1", mode=hybrid.get("mode"), status="handled_by_node",
+                                  providers=[], publication="cpu_result_unchanged",
+                                  reason="Derive used its own proposer; every proposal was checked by Derive.")
+    elif hybrid and not strict:
         from cpu_llm.compound.hybrid import apply_hybrid
         response = apply_hybrid(response, ctx=ctx, run=run, options=hybrid)
     if not strict and response.get("answer_status") not in ("blocked", "needs_clarification"):

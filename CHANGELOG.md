@@ -13,10 +13,21 @@ Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md),
   - In `symbolic.llm_derive`, an external model with the new `math_reformulator` role proposes lemmas in the
     Derive grammar, and `derive()` checks each one (`cpu_llm.derive_assist`). Only derived statements are claimed,
     as themselves, and known open problems stay `open_problem`.
-  - There are at most two rounds; the second round receives the failures and Derive's reasons.
+  - The next round receives the failures and Derive's reasons.
   - Strict mode and deny-by-default disclosure make no call.
   - Claim-ledger value-conflict heuristics now skip formal statements, which read "divisible by 3" and "divisible
     by 4" as conflicting.
+- **Math + Derive + LLM in one loop (`cpu_llm.math_probe`, `derive_assist` v2).**
+  - The model may now also propose bounded computations (`probe`): Collatz, Goldbach, Erdős–Straus solutions,
+    primes between squares, and the primes left outside listed residue classes or Erdős–Straus forms. Probes are
+    allow-listed and clamped (no caller code); results go back to the model as observations and are published
+    only as `computed_verified` for their range, never as proof.
+  - Every grammar statement is first screened by the Math node at small positive integers; a statement that
+    fails is refuted with the point and never reaches Derive (`caught_by_math_node`).
+  - Up to three rounds; `proposal_seconds` lets a research run give Derive more time per proposal.
+- **Bug fixes.** A Derive-only request no longer also calls the generic hybrid producer
+  (`hybrid.status = "handled_by_node"`); "Explain 3*4 = 12" and other operator-only Explain requests route to
+  Derive.
 - **Derive knowledge-base audit (`audit_kb`) and a correctness fix.**
   - Every entry is re-checked instead of trusting its stored check. No stored value was wrong, but
     (a**m)**n = a**(m*n) and (a*b)**m = a**m*b**m were stored without their conditions (a, b > 0). Derive

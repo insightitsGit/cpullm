@@ -53,6 +53,8 @@ _MATH_WORDS = re.compile(r"\b(?:conjecture|theorem|lemma|integers?|prime numbers
                          r"irrational|natural numbers?|modulo|parity|factorial|polynomial|unit fractions?|egyptian fractions?|"
                          r"(?:is|are) (?:even|odd)|(?:even|odd) (?:integers?|numbers?))\b|\*\*|\^", re.I)
 
+_EXPLAIN_ARITHMETIC = re.compile(r"^\s*(?:please\s+)?explain\s+(?P<body>[^?]*[-+*/^=][^?]*)$", re.I)
+
 
 def derive_request(text: str) -> str | None:
     """The problem text when the prompt asks Derive for a proof, or None."""
@@ -67,6 +69,9 @@ def derive_request(text: str) -> str | None:
             return text
         if _MATH_WORDS.search(text):
             return text
+    explain = _EXPLAIN_ARITHMETIC.match(text)
+    if explain and not re.search(r"[A-Za-z]{3,}", explain["body"]):
+        return text                      # "Explain 3*4 = 12": symbols and numbers only, not "Explain why ..."
     if open_problem(text) and re.search(r"\b(?:prove|proof|solve|solvable|true|holds?|settle)\b", text, re.I):
         return text
     return None

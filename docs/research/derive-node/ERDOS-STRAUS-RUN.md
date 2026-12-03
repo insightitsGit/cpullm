@@ -112,6 +112,57 @@ Every entry was re-checked instead of trusting its stored check.
 - **New curated entries:** unit fraction, Egyptian fraction, quadratic residue, the multiples lemma
   (4/(mn) from 4/n), and Mordell's obstruction. With these, the Erdős–Straus run reports no missing concepts.
 
+## Round 3: Math, Derive and the model in one loop
+
+The loop now has three parts: the model proposes, the Math node computes (`cpu_llm.math_probe`), and Derive
+proves. Claude acted as the model; its policy is written down in
+`tools/research/erdos_straus/combined_run.py`, and it sees only what the loop sends back. The full receipt is in
+[erdos_straus_combined_run.json](erdos_straus_combined_run.json). Time: about 190 s on 4 CPU cores.
+
+| Round | Proposed | Checked by | Result |
+|---|---|---|---|
+| 1 | solutions for the hard-class primes up to 2·10^6 | Math node | 4,519 of 4,519 have an explicit solution (evidence) |
+| 1 | hard-class primes below 10^7 outside the 65 derived class families | Math node | 2,456; their residues mod q = 101…197 are spread evenly |
+| 2 | 4/n with n = 4amk − 4a − m = 1/(a(mk−1)) + 1/(ak·n) + 1/(ak(mk−1)·n) | Derive | **derived, exact** |
+| 2 | the same with mk + 1 (a sign error, sent on purpose) | Math node | **false** at a = m = k = 1; never sent to Derive |
+| 2 | "Every prime is of the form 4amk − 4a − m" | Derive | not in the grammar (an over-claim, sent on purpose) |
+| 2 | hard-class primes below 10^7 that the three-parameter form does not represent | Math node | 2: 2521 and 66529 |
+| 3 | 4/n with n = (4uvw − 1)j − 4v²w = 1/(vw(uj−v)) + 1/(uvw·n) + 1/(uw(uj−v)·n) | Derive | **derived, exact** |
+| 3 | the same coverage with both forms | Math node | **0 of 20,513** |
+
+**What changed.** Round 1 showed why more single-class families would not scale: one more class mod 4q covers
+about 1/200 of the 2,456 remaining primes. The model switched to parametric identities, the Type II and Type I
+shapes that round 2 of this report named as the next thing to try. Derive proves each as an identity in all of its
+variables. The Math node then measures exactly which primes each one represents. Coverage counts only forms that
+Derive derived in the same run.
+
+| Hard-class primes below 10^7 | Not covered |
+|---|---|
+| 8 families mod divisors of 840 | 20,513 |
+| + 57 class families, q ≤ 97 | 2,456 |
+| two derived parametric identities (this round) | **0** |
+
+So every prime below 10^7 has a solution given by a derived identity, either a class family or one of the two
+forms, with parameters that the Math node found.
+
+**What this is not.**
+- **Not a proof.** It is a finite computation. Whether every prime is represented by one of these forms is
+  essentially the conjecture itself, and Mordell's obstruction says no finite set of class families can cover
+  every prime. The conjecture stays `open_problem`.
+- **Not new mathematics.** These parametrisations are known (Elsholtz and Tao, 2013, call them Type I and Type
+  II), and the conjecture has been checked far beyond 10^7 in the literature. What is new is that the system finds
+  and uses them: the model proposes, the Math node tests and measures, and Derive proves, with each label coming
+  from the part that checked it.
+
+**A bug the combination found.** In the first run the model wrote the three-parameter form with a variable named
+e. Derive's parser reads e as Euler's number, so the identity was derived with e = 2.718… It is true for every
+value of e, but that is not what was proposed. The Math screen skipped the statement because it contained
+exp(1), so it was not checked at integers. Now the prompt tells the model that e and I are constants, the screen
+only skips real function calls, and the run uses a.
+
+**Limit.** In this container Derive needs about 20 s and 40 s for the two identities. The orchestrated engine
+gives each proposal 6 s, so a research run calls `assist(..., proposal_seconds=90)` directly.
+
 ## Reproduce
 
 ```bash
@@ -121,4 +172,6 @@ python tools/research/erdos_straus/check_solutions.py hard 10000000   # evidence
 python tools/research/erdos_straus/extend_families.py extended.json 10000000   # moduli up to 24*97 (about 20 min)
 pytest tests/test_derive_assist.py -k erdos_straus                     # Derive checks the families
 pytest tests/test_derive_kb_audit.py                                   # knowledge-base audit
+python tools/research/erdos_straus/combined_run.py run.json 10000000   # round 3: model + Math node + Derive (about 3 min)
+pytest tests/test_math_probe.py                                        # probes and the integer screen
 ```

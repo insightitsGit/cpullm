@@ -566,8 +566,12 @@ decides.**
 - **The problem is never promoted.** A derived lemma is published only as itself. A known open problem (Collatz,
   Goldbach, twin primes, Riemann, …) keeps the status `open_problem`. A derived restatement of a worded problem
   gives `lemmas_derived`, not `derived`, because the translation is not checked.
-- **A second round on failure.** If proposals fail, a second round sends the failures with Derive's reasons so the
-  model can rewrite them. There are at most two rounds of at most eight proposals.
+- **Further rounds on failure.** If proposals fail, the next round sends the failures with Derive's reasons so the
+  model can rewrite them. There are at most three rounds of at most eight proposals.
+- **Math node in the loop.** The model may also propose bounded computations (Collatz, Goldbach, Erdős–Straus
+  solutions, coverage of residue classes or forms). They return as observations and are published only as
+  computed for their range. Every statement is first screened at small integers, and one that fails never
+  reaches Derive.
 - **Knowledge-base gaps.** `kb_coverage` lists the definitions the model said a proof needs that the knowledge base
   lacks.
 - **Deny-by-default.** It needs `hybrid=...`, the operator's external-intelligence flag, tenant disclosure, and a
@@ -600,7 +604,9 @@ two odd integers is even. No false statement was labelled derived.
 Together they cover every residue class mod 840 except Mordell's six (1, 121, 169, 289, 361, 529). A false guess
 for the class 1 mod 840 was refuted, and the conjecture stays `open_problem`.
 [Run report](https://github.com/insightitsGit/cpullm/blob/main/docs/research/derive-node/ERDOS-STRAUS-RUN.md). Before the knowledge-base additions, 4^k − 1, the
-two-variable parity and the modulus-24 lemmas were not derived.
+two-variable parity and the modulus-24 lemmas were not derived. In the combined loop the Math node measured what the class families leave (2,456 hard-class
+primes below 10^7), and Derive derived two known parametric identities (Type I and Type II) that the model
+proposed. Together they leave 0 of 20,513. This is a finite check, not a proof, and the conjecture stays open.
 
 ### Research, invention and comparison
 
@@ -941,7 +947,7 @@ predate this release (`test_cycle_composition` ×2 and `test_request_pipeline_be
 PostgreSQL 16 with pgvector 0.8. The installed wheel was checked in a clean environment.
 [1.16.0 build validation](https://github.com/insightitsGit/cpullm/blob/main/docs/releases/1.16.0-build-validation.md) · [Testing results](https://github.com/insightitsGit/cpullm/blob/main/docs/testing-results.md).
 
-The compound-intelligence work, which is not yet in a PyPI release, reports **1,696 passed, 62 skipped and no
+The compound-intelligence work, which is not yet in a PyPI release, reports **1,721 passed, 62 skipped, 3 xfailed and no
 failures** (the three long-standing failures were fixed; see the CHANGELOG). That run used
 the AI Doctor Engine installed, PostgreSQL 16 with pgvector 0.8 and the cached encoder.
 [Implementation Status](https://github.com/insightitsGit/cpullm/blob/main/docs/designs/hybrid-intelligence/CPU-LLM_Implementation_Status.md).

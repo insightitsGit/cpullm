@@ -1,0 +1,163 @@
+{
+ "problem": "Prove the Erdos-Straus conjecture: 4/n = 1/x + 1/y + 1/z has a solution for every n >= 2",
+ "status": "open_problem",
+ "open_problem": "erdos_straus",
+ "rounds": [
+  {
+   "round": 1,
+   "response": "ok",
+   "accepted": 2,
+   "rejected": 0,
+   "derived": 0,
+   "probed": 2
+  },
+  {
+   "round": 2,
+   "response": "ok",
+   "accepted": 4,
+   "rejected": 0,
+   "derived": 1,
+   "probed": 1
+  },
+  {
+   "round": 3,
+   "response": "ok",
+   "accepted": 2,
+   "rejected": 0,
+   "derived": 1,
+   "probed": 1
+  }
+ ],
+ "proposer": [
+  {
+   "round": 1,
+   "proposals": 2,
+   "note": "measure what the existing families leave",
+   "failures_seen": []
+  },
+  {
+   "round": 2,
+   "proposals": 4,
+   "note": "uncovered primes look evenly spread: 2456 primes in n in [1, 10000000] with n mod 840 in [1, 121, 169, 289, 361, 529], primes only lie outside the 65 classes; first [2521, 3361, 18481, 19441, 29569",
+   "failures_seen": []
+  },
+  {
+   "round": 3,
+   "proposals": 2,
+   "note": "2 hard primes left by the three-parameter form",
+   "failures_seen": [
+    "Show 4/(4*a*m*k - 4*a - m) = 1/(a*(m*k + 1)) + 1/(a*k*(4*a*m",
+    "Every prime is of the form 4*a*m*k - 4*a - m"
+   ]
+  }
+ ],
+ "proposals": [
+  {
+   "round": 1,
+   "statement": "probe erdos_straus on [1, 2000000] mod 840 in [1, 121, 169, 289, 361, 529]",
+   "role": "computation",
+   "status": "computed",
+   "checked_by": "math_node",
+   "reason": "erdos_straus: 4519/4519 hold for n in [1, 2000000] with n mod 840 in [1, 121, 169, 289, 361, 529], primes only (complete); hardest {'n': 118801, 'offset': 15, 'x': 29715, 'y': 59875704, 'z': 84724121160}",
+   "counterexample": null,
+   "rules": []
+  },
+  {
+   "round": 1,
+   "statement": "probe outside_classes on [1, 10000000] mod 840 in [1, 121, 169, 289, 361, 529] outside 65 classes",
+   "role": "computation",
+   "status": "computed",
+   "checked_by": "math_node",
+   "reason": "2456 primes in n in [1, 10000000] with n mod 840 in [1, 121, 169, 289, 361, 529], primes only lie outside the 65 classes; first [2521, 3361, 18481, 19441, 29569, 33289, 40009, 43969, 48889, 53089]; most common mod 101: [(52, 35), (92, 35), (21, 33), (59, 33), (35, 32)]; most common mod 103: [(70, 35), (20, 34), (87, 33), (14, 32), (13, 31)]; most common mod 107: [(20, 35), (31, 35), (51, 34), (52, 31), (1, 30)]; most common mod 109: [(42, 33), (53, 31), (82, 31), (41, 30), (3, 29)]; most common mod 113: [(107, 32), (21, 31), (97, 31), (8, 30), (54, 30)]; most common mod 127: [(56, 30), (95, 30), (28, 28), (46, 28), (24, 27)]; most common mod 131: [(103, 33), (11, 29), (68, 28), (76, 27), (110, 26)]; most common mod 137: [(31, 28), (40, 27), (53, 27), (58, 27), (132, 27)]; most common mod 139: [(90, 29), (82, 27), (116, 27), (135, 26), (86, 24)]; most common mod 149: [(130, 27), (109, 26), (128, 26), (71, 25), (58, 24)]; most common mod 151: [(32, 26), (61, 26), (57, 25), (133, 25), (11, 24)]; most common mod 157: [(95, 27), (5, 25), (107, 24), (52, 23), (53, 23)]; most common mod 163: [(147, 27), (101, 24), (6, 22), (105, 22), (112, 22)]; most common mod 167: [(16, 23), (83, 22), (131, 22), (4, 21), (98, 21)]; most common mod 173: [(52, 24), (166, 24), (56, 23), (103, 23), (62, 22)]; most common mod 179: [(159, 27), (72, 23), (41, 21), (33, 20), (54, 20)]; most common mod 181: [(54, 24), (158, 22), (171, 22), (10, 20), (92, 20)]; most common mod 191: [(185, 21), (30, 20), (64, 20), (7, 18), (18, 18)]; most common mod 193: [(141, 22), (155, 22), (95, 21), (136, 21), (103, 20)]; most common mod 197: [(52, 21), (163, 21), (17, 20), (20, 20), (86, 20)]",
+   "counterexample": null,
+   "rules": []
+  },
+  {
+   "round": 2,
+   "statement": "Show 4/(4*a*m*k - 4*a - m) = 1/(a*(m*k - 1)) + 1/(a*k*(4*a*m*k - 4*a - m)) + 1/(a*k*(m*k - 1)*(4*a*m*k - 4*a - m))",
+   "role": "lemma",
+   "status": "derived",
+   "checked_by": "derive",
+   "reason": null,
+   "counterexample": null,
+   "rules": []
+  },
+  {
+   "round": 2,
+   "statement": "Show 4/(4*a*m*k - 4*a - m) = 1/(a*(m*k + 1)) + 1/(a*k*(4*a*m*k - 4*a - m)) + 1/(a*k*(m*k + 1)*(4*a*m*k - 4*a - m))",
+   "role": "lemma",
+   "status": "refuted",
+   "checked_by": "math_node",
+   "reason": "Math node counterexample at a = 1, k = 1, m = 1: the two sides differ by -3.",
+   "counterexample": {
+    "point": {
+     "a": 1,
+     "k": 1,
+     "m": 1
+    },
+    "detail": "the two sides differ by -3"
+   },
+   "rules": []
+  },
+  {
+   "round": 2,
+   "statement": "Every prime is of the form 4*a*m*k - 4*a - m",
+   "role": "reformulation",
+   "status": "needs_clarification",
+   "checked_by": "derive",
+   "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Show <r> is a quadratic residue mod <m>\", or \"Explain <E>\".",
+   "counterexample": null,
+   "rules": []
+  },
+  {
+   "round": 2,
+   "statement": "probe outside_es_forms on [1, 10000000] mod 840 in [1, 121, 169, 289, 361, 529] forms ['emk']",
+   "role": "computation",
+   "status": "computed",
+   "checked_by": "math_node",
+   "reason": "2 of 20513 primes in n in [1, 10000000] with n mod 840 in [1, 121, 169, 289, 361, 529], primes only have no representation by ['emk'] within the search bound (represented: {'emk': 20511}); first [2521, 66529] (complete)",
+   "counterexample": null,
+   "rules": []
+  },
+  {
+   "round": 3,
+   "statement": "Show 4/((4*u*v*w - 1)*j - 4*v**2*w) = 1/(v*w*(u*j - v)) + 1/(u*v*w*((4*u*v*w - 1)*j - 4*v**2*w)) + 1/(u*w*(u*j - v)*((4*u*v*w - 1)*j - 4*v**2*w))",
+   "role": "lemma",
+   "status": "derived",
+   "checked_by": "derive",
+   "reason": null,
+   "counterexample": null,
+   "rules": []
+  },
+  {
+   "round": 3,
+   "statement": "probe outside_es_forms on [1, 10000000] mod 840 in [1, 121, 169, 289, 361, 529] forms ['emk', 'uvwj']",
+   "role": "computation",
+   "status": "computed",
+   "checked_by": "math_node",
+   "reason": "0 of 20513 primes in n in [1, 10000000] with n mod 840 in [1, 121, 169, 289, 361, 529], primes only have no representation by ['emk', 'uvwj'] within the search bound (represented: {'emk': 20511, 'uvwj': 2}); first [] (complete)",
+   "counterexample": null,
+   "rules": []
+  }
+ ],
+ "forms_derived": {
+  "emk": true,
+  "uvwj": true
+ },
+ "coverage": {
+  "forms": [
+   "emk",
+   "uvwj"
+  ],
+  "hard_primes": 20513,
+  "outside": 0,
+  "represented": {
+   "emk": 20511,
+   "uvwj": 2
+  },
+  "counts_only_derived_forms": true
+ },
+ "caught_by_math_node": 1,
+ "false_proposals_caught": 1,
+ "seconds": 192.9
+}
