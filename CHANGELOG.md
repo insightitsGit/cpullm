@@ -7,6 +7,15 @@ so the README can describe the current version only.
 
 Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md), from the quantum computing audit.
 
+- **Hypothesis wording from a live test on two open AI problems** (catastrophic forgetting, LLM hallucination):
+  - Two interventions that each *reduce* the same outcome are no longer called bottlenecks ("jointly constrain").
+    They become a low-ranked `jointly_reduce` reading: "A and B may both reduce C, and their gains may overlap
+    rather than add up", with a sub-additivity test. The bottleneck reading needs a source that says "limits".
+  - Subjects stop at reporting verbs ("Experiments show X reduces Y" gives X) and drop helper verbs ("X helps to
+    reduce Y"). Objects stop at wh-clauses.
+  - Anaphoric terms ("such hallucinations"), evaluative problem words ("serious problems", "major challenge") and
+    bare generic nouns ("models", "approach") cannot anchor a hypothesis. Discovery Synthesis now applies the same
+    term check (`weak_term_reason`) in its gate.
 - **Artefact filter.** Section headers, figure labels, author names, words merged by text extraction, meta nouns
   and bare comparator quantities no longer become hypothesis terms or candidate controls (`pre_thinker:artefact`).
 - **Composition gate.**

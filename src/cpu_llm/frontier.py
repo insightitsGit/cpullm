@@ -155,7 +155,7 @@ _PRONOUN = frozenset('it they this that these those which who we he she there on
 _NOT_ADVERB = frozenset('supply assembly family anomaly monopoly apply reply rely ally italy july'.split())
 _AUX = frozenset('do does did not can cannot will would may might could should must also'.split())
 _ADVERB = re.compile(r'^(?:\w{3,}ly|also|now|often|already|still|further|even|thus|therefore|hence|then|currently|'
-                     r'increasingly|ultimately|fundamentally|largely|mainly|primarily|generally|typically)$', re.I)
+                     r'increasingly|ultimately|fundamentally|largely|mainly|primarily|generally|typically|only|just|alone)$', re.I)
 _TRAILING_BAD = frozenset('of for to in on at by with from and or but as than into over under'.split())
 _STOPWORDS = None
 
@@ -263,10 +263,18 @@ _HEDGE = re.compile(r'\b(?:may|might|could|would|should|likely|possibly|potentia
                     r'appears?|seems?|can)\b', re.I)
 _CONDITIONAL = re.compile(r'\b(?:if|unless|whether)\b', re.I)
 _SUBJECT_CUT = re.compile(r'[,;:()\[\]"“”]|\b(?:that|which|who|while|whereas|because|although|though|as|since|'
-                          r'when|where|and|but|so|thus|hence|then|however)\b', re.I)
+                          r'when|where|and|but|so|thus|hence|then|however|how|why|whether|'
+                          # A reporting verb ends the clause that reports the finding: in "Experiments on X show
+                          # Token-Guard reduces Y" the subject is "Token-Guard", not the experiments.
+                          r'shows?|showed|shown|demonstrates?|demonstrated|finds?|found|reveals?|revealed|'
+                          r'indicates?|indicated|suggests?|suggested|confirms?|confirmed|verif(?:y|ies|ied)|'
+                          r'reports?|reported|observes?|observed|proves?|proved|proven)\b', re.I)
+# "X helps reduce Y", "X aims to lower Y": the auxiliary verb is not part of the subject.
+_HELPER_TAIL = re.compile(r'(?:\s+(?:helps?|helped|helping|serves?|served|aims?|aimed|tends?|tended|seeks?|sought|'
+                          r'tries|tried|attempts?|attempted|(?:is|are|was|were)\s+able|able)(?:\s+to)?)+\s*$', re.I)
 _OBJECT_CUT = re.compile(r'[,;:()\[\]"“”]|\b(?:and|but|which|that|who|while|whereas|because|as|by|through|via|'
                          r'due|when|where|if|unless|from|at|on|in|with|within|across|over|under|among|than|to|'
-                         r'into|during|until|so|thus|whose|since|after|before|beyond|without|rather)\b', re.I)
+                         r'into|during|until|so|thus|whose|since|after|before|beyond|without|rather|how|why|whether|what)\b', re.I)
 _LOGICAL = frozenset({'supports', 'undermines'})
 _CAUSAL = frozenset({'increases', 'decreases', 'constrains', 'causes'}) | _LOGICAL
 _STRUCTURAL = frozenset({'is_a', 'alias_of', 'has'})
@@ -309,7 +317,8 @@ def _noun_use(sentence, match):
     if not before:
         return True                              # a sentence-initial cue has no subject
     if before[-1].casefold() in _NOUN_BEFORE:
-        return True
+        # "helps to reduce", "aims to lower": an infinitive after a helper verb, not a noun.
+        return not (before[-1].casefold() == 'to' and _HELPER_TAIL.search(' ' + ' '.join(before)))
     following = sentence[match.end():].lstrip()
     return bool(after) and (after[0].casefold() in _NOUN_AFTER or bool(_CUE.match(following)))
 
@@ -358,7 +367,7 @@ def lexical_relations(sentence):
         if _noun_use(sentence, match):
             continue
         kind, reverse = _cue_kind(match)
-        before = _SUBJECT_CUT.split(sentence[:match.start()])[-1]
+        before = _HELPER_TAIL.sub('', _SUBJECT_CUT.split(sentence[:match.start()])[-1])
         after = _OBJECT_CUT.split(sentence[match.end():])[0]
         subject = _clean_term(_tokens(before), keep='tail')
         obj = _clean_term(_tokens(after), keep='head')
@@ -939,7 +948,11 @@ def abductive_check(candidate, similar=None):
             return dict(relation=relation, certainty=0.85 * shared, anchors=(first.subject, second.subject, first.object),
                         keys=(first.subject_key, second.subject_key, first.object_key), via=[],
                         same_quantity=shared < 1.0), None
-        if {first.kind, second.kind} <= {'constrains', 'decreases'}:
+        if first.kind == second.kind == 'decreases':
+            # Two interventions that each reduce the same outcome are not bottlenecks of it. The testable
+            # question is whether their gains add up or overlap; it ranks below mechanistic readings.
+            relation, certainty = 'jointly_reduce', 0.6
+        elif {first.kind, second.kind} <= {'constrains', 'decreases'}:
             relation, certainty = 'co_constrain', 0.9
         elif signs == {1, -1}:
             relation, certainty = 'offset', 0.85
@@ -1054,6 +1067,13 @@ _VAGUE = frozenset("""associated somewhat such way case thing part lot year mont
     number amount level kind type aspect set use order fact example instance respect term half rest end top method
     approach technique work paper study edition ingredient enhancement condition impact similar increase behavior
     behaviour match combination discrepancy occurrence observation finding phenomenon situation""".split())
+# "problem", "challenge" name something only with a content modifier ("combination problem"); with no modifier or
+# only an evaluative one ("serious problems", "a major challenge") they name nothing measurable.
+_PROBLEM_HEAD = frozenset('problem challenge difficulty concern issue question'.split())
+_EVALUATIVE = frozenset('''serious major minor big great significant important key critical main common open
+    fundamental various many several numerous well-known known widespread persistent severe notable'''.split())
+# A single generic noun ("models", "approach") names no particular quantity or intervention.
+_BARE_GENERIC = frozenset('model method approach system framework technique work paper study task result'.split())
 _BARE_ADJECTIVE = frozenset('''regulatory associated facilitated similar various different important significant
     relevant available possible effective efficient large small high low new recent current technical economic
     environmental computational sufficient necessary critical key global local general specific overall'''.split())
@@ -1117,8 +1137,8 @@ def _malformed(term):
     if not tokens or len(tokens) > _MAX_TERM_WORDS or len(term) > 80:
         return True
     lowered = [t.casefold() for t in tokens]
-    if lowered[-1] in _TRAILING_BAD | _DET or lowered[0] in _TRAILING_BAD or lowered[-1] == 'such':
-        return True
+    if lowered[-1] in _TRAILING_BAD | _DET or lowered[0] in _TRAILING_BAD or 'such' in lowered:
+        return True                                   # "such hallucinations" points back to another sentence
     if all(t in _PRONOUN for t in lowered) or lowered[0] in _PRONOUN:
         return True
     if lowered[0] in _QUANTIFIER_START and len(lowered) > 1 and lowered[1] in {'of', 'these', 'those', 'the'}:
@@ -1137,7 +1157,21 @@ def _malformed(term):
     content = _content(tokens)
     if not content or all(word in _VAGUE for word in content):
         return True
+    if len(content) == 1 and content[0] in _BARE_GENERIC:
+        return True
+    if content[-1] in _PROBLEM_HEAD and all(w in _EVALUATIVE | _BARE_ADJECTIVE for w in content[:-1]):
+        return True
     return term_head(term_key(term)) in _VAGUE
+
+
+def weak_term_reason(term):
+    """Why ``term`` cannot anchor a hypothesis (artefact, malformed, vague or not a noun phrase), or None."""
+    reason = artefact_reason(term)
+    if reason:
+        return reason
+    if not usable_term(term):
+        return 'not_a_noun_phrase'
+    return 'malformed' if _malformed(term) else None
 
 
 def _contains(left, right):
@@ -1232,6 +1266,8 @@ def hypothesis_text(candidate, reading):
     a, b, hub = reading['anchors']
     if reading['relation'] == 'co_constrain':
         return (f'{a} and {b} may jointly constrain {hub}, so relieving one may shift the bottleneck to the other.')
+    if reading['relation'] == 'jointly_reduce':
+        return f'{a} and {b} may both reduce {hub}, and their gains may overlap rather than add up.'
     if reading['relation'] == 'offset':
         up, down = (a, b) if _sign(edges[0].kind) == 1 else (b, a)
         return f'Gains in {hub} from {up} may be offset by {down}.'
@@ -1270,6 +1306,9 @@ def falsification(candidate, reading):
     if reading['relation'] == 'co_constrain':
         return (f'Relieve {a} alone while measuring {hub}. The hypothesis fails if {hub} keeps improving without '
                 f'{b} becoming the binding limit, or if relieving {b} alone has no effect.')
+    if reading['relation'] == 'jointly_reduce':
+        return (f'Measure {hub} under {a} alone, {b} alone and both together. The hypothesis fails if the combined '
+                'reduction equals the sum of the separate reductions.')
     if reading['relation'] == 'offset':
         return (f'Measure {hub} where both {a} and {b} vary independently. The hypothesis fails if the effect of '
                 'one does not shrink when the other is present.')

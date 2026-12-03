@@ -262,6 +262,10 @@ def gate(candidate: Candidate, *, index: RelationIndex, verifier: ClaimVerifier,
     reasons = []
     if not candidate.object or not all(candidate.subjects) or not candidate.text:
         return "rejected", ["malformed"]
+    from cpu_llm.frontier import weak_term_reason
+    weak = next(((t, weak_term_reason(t)) for t in (*candidate.subjects, candidate.object) if weak_term_reason(t)), None)
+    if weak and candidate.operator != "seed":
+        return "rejected", [f"weak term {weak[0]!r} ({weak[1]})"]
     if any(same_term(s, candidate.object) for s in candidate.subjects) and candidate.pattern != "design":
         return "rejected", ["circular"]
     if candidate.semantic_key in seen:
