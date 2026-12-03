@@ -7,6 +7,13 @@ so the README can describe the current version only.
 
 Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md), from the quantum computing audit.
 
+- **Convergent pairs folded.** With n sources that each drive X, Frontier produced n(n-1)/2 entries "A and B may
+  jointly drive X" (28 of 50 entries on the forgetting corpus). Each relation and hub now keeps its best two such
+  entries; the others are listed under the first one's `similar_pairs`, and `folded_pairs` counts them. Nothing is
+  dropped from the receipt.
+- **Named methods anchor.** "Replay method" and "adapter-based tuning methods" name a mechanism and are now usable
+  terms; "better methods", "proposed method" and a bare "method" are still rejected. "8B" in a model name is no
+  longer read as a footnote marker.
 - **Ingest about 2x faster on a large knowledge base.** Chunks are encoded in length order (a batch is padded to
   its longest text; the same 32-chunk batch took 3.7 s or 10.3 s depending on the mix), and the word adjacency
   used to sign each chunk is built once per document instead of once per chunk. On the 5,684-chunk hallucination

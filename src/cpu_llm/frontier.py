@@ -1143,6 +1143,10 @@ _BARE_GENERIC = frozenset('''model method approach system framework technique wo
 _BARE_ADJECTIVE = frozenset('''regulatory associated facilitated similar various different important significant
     relevant available possible effective efficient large small high low new recent current technical economic
     environmental computational sufficient necessary critical key global local general specific overall'''.split())
+# Generic heads that name a specific thing once a content modifier says which one.
+_NAMED_HEAD = frozenset('method approach technique'.split())
+_DEICTIC = frozenset('''aforementioned proposed existing previous prior above following such same other our their
+    standard conventional traditional typical'''.split())
 _ED_NOUN = frozenset('speed need seed feed bed shed embed'.split())
 _CONJUNCTION_START = frozenset('because since although though while whereas unless whether'.split())
 _QUANTIFIER_START = frozenset('none no all some each one any most few several'.split())
@@ -1217,8 +1221,8 @@ def _malformed(term):
         return True                                   # a count or a time span, not a quantity
     if any(len(t) == 1 and t not in {'a', 'k', 'x'} for t in lowered[1:]):
         return True                                   # text extraction broke a word ("speci c")
-    if any(re.match(r'^\d+[a-z]', t) for t in lowered):
-        return True                                   # a footnote marker glued to a word
+    if any(re.match(r'^\d+[a-z]{3,}', t) for t in lowered):
+        return True                                   # a footnote marker glued to a word ("1department"; not "8b")
     if len(lowered) == 1 and (lowered[0] in _COMPARATIVE | _BARE_ADJECTIVE
                               or lowered[0].endswith('ed') and lowered[0] not in _ED_NOUN):
         return True                                   # a bare adjective or participle names no quantity
@@ -1237,7 +1241,14 @@ def _malformed(term):
         return True                                   # "model from an arbitrary dataset": the head names nothing
     if content[-1] in _PROBLEM_HEAD and all(w in _EVALUATIVE | _BARE_ADJECTIVE for w in content[:-1]):
         return True
-    return term_head(term_key(term)) in _VAGUE
+    head = term_head(term_key(term))
+    if head in _NAMED_HEAD:
+        # "Replay method", "adapter-based tuning methods": a method named by its mechanism is a real term;
+        # "better methods", "aforementioned works" are not.
+        before_head = content[:content.index(head)] if head in content else content[:-1]
+        return not any(w not in _VAGUE | _EVALUATIVE | _BARE_ADJECTIVE | _BARE_GENERIC | _DEICTIC
+                       for w in before_head)
+    return head in _VAGUE
 
 
 def weak_term_reason(term):
@@ -1607,6 +1618,7 @@ def run_frontier(topic, rows, *, limits=None, clock=time.monotonic, encode=None,
             supporting_paths=len(entry['paths']), rule_verdict=reading.get('rule_verdict'),
             hub=reading.get('hub') or reading['keys'][-1]))
     hypotheses.sort(key=rank_key)
+    hypotheses, receipt['folded_pairs'] = _fold_pairs(hypotheses)
     # Diversity: up to HUB_CAP entries per bridge or hub term first, then the rest in rank order, so one
     # well-connected term cannot fill the list while alternatives exist. Nothing is dropped for lack of them.
     limit = min(limits.max_results, HARD_CAP)
@@ -1633,6 +1645,35 @@ def run_frontier(topic, rows, *, limits=None, clock=time.monotonic, encode=None,
                    relation_edges=len(graph.edges), scoped_edges=len(edges), budget_used=_used(budget),
                    incomplete=incomplete, stop_reason=stop_reason, shortage=shortage)
     return receipt
+
+
+_PAIR_RELATIONS = frozenset({'jointly_drive', 'jointly_reduce', 'jointly_support', 'jointly_undermine'})
+PAIR_KEEP = 2    # convergent pairs kept per (relation, hub); the others are listed under the first kept one
+
+
+def _fold_pairs(hypotheses):
+    """Fold "A and B may jointly drive X" for every pair of X's causes into the best PAIR_KEEP entries.
+
+    With n sources that all drive X there are n(n-1)/2 such pairs, and they carry one idea: X has several drivers
+    whose effects may compound. The folded entries stay in the receipt under ``similar_pairs`` of the first kept
+    entry (id, anchors, text), so nothing is lost. Returns (hypotheses, folded count).
+    """
+    kept, folded, first = [], 0, {}
+    counts = Counter()
+    for item in hypotheses:
+        if item['relation'] not in _PAIR_RELATIONS:
+            kept.append(item)
+            continue
+        group = (item['relation'], item['hub'])
+        counts[group] += 1
+        if counts[group] <= PAIR_KEEP:
+            kept.append(item)
+            first.setdefault(group, item)
+        else:
+            first[group].setdefault('similar_pairs', []).append(
+                dict(id=item['id'], anchors=item['anchors'], text=item['text']))
+            folded += 1
+    return kept, folded
 
 
 def _diversify(items):

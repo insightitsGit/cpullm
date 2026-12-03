@@ -665,3 +665,18 @@ def test_full_text_live_run_errors_are_rejected():
         assert weak_term_reason(fragment), fragment
     for term in ('retrieval latency for long documents', 'cause of hallucination', 'reward model hallucinations'):
         assert weak_term_reason(term) is None, term
+
+
+def test_named_methods_anchor_and_convergent_pairs_fold():
+    from cpu_llm.frontier import _fold_pairs, weak_term_reason
+    for term in ('Replay method', 'Adapter based tuning methods', 'LLaMA3 8B Instruct model',
+                 'regularization-based approach'):
+        assert weak_term_reason(term) is None, term
+    for term in ('better methods', 'proposed method', 'method', 'aforementioned works', '1Department of CS'):
+        assert weak_term_reason(term), term
+    pairs = [dict(id=f'p{i}', relation='jointly_drive', hub='x', anchors=[f'a{i}', f'b{i}', 'x'], text=f't{i}')
+             for i in range(5)]
+    other = dict(id='o', relation='offset', hub='x', anchors=['c', 'd', 'x'], text='o')
+    kept, folded = _fold_pairs(pairs[:3] + [other] + pairs[3:])
+    assert [h['id'] for h in kept] == ['p0', 'p1', 'o'] and folded == 3
+    assert [p['id'] for p in kept[0]['similar_pairs']] == ['p2', 'p3', 'p4']
