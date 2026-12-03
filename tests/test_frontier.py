@@ -582,3 +582,27 @@ def test_anaphoric_terms_and_wh_clauses_do_not_become_anchors():
                                    '(LLMs) utilize external and parametric knowledge.'))
     assert all('how' not in term.split() for edge in edges for term in (edge[0], edge[2]))
     assert weak_term_reason('Detecting such hallucinations') == 'malformed'
+
+
+def test_full_text_artefacts_and_direction_words_are_handled():
+    from cpu_llm.frontier import lexical_relations, related, term_key, usable_term
+    assert related(term_key('catastrophic forgetting'), term_key('Reducing catastrophic forgetting')) is None
+    assert related(term_key('catastrophic forgetting'), term_key('severe catastrophic forgetting')) == 0.8
+    edge = next(iter(lexical_relations('Careful ﬁne-tuning reduces catastrophic forgetting.')))
+    assert edge[0] == 'Careful fine-tuning'
+    assert next(iter(lexical_relations('Abstract Incremental learning with pseudo-data reduces forgetting.')))[0] \
+        == 'Incremental learning with pseudo-data'
+    assert not usable_term('improves MbPA')
+    edge = next(iter(lexical_relations('Replay reduces catastrophic forgetting Require more memory.')))
+    assert edge[2] == 'catastrophic forgetting'
+
+
+def test_action_terms_and_generic_heads_do_not_bridge():
+    from cpu_llm.frontier import lexical_relations, related, term_key, weak_term_reason
+    cf = term_key('catastrophic forgetting')
+    for other in ('old model to counteract catastrophic forgetting', 'Replay method can reduce forgetting',
+                  'balance between preventing forgetting'):
+        assert related(cf, term_key(other)) is None, other
+    assert related(term_key('life-long learning'), term_key('selective learning')) is None
+    assert weak_term_reason('suboptimal performance') and weak_term_reason('fine-tuning performance') is None
+    assert next(iter(lexical_relations('Naïve fine-tuning increases forgetting.')))[0] == 'Naive fine-tuning'

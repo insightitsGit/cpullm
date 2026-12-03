@@ -16,6 +16,10 @@ Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md),
   - Anaphoric terms ("such hallucinations"), evaluative problem words ("serious problems", "major challenge") and
     bare generic nouns ("models", "approach") cannot anchor a hypothesis. Discovery Synthesis now applies the same
     term check (`weak_term_reason`) in its gate.
+  - Full-text papers: a term that acts on a quantity ("reducing forgetting", "a model to counteract forgetting") no
+    longer bridges to that quantity, which had flipped chain signs. Generic heads ("learning", "performance") need
+    a shared modifier to bridge. PDF ligatures and accents are normalised ("ﬁne-tuning", "naïve"), leading section
+    labels ("Abstract") are dropped, and an object stops at a capitalised verb where PDF lines ran together.
 - **Artefact filter.** Section headers, figure labels, author names, words merged by text extraction, meta nouns
   and bare comparator quantities no longer become hypothesis terms or candidate controls (`pre_thinker:artefact`).
 - **Composition gate.**

@@ -30,6 +30,7 @@ import json
 import math
 import re
 import time
+import unicodedata
 
 from cpu_llm.cycle_exploration import Budget, StopSearch
 from cpu_llm.invention import NOTE
@@ -169,6 +170,9 @@ def _stop():
 
 
 def _tokens(text):
+    # NFKC turns typographic ligatures from PDF text ("ﬁne-tuning") back into letters.
+    # NFKD then dropping combining marks keeps accented words whole ("naïve" -> "naive").
+    text = ''.join(c for c in unicodedata.normalize('NFKD', text) if not unicodedata.combining(c))
     return re.findall(r"[A-Za-z0-9][A-Za-z0-9'’-]*", text)
 
 
@@ -201,12 +205,16 @@ _QUANTITY = re.compile(r'^(?:(?:vast|large|huge|massive|growing|increasing|signi
                        r'(?:amounts?|quantities|quantity|levels?|volumes?|numbers?)\s+of\s+', re.I)
 
 
+_SECTION_LABEL = frozenset('Abstract Introduction Conclusion Conclusions Summary Background Discussion'.split())
+
+
 def _clean_term(tokens, *, keep='tail'):
     tokens = [t for t in tokens if t]
     def adverb(token):
         return bool(_ADVERB.match(token)) and token.casefold() not in _NOT_ADVERB
 
-    while tokens and (tokens[0].casefold() in _DET or adverb(tokens[0])):
+    while tokens and (tokens[0].casefold() in _DET or adverb(tokens[0])
+                      or tokens[0] in _SECTION_LABEL and len(tokens) > 1 and tokens[1][:1].isupper()):
         tokens = tokens[1:]
     quantity = _QUANTITY.match(' '.join(tokens))
     if quantity:
@@ -299,6 +307,8 @@ def usable_term(term):
     tokens = [t.casefold() for t in _tokens(term)]
     if not tokens or tokens[0] in _BAD_START or tokens[0] in _PRONOUN or tokens[0] in _WH_START:
         return False
+    if len(tokens) > 1 and tokens[0].endswith('s') and not tokens[0].endswith('ss') and _CUE.fullmatch(tokens[0]):
+        return False                                  # "improves MbPA": a verb phrase, not a noun phrase
     if tokens[0] in {'no', 'none', 'neither', 'any', 'every', 'each'}:
         return False                                  # a quantifier phrase, not a named quantity
     if term.lstrip().startswith(('#', '>', '*')):
@@ -320,7 +330,11 @@ def _noun_use(sentence, match):
         # "helps to reduce", "aims to lower": an infinitive after a helper verb, not a noun.
         return not (before[-1].casefold() == 'to' and _HELPER_TAIL.search(' ' + ' '.join(before)))
     following = sentence[match.end():].lstrip()
-    return bool(after) and (after[0].casefold() in _NOUN_AFTER or bool(_CUE.match(following)))
+    # "power demand increases": a cue followed by an inflected cue verb is a noun. A base form after it is the
+    # object ("increase gate errors").
+    nxt = _CUE.match(following)
+    return bool(after) and (after[0].casefold() in _NOUN_AFTER
+                            or bool(nxt) and nxt.group(0).split()[0].casefold().endswith(('s', 'ed')))
 
 
 def _cue_kind(match):
@@ -370,7 +384,10 @@ def lexical_relations(sentence):
         before = _HELPER_TAIL.sub('', _SUBJECT_CUT.split(sentence[:match.start()])[-1])
         after = _OBJECT_CUT.split(sentence[match.end():])[0]
         subject = _clean_term(_tokens(before), keep='tail')
-        obj = _clean_term(_tokens(after), keep='head')
+        after_tokens = _tokens(after)
+        cut = next((i for i, t in enumerate(after_tokens) if i and t[:1].isupper() and t[1:].islower() and _CUE.fullmatch(t)), None)
+        # ("catastrophic forgetting Require more memory": PDF text ran two lines together at a capitalized verb)
+        obj = _clean_term(after_tokens[:cut], keep='head')
         if not subject or not obj or not usable_term(subject) or not usable_term(obj):
             continue
         negative = bool(_NEGATION.search(sentence[max(0, match.start() - 40):match.start()])
@@ -771,7 +788,7 @@ class Candidate:
     edges: tuple
 
 
-_GENERIC_HEAD = frozenset('model ai system method approach result work paper task application technique way '
+_GENERIC_HEAD = frozenset('model ai system method approach result work paper task application technique way learning '
                           'problem number amount use process framework study analysis one time year factor '
                           'performance case value'.split())
 
@@ -787,6 +804,13 @@ def term_head(key):
     return content[-1] if content else (words[-1] if words else '')
 
 
+# A term that names an action on a quantity ("reducing forgetting", "model to counteract forgetting") is the
+# opposite or a different quantity, never the quantity itself.
+_DIRECTION_PREFIX = re.compile(r'(?:^|\s)(?:reduc|mitigat|prevent|alleviat|avoid|overcom|address|increas|improv|'
+                               r'lower|minimi|combat|tackl|decreas|lessen|limit|suppress|eliminat|counteract|'
+                               r'counter|fight|curb|lack of|absence of)\w*\b')
+
+
 def related(left, right):
     """1.0 for the same term, 0.8 for terms that share a head noun, otherwise None.
 
@@ -794,6 +818,8 @@ def related(left, right):
     """
     if left == right:
         return 1.0
+    if bool(_DIRECTION_PREFIX.search(left)) != bool(_DIRECTION_PREFIX.search(right)):
+        return None        # "reducing catastrophic forgetting" is the opposite quantity, not the same one
     head = term_head(left)
     if not head or head != term_head(right):
         return None
@@ -1069,9 +1095,10 @@ _VAGUE = frozenset("""associated somewhat such way case thing part lot year mont
     behaviour match combination discrepancy occurrence observation finding phenomenon situation""".split())
 # "problem", "challenge" name something only with a content modifier ("combination problem"); with no modifier or
 # only an evaluative one ("serious problems", "a major challenge") they name nothing measurable.
-_PROBLEM_HEAD = frozenset('problem challenge difficulty concern issue question'.split())
+_PROBLEM_HEAD = frozenset('problem challenge difficulty concern issue question performance'.split())
 _EVALUATIVE = frozenset('''serious major minor big great significant important key critical main common open
-    fundamental various many several numerous well-known known widespread persistent severe notable'''.split())
+    fundamental various many several numerous well-known known widespread persistent severe notable suboptimal
+    better worse poor good strong weak optimal improved degraded overall'''.split())
 # A single generic noun ("models", "approach") names no particular quantity or intervention.
 _BARE_GENERIC = frozenset('model method approach system framework technique work paper study task result'.split())
 _BARE_ADJECTIVE = frozenset('''regulatory associated facilitated similar various different important significant
