@@ -608,6 +608,11 @@ two-variable parity and the modulus-24 lemmas were not derived. In the combined 
 primes below 10^7), and Derive derived two known parametric identities (Type I and Type II) that the model
 proposed. Together they leave 0 of 20,513. This is a finite check, not a proof, and the conjecture stays open.
 
+**Collatz** in the same loop. The Math node computed which classes mod 2^20 descend: all but 27,328, matching OEIS
+A076227. Derive derived the full step chains for n = 4k + 1, 16k + 3 and 32k + 11, which reach 3k + 1, 9k + 2 and
+27k + 10. One false parity step was caught at k = 1. This is the "almost all n" stopping-time argument, not the
+conjecture, which stays `open_problem`. [Run report](docs/research/derive-node/COLLATZ-RUN.md).
+
 ### Research, invention and comparison
 
 "Research X", "Investigate X" and "Propose a testable hypothesis about X" run three methods in parallel on one
@@ -947,7 +952,7 @@ predate this release (`test_cycle_composition` ×2 and `test_request_pipeline_be
 PostgreSQL 16 with pgvector 0.8. The installed wheel was checked in a clean environment.
 [1.16.0 build validation](docs/releases/1.16.0-build-validation.md) · [Testing results](docs/testing-results.md).
 
-The compound-intelligence work, which is not yet in a PyPI release, reports **1,721 passed, 62 skipped, 3 xfailed and no
+The compound-intelligence work, which is not yet in a PyPI release, reports **1,722 passed, 62 skipped, 3 xfailed and no
 failures** (the three long-standing failures were fixed; see the CHANGELOG). That run used
 the AI Doctor Engine installed, PostgreSQL 16 with pgvector 0.8 and the cached encoder.
 [Implementation Status](docs/designs/hybrid-intelligence/CPU-LLM_Implementation_Status.md).

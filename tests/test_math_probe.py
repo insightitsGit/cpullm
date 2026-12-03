@@ -66,5 +66,19 @@ def test_the_integer_screen():
     assert screen('Show (a + b)**2 = a**2 + b**2')['point'] == {'a': 1, 'b': 1}
     assert screen('Show 4/(4*k + 3) = 1/(k + 1) + 1/((k + 1)*(4*k + 3))')['status'] == 'passed'
     assert screen('Show (2*k + 1)**2 - 1 is divisible by 8')['status'] == 'passed'
+    assert screen('Show (3*(16*k + 3) + 1)/2 is odd')['status'] == 'passed'
+    assert screen('Show (3*(16*k + 7) + 1)/2 is even')['reason'] == '35 is not divisible by 2'
+    assert screen('Show 2*k + 2 is odd') == dict(status='refuted', point={'k': 1}, value='4', reason='4 is even',
+                                                 tested=1)
     assert screen('Show sin(x)**2 + cos(x)**2 = 1')['status'] == 'not_screened'
     assert screen('Every prime is odd')['status'] == 'not_screened'
+
+
+def test_collatz_descent_matches_the_known_counts():
+    # OEIS A076227: classes mod 2**k that the parity steps do not bring below n.
+    for power, remaining in ((4, 3), (10, 64), (16, 2114)):
+        result = probe(dict(name='collatz_descent', power=power, show=[3, 7]))
+        assert result['status'] == 'computed' and result['remaining'] == remaining
+    three = next(s for s in result['shown'] if s['residue'] == 3)
+    assert three['form'] == '(3**2*n + 5)/2**4' and three['above'] == 0
+    assert probe(dict(name='collatz_descent', power=21))['status'] == 'rejected'

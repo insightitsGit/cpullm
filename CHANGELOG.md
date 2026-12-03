@@ -25,6 +25,9 @@ Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md),
   - Every grammar statement is first screened by the Math node at small positive integers; a statement that
     fails is refuted with the point and never reaches Derive (`caught_by_math_node`).
   - Up to three rounds; `proposal_seconds` lets a research run give Derive more time per proposal.
+  - `collatz_descent` probe: the residue classes mod 2**k whose shared parity steps bring n below itself (counts
+    match OEIS A076227). Collatz run: Derive derived the step chains for 4k + 1, 16k + 3 and 32k + 11; the
+    conjecture stays open. Fixed: the integer screen read "is odd" as "is divisible by 2".
 - **Bug fixes.** A Derive-only request no longer also calls the generic hybrid producer
   (`hybrid.status = "handled_by_node"`); "Explain 3*4 = 12" and other operator-only Explain requests route to
   Derive.

@@ -117,7 +117,9 @@ def _clean(item: Any) -> dict | None:
             return None
         relation = item.get('relation') if isinstance(item.get('relation'), str) else ''
         text = f"probe {spec['name']} on [{spec['start']}, {spec['stop']}]"
-        if spec['modulus']:
+        if spec.get('power'):
+            text = f"probe {spec['name']} mod 2**{spec['power']}"
+        elif spec['modulus'] and spec['residues']:
             text += f" mod {spec['modulus']} in {spec['residues'][:12]}"
         if spec.get('forms'):
             text += f" forms {spec['forms']}"

@@ -136,8 +136,60 @@ def _form_uvwj(n: int, deadline: float):
     return False
 
 
+MAX_POWER = 20
+
+
+def _collatz_descent(cleaned: dict, deadline: float) -> dict:
+    """For each class n = r (mod 2**power), the parity steps that every n in the class shares.
+
+    While fewer than ``power`` halvings have been taken, the parity of the current value is the same for every n in
+    the class, so after j halvings and a odd steps every n in it has T(n) = (3**a * n + c) / 2**j. When
+    3**a < 2**j, T(n) < n for every n > c / (2**j - 3**a) in the class: the class descends.
+    """
+    power = cleaned['power']
+    modulus = 2 ** power
+    show = set(cleaned.get('show') or [])
+    remaining, shown, threshold = [], [], 0
+    descending = depth_total = 0
+    for r in range(modulus):
+        if r % 4096 == 0 and time.monotonic() > deadline:
+            return dict(status='computed_partial', stop_reason='deadline', classes_done=r)
+        a = c = j = 0
+        steps = []
+        found = None
+        while j < power:
+            value = (3 ** a * r + c) >> j            # exact: 2**j divides 3**a * r + c
+            if value % 2:
+                c, a = 3 * c + 2 ** j, a + 1
+                steps.append('odd')
+            else:
+                j += 1
+                steps.append('even')
+                if 3 ** a < 2 ** j:
+                    found = (a, c, j)
+                    break
+        if found:
+            descending += 1
+            a, c, j = found
+            n0 = c // (2 ** j - 3 ** a)
+            threshold = max(threshold, n0)
+            depth_total += len(steps)
+            if r in show:
+                shown.append(dict(residue=r, modulus=modulus, odd_steps=a, halvings=j, c=c, above=n0,
+                                  steps=steps, form=f'(3**{a}*n + {c})/2**{j}'))
+        else:
+            remaining.append(r)
+            if r in show:
+                shown.append(dict(residue=r, modulus=modulus, descends=False, steps=steps))
+    return dict(status='computed', stop_reason='complete', power=power, classes=modulus, descending=descending,
+                remaining=len(remaining), remaining_fraction=len(remaining) / modulus,
+                remaining_sample=remaining[:20], largest_threshold=threshold, shown=shown)
+
+
 PROBES = {
     'prime': 'n is prime',
+    'collatz_descent': 'for each class n = r (mod 2**power), power <= 20, whether the shared parity steps bring '
+                       'every n above a threshold below itself; show: residues whose steps to return',
     'collatz': 'the Collatz trajectory of n reaches 1 (within 100000 steps)',
     'goldbach': 'the even number n >= 4 is a sum of two primes',
     'erdos_straus': '4/n = 1/x + 1/y + 1/z has a solution in positive integers',
@@ -163,6 +215,14 @@ def clean_spec(spec: Any) -> dict | str:
     """A clamped probe spec, or the reason it was rejected."""
     if not isinstance(spec, dict) or spec.get('name') not in PROBES:
         return f'unknown probe; use one of {sorted(PROBES)}'
+    if spec['name'] == 'collatz_descent':
+        power = _int(spec.get('power'))
+        if power is None or not 1 <= power <= MAX_POWER:
+            return f'collatz_descent needs 1 <= power <= {MAX_POWER}'
+        show = [_int(r) for r in spec.get('show') or []]
+        return dict(name='collatz_descent', power=power, start=0, stop=2 ** power - 1, modulus=2 ** power,
+                    residues=None, primes_only=False,
+                    show=sorted({r % 2 ** power for r in show if r is not None})[:20])
     low, high = _int(spec.get('from'), 1), _int(spec.get('to'))
     if high is None or low is None or low < 0 or high < low:
         return 'a probe needs integer bounds 0 <= from <= to'
@@ -219,6 +279,13 @@ def probe(spec: Any, *, seconds: float = DEFAULT_SECONDS) -> dict[str, Any]:
         return dict(schema=SCHEMA, status='rejected', reason=cleaned)
     deadline = started + max(0.1, min(seconds, 60.0))
     name = cleaned['name']
+    if name == 'collatz_descent':
+        result = dict(schema=SCHEMA, probe=name, property=PROBES[name], start=0, stop=cleaned['stop'],
+                      modulus=cleaned['modulus'], residues=None, primes_only=False, checked=0, holds=None,
+                      counterexamples=[], unsettled=[])
+        result.update(_collatz_descent(cleaned, deadline))
+        result.update(complete=result['stop_reason'] == 'complete', seconds=round(time.monotonic() - started, 3))
+        return result
     checked = holds = 0
     counterexamples: list[dict] = []
     unsettled: list[dict] = []
@@ -321,6 +388,17 @@ def probe(spec: Any, *, seconds: float = DEFAULT_SECONDS) -> dict[str, Any]:
 def format_probe(result: dict) -> str:
     if result.get('status') == 'rejected':
         return f"probe rejected: {result['reason']}"
+    if result['probe'] == 'collatz_descent':
+        if result['status'] != 'computed':
+            return f"collatz_descent mod 2**{result['modulus'].bit_length() - 1}: stopped at the deadline"
+        text = (f"collatz_descent mod 2**{result['power']}: {result['descending']} of {result['classes']} classes "
+                f"descend; {result['remaining']} remain ({result['remaining_fraction']:.4%}), first "
+                f"{result['remaining_sample'][:10]}; every n above {result['largest_threshold']} in a descending "
+                f"class drops below itself")
+        for item in result['shown']:
+            text += (f"; r = {item['residue']}: " + (f"T(n) = {item['form']} for n > {item['above']}"
+                                                      if 'form' in item else 'does not descend'))
+        return text
     where = f"n in [{result['start']}, {result['stop']}]"
     if result.get('modulus'):
         where += f" with n mod {result['modulus']} in {result['residues'][:12]}"
@@ -383,7 +461,11 @@ def screen(statement: str, *, seconds: float = 2.0) -> dict[str, Any]:
         else:
             if not value.is_Integer:
                 return dict(status='refuted', point=names, value=str(value), reason='not an integer', tested=tested)
-            if int(value) % parsed['modulus']:
+            if parsed.get('parity') == 'odd':
+                if int(value) % 2 == 0:
+                    return dict(status='refuted', point=names, value=str(value), reason=f'{value} is even',
+                                tested=tested)
+            elif int(value) % parsed['modulus']:
                 return dict(status='refuted', point=names, value=str(value),
                             reason=f"{value} is not divisible by {parsed['modulus']}", tested=tested)
     return dict(status='passed', tested=tested)
