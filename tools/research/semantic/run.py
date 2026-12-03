@@ -11,20 +11,26 @@ import json, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'src'))
 
-PROBLEMS = {'collatz': 'Prove the Collatz conjecture', 'goldbach': 'Prove the Goldbach conjecture'}
+PROBLEMS = {'collatz': 'Prove the Collatz conjecture', 'goldbach': 'Prove the Goldbach conjecture',
+            'riemann': 'Prove the Riemann hypothesis'}
 
 
 def main():
     from cpu_llm.math_probe import probe
-    from cpu_llm.semantic_reframe import collatz_drift, combined_table, goldbach_counts, induce, reframe
+    from cpu_llm.semantic_reframe import (collatz_drift, combined_table, goldbach_counts, induce, prime_count_error,
+                                          reframe, zero_spacings)
     table = combined_table(*sys.argv[2:])
     started = time.time()
     drift = collatz_drift()
     counts = goldbach_counts()
     tail = counts['rows'][len(counts['rows']) // 2:]
+    windows = [(10.0, 3_000.0), (10_000.0, 13_000.0), (100_000.0, 102_000.0), (1_000_000.0, 1_001_000.0)]
+    spacing = [zero_spacings(lo, hi) for lo, hi in windows]
+    error = prime_count_error()
     observations = {
         'collatz': {drift['observation']: dict(collatz_drift=drift['value'])},
         'goldbach': {counts['observation']: dict(goldbach_ratio=round(sum(r['ratio'] for r in tail) / len(tail), 4))},
+        'riemann': {spacing[-1]['observation']: dict(zeta_spacing_variance=spacing[-1]['value'])},
     }
     remaining = [probe(dict(name='collatz_descent', power=k), seconds=30)['remaining'] for k in range(2, 21)]
     induction = {
@@ -38,12 +44,15 @@ def main():
                          fits=induce([r['n'] for r in counts['rows']],
                                      [r['count'] / r['singular_factor'] for r in counts['rows']],
                                      laws=('power', 'n_over_log2'))),
+        'riemann': dict(series='max |pi(y) - li(y)| for y <= x, at 40 points up to x = 10^7',
+                        x=error['x'], y=error['y'],
+                        fits=induce(error['x'], error['y'], laws=('power', 'sqrt_log', 'sqrt_over_log'))),
     }
     out = {}
     for name, problem in PROBLEMS.items():
         receipt = reframe(problem, table=table, observations=observations[name])
         receipt['induction'] = induction[name]
-        receipt['observations'] = dict(collatz=drift, goldbach=counts)[name]
+        receipt['observations'] = dict(collatz=drift, goldbach=counts, riemann=dict(zero_spacings=spacing))[name]
         out[name] = receipt
         print(f"\n== {receipt['term']}: {len(receipt['frames'])} frames, closure {receipt['closure']}")
         for f in receipt['frames']:

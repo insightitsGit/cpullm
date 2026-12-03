@@ -134,3 +134,41 @@ def test_substitution_needs_a_whole_constituent():
                      'math', 's2', '', 't')])
     closure = deduce(table)
     assert not any('odd every' in s['object'] for s in closure['steps'].values())
+
+
+def test_riemann_hypothesis_equivalents_are_checked_on_a_range():
+    from cpu_llm.semantic_reframe import check_lagarias, check_robin, check_schoenfeld, problem_term
+    assert problem_term('Prove the Riemann hypothesis') == 'riemann hypothesis'
+    robin = check_robin(20_000)
+    assert robin['agree'] and robin['exceptions_at_or_below_5040'][-1] == 5040    # the known exceptions are found
+    assert len(robin['exceptions_at_or_below_5040']) == 26
+    assert check_lagarias(20_000)['agree'] and check_schoenfeld(50_000)['agree']
+    receipt = reframe('Prove the Riemann hypothesis')
+    by_frame = {f['frame']: f for f in receipt['frames']}
+    robin_frame = by_frame['sum of divisors of n is less than exp(gamma) n log log n for every n greater than 5040']
+    assert robin_frame['kind'] == 'reformulation' and robin_frame['check']['status'] == 'agrees_on_range'
+    assert by_frame['n greater than 5040 with sum of divisors at least exp(gamma) n log log n exists'][
+        'check']['status'] == 'no_witness_on_range'
+    assert by_frame['hilbert-pólya conjecture']['kind'] == 'sufficient_condition'
+    assert by_frame['generalized riemann hypothesis']['kind'] == 'generalization'
+
+
+def test_zeta_zeros_and_their_spacings():
+    import pytest
+    from cpu_llm.semantic_reframe import KNOWN_ZEROS, check_critical_line, zero_spacings, zeta_zeros
+    zeros = zeta_zeros(100)
+    assert len(zeros) == 29 and all(abs(z - k) < 1e-2 for z, k in zip(zeros, KNOWN_ZEROS))
+    spacing = zero_spacings(10_000.0, 11_000.0)
+    assert 0.1 < spacing['value'] < 0.25                    # GUE-like (0.178), far from Poisson (1)
+    pytest.importorskip('mpmath')
+    assert check_critical_line(200.0)['agree']
+
+
+def test_a_shared_name_does_not_make_a_related_map():
+    from cpu_llm.term_relations import RelationTable, TermRelation
+    rows = [TermRelation('riemann hypothesis', 'equivalent', 'every nontrivial zero lies on the critical line',
+                         'math', 's', '', 't')]
+    rows += [TermRelation(f'riemann surface {i}', 'is_a', 'complex manifold', 'math', f's{i}', '', 't')
+             for i in range(50)]
+    receipt = reframe('Prove the Riemann hypothesis', table=RelationTable(rows), check=False)
+    assert not [f for f in receipt['frames'] if f['kind'] == 'related_map']

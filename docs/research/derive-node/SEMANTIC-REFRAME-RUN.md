@@ -176,6 +176,104 @@ stated row.
 - They did not give a proof. Every frame is still equivalent to the problem or weaker. Both problems remain
   `open_problem`, and nothing here is labelled verified beyond the finite checks shown.
 
+## Round 3: the Riemann hypothesis (2026-12-03)
+
+**What was added.**
+
+- **A Riemann hypothesis section in the primer.** It states the standard equivalents with their citations:
+  - zeros on the critical line;
+  - Robin (1984), Lagarias (2002) and Schoenfeld (1976);
+  - the Mertens function bound;
+  - Li's criterion and the Nyman–Beurling criterion.
+
+  It also states the implications (Lindelöf, the prime number theorem, GRH ⇒ weak Goldbach), the Hilbert–Pólya
+  sufficient condition, two refutation routes, and the random-matrix (GUE) prediction.
+- **Four finite checks:**
+  - Robin's inequality, by divisor sums with numpy;
+  - Lagarias's inequality;
+  - Schoenfeld's bound, using π(x) by sieve and li(x) by Simpson's rule;
+  - the zeros on the critical line. These are sign changes of Hardy's Z(t), computed with a vectorized
+    Riemann–Siegel formula, and compared with mpmath's count N(T) of all zeros in the critical strip. mpmath is
+    optional. Without it the check reports that the count is unavailable.
+- **Abduction:** the nearest-neighbour spacing of zeros, unfolded to mean 1.
+- **Induction:** the running maximum of |π(x) − li(x)|.
+
+**Noise fixed for this problem.** Each fix has a test:
+
+- **A shared name.** "Riemann" also names Riemann surfaces, integrals and mappings. When a name word appears in
+  more than 40 phrases, only phrases containing the whole term ("generalized Riemann hypothesis") count as
+  related.
+- **Sentence fragments.** Wikipedia text with its formulas stripped left phrases such as "on average", "for all
+  positive integers k and all positive real numbers ε" and "… the asymptotic notation meaning". Phrases that
+  start with a preposition or end mid-clause are dropped.
+- **The alias head cut.** "A partition of a positive integer n, also called an integer partition" had been
+  cut to "positive integer n ≡ integer partition". That then substituted "integer partition" into Lagarias's
+  criterion. The head is now cut only when the text is a clause.
+- **Leftover row.** One row, "related is li's criterion", remains in the locally built table used for this run.
+  The filter for it was added after the build.
+
+**Result** (43 frames; 1,161 deduction steps, 67 of them stated; 189,424 rows; the three problems took 106 s
+together).
+
+| Frame | Kind | Check | Range and closest case |
+|---|---|---|---|
+| every nontrivial zero lies on the critical line | reformulation | agrees | all 649 zeros up to height 1000 are on the line (649 sign changes, N(1000) = 649) |
+| σ(n) < e^γ n log log n for n > 5040 (Robin) | reformulation | agrees | 5041 ≤ n ≤ 10⁶; closest n = 10080, ratio 0.986 |
+| σ(n) ≤ H_n + e^(H_n) log H_n (Lagarias) | reformulation | agrees | n ≤ 10⁶; closest n = 12, ratio 0.989 |
+| \|π(x) − li(x)\| < √x log x / 8π for x ≥ 2657 (Schoenfeld) | reformulation | agrees | x ≤ 2·10⁶; closest x = 2658, ratio 0.980 |
+| an n > 5040 failing Robin's inequality exists | refutation route | no witness | as above |
+| a nontrivial zero off the critical line exists | refutation route | no witness | as above |
+| Mertens growth, Keiper–Li positivity, Nyman–Beurling | reformulation | not checkable on a finite range | — |
+| Hilbert–Pólya (zeros are eigenvalues of a self-adjoint operator) | sufficient condition | no computable form | — |
+| generalized Riemann hypothesis | generalization | — | — |
+| Lindelöf hypothesis, prime number theorem, zeros form a quasicrystal (Wikipedia) | necessary condition | — | — |
+
+**Checking the checks.**
+
+- Robin's inequality fails for exactly 26 numbers ≤ 5040, the largest being 5040. This is the known list, so
+  finding it checks the divisor sums.
+- The first zeros found are 14.137, 21.024 and 25.018, against the true values 14.1347, 21.0220 and 25.0109.
+  The Riemann–Siegel approximation is weakest at small heights, so positions are good to about 0.01 there. The
+  count is exact.
+
+**Abduction.** The observation was the spacings between zeros. The table's relation "random matrix theory predicts
+that the spacings follow the GUE distribution" (Montgomery 1973; Odlyzko 1987) gave the hypothesis. The test:
+
+| Window | Zeros | Spacing variance | Share of gaps < 0.5 |
+|---|---|---|---|
+| 10 < t ≤ 3,000 | 2,469 | 0.149 | 0.081 |
+| 10⁴ < t ≤ 1.3·10⁴ | 3,586 | 0.159 | 0.094 |
+| 10⁵ < t ≤ 1.02·10⁵ | 3,083 | 0.164 | 0.096 |
+| 10⁶ < t ≤ 1.001·10⁶ | 1,906 | 0.167 | 0.103 |
+| GUE (Wigner surmise) | | 0.178 | 0.111 |
+| independent points (Poisson) | | 1.000 | 0.393 |
+
+- **The GUE prediction is 6% from the data at height 10⁶.** The gap closes as the height grows, which matches
+  the known slow convergence of low zeros to GUE.
+- **Poisson is off by a factor of six.** The zeros repel each other.
+
+**Induction.** The running maximum of |π(x) − li(x)| was fitted at 40 points up to 10⁷:
+
+| Law | Held-out error |
+|---|---|
+| x^0.37 | 11% |
+| √x / log x | 14% |
+| √x log x | 43% |
+
+The data can't separate the first two this low. The error stays far below Schoenfeld's RH bound (347 against
+about 2,000 at 10⁷). Induction is consistent with RH-sized errors, as expected, and proves nothing about larger x.
+
+**Assessment.**
+
+- **What the reframing did.** It turned "prove RH" into a set of arithmetic statements about divisor sums and
+  prime counts. Each is equivalent to RH and checkable term by term. It also linked RH to a physical picture
+  (eigenvalues, random matrices) that the zero data supports.
+- **These are known reformulations.** Robin's and Lagarias's criteria are exactly the kind of semantic
+  restatement the user asked for, but mathematicians found them, and they are as hard as RH.
+- **No open problem moved.** The finite checks cover ranges far below what is already known. The zeros have been
+  verified to height beyond 10¹², and Robin's inequality to very large n. The hypothesis remains `open_problem`,
+  and nothing beyond the finite checks shown is labelled verified.
+
 ## Reproduce
 
 ```bash

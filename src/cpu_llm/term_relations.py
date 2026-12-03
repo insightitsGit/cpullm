@@ -38,6 +38,7 @@ stopping time attractor convergence diverges divergent unbounded bounded markov 
 undecidable program shift-map 2-adic dynamical system estimate expectation average growth
 hypothesis problem formula constant group groups ring rings field fields matrix vector space measure integral
 series operator manifold curve curves algebra topology distribution zeta modular form forms lattice
+zero zeros line complex real coefficient coefficients criterion eigenvalue eigenvalues spacing spacings
 congruence diophantine elliptic fermat euler riemann gauss chen helfgott hardy littlewood erdős erdos ergodic
 entropy recurrence recursion automata order totient factorization gcd lcm
 '''.split())
@@ -61,6 +62,11 @@ _PATTERNS = (
 )
 _VAGUE = re.compile(r'^(?:it|this|these|those|they|he|she|we|which|there|such|one|its|their|his|her|each|both|'
                     r'all of these|in particular|however|thus|hence|therefore)\b', re.I)
+_CLAUSE = re.compile(r'\b(?:is|are|was|were|focuses|studies|study|concerns|considers|work|paper|likely)\b')
+# a fragment, not a term: what is left when a formula was stripped from the sentence or a clause was cut
+_FRAGMENT = re.compile(r'^(?:for|on|where|since|in|with|as|by|when|if|while|although|because|so|thus|then|here|related|'
+                       r'equation|formula|inequality|expression|identity|estimate)\b'
+                       r'|\b(?:meaning|notation|denotes|namely|i\.e|such|that|where|which|whose|is|are)$')
 _GENERIC = re.compile(r'^(?:(?:an?|the)\s+)?(?:\w+\s+)?(?:conjecture|result|theorem|problem|statement|hypothesis|'
                       r'lemma|claim|question)$', re.I)   # "an elementary conjecture": names nothing
 _REFS = re.compile(r'\s*\[\s*\d+(?:\s*,\s*\d+)*\s*\]')
@@ -174,7 +180,7 @@ def extract_relations(source: str, text: str) -> list[TermRelation]:
             if not match:
                 continue
             x, y = phrase(match['x'], head=True), phrase(match['y'], head=True)
-            if 'known' in match.re.pattern or 'reformulated' in match.re.pattern:
+            if ('known' in match.re.pattern or 'reformulated' in match.re.pattern) and _CLAUSE.search(x):
                 x = alias_head(x)                  # "the present work studies the renowned X" -> "X"
             if any(bad in x + y for bad in ('{', 'mw-', 'http')):
                 break
@@ -182,7 +188,9 @@ def extract_relations(source: str, text: str) -> list[TermRelation]:
                 relation, x, y = 'special_case_of', y, x
             elif relation == 'follows_from':           # x follows from y: y implies x
                 relation, x, y = 'implies', y, x
+            x, y = re.sub(r'\s+(?:also|then|thus|therefore|hence|too)$', '', x), y
             if (x and y and x != y and not _VAGUE.match(x) and not _VAGUE.match(y)
+                    and not _FRAGMENT.search(x) and not _FRAGMENT.search(y)
                     and not (relation in ('implies', 'equivalent', 'special_case_of') and (_GENERIC.match(x) and not
                              _named(x) or _GENERIC.match(y) and not _named(y))) and len(x.split()) <= MAX_PHRASE_WORDS and len(y.split()) <= MAX_PHRASE_WORDS
                     and (_mathematical(x) and _mathematical(y)

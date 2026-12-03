@@ -51,6 +51,16 @@ Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md),
     - an unbalanced parenthesis is cut off a phrase;
     - the Goldbach and sumset checks apply only to frames that say "even", "divisible by 2" or "2n". Before
       this, a frame that had lost "even" passed its check.
+  - Riemann hypothesis:
+    - a primer section of its standard equivalents and implications;
+    - finite checks of Robin's, Lagarias's and Schoenfeld's criteria;
+    - zeros on the critical line, from a numpy Riemann–Siegel Z(t) against mpmath's N(T) (optional);
+    - GUE spacing abduction, and new induction laws `sqrt_log` and `sqrt_over_log`.
+  - Fixed for it:
+    - a name word shared by many concepts ("Riemann") no longer makes related maps;
+    - phrases left as fragments when formulas were stripped are dropped;
+    - the alias head is cut only for clauses;
+    - `problem_term` strips "prove" and similar verbs.
 - **Bug fixes.** A Derive-only request no longer also calls the generic hybrid producer
   (`hybrid.status = "handled_by_node"`); "Explain 3*4 = 12" and other operator-only Explain requests route to
   Derive.

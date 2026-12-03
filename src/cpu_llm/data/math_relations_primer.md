@@ -50,3 +50,26 @@ If an even number greater than 2 has no Goldbach representation, then the Goldba
 The Erdős–Straus conjecture is equivalent to the statement that 4/n is a sum of three unit fractions for every n greater than 1.
 The Erdős–Straus conjecture for primes implies the Erdős–Straus conjecture for every integer greater than 1.
 A parametric family of unit fraction identities implies a solution for every prime it represents.
+
+## Riemann hypothesis
+
+The Riemann hypothesis is equivalent to the statement that every nontrivial zero of the zeta function lies on the critical line.
+The critical line is equivalent to the line of complex numbers with real part 1/2.
+The Riemann hypothesis is equivalent to the statement that the sum of divisors of n is less than exp(gamma) n log log n for every n greater than 5040 (Robin, 1984).
+The Riemann hypothesis is equivalent to the statement that the sum of divisors of n is at most H(n) + exp(H(n)) log H(n) for every positive integer n, where H(n) is the harmonic number (Lagarias, 2002).
+The Riemann hypothesis is equivalent to the statement that |pi(x) - li(x)| is less than sqrt(x) log x / (8 pi) for every x at least 2657 (Schoenfeld, 1976).
+The Riemann hypothesis is equivalent to the statement that the Mertens function grows no faster than x to the power 1/2 + epsilon for every epsilon greater than 0 (Littlewood, 1912).
+The Riemann hypothesis is equivalent to the statement that every Keiper-Li coefficient is nonnegative (Li, 1997).
+The Riemann hypothesis is equivalent to the Nyman-Beurling criterion on the density of a function space in L2(0, 1).
+The Riemann hypothesis implies the Lindelöf hypothesis.
+The Riemann hypothesis implies the prime number theorem.
+The prime number theorem is equivalent to the statement that the zeta function has no zero on the line with real part 1.
+The Riemann hypothesis is a special case of the generalized Riemann hypothesis.
+The generalized Riemann hypothesis implies the weak Goldbach conjecture (Deshouillers, Effinger, te Riele and Zinoviev, 1997).
+The Riemann hypothesis for curves over finite fields is a theorem proved by Weil in 1948.
+The Hilbert-Pólya conjecture implies the Riemann hypothesis.
+The Hilbert-Pólya conjecture is equivalent to the statement that the zeros of the zeta function are the eigenvalues of a self-adjoint operator.
+If a nontrivial zero off the critical line exists, then the Riemann hypothesis is false.
+If an n greater than 5040 with sum of divisors at least exp(gamma) n log log n exists, then the Riemann hypothesis is false.
+Random matrix theory predicts that the spacings between zeros of the zeta function follow the GUE distribution (Montgomery, 1973; Odlyzko, 1987).
+The prime number theorem predicts that the number of primes up to x grows like li(x).

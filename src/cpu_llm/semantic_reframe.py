@@ -63,7 +63,9 @@ _COMPOSE = {('equivalent', 'equivalent'): ('equivalent', 'equivalent.transitive.
             ('equivalent', 'special_case_of'): ('special_case_of', 'equivalent.special_case.v1'),
             ('is_a', 'is_a'): ('is_a', 'is_a.transitive.v1')}
 PROBLEM_TERMS = {'collatz': 'collatz conjecture', 'goldbach': 'goldbach conjecture',
-                 'erdos_straus': 'erdős–straus conjecture'}
+                 'erdos_straus': 'erdős–straus conjecture', 'riemann': 'riemann hypothesis',
+                 'twin_prime': 'twin prime conjecture', 'legendre': "legendre's conjecture",
+                 'odd_perfect': 'odd perfect number conjecture'}
 
 
 def _digest(value) -> str:
@@ -98,6 +100,21 @@ CLOSED = frozenset({'equivalent', 'conjugate', 'implies', 'special_case_of', 'in
 MAX_FACTS = 20_000
 
 
+AMBIGUOUS_NAME = 40          # a name shared by more phrases than this names many things (Riemann surface, ...)
+
+
+def _named_phrases(phrases, target: str) -> set[str]:
+    """Phrases that name the problem: those with its name word ('collatz map on 2-adic integers'), or, when that
+    word names many different things, those with the whole term ('generalized riemann hypothesis')."""
+    name_word = target.split()[0] if target else ''
+    if len(name_word) <= 3:
+        return set()
+    named = {p for p in phrases if name_word in p.split() and p != target}
+    if len(named) > AMBIGUOUS_NAME:
+        named = {p for p in named if target in p}
+    return named
+
+
 def _node(phrase: str) -> str:
     """A phrase and its negation are one node: 'collatz conjecture is false' meets 'collatz conjecture'."""
     out = re.sub(r'\s+is false$', '', key(phrase))
@@ -115,8 +132,7 @@ def neighborhood(table, focus: str, *, radius: int = 3, max_facts: int = MAX_FAC
              and len(key(r.subject).split()) >= 2}
     patterns = {u: _constituent(u) for u in inner}
     seen_rows: dict[int, Any] = {}
-    name_word = _node(focus).split()[0] if _node(focus) else ''
-    named = {p for p in by_phrase if name_word and len(name_word) > 3 and name_word in p.split()}
+    named = _named_phrases(by_phrase, _node(focus))
     frontier = {_node(focus)} | set(sorted(named)[:200])   # phrases that name the problem start the walk too
     seen = set(frontier)
     for _ in range(radius):
@@ -267,12 +283,13 @@ def problem_term(problem: str) -> str:
     if name in PROBLEM_TERMS:
         return PROBLEM_TERMS[name]
     from cpu_llm.term_relations import phrase
-    return phrase(problem)
+    return phrase(re.sub(r'^\s*(?:please\s+)?(?:prove|disprove|solve|show|settle|resolve|explain)\s+(?:that\s+)?', '',
+                         problem, flags=re.I))
 
 
 def frames(closure: dict, term: str) -> list[dict]:
     target = key(term)
-    name_word = target.split()[0]
+    named = _named_phrases({s for s, _, _ in closure['by_fact']}, target)
     out = []
     for (subject, relation, obj), step in closure['by_fact'].items():
         kind = None
@@ -286,7 +303,7 @@ def frames(closure: dict, term: str) -> list[dict]:
             kind = 'refutation_route'
         elif subject == target and relation == 'special_case_of':
             kind = 'generalization'
-        elif (name_word in subject.split() and subject != target and relation in ('conjugate', 'is_a',
+        elif (subject in named and relation in ('conjugate', 'is_a',
                                                                                    'special_case_of')):
             kind = 'related_map'
         if kind:
@@ -497,6 +514,168 @@ def check_goldbach(limit_n: int = 20_000) -> dict:
                 detail='every even 2n in range is a sum of two primes (the problem itself, computed)')
 
 
+
+# Riemann hypothesis: finite checks of its arithmetic equivalents and of the zeros up to a height
+
+
+EULER_GAMMA = 0.5772156649015329
+LI_2 = 1.0451637801174927                     # li(2)
+KNOWN_ZEROS = (14.134725141734693, 21.022039638771555, 25.010857580145688)   # first three zeros (Odlyzko's tables)
+
+
+def _divisor_sums(limit: int):
+    import numpy as np
+    sigma = np.zeros(limit + 1, dtype=np.float64)
+    for d in range(1, limit + 1):
+        sigma[d::d] += d
+    return sigma
+
+
+def check_robin(limit_n: int = 1_000_000) -> dict:
+    """sigma(n) < e^gamma n log log n for 5040 < n <= limit (Robin's criterion). The numbers <= 5040 that fail
+    it are listed too: the inequality is known to fail there, so finding them checks the computation."""
+    import numpy as np
+    sigma = _divisor_sums(limit_n)
+    n = np.arange(3, limit_n + 1, dtype=np.float64)
+    bound = math.exp(EULER_GAMMA) * n * np.log(np.log(n))
+    fails = (n[sigma[3:] >= bound]).astype(int)
+    above = [int(x) for x in fails if x > 5040]
+    ratio = sigma[5041:] / bound[5041 - 3:]
+    worst = int(np.argmax(ratio)) + 5041
+    return dict(range=[5041, limit_n], agree=not above, both=limit_n - 5040 - len(above), differ=above[:10],
+                exceptions_at_or_below_5040=[int(x) for x in fails if x <= 5040],
+                closest=dict(n=worst, ratio=round(float(ratio.max()), 6)),
+                detail='sigma(n) < exp(gamma) n log log n (Robin 1984: for all n > 5040 iff RH)')
+
+
+def check_lagarias(limit_n: int = 1_000_000) -> dict:
+    """sigma(n) <= H_n + exp(H_n) log H_n for 1 <= n <= limit (Lagarias's criterion)."""
+    import numpy as np
+    sigma = _divisor_sums(limit_n)[1:]
+    harmonic = np.cumsum(1.0 / np.arange(1, limit_n + 1))
+    bound = harmonic + np.exp(harmonic) * np.log(harmonic)
+    bad = (np.nonzero(sigma > bound * (1 + 1e-12))[0] + 1).tolist()
+    ratio = sigma / bound
+    worst = int(np.argmax(ratio[1:])) + 2                      # n = 1 is equality
+    return dict(range=[1, limit_n], agree=not bad, both=limit_n - len(bad), differ=bad[:10],
+                closest=dict(n=worst, ratio=round(float(ratio[worst - 1]), 6)),
+                detail='sigma(n) <= H_n + exp(H_n) log H_n (Lagarias 2002: for all n iff RH)')
+
+
+def _pi_minus_li(limit: int):
+    """pi(k) - li(k) and pi(k) - li(k + 1) for k = 0..limit: li by Simpson's rule on each unit interval."""
+    import numpy as np
+    prime = np.frombuffer(bytes(_sieve(limit + 1)), dtype=np.uint8).astype(np.int64)
+    pi = np.cumsum(prime)[:limit + 1]
+    k = np.arange(2, limit + 1, dtype=np.float64)
+    pieces = (1 / np.log(k) + 4 / np.log(k + 0.5) + 1 / np.log(k + 1)) / 6
+    li = np.empty(limit + 2)
+    li[:2] = np.nan
+    li[2] = LI_2
+    li[3:] = LI_2 + np.cumsum(pieces)
+    return pi, li
+
+
+def check_schoenfeld(limit_x: int = 2_000_000) -> dict:
+    """|pi(x) - li(x)| < sqrt(x) log x / (8 pi) for 2657 <= x <= limit (Schoenfeld 1976: for all x iff RH).
+    pi is constant on [k, k + 1) and li increases, so both ends of each unit interval are checked."""
+    import numpy as np
+    pi, li = _pi_minus_li(limit_x)
+    k = np.arange(2657, limit_x + 1)
+    gap = np.maximum(np.abs(pi[k] - li[k]), np.abs(li[k + 1] - pi[k]))
+    bound = np.sqrt(k) * np.log(k) / (8 * math.pi)
+    bad = k[gap >= bound].tolist()
+    ratio = gap / bound
+    return dict(range=[2657, limit_x], agree=not bad, both=len(k) - len(bad), differ=bad[:10],
+                closest=dict(x=int(k[int(np.argmax(ratio))]), ratio=round(float(ratio.max()), 6)),
+                detail='|pi(x) - li(x)| < sqrt(x) log x / (8 pi) (Schoenfeld 1976)')
+
+
+def _theta(t):
+    import numpy as np
+    return t / 2 * np.log(t / (2 * np.pi)) - t / 2 - np.pi / 8 + 1 / (48 * t) + 7 / (5760 * t ** 3)
+
+
+def riemann_siegel_z(t):
+    """Hardy's Z(t), real on the critical line with |Z(t)| = |zeta(1/2 + it)|: the Riemann-Siegel main sum
+    plus its first correction term (error about t^(-5/4)); for t >= 10."""
+    import numpy as np
+    t = np.atleast_1d(np.asarray(t, dtype=np.float64))
+    a = np.sqrt(t / (2 * np.pi))
+    count = np.floor(a).astype(int)
+    theta = _theta(t)
+    total = np.zeros_like(t)
+    for n in range(1, int(count.max()) + 1):
+        total += np.where(n <= count, np.cos(theta - t * np.log(n)) / np.sqrt(n), 0.0)
+    p = a - count
+    denominator = np.cos(2 * np.pi * p)
+    denominator = np.where(np.abs(denominator) < 1e-9, 1e-9, denominator)
+    c0 = np.cos(2 * np.pi * (p * p - p - 1 / 16)) / denominator
+    return 2 * total + (-1.0) ** (count - 1) * a ** -0.5 * c0
+
+
+def zeta_zeros(height: float, *, start: float = 10.0, step: float = 0.01) -> list[float]:
+    """The zeros of zeta on the critical line with 10 < t <= height: sign changes of Z on a grid, then
+    bisection. Two zeros closer than the grid step would be missed, so a count below N(T) is a miss, not
+    evidence against RH."""
+    import numpy as np
+    t = np.arange(start, height + step, step)
+    z = riemann_siegel_z(t)
+    idx = np.nonzero(np.sign(z[:-1]) * np.sign(z[1:]) < 0)[0]
+    lo, hi = t[idx], t[idx + 1]
+    zlo = riemann_siegel_z(lo)
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        zm = riemann_siegel_z(mid)
+        left = np.sign(zm) == np.sign(zlo)
+        lo, zlo = np.where(left, mid, lo), np.where(left, zm, zlo)
+        hi = np.where(left, hi, mid)
+    return ((lo + hi) / 2).tolist()
+
+
+def check_critical_line(height: float = 1000.0) -> dict:
+    """Zeros found on the critical line up to ``height`` against N(T), the number of zeros in the whole
+    critical strip (mpmath's count, independent of the grid). Equal counts mean every zero up to the height
+    lies on the line."""
+    zeros = zeta_zeros(height)
+    first = [round(z, 6) for z in zeros[:3]]
+    matches = all(abs(z - k) < 1e-2 for z, k in zip(zeros, KNOWN_ZEROS))   # the approximation is weakest near t = 14
+    try:
+        import mpmath
+        strip = int(mpmath.nzeros(height))
+    except ImportError:
+        return dict(range=[0, height], agree=False, both=len(zeros), differ=[], unavailable='mpmath not installed',
+                    detail='zeros on the line found; N(T) needs mpmath')
+    agree = len(zeros) == strip and matches
+    return dict(range=[0, height], agree=agree, both=len(zeros), differ=[] if agree else [len(zeros), strip],
+                first_zeros=first, strip_count=strip,
+                detail=f'{len(zeros)} sign changes of Z(t) on the line vs N(T) = {strip} zeros in the strip')
+
+
+def zero_spacings(start: float = 1_000_000.0, height: float = 1_001_000.0) -> dict:
+    """Nearest-neighbour spacings of the zeros with start < t <= height, unfolded to mean 1 by the smooth zero count
+    theta(t)/pi + 1. GUE (random matrix) predicts variance 0.178 (Wigner surmise); independent points
+    (Poisson) predict 1."""
+    import numpy as np
+    zeros = np.array(zeta_zeros(height, start=start, step=0.005))
+    unfolded = _theta(zeros) / np.pi + 1
+    spacings = np.diff(unfolded)
+    spacings = spacings / spacings.mean()
+    return dict(observation='spacings between zeros of the zeta function', zeros=len(zeros), window=[start, height],
+                value=round(float(spacings.var()), 4), below_half=round(float((spacings < 0.5).mean()), 4),
+                gue_below_half=0.1110, poisson_below_half=round(1 - math.exp(-0.5), 4))
+
+
+def prime_count_error(limit_x: int = 10_000_000, points: int = 40) -> dict:
+    """max |pi(y) - li(y)| for y <= x, at ``points`` values of x: the series induction is asked to fit."""
+    import numpy as np
+    pi, li = _pi_minus_li(limit_x)
+    gap = np.abs(pi[2:limit_x + 1] - li[2:limit_x + 1])
+    running = np.maximum.accumulate(gap)
+    xs = [int(x) for x in np.geomspace(10_000, limit_x, points)]
+    return dict(x=xs, y=[float(running[x - 2]) for x in xs])
+
+
 # (pattern, check, what it tests, a Derive bridge identity)
 CHECKS = (
     (re.compile(r'midpoint of two primes|symmetric prime pair'), check_midpoint,
@@ -511,10 +690,15 @@ CHECKS = (
     (re.compile(r'\b(?:even number|divisible by 2|2n)\b.*sum of two primes|goldbach representation'), check_goldbach, 'the statement on the range', None),
     (re.compile(r'nontrivial cycle|only cycle is the trivial cycle'), check_cycles, 'no other cycle on the range',
      None),
+    (re.compile(r'critical line|real part 1/2'), check_critical_line,
+     'zeros on the critical line vs all zeros in the strip, up to a height', None),
+    (re.compile(r'exp\(gamma\) n log log n'), check_robin, "Robin's inequality on the range", None),
+    (re.compile(r'h\(n\) \+ exp\(h\(n\)\)'), check_lagarias, "Lagarias's inequality on the range", None),
+    (re.compile(r'li\(x\)\| is less than'), check_schoenfeld, "Schoenfeld's bound on the range", None),
     (re.compile(r'finite stopping time|infinite stopping time'), check_stopping_time, 'stopping times on the range',
      None),
 )
-NOT_FINITE = re.compile(r'diverge|unbounded|infinite|almost every|undecidable|dense orbits|every large')
+NOT_FINITE = re.compile(r'diverge|unbounded|infinite|almost every|undecidable|dense orbits|every large|every epsilon|grows no faster|every keiper-li|density of a function space')
 
 
 def check_frame(frame: str, *, derive=True, kind: str | None = None) -> dict:
@@ -595,6 +779,9 @@ def goldbach_counts(limit_n: int = 100_000, windows: int = 40) -> dict:
 
 
 PREDICTIONS = {
+    'random matrix theory': ('zeta_spacing_variance', 3 * math.pi / 8 - 1,
+                             'GUE nearest-neighbour spacing, Wigner surmise: variance 3 pi / 8 - 1 = 0.178 '
+                             '(independent random points would give 1)'),
     'random walk with negative drift': ('collatz_drift', math.log(3 / 4),
                                         'v halvings with P(v = j) = 2^-j give E[log(3n/2^v / n)] = log(3/4)'),
     'hardy-littlewood estimate': ('goldbach_ratio', 1.0,
@@ -632,6 +819,8 @@ LAWS = {
     'geometric': (lambda x: x, lambda y: math.log(y)),              # log y = a + b x
     'power': (lambda x: math.log(x), lambda y: math.log(y)),        # log y = a + b log x
     'n_over_log2': (lambda x: x / math.log(x) ** 2, lambda y: y),   # y = a + b x / log^2 x
+    'sqrt_log': (lambda x: math.sqrt(x) * math.log(x), lambda y: y),     # y = a + b sqrt(x) log x
+    'sqrt_over_log': (lambda x: math.sqrt(x) / math.log(x), lambda y: y),  # y = a + b sqrt(x) / log x
 }
 
 

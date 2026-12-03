@@ -625,7 +625,10 @@ problems stay open: every restatement is as hard as the original. Open problems 
 derive-assist task, built from the public base table only. A second round read 189,576 rows from Wikipedia
 mathematics, ProofWiki and arXiv abstracts (`tools/build_math_corpus_relations.py`; the table is rebuilt locally,
 not committed). It added aliases, a parity-cycle necessary condition and an undecidability route for Collatz,
-and ProofWiki neighbours for Goldbach. Neither problem moved.
+and ProofWiki neighbours for Goldbach. Neither problem moved. On the Riemann hypothesis the frames are its
+arithmetic equivalents (Robin, Lagarias, Schoenfeld), each checked on a range, and the zeros up to height 1000,
+all on the critical line. Abduction matched the zero spacings to random-matrix (GUE) statistics within 6% at
+height 10⁶; Poisson is six times off. RH stays open.
 [Run report](docs/research/derive-node/SEMANTIC-REFRAME-RUN.md).
 
 ### Research, invention and comparison
@@ -967,7 +970,7 @@ predate this release (`test_cycle_composition` ×2 and `test_request_pipeline_be
 PostgreSQL 16 with pgvector 0.8. The installed wheel was checked in a clean environment.
 [1.16.0 build validation](docs/releases/1.16.0-build-validation.md) · [Testing results](docs/testing-results.md).
 
-The compound-intelligence work, which is not yet in a PyPI release, reports **1,733 passed, 62 skipped, 3 xfailed and no
+The compound-intelligence work, which is not yet in a PyPI release, reports **1,736 passed, 62 skipped, 3 xfailed and no
 failures** (the three long-standing failures were fixed; see the CHANGELOG). That run used
 the AI Doctor Engine installed, PostgreSQL 16 with pgvector 0.8 and the cached encoder.
 [Implementation Status](docs/designs/hybrid-intelligence/CPU-LLM_Implementation_Status.md).
