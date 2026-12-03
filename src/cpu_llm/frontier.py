@@ -30,6 +30,7 @@ import json
 import math
 import re
 import time
+import unicodedata
 
 from cpu_llm.cycle_exploration import Budget, StopSearch
 from cpu_llm.invention import NOTE
@@ -155,7 +156,7 @@ _PRONOUN = frozenset('it they this that these those which who we he she there on
 _NOT_ADVERB = frozenset('supply assembly family anomaly monopoly apply reply rely ally italy july'.split())
 _AUX = frozenset('do does did not can cannot will would may might could should must also'.split())
 _ADVERB = re.compile(r'^(?:\w{3,}ly|also|now|often|already|still|further|even|thus|therefore|hence|then|currently|'
-                     r'increasingly|ultimately|fundamentally|largely|mainly|primarily|generally|typically)$', re.I)
+                     r'increasingly|ultimately|fundamentally|largely|mainly|primarily|generally|typically|only|just|alone)$', re.I)
 _TRAILING_BAD = frozenset('of for to in on at by with from and or but as than into over under'.split())
 _STOPWORDS = None
 
@@ -168,7 +169,16 @@ def _stop():
     return _STOPWORDS
 
 
+_SPACING_MARKS = {0xA8: None, 0xB4: None, 0x2C6: None, 0x2DC: None, 0xB8: None, 0x2DA: None, 0x2D9: None,
+                  0x2C7: None, 0x2D8: None, 0x2DD: None, 0x131: 'i', 0x237: 'j'}
+
+
 def _tokens(text):
+    # NFKC turns typographic ligatures from PDF text ("ﬁne-tuning") back into letters.
+    # NFKD then dropping combining marks keeps accented words whole ("naïve" -> "naive").
+    # PDF text can also carry a spacing diaeresis and a dotless i ("na¨ıve"); drop the mark, keep the letter.
+    text = text.translate(_SPACING_MARKS)
+    text = ''.join(c for c in unicodedata.normalize('NFKD', text) if not unicodedata.combining(c))
     return re.findall(r"[A-Za-z0-9][A-Za-z0-9'’-]*", text)
 
 
@@ -201,12 +211,16 @@ _QUANTITY = re.compile(r'^(?:(?:vast|large|huge|massive|growing|increasing|signi
                        r'(?:amounts?|quantities|quantity|levels?|volumes?|numbers?)\s+of\s+', re.I)
 
 
+_SECTION_LABEL = frozenset('Abstract Introduction Conclusion Conclusions Summary Background Discussion'.split())
+
+
 def _clean_term(tokens, *, keep='tail'):
     tokens = [t for t in tokens if t]
     def adverb(token):
         return bool(_ADVERB.match(token)) and token.casefold() not in _NOT_ADVERB
 
-    while tokens and (tokens[0].casefold() in _DET or adverb(tokens[0])):
+    while tokens and (tokens[0].casefold() in _DET or adverb(tokens[0])
+                      or tokens[0] in _SECTION_LABEL and len(tokens) > 1 and tokens[1][:1].isupper()):
         tokens = tokens[1:]
     quantity = _QUANTITY.match(' '.join(tokens))
     if quantity:
@@ -263,10 +277,18 @@ _HEDGE = re.compile(r'\b(?:may|might|could|would|should|likely|possibly|potentia
                     r'appears?|seems?|can)\b', re.I)
 _CONDITIONAL = re.compile(r'\b(?:if|unless|whether)\b', re.I)
 _SUBJECT_CUT = re.compile(r'[,;:()\[\]"“”]|\b(?:that|which|who|while|whereas|because|although|though|as|since|'
-                          r'when|where|and|but|so|thus|hence|then|however)\b', re.I)
+                          r'when|where|and|but|so|thus|hence|then|however|how|why|whether|'
+                          # A reporting verb ends the clause that reports the finding: in "Experiments on X show
+                          # Token-Guard reduces Y" the subject is "Token-Guard", not the experiments.
+                          r'shows?|showed|shown|demonstrates?|demonstrated|finds?|found|reveals?|revealed|'
+                          r'indicates?|indicated|suggests?|suggested|confirms?|confirmed|verif(?:y|ies|ied)|'
+                          r'reports?|reported|observes?|observed|proves?|proved|proven)\b', re.I)
+# "X helps reduce Y", "X aims to lower Y": the auxiliary verb is not part of the subject.
+_HELPER_TAIL = re.compile(r'(?:\s+(?:helps?|helped|helping|serves?|served|aims?|aimed|tends?|tended|seeks?|sought|'
+                          r'tries|tried|attempts?|attempted|(?:is|are|was|were)\s+able|able)(?:\s+to)?)+\s*$', re.I)
 _OBJECT_CUT = re.compile(r'[,;:()\[\]"“”]|\b(?:and|but|which|that|who|while|whereas|because|as|by|through|via|'
                          r'due|when|where|if|unless|from|at|on|in|with|within|across|over|under|among|than|to|'
-                         r'into|during|until|so|thus|whose|since|after|before|beyond|without|rather)\b', re.I)
+                         r'into|during|until|so|thus|whose|since|after|before|beyond|without|rather|how|why|whether|what)\b', re.I)
 _LOGICAL = frozenset({'supports', 'undermines'})
 _CAUSAL = frozenset({'increases', 'decreases', 'constrains', 'causes'}) | _LOGICAL
 _STRUCTURAL = frozenset({'is_a', 'alias_of', 'has'})
@@ -278,6 +300,7 @@ _VERB = dict(increases='increase', decreases='reduce', constrains='constrain', c
 _NOUN_BEFORE = frozenset('a an the this that these those its their our of for to in on with by and or'.split())
 _NOUN_AFTER = frozenset('is are was were has have had will can may of for to and or in on with that which by'.split())
 _BAD_START = frozenset('of for to in on at by with from and or but as than into over under across about via '
+                       'without through during after before within between among upon against '
                        'have has had been be is are was were do does did can will provide'.split())
 _PARTICIPLE = frozenset('been led come garnered obtained become shown made seen grown achieved demonstrated '
                         'enabled attracted received gained'.split())
@@ -286,15 +309,35 @@ _WH_START = frozenset('what whose which who whom how why where when although tho
 _CLAUSE = frozenset('have has had been is are was were be'.split())
 
 
+_BASE_VERB = frozenset('cause reduce mitigate prevent improve help enhance enable drive lead increase decrease '
+                       'induce trigger produce boost lower alleviate address'.split())
+_MODAL = frozenset('can cannot could may might must should would will shall'.split())
+_PURPOSE = re.compile(r'\bto\s+(?:help|enable|allow|ensure|make|support|achieve|demonstrate|show|keep|'
+                      r'(?:reduc|mitigat|prevent|alleviat|avoid|overcom|address|improv|lower|minimi|combat|tackl|'
+                      r'decreas|lessen|limit|suppress|eliminat|counteract|counter|curb|increas|boost|preserv|retain|'
+                      r'maintain|protect)\w*)\b')
+
+
 def usable_term(term):
     """A term must be a noun phrase: no leading preposition or verb, no pronoun-only phrase."""
     tokens = [t.casefold() for t in _tokens(term)]
     if not tokens or tokens[0] in _BAD_START or tokens[0] in _PRONOUN or tokens[0] in _WH_START:
         return False
+    if len(tokens) > 1 and tokens[0].endswith('s') and not tokens[0].endswith('ss') and _CUE.fullmatch(tokens[0]):
+        return False                                  # "improves MbPA": a verb phrase, not a noun phrase
     if tokens[0] in {'no', 'none', 'neither', 'any', 'every', 'each'}:
         return False                                  # a quantifier phrase, not a named quantity
     if term.lstrip().startswith(('#', '>', '*')):
         return False
+    if any(t in _MODAL for t in tokens):
+        return False                                  # "Replay method can reduce forgetting": a clause
+    if any(t[:1].isupper() and t[1:].islower() and t.endswith('s') and _CUE.fullmatch(t)
+           for t in _tokens(term)[1:]):
+        return False                                  # "Conditional Finetuning Reduces Forgetting": a title clause
+    if len(tokens) > 1 and tokens[0] in _BASE_VERB and tokens[1] not in {'of', 'in', 'for', 'to'}:
+        return False                                  # "cause hallucinations", "help enhance decoding": a verb phrase
+    if _PURPOSE.search(' '.join(tokens)):
+        return False                                  # "method to help classifiers": names a purpose, not a thing
     if re.search(r'[^\x00-\x7f\u2019]', term) and len(tokens) == 1:
         return False                                  # a bare symbol such as a Greek variable
     return not _CLAUSE.intersection(tokens[1:])
@@ -309,9 +352,14 @@ def _noun_use(sentence, match):
     if not before:
         return True                              # a sentence-initial cue has no subject
     if before[-1].casefold() in _NOUN_BEFORE:
-        return True
+        # "helps to reduce", "aims to lower": an infinitive after a helper verb, not a noun.
+        return not (before[-1].casefold() == 'to' and _HELPER_TAIL.search(' ' + ' '.join(before)))
     following = sentence[match.end():].lstrip()
-    return bool(after) and (after[0].casefold() in _NOUN_AFTER or bool(_CUE.match(following)))
+    # "power demand increases": a cue followed by an inflected cue verb is a noun. A base form after it is the
+    # object ("increase gate errors").
+    nxt = _CUE.match(following)
+    return bool(after) and (after[0].casefold() in _NOUN_AFTER
+                            or bool(nxt) and nxt.group(0).split()[0].casefold().endswith(('s', 'ed')))
 
 
 def _cue_kind(match):
@@ -358,10 +406,13 @@ def lexical_relations(sentence):
         if _noun_use(sentence, match):
             continue
         kind, reverse = _cue_kind(match)
-        before = _SUBJECT_CUT.split(sentence[:match.start()])[-1]
+        before = _HELPER_TAIL.sub('', _SUBJECT_CUT.split(sentence[:match.start()])[-1])
         after = _OBJECT_CUT.split(sentence[match.end():])[0]
         subject = _clean_term(_tokens(before), keep='tail')
-        obj = _clean_term(_tokens(after), keep='head')
+        after_tokens = _tokens(after)
+        cut = next((i for i, t in enumerate(after_tokens) if i and t[:1].isupper() and t[1:].islower() and _CUE.fullmatch(t)), None)
+        # ("catastrophic forgetting Require more memory": PDF text ran two lines together at a capitalized verb)
+        obj = _clean_term(after_tokens[:cut], keep='head')
         if not subject or not obj or not usable_term(subject) or not usable_term(obj):
             continue
         negative = bool(_NEGATION.search(sentence[max(0, match.start() - 40):match.start()])
@@ -762,20 +813,39 @@ class Candidate:
     edges: tuple
 
 
-_GENERIC_HEAD = frozenset('model ai system method approach result work paper task application technique way '
+_GENERIC_HEAD = frozenset('model ai system method approach result work paper task application technique way learning '
                           'problem number amount use process framework study analysis one time year factor '
                           'performance case value'.split())
+
+
+# "balance between preventing forgetting" is a balance, "model to counteract forgetting" a model.
+_HEAD_CUT = frozenset('of for in on between to with without from by via through against during under among'.split())
 
 
 def term_head(key):
     """The head noun of a term key: the last content word before a prepositional phrase."""
     words = key.split()
     for index, word in enumerate(words):
-        if word in ('of', 'for', 'in', 'on') and index:
+        if word in _HEAD_CUT and index:
             words = words[:index]
             break
     content = [w for w in words if w not in _stop()]
     return content[-1] if content else (words[-1] if words else '')
+
+
+# A term that names an action on a quantity ("reducing forgetting", "model to counteract forgetting") is the
+# opposite or a different quantity, never the quantity itself.
+_DIRECTION_PREFIX = re.compile(r'(?:^|\s)(?:reduc|mitigat|prevent|alleviat|avoid|overcom|address|increas|improv|'
+                               r'lower|minimi|combat|tackl|decreas|lessen|limit|suppress|eliminat|counteract|'
+                               r'counter|fight|curb|lack of|absence of)\w*\b')
+
+
+# "less forgetting", "little forgetting" name the absence of the quantity, not the quantity.
+_DIMINISHED = re.compile(r'(?:^|\s)(?:less|little|fewer|negligible|no|zero|minimal)\b')
+
+
+def _directional(key):
+    return bool(_DIRECTION_PREFIX.search(key) or _DIMINISHED.search(key))
 
 
 def related(left, right):
@@ -785,6 +855,8 @@ def related(left, right):
     """
     if left == right:
         return 1.0
+    if _directional(left) != _directional(right):
+        return None        # "reducing catastrophic forgetting" is the opposite quantity, not the same one
     head = term_head(left)
     if not head or head != term_head(right):
         return None
@@ -939,7 +1011,11 @@ def abductive_check(candidate, similar=None):
             return dict(relation=relation, certainty=0.85 * shared, anchors=(first.subject, second.subject, first.object),
                         keys=(first.subject_key, second.subject_key, first.object_key), via=[],
                         same_quantity=shared < 1.0), None
-        if {first.kind, second.kind} <= {'constrains', 'decreases'}:
+        if first.kind == second.kind == 'decreases':
+            # Two interventions that each reduce the same outcome are not bottlenecks of it. The testable
+            # question is whether their gains add up or overlap; it ranks below mechanistic readings.
+            relation, certainty = 'jointly_reduce', 0.6
+        elif {first.kind, second.kind} <= {'constrains', 'decreases'}:
             relation, certainty = 'co_constrain', 0.9
         elif signs == {1, -1}:
             relation, certainty = 'offset', 0.85
@@ -1053,7 +1129,17 @@ def _specificity(graph, keys):
 _VAGUE = frozenset("""associated somewhat such way case thing part lot year month day week time factor value result
     number amount level kind type aspect set use order fact example instance respect term half rest end top method
     approach technique work paper study edition ingredient enhancement condition impact similar increase behavior
-    behaviour match combination discrepancy occurrence observation finding phenomenon situation""".split())
+    behaviour match combination discrepancy occurrence observation finding phenomenon situation majority
+    minority""".split())
+# "problem", "challenge" name something only with a content modifier ("combination problem"); with no modifier or
+# only an evaluative one ("serious problems", "a major challenge") they name nothing measurable.
+_PROBLEM_HEAD = frozenset('problem challenge difficulty concern issue question performance'.split())
+_EVALUATIVE = frozenset('''serious major minor big great significant important key critical main common open
+    fundamental various many several numerous well-known known widespread persistent severe notable suboptimal
+    better worse poor good strong weak optimal improved degraded overall'''.split())
+# A single generic noun ("models", "approach") names no particular quantity or intervention.
+_BARE_GENERIC = frozenset('''model method approach system framework technique work paper study task result algorithm
+    strategy scheme procedure solution baseline variant architecture pipeline mechanism'''.split())
 _BARE_ADJECTIVE = frozenset('''regulatory associated facilitated similar various different important significant
     relevant available possible effective efficient large small high low new recent current technical economic
     environmental computational sufficient necessary critical key global local general specific overall'''.split())
@@ -1062,6 +1148,8 @@ _CONJUNCTION_START = frozenset('because since although though while whereas unle
 _QUANTIFIER_START = frozenset('none no all some each one any most few several'.split())
 _COMPARATIVE = frozenset('larger smaller higher lower faster slower better worse greater fewer more less bigger '
                          'longer shorter cheaper newer older'.split())
+_TRAILING_PARTICIPLE = frozenset('''caused induced observed reported seen shown introduced proposed used obtained
+    achieved described mentioned discussed associated related due'''.split())
 _NUMBER_WORD = frozenset('one two three four five six seven eight nine ten hundred thousand million billion'.split())
 
 
@@ -1100,6 +1188,8 @@ def artefact_reason(term):
         # function word ("photothermal" embeds "to" and "the" but not "of").
         if len(lowered) >= 12 and ('of' in lowered or 'our' in lowered) and sum(w in lowered for w in _JOINED) >= 2:
             return 'merged_words'
+    if re.search(r'[A-Z]{2,}[a-z]{4,}', term):
+        return 'merged_words'         # "SA-SFTconsistently": extraction dropped the space after an acronym
     if _COMPARATOR.search(term):
         return 'comparator_quantity'
     if _PARTITIVE.search(term):
@@ -1117,8 +1207,8 @@ def _malformed(term):
     if not tokens or len(tokens) > _MAX_TERM_WORDS or len(term) > 80:
         return True
     lowered = [t.casefold() for t in tokens]
-    if lowered[-1] in _TRAILING_BAD | _DET or lowered[0] in _TRAILING_BAD or lowered[-1] == 'such':
-        return True
+    if lowered[-1] in _TRAILING_BAD | _DET or lowered[0] in _TRAILING_BAD or 'such' in lowered:
+        return True                                   # "such hallucinations" points back to another sentence
     if all(t in _PRONOUN for t in lowered) or lowered[0] in _PRONOUN:
         return True
     if lowered[0] in _QUANTIFIER_START and len(lowered) > 1 and lowered[1] in {'of', 'these', 'those', 'the'}:
@@ -1134,10 +1224,30 @@ def _malformed(term):
         return True                                   # a bare adjective or participle names no quantity
     if lowered[0] in _CONJUNCTION_START:
         return True
+    if len(lowered) > 1 and (lowered[-1] in _COMPARATIVE or lowered[-1] in _TRAILING_PARTICIPLE):
+        return True                                   # "forgetting caused", "tuning methods better": cut mid-clause
     content = _content(tokens)
     if not content or all(word in _VAGUE for word in content):
         return True
+    if len(content) == 1 and content[0] in _BARE_GENERIC:
+        return True
+    cut = next((i for i, t in enumerate(lowered) if t in _HEAD_CUT and i), len(lowered))
+    head_words = _content(tokens[:cut])
+    if head_words and all(w in _BARE_GENERIC for w in head_words):
+        return True                                   # "model from an arbitrary dataset": the head names nothing
+    if content[-1] in _PROBLEM_HEAD and all(w in _EVALUATIVE | _BARE_ADJECTIVE for w in content[:-1]):
+        return True
     return term_head(term_key(term)) in _VAGUE
+
+
+def weak_term_reason(term):
+    """Why ``term`` cannot anchor a hypothesis (artefact, malformed, vague or not a noun phrase), or None."""
+    reason = artefact_reason(term)
+    if reason:
+        return reason
+    if not usable_term(term):
+        return 'not_a_noun_phrase'
+    return 'malformed' if _malformed(term) else None
 
 
 def _contains(left, right):
@@ -1232,9 +1342,11 @@ def hypothesis_text(candidate, reading):
     a, b, hub = reading['anchors']
     if reading['relation'] == 'co_constrain':
         return (f'{a} and {b} may jointly constrain {hub}, so relieving one may shift the bottleneck to the other.')
+    if reading['relation'] == 'jointly_reduce':
+        return f'{a} and {b} may both reduce {hub}, and their gains may overlap rather than add up.'
     if reading['relation'] == 'offset':
         up, down = (a, b) if _sign(edges[0].kind) == 1 else (b, a)
-        return f'Gains in {hub} from {up} may be offset by {down}.'
+        return f'The increase in {hub} from {up} may be offset by {down}.'
     if reading['relation'] == 'jointly_drive':
         return f'{a} and {b} may jointly drive {hub}, and their effects may compound.'
     if reading['relation'] == 'jointly_affect':
@@ -1270,6 +1382,9 @@ def falsification(candidate, reading):
     if reading['relation'] == 'co_constrain':
         return (f'Relieve {a} alone while measuring {hub}. The hypothesis fails if {hub} keeps improving without '
                 f'{b} becoming the binding limit, or if relieving {b} alone has no effect.')
+    if reading['relation'] == 'jointly_reduce':
+        return (f'Measure {hub} under {a} alone, {b} alone and both together. The hypothesis fails if the combined '
+                'reduction equals the sum of the separate reductions.')
     if reading['relation'] == 'offset':
         return (f'Measure {hub} where both {a} and {b} vary independently. The hypothesis fails if the effect of '
                 'one does not shrink when the other is present.')
@@ -1307,12 +1422,66 @@ def _identity(candidate, reading):
 HUB_CAP = 3      # at most this many returned hypotheses may share one bridge or hub term
 
 
-def _similarity(encode, edges, budget=None):
-    """Encode every term that could join another term by head noun; return a cosine lookup."""
+_TERM_VECTORS = None           # encoder object -> {surface: unit vector}; weakly keyed, so it dies with the encoder
+_TERM_CACHE_LIMIT = 200000
+
+
+def _term_cache(encode):
+    """Per-encoder cache of unit term vectors, or None when the encoder cannot be keyed safely."""
+    global _TERM_VECTORS
+    import weakref
+    owner = getattr(encode, '__self__', None)
+    if owner is None:
+        return None
+    if _TERM_VECTORS is None:
+        _TERM_VECTORS = weakref.WeakKeyDictionary()
+    try:
+        cache = _TERM_VECTORS.get(owner)
+        if cache is None:
+            cache = _TERM_VECTORS[owner] = {}
+    except TypeError:
+        return None
+    return cache
+
+
+def _unit_vectors(encode, surfaces, budget=None):
+    """Unit vectors for ``surfaces``, encoding only those not cached for this encoder."""
+    import numpy as np
+    cache = _term_cache(encode)
+    known = cache if cache is not None else {}
+    missing = [surface for surface in surfaces if surface not in known]
+    fresh = {}
+    if missing:
+        if budget: budget.check()
+        vectors = np.asarray(encode(missing), dtype=float).reshape(len(missing), -1)
+        if budget: budget.check()
+        norms = np.linalg.norm(vectors, axis=1)
+        norms[norms == 0] = 1.0
+        fresh = {surface: vectors[i] / norms[i] for i, surface in enumerate(missing)}
+        if cache is not None:
+            if len(cache) + len(fresh) > _TERM_CACHE_LIMIT:
+                cache.clear()
+            cache.update(fresh)
+    return {surface: fresh[surface] if surface in fresh else known[surface] for surface in surfaces}
+
+
+def _similarity(encode, edges, budget=None, *, lazy=False):
+    """Cosine lookup for terms that could join another term by head noun.
+
+    Eager (default): encode every such term up front, for the candidate search. ``lazy``: encode a pair only when it
+    is asked for, for checks that compare a few pairs over a large graph. Both reuse cached term vectors.
+    """
     if budget: budget.check()
     if encode is None:
         return None, 0
-    import numpy as np
+    if lazy:
+        def similar_lazy(a, b):
+            try:
+                unit = _unit_vectors(encode, list(dict.fromkeys((a, b))), budget)
+            except (ValueError, RuntimeError, OSError):
+                return None
+            return float(unit[a] @ unit[b])
+        return similar_lazy, 0
     by_head = {}
     for edge in edges:
         if budget: budget.check()
@@ -1322,14 +1491,9 @@ def _similarity(encode, edges, budget=None):
     if not surfaces:
         return (lambda a, b: None), 0
     try:
-        if budget: budget.check()
-        vectors = np.asarray(encode(surfaces), dtype=float).reshape(len(surfaces), -1)
-        if budget: budget.check()
+        unit = _unit_vectors(encode, surfaces, budget)
     except (ValueError, RuntimeError, OSError):
         return None, 0
-    norms = np.linalg.norm(vectors, axis=1)
-    norms[norms == 0] = 1.0
-    unit = {surface: vectors[i] / norms[i] for i, surface in enumerate(surfaces)}
 
     def similar(a, b):
         if a not in unit or b not in unit:
@@ -1446,17 +1610,8 @@ def run_frontier(topic, rows, *, limits=None, clock=time.monotonic, encode=None,
     # Diversity: up to HUB_CAP entries per bridge or hub term first, then the rest in rank order, so one
     # well-connected term cannot fill the list while alternatives exist. Nothing is dropped for lack of them.
     limit = min(limits.max_results, HARD_CAP)
-    per_term, first, deferred = Counter(), [], []
-    for item in hypotheses:
-        # Spread by the hub and by every anchor, so one well-connected side term cannot fill the list.
-        terms = {item['hub'], *(term_key(a) for a in item['anchors'])}
-        if all(per_term[t] < HUB_CAP for t in terms):
-            first.append(item)
-            per_term.update(terms)
-        else:
-            deferred.append(item)
-    returned = (first + deferred)[:limit]
-    receipt['hub_deferred'] = len(deferred)    # entries moved behind more varied ones (none dropped)
+    ordered, receipt['hub_deferred'] = _diversify(hypotheses)    # entries moved behind more varied ones (none dropped)
+    returned = ordered[:limit]
     focus_stems = set(focus)
     if screen:
         returned, receipt['screen'] = _screen(hypotheses, graph, focus_stems, limit, screen)
@@ -1478,6 +1633,23 @@ def run_frontier(topic, rows, *, limits=None, clock=time.monotonic, encode=None,
                    relation_edges=len(graph.edges), scoped_edges=len(edges), budget_used=_used(budget),
                    incomplete=incomplete, stop_reason=stop_reason, shortage=shortage)
     return receipt
+
+
+def _diversify(items):
+    """Order ``items`` so varied entries come first; returns (ordered, deferred count). Nothing is dropped.
+
+    Up to HUB_CAP entries per hub or anchor term (so "A and B may jointly drive X" for every pair of X's causes
+    cannot fill the list), then the rest in their given order. The screened list uses it too.
+    """
+    per_term, first, deferred = Counter(), [], []
+    for item in items:
+        terms = {item['hub'], *(term_key(a) for a in item['anchors'])}
+        if all(per_term[t] < HUB_CAP for t in terms):
+            first.append(item)
+            per_term.update(terms)
+        else:
+            deferred.append(item)
+    return first + deferred, len(deferred)
 
 
 def _terms_of(item):
@@ -1502,6 +1674,7 @@ def _screen(hypotheses, graph, focus_stems, limit, options):
                    and item['scores']['deductive_relevance'] < GENERIC_RELEVANCE_KEEP)
         (dropped if generic else kept).append(item)
     kept.sort(key=lambda h: (-(0.6 * h['scores']['deductive_relevance'] + 0.4 * h['scores']['novelty']), h['id']))
+    kept, _ = _diversify(kept)
     return kept[:limit], dict(applied=True, shortlist=options['shortlist'], dropped_generic=len(dropped),
                               dropped_ids=[h['id'] for h in dropped][:200],
                               rank='0.6 x deductive_relevance + 0.4 x novelty',
@@ -1532,7 +1705,8 @@ def _check_leading(items, rows, graph, encode, budget, novelty=False):
     from cpu_llm.deepen import _Sentences, run_deepen
     try:
         budget.check()
-        similar, _ = _similarity(encode, list(graph.edges.values()), budget)
+        # Lazy: a check compares a few pairs; encoding every term of the whole graph used to exhaust the deadline.
+        similar, _ = _similarity(encode, list(graph.edges.values()), budget, lazy=True)
         sentences = _Sentences(rows, budget)
         for item in items:
             budget.check()
@@ -1653,6 +1827,9 @@ def execute_frontier(app, message, topic, *, options=None, caller=None, as_of=No
                            encode=getattr(pipeline, 'encode_texts', None), screen=options.get('screen'),
                            axiom_sources=options.get('axiom_sources') or tuple(getattr(app, 'axiom_sources', ()) or ()))
     receipt['snapshot'] = dict(as_of=when, chunk_count=len(rows))
+    # The engine is only as good as the stored text: flag hypotheses whose cited chunks are damaged or noisy.
+    from cpu_llm.kb_validation import citation_warnings
+    receipt['source_quality'] = citation_warnings(receipt['hypotheses'], rows)
     if receipt['status'] == 'insufficient_evidence' and not receipt['hypotheses']:
         text = format_reply(receipt) + '\nNo candidate survived the filters.'
     else:

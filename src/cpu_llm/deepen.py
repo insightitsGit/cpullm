@@ -36,6 +36,7 @@ _TEXT_FORMS = (
                          r'(?P<c>.+?) through (?P<b>.+?)$', re.I)),
     ('convergent', re.compile(r'^(?P<a>.+?) and (?P<b>.+?) may (?P<verb>jointly (?:constrain|drive|support|undermine)|'
                               r'interact in their effect on) (?P<c>.+?)(?:,.*)?$', re.I)),
+    ('convergent', re.compile(r'^(?P<a>.+?) and (?P<b>.+?) may (?P<verb>both reduce) (?P<c>.+?)(?:,.*)?$', re.I)),
     ('convergent', re.compile(r'^gains in (?P<c>.+?) from (?P<a>.+?) may be offset by (?P<b>.+?)$', re.I)),
     ('divergent', re.compile(r'^(?P<a>.+?) and (?P<b>.+?) may (?:move together|stand or fall together) because '
                              r'both (?:depend on|rest on) (?P<c>.+?)$', re.I)),
@@ -127,7 +128,7 @@ def read_hypothesis(value, *, free_form=True):
             relation = value.get('relation')
             if relation is not None and (not isinstance(relation, str) or relation not in {'increases', 'decreases', 'constrains', 'affects',
                     'causes', 'supports', 'undermines', 'jointly_drive', 'jointly_affect', 'jointly_support',
-                    'jointly_undermine', 'co_constrain', 'offset', 'contested', 'common_driver', 'common_ground'}):
+                    'jointly_undermine', 'co_constrain', 'jointly_reduce', 'offset', 'contested', 'common_driver', 'common_ground'}):
                 raise ValueError('Unsupported hypothesis relation.')
             if pattern == 'chain':
                 return HypothesisSpec(pattern, anchors[0], via[0], anchors[1], via,
@@ -147,14 +148,14 @@ def read_hypothesis(value, *, free_form=True):
                         'contribute to': 'causes', 'affect': 'affects', 'support': 'supports',
                         'undermine': 'undermines', 'jointly drive': 'jointly_drive',
                         'jointly constrain': 'co_constrain', 'jointly support': 'jointly_support',
-                        'jointly undermine': 'jointly_undermine'}.get(verb.lower() if verb else None)
+                        'jointly undermine': 'jointly_undermine', 'both reduce': 'jointly_reduce'}.get(verb.lower() if verb else None)
             via = tuple(_term(v) for v in re.split(r'\s+and\s+then\s+', b, flags=re.I)) if pattern == 'chain' else ()
             if len(via) > 2:
                 raise ValueError('Frontier supports at most three path links.')
             count = len(via) + 1 if pattern == 'chain' else 2
             expected = (None,) * count
             if pattern == 'convergent':
-                kind = {'jointly_drive': 'increases', 'co_constrain': 'constrains',
+                kind = {'jointly_drive': 'increases', 'co_constrain': 'constrains', 'jointly_reduce': 'decreases',
                         'jointly_support': 'supports', 'jointly_undermine': 'undermines'}.get(relation)
                 expected = (kind, kind)
                 if text.lower().startswith('gains in '):

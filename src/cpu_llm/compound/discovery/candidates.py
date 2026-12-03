@@ -20,7 +20,7 @@ CLAIM_STATUS = "UNVERIFIED_HYPOTHESIS"
 POSITIVE = frozenset({"increases", "causes", "supports", "drives", "raises", "enables", "jointly_drive",
                       "jointly_support", "produces", "generates"})
 NEGATIVE = frozenset({"decreases", "constrains", "limits", "reduces", "undermines", "lowers", "inhibits",
-                      "jointly_undermine", "co_constrain", "offset"})
+                      "jointly_undermine", "co_constrain", "jointly_reduce", "offset"})
 
 
 def sign(predicate: str) -> int:

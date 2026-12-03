@@ -415,3 +415,13 @@ def test_bridge_neighbours_are_independent_of_the_hash_seed():
                               env={**__import__('os').environ, "PYTHONHASHSEED": str(seed)}).stdout
                for seed in (1, 2, 3, 4)}
     assert outputs == {"['density', 'efficiency']\n"}
+
+
+def test_synthesis_gate_rejects_vague_and_generic_terms(snapshot):
+    index = RelationIndex.build(ROWS)
+    base = dict(producer='cpu_synthesis', operator='downstream_extension', parent_ids=('a',))
+    for obj in ('serious problems', 'challenge', 'well-known phenomenon', 'models'):
+        candidate = Candidate(subjects=('Heat reuse',), predicate='reduces', object=obj, via=('cooling demand',),
+                              text=f'Heat reuse may reduce {obj} through cooling demand.', **base)
+        verdict, reasons = gate(candidate, index=index, verifier=ClaimVerifier(snapshot), seen=set(), objective_terms=set())
+        assert verdict == 'rejected' and reasons[0].startswith('weak term'), obj

@@ -386,17 +386,24 @@ class VectorPrismIndex:
         with conn.transaction() if conn is not None else nullcontext(), executor as pool:
             if replace_prefix:
                 self.save_chunks([], replace_prefix=replace_prefix)
+            # Encode in length order: a batch is padded to its longest text, so mixing a long chunk with short ones
+            # makes the encoder pay for padding (one 32-chunk batch took 3.7 s or 10.3 s depending on the mix).
+            # Each text's vector does not depend on its batch; rows are written and returned in source order.
+            order = sorted(range(len(chunks)), key=lambda i: (len(chunks[i][1]), i))
+            encoded_at: dict = {}
             window_size = 32 * encoder_workers
-            for start in range(0, len(chunks), window_size):
-                batches = [chunks[offset:min(offset + 32, len(chunks))]
-                           for offset in range(start, min(start + window_size, len(chunks)), 32)]
-                texts = [[text for _, text in batch] for batch in batches]
+            for start in range(0, len(order), window_size):
+                batches = [order[offset:min(offset + 32, len(order))]
+                           for offset in range(start, min(start + window_size, len(order)), 32)]
+                texts = [[chunks[i][1] for i in batch] for batch in batches]
                 encodings = (pool.map(self.pipeline.encode_texts, texts) if pool is not None
                              else map(self.pipeline.encode_texts, texts))
                 for batch, encoded in zip(batches, encodings, strict=True):
-                    for (document_id, text), tensor in zip(batch, encoded, strict=True):
-                        write_stamped_tensor(self.db, document_id, text, tensor)
-                        vectors.append(tensor)
+                    for i, tensor in zip(batch, encoded, strict=True):
+                        encoded_at[i] = tensor
+            for i, (document_id, text) in enumerate(chunks):
+                write_stamped_tensor(self.db, document_id, text, encoded_at[i])
+                vectors.append(encoded_at[i])
         return vectors
 
     def save_version(self, document_id: str, text: str, timestamp: int) -> int:

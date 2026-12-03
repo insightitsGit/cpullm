@@ -774,6 +774,31 @@ simplifies a small set of context-checked expressions. Quotations and evidence a
 
 [Chunk management](docs/chunk-management-spec.md) · [Ingestion performance](docs/ingestion-performance-spec.md).
 
+### Knowledge-base validation
+
+Frontier, Deepen and Invention reason only over what was ingested, so a damaged corpus gives damaged hypotheses.
+`app.validate_kb("catastrophic forgetting")` grades the stored knowledge base for the caller's sources (read-only,
+deterministic) and returns, per document, a verdict (`ok`, `review`, `exclude_suggested`) with reasons:
+
+- **Text integrity:** words split by PDF extraction ("kno wledge"), line-break hyphens ("catas- trophic"), marks
+  inside words ("na¨ıve"), merged words ("SA-SFTconsistently"), replacement and control characters.
+- **Noise:** bibliography chunks, tables and equations, fragments, duplicate chunks (which look like independent
+  support).
+- **Topic coverage:** documents that never mention the topic can only add off-topic hubs.
+- **Engine readiness:** the relations each document gives the engines, and the share whose terms are too weak to
+  anchor a hypothesis.
+
+The grade runs from A (ready) to D (fix the corpus first), with advice. Nothing is deleted: excluding a document is
+the owner's decision (`delete_source`). `app.ingest(path, validate="report")` adds the same report for the files
+being ingested; `validate="repair"` also joins extraction breaks that the ingested text itself attests ("kno
+wledge" becomes "knowledge" only when "knowledge" occurs elsewhere) before storing, and counts every repair.
+Frontier responses carry `source_quality`, and a hypothesis that cites a damaged or noisy chunk carries
+`source_warnings`.
+
+On 86 full-text arXiv papers about catastrophic forgetting (6,033 chunks), the report took 10 s: grade B, 2
+documents suggested for exclusion (one never mentions the topic), 219 chunks with repairable breaks, and 46% of
+extracted relations with a weak term.
+
 ### Optional external LLM fallback
 
 Off by default. A configured provider adapter can answer eligible unsupported standalone requests. Those replies
