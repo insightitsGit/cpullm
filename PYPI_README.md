@@ -1,7 +1,9 @@
-# CPU-LLM: Evidence-Based AI Engine
+# CPU-LLM: Evidence-Governed Reasoning Engine
 
-**A CPU-first, neuro-symbolic evidence engine: it answers from your documents with exact citations, checks rules and
-calculations deterministically, and proposes cited, unverified research hypotheses.**
+**A CPU-first, neuro-symbolic reasoning engine. It answers from your documents with exact citations, checks rules and
+calculations deterministically, and generates and tests cited research hypotheses. An orchestrator plans the work
+across its nodes, and external LLMs can be added as contributors that never override its evidence and policy
+checks.**
 
 [![PyPI](https://img.shields.io/pypi/v/cpu-llm)](https://pypi.org/project/cpu-llm/)
 [![Code license Apache 2.0](https://img.shields.io/badge/Code-Apache_2.0-green)](https://github.com/insightitsGit/cpullm/blob/main/LICENSE)
@@ -31,19 +33,28 @@ Author **Amin Parva, Independent Engineer**. Code under Apache 2.0; free for ind
 combines relationships across ingested papers into proposed explanations that
 need not appear in any single passage. [Deepen](#deepen-examine-one-hypothesis)
 develops a selected hypothesis into cited evidence checks, predictions,
-confounders, and an experiment plan. This supports literature exploration and
-experiment design on CPUs; a generated combination is not necessarily new to
-science, and its proposed experiment still needs to be run.
+confounders, and an experiment plan, and the
+[Meta-Orchestrator](#the-meta-orchestrator) can chain these steps in research mode.
+[Knowledge-base validation](#knowledge-base-validation) grades the corpus first,
+because hypotheses are only as good as the ingested text. This supports literature
+exploration and experiment design on CPUs; a generated combination is not
+necessarily new to science, and its proposed experiment still needs to be run.
 
 ## What it is, and what it is not
 
 - **It is** an embeddable Python library and a local HTTP service. You ingest your documents (stored in
   PostgreSQL/pgvector), ask questions or give commands, and get back a structured result: an answer bound to exact
   source spans, a deterministic calculation, a refusal, or a labelled hypothesis.
-- **It is not a large language model.** Despite the name, no billion-parameter model writes its answers. It uses
-  small trained models for meaning and grammar (the `all-mpnet-base-v2` sentence encoder, an optional spaCy parser,
-  trained projection heads) and symbolic code for retrieval, rules, arithmetic and checks. "CPU-LLM" refers to its
-  CPU-first language pipeline.
+- **It is not a large language model.** Despite the name, no billion-parameter model is needed or writes its
+  answers by default. It uses small trained models for meaning and grammar (the `all-mpnet-base-v2` sentence
+  encoder, an optional spaCy parser, trained projection heads) and symbolic code for retrieval, rules, arithmetic
+  and checks. "CPU-LLM" refers to its CPU-first language pipeline, and it runs fully offline.
+- **It can work with external LLMs, but stays the judge.** Opt-in [hybrid modes](#external-llms-under-cpu-judgment-experimental)
+  let an external model contribute drafts, critiques or hypotheses. Every contribution is checked against your
+  sources and deterministic policy; it cannot override them, is never labelled verified without support, and
+  disclosure of your data is deny-by-default. This is experimental.
+- **It plans multi-step work.** The opt-in [Meta-Orchestrator](#the-meta-orchestrator) chooses which nodes to run,
+  within budgets, tenant policy and audit, and records every decision.
 - **Every output says what kind of claim it is.**
   - **Source-backed:** quoted spans with document IDs, offsets and chunk hashes.
   - **Derived:** a replayable rule proof or an exact calculation.
@@ -58,6 +69,8 @@ science, and its proposed experiment still needs to be run.
 | Checking stated rules, intervals and arithmetic with an inspectable trace | Questions your documents do not cover |
 | Cited reports and documents assembled from your sources | Creative prose (only bounded, source-checked wording is produced) |
 | Literature synthesis: finding untested connections across many documents, then checking each one | Proving theorems or running experiments; hypotheses stay unverified |
+| Checking that a document corpus is fit for reasoning before relying on it | Cleaning or converting PDFs (it reports damage and repairs only attested breaks) |
+| Adding an external LLM's ideas while keeping evidence and policy decisions deterministic | Letting a model act on its own; financial and clinical actions need human approval |
 | Running on ordinary CPUs, offline, with repeatable results | GPU-scale generation |
 
 ## Quickstart
