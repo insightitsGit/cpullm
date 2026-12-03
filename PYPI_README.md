@@ -147,6 +147,7 @@ body. Most can be triggered by the prompt itself or by an explicit option.
 | Ranked hypotheses across the whole knowledge base | "Frontier: X", "What unexplored connections exist around X?" | `frontier=True` or `{...}` | `frontier.hypotheses` | unverified, checked |
 | Check one hypothesis link by link, with a test plan | "Deepen: …", "Check this hypothesis: …", "Deepen idea 3" | `deepen=<hypothesis>` | `deepen` | unverified, checked |
 | Count, list or delete chunks | "List chunks for notes.pdf" | `app.chunk_inventory()`, `app.delete_chunk()` | `chunk_inventory` | — |
+| Grade the knowledge base for the engines (Python only) | — | `app.validate_kb("topic")`, `ingest(..., validate="report" \| "repair")` | `grade`, `documents[].verdict`, `advice` | diagnostic |
 | Simpler wording | "… Use simple English." | `target_level="A2"` with `Appliance(prismlexicon=True)` | `reply.text` | same as the answer |
 
 Natural wording routes to the specialist nodes only when the prompt clearly asks for them. Ordinary questions keep
@@ -622,7 +623,10 @@ at ranks 5–26. In that run, 110 of 300 distinct entries appeared under several
 
    Document artefacts are always filtered: section headers, author names, merged words.
 3. **Give broad topics time.** Pass `"limits": {"max_seconds": 120}` and check `incomplete`. When checks are
-   requested, generation stops at 80% of the budget so the checks can run.
+   requested, generation stops at 80% of the budget so the checks can run. On 6,033 full-text chunks a screened
+   run took 64 s with all 15 checks done, and 22 s when repeated (term vectors are reused within the process).
+   Entries that cite damaged or noisy chunks carry `source_warnings`; see
+   [Knowledge-base validation](#knowledge-base-validation).
 4. **Act on `lead_status`, not the verdict alone:**
    - only `testable` leads come with an experiment design;
    - `needs_semantic_resolution` and `contested_tension` get a `resolve_first` plan;
@@ -770,7 +774,9 @@ simplifies a small set of context-checked expressions. Quotations and evidence a
 - **Deleting one chunk:** "Delete chunk notes-p0001" or `app.delete_chunk(...)` returns a preview and a
   confirmation token (five minutes, tied to the caller and row revision). Team callers need the `admin` role.
 - **Large files:** `app.ingest("book.pdf", encoder_workers=4)` tries parallel encoding (one to four workers). A
-  162-page PDF took 85.7 s with one worker.
+  162-page PDF took 85.7 s with one worker. Chunks are encoded in length order, and fact terms already seen are not
+  encoded again; on a 5,684-chunk knowledge base a 36k-character paper takes about 13–14 s. For a folder,
+  `consolidate="end"` runs the resonance consolidation once at the end instead of after every document.
 
 [Chunk management](https://github.com/insightitsGit/cpullm/blob/main/docs/chunk-management-spec.md) · [Ingestion performance](https://github.com/insightitsGit/cpullm/blob/main/docs/ingestion-performance-spec.md).
 
@@ -857,9 +863,9 @@ predate this release (`test_cycle_composition` ×2 and `test_request_pipeline_be
 PostgreSQL 16 with pgvector 0.8. The installed wheel was checked in a clean environment.
 [1.16.0 build validation](https://github.com/insightitsGit/cpullm/blob/main/docs/releases/1.16.0-build-validation.md) · [Testing results](https://github.com/insightitsGit/cpullm/blob/main/docs/testing-results.md).
 
-The compound-intelligence work, which is not yet in a PyPI release, reports **1,663 passed, 57 skipped, 3 xfailed
-and the same 3 pre-existing failures**. That run used the AI Doctor Engine installed, PostgreSQL 16 with pgvector
-0.8 and the cached encoder.
+The compound-intelligence work, which is not yet in a PyPI release, reports **1,674 passed, 63 skipped and the
+same 3 pre-existing failures** (after the Frontier fixes, speed-ups and knowledge-base validation). That run used
+the AI Doctor Engine installed, PostgreSQL 16 with pgvector 0.8 and the cached encoder.
 [Implementation Status](https://github.com/insightitsGit/cpullm/blob/main/docs/designs/hybrid-intelligence/CPU-LLM_Implementation_Status.md).
 
 Demos (after database and encoder setup):
