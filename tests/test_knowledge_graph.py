@@ -75,3 +75,17 @@ def test_normal_retrieval_can_add_graph_evidence_without_dense_hits(tmp_path):
     # Stale evidence is not returned if the source row no longer contains it.
     appliance.index.db.get_by_ids = lambda ids: [{'document_id': 'guide', 'chunk_text': 'Unrelated replacement.'}]
     assert _with_graph_paragraphs(appliance, 'coastal moth', []) == []
+
+
+def test_fact_endpoints_are_encoded_once_across_documents(tmp_path):
+    import numpy as np
+    from cpu_llm.knowledge_graph import KnowledgeGraph
+    seen = []
+    def encode(batch):
+        seen.extend(batch)
+        return [np.ones(4, dtype=np.float32) for _ in batch]
+    graph = KnowledgeGraph(tmp_path / 'kg.sqlite', encode_texts=encode)
+    graph.replace([('a-p0001', 'The moth is blue.')])
+    first = len(seen)
+    graph.replace([('b-p0001', 'The moth is blue.')])
+    assert first and len(seen) == first          # the same endpoints were not encoded again

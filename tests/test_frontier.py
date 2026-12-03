@@ -541,3 +541,127 @@ def test_leading_check_sees_contrary_evidence_outside_the_topic_scope():
     receipt = run_frontier('HBM supply', rows, deepen_top=5, encode=encode)
     chains = [h for h in receipt['hypotheses'] if h['pattern'] == 'chain' and h.get('check')]
     assert any(h['check']['verdict'] == 'contested' for h in chains), [h['check'] for h in chains]
+
+
+def test_two_interventions_that_reduce_the_same_outcome_are_not_called_bottlenecks():
+    from cpu_llm.deepen import read_hypothesis
+    rows = rows_of('Hebb mitigates catastrophic forgetting in continual learning.',
+                   'Elastic weight consolidation reduces catastrophic forgetting.')
+    texts = [h['text'] for h in run_frontier('catastrophic forgetting', rows)['hypotheses']]
+    assert not any('jointly constrain' in t for t in texts)
+    joint = [t for t in texts if 'may both reduce catastrophic forgetting' in t]
+    assert joint and joint[0].endswith('their gains may overlap rather than add up.')
+    spec = read_hypothesis(joint[0])
+    assert spec.relation == 'jointly_reduce' and spec.expected == ('decreases', 'decreases')
+    # A source that names a real limit keeps the bottleneck reading.
+    rows = rows_of('Memory bandwidth limits inference throughput.', 'Kernel launch overhead reduces inference throughput.')
+    assert any('jointly constrain' in h['text'] for h in run_frontier('inference throughput', rows)['hypotheses'])
+
+
+def test_subjects_stop_at_reporting_verbs_and_helper_verbs():
+    from cpu_llm.frontier import lexical_relations
+    first = lambda s: next(iter(lexical_relations(s)), None)
+    assert first('Experiments on HALU datasets show Token-Guard substantially reduces hallucinations.')[0] == 'Token-Guard'
+    assert first('Results demonstrate that EWC reduces catastrophic forgetting.')[0] == 'EWC'
+    assert first('Adding a retrieval component only slightly reduces hallucinations.')[0] == 'Adding a retrieval component'
+    assert first('We propose FSPO, which helps reduce hallucinations.') is None      # no subject, not "helps"
+    assert first('Contrastive decoding helps to reduce hallucinations.')[0] == 'Contrastive decoding'
+
+
+def test_vague_and_bare_generic_terms_cannot_anchor_a_hypothesis():
+    from cpu_llm.frontier import weak_term_reason
+    for term in ('serious problems', 'challenge', 'major challenges', 'well-known phenomenon', 'models', 'approach'):
+        assert weak_term_reason(term), term
+    for term in ('combination problem', 'alignment problem', 'hallucinations', 'large language models', 'EWC'):
+        assert weak_term_reason(term) is None, term
+
+
+def test_anaphoric_terms_and_wh_clauses_do_not_become_anchors():
+    from cpu_llm.frontier import lexical_relations, weak_term_reason
+    edges = list(lexical_relations('Detecting such hallucinations requires disentangling how Large Language Models '
+                                   '(LLMs) utilize external and parametric knowledge.'))
+    assert all('how' not in term.split() for edge in edges for term in (edge[0], edge[2]))
+    assert weak_term_reason('Detecting such hallucinations') == 'malformed'
+
+
+def test_full_text_artefacts_and_direction_words_are_handled():
+    from cpu_llm.frontier import lexical_relations, related, term_key, usable_term
+    assert related(term_key('catastrophic forgetting'), term_key('Reducing catastrophic forgetting')) is None
+    assert related(term_key('catastrophic forgetting'), term_key('severe catastrophic forgetting')) == 0.8
+    edge = next(iter(lexical_relations('Careful ﬁne-tuning reduces catastrophic forgetting.')))
+    assert edge[0] == 'Careful fine-tuning'
+    assert next(iter(lexical_relations('Abstract Incremental learning with pseudo-data reduces forgetting.')))[0] \
+        == 'Incremental learning with pseudo-data'
+    assert not usable_term('improves MbPA')
+    edge = next(iter(lexical_relations('Replay reduces catastrophic forgetting Require more memory.')))
+    assert edge[2] == 'catastrophic forgetting'
+
+
+def test_action_terms_and_generic_heads_do_not_bridge():
+    from cpu_llm.frontier import lexical_relations, related, term_key, weak_term_reason
+    cf = term_key('catastrophic forgetting')
+    for other in ('old model to counteract catastrophic forgetting', 'Replay method can reduce forgetting',
+                  'balance between preventing forgetting'):
+        assert related(cf, term_key(other)) is None, other
+    assert related(term_key('life-long learning'), term_key('selective learning')) is None
+    assert weak_term_reason('suboptimal performance') and weak_term_reason('fine-tuning performance') is None
+    assert next(iter(lexical_relations('Naïve fine-tuning increases forgetting.')))[0] == 'Naive fine-tuning'
+
+
+def test_term_vectors_are_cached_per_encoder_and_checks_encode_lazily():
+    import numpy as np
+    from cpu_llm.frontier import _similarity
+
+    class Encoder:
+        def __init__(self):
+            self.calls = []
+
+        def encode(self, texts):
+            self.calls.append(list(texts))
+            return np.array([[len(t), 1.0] for t in texts])
+
+    edge = lambda s, o: SimpleNamespace(subject=s, subject_key=s.casefold(), object=o, object_key=o.casefold())
+    edges = [edge('soft replay', 'model drift'), edge('hard replay', 'model drift')]
+    encoder = Encoder()
+    similar, encoded = _similarity(encoder.encode, edges)
+    assert encoded == 2 and similar('soft replay', 'hard replay') is not None
+    _similarity(encoder.encode, edges)
+    assert len(encoder.calls) == 1                     # second Frontier call reuses the cached vectors
+    lazy, encoded = _similarity(encoder.encode, edges * 50, lazy=True)
+    assert encoded == 0 and len(encoder.calls) == 1    # lazy lookup encodes nothing up front
+    assert lazy('soft replay', 'new term') is not None
+    assert encoder.calls[-1] == ['new term']           # and only the missing term when asked
+    other = Encoder()
+    _similarity(other.encode, edges)
+    assert len(other.calls) == 1                       # caches never cross encoders
+
+
+def test_full_text_live_run_errors_are_rejected():
+    from cpu_llm.frontier import _diversify, lexical_relations, related, term_head, term_key, weak_term_reason
+    # Spacing diaeresis and dotless i from PDF text keep the word whole.
+    assert next(iter(lexical_relations('So na¨ıve fine-tuning leads to catastrophic forgetting.')))[0] \
+        == 'naive fine-tuning'
+    # A clause or a title is not a term.
+    for clause in ('Replay method can reduce forgetting', 'Conditional Finetuning Reduces Forgetting',
+                   'method to help standard neural classifiers', 'old model to counteract forgetting',
+                   "without freezing the model's existing weights", 'SA-SFTconsistently', 'algorithm'):
+        assert weak_term_reason(clause), clause
+    assert weak_term_reason('regularization-based protection of important parameters') is None
+    # A balance between two things is a balance; less forgetting is not catastrophic forgetting.
+    assert term_head(term_key('balance between preventing forgetting')) == 'balance'
+    cf = term_key('catastrophic forgetting')
+    assert related(cf, term_key('balance between preventing forgetting')) is None
+    assert related(cf, term_key('less forgetting')) is None and related(cf, term_key('little forgetting')) is None
+    assert related(cf, term_key('severe catastrophic forgetting')) == 0.8
+    # The screened list is spread across hubs too.
+    items = [dict(hub='x', anchors=[f'a{i}', f'b{i}'], relation='jointly_drive') for i in range(6)]
+    items.append(dict(hub='y', anchors=['c', 'd'], relation='offset'))
+    ordered, deferred = _diversify(items)
+    assert [i['hub'] for i in ordered[:4]] == ['x', 'x', 'x', 'y'] and deferred == 3 and len(ordered) == 7
+    for fragment in ('would entail', 'catastrophic forgetting caused', 'Adapter-based tuning methods better'):
+        assert weak_term_reason(fragment), fragment
+    for fragment in ('cause hallucinations', 'help enhance model decoding', 'vast majority',
+                     'model from an arbitrary finetuning dataset'):
+        assert weak_term_reason(fragment), fragment
+    for term in ('retrieval latency for long documents', 'cause of hallucination', 'reward model hallucinations'):
+        assert weak_term_reason(term) is None, term

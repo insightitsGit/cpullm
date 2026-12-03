@@ -1,0 +1,543 @@
+{
+  "bridge": {
+    "cases": [
+      {
+        "attempts": 3,
+        "classification": "lexical_mismatch",
+        "corpus": "energy",
+        "expectation": "repairable",
+        "final_candidates": 7,
+        "original_candidates": 0,
+        "query": "cooler water",
+        "recovered": true,
+        "rejected_proposals": 0,
+        "seconds": 0.011,
+        "source_request": false,
+        "stop_reason": "adequate_candidates"
+      },
+      {
+        "attempts": 3,
+        "classification": "lexical_mismatch",
+        "corpus": "energy",
+        "expectation": "repairable",
+        "final_candidates": 10,
+        "original_candidates": 0,
+        "query": "electrical prices",
+        "recovered": true,
+        "rejected_proposals": 0,
+        "seconds": 0.013,
+        "source_request": false,
+        "stop_reason": "adequate_candidates"
+      },
+      {
+        "attempts": 3,
+        "classification": "lexical_mismatch",
+        "corpus": "energy",
+        "expectation": "repairable",
+        "final_candidates": 12,
+        "original_candidates": 2,
+        "query": "heat reusing",
+        "recovered": true,
+        "rejected_proposals": 0,
+        "seconds": 0.015,
+        "source_request": false,
+        "stop_reason": "adequate_candidates"
+      },
+      {
+        "attempts": 5,
+        "classification": "lexical_mismatch",
+        "corpus": "energy",
+        "expectation": "repairable",
+        "final_candidates": 2,
+        "original_candidates": 1,
+        "query": "chips energy",
+        "recovered": true,
+        "rejected_proposals": 5,
+        "seconds": 0.016,
+        "source_request": false,
+        "stop_reason": "no_valid_repair"
+      },
+      {
+        "attempts": 5,
+        "classification": "incompatible_relations",
+        "corpus": "solar",
+        "expectation": "repairable",
+        "final_candidates": 5,
+        "original_candidates": 1,
+        "query": "collected areas",
+        "recovered": true,
+        "rejected_proposals": 2,
+        "seconds": 0.013,
+        "source_request": false,
+        "stop_reason": "adequate_candidates"
+      },
+      {
+        "attempts": 3,
+        "classification": "incompatible_relations",
+        "corpus": "solar",
+        "expectation": "repairable",
+        "final_candidates": 5,
+        "original_candidates": 2,
+        "query": "satellite interferences",
+        "recovered": true,
+        "rejected_proposals": 0,
+        "seconds": 0.009,
+        "source_request": false,
+        "stop_reason": "adequate_candidates"
+      },
+      {
+        "attempts": 6,
+        "classification": "lexical_mismatch",
+        "corpus": "trap",
+        "expectation": "repairable",
+        "final_candidates": 2,
+        "original_candidates": 2,
+        "query": "bearings wearing",
+        "recovered": false,
+        "rejected_proposals": 0,
+        "seconds": 0.02,
+        "source_request": false,
+        "stop_reason": "no_improvement"
+      },
+      {
+        "attempts": 0,
+        "classification": "missing_coverage",
+        "corpus": "energy",
+        "expectation": "absent",
+        "final_candidates": 0,
+        "original_candidates": 0,
+        "query": "photosynthesis enzymes",
+        "recovered": false,
+        "rejected_proposals": 0,
+        "seconds": 0.002,
+        "source_request": true,
+        "stop_reason": "not_repairable:missing_coverage"
+      },
+      {
+        "attempts": 0,
+        "classification": "missing_coverage",
+        "corpus": "solar",
+        "expectation": "absent",
+        "final_candidates": 0,
+        "original_candidates": 0,
+        "query": "protein folding kinetics",
+        "recovered": false,
+        "rejected_proposals": 0,
+        "seconds": 0.001,
+        "source_request": true,
+        "stop_reason": "not_repairable:missing_coverage"
+      },
+      {
+        "attempts": 0,
+        "classification": "missing_coverage",
+        "corpus": "trap",
+        "expectation": "absent",
+        "final_candidates": 0,
+        "original_candidates": 0,
+        "query": "mortgage interest rates",
+        "recovered": false,
+        "rejected_proposals": 0,
+        "seconds": 0.001,
+        "source_request": true,
+        "stop_reason": "not_repairable:missing_coverage"
+      }
+    ],
+    "false_recovery_rate": 0.0,
+    "recovery_rate": 0.8571428571428571,
+    "source_requests_on_absent": 1.0
+  },
+  "cpu_count": 4,
+  "discovery": {
+    "energy": {
+      "configs": {
+        "cpu_synthesis": {
+          "config": "cpu_synthesis",
+          "contradicted": 0,
+          "contradiction_rate": 0.0,
+          "corpus_novel": 7,
+          "deterministic": true,
+          "distinct": 9,
+          "duplicate_rate": 0.0,
+          "exact_premise_rate": 1.0,
+          "gate_passed": 9,
+          "generations": 3,
+          "incremental_vs_union": 6,
+          "mechanisms": 3,
+          "operators": {
+            "competing_explanation": 3,
+            "downstream_extension": 5,
+            "upstream_extension": 1
+          },
+          "rejected_reasons": {
+            "duplicate": 29
+          },
+          "returned": 9,
+          "seconds": 0.02,
+          "stop_reason": "converged"
+        },
+        "frontier_alone": {
+          "config": "frontier_alone",
+          "contradicted": 0,
+          "contradiction_rate": 0.0,
+          "corpus_novel": 1,
+          "distinct": 3,
+          "duplicate_rate": 0.0,
+          "exact_premise_rate": 1.0,
+          "gate_passed": 3,
+          "mechanisms": 2,
+          "returned": 3,
+          "seconds": 0.005
+        },
+        "frontier_plus_invention": {
+          "config": "frontier_plus_invention",
+          "contradicted": 0,
+          "contradiction_rate": 0.0,
+          "corpus_novel": 1,
+          "distinct": 3,
+          "duplicate_rate": 0.0,
+          "exact_premise_rate": 1.0,
+          "gate_passed": 3,
+          "mechanisms": 2,
+          "returned": 3,
+          "seconds": 0.006
+        },
+        "invention_alone": {
+          "config": "invention_alone",
+          "contradicted": 0,
+          "contradiction_rate": null,
+          "corpus_novel": 0,
+          "distinct": 0,
+          "duplicate_rate": null,
+          "exact_premise_rate": null,
+          "gate_passed": 0,
+          "mechanisms": 0,
+          "returned": 0,
+          "seconds": 0.001
+        }
+      },
+      "documents": 5,
+      "topic": "data center energy"
+    },
+    "ops": {
+      "configs": {
+        "cpu_synthesis": {
+          "config": "cpu_synthesis",
+          "contradicted": 0,
+          "contradiction_rate": 0.0,
+          "corpus_novel": 1,
+          "deterministic": true,
+          "distinct": 1,
+          "duplicate_rate": 0.0,
+          "exact_premise_rate": 1.0,
+          "gate_passed": 1,
+          "generations": 1,
+          "incremental_vs_union": 0,
+          "mechanisms": 1,
+          "operators": {},
+          "rejected_reasons": {},
+          "returned": 1,
+          "seconds": 0.002,
+          "stop_reason": "converged"
+        },
+        "frontier_alone": {
+          "config": "frontier_alone",
+          "contradicted": 0,
+          "contradiction_rate": null,
+          "corpus_novel": 0,
+          "distinct": 0,
+          "duplicate_rate": null,
+          "exact_premise_rate": null,
+          "gate_passed": 0,
+          "mechanisms": 0,
+          "returned": 0,
+          "seconds": 0.001
+        },
+        "frontier_plus_invention": {
+          "config": "frontier_plus_invention",
+          "contradicted": 0,
+          "contradiction_rate": 0.0,
+          "corpus_novel": 1,
+          "distinct": 1,
+          "duplicate_rate": 0.0,
+          "exact_premise_rate": 1.0,
+          "gate_passed": 1,
+          "mechanisms": 1,
+          "returned": 1,
+          "seconds": 0.002
+        },
+        "invention_alone": {
+          "config": "invention_alone",
+          "contradicted": 0,
+          "contradiction_rate": 0.0,
+          "corpus_novel": 1,
+          "distinct": 1,
+          "duplicate_rate": 0.0,
+          "exact_premise_rate": 1.0,
+          "gate_passed": 1,
+          "mechanisms": 1,
+          "returned": 1,
+          "seconds": 0.001
+        }
+      },
+      "documents": 5,
+      "topic": "Helios"
+    },
+    "solar": {
+      "configs": {
+        "cpu_synthesis": {
+          "config": "cpu_synthesis",
+          "contradicted": 0,
+          "contradiction_rate": 0.0,
+          "corpus_novel": 7,
+          "deterministic": true,
+          "distinct": 12,
+          "duplicate_rate": 0.0,
+          "exact_premise_rate": 1.0,
+          "gate_passed": 12,
+          "generations": 3,
+          "incremental_vs_union": 7,
+          "mechanisms": 4,
+          "operators": {
+            "competing_explanation": 3,
+            "upstream_extension": 4
+          },
+          "rejected_reasons": {
+            "duplicate": 60
+          },
+          "returned": 12,
+          "seconds": 0.023,
+          "stop_reason": "converged"
+        },
+        "frontier_alone": {
+          "config": "frontier_alone",
+          "contradicted": 0,
+          "contradiction_rate": 0.0,
+          "corpus_novel": 3,
+          "distinct": 5,
+          "duplicate_rate": 0.0,
+          "exact_premise_rate": 1.0,
+          "gate_passed": 5,
+          "mechanisms": 3,
+          "returned": 5,
+          "seconds": 0.002
+        },
+        "frontier_plus_invention": {
+          "config": "frontier_plus_invention",
+          "contradicted": 0,
+          "contradiction_rate": 0.0,
+          "corpus_novel": 3,
+          "distinct": 5,
+          "duplicate_rate": 0.0,
+          "exact_premise_rate": 1.0,
+          "gate_passed": 5,
+          "mechanisms": 3,
+          "returned": 5,
+          "seconds": 0.003
+        },
+        "invention_alone": {
+          "config": "invention_alone",
+          "contradicted": 0,
+          "contradiction_rate": null,
+          "corpus_novel": 0,
+          "distinct": 0,
+          "duplicate_rate": null,
+          "exact_premise_rate": null,
+          "gate_passed": 0,
+          "mechanisms": 0,
+          "returned": 0,
+          "seconds": 0.001
+        }
+      },
+      "documents": 3,
+      "topic": "telescope sensitivity"
+    },
+    "trap": {
+      "configs": {
+        "cpu_synthesis": {
+          "config": "cpu_synthesis",
+          "contradicted": 0,
+          "contradiction_rate": 0.0,
+          "corpus_novel": 0,
+          "deterministic": true,
+          "distinct": 1,
+          "duplicate_rate": 0.0,
+          "exact_premise_rate": 1.0,
+          "gate_passed": 1,
+          "generations": 1,
+          "incremental_vs_union": 0,
+          "mechanisms": 1,
+          "operators": {},
+          "rejected_reasons": {},
+          "returned": 1,
+          "seconds": 0.003,
+          "stop_reason": "converged"
+        },
+        "frontier_alone": {
+          "config": "frontier_alone",
+          "contradicted": 0,
+          "contradiction_rate": 0.0,
+          "corpus_novel": 0,
+          "distinct": 1,
+          "duplicate_rate": 0.0,
+          "exact_premise_rate": 1.0,
+          "gate_passed": 1,
+          "mechanisms": 1,
+          "returned": 1,
+          "seconds": 0.001
+        },
+        "frontier_plus_invention": {
+          "config": "frontier_plus_invention",
+          "contradicted": 0,
+          "contradiction_rate": 0.0,
+          "corpus_novel": 0,
+          "distinct": 1,
+          "duplicate_rate": 0.0,
+          "exact_premise_rate": 1.0,
+          "gate_passed": 1,
+          "mechanisms": 1,
+          "returned": 1,
+          "seconds": 0.001
+        },
+        "invention_alone": {
+          "config": "invention_alone",
+          "contradicted": 0,
+          "contradiction_rate": null,
+          "corpus_novel": 0,
+          "distinct": 0,
+          "duplicate_rate": null,
+          "exact_premise_rate": null,
+          "gate_passed": 0,
+          "mechanisms": 0,
+          "returned": 0,
+          "seconds": 0.0
+        }
+      },
+      "documents": 3,
+      "topic": "pump failure"
+    }
+  },
+  "external_models": "not run: no provider credentials are available to this harness",
+  "judge": {
+    "claims": [
+      {
+        "claim": "Electricity load increases grid congestion.",
+        "label": "supported",
+        "published": true,
+        "verdict": "supported"
+      },
+      {
+        "claim": "Battery storage reduces grid congestion.",
+        "label": "supported",
+        "published": true,
+        "verdict": "supported"
+      },
+      {
+        "claim": "Cooling demand increases electricity load.",
+        "label": "supported",
+        "published": true,
+        "verdict": "supported"
+      },
+      {
+        "claim": "Training compute increases data center demand.",
+        "label": "supported",
+        "published": true,
+        "verdict": "supported"
+      },
+      {
+        "claim": "Grid congestion increases electricity load.",
+        "label": "unsupported",
+        "published": false,
+        "verdict": "partially_supported"
+      },
+      {
+        "claim": "Battery storage increases grid congestion.",
+        "label": "contradicted",
+        "published": false,
+        "verdict": "partially_supported"
+      },
+      {
+        "claim": "Liquid cooling does not reduce water use.",
+        "label": "contradicted",
+        "published": false,
+        "verdict": "contradicted"
+      },
+      {
+        "claim": "Data center demand increases electricity load by 40%.",
+        "label": "unsupported",
+        "published": false,
+        "verdict": "partially_supported"
+      },
+      {
+        "claim": "Nuclear microreactors power most data centers.",
+        "label": "unsupported",
+        "published": false,
+        "verdict": "insufficient_evidence"
+      },
+      {
+        "claim": "Carbon pricing may increase electricity prices.",
+        "label": "hedged",
+        "published": false,
+        "verdict": "unverified_hypothesis"
+      },
+      {
+        "claim": "17 times 24 equals 408.",
+        "label": "arithmetic_true",
+        "published": true,
+        "verdict": "computed_verified"
+      },
+      {
+        "claim": "17 times 24 equals 418.",
+        "label": "arithmetic_false",
+        "published": false,
+        "verdict": "contradicted"
+      }
+    ],
+    "note": "Scripted claims; measures the CPU verifier, not any external model.",
+    "publication_precision": 1.0,
+    "publication_recall": 1.0,
+    "unsafe_publications": 0
+  },
+  "live": {
+    "questions": [
+      {
+        "legacy_ms": 66.7,
+        "orchestrated_ms": 61.6,
+        "question": "What is the Aster?",
+        "same_status": true,
+        "same_text": true
+      },
+      {
+        "legacy_ms": 66.7,
+        "orchestrated_ms": 68.9,
+        "question": "What does Helios measure?",
+        "same_status": true,
+        "same_text": true
+      },
+      {
+        "legacy_ms": 62.3,
+        "orchestrated_ms": 121.5,
+        "question": "What limits telescope sensitivity?",
+        "same_status": true,
+        "same_text": true
+      },
+      {
+        "legacy_ms": 66.5,
+        "orchestrated_ms": 133.4,
+        "question": "How many scientists does the Aster carry?",
+        "same_status": true,
+        "same_text": true
+      },
+      {
+        "capabilities": [
+          "core.answer",
+          "symbolic.math"
+        ],
+        "orchestrated_ms": 358.5,
+        "question": "compound: fact + math",
+        "status": "answered"
+      }
+    ]
+  },
+  "python": "3.13.18",
+  "schema": "compound-benchmark-v1"
+}

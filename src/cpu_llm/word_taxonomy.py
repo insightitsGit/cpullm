@@ -252,7 +252,8 @@ def bind_word_taxonomy(
 
     incoming = word_index(chunks)
     merged = merge_word_index(tags_path, incoming)
-    rag = taxonomize_words(incoming, tenant_id)
+    # taxonomize_words() built an in-memory PrismRAG and ran Louvain community detection on every ingest, then
+    # discarded it (only the tenant name was returned): about 30% of ingest time for a long document.
     seen_tags: set[str] = set()
     stamped: list[np.ndarray] = []
     for (document_id, text), tensor in zip(chunks, tensors):
@@ -289,7 +290,7 @@ def bind_word_taxonomy(
         "tags": len(seen_tags),
         "categories": len({article_slug(document_id) for document_id, _text in chunks}),
         "index": merged,
-        "prismrag_tenant": rag.tenant_id,
+        "prismrag_tenant": tenant_id,
         "tensors": stamped,
     }
 

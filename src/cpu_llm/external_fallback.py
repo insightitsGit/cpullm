@@ -13,6 +13,25 @@ class ExternalLLMFallback:
     api_key: str | None = field(default=None, repr=False)
     oidc_access_token: Callable[[], str | None] | None = field(default=None, repr=False)
 
+    def generate_text(self, prompt: str) -> str | None:
+        """One provider call with the configured credential; ``None`` on any failure or empty output.
+
+        Used by ``apply`` and by the Meta-Orchestrator, which decides when the fallback runs.
+        """
+        if (self.api_key is None) == (self.oidc_access_token is None):
+            return None
+        try:
+            token = self.api_key if self.oidc_access_token is None else self.oidc_access_token()
+            if not isinstance(token, str) or not token.strip():
+                return None
+            text = self.generate(prompt, token.strip())
+        except Exception:
+            # Preserve the engine's response on authentication or provider failure.
+            return None
+        if not isinstance(text, str) or not text.strip():
+            return None
+        return text
+
     def apply(self, prompt: str, result: dict) -> dict:
         if (
             not self.enabled
@@ -23,17 +42,8 @@ class ExternalLLMFallback:
             or result.get("task_results")
         ):
             return result
-        if (self.api_key is None) == (self.oidc_access_token is None):
-            return result
-        try:
-            token = self.api_key if self.oidc_access_token is None else self.oidc_access_token()
-            if not isinstance(token, str) or not token.strip():
-                return result
-            text = self.generate(prompt, token.strip())
-        except Exception:
-            # Preserve the engine's response on authentication or provider failure.
-            return result
-        if not isinstance(text, str) or not text.strip():
+        text = self.generate_text(prompt)
+        if text is None:
             return result
         return dict(
             status="external_unverified",

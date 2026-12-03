@@ -40,6 +40,29 @@ _HAND_LIMIT = 8
 _SCALE = {1: 1.0, 2: 0.5, 3: 0.25}
 
 
+_ADJACENCY: tuple[list, int, dict] | None = None     # (edge list, its length, adjacency): the last one built
+
+
+def _adjacency(edges: list[GraphEdge]) -> dict[str, set[str]]:
+    """Word adjacency for ``edges``, reused while the same list is passed again.
+
+    Ingest signs every chunk of a document against one edge list of the whole knowledge base; rebuilding the map
+    per chunk dominated that step. The cache holds the list itself, so its identity cannot be reused, and a length
+    change rebuilds it.
+    """
+    global _ADJACENCY
+    if _ADJACENCY is not None and _ADJACENCY[0] is edges and _ADJACENCY[1] == len(edges):
+        return _ADJACENCY[2]
+    adjacent: dict[str, set[str]] = defaultdict(set)
+    for edge in edges:
+        adjacent[edge.from_word].add(edge.to_word)
+        adjacent[edge.to_word].add(edge.from_word)
+    adjacent = dict(adjacent)
+    if isinstance(edges, list):
+        _ADJACENCY = (edges, len(edges), adjacent)
+    return adjacent
+
+
 def relation_hands(
     edges: list[GraphEdge],
     seeds: list[str],
@@ -53,10 +76,7 @@ def relation_hands(
     the edge after that. Seeds are not listed again. The order is alphabetical
     and each hand stops at ``limit`` words.
     """
-    adjacent: dict[str, set[str]] = defaultdict(set)
-    for edge in edges:
-        adjacent[edge.from_word].add(edge.to_word)
-        adjacent[edge.to_word].add(edge.from_word)
+    adjacent = _adjacency(edges)
     seen = set(seeds)
     frontier = set(seeds)
     found = {hand: [] for hand in range(1, hands + 1)}

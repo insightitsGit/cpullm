@@ -7,6 +7,46 @@ so the README can describe the current version only.
 
 Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md), from the quantum computing audit.
 
+- **Ingest about 2x faster on a large knowledge base.** Chunks are encoded in length order (a batch is padded to
+  its longest text; the same 32-chunk batch took 3.7 s or 10.3 s depending on the mix), and the word adjacency
+  used to sign each chunk is built once per document instead of once per chunk. On the 5,684-chunk hallucination
+  corpus a 36k-character paper went from 22-29 s to 13-14 s. Stored rows, order and vectors are unchanged.
+- **More Frontier fragments rejected** (hallucination corpus): verb-led terms ("cause hallucinations"), bare
+  "majority", and terms whose head is only a generic noun ("model from an arbitrary finetuning dataset").
+- **Knowledge-base validation** (`cpu_llm.kb_validation`, `Appliance.validate_kb`, `ingest(validate=...)`). The engines
+  depend on the stored text, so the knowledge base can now be graded: text-extraction damage, bibliography, table
+  and duplicate noise, topic coverage, and how many usable relations each document gives the engines, with a
+  per-document verdict and advice. Read-only; `validate="repair"` joins only extraction breaks the ingested text
+  attests. Frontier marks hypotheses whose cited chunks are damaged (`source_warnings`, `source_quality`).
+  `ingest` results are unchanged unless `validate` is set.
+- **Frontier errors from the full-text run fixed:** a spacing diaeresis and dotless i ("na¨ıve") keep the word;
+  clauses and titles ("Replay method can reduce forgetting", "Conditional Finetuning Reduces Forgetting"),
+  purpose phrases ("method to help classifiers"), preposition-led and trailing-participle fragments, and acronyms
+  glued to words cannot anchor; "balance between X" has head "balance"; "less forgetting" and "little forgetting"
+  no longer bridge to "catastrophic forgetting" (this was a sign error); the screened list is spread across hubs
+  like the unscreened one, so one hub's pairs ("A and B may jointly drive X") cannot fill it; "Gains in X" became
+  "The increase in X" for the offset reading.
+- **Speed: ingestion and Frontier on large full-text corpora.** Profiled on 73 full-text arXiv papers (6,033 chunks).
+  Ingestion no longer builds and discards an in-memory PrismRAG word taxonomy per document (`bind_word_taxonomy`
+  stored the binding but threw the Louvain result away, ~30% of ingest time), and `KnowledgeGraph.replace` keeps a
+  bounded cache of fact-endpoint vectors so terms repeated across documents are encoded once. Frontier keeps unit
+  term vectors per encoder (weakly keyed, bounded) so repeated Frontier/Deepen calls do not re-encode terms, and the
+  leading-hypothesis check now looks up similarity lazily instead of re-encoding every term in the graph. On the
+  forgetting corpus: ~160 s with 0 of 15 leading checks completed (deadline) -> 64 s cold with 15 of 15, 22 s warm.
+  Vectors, results and the public API are unchanged.
+- **Hypothesis wording from a live test on two open AI problems** (catastrophic forgetting, LLM hallucination):
+  - Two interventions that each *reduce* the same outcome are no longer called bottlenecks ("jointly constrain").
+    They become a low-ranked `jointly_reduce` reading: "A and B may both reduce C, and their gains may overlap
+    rather than add up", with a sub-additivity test. The bottleneck reading needs a source that says "limits".
+  - Subjects stop at reporting verbs ("Experiments show X reduces Y" gives X) and drop helper verbs ("X helps to
+    reduce Y"). Objects stop at wh-clauses.
+  - Anaphoric terms ("such hallucinations"), evaluative problem words ("serious problems", "major challenge") and
+    bare generic nouns ("models", "approach") cannot anchor a hypothesis. Discovery Synthesis now applies the same
+    term check (`weak_term_reason`) in its gate.
+  - Full-text papers: a term that acts on a quantity ("reducing forgetting", "a model to counteract forgetting") no
+    longer bridges to that quantity, which had flipped chain signs. Generic heads ("learning", "performance") need
+    a shared modifier to bridge. PDF ligatures and accents are normalised ("ﬁne-tuning", "naïve"), leading section
+    labels ("Abstract") are dropped, and an object stops at a capitalised verb where PDF lines ran together.
 - **Artefact filter.** Section headers, figure labels, author names, words merged by text extraction, meta nouns
   and bare comparator quantities no longer become hypothesis terms or candidate controls (`pre_thinker:artefact`).
 - **Composition gate.**
