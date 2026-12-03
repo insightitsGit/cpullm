@@ -7,6 +7,19 @@ so the README can describe the current version only.
 
 Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md), from the quantum computing audit.
 
+- **Knowledge-base validation** (`cpu_llm.kb_validation`, `Appliance.validate_kb`, `ingest(validate=...)`). The engines
+  depend on the stored text, so the knowledge base can now be graded: text-extraction damage, bibliography, table
+  and duplicate noise, topic coverage, and how many usable relations each document gives the engines, with a
+  per-document verdict and advice. Read-only; `validate="repair"` joins only extraction breaks the ingested text
+  attests. Frontier marks hypotheses whose cited chunks are damaged (`source_warnings`, `source_quality`).
+  `ingest` results are unchanged unless `validate` is set.
+- **Frontier errors from the full-text run fixed:** a spacing diaeresis and dotless i ("na¨ıve") keep the word;
+  clauses and titles ("Replay method can reduce forgetting", "Conditional Finetuning Reduces Forgetting"),
+  purpose phrases ("method to help classifiers"), preposition-led and trailing-participle fragments, and acronyms
+  glued to words cannot anchor; "balance between X" has head "balance"; "less forgetting" and "little forgetting"
+  no longer bridge to "catastrophic forgetting" (this was a sign error); the screened list is spread across hubs
+  like the unscreened one, so one hub's pairs ("A and B may jointly drive X") cannot fill it; "Gains in X" became
+  "The increase in X" for the offset reading.
 - **Speed: ingestion and Frontier on large full-text corpora.** Profiled on 73 full-text arXiv papers (6,033 chunks).
   Ingestion no longer builds and discards an in-memory PrismRAG word taxonomy per document (`bind_word_taxonomy`
   stored the binding but threw the Louvain result away, ~30% of ingest time), and `KnowledgeGraph.replace` keeps a

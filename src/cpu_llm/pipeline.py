@@ -468,7 +468,7 @@ class Appliance:
         return len(chunks)
 
     def ingest(self, source: str | Path | Any, *, encoder_workers: int = 1,
-               consolidate: str = "each") -> dict[str, Any]:
+               consolidate: str = "each", validate: str = "off") -> dict[str, Any]:
         """Store a file, a folder, or a ``SourceDocument`` the caller already split.
 
         Each paragraph joins the same index as the paragraphs already stored.
@@ -478,6 +478,11 @@ class Appliance:
         ``consolidate="each"`` (default) runs the resonance consolidation after every document, as before.
         ``consolidate="end"`` runs it once after all documents of this call: much faster for a folder on a large
         knowledge base, but the resonance state goes through fewer decay cycles, so it is opt-in.
+
+        ``validate="report"`` adds a ``validation`` report (``kb_validation``) for the chunks of this call.
+        ``validate="repair"`` also joins text-extraction breaks that this call's own text attests ("kno wledge" ->
+        "knowledge" when "knowledge" occurs elsewhere) before storing; the report counts every repair. ``"off"``
+        (default) stores the text as given.
         """
         from cpu_llm.clauses import propositions_for
         from cpu_llm.documents import chunks_for, open_source, replace_prefix
@@ -487,10 +492,12 @@ class Appliance:
             raise ValueError("encoder_workers must be an integer from 1 to 4")
         if consolidate not in ("each", "end"):
             raise ValueError('consolidate must be "each" or "end"')
+        if validate not in ("off", "report", "repair"):
+            raise ValueError('validate must be "off", "report" or "repair"')
         if consolidate == "end":
             self._defer_consolidation = True
             try:
-                return self.ingest(source, encoder_workers=encoder_workers)
+                return self.ingest(source, encoder_workers=encoder_workers, validate=validate)
             finally:
                 self._defer_consolidation = False
                 self.resonance.sleep()
@@ -504,8 +511,22 @@ class Appliance:
         stored = 0
         ids: list[str] = []
         connections = 0
-        for document in documents:
-            chunks = chunks_for(document)
+        prepared = [(document, chunks_for(document)) for document in documents]
+        repairs = 0
+        if validate == "repair":
+            from cpu_llm.kb_validation import repair_text, vocabulary
+
+            vocab = vocabulary(text for _document, chunks in prepared for _id, text in chunks)
+            fixed = []
+            for document, chunks in prepared:
+                rows = []
+                for document_id, text in chunks:
+                    text, count = repair_text(text, vocab)
+                    repairs += count
+                    rows.append((document_id, text))
+                fixed.append((document, rows))
+            prepared = fixed
+        for document, chunks in prepared:
             stored += self.catalog_chunks(
                 chunks,
                 propositions_for(chunks),
@@ -516,12 +537,42 @@ class Appliance:
             pairs = [(left, right) for left, right, _label in document.connections]
             if pairs:
                 connections += add_edges(self.relations_path, pairs)
-        return {
+        result = {
             "documents": len(documents),
             "chunks": stored,
             "ids": ids,
             "connections": connections,
         }
+        if validate != "off":
+            from cpu_llm.kb_validation import validate_chunks
+
+            report = validate_chunks([dict(document_id=i, chunk_text=t) for _d, chunks in prepared for i, t in chunks])
+            report["repairs_applied"] = repairs
+            result["validation"] = report
+        return result
+
+    def validate_kb(self, topic: str | None = None, *, source: str | None = None, extract: bool = True,
+                    caller: Any | None = None) -> dict[str, Any]:
+        """Grade the stored knowledge base for the reasoning engines (read-only; see ``kb_validation``).
+
+        Covers the chunks this caller may read, optionally one source. ``topic`` adds coverage; ``extract`` measures
+        the relations each document gives Frontier, Deepen and Invention. Nothing is deleted or rewritten.
+        """
+        from cpu_llm.access import source_allowed
+        from cpu_llm.kb_validation import validate_chunks
+        from cpu_llm.source_delete import source_prefix
+
+        if topic is not None and (not isinstance(topic, str) or len(topic) > 240):
+            raise ValueError("topic must be a string of at most 240 characters")
+        context = _caller_for(self, caller)
+        allowed = None if context is None else context.allowed_sources
+        rows, when = self.index.strict_source_rows(allowed, max_rows=100_000)
+        prefix = None if source is None else source_prefix(source)
+        rows = [row for row in rows if source_allowed(row["document_id"], allowed)
+                and (prefix is None or row["document_id"].startswith(prefix))]
+        report = validate_chunks(rows, topic=topic, extract=extract)
+        report.update(as_of=str(when), source_prefix=prefix)
+        return report
 
     def correct(
         self,

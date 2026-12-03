@@ -634,3 +634,29 @@ def test_term_vectors_are_cached_per_encoder_and_checks_encode_lazily():
     other = Encoder()
     _similarity(other.encode, edges)
     assert len(other.calls) == 1                       # caches never cross encoders
+
+
+def test_full_text_live_run_errors_are_rejected():
+    from cpu_llm.frontier import _diversify, lexical_relations, related, term_head, term_key, weak_term_reason
+    # Spacing diaeresis and dotless i from PDF text keep the word whole.
+    assert next(iter(lexical_relations('So na¨ıve fine-tuning leads to catastrophic forgetting.')))[0] \
+        == 'naive fine-tuning'
+    # A clause or a title is not a term.
+    for clause in ('Replay method can reduce forgetting', 'Conditional Finetuning Reduces Forgetting',
+                   'method to help standard neural classifiers', 'old model to counteract forgetting',
+                   "without freezing the model's existing weights", 'SA-SFTconsistently', 'algorithm'):
+        assert weak_term_reason(clause), clause
+    assert weak_term_reason('regularization-based protection of important parameters') is None
+    # A balance between two things is a balance; less forgetting is not catastrophic forgetting.
+    assert term_head(term_key('balance between preventing forgetting')) == 'balance'
+    cf = term_key('catastrophic forgetting')
+    assert related(cf, term_key('balance between preventing forgetting')) is None
+    assert related(cf, term_key('less forgetting')) is None and related(cf, term_key('little forgetting')) is None
+    assert related(cf, term_key('severe catastrophic forgetting')) == 0.8
+    # The screened list is spread across hubs too.
+    items = [dict(hub='x', anchors=[f'a{i}', f'b{i}'], relation='jointly_drive') for i in range(6)]
+    items.append(dict(hub='y', anchors=['c', 'd'], relation='offset'))
+    ordered, deferred = _diversify(items)
+    assert [i['hub'] for i in ordered[:4]] == ['x', 'x', 'x', 'y'] and deferred == 3 and len(ordered) == 7
+    for fragment in ('would entail', 'catastrophic forgetting caused', 'Adapter-based tuning methods better'):
+        assert weak_term_reason(fragment), fragment
