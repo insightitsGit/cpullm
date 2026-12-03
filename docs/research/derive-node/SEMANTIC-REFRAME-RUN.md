@@ -453,6 +453,46 @@ evidence yet.
   proposals: they would stay proposals until a source or a check supports them.
 - **No problem moved.** All four remain `open_problem`.
 
+## Round 6: testing the strongest proposals (2026-12-03)
+
+`cpu_llm.analogy_tests` gives four of the Round 5 proposals a computable form. `semantic_proposals.attach_tests`
+runs each test once and attaches the result to every proposal that matches it. A test checks a consequence of
+a proposal on a finite range. A supported proposal stays `proposed`, and its problem stays open.
+
+| Proposal | What was computed | Result |
+|---|---|---|
+| Riemann zeta ↔ Ihara zeta of a finite graph | Ihara's determinant formula gives each pole from an adjacency eigenvalue λ (1 − λu + qu² = 0). The graph analogue of RH says every nontrivial pole has \|u\| = q^(−1/2). It was compared with the Ramanujan condition \|λ\| ≤ 2√q on 64 graphs: Petersen, K6, K12, a 3-regular bottleneck graph, 30 random 3-regular graphs on 200 vertices and 30 random 5-regular graphs on 100 vertices (built by degree-preserving edge swaps) | **supported.** 54 graphs are Ramanujan and satisfy graph-RH; 10 are neither (the bottleneck graph has λ₂ = 2.921 > 2√2 and one pole off the line); 0 disagree |
+| Zeros are the eigenvalues of a self-adjoint operator (Hilbert–Pólya) | Spacing variance of the zeros at height 10⁶ (0.167), against 20 simulated 400×400 real-symmetric (GOE) and complex-Hermitian (GUE) operators, bulk-unfolded | **supported.** GUE 0.173 ± 0.017, GOE 0.285 ± 0.026: the zeros match GUE |
+| Collatz stopping time ↔ martingale stopping times | First passage of a random walk with step mean μ = ½·log(3/4) and variance σ² from log n to 0 predicts Var(steps) ≈ (σ²/\|μ\|³)·ln n = 101.4·ln n. Measured over [N, 2N) for N from 10³ to 2·10⁶ | **supported asymptotically.** The slope over the upper half of the windows is 97.0 (4.3% low). The slope over all windows is 88.3 (13% low), and local slopes rise from about 70 at N ≈ 10³ to 96–100 at N ≥ 10⁵. Judging on the upper half was decided after seeing this trend, and the full-range number is reported alongside |
+| Collatz ↔ automata and regular languages | A 3-state carry transducer reads n's binary digits, least significant first, and outputs T(n) = n/2 or (3n+1)/2 without arithmetic on n | **supported.** Equal to the arithmetic for every n ≤ 10⁵ (it is exact by construction: the test checks the code) |
+
+**What this adds.**
+
+- **One consequence derived from data.** The symmetry-class test turns the Hilbert–Pólya proposal into a
+  constraint: an operator whose eigenvalues are the zeta zeros would have GUE spacings. So it would be complex
+  Hermitian, not real symmetric, which means it could not be time-reversal invariant. This is Berry's known
+  conclusion, reached here from a proposal the engine made and a computation it ran.
+- **The Ihara test confirms a theorem.** It confirms the transferred statement in both directions (Ramanujan
+  ⇔ graph RH), and it confirms the code. It says nothing new about the Riemann zeta: the graph case is
+  provable because a graph has a finite adjacency operator, and that is exactly the operator the Riemann case
+  lacks.
+- **The martingale link fits Collatz data in its second moment, not just its first.**
+  - mean: 6.82 against 6.95;
+  - variance: 97 against 101 at large N.
+
+  The random walk describes the statistics of stopping times. As before, statistics are not a proof, and
+  the model is silent about the exceptional n a proof must exclude.
+- **The transducer makes the automaton link exact for one step.** The conjecture is about iterating the step,
+  and Conway showed that the iteration of generalized maps of this kind can be undecidable.
+
+**Not tested.** The Goldbach and Erdős–Straus proposals have no computable form, and the remaining proposals
+are lexical noise.
+
+**Assessment.** The proposals that survived testing are the ones that point at known theory: the graph RH, the
+GUE symmetry class, first-passage statistics, and the finite-state Collatz step. The pipeline now runs from
+"words that co-occur across fields" to "a computed consequence of the proposed link". None of the four
+problems moved.
+
 ## Reproduce
 
 ```bash

@@ -73,7 +73,7 @@
        "differ": [],
        "detail": "4/n = 1/x + 1/y + 1/z solved exhaustively by the Math node for every prime up to 100000",
        "tests": "Erd\u0151s\u2013Straus for every prime",
-       "seconds": 0.73
+       "seconds": 1.07
       }
      ]
     }
@@ -113,7 +113,7 @@
        "differ": [],
        "detail": "4/n = 1/x + 1/y + 1/z solved exhaustively by the Math node for every n with 2 <= n <= 20000",
        "tests": "Erd\u0151s\u2013Straus for every n",
-       "seconds": 1.08
+       "seconds": 1.18
       }
      ]
     }
@@ -153,7 +153,7 @@
        "differ": [],
        "detail": "4/n = 1/x + 1/y + 1/z solved exhaustively by the Math node for every prime up to 100000",
        "tests": "Erd\u0151s\u2013Straus for every prime",
-       "seconds": 0.79
+       "seconds": 0.96
       }
      ]
     }
@@ -193,7 +193,7 @@
        "differ": [],
        "detail": "4/n = 1/x + 1/y + 1/z solved exhaustively by the Math node for every prime p = 1 (mod 24) up to 1000000",
        "tests": "Erd\u0151s\u2013Straus for primes = 1 mod 24",
-       "seconds": 3.55
+       "seconds": 4.71
       }
      ]
     }
@@ -233,7 +233,7 @@
        "differ": [],
        "detail": "4/n = 1/x + 1/y + 1/z solved exhaustively by the Math node for every prime p that is a square mod 840 up to 2000000",
        "tests": "Erd\u0151s\u2013Straus for the primes Mordell leaves open",
-       "seconds": 2.99
+       "seconds": 2.67
       }
      ]
     }
@@ -273,7 +273,7 @@
        "differ": [],
        "detail": "4/n = 1/x + 1/y + 1/z solved exhaustively by the Math node for every prime up to 100000",
        "tests": "Erd\u0151s\u2013Straus for every prime",
-       "seconds": 0.76
+       "seconds": 0.95
       }
      ]
     }
@@ -577,7 +577,7 @@
     "check": "no_computable_form"
    }
   ],
-  "seconds": 108.8,
+  "seconds": 112.4,
   "observations": {
    "observation": "average number of solutions of 4/p as a sum of three unit fractions",
    "rows": [
@@ -1209,7 +1209,7 @@
        "differ": [],
        "detail": "no trajectory from this range enters a nontrivial cycle (each reaches 1)",
        "tests": "no other cycle on the range",
-       "seconds": 0.95
+       "seconds": 1.39
       }
      ]
     }
@@ -1442,7 +1442,7 @@
        "differ": [],
        "detail": "n in the backward tree of 1 (values <= 2000000)  vs  the trajectory of n reaches 1 (values <= 2000000); 19 n exceed the cap on the way",
        "tests": "equivalence: backward tree vs forward trajectory",
-       "seconds": 0.31,
+       "seconds": 0.25,
        "bridge": {
         "statement": "Show 3*((m - 1)/3) + 1 = m",
         "status": "derived"
@@ -1486,7 +1486,7 @@
        "differ": [],
        "detail": "no trajectory from this range enters a nontrivial cycle (each reaches 1)",
        "tests": "no other cycle on the range",
-       "seconds": 0.96
+       "seconds": 0.92
       }
      ]
     }
@@ -1610,7 +1610,7 @@
        "differ": [],
        "detail": "no trajectory from this range enters a nontrivial cycle (each reaches 1)",
        "tests": "no other cycle on the range",
-       "seconds": 1.33
+       "seconds": 1.09
       }
      ]
     }
@@ -2561,7 +2561,34 @@
     ],
     "evidence": "https://proofwiki.org/wiki/Equivalence_of_Definitions_of_Stopping_Time_in_Discrete_Time",
     "status": "proposed",
-    "check": "no_computable_form"
+    "check": "no_computable_form",
+    "test": {
+     "name": "collatz_first_passage",
+     "status": "supported_on_range",
+     "mean_slope": 6.819,
+     "predicted_mean_slope": 6.952,
+     "variance_slope_all": 88.28,
+     "variance_slope_upper_half": 96.99,
+     "predicted_variance_slope": 101.39,
+     "relative_error": 0.0434,
+     "local_slopes": [
+      80.2,
+      74.0,
+      68.3,
+      73.2,
+      76.1,
+      95.7,
+      92.8,
+      95.4,
+      96.4,
+      95.7,
+      96.3,
+      99.9,
+      98.6
+     ],
+     "judged_on": "the upper half of the windows (N >= about 45,000): the small-N slopes are pre-asymptotic",
+     "tests": "variance of the total stopping time grows like log n * sigma^2 / |mu|^3 (first passage)"
+    }
    },
    {
     "kind": "analogy",
@@ -2653,7 +2680,34 @@
     ],
     "evidence": "A random walk model of stopping times predicts that the total stopping time of n grows like 2 log n / log(4/3).",
     "status": "proposed",
-    "check": "no_computable_form"
+    "check": "no_computable_form",
+    "test": {
+     "name": "collatz_first_passage",
+     "status": "supported_on_range",
+     "mean_slope": 6.819,
+     "predicted_mean_slope": 6.952,
+     "variance_slope_all": 88.28,
+     "variance_slope_upper_half": 96.99,
+     "predicted_variance_slope": 101.39,
+     "relative_error": 0.0434,
+     "local_slopes": [
+      80.2,
+      74.0,
+      68.3,
+      73.2,
+      76.1,
+      95.7,
+      92.8,
+      95.4,
+      96.4,
+      95.7,
+      96.3,
+      99.9,
+      98.6
+     ],
+     "judged_on": "the upper half of the windows (N >= about 45,000): the small-N slopes are pre-asymptotic",
+     "tests": "variance of the total stopping time grows like log n * sigma^2 / |mu|^3 (first passage)"
+    }
    },
    {
     "kind": "analogy",
@@ -2793,7 +2847,34 @@
     ],
     "evidence": "The martingale strategy fails even with unbounded stopping time, as long as there is a limit on earnings or on the bets (which is also true in practice).",
     "status": "proposed",
-    "check": "no_computable_form"
+    "check": "no_computable_form",
+    "test": {
+     "name": "collatz_first_passage",
+     "status": "supported_on_range",
+     "mean_slope": 6.819,
+     "predicted_mean_slope": 6.952,
+     "variance_slope_all": 88.28,
+     "variance_slope_upper_half": 96.99,
+     "predicted_variance_slope": 101.39,
+     "relative_error": 0.0434,
+     "local_slopes": [
+      80.2,
+      74.0,
+      68.3,
+      73.2,
+      76.1,
+      95.7,
+      92.8,
+      95.4,
+      96.4,
+      95.7,
+      96.3,
+      99.9,
+      98.6
+     ],
+     "judged_on": "the upper half of the windows (N >= about 45,000): the small-N slopes are pre-asymptotic",
+     "tests": "variance of the total stopping time grows like log n * sigma^2 / |mu|^3 (first passage)"
+    }
    },
    {
     "kind": "analogy",
@@ -2843,7 +2924,19 @@
     ],
     "evidence": "A (possibly infinite) set of symbol sequences, called a formal language, is a regular language if there is some acceptor that accepts exactly that set.",
     "status": "proposed",
-    "check": "no_computable_form"
+    "check": "no_computable_form",
+    "test": {
+     "name": "collatz_transducer",
+     "status": "supported_on_range",
+     "range": [
+      1,
+      100000
+     ],
+     "wrong": [],
+     "states": 3,
+     "tests": "a 3-state carry transducer over binary digits equals T(n) = n/2 or (3n+1)/2",
+     "note": "so each Collatz step is a regular (finite-automaton) map; the conjecture asks about its iteration, which is what Conway showed can be undecidable for generalized maps"
+    }
    },
    {
     "kind": "analogy",
@@ -2892,7 +2985,7 @@
     "check": "no_computable_form"
    }
   ],
-  "seconds": 80.6,
+  "seconds": 82.6,
   "observations": {
    "drift": {
     "observation": "trajectories decrease on average",
@@ -3292,7 +3385,7 @@
        "differ": [],
        "detail": "m = third prime (2 or 3) + a Goldbach pair of m - third",
        "tests": "every integer > 5 a sum of three primes",
-       "seconds": 0.07
+       "seconds": 0.05
       }
      ]
     }
@@ -3332,7 +3425,7 @@
        "differ": [],
        "detail": "2n in the sumset P + P  vs  2n is a sum of two primes",
        "tests": "equivalence: sumset P + P vs Goldbach",
-       "seconds": 0.52
+       "seconds": 0.29
       }
      ]
     }
@@ -3388,7 +3481,7 @@
        "differ": [],
        "detail": "n is the midpoint of two primes  vs  2n is a sum of two primes",
        "tests": "equivalence: midpoint of two primes vs Goldbach",
-       "seconds": 0.06,
+       "seconds": 0.04,
        "bridge": {
         "statement": "Show (n - d) + (n + d) = 2*n",
         "status": "derived"
@@ -3578,7 +3671,7 @@
        "differ": [],
        "detail": "2n in the sumset P + P  vs  2n is a sum of two primes",
        "tests": "equivalence: sumset P + P vs Goldbach",
-       "seconds": 0.49
+       "seconds": 0.29
       },
       {
        "range": [
@@ -4679,7 +4772,7 @@
     "check": "no_computable_form"
    }
   ],
-  "seconds": 60.5,
+  "seconds": 52.7,
   "observations": {
    "counts": {
     "observation": "number of goldbach representations grows",
@@ -5505,7 +5598,7 @@
        },
        "detail": "sigma(n) < exp(gamma) n log log n (Robin 1984: for all n > 5040 iff RH)",
        "tests": "Robin's inequality on the range",
-       "seconds": 1.57
+       "seconds": 1.22
       }
      ]
     }
@@ -5559,7 +5652,7 @@
        "strip_count": 649,
        "detail": "649 sign changes of Z(t) on the line vs N(T) = 649 zeros in the strip",
        "tests": "zeros on the critical line vs all zeros in the strip, up to a height",
-       "seconds": 0.05
+       "seconds": 0.07
       }
      ]
     }
@@ -5865,7 +5958,7 @@
        },
        "detail": "sigma(n) <= H_n + exp(H_n) log H_n (Lagarias 2002: for all n iff RH)",
        "tests": "Lagarias's inequality on the range",
-       "seconds": 1.18
+       "seconds": 1.14
       }
      ]
     }
@@ -5937,7 +6030,7 @@
        },
        "detail": "sigma(n) < exp(gamma) n log log n (Robin 1984: for all n > 5040 iff RH)",
        "tests": "Robin's inequality on the range",
-       "seconds": 0.97
+       "seconds": 1.01
       }
      ]
     }
@@ -6007,7 +6100,7 @@
        },
        "detail": "|pi(x) - li(x)| < sqrt(x) log x / (8 pi) (Schoenfeld 1976)",
        "tests": "Schoenfeld's bound on the range",
-       "seconds": 0.12
+       "seconds": 0.15
       }
      ]
     }
@@ -6069,7 +6162,7 @@
        "strip_count": 649,
        "detail": "649 sign changes of Z(t) on the line vs N(T) = 649 zeros in the strip",
        "tests": "zeros on the critical line vs all zeros in the strip, up to a height",
-       "seconds": 0.05
+       "seconds": 0.04
       }
      ]
     }
@@ -6209,7 +6302,7 @@
        },
        "detail": "sigma(n) < exp(gamma) n log log n (Robin 1984: for all n > 5040 iff RH)",
        "tests": "Robin's inequality on the range",
-       "seconds": 1.16
+       "seconds": 1.22
       }
      ]
     }
@@ -6255,7 +6348,7 @@
        "strip_count": 649,
        "detail": "649 sign changes of Z(t) on the line vs N(T) = 649 zeros in the strip",
        "tests": "zeros on the critical line vs all zeros in the strip, up to a height",
-       "seconds": 0.04
+       "seconds": 0.05
       }
      ]
     }
@@ -7185,7 +7278,17 @@
     ],
     "evidence": "In mathematics, the Ihara zeta function is a zeta function associated with a finite graph.",
     "status": "proposed",
-    "check": "no_computable_form"
+    "check": "no_computable_form",
+    "test": {
+     "name": "ihara_graph_rh",
+     "status": "supported_on_range",
+     "graphs": 64,
+     "ramanujan_and_rh": 54,
+     "neither": 10,
+     "disagree": 0,
+     "tests": "graph RH (all nontrivial Ihara poles on Re s = 1/2) <=> Ramanujan, on every graph",
+     "note": "a theorem (Ihara, Sunada); the test confirms the transferred statement and the code"
+    }
    },
    {
     "kind": "analogy",
@@ -7231,7 +7334,25 @@
     ],
     "evidence": "A (formally) self-adjoint operator is an operator equal to its own (formal) adjoint.",
     "status": "proposed",
-    "check": "no_computable_form"
+    "check": "no_computable_form",
+    "test": {
+     "name": "symmetry_class",
+     "status": "supported_on_range",
+     "zeta_variance": 0.1671,
+     "operators": {
+      "GOE": {
+       "variance": 0.2848,
+       "spread": 0.0258
+      },
+      "GUE": {
+       "variance": 0.1731,
+       "spread": 0.0171
+      }
+     },
+     "closer": "GUE",
+     "consequence": "a self-adjoint operator whose eigenvalues are the zeta zeros would have GUE spacings, so it would not be real symmetric: it cannot be time-reversal invariant",
+     "tests": "zeta zero spacing variance against simulated GOE and GUE operators"
+    }
    },
    {
     "kind": "analogy",
@@ -7323,7 +7444,25 @@
     ],
     "evidence": "If only one of these eigenvalues becomes zero, then the whole determinant is zero.",
     "status": "proposed",
-    "check": "no_computable_form"
+    "check": "no_computable_form",
+    "test": {
+     "name": "symmetry_class",
+     "status": "supported_on_range",
+     "zeta_variance": 0.1671,
+     "operators": {
+      "GOE": {
+       "variance": 0.2848,
+       "spread": 0.0258
+      },
+      "GUE": {
+       "variance": 0.1731,
+       "spread": 0.0171
+      }
+     },
+     "closer": "GUE",
+     "consequence": "a self-adjoint operator whose eigenvalues are the zeta zeros would have GUE spacings, so it would not be real symmetric: it cannot be time-reversal invariant",
+     "tests": "zeta zero spacing variance against simulated GOE and GUE operators"
+    }
    },
    {
     "kind": "analogy",
@@ -7452,7 +7591,7 @@
     "check": "no_computable_form"
    }
   ],
-  "seconds": 107.4,
+  "seconds": 101.0,
   "observations": {
    "zero_spacings": [
     {

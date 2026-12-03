@@ -237,3 +237,23 @@ def test_summary_marks_proposals_as_proposed():
     receipt = reframe('Prove the Riemann hypothesis', table=_proposal_table(), check=False,
                       observations={'spacings between zeros of the zeta function': {'zeta_spacing_variance': 0.17}})
     assert [s for s in summary(receipt) if s['status'] == 'proposed']
+
+
+def test_analogy_tests_give_proposals_a_computable_form():
+    from cpu_llm import analogy_tests as a
+    assert a.ihara_poles(a.petersen())['ramanujan'] and a.ihara_poles(a.petersen())['graph_rh']
+    off = a.ihara_poles(a.bottleneck())
+    assert not off['ramanujan'] and not off['graph_rh'] and off['poles_off_line'] >= 1    # both directions
+    graph = a.random_regular(60, 5, seed=3)
+    assert set(graph.sum(axis=1)) == {5.0} and graph.trace() == 0 and (graph == graph.T).all()
+    assert all(a.transducer_step(n) == (n // 2 if n % 2 == 0 else (3 * n + 1) // 2) for n in range(1, 3000))
+    found = a.symmetry_class(0.167, n=200, samples=6)
+    assert found['closer'] == 'GUE' and found['operators']['GOE']['variance'] > 0.24
+
+
+def test_a_proposal_carries_its_test():
+    from cpu_llm.semantic_proposals import attach_tests
+    found = [dict(anchor='riemann zeta function', analog='ihara zeta function',
+                  field_relation='is_a(ihara zeta function, zeta function associated with a finite graph)')]
+    attach_tests(found, dict(term='riemann hypothesis', abduction=[]))
+    assert found[0]['test']['name'] == 'ihara_graph_rh' and found[0]['test']['status'] == 'supported_on_range'

@@ -636,7 +636,12 @@ articles) and 22,694 physics, computation and biology abstracts, and `cpu_llm.se
 relations no source states, by cross-field analogy and association gaps, every one marked `proposed` and never
 written back. Among them: Riemann zeta and the Ihara zeta of a graph, spectral zeta functions, reflection
 positivity; Collatz and martingale stopping times and automata. These are known connections, found without being
-told.
+told. `cpu_llm.analogy_tests` then tests the strongest proposals:
+  - Ihara: graph-RH ⇔ Ramanujan held on 64 graphs, with no exceptions;
+  - zeta-zero spacings match GUE (0.173), not GOE (0.285), so a Hilbert–Pólya operator could not be
+    time-reversal invariant;
+  - Collatz stopping-time variance follows the random-walk first-passage law (97 against 101 at large N);
+  - a 3-state transducer computes the Collatz step.
 [Run report](https://github.com/insightitsGit/cpullm/blob/main/docs/research/derive-node/SEMANTIC-REFRAME-RUN.md).
 
 ### Research, invention and comparison
@@ -978,7 +983,7 @@ predate this release (`test_cycle_composition` ×2 and `test_request_pipeline_be
 PostgreSQL 16 with pgvector 0.8. The installed wheel was checked in a clean environment.
 [1.16.0 build validation](https://github.com/insightitsGit/cpullm/blob/main/docs/releases/1.16.0-build-validation.md) · [Testing results](https://github.com/insightitsGit/cpullm/blob/main/docs/testing-results.md).
 
-The compound-intelligence work, which is not yet in a PyPI release, reports **1,741 passed, 62 skipped, 3 xfailed and no
+The compound-intelligence work, which is not yet in a PyPI release, reports **1,743 passed, 62 skipped, 3 xfailed and no
 failures** (the three long-standing failures were fixed; see the CHANGELOG). That run used
 the AI Doctor Engine installed, PostgreSQL 16 with pgvector 0.8 and the cached encoder.
 [Implementation Status](https://github.com/insightitsGit/cpullm/blob/main/docs/designs/hybrid-intelligence/CPU-LLM_Implementation_Status.md).

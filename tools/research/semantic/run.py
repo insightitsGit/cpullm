@@ -95,7 +95,8 @@ def main():
             for fit in series['fits']:
                 print(f"    {fit['law']} b={fit['b']} held-out error {fit['held_out_error']}")
         for p in receipt['proposals']:
-            print(f"  proposal [{p['kind']}, {p['field']}, {p.get('check')}]: "
+            test = p.get('test') or {}
+            print(f"  proposal [{p['kind']}, {p['field']}, {p.get('check')}, test {test.get('name')}: {test.get('status')}]: "
                   f"{(p.get('anchor') or p.get('word'))[:60]} <-> {p['field_relation'][:110]} {p.get('shared') or ''}")
         print('  strongest:', receipt['strongest'][:10])
         print('  related results:', [r['frame'] for r in receipt['related_results']][:10])

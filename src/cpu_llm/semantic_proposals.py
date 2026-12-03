@@ -200,4 +200,32 @@ def propose(table, receipt: dict, closure: dict, *, check: bool = True, limit: i
     if check:
         for item in found:
             item['check'] = check_frame(item['transferred'], derive=False)['status']
+        attach_tests(found, receipt)
     return found
+
+
+def attach_tests(found: list[dict], receipt: dict) -> None:
+    """Run the computable test of each proposal that has one (cpu_llm.analogy_tests), once per test."""
+    from cpu_llm.analogy_tests import TESTS, symmetry_class
+    from cpu_llm.semantic_reframe import key
+    term = key(receipt['term'])
+    done: dict[str, dict] = {}
+    zeta = next((a['test']['observed'] for a in receipt.get('abduction') or []
+                 if a.get('test') and a['hypothesis'] == 'random matrix theory'), None)
+    for item in found:
+        text = ' '.join(str(item.get(k, '')) for k in ('anchor', 'analog', 'field_relation', 'word')).lower()
+        for pattern, problem_word, run in TESTS:
+            if problem_word not in term or not re.search(pattern, text):
+                continue
+            if run is None:
+                if zeta is None:
+                    continue
+                run = lambda zeta=zeta: symmetry_class(zeta)        # noqa: E731
+                name = 'symmetry_class'
+            else:
+                name = run.__name__
+            if name not in done:
+                result = run()
+                done[name] = {k: v for k, v in result.items() if k != 'rows'}
+            item['test'] = dict(name=name, **done[name])
+            break

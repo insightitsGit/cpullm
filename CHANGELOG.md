@@ -80,6 +80,11 @@ Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md),
     - `cpu_llm.semantic_proposals`: analogy (rare shared words, names excluded, symmetric score, outside fields
       preferred) and association-gap proposals with status `proposed`, cited and checked, never written to the
       table; `reframe(..., proposals=True)`; up to three proposals in the derive-assist summary.
+  - `cpu_llm.analogy_tests`: computable tests for proposals, attached by `semantic_proposals.attach_tests`:
+    - `ihara_graph_rh`, with a random regular generator using edge swaps;
+    - `symmetry_class` (GOE vs GUE);
+    - `collatz_first_passage` (stopping-time variance);
+    - `collatz_transducer`.
 - **Bug fixes.** A Derive-only request no longer also calls the generic hybrid producer
   (`hybrid.status = "handled_by_node"`); "Explain 3*4 = 12" and other operator-only Explain requests route to
   Derive.
