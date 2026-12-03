@@ -34,6 +34,25 @@ def test_the_ingest_hook_appends_once_per_chunk(tmp_path):
     assert merge_chunks(tmp_path / 'other.json', []) == 0 and (tmp_path / 'other.json').exists()
 
 
+def test_the_ingest_hook_keeps_the_table_open_and_defers_the_write(tmp_path, monkeypatch):
+    import cpu_llm.term_relations as tr
+    from cpu_llm.term_relations import flush_table
+    path = tmp_path / 'term_relations.json'
+    reads = []
+    real = tr.load_table
+    monkeypatch.setattr(tr, 'load_table', lambda p: reads.append(p) or real(p))
+    for n in range(5):                                          # one read for many documents, not one per document
+        merge_chunks(path, [(f'd{n}', 'Halving is the inverse of doubling.')])
+    assert len(reads) == 1 and {r.source for r in real(path).rows} == {f'd{n}' for n in range(5)}
+    assert merge_chunks(path, [('late', 'Halving is the inverse of doubling.')], save=False) > 0
+    assert 'late' not in {r.source for r in real(path).rows}    # deferred
+    flush_table(path)
+    assert 'late' in {r.source for r in real(path).rows}
+    tr.save_table(path, RelationTable())                        # changed by someone else: read again
+    merge_chunks(path, [])
+    assert len(reads) == 2 and real(path).rows == []
+
+
 def test_the_base_table_holds_kb_identities_and_the_primer():
     table = base_table()
     assert any(r.relation == 'equals' and r.status == 'checked' and r.source.startswith('derive-kb:')

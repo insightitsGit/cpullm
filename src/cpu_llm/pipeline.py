@@ -504,6 +504,10 @@ class Appliance:
             finally:
                 self._defer_consolidation = False
                 self.resonance.sleep()
+                if getattr(self, "term_relations_path", None) is not None:
+                    from cpu_llm.term_relations import flush_table
+
+                    flush_table(self.term_relations_path)
 
         documents = open_source(source)
         registry = getattr(self, "source_slug_path", None)
@@ -2944,7 +2948,7 @@ def _term_relations(appliance: Appliance, chunks: list[tuple[str, str]]) -> int:
         return 0
     from cpu_llm.term_relations import merge_chunks
 
-    return merge_chunks(path, chunks)
+    return merge_chunks(path, chunks, save=not getattr(appliance, "_defer_consolidation", False))
 
 
 def _signed_row(db, document_id: str, text: str, tensor: np.ndarray, edges):

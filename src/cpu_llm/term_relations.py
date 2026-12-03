@@ -359,13 +359,46 @@ def save_table(path: Path, table: RelationTable) -> None:
     tmp.replace(path)
 
 
-def merge_chunks(path: Path, chunks: list[tuple[str, str]]) -> int:
-    """The ingest hook: extract every chunk's relations and append them to the table at ``path``."""
-    table = load_table(path)
+_OPEN: dict[str, tuple[tuple[int, int] | None, RelationTable, bool]] = {}
+
+
+def _stamp(path: Path) -> tuple[int, int] | None:
+    try:
+        stat = path.stat()
+    except FileNotFoundError:
+        return None
+    return stat.st_mtime_ns, stat.st_size
+
+
+def merge_chunks(path: Path, chunks: list[tuple[str, str]], *, save: bool = True) -> int:
+    """The ingest hook: extract every chunk's relations and append them to the table at ``path``.
+
+    The table stays open in this process between calls, so a folder of documents is read once instead of once per
+    document (that was quadratic). It is read again if the file changed on disk. ``save=False`` defers the write
+    until :func:`flush_table`; the ingest uses it for ``consolidate="end"``.
+    """
+    path = Path(path)
+    name = str(path.resolve())
+    stamp, table, dirty = _OPEN.get(name, (None, None, False))
+    if table is None or (not dirty and stamp != _stamp(path)):
+        table, dirty = load_table(path), False
     added = table.extend(row for source, text in chunks for row in extract_relations(source, text))
-    if added or not Path(path).exists():
+    dirty = dirty or bool(added) or not path.exists()
+    if dirty and save:
         save_table(path, table)
+        dirty = False
+    _OPEN[name] = (_stamp(path), table, dirty)
     return added
+
+
+def flush_table(path: Path) -> None:
+    """Write a table whose save :func:`merge_chunks` deferred."""
+    path = Path(path)
+    name = str(path.resolve())
+    entry = _OPEN.get(name)
+    if entry and entry[2]:
+        save_table(path, entry[1])
+        _OPEN[name] = (_stamp(path), entry[1], False)
 
 
 BASE_TABLE = Path(__file__).parent / 'data' / 'term_relations_base.json'

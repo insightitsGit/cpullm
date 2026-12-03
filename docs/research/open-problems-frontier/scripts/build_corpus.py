@@ -13,7 +13,7 @@ TOPICS = {
     'erdos_straus': r'erd(?:o|ő|ö)s.straus|egyptian fraction|unit fractions|4/n',
     'riemann': r'riemann hypothesis|riemann zeta|zeros of the zeta|critical line|nontrivial zeros|robin.s inequality|li.s criterion',
     'ihara': r'ihara zeta|ramanujan graph|graph zeta',
-    'rmt': r'random matrix|gaussian unitary ensemble|\bgue\b|pair correlation|montgomery.s|level spacing|hilbert.p(?:o|ó)lya',
+    'rmt': r'random matrix|gaussian unitary ensemble|\bgue\b|pair correlation|montgomery.s (?:pair|conjecture)|level spacing|hilbert.p(?:o|ó)lya',
     'stopping': r'stopping time|martingale|first.passage|random walk',
     'automata': r'transducer|finite automat|cellular automat',
 }
@@ -72,7 +72,7 @@ def main():
     for path in sorted((src / 'wikipedia').glob('*.parquet')):
         wp = pd.read_parquet(path, columns=['title', 'text'])
         for row in wp.itertuples():
-            if tag(row.text[:4000]):
+            if tag(row.title + '. ' + row.text[:600]):
                 add(f'wikipedia:{row.title}', list(paragraphs(row.text))[:20])
     out.write_text(json.dumps(docs, ensure_ascii=False))
     print(json.dumps(dict(documents=len(docs), paragraphs=sum(len(d['paragraphs']) for d in docs), per_topic=counts)))
