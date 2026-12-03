@@ -594,7 +594,12 @@ reply["derive"]["kb_coverage"]     # e.g. {"missing": ["stopping time"], ...}
 | Not in the grammar | 1 | 0 |
 
 Derived lemmas include 3(2k+1)+1 is even, 4^k − 1 is divisible by 3, (6k+5)² − 1 is divisible by 24, and the sum of
-two odd integers is even. No false statement was labelled derived. Before the knowledge-base additions, 4^k − 1, the
+two odd integers is even. No false statement was labelled derived.
+
+**Erdős–Straus** (4/n = 1/x + 1/y + 1/z, open since 1948). Derive derived 8 identity families proposed by Claude.
+Together they cover every residue class mod 840 except Mordell's six (1, 121, 169, 289, 361, 529). A false guess
+for the class 1 mod 840 was refuted, and the conjecture stays `open_problem`.
+[Run report](docs/research/derive-node/ERDOS-STRAUS-RUN.md). Before the knowledge-base additions, 4^k − 1, the
 two-variable parity and the modulus-24 lemmas were not derived.
 
 ### Research, invention and comparison

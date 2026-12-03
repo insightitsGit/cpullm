@@ -44,6 +44,7 @@ OPEN_PROBLEMS = {
     'odd_perfect': re.compile(r'\bodd perfect numbers?\b', re.I),
     'legendre': re.compile(r"\blegendre'?s conjecture\b|\bprime between (?:n\^?2|consecutive squares)\b", re.I),
     'mersenne_infinite': re.compile(r'\binfinitely many mersenne primes\b', re.I),
+    'erdos_straus': re.compile(r'\berd[oő]s[\s\-–]+straus\b|\b4\s*/\s*n\s*=\s*1\s*/\s*x\s*\+\s*1\s*/\s*y\s*\+\s*1\s*/\s*z\b', re.I),
 }
 
 

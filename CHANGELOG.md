@@ -17,6 +17,13 @@ Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md),
   - Strict mode and deny-by-default disclosure make no call.
   - Claim-ledger value-conflict heuristics now skip formal statements, which read "divisible by 3" and "divisible
     by 4" as conflicting.
+- **Erdős–Straus run.**
+  - Derive derived 8 residue-class identity families, proposed by Claude acting as the model. They leave exactly
+    Mordell's six classes mod 840 open.
+  - A false proposal was refuted, and the conjecture stays `open_problem`.
+  - New pieces: the open-problem entry `erdos_straus`, a regression test, the scripts in
+    `tools/research/erdos_straus/`, and the report `docs/research/derive-node/ERDOS-STRAUS-RUN.md`.
+  - "Unit fractions" and "Egyptian fractions" now route proof requests to Derive.
 - **Long-standing test failures fixed.**
   - A document request with a research plan read the source snapshot twice: once for the document and once for
     the attached Nammade diagnostic scan. With no `as_of` given, the two reads could see different data. The scan

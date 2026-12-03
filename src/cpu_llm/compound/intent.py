@@ -50,7 +50,7 @@ _DISCOVER = re.compile(r"^\s*(?:please\s+)?(?:discover|find)\s+(?:new\s+|unteste
 _DERIVE_COMMAND = re.compile(r"^\s*(?:please\s+)?derive\s*:\s*", re.I)
 _PROOF_REQUEST = re.compile(r"^\s*(?:please\s+)?(?:prove|disprove|show|verify)(?:\s+that)?\b", re.I)
 _MATH_WORDS = re.compile(r"\b(?:conjecture|theorem|lemma|integers?|prime numbers?|primes|divisible|divides|"
-                         r"irrational|natural numbers?|modulo|parity|factorial|polynomial|"
+                         r"irrational|natural numbers?|modulo|parity|factorial|polynomial|unit fractions?|egyptian fractions?|"
                          r"(?:is|are) (?:even|odd)|(?:even|odd) (?:integers?|numbers?))\b|\*\*|\^", re.I)
 
 
@@ -67,7 +67,7 @@ def derive_request(text: str) -> str | None:
             return text
         if _MATH_WORDS.search(text):
             return text
-    if open_problem(text) and re.search(r"\b(?:prove|proof|solve|true|holds?|settle)\b", text, re.I):
+    if open_problem(text) and re.search(r"\b(?:prove|proof|solve|solvable|true|holds?|settle)\b", text, re.I):
         return text
     return None
 

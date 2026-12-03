@@ -121,6 +121,8 @@ def test_open_problem_names():
     assert open_problem('Is the 3n + 1 problem solved?') == 'collatz'
     assert open_problem('Every even number greater than 2 is a sum of two primes') == 'goldbach'
     assert open_problem('Prove the twin prime conjecture') == 'twin_prime'
+    assert open_problem('Prove the Erdős–Straus conjecture') == 'erdos_straus'
+    assert open_problem('Prove 4/n = 1/x + 1/y + 1/z for every n >= 2') == 'erdos_straus'
     assert open_problem('Show (2*a + 1) + (2*b + 1) is even') is None
 
 
@@ -192,3 +194,36 @@ def test_the_cpu_engine_serves_derive_without_hybrid_options():
     assert [t['capability'] for t in result['orchestration']['plan']['tasks']] == ['symbolic.derive']
     assert result['answer_status'] == 'derived_inference' and adapter.calls == []
     assert result['derive']['direct']['representation'] == 'factoring'
+
+
+# Erdős–Straus: 4/n = 1/x + 1/y + 1/z. Families proposed (Claude acting as the model, with a search helper) for
+# residue classes; together they cover every class mod 840 coprime to 840 except Mordell's six.
+ERDOS_STRAUS_FAMILIES = [
+    (4, 3, 'k + 1', '4*k**2 + 7*k + 4', '(k + 1)*(4*k + 3)*(4*k**2 + 7*k + 4)'),
+    (8, 5, '2*(k + 1)', '2*(k + 1)*(8*k + 5)', '(k + 1)*(8*k + 5)'),
+    (12, 5, '3*k + 2', '(k + 1)*(12*k + 5)', '(k + 1)*(3*k + 2)*(12*k + 5)'),
+    (20, 13, '5*(k + 1)', '5*(3*k + 2)*(20*k + 13)', '5*(k + 1)*(3*k + 2)'),
+    (20, 17, '5*(k + 1)', '10*(k + 1)*(20*k + 17)', '2*(k + 1)*(20*k + 17)'),
+    (28, 13, '7*k + 5', '2*(2*k + 1)*(7*k + 5)', '2*(2*k + 1)*(7*k + 5)*(28*k + 13)'),
+    (28, 17, '7*k + 6', '(k + 1)*(28*k + 17)', '(k + 1)*(7*k + 6)*(28*k + 17)'),
+    (56, 33, '2*(7*k + 5)', '2*(k + 1)*(56*k + 33)', '(k + 1)*(7*k + 5)*(56*k + 33)'),
+]
+
+
+def test_erdos_straus_families_are_derived_and_the_conjecture_stays_open(kb, rules):
+    from math import gcd
+    statements = [f'Show 4/({m}*k + {r}) = 1/({x}) + 1/({y}) + 1/({z})' for m, r, x, y, z in ERDOS_STRAUS_FAMILIES]
+    wrong = 'Show 4/(840*k + 1) = 1/(210*k + 1) + 1/(840*k + 1) + 1/((210*k + 1)*(840*k + 1))'
+    receipt = assist('Prove the Erdős–Straus conjecture', lambda task: dict(proposals=[
+        dict(statement=s, role='special_case') for s in statements[:7]] + [dict(statement=wrong, role='lemma')]),
+        kb=kb, rules=rules)
+    assert receipt['status'] == 'open_problem' and receipt['open_problem'] == 'erdos_straus'
+    statuses = {p['statement']: p['status'] for p in receipt['proposals']}
+    assert all(statuses[s] == 'derived' for s in statements[:7])
+    assert statuses[wrong] == 'refuted' and receipt['false_proposals_caught'] == 1
+    last = assist(statements[7], None, kb=kb, rules=rules)
+    assert last['status'] == 'derived'
+    # Coverage of the derived families, computed here (not claimed by the model): Mordell's six classes remain.
+    covered = {t for t in range(840) for m, r, *_ in ERDOS_STRAUS_FAMILIES if t % m == r}
+    left = sorted(t for t in range(840) if gcd(t, 840) == 1 and t not in covered)
+    assert left == [1, 121, 169, 289, 361, 529]
