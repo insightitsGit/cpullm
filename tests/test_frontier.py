@@ -674,9 +674,30 @@ def test_named_methods_anchor_and_convergent_pairs_fold():
         assert weak_term_reason(term) is None, term
     for term in ('better methods', 'proposed method', 'method', 'aforementioned works', '1Department of CS'):
         assert weak_term_reason(term), term
-    pairs = [dict(id=f'p{i}', relation='jointly_drive', hub='x', anchors=[f'a{i}', f'b{i}', 'x'], text=f't{i}')
+    pairs = [dict(id=f'p{i}', pattern='convergent', relation='jointly_drive', hub='x', anchors=[f'a{i}', f'b{i}', 'x'], text=f't{i}')
              for i in range(5)]
-    other = dict(id='o', relation='offset', hub='x', anchors=['c', 'd', 'x'], text='o')
+    other = dict(id='o', pattern='chain', relation='increases', hub='x', anchors=['c', 'd', 'x'], text='o')
     kept, folded = _fold_pairs(pairs[:3] + [other] + pairs[3:])
     assert [h['id'] for h in kept] == ['p0', 'p1', 'o'] and folded == 3
     assert [p['id'] for p in kept[0]['similar_pairs']] == ['p2', 'p3', 'p4']
+
+
+def test_titles_are_not_terms_and_every_two_anchor_family_folds():
+    from cpu_llm.frontier import _fold_pairs, weak_term_reason
+    assert weak_term_reason('Probing and Mitigating Hallucinations in Speech')
+    assert weak_term_reason('Learning rate warmup') is None
+    offsets = [dict(id=f'o{i}', pattern='convergent', relation='offset', hub='x', anchors=[f'a{i}', 'r', 'x'],
+                    text=f't{i}') for i in range(4)]
+    chain = dict(id='c', pattern='chain', relation='increases', hub='x', anchors=['a', 'x'], text='c')
+    kept, folded = _fold_pairs(offsets + [chain])
+    assert [h['id'] for h in kept] == ['o0', 'o1', 'c'] and folded == 2
+
+
+def test_dependency_phrases_keep_hyphenated_words_whole():
+    nlp = _spacy_model()
+    if nlp is None:
+        pytest.skip('no spaCy English model installed')
+    from cpu_llm.frontier import parsed_relations
+    [(subject, kind, obj, _, _)] = list(parsed_relations(
+        nlp('Finetuning models on high-quality data reduces multi-head attention errors.')))
+    assert 'high-quality' in subject and obj == 'multi-head attention errors' and kind == 'decreases'

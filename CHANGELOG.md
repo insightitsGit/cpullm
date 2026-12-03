@@ -7,10 +7,15 @@ so the README can describe the current version only.
 
 Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md), from the quantum computing audit.
 
-- **Convergent pairs folded.** With n sources that each drive X, Frontier produced n(n-1)/2 entries "A and B may
-  jointly drive X" (28 of 50 entries on the forgetting corpus). Each relation and hub now keeps its best two such
-  entries; the others are listed under the first one's `similar_pairs`, and `folded_pairs` counts them. Nothing is
-  dropped from the receipt.
+- **Two-anchor families folded.** With n causes and m remedies of X, Frontier produced n(n-1)/2 entries "A and B
+  may jointly drive X" and n x m entries "the increase in X from A may be offset by B" (28, then 35, of 50 entries
+  on the forgetting corpus). Each relation and hub now keeps its best two two-anchor entries; the others are listed
+  under the first one's `similar_pairs`, and `folded_pairs` counts them. Nothing is dropped from the receipt.
+- **Dependency parser path checked on full text.** With spaCy `en_core_web_lg` (the optional `prompt_nlp` extra),
+  the share of extracted relations with a weak term fell from 43% to 37.5% (forgetting) and 35% to 32%
+  (hallucination) on the cleaned full-text corpora, at the same Frontier time. Hyphenated words stay whole
+  ("high-quality", not "high - quality"), and title-case headings ("Probing and Mitigating Hallucinations in
+  Speech") are not terms. `en_core_web_sm` misparses phrases such as "memory bandwidth"; prefer the large model.
 - **Named methods anchor.** "Replay method" and "adapter-based tuning methods" name a mechanism and are now usable
   terms; "better methods", "proposed method" and a bare "method" are still rejected. "8B" in a model name is no
   longer read as a footnote marker.

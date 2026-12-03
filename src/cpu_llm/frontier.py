@@ -331,6 +331,10 @@ def usable_term(term):
         return False
     if any(t in _MODAL for t in tokens):
         return False                                  # "Replay method can reduce forgetting": a clause
+    raw = _tokens(term)
+    words = [t for t in raw if t.casefold() not in _TRAILING_BAD | _DET]
+    if len(words) >= 3 and raw[0].endswith('ing') and all(t[:1].isupper() for t in words):
+        return False                                  # "Probing and Mitigating Hallucinations in Speech": a title
     if any(t[:1].isupper() and t[1:].islower() and t.endswith('s') and _CUE.fullmatch(t)
            for t in _tokens(term)[1:]):
         return False                                  # "Conditional Finetuning Reduces Forgetting": a title clause
@@ -499,6 +503,18 @@ def parser_name():
     return _PARSER_NAME if parser() is not None else 'regex'
 
 
+def _glued(tokens):
+    """Token texts, with pieces written without a space between them rejoined ("high-quality", not "high - quality")."""
+    words = []
+    for index, token in enumerate(tokens):
+        joined = index and tokens[index - 1].i == token.i - 1 and not tokens[index - 1].whitespace_
+        if joined and words:
+            words[-1] += token.text
+        else:
+            words.append(token.text)
+    return words
+
+
 def _phrase(token):
     """A noun phrase around ``token``: its modifiers and at most one ``of``/``for`` complement.
 
@@ -514,7 +530,7 @@ def _phrase(token):
                 left.append(child)
                 gather(child)
     gather(token)
-    phrase = [t.text for t in sorted([*left, token], key=lambda t: t.i)]
+    phrase = _glued(sorted([*left, token], key=lambda t: t.i))
     for child in token.rights:
         if child.dep_ == 'prep' and child.lower_ in {'of', 'for'}:
             objects = [c for c in child.children if c.dep_ == 'pobj']
@@ -591,7 +607,7 @@ def parsed_relations(doc):
                     kind, objects = 'alias_of', _prep_objects(attribute, {'to', 'with'})
         if kind is None or not objects:
             continue
-        subjects = ([_clean_term([t.text for t in clause.subtree][:_MAX_TERM_WORDS], keep='head')]
+        subjects = ([_clean_term(_glued(list(clause.subtree))[:_MAX_TERM_WORDS], keep='head')]
                     if clause is not None else [_phrase(t) for t in _conjoined(subject)])
         for a_phrase in subjects:
             for right in (o for obj in objects for o in _conjoined(obj)):
@@ -1647,21 +1663,21 @@ def run_frontier(topic, rows, *, limits=None, clock=time.monotonic, encode=None,
     return receipt
 
 
-_PAIR_RELATIONS = frozenset({'jointly_drive', 'jointly_reduce', 'jointly_support', 'jointly_undermine'})
-PAIR_KEEP = 2    # convergent pairs kept per (relation, hub); the others are listed under the first kept one
+PAIR_KEEP = 2    # two-anchor entries kept per (relation, hub); the others are listed under the first kept one
 
 
 def _fold_pairs(hypotheses):
-    """Fold "A and B may jointly drive X" for every pair of X's causes into the best PAIR_KEEP entries.
+    """Fold two-anchor entries on one hub ("A and B may jointly drive X", "X from A may be offset by B") into the
+    best PAIR_KEEP per relation and hub.
 
-    With n sources that all drive X there are n(n-1)/2 such pairs, and they carry one idea: X has several drivers
-    whose effects may compound. The folded entries stay in the receipt under ``similar_pairs`` of the first kept
+    With n causes and m remedies of X there are n(n-1)/2 "jointly drive" and n x m "offset" entries; each family
+    carries one idea about X. The folded entries stay in the receipt under ``similar_pairs`` of the first kept
     entry (id, anchors, text), so nothing is lost. Returns (hypotheses, folded count).
     """
     kept, folded, first = [], 0, {}
     counts = Counter()
     for item in hypotheses:
-        if item['relation'] not in _PAIR_RELATIONS:
+        if item['pattern'] == 'chain':
             kept.append(item)
             continue
         group = (item['relation'], item['hub'])
