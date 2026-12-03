@@ -1373,12 +1373,66 @@ def _identity(candidate, reading):
 HUB_CAP = 3      # at most this many returned hypotheses may share one bridge or hub term
 
 
-def _similarity(encode, edges, budget=None):
-    """Encode every term that could join another term by head noun; return a cosine lookup."""
+_TERM_VECTORS = None           # encoder object -> {surface: unit vector}; weakly keyed, so it dies with the encoder
+_TERM_CACHE_LIMIT = 200000
+
+
+def _term_cache(encode):
+    """Per-encoder cache of unit term vectors, or None when the encoder cannot be keyed safely."""
+    global _TERM_VECTORS
+    import weakref
+    owner = getattr(encode, '__self__', None)
+    if owner is None:
+        return None
+    if _TERM_VECTORS is None:
+        _TERM_VECTORS = weakref.WeakKeyDictionary()
+    try:
+        cache = _TERM_VECTORS.get(owner)
+        if cache is None:
+            cache = _TERM_VECTORS[owner] = {}
+    except TypeError:
+        return None
+    return cache
+
+
+def _unit_vectors(encode, surfaces, budget=None):
+    """Unit vectors for ``surfaces``, encoding only those not cached for this encoder."""
+    import numpy as np
+    cache = _term_cache(encode)
+    known = cache if cache is not None else {}
+    missing = [surface for surface in surfaces if surface not in known]
+    fresh = {}
+    if missing:
+        if budget: budget.check()
+        vectors = np.asarray(encode(missing), dtype=float).reshape(len(missing), -1)
+        if budget: budget.check()
+        norms = np.linalg.norm(vectors, axis=1)
+        norms[norms == 0] = 1.0
+        fresh = {surface: vectors[i] / norms[i] for i, surface in enumerate(missing)}
+        if cache is not None:
+            if len(cache) + len(fresh) > _TERM_CACHE_LIMIT:
+                cache.clear()
+            cache.update(fresh)
+    return {surface: fresh[surface] if surface in fresh else known[surface] for surface in surfaces}
+
+
+def _similarity(encode, edges, budget=None, *, lazy=False):
+    """Cosine lookup for terms that could join another term by head noun.
+
+    Eager (default): encode every such term up front, for the candidate search. ``lazy``: encode a pair only when it
+    is asked for, for checks that compare a few pairs over a large graph. Both reuse cached term vectors.
+    """
     if budget: budget.check()
     if encode is None:
         return None, 0
-    import numpy as np
+    if lazy:
+        def similar_lazy(a, b):
+            try:
+                unit = _unit_vectors(encode, list(dict.fromkeys((a, b))), budget)
+            except (ValueError, RuntimeError, OSError):
+                return None
+            return float(unit[a] @ unit[b])
+        return similar_lazy, 0
     by_head = {}
     for edge in edges:
         if budget: budget.check()
@@ -1388,14 +1442,9 @@ def _similarity(encode, edges, budget=None):
     if not surfaces:
         return (lambda a, b: None), 0
     try:
-        if budget: budget.check()
-        vectors = np.asarray(encode(surfaces), dtype=float).reshape(len(surfaces), -1)
-        if budget: budget.check()
+        unit = _unit_vectors(encode, surfaces, budget)
     except (ValueError, RuntimeError, OSError):
         return None, 0
-    norms = np.linalg.norm(vectors, axis=1)
-    norms[norms == 0] = 1.0
-    unit = {surface: vectors[i] / norms[i] for i, surface in enumerate(surfaces)}
 
     def similar(a, b):
         if a not in unit or b not in unit:
@@ -1598,7 +1647,8 @@ def _check_leading(items, rows, graph, encode, budget, novelty=False):
     from cpu_llm.deepen import _Sentences, run_deepen
     try:
         budget.check()
-        similar, _ = _similarity(encode, list(graph.edges.values()), budget)
+        # Lazy: a check compares a few pairs; encoding every term of the whole graph used to exhaust the deadline.
+        similar, _ = _similarity(encode, list(graph.edges.values()), budget, lazy=True)
         sentences = _Sentences(rows, budget)
         for item in items:
             budget.check()

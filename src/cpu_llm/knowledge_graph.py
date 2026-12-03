@@ -119,6 +119,9 @@ def extract_facts(document_id: str, text: str) -> list[Fact]:
     return list(dict.fromkeys(facts))
 
 
+ENDPOINT_CACHE_LIMIT = 50000
+
+
 class KnowledgeGraph:
     def __init__(self, path: Path, *, enabled_channels=None, thresholds=None,
                  encode_texts=None, causal_matrix=None, model_version=None):
@@ -128,6 +131,8 @@ class KnowledgeGraph:
         self.encode_texts = encode_texts
         self.causal_matrix = causal_matrix
         self.model_version = model_version
+        # Fact endpoints ("catastrophic forgetting") recur across documents; encode each phrase once per process.
+        self._endpoint_vectors: dict[str, Any] = {}
 
     @contextmanager
     def _connect(self):
@@ -149,12 +154,19 @@ class KnowledgeGraph:
                                        for value in (fact.subject, fact.object)))
         tensors = {}
         if self.encode_texts is not None:
-            for start in range(0, len(endpoints), 32):
-                batch = endpoints[start:start + 32]
+            cache = self._endpoint_vectors
+            missing = [value for value in endpoints if value not in cache]
+            fresh = {}
+            for start in range(0, len(missing), 64):
+                batch = missing[start:start + 64]
                 vectors = self.encode_texts(batch)
                 if len(vectors) != len(batch):
                     raise ValueError('endpoint encoder returned the wrong number of vectors')
-                tensors.update(zip(batch, vectors))
+                if len(cache) + len(batch) > ENDPOINT_CACHE_LIMIT:
+                    cache.clear()
+                fresh.update(zip(batch, vectors))
+                cache.update(zip(batch, vectors))
+            tensors = {value: fresh[value] if value in fresh else cache[value] for value in endpoints}
         with self._connect() as conn:
             if prefix is not None:
                 _delete_document_prefix(conn, prefix)

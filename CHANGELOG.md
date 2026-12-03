@@ -7,6 +7,14 @@ so the README can describe the current version only.
 
 Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md), from the quantum computing audit.
 
+- **Speed: ingestion and Frontier on large full-text corpora.** Profiled on 73 full-text arXiv papers (6,033 chunks).
+  Ingestion no longer builds and discards an in-memory PrismRAG word taxonomy per document (`bind_word_taxonomy`
+  stored the binding but threw the Louvain result away, ~30% of ingest time), and `KnowledgeGraph.replace` keeps a
+  bounded cache of fact-endpoint vectors so terms repeated across documents are encoded once. Frontier keeps unit
+  term vectors per encoder (weakly keyed, bounded) so repeated Frontier/Deepen calls do not re-encode terms, and the
+  leading-hypothesis check now looks up similarity lazily instead of re-encoding every term in the graph. On the
+  forgetting corpus: ~160 s with 0 of 15 leading checks completed (deadline) -> 64 s cold with 15 of 15, 22 s warm.
+  Vectors, results and the public API are unchanged.
 - **Hypothesis wording from a live test on two open AI problems** (catastrophic forgetting, LLM hallucination):
   - Two interventions that each *reduce* the same outcome are no longer called bottlenecks ("jointly constrain").
     They become a low-ranked `jointly_reduce` reading: "A and B may both reduce C, and their gains may overlap

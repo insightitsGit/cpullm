@@ -606,3 +606,31 @@ def test_action_terms_and_generic_heads_do_not_bridge():
     assert related(term_key('life-long learning'), term_key('selective learning')) is None
     assert weak_term_reason('suboptimal performance') and weak_term_reason('fine-tuning performance') is None
     assert next(iter(lexical_relations('Naïve fine-tuning increases forgetting.')))[0] == 'Naive fine-tuning'
+
+
+def test_term_vectors_are_cached_per_encoder_and_checks_encode_lazily():
+    import numpy as np
+    from cpu_llm.frontier import _similarity
+
+    class Encoder:
+        def __init__(self):
+            self.calls = []
+
+        def encode(self, texts):
+            self.calls.append(list(texts))
+            return np.array([[len(t), 1.0] for t in texts])
+
+    edge = lambda s, o: SimpleNamespace(subject=s, subject_key=s.casefold(), object=o, object_key=o.casefold())
+    edges = [edge('soft replay', 'model drift'), edge('hard replay', 'model drift')]
+    encoder = Encoder()
+    similar, encoded = _similarity(encoder.encode, edges)
+    assert encoded == 2 and similar('soft replay', 'hard replay') is not None
+    _similarity(encoder.encode, edges)
+    assert len(encoder.calls) == 1                     # second Frontier call reuses the cached vectors
+    lazy, encoded = _similarity(encoder.encode, edges * 50, lazy=True)
+    assert encoded == 0 and len(encoder.calls) == 1    # lazy lookup encodes nothing up front
+    assert lazy('soft replay', 'new term') is not None
+    assert encoder.calls[-1] == ['new term']           # and only the missing term when asked
+    other = Encoder()
+    _similarity(other.encode, edges)
+    assert len(other.calls) == 1                       # caches never cross encoders
