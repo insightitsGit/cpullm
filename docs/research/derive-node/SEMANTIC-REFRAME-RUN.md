@@ -274,6 +274,103 @@ about 2,000 at 10⁷). Induction is consistent with RH-sized errors, as expected
   verified to height beyond 10¹², and Robin's inequality to very large n. The hypothesis remains `open_problem`,
   and nothing beyond the finite checks shown is labelled verified.
 
+## Round 4: Erdős–Straus, Collatz and Goldbach again, one at a time (2026-12-03)
+
+These are the three problems the earlier Math + Derive runs did not move. Each one got the Round 3
+treatment: published equivalents with citations in the primer, a finite check for every computable frame,
+a quantitative abduction test, and induction on a computed series. The run reads 189,000 rows.
+
+### Erdős–Straus
+
+The Math node's search is exhaustive: it tries every x, and the divisors of b² give every y and z.
+
+| Frame | Kind | Check |
+|---|---|---|
+| 4/n is a sum of three unit fractions for every n > 1 | reformulation | agrees, every n ≤ 20,000 |
+| … for every prime p | reformulation | agrees, all 9,592 primes ≤ 10⁵ |
+| … for every prime p ≡ 1 (mod 24) | reformulation | agrees, all 9,732 such primes ≤ 10⁶ |
+| … for every prime p that is a square mod 840 (Mordell 1969) | reformulation | agrees, all 4,519 such primes ≤ 2·10⁶ |
+| a prime with no representation exists | refutation route | no witness ≤ 10⁵ |
+| the Erdős–Sierpiński problem on m/n | generalization | — |
+
+- **Mordell narrows the problem.** His identities cover every n outside six residue classes mod 840, which
+  leaves the prime squares mod 840: one prime in eight.
+- **The counter was checked.** The solution count f(n) is 1, 3, 3, 2, 8, 7, 10, 6, 12, 9, 21, 4, 17, 39 for
+  n = 2…15, matching OEIS A192787 and a brute-force count for every n < 120.
+
+**Abduction: the hypothesis did not survive the test on this range.**
+
+- **The hypothesis.** The table's relation "the Elsholtz–Tao estimate predicts that the average number of
+  solutions grows like the cube of log p" proposed it. The abstract of arXiv 1107.1010 confirms the theorem:
+  N log²N ≪ Σ_{p≤N} f(p) ≪ N log²N log log N.
+- **The measurement.** Average f(p) over 30 primes near p, at 12 points from p = 101 to 30,011, grows with
+  exponent **2.03** in log p, against the predicted 3 (32% off).
+- **The induction agrees.** a + b·log²p predicts the held-out points within 7%. a + b·log³p is 17% off, and a
+  power law 28% off.
+- **What it means.** The theorem is asymptotic and its constants are unknown, so the data is in a
+  pre-asymptotic range. It does not contradict the theorem. The system reports the mismatch and keeps the
+  hypothesis a hypothesis.
+
+**Words most associated with the problem:** diophantine, fraction, Egyptian, unit. These only appeared after
+accents and dashes were folded, since "Erdős–Straus", "Erdős-Straus" and "Erdos-Straus" were three different
+names before.
+
+### Collatz (32 frames)
+
+- **New reformulation, checked:** the Syracuse map reaches 1 from every odd positive integer. It agrees on every
+  n ≤ 10⁵.
+- **New necessary condition, already a theorem:** almost all orbits attain almost bounded values (Tao 2019).
+  Its contrapositive is a refutation route that is now closed, since the statement is proved.
+- **Abduction, two tests of the random-walk model:**
+
+  | Prediction | Predicted | Observed | Error |
+  |---|---|---|---|
+  | drift per odd step, log(3/4) | −0.28768 | −0.28764 | 0.01% |
+  | total stopping time of n under T(n) = n/2 or (3n+1)/2: slope of 2/log(4/3) against ln n, windows [N, 2N) from 10³ to 10⁶ | 6.952 | 6.795 | 2.3% |
+
+- **Induction:** the longest stopping time in [N, 2N) fits N^0.148 within 4% on held-out points, and
+  a + b·log³N within 4.4%.
+- **Words most associated with the problem:** Lagarias, Syracuse, trajectories, iterate, stopping, undecidable.
+
+### Goldbach (22 frames)
+
+- **New reformulation, checked:** every integer > 5 is a sum of three primes. This is Goldbach's own form, and
+  it is equivalent because an even sum of three primes must contain 2. It agrees on every integer ≤ 2·10⁵.
+- **New stated theorems:** Ramaré (every even number is a sum of at most six primes) and Montgomery–Vaughan
+  (almost every even number is a sum of two primes).
+- **The lower edge of the Goldbach comet:** the smallest r(2n) in each of 40 windows up to n = 500,000,
+  computed for every n by one FFT convolution.
+  - It rises from 25 near n = 1,000 to 3,888 near n = 490,000.
+  - c·n/log²n predicts the held-out windows within **0.9%**. A power law is 31% off.
+  - So even the worst case near 2n grows at the Hardy–Littlewood rate. This is the quantitative form of "a
+    counterexample gets less likely as n grows", and it is evidence, not proof.
+- **Abduction:** Hardy–Littlewood with the singular factor is 3.1% from the counts, unchanged.
+
+### Riemann hypothesis
+
+Unchanged from Round 3 (42 frames). The run now reports it alongside the others.
+
+### Assessment
+
+- **What the engine did, for all four problems:**
+  - **Reformulation:** turned each problem into restatements that can be computed.
+  - **Checks:** tested every computable restatement on a range.
+  - **Abduction:** proposed explanatory models from the ingested relations and tested their numeric
+    predictions against fresh computation.
+  - **Induction:** fitted growth laws to computed series and judged them on held-out points.
+- **Where it worked:**
+  - **Collatz:** the random-walk model's predictions held to 0.01% and 2.3%.
+  - **Goldbach:** Hardy–Littlewood fits the comet's lower edge within 0.9%.
+  - **Riemann hypothesis:** GUE is 6% from the zero spacings.
+  - **Erdős–Straus:** the published asymptotic's exponent was not seen on the computable range, and the
+    receipt says so.
+- **No problem moved.** Every reformulation is equivalent to the original or weaker. Every check is finite, and
+  every model is a heuristic or an asymptotic theorem about averages. All four remain `open_problem`.
+- **The search space is the ingested relations.** The engine combines what was ingested and tests it. A
+  restatement nobody has written down can only appear by deduction across sources. In this run, those
+  deductions (the binary-digit and symmetric-pair forms, the contrapositives) are new combinations, not new
+  mathematics.
+
 ## Reproduce
 
 ```bash
@@ -283,6 +380,7 @@ python tools/research/semantic/run.py run.json                        # this run
 python tools/research/semantic/fetch_arxiv.py arxiv_abstracts.json    # about 2 min (3 s between requests)
 python tools/build_math_corpus_relations.py term_relations_math.json \
     --wiki wiki_math.jsonl --proofwiki proofwiki.parquet --arxiv arxiv_abstracts.json   # about 40 min, all cores
-python tools/research/semantic/run.py run.json term_relations_math.json   # about 65 s
+python tools/research/semantic/run.py run.json term_relations_math.json   # four problems, about 6 min
+python tools/research/semantic/run.py run.json term_relations_math.json --only=erdos_straus   # one problem
 pytest tests/test_semantic_reframe.py
 ```

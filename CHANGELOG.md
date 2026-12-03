@@ -61,6 +61,17 @@ Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md),
     - phrases left as fragments when formulas were stripped are dropped;
     - the alias head is cut only for clauses;
     - `problem_term` strips "prove" and similar verbs.
+  - Erdős–Straus, Collatz and Goldbach, second pass:
+    - equivalents and checks: Erdős–Straus for all primes, p ≡ 1 (mod 24) and Mordell's squares mod 840;
+      Syracuse; ternary Goldbach;
+    - `es_solution_count` (OEIS A192787) and `es_counts` for the Elsholtz–Tao exponent;
+      `collatz_stopping_slope`; `goldbach_lower_edge` by FFT;
+    - laws `log2` and `log3`;
+    - `run.py` runs problems one at a time (`--only=`).
+  - Fixed:
+    - accents and dashes fold in keys and word terms;
+    - subjects that are clauses ("… concerns the representation …") are rejected;
+    - abduction keeps one prediction per hypothesis.
 - **Bug fixes.** A Derive-only request no longer also calls the generic hybrid producer
   (`hybrid.status = "handled_by_node"`); "Explain 3*4 = 12" and other operator-only Explain requests route to
   Derive.

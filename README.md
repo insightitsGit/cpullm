@@ -628,7 +628,10 @@ not committed). It added aliases, a parity-cycle necessary condition and an unde
 and ProofWiki neighbours for Goldbach. Neither problem moved. On the Riemann hypothesis the frames are its
 arithmetic equivalents (Robin, Lagarias, Schoenfeld), each checked on a range, and the zeros up to height 1000,
 all on the critical line. Abduction matched the zero spacings to random-matrix (GUE) statistics within 6% at
-height 10⁶; Poisson is six times off. RH stays open.
+height 10⁶; Poisson is six times off. RH stays open. The same treatment, problem by problem, for Erdős–Straus (Mordell's
+mod-840 reduction checked to 2·10⁶; the Elsholtz–Tao log³ growth not yet visible below 3·10⁴, where log² fits),
+Collatz (random-walk stopping-time slope within 2.3%) and Goldbach (ternary form checked; the comet's lower edge
+follows n/log²n within 0.9%). None of the four moved.
 [Run report](docs/research/derive-node/SEMANTIC-REFRAME-RUN.md).
 
 ### Research, invention and comparison
@@ -970,7 +973,7 @@ predate this release (`test_cycle_composition` ×2 and `test_request_pipeline_be
 PostgreSQL 16 with pgvector 0.8. The installed wheel was checked in a clean environment.
 [1.16.0 build validation](docs/releases/1.16.0-build-validation.md) · [Testing results](docs/testing-results.md).
 
-The compound-intelligence work, which is not yet in a PyPI release, reports **1,736 passed, 62 skipped, 3 xfailed and no
+The compound-intelligence work, which is not yet in a PyPI release, reports **1,739 passed, 62 skipped, 3 xfailed and no
 failures** (the three long-standing failures were fixed; see the CHANGELOG). That run used
 the AI Doctor Engine installed, PostgreSQL 16 with pgvector 0.8 and the cached encoder.
 [Implementation Status](docs/designs/hybrid-intelligence/CPU-LLM_Implementation_Status.md).
