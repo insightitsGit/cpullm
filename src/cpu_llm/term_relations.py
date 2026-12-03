@@ -36,11 +36,20 @@ sumset partition partitions pair pairs midpoint symmetric additive basis sieve r
 logarithm log exponent power powers square squares root roots polynomial polynomials collatz goldbach
 stopping time attractor convergence diverges divergent unbounded bounded markov chain automaton decidable
 undecidable program shift-map 2-adic dynamical system estimate expectation average growth
+hypothesis problem formula constant group groups ring rings field fields matrix vector space measure integral
+series operator manifold curve curves algebra topology distribution zeta modular form forms lattice
+congruence diophantine elliptic fermat euler riemann gauss chen helfgott hardy littlewood erdős erdos ergodic
+entropy recurrence recursion automata order totient factorization gcd lcm
 '''.split())
 
 _STRIP = re.compile(r'^(?:the statement that|that|the|a|an)\s+', re.I)
 _PATTERNS = (
     ('equivalent', re.compile(r'^(?P<x>.+?)\s+if and only if\s+(?P<y>.+)$', re.I)),
+    ('equivalent', re.compile(r'^(?P<x>.+?),?\s+(?:is\s+)?also (?:known as|called|referred to as)\s+(?P<y>.+)$', re.I)),
+    ('equivalent', re.compile(r'^(?P<x>.+?)\s+can be (?:reformulated|restated|rephrased) as\s+(?P<y>.+)$', re.I)),
+    ('generalizes', re.compile(r'^(?P<x>.+?)\s+is a generalization of\s+(?P<y>.+)$', re.I)),
+    ('follows_from', re.compile(r'^(?P<x>.+?)\s+(?:follows from|is a consequence of)\s+(?P<y>.+)$', re.I)),
+    ('implies', re.compile(r'^(?P<x>.+?)\s+is stronger than\s+(?P<y>.+)$', re.I)),
     ('equivalent', re.compile(r'^(?P<x>.+?)\s+is equivalent to\s+(?P<y>.+)$', re.I)),
     ('conjugate', re.compile(r'^(?P<x>.+?)\s+is conjugate to\s+(?P<y>.+)$', re.I)),
     ('special_case_of', re.compile(r'^(?P<x>.+?)\s+is a special case of\s+(?P<y>.+)$', re.I)),
@@ -50,6 +59,11 @@ _PATTERNS = (
     ('implies', re.compile(r'^(?P<x>.+?)\s+implies\s+(?:that\s+)?(?P<y>.+)$', re.I)),
     ('is_a', re.compile(r'^(?P<x>.+?)\s+is (?:a|an)\s+(?P<y>.+)$', re.I)),
 )
+_VAGUE = re.compile(r'^(?:it|this|these|those|they|he|she|we|which|there|such|one|its|their|his|her|each|both|'
+                    r'all of these|in particular|however|thus|hence|therefore)\b', re.I)
+_GENERIC = re.compile(r'^(?:(?:an?|the)\s+)?(?:\w+\s+)?(?:conjecture|result|theorem|problem|statement|hypothesis|'
+                      r'lemma|claim|question)$', re.I)   # "an elementary conjecture": names nothing
+_REFS = re.compile(r'\s*\[\s*\d+(?:\s*,\s*\d+)*\s*\]')
 _SENTENCE = re.compile(r'(?<=[.!?])\s+(?=[A-Z])')
 _WORD = re.compile(r"[a-z0-9][a-z0-9'\-]*")
 
@@ -71,12 +85,34 @@ class TermRelation:
         return (self.subject, self.relation, self.object, self.source)
 
 
-def phrase(text: str) -> str:
-    """A normalized term phrase: lower case, no leading article or 'that', no trailing punctuation."""
-    out = re.sub(r'\s*\([^()]*\b\d{4}\)', '', text).strip().strip('.;:,').strip().lower()
+_LATEX = re.compile(r'\\(?:textit|textbf|emph|mathrm|text)\{([^{}]*)\}')
+_LEAD = re.compile(r'^(?:in|assuming|under|for|as|by|with|using|thus|moreover|furthermore|here|today|since|although|'
+                   r'while|when|after|in particular|indeed|however|hence|therefore|consequently|notably)\b[^,]{0,80},\s*',
+                   re.I)
+_ABOUT = re.compile(r'^(?:assuming\s+)?(?:the\s+)?(?:validity|truth|study|proof|statement) of\s+', re.I)
+_PLUS = re.compile(r'(\d)\s*([a-z])\s*\+\s*(\d)')
+
+
+def phrase(text: str, *, head: bool = False) -> str:
+    """A normalized term phrase: lower case, no LaTeX markup, leading clause, article or 'that', no trailing
+    punctuation. ``head`` also cuts an apposition after the first comma (", named after him ...")."""
+    out = _LATEX.sub(r'\1', text).replace('$', '')
+    out = re.sub(r'\s*\([^()]*\b\d{4}\)', '', out).strip().strip('.;:,').strip().lower()
     previous = None
     while previous != out:
-        previous, out = out, _STRIP.sub('', out).strip()
+        previous = out
+        out = _LEAD.sub('', out).strip()
+        out = _ABOUT.sub('', out).strip()
+        out = _STRIP.sub('', out).strip()
+    if head:
+        out = re.split(r',\s|\s+(?:which|who)\s', out, maxsplit=1)[0].strip()
+    while out.count('(') > out.count(')'):       # a cut inside a parenthesis: "(1 and 2"
+        out = out[:out.rindex('(')].strip()
+    previous = None
+    while previous != out:                     # dangling words left by a cut: "decision problem for"
+        previous = out
+        out = re.sub(r'\s+(?:for|in|of|which|that|with|by|to|on|at|from|whose|where|and|or|the|a|an)$', '', out)
+    out = _PLUS.sub(r'\1\2+\3', out)
     return re.sub(r'\s+', ' ', out)
 
 
@@ -89,12 +125,37 @@ def terms_in(text: str) -> list[str]:
     return list(seen)
 
 
+_ADJECTIVES = re.compile(r'^(?:(?:renowned|famous|well-known|celebrated|notorious|so-called|classical|classic|'
+                         r'unsolved|open|old|longstanding|long-standing|infamous)\s+)+')
+
+
+def alias_head(text: str) -> str:
+    """The last noun phrase of a clause that names something: the words after its last 'the', 'is', 'of'."""
+    tail = re.split(r'\b(?:the|is|are|was|of|on|about|likely)\s+', text)[-1].strip()
+    tail = _ADJECTIVES.sub('', tail).strip()
+    return tail if tail and len(tail.split()) <= 8 else text
+
+
+def _named(text: str) -> bool:
+    """'goldbach conjecture', 'riemann hypothesis': a generic noun with a proper name in front."""
+    first = re.sub(r'^(?:an?|the)\s+', '', text.lower()).split()[0]
+    return first not in _COMMON_ADJECTIVES
+
+
+_COMMON_ADJECTIVES = {'elementary', 'new', 'simple', 'stronger', 'weaker', 'general', 'famous', 'certain', 'main',
+                      'following', 'previous', 'above', 'similar', 'related', 'open', 'classical', 'known', 'second',
+                      'first', 'last', 'other', 'another', 'natural', 'standard', 'conjecture', 'result', 'theorem',
+                      'problem', 'statement', 'hypothesis', 'lemma', 'claim', 'question', 'same', 'original', 'old',
+                      'deep', 'important', 'surprising', 'striking', 'strong', 'weak', 'recent', 'our'}
+
+
 def _mathematical(text: str) -> bool:
     return bool(terms_in(text))
 
 
 def sentences(text: str) -> list[str]:
-    return [s.strip() for s in _SENTENCE.split(re.sub(r'\s+', ' ', text or '')) if s.strip()]
+    text = _REFS.sub('', re.sub(r'\s+', ' ', text or ''))
+    return [s.strip() for s in _SENTENCE.split(text) if s.strip()]
 
 
 def extract_relations(source: str, text: str) -> list[TermRelation]:
@@ -112,9 +173,20 @@ def extract_relations(source: str, text: str) -> list[TermRelation]:
             match = pattern.match(body)
             if not match:
                 continue
-            x, y = phrase(match['x']), phrase(match['y'])
-            if (x and y and x != y and len(x.split()) <= MAX_PHRASE_WORDS and len(y.split()) <= MAX_PHRASE_WORDS
-                    and _mathematical(x) and _mathematical(y)):
+            x, y = phrase(match['x'], head=True), phrase(match['y'], head=True)
+            if 'known' in match.re.pattern or 'reformulated' in match.re.pattern:
+                x = alias_head(x)                  # "the present work studies the renowned X" -> "X"
+            if any(bad in x + y for bad in ('{', 'mw-', 'http')):
+                break
+            if relation == 'generalizes':              # x generalizes y: y is a special case of x
+                relation, x, y = 'special_case_of', y, x
+            elif relation == 'follows_from':           # x follows from y: y implies x
+                relation, x, y = 'implies', y, x
+            if (x and y and x != y and not _VAGUE.match(x) and not _VAGUE.match(y)
+                    and not (relation in ('implies', 'equivalent', 'special_case_of') and (_GENERIC.match(x) and not
+                             _named(x) or _GENERIC.match(y) and not _named(y))) and len(x.split()) <= MAX_PHRASE_WORDS and len(y.split()) <= MAX_PHRASE_WORDS
+                    and (_mathematical(x) and _mathematical(y)
+                         or match.re.pattern.find('known|called') >= 0 and (_mathematical(x) or _mathematical(y)))):
                 rows.append(TermRelation(x, relation, y, 'math', source, span, f'sentence.{relation}.v1'))
             break                                  # one pattern per sentence, in the order above
     return rows
@@ -141,6 +213,46 @@ def kb_relations(kb) -> list[TermRelation]:
     return rows
 
 
+def corpus_word_rows(name: str, pair_counts: dict, term_counts: dict, sentences_counted: int,
+                     examples: dict | None = None, *, min_count: int = 2) -> list[TermRelation]:
+    """Word rows for a large corpus, stored in aggregate (one row per pair, one per term, one total)."""
+    rows = [TermRelation(a, 'cooccurs', b, 'word', name, (examples or {}).get((a, b), '')[:MAX_SPAN],
+                         'corpus.cooccurrence.v1', weight=float(c))
+            for (a, b), c in pair_counts.items() if c >= min_count]
+    rows += [TermRelation(t, 'occurs', '', 'word', name, '', 'corpus.cooccurrence.v1', weight=float(c))
+             for t, c in term_counts.items()]
+    rows.append(TermRelation('', 'sentences', '', 'word', name, '', 'corpus.cooccurrence.v1',
+                             weight=float(sentences_counted)))
+    return rows
+
+
+def proofwiki_rows(record: dict) -> list[TermRelation]:
+    """Structured rows of one ProofWiki theorem: what its proof cites, and its categories."""
+    title = phrase(str(record.get('title') or ''))
+    if not title:
+        return []
+    source = f"proofwiki:{record.get('id')}"
+    span = str(record.get('theorem_url') or '')[:MAX_SPAN]
+    rows = []
+    for ref in list(record.get('proof_references') or [])[:40]:
+        if str(ref).lower().startswith('category:'):
+            continue
+        name = phrase(re.sub(r'^(?:Definition|Axiom|Theorem):', '', str(ref)).replace('_', ' '))
+        if name and name != title:
+            rows.append(TermRelation(title, 'uses', name, 'math', source, span, 'proofwiki.proof_reference.v1'))
+    for category in list(record.get('categories') or [])[:20]:
+        name = phrase(str(category).replace('_', ' '))
+        if name and not name.startswith(('proven results', 'proofs by', 'pages ', 'articles ')):
+            rows.append(TermRelation(title, 'in_category', name, 'math', source, span, 'proofwiki.category.v1'))
+    rows += [TermRelation(r.subject, r.relation, r.object, r.kind, source, span, 'proofwiki.title.' + r.relation + '.v1')
+             for r in extract_relations(source, str(record.get('title') or '') + '.') if r.kind == 'math']
+    m = re.match(r'^equivalence of definitions of (.+)$', title)
+    if m:
+        rows.append(TermRelation(m[1], 'has_equivalent_definitions', title, 'math', source, span,
+                                 'proofwiki.equivalence.v1'))
+    return rows
+
+
 class RelationTable:
     """The stored rows of one tenant cache. Appending is idempotent per (subject, relation, object, source)."""
 
@@ -162,17 +274,30 @@ class RelationTable:
         return [r for r in self.rows if r.kind == kind]
 
     def cooccurrence(self) -> tuple[dict[tuple[str, str], int], dict[str, int], int]:
-        """Pair counts, term counts (sentences using the term), and the number of sentences with a pair."""
+        """Pair counts, term counts (sentences using the term), and the number of sentences counted.
+
+        Per-sentence rows count once each. A corpus stored in aggregate has ``cooccurs`` rows whose weight is the
+        pair count, ``occurs`` rows (term, weight = sentences using it) and one ``sentences`` row (the total).
+        """
         pairs: dict[tuple[str, str], int] = {}
         spans: dict[str, set[str]] = {}
+        counts: dict[str, int] = {}
+        total = 0
         for row in self.rows:
-            if row.relation != 'cooccurs':
-                continue
-            pairs[(row.subject, row.object)] = pairs.get((row.subject, row.object), 0) + 1
-            for term in (row.subject, row.object):
-                spans.setdefault(term, set()).add(row.source + '|' + row.span)
-        total = len({s for v in spans.values() for s in v})
-        return pairs, {t: len(v) for t, v in spans.items()}, max(total, 1)
+            if row.relation == 'cooccurs':
+                weight = int(row.weight) if row.extractor == 'corpus.cooccurrence.v1' else 1
+                pairs[(row.subject, row.object)] = pairs.get((row.subject, row.object), 0) + weight
+                if weight == 1 and row.extractor != 'corpus.cooccurrence.v1':
+                    for term in (row.subject, row.object):
+                        spans.setdefault(term, set()).add(row.source + '|' + row.span)
+            elif row.relation == 'occurs':
+                counts[row.subject] = counts.get(row.subject, 0) + int(row.weight)
+            elif row.relation == 'sentences':
+                total += int(row.weight)
+        for term, items in spans.items():
+            counts[term] = counts.get(term, 0) + len(items)
+        total += len({s for v in spans.values() for s in v})
+        return pairs, counts, max(total, 1)
 
     def to_json(self) -> dict:
         return dict(schema=SCHEMA, rows=[asdict(r) for r in self.rows])

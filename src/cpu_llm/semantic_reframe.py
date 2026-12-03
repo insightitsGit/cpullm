@@ -73,7 +73,8 @@ def _digest(value) -> str:
 def key(phrase: str) -> str:
     """The matching key of a phrase: 'an unbounded trajectory exists' and 'unbounded trajectory' meet."""
     out = re.sub(r'\s+exists$', '', phrase.strip().lower())
-    return re.sub(r'^(?:a|an|the|some)\s+', '', out)
+    out = re.sub(r"['’]s\b", '', out).replace('"', '').replace('“', '').replace('”', '')
+    return re.sub(r'^(?:a|an|the|some)\s+', '', out).strip()
 
 
 def negate(phrase: str) -> str:
@@ -93,8 +94,63 @@ def negate(phrase: str) -> str:
 # 1. Deduction
 
 
-def deduce(table, *, max_depth: int = MAX_DEPTH, max_steps: int = MAX_STEPS) -> dict[str, Any]:
-    """The bounded closure of the table's math relations. Returns {steps, by_fact, capped}."""
+CLOSED = frozenset({'equivalent', 'conjugate', 'implies', 'special_case_of', 'inverse_of', 'is_a', 'predicts'})
+MAX_FACTS = 20_000
+
+
+def _node(phrase: str) -> str:
+    """A phrase and its negation are one node: 'collatz conjecture is false' meets 'collatz conjecture'."""
+    out = re.sub(r'\s+is false$', '', key(phrase))
+    return re.sub(r'^no\s+', '', out)
+
+
+def neighborhood(table, focus: str, *, radius: int = 3, max_facts: int = MAX_FACTS) -> list:
+    """The math rows within ``radius`` phrase hops of ``focus`` (either direction), at most ``max_facts``."""
+    by_phrase: dict[str, list] = {}
+    for row in table.rows:
+        if row.kind == 'math' and row.relation in CLOSED:
+            by_phrase.setdefault(_node(row.subject), []).append(row)
+            by_phrase.setdefault(_node(row.object), []).append(row)
+    inner = {key(r.subject): None for r in table.rows if r.kind == 'math' and r.relation == 'equivalent'
+             and len(key(r.subject).split()) >= 2}
+    patterns = {u: _constituent(u) for u in inner}
+    seen_rows: dict[int, Any] = {}
+    name_word = _node(focus).split()[0] if _node(focus) else ''
+    named = {p for p in by_phrase if name_word and len(name_word) > 3 and name_word in p.split()}
+    frontier = {_node(focus)} | set(sorted(named)[:200])   # phrases that name the problem start the walk too
+    seen = set(frontier)
+    for _ in range(radius):
+        nxt = set()
+        for item in list(frontier):             # a named term inside a reached statement is reached too
+            for u, pattern in patterns.items():
+                if u != item and u not in seen and u in item and pattern.search(item):
+                    seen.add(u)
+                    frontier.add(u)
+        for item in frontier:
+            for row in by_phrase.get(item, []):
+                if len(seen_rows) >= max_facts:
+                    return list(seen_rows.values())
+                seen_rows[id(row)] = row
+                for other in (_node(row.subject), _node(row.object)):
+                    if other not in seen:
+                        seen.add(other)
+                        nxt.add(other)
+        frontier = nxt
+    return list(seen_rows.values())
+
+
+_DETERMINERS = r'(?:every|each|a|an|the|of|in|is|are|to|by|no|any|all|some|than|as|that)'
+
+
+def _constituent(term: str):
+    """``term`` as a whole noun phrase: at the start, or after a determiner or preposition, never as a modifier
+    inside a longer noun ('odd goldbach conjecture' does not contain the proposition 'goldbach conjecture')."""
+    return re.compile(rf'(^|\b{_DETERMINERS}\s){re.escape(term)}\b')
+
+
+def deduce(table, *, max_depth: int = MAX_DEPTH, max_steps: int = MAX_STEPS, focus: str | None = None) -> dict:
+    """The bounded closure of the table's math relations (only those near ``focus`` when given).
+    Returns {steps, by_fact, capped}."""
     steps: dict[str, dict] = {}
     by_fact: dict[tuple, dict] = {}
     capped = False
@@ -116,9 +172,9 @@ def deduce(table, *, max_depth: int = MAX_DEPTH, max_steps: int = MAX_STEPS) -> 
         by_fact[fact] = step
         return step
 
-    for row in table.rows:
-        if row.kind == 'math' and row.relation not in ('equals',):
-            add(row.subject, row.relation, row.object, 'STATED', [], [row.source], 0, row.span)
+    rows = neighborhood(table, focus) if focus else [r for r in table.rows if r.kind == 'math' and r.relation in CLOSED]
+    for row in rows:
+        add(row.subject, row.relation, row.object, 'STATED', [], [row.source], 0, row.span)
     for depth in range(1, max_depth + 1):
         current = sorted(by_fact.values(), key=lambda s: (s['depth'], s['id']))
         by_subject: dict[str, list[dict]] = {}
@@ -136,8 +192,9 @@ def deduce(table, *, max_depth: int = MAX_DEPTH, max_steps: int = MAX_STEPS) -> 
                 for inner in current:
                     u = key(inner['subject'])
                     if (inner['relation'] == 'equivalent' and inner['rule'] == 'STATED' and len(u.split()) >= 2
-                            and u != key(step['object']) and re.search(rf'\b{re.escape(u)}\b', key(step['object']))):
-                        replaced = re.sub(rf'\b{re.escape(u)}\b', key(inner['object']), key(step['object']), count=1)
+                            and u != key(step['object']) and _constituent(u).search(key(step['object']))):
+                        replaced = _constituent(u).sub(lambda m: m.group(1) + key(inner['object']),
+                                                       key(step['object']), count=1)
                         new.append((step['subject'], 'equivalent', replaced, 'equivalent.substitution.v1',
                                     [step['id'], inner['id']], step['sources'] + inner['sources']))
             for right in by_subject.get(key(step['object']), []):
@@ -185,8 +242,8 @@ def verify(closure: dict, step_id: str, table) -> bool:
         if step['rule'] == 'equivalent.substitution.v1':
             outer, inner = parents if len(parents) == 2 else (None, None)
             ok = (outer is not None and inner['relation'] == 'equivalent' and outer['relation'] == 'equivalent'
-                  and key(step['object']) == re.sub(rf"\b{re.escape(key(inner['subject']))}\b",
-                                                    key(inner['object']), key(outer['object']), count=1))
+                  and key(step['object']) == _constituent(key(inner['subject'])).sub(
+                      lambda m: m.group(1) + key(inner['object']), key(outer['object']), count=1))
         elif step['rule'] in _SYMMETRIC.values():
             ok = len(parents) == 1 and key(parents[0]['subject']) == key(step['object'])
         elif step['rule'] == 'logic.contrapositive.v1':
@@ -233,6 +290,8 @@ def frames(closure: dict, term: str) -> list[dict]:
                                                                                    'special_case_of')):
             kind = 'related_map'
         if kind:
+            if kind == 'related_map' and relation == 'is_a' and len(obj.split()) > 8:
+                continue
             other = step['subject'] if obj == target or kind in ('sufficient_condition', 'refutation_route') \
                 else step['object']
             out.append(dict(kind=kind, frame=other, relation=f"{step['relation']}({step['subject']}, "
@@ -240,6 +299,32 @@ def frames(closure: dict, term: str) -> list[dict]:
                             status='stated' if step['rule'] == 'STATED' else 'deduced',
                             sources=step['sources']))
     return sorted(out, key=lambda f: (f['kind'], f['depth'], f['frame']))
+
+
+def related_results(table, term: str, limit: int = 40) -> list[dict]:
+    """ProofWiki results filed under the problem's category, and definitions with proved equivalents."""
+    target = key(term)
+    out = []
+    for row in table.rows:
+        if row.relation == 'in_category' and key(row.object) == target:
+            out.append(dict(kind='related_result', frame=row.subject, relation=f'in_category({row.subject}, '
+                            f'{row.object})', status='stated', sources=[row.source]))
+    return sorted(out, key=lambda r: r['frame'])[:limit]
+
+
+def strongest(table, text: str, limit: int = 12) -> list[tuple[str, float]]:
+    """Terms most strongly associated (NPMI over sentence cooccurrence) with the terms of ``text``."""
+    from cpu_llm.term_relations import terms_in
+    pairs, counts, total = _cooccurrence(table)
+    seeds = [t for t in terms_in(text) if t not in HUBS]
+    scores: dict[str, float] = {}
+    for (a, b), joint in pairs.items():
+        for seed, other in ((a, b), (b, a)):
+            if seed in seeds and other not in seeds and joint >= 3 and counts.get(seed) and counts.get(other):
+                p_ab, p_a, p_b = joint / total, counts[seed] / total, counts[other] / total
+                value = math.log(p_ab / (p_a * p_b)) / -math.log(p_ab)
+                scores[other] = max(scores.get(other, -1.0), value)
+    return [(t, round(v, 3)) for t, v in sorted(scores.items(), key=lambda kv: -kv[1])[:limit]]
 
 
 def association(table, left: str, right: str) -> float | None:
@@ -416,14 +501,14 @@ def check_goldbach(limit_n: int = 20_000) -> dict:
 CHECKS = (
     (re.compile(r'midpoint of two primes|symmetric prime pair'), check_midpoint,
      'equivalence: midpoint of two primes vs Goldbach', 'Show (n - d) + (n + d) = 2*n'),
-    (re.compile(r'sumset of the primes'), check_sumset, 'equivalence: sumset P + P vs Goldbach', None),
+    (re.compile(r'sumset of the primes.*\b(?:even number|divisible by 2|2n)\b'), check_sumset, 'equivalence: sumset P + P vs Goldbach', None),
     (re.compile(r'backward tree of 1'), check_backward_tree, 'equivalence: backward tree vs forward trajectory',
      'Show 3*((m - 1)/3) + 1 = m'),
     (re.compile(r'weak goldbach'), check_weak_goldbach, 'implication: Goldbach to weak Goldbach',
      'Show 3 + (m - 3) = m'),
     (re.compile(r'last binary digit|binary right shift|divisible by 2'), check_parity_binary,
      'equivalence: even vs divisible by 2 vs last binary digit 0', None),
-    (re.compile(r'sum of two primes|goldbach representation'), check_goldbach, 'the statement on the range', None),
+    (re.compile(r'\b(?:even number|divisible by 2|2n)\b.*sum of two primes|goldbach representation'), check_goldbach, 'the statement on the range', None),
     (re.compile(r'nontrivial cycle|only cycle is the trivial cycle'), check_cycles, 'no other cycle on the range',
      None),
     (re.compile(r'finite stopping time|infinite stopping time'), check_stopping_time, 'stopping times on the range',
@@ -586,8 +671,8 @@ def reframe(problem: str, *, table=None, check=True, observations: dict | None =
     from cpu_llm.term_relations import base_table
     started = time.monotonic()
     table = table if table is not None else base_table()
-    closure = deduce(table)
     term = problem_term(problem)
+    closure = deduce(table, focus=term)
     found = frames(closure, term)
     for item in found:
         item['association'] = association(table, term + ' ' + problem, item['frame'])
@@ -597,13 +682,26 @@ def reframe(problem: str, *, table=None, check=True, observations: dict | None =
             item['check'] = check_frame(item['frame'], kind=item['kind'])
     receipt = dict(schema=SCHEMA, problem=problem, term=term, rules=RULES, frames=found,
                    word_hands=word_hands(table, term + ' ' + problem),
+                   strongest=strongest(table, term + ' ' + problem),
+                   related_results=related_results(table, term),
                    closure=dict(steps=len(closure['steps']), capped=closure['capped'],
                                 stated=sum(s['rule'] == 'STATED' for s in closure['steps'].values())),
                    abduction=[], induction={})
+    if observations:
+        closure = deduce(table)          # abduction looks at every "predicts" row, not only the neighborhood
     for observation, measured in (observations or {}).items():
         receipt['abduction'] += abduce(closure, observation, measured)
     receipt['seconds'] = round(time.monotonic() - started, 2)
     return receipt
+
+
+def combined_table(*paths):
+    """The base table plus any larger tables built by tools/build_math_corpus_relations.py."""
+    from cpu_llm.term_relations import RelationTable, base_table, load_table
+    table = RelationTable(base_table().rows)
+    for path in paths:
+        table.extend(load_table(path).rows)
+    return table
 
 
 def summary(receipt: dict, limit: int = 8) -> list[dict]:

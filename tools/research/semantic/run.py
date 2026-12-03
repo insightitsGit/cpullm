@@ -3,7 +3,9 @@
 No model is involved. The relations come from the base table (tools/build_term_relations.py); the computations
 come from the Math node; the bridge identities are checked by Derive.
 
-usage: python tools/research/semantic/run.py OUT.json
+usage: python tools/research/semantic/run.py OUT.json [CORPUS_TABLE.json ...]
+
+With corpus tables (tools/build_math_corpus_relations.py) the base table is combined with them.
 """
 import json, sys, time
 from pathlib import Path
@@ -14,7 +16,8 @@ PROBLEMS = {'collatz': 'Prove the Collatz conjecture', 'goldbach': 'Prove the Go
 
 def main():
     from cpu_llm.math_probe import probe
-    from cpu_llm.semantic_reframe import collatz_drift, goldbach_counts, induce, reframe
+    from cpu_llm.semantic_reframe import collatz_drift, combined_table, goldbach_counts, induce, reframe
+    table = combined_table(*sys.argv[2:])
     started = time.time()
     drift = collatz_drift()
     counts = goldbach_counts()
@@ -38,7 +41,7 @@ def main():
     }
     out = {}
     for name, problem in PROBLEMS.items():
-        receipt = reframe(problem, observations=observations[name])
+        receipt = reframe(problem, table=table, observations=observations[name])
         receipt['induction'] = induction[name]
         receipt['observations'] = dict(collatz=drift, goldbach=counts)[name]
         out[name] = receipt
@@ -54,6 +57,7 @@ def main():
                 print(f"  induction ({label}): {fit['law']} b={fit['b']} held-out error {fit['held_out_error']}")
     for receipt in out.values():
         receipt.pop('rules', None)
+    out['table'] = dict(rows=len(table.rows), sources=sys.argv[2:])
     out['seconds'] = round(time.time() - started, 1)
     json.dump(out, open(sys.argv[1], 'w'), indent=1, default=str)
     print('seconds', out['seconds'])

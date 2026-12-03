@@ -38,6 +38,19 @@ Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md),
     generalizations); NPMI association from the word layer; Math-node checks per frame and Derive bridge
     identities; abduction from observations to tested hypotheses; induction with held-out error.
   - Derive assist sends open problems' frames (public base table only) to the model.
+  - More math sources: `tools/build_math_corpus_relations.py` ingests Wikipedia mathematics (CC BY-SA 4.0),
+    ProofWiki (CC BY-SA 3.0) and arXiv abstracts (`tools/research/semantic/fetch_arxiv.py`, CC0) into a local
+    corpus table with per-chunk provenance. New ProofWiki rows: `uses`, `in_category`,
+    `has_equivalent_definitions`. New sentence patterns: also known as, reformulated as, generalizes, follows
+    from, is stronger than. `combined_table`; a focused neighbourhood for deduction; `related_results`;
+    `strongest` words. `tools/research/semantic/run.py` takes corpus tables.
+  - Fixed before the corpus run:
+    - substitution only replaces a whole noun phrase, never part of a longer name;
+    - alias clauses keep only the named term;
+    - generic subjects ("an elementary conjecture") are dropped;
+    - an unbalanced parenthesis is cut off a phrase;
+    - the Goldbach and sumset checks apply only to frames that say "even", "divisible by 2" or "2n". Before
+      this, a frame that had lost "even" passed its check.
 - **Bug fixes.** A Derive-only request no longer also calls the generic hybrid producer
   (`hybrid.status = "handled_by_node"`); "Explain 3*4 = 12" and other operator-only Explain requests route to
   Derive.

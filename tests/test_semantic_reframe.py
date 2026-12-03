@@ -107,3 +107,30 @@ def test_the_model_sees_frames_only_for_open_problems_and_only_from_the_public_t
                         failures=[])['frames'] == []
     assert check_frame('the moon')['status'] == 'no_computable_form'
     assert RelationTable().cooccurrence()[2] == 1
+
+
+def test_corpus_noise_regressions():
+    from cpu_llm.semantic_reframe import check_frame
+    from cpu_llm.term_relations import phrase
+    # a relative clause is part of the term: "number whose last binary digit is 0" is not "number"
+    [row] = [r for r in extract_relations('x', 'An even number is equivalent to a number whose last binary digit is 0.')
+             if r.kind == 'math']
+    assert row.object == 'number whose last binary digit is 0'
+    # an alias inside a clause keeps only the named term
+    [row] = [r for r in extract_relations('x', 'The present work focuses on the study of the renowned Collatz '
+                                               'conjecture, also known as the 3x+1 problem.') if r.kind == 'math']
+    assert (row.subject, row.object) == ('collatz conjecture', '3x+1 problem')
+    assert phrase('(1 0) and (0 1) are the only parity cycles (1 and 2', head=True).endswith('parity cycles')
+    # a frame that drops "even" is not the Goldbach statement, so the Goldbach check does not apply
+    assert check_frame('every number greater than 2 is a sum of two primes')['status'] == 'no_computable_form'
+    assert check_frame('every even number greater than 2 is a sum of two primes')['status'] == 'agrees_on_range'
+
+
+def test_substitution_needs_a_whole_constituent():
+    from cpu_llm.term_relations import RelationTable, TermRelation
+    table = RelationTable([
+        TermRelation('odd goldbach conjecture', 'equivalent', 'weak goldbach conjecture', 'math', 's1', '', 't'),
+        TermRelation('goldbach conjecture', 'equivalent', 'every even number greater than 2 is a sum of two primes',
+                     'math', 's2', '', 't')])
+    closure = deduce(table)
+    assert not any('odd every' in s['object'] for s in closure['steps'].values())
