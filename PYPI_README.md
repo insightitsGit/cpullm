@@ -631,7 +631,12 @@ all on the critical line. Abduction matched the zero spacings to random-matrix (
 height 10⁶; Poisson is six times off. RH stays open. The same treatment, problem by problem, for Erdős–Straus (Mordell's
 mod-840 reduction checked to 2·10⁶; the Elsholtz–Tao log³ growth not yet visible below 3·10⁴, where log² fits),
 Collatz (random-walk stopping-time slope within 2.3%) and Goldbach (ternary form checked; the comet's lower edge
-follows n/log²n within 0.9%). None of the four moved.
+follows n/log²n within 0.9%). None of the four moved. The knowledge base then took in all fields of Wikipedia (one shard, 156,000
+articles) and 22,694 physics, computation and biology abstracts, and `cpu_llm.semantic_proposals` proposes
+relations no source states, by cross-field analogy and association gaps, every one marked `proposed` and never
+written back. Among them: Riemann zeta and the Ihara zeta of a graph, spectral zeta functions, reflection
+positivity; Collatz and martingale stopping times and automata. These are known connections, found without being
+told.
 [Run report](https://github.com/insightitsGit/cpullm/blob/main/docs/research/derive-node/SEMANTIC-REFRAME-RUN.md).
 
 ### Research, invention and comparison
@@ -973,7 +978,7 @@ predate this release (`test_cycle_composition` ×2 and `test_request_pipeline_be
 PostgreSQL 16 with pgvector 0.8. The installed wheel was checked in a clean environment.
 [1.16.0 build validation](https://github.com/insightitsGit/cpullm/blob/main/docs/releases/1.16.0-build-validation.md) · [Testing results](https://github.com/insightitsGit/cpullm/blob/main/docs/testing-results.md).
 
-The compound-intelligence work, which is not yet in a PyPI release, reports **1,739 passed, 62 skipped, 3 xfailed and no
+The compound-intelligence work, which is not yet in a PyPI release, reports **1,741 passed, 62 skipped, 3 xfailed and no
 failures** (the three long-standing failures were fixed; see the CHANGELOG). That run used
 the AI Doctor Engine installed, PostgreSQL 16 with pgvector 0.8 and the cached encoder.
 [Implementation Status](https://github.com/insightitsGit/cpullm/blob/main/docs/designs/hybrid-intelligence/CPU-LLM_Implementation_Status.md).

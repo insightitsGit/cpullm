@@ -94,6 +94,9 @@ def main():
             print(f"  induction: {series['series']}")
             for fit in series['fits']:
                 print(f"    {fit['law']} b={fit['b']} held-out error {fit['held_out_error']}")
+        for p in receipt['proposals']:
+            print(f"  proposal [{p['kind']}, {p['field']}, {p.get('check')}]: "
+                  f"{(p.get('anchor') or p.get('word'))[:60]} <-> {p['field_relation'][:110]} {p.get('shared') or ''}")
         print('  strongest:', receipt['strongest'][:10])
         print('  related results:', [r['frame'] for r in receipt['related_results']][:10])
     out['table'] = dict(rows=len(table.rows), sources=[Path(a).name + ' (rebuilt locally, not committed)'

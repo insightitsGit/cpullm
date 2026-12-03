@@ -72,6 +72,14 @@ Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md),
     - accents and dashes fold in keys and word terms;
     - subjects that are clauses ("… concerns the representation …") are rejected;
     - abduction keeps one prediction per hypothesis.
+  - Wider knowledge base and proposals:
+    - `SCIENCE_TERMS` (physics, computation, biology, information) let outside-field relations in;
+    - `--wikipedia` (wikimedia/wikipedia parquet) and `--arxiv-cross` inputs to the corpus builder;
+    - `fetch_arxiv.py --cross-field` (60 topics) backs off on HTTP 429;
+    - `select_arxiv_cross.py` selects cross-field abstracts from the bulk CC0 metadata without API requests;
+    - `cpu_llm.semantic_proposals`: analogy (rare shared words, names excluded, symmetric score, outside fields
+      preferred) and association-gap proposals with status `proposed`, cited and checked, never written to the
+      table; `reframe(..., proposals=True)`; up to three proposals in the derive-assist summary.
 - **Bug fixes.** A Derive-only request no longer also calls the generic hybrid producer
   (`hybrid.status = "handled_by_node"`); "Explain 3*4 = 12" and other operator-only Explain requests route to
   Derive.

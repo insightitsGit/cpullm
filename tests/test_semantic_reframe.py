@@ -202,3 +202,38 @@ def test_abduction_keeps_the_closest_prediction_per_hypothesis():
     closure = deduce(base_table())
     found = abduce(closure, 'number of goldbach representations grows', dict(goldbach_ratio=0.97))
     assert len([a for a in found if a['hypothesis'] == 'hardy-littlewood estimate']) == 1
+
+
+def _proposal_table():
+    from cpu_llm.term_relations import RelationTable, TermRelation
+    rows = [TermRelation('riemann hypothesis', 'equivalent', 'every nontrivial zero lies on the critical line',
+                         'math', 'primer:rh', 'span', 't'),
+            TermRelation('random matrix theory', 'predicts',
+                         'spacings between zeros of the zeta function follow the gue distribution', 'math',
+                         'primer:rh', 'span', 't'),
+            TermRelation('gue distribution of level spacings', 'is_a', 'signature of quantum chaos', 'math',
+                         'arxiv_cross:1', 'In quantum chaos the GUE distribution of level spacings is a signature.', 't'),
+            TermRelation('goldbach riemann conjecture', 'is_a', 'famous problem', 'math', 'wiki_math:2', 'x', 't')]
+    rows += [TermRelation(f'function number {i}', 'is_a', f'set {i}', 'math', f'wiki_math:{i}', '', 't')
+             for i in range(30)]
+    return RelationTable(rows)
+
+
+def test_proposals_find_a_cross_field_analogy_and_never_promote_it():
+    table = _proposal_table()
+    before = len(table.rows)
+    receipt = reframe('Prove the Riemann hypothesis', table=table, check=False,
+                      observations={'spacings between zeros of the zeta function': {'zeta_spacing_variance': 0.17}})
+    [found] = [p for p in receipt['proposals'] if p['analog'] == 'gue distribution of level spacings']
+    assert found['status'] == 'proposed' and found['field'] == 'arxiv_cross' and found['anchor_kind'] == 'abduction'
+    assert {'gue', 'distribution', 'spacing'} <= set(found['shared'])
+    assert found['proposal'].startswith('is_a(spacings between zeros') and 'arxiv_cross:1' in found['sources']
+    assert len(table.rows) == before                                   # no automatic promotion
+    assert not any(p['analog'] == 'goldbach riemann conjecture' for p in receipt['proposals'])  # names only
+
+
+def test_summary_marks_proposals_as_proposed():
+    from cpu_llm.semantic_reframe import summary
+    receipt = reframe('Prove the Riemann hypothesis', table=_proposal_table(), check=False,
+                      observations={'spacings between zeros of the zeta function': {'zeta_spacing_variance': 0.17}})
+    assert [s for s in summary(receipt) if s['status'] == 'proposed']

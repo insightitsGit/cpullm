@@ -44,6 +44,23 @@ congruence diophantine elliptic fermat euler riemann gauss chen helfgott hardy l
 entropy recurrence recursion automata order totient factorization gcd lcm
 '''.split())
 
+# Physics, computation, biology and information terms: outside-field relations enter the table with these, so
+# reframing can propose analogies across fields (random matrices and nuclear spectra, automata and Collatz).
+SCIENCE_TERMS = frozenset('''
+energy level levels spectrum spectra eigenstate quantum chaos chaotic classical hamiltonian operator nucleus nuclei
+atom atoms particle particles spin spins lattice ising percolation criticality critical phase transition
+transitions temperature entropy thermodynamic thermodynamics equilibrium boltzmann partition gas fluid
+turbulence turbulent cascade diffusion brownian billiard billiards scattering resonance oscillator wave waves
+quasicrystal quasicrystals tiling tilings crystal crystals renormalization universality universal glass sandpile
+avalanche fractal fractals multifractal lyapunov bifurcation feigenbaum logistic ergodicity mixing
+turing machine machines automata cellular algorithm algorithms computation computational computable
+complexity halting undecidability kolmogorov compression information shannon channel noise signal code codes
+cryptography cipher encryption factoring qubit qubits network networks node nodes expander percolating
+gene genes genome dna protein proteins evolution evolutionary mutation selection species population populations
+neuron neurons fitness folding landscape benford zipf power-law heavy-tailed self-similar scaling
+'''.split())
+TERMS = MATH_TERMS | SCIENCE_TERMS
+
 _STRIP = re.compile(r'^(?:the statement that|that|the|a|an)\s+', re.I)
 _PATTERNS = (
     ('equivalent', re.compile(r'^(?P<x>.+?)\s+if and only if\s+(?P<y>.+)$', re.I)),
@@ -135,8 +152,8 @@ def terms_in(text: str) -> list[str]:
     """The math terms a sentence uses, singular, in order of first use."""
     seen: dict[str, None] = {}
     for word in _WORD.findall(fold(text)):
-        if word in MATH_TERMS:
-            seen.setdefault(word[:-1] if word.endswith('s') and word[:-1] in MATH_TERMS else word, None)
+        if word in TERMS:
+            seen.setdefault(word[:-1] if word.endswith('s') and word[:-1] in TERMS else word, None)
     return list(seen)
 
 

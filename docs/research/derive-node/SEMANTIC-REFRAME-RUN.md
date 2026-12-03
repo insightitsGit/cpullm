@@ -371,6 +371,88 @@ Unchanged from Round 3 (42 frames). The run now reports it alongside the others.
   deductions (the binary-digit and symmetric-pair forms, the contrapositives) are new combinations, not new
   mathematics.
 
+## Round 5: a wider knowledge base, and proposals across fields (2026-12-03)
+
+### Option 1: sources outside mathematics
+
+| Source | Licence | Size | Relations written |
+|---|---|---|---|
+| English Wikipedia, shard 0 of 41 (`wikimedia/wikipedia` 20231101.en): every field | CC BY-SA 4.0 | 156,289 articles, 1,030,165 paragraphs | 2,368 typed, plus word cooccurrence |
+| arXiv abstracts outside mathematics: physics, nonlinear dynamics, theoretical CS, information theory, quantitative biology | CC0 | 22,694 abstracts on 60 cross-field topics | 868 typed (740 `is_a`, 63 `implies`, 34 `equivalent`, 24 `predicts`), plus word cooccurrence |
+
+- **Where the abstracts came from.** The arXiv API rate-limited every request (HTTP 429) for over ten minutes.
+  The fetcher now honours Retry-After and backs off, but at that rate the fetch would have taken hours. So the
+  abstracts were selected instead from the bulk CC0 metadata (`gfissore/arxiv-abstracts-2021`, 2 million
+  abstracts) by `tools/research/semantic/select_arxiv_cross.py`, which sends no request to arXiv.
+- **A science vocabulary was needed.** The extractor previously kept only relations between mathematical terms.
+  A vocabulary of physics, computation, biology and information terms (`SCIENCE_TERMS`: spectrum, chaos,
+  lattice, entropy, automata, halting, genome, …) now lets outside-field relations in, such as "halting problem
+  is_a undecidable problem" and "random matrix theory predicts energy levels of heavy nuclei follow the GUE
+  distribution".
+- **Totals.** The tables now hold 227,325 rows.
+- **The yield from general text is low.** About 2,400 typed relations came from a million Wikipedia
+  paragraphs. The sentence patterns are strict, so most general prose states no relation they can read.
+
+### Option 2: proposals (`cpu_llm.semantic_proposals`)
+
+A proposal is a relation that no source states.
+
+**How proposals are made:**
+
+- **Analogy.** A phrase around the problem (a frame, an abduced prediction, or a short phrase in its deduction
+  neighbourhood) is compared with the subjects of all other rows. Only shared words that are rare (in at most
+  300 phrases) and are not names (Riemann, Goldbach, Hilbert …) count as structure. The score is symmetric
+  in the rarity of both phrases, and rows from the outside fields get a 25% bonus. What the other row states
+  about its subject is proposed for the problem's phrase.
+- **Association gap.** An outside-field word that co-occurs strongly with the problem (NPMI) but has no stated
+  path to it.
+
+**What is guaranteed for every proposal:**
+
+- its status is `proposed`;
+- it cites the rows on both sides and the sentence it came from;
+- it goes through the same checks as a frame;
+- it is never written to the table (a test checks this).
+
+The derive-assist summary sends up to three proposals to the model, marked `proposed`.
+
+**What came out.** For each problem, the cross-field links worth a person's attention, with every one still
+unverified:
+
+| Problem | Proposed link | Field | Why it is not nonsense |
+|---|---|---|---|
+| Riemann | Riemann zeta ↔ Ihara zeta function of a finite graph | Wikipedia mathematics | a known analogy: a graph's Ihara zeta satisfies its own "Riemann hypothesis" exactly when the graph is Ramanujan |
+| Riemann | zeros are eigenvalues of a self-adjoint operator ↔ Minakshisundaram–Pleijel zeta, which encodes the eigenvalues of a Laplacian | Wikipedia | the spectral (Hilbert–Pólya) route, through a zeta function built from a real spectrum |
+| Riemann | Weil's positivity criterion ↔ "statistical-mechanical n-point functions satisfy positivity" | Wikipedia mathematics | reflection positivity in physics, set beside RH's positivity criteria |
+| Riemann | association gap: eigenstate, eigenstate thermalization hypothesis | arXiv physics | quantum chaos, the same family as the GUE result |
+| Collatz | stopping time ↔ "the martingale strategy fails even with unbounded stopping time" | Wikipedia mathematics | stopping times of random walks, the probabilistic side of the random-walk model that predicted Collatz data within 0.01% |
+| Collatz | dense orbits ↔ cell dynamical system model, iterated function systems | arXiv physics, Wikipedia | dynamical-systems settings for the 2-adic shift-map picture |
+| Collatz | a question on an infinite set of inputs ↔ a regular language accepted by an automaton | Wikipedia mathematics | the automaton route (Conway's undecidable generalization; 2-adic automata) |
+| Goldbach | the zeros form a quasicrystal ↔ Minakshisundaram–Pleijel zeta | Wikipedia | reached through Goldbach's neighbourhood: the explicit formula ties prime pairs to zeta zeros |
+| Erdős–Straus | the Mordell frame ↔ arithmetic modulo a prime forms a field | Wikipedia mathematics | weak: a generic fact |
+
+**The rest is still noise.** Most proposals share topic words without shared structure. For example:
+
+- "square triangular number" ↔ "phase shift of 0°";
+- "the Syracuse map reaches 1" ↔ "the sum of the first odd integers is a perfect square";
+- "results about the distribution of primes" ↔ Kőnig's theorem.
+
+None of the proposals has a computable form the Math node can check (`no_computable_form`), so none is even
+evidence yet.
+
+### Assessment
+
+- **The knowledge base is wider.** Physics, computation and biology text is in the table, with provenance, and
+  the proposal step does reach it. The Ihara, spectral and positivity links for RH, and the stopping-time and
+  automaton links for Collatz, are the kind of cross-field connection the method was meant to find.
+- **The links are already known.** Each one is something specialists know (Ihara 1966, Hilbert–Pólya,
+  Conway 1972). The engine found them without being told, which shows the mechanism works. It did not find a
+  connection nobody has made.
+- **Matching is lexical.** A proposal needs shared rare words, so a structural analogy phrased in different words
+  is missed. Better matching would need embeddings or a model as a contributor. Either could only rank
+  proposals: they would stay proposals until a source or a check supports them.
+- **No problem moved.** All four remain `open_problem`.
+
 ## Reproduce
 
 ```bash
@@ -382,5 +464,11 @@ python tools/build_math_corpus_relations.py term_relations_math.json \
     --wiki wiki_math.jsonl --proofwiki proofwiki.parquet --arxiv arxiv_abstracts.json   # about 40 min, all cores
 python tools/research/semantic/run.py run.json term_relations_math.json   # four problems, about 6 min
 python tools/research/semantic/run.py run.json term_relations_math.json --only=erdos_straus   # one problem
+# Round 5: Wikipedia shard 0 and the bulk arXiv metadata (no API requests), then
+python -I tools/research/semantic/select_arxiv_cross.py arxiv-abstracts.jsonl.gz arxiv_cross_field.json   # 8 min
+python tools/build_math_corpus_relations.py term_relations_wide.json --wiki wiki_math.jsonl \
+    --proofwiki proofwiki.parquet --arxiv arxiv_abstracts.json --wikipedia en-00000.parquet
+python tools/build_math_corpus_relations.py term_relations_cross.json --arxiv-cross arxiv_cross_field.json
+python tools/research/semantic/run.py run.json term_relations_wide.json term_relations_cross.json   # about 6 min
 pytest tests/test_semantic_reframe.py
 ```

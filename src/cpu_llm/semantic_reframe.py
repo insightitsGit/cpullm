@@ -1024,7 +1024,8 @@ def induce(xs: list[float], ys: list[float], *, holdout: float = 0.3, laws=tuple
 # ----------------------------------------------------------------------------------------------------------
 
 
-def reframe(problem: str, *, table=None, check=True, observations: dict | None = None) -> dict[str, Any]:
+def reframe(problem: str, *, table=None, check=True, observations: dict | None = None,
+            proposals: bool = True) -> dict[str, Any]:
     """The reframing receipt for ``problem``."""
     from cpu_llm.term_relations import base_table
     started = time.monotonic()
@@ -1044,11 +1045,15 @@ def reframe(problem: str, *, table=None, check=True, observations: dict | None =
                    related_results=related_results(table, term),
                    closure=dict(steps=len(closure['steps']), capped=closure['capped'],
                                 stated=sum(s['rule'] == 'STATED' for s in closure['steps'].values())),
-                   abduction=[], induction={})
+                   abduction=[], induction={}, proposals=[])
+    focused = closure
     if observations:
         closure = deduce(table)          # abduction looks at every "predicts" row, not only the neighborhood
     for observation, measured in (observations or {}).items():
         receipt['abduction'] += abduce(closure, observation, measured)
+    if proposals:
+        from cpu_llm.semantic_proposals import propose
+        receipt['proposals'] = propose(table, receipt, focused, check=check)
     receipt['seconds'] = round(time.monotonic() - started, 2)
     return receipt
 
@@ -1067,5 +1072,8 @@ def summary(receipt: dict, limit: int = 8) -> list[dict]:
     ranked = sorted(receipt['frames'], key=lambda f: (
         (f.get('check') or {}).get('status') != 'agrees_on_range', f['status'] != 'deduced',
         f['association'] if f['association'] is not None else 0.0))
-    return [dict(kind=f['kind'], frame=f['frame'], status=f['status'],
-                 check=(f.get('check') or {}).get('status')) for f in ranked[:limit]]
+    out = [dict(kind=f['kind'], frame=f['frame'], status=f['status'],
+                check=(f.get('check') or {}).get('status')) for f in ranked[:limit]]
+    for p in (receipt.get('proposals') or [])[:3]:      # proposed, never stated: the model sees them as such
+        out.append(dict(kind=p['kind'], frame=p['proposal'], status='proposed', check=p.get('check')))
+    return out
