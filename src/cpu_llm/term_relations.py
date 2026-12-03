@@ -39,6 +39,7 @@ undecidable program shift-map 2-adic dynamical system estimate expectation avera
 hypothesis problem formula constant group groups ring rings field fields matrix vector space measure integral
 series operator manifold curve curves algebra topology distribution zeta modular form forms lattice
 zero zeros line complex real coefficient coefficients criterion eigenvalue eigenvalues spacing spacings
+straus erdos-straus egyptian unit mordell sierpinski schinzel tao elsholtz syracuse lagarias terras
 congruence diophantine elliptic fermat euler riemann gauss chen helfgott hardy littlewood erdős erdos ergodic
 entropy recurrence recursion automata order totient factorization gcd lcm
 '''.split())
@@ -63,6 +64,7 @@ _PATTERNS = (
 _VAGUE = re.compile(r'^(?:it|this|these|those|they|he|she|we|which|there|such|one|its|their|his|her|each|both|'
                     r'all of these|in particular|however|thus|hence|therefore)\b', re.I)
 _CLAUSE = re.compile(r'\b(?:is|are|was|were|focuses|studies|study|concerns|considers|work|paper|likely)\b')
+_VERB = re.compile(r'\b(?:concerns|states|asserts|says|describes|deals|focuses|studies|considers|claims|shows|proves)\b')
 # a fragment, not a term: what is left when a formula was stripped from the sentence or a clause was cut
 _FRAGMENT = re.compile(r'^(?:for|on|where|since|in|with|as|by|when|if|while|although|because|so|thus|then|here|related|'
                        r'equation|formula|inequality|expression|identity|estimate)\b'
@@ -122,10 +124,17 @@ def phrase(text: str, *, head: bool = False) -> str:
     return re.sub(r'\s+', ' ', out)
 
 
+def fold(text: str) -> str:
+    """Lower case without accents, with dashes as hyphens: 'Erdős–Straus' and 'Erdos-Straus' are one name."""
+    import unicodedata
+    text = unicodedata.normalize('NFKD', text.lower().replace('–', '-').replace('—', '-'))
+    return ''.join(c for c in text if not unicodedata.combining(c))
+
+
 def terms_in(text: str) -> list[str]:
     """The math terms a sentence uses, singular, in order of first use."""
     seen: dict[str, None] = {}
-    for word in _WORD.findall(text.lower()):
+    for word in _WORD.findall(fold(text)):
         if word in MATH_TERMS:
             seen.setdefault(word[:-1] if word.endswith('s') and word[:-1] in MATH_TERMS else word, None)
     return list(seen)
@@ -191,6 +200,7 @@ def extract_relations(source: str, text: str) -> list[TermRelation]:
             x, y = re.sub(r'\s+(?:also|then|thus|therefore|hence|too)$', '', x), y
             if (x and y and x != y and not _VAGUE.match(x) and not _VAGUE.match(y)
                     and not _FRAGMENT.search(x) and not _FRAGMENT.search(y)
+                    and not _VERB.search(x) and not _VERB.search(y)        # a clause, not a term
                     and not (relation in ('implies', 'equivalent', 'special_case_of') and (_GENERIC.match(x) and not
                              _named(x) or _GENERIC.match(y) and not _named(y))) and len(x.split()) <= MAX_PHRASE_WORDS and len(y.split()) <= MAX_PHRASE_WORDS
                     and (_mathematical(x) and _mathematical(y)

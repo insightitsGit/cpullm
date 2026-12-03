@@ -172,3 +172,33 @@ def test_a_shared_name_does_not_make_a_related_map():
              for i in range(50)]
     receipt = reframe('Prove the Riemann hypothesis', table=RelationTable(rows), check=False)
     assert not [f for f in receipt['frames'] if f['kind'] == 'related_map']
+
+
+def test_erdos_straus_frames_checks_and_solution_counts():
+    from cpu_llm.semantic_reframe import check_es_mod24, check_es_mod840, es_solution_count
+    assert [es_solution_count(n) for n in range(2, 16)] == [1, 3, 3, 2, 8, 7, 10, 6, 12, 9, 21, 4, 17, 39]  # A192787
+    assert check_es_mod24(20_000)['agree'] and check_es_mod840(50_000)['agree']
+    receipt = reframe('Prove the Erdős–Straus conjecture')
+    by_frame = {f['frame']: f for f in receipt['frames']}
+    mordell = by_frame['4/p is a sum of three unit fractions for every prime p that is a square modulo 840']
+    assert mordell['kind'] == 'reformulation' and mordell['check']['status'] == 'agrees_on_range'
+    assert by_frame['prime p with no representation of 4/p as a sum of three unit fractions exists'][
+        'check']['status'] == 'no_witness_on_range'
+
+
+def test_collatz_and_goldbach_second_pass():
+    from cpu_llm.semantic_reframe import _goldbach_all, check_ternary_goldbach, collatz_stopping_slope
+    r, _ = _goldbach_all(10)
+    assert list(r[2:8]) == [1, 1, 1, 2, 1, 2]                  # r(4) .. r(14)
+    assert check_ternary_goldbach(5_000)['agree']
+    slope = collatz_stopping_slope(200_000, windows=6)['slope']
+    assert abs(slope - 2 / math.log(4 / 3)) / (2 / math.log(4 / 3)) < 0.1      # the random-walk prediction
+    receipt = reframe('Prove the Goldbach conjecture')
+    by_frame = {f['frame']: f for f in receipt['frames']}
+    assert by_frame['every integer greater than 5 is a sum of three primes']['check']['status'] == 'agrees_on_range'
+
+
+def test_abduction_keeps_the_closest_prediction_per_hypothesis():
+    closure = deduce(base_table())
+    found = abduce(closure, 'number of goldbach representations grows', dict(goldbach_ratio=0.97))
+    assert len([a for a in found if a['hypothesis'] == 'hardy-littlewood estimate']) == 1

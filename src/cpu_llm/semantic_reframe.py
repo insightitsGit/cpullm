@@ -74,7 +74,8 @@ def _digest(value) -> str:
 
 def key(phrase: str) -> str:
     """The matching key of a phrase: 'an unbounded trajectory exists' and 'unbounded trajectory' meet."""
-    out = re.sub(r'\s+exists$', '', phrase.strip().lower())
+    from cpu_llm.term_relations import fold
+    out = re.sub(r'\s+exists$', '', fold(phrase.strip()))
     out = re.sub(r"['’]s\b", '', out).replace('"', '').replace('“', '').replace('”', '')
     return re.sub(r'^(?:a|an|the|some)\s+', '', out).strip()
 
@@ -676,6 +677,154 @@ def prime_count_error(limit_x: int = 10_000_000, points: int = 40) -> dict:
     return dict(x=xs, y=[float(running[x - 2]) for x in xs])
 
 
+
+# Erdős–Straus: 4/n = 1/x + 1/y + 1/z, checked on ranges and counted for the Elsholtz-Tao estimate
+
+
+def _es_has_solution(n: int) -> bool:
+    from cpu_llm.math_probe import _erdos_straus
+    return _erdos_straus(n, float('inf'))[0] is True
+
+
+def _check_es(numbers, label: str) -> dict:
+    numbers = list(numbers)
+    missing = [n for n in numbers if not _es_has_solution(n)]
+    return dict(range=[numbers[0], numbers[-1]] if numbers else [], agree=not missing, both=len(numbers) - len(missing),
+                differ=missing[:10], detail=f'4/n = 1/x + 1/y + 1/z solved exhaustively by the Math node for {label}')
+
+
+def _primes_upto(limit: int) -> list[int]:
+    flags = _sieve(limit)
+    return [p for p in range(2, limit + 1) if flags[p]]
+
+
+SQUARES_MOD_840 = (1, 121, 169, 289, 361, 529)
+
+
+def check_es_all(limit_n: int = 20_000) -> dict:
+    return _check_es(range(2, limit_n + 1), f'every n with 2 <= n <= {limit_n}')
+
+
+def check_es_primes(limit_n: int = 100_000) -> dict:
+    return _check_es(_primes_upto(limit_n), f'every prime up to {limit_n}')
+
+
+def check_es_mod24(limit_n: int = 1_000_000) -> dict:
+    return _check_es([p for p in _primes_upto(limit_n) if p % 24 == 1], f'every prime p = 1 (mod 24) up to {limit_n}')
+
+
+def check_es_mod840(limit_n: int = 2_000_000) -> dict:
+    """The primes that Mordell's identities leave open. Also confirms that the other primes are covered by
+    the identities' residue classes, i.e. that the restriction loses nothing on the range."""
+    primes = [p for p in _primes_upto(limit_n) if p % 840 in SQUARES_MOD_840]
+    return _check_es(primes, f'every prime p that is a square mod 840 up to {limit_n}')
+
+
+def es_solution_count(n: int) -> int:
+    """The number of solutions of 4/n = 1/x + 1/y + 1/z with x <= y <= z: every x, then 1/y + 1/z = a/b by the
+    divisors d <= b of b**2 with d = -b (mod a) and b**2/d = -b (mod a)."""
+    from cpu_llm.math_probe import _divisors_of_square
+    count = 0
+    for x in range(n // 4 + 1, 3 * n // 4 + 2):
+        a, b = 4 * x - n, n * x
+        if a <= 0:
+            continue
+        g = math.gcd(a, b)
+        a, b = a // g, b // g
+        for d in _divisors_of_square(b):
+            if d > b or (b + d) % a or (b + b * b // d) % a:
+                continue
+            if (b + d) // a >= x:
+                count += 1
+    return count
+
+
+def es_counts(primes_per_window: int = 6, windows: int = 12, start: int = 100, stop: int = 20_000) -> dict:
+    """Average solution counts for primes in windows spaced on a log scale, and the exponent k in
+    average ~ c (log p)^k fitted to them (Elsholtz-Tao 2013: k = 3 up to a log log factor)."""
+    primes = _primes_upto(stop * 2)
+    rows = []
+    for w in range(windows):
+        centre = start * (stop / start) ** (w / (windows - 1))
+        chosen = [p for p in primes if p >= centre][:primes_per_window]
+        counts = [es_solution_count(p) for p in chosen]
+        rows.append(dict(p=chosen[0], primes=chosen, average=sum(counts) / len(counts)))
+    xs = [math.log(math.log(r['p'])) for r in rows]
+    ys = [math.log(r['average']) for r in rows]
+    _, k = _fit(xs, ys)
+    return dict(observation='average number of solutions of 4/p as a sum of three unit fractions', rows=rows,
+                exponent=round(k, 3))
+
+
+
+# Collatz and Goldbach, second pass: stopping-time slope, ternary Goldbach, the lower edge of the comet
+
+
+def _syracuse_steps(limit_n: int):
+    """Total stopping time of every n <= limit under T(n) = n/2 or (3n + 1)/2, reusing smaller n."""
+    import numpy as np
+    steps = np.zeros(limit_n + 1, dtype=np.int32)
+    for n in range(2, limit_n + 1):
+        m, k = n, 0
+        while m >= n:
+            m = m >> 1 if not m & 1 else (3 * m + 1) >> 1
+            k += 1
+        steps[n] = k + steps[m]
+    return steps
+
+
+def collatz_stopping_slope(limit_n: int = 2_000_000, windows: int = 12) -> dict:
+    """Mean total stopping time over [N, 2N) at N on a log scale, and its slope against log N. The random
+    walk model predicts 2 / log(4/3) = 6.952."""
+    import numpy as np
+    steps = _syracuse_steps(limit_n)
+    rows = []
+    for w in range(windows):
+        n0 = int(1000 * (limit_n / 2 / 1000) ** (w / (windows - 1)))
+        segment = np.arange(n0, 2 * n0)
+        rows.append(dict(n=n0, mean_steps=round(float(steps[segment].mean()), 3),
+                         mean_log=round(float(np.log(segment).mean()), 4),
+                         max_steps=int(steps[segment].max())))
+    _, slope = _fit([r['mean_log'] for r in rows], [r['mean_steps'] for r in rows])
+    return dict(observation='total stopping time of n grows', rows=rows, slope=round(slope, 4))
+
+
+def _goldbach_all(limit_n: int):
+    """r(2n) = #{p <= q prime, p + q = 2n} for every n <= limit, by one FFT convolution."""
+    import numpy as np
+    prime = np.frombuffer(bytes(_sieve(2 * limit_n)), dtype=np.uint8).astype(np.float64)
+    size = 1 << (4 * limit_n + 1).bit_length()
+    f = np.fft.rfft(prime, size)
+    ordered = np.rint(np.fft.irfft(f * f, size)[:2 * limit_n + 1]).astype(np.int64)
+    evens = np.arange(0, 2 * limit_n + 1, 2)
+    half_prime = prime[(evens // 2)].astype(np.int64)
+    return (ordered[evens] + half_prime) // 2, prime
+
+
+def check_ternary_goldbach(limit_n: int = 200_000) -> dict:
+    """Every integer 6 <= m <= limit is a sum of three primes: m - 2 or m - 3 is then a sum of two."""
+    r, prime = _goldbach_all(limit_n // 2 + 2)
+    missing = []
+    for m in range(6, limit_n + 1):
+        third = 2 if m % 2 == 0 else 3
+        if r[(m - third) // 2] == 0:
+            missing.append(m)
+    return dict(range=[6, limit_n], agree=not missing, both=limit_n - 5 - len(missing), differ=missing[:10],
+                detail='m = third prime (2 or 3) + a Goldbach pair of m - third')
+
+
+def goldbach_lower_edge(limit_n: int = 500_000, windows: int = 40) -> dict:
+    """The smallest r(2n) for n in each window: the lower edge of the Goldbach comet."""
+    import numpy as np
+    r, _ = _goldbach_all(limit_n)
+    edges = np.linspace(1000, limit_n, windows + 1).astype(int)
+    rows = []
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        block = r[lo:hi]
+        rows.append(dict(n=int(hi), smallest=int(block.min()), at=int(lo + int(block.argmin()))))
+    return dict(observation='smallest number of goldbach representations near 2n', rows=rows)
+
+
 # (pattern, check, what it tests, a Derive bridge identity)
 CHECKS = (
     (re.compile(r'midpoint of two primes|symmetric prime pair'), check_midpoint,
@@ -690,6 +839,14 @@ CHECKS = (
     (re.compile(r'\b(?:even number|divisible by 2|2n)\b.*sum of two primes|goldbach representation'), check_goldbach, 'the statement on the range', None),
     (re.compile(r'nontrivial cycle|only cycle is the trivial cycle'), check_cycles, 'no other cycle on the range',
      None),
+    (re.compile(r'sum of three primes'), check_ternary_goldbach, 'every integer > 5 a sum of three primes', None),
+    (re.compile(r'syracuse map reaches 1'), check_stopping_time,
+     'every orbit on the range reaches 1 (Syracuse steps are Collatz steps)', None),
+    (re.compile(r'square modulo 840'), check_es_mod840, 'Erdős–Straus for the primes Mordell leaves open', None),
+    (re.compile(r'4/p .*congruent to 1 modulo 24'), check_es_mod24, 'Erdős–Straus for primes = 1 mod 24', None),
+    (re.compile(r'4/p .*for every prime p$|representation of 4/p'), check_es_primes, 'Erdős–Straus for every prime',
+     None),
+    (re.compile(r'4/n is a sum of three unit fractions'), check_es_all, 'Erdős–Straus for every n', None),
     (re.compile(r'critical line|real part 1/2'), check_critical_line,
      'zeros on the critical line vs all zeros in the strip, up to a height', None),
     (re.compile(r'exp\(gamma\) n log log n'), check_robin, "Robin's inequality on the range", None),
@@ -779,6 +936,12 @@ def goldbach_counts(limit_n: int = 100_000, windows: int = 40) -> dict:
 
 
 PREDICTIONS = {
+    'random walk model of stopping times': ('collatz_stopping_slope', 2 / math.log(4 / 3),
+                                            'each T step multiplies n by 1/2 or 3/2 with probability 1/2, so log n '
+                                            'falls by log(4/3)/2 per step: 2 log n / log(4/3) steps'),
+    'elsholtz-tao estimate': ('es_log_exponent', 3.0,
+                              'the average of f(p) over primes p <= N is of order log^3 N (Elsholtz and Tao 2013, up '
+                              'to a log log N factor), so log(average) against log log p has slope 3'),
     'random matrix theory': ('zeta_spacing_variance', 3 * math.pi / 8 - 1,
                              'GUE nearest-neighbour spacing, Wigner surmise: variance 3 pi / 8 - 1 = 0.178 '
                              '(independent random points would give 1)'),
@@ -812,7 +975,11 @@ def abduce(closure: dict, observation: str, measured: dict) -> list[dict]:
                 item['test'] = dict(predicted=round(value, 5), observed=got, why=why,
                                     relative_error=round(abs(got - value) / abs(value), 4))
         out.append(item)
-    return out
+    best: dict[str, dict] = {}                  # one entry per hypothesis: the prediction closest to the observation
+    for item in out:
+        if item['hypothesis'] not in best or item['match'] > best[item['hypothesis']]['match']:
+            best[item['hypothesis']] = item
+    return list(best.values())
 
 
 LAWS = {
@@ -821,6 +988,8 @@ LAWS = {
     'n_over_log2': (lambda x: x / math.log(x) ** 2, lambda y: y),   # y = a + b x / log^2 x
     'sqrt_log': (lambda x: math.sqrt(x) * math.log(x), lambda y: y),     # y = a + b sqrt(x) log x
     'sqrt_over_log': (lambda x: math.sqrt(x) / math.log(x), lambda y: y),  # y = a + b sqrt(x) / log x
+    'log2': (lambda x: math.log(x) ** 2, lambda y: y),                  # y = a + b log^2 x
+    'log3': (lambda x: math.log(x) ** 3, lambda y: y),                  # y = a + b log^3 x
 }
 
 

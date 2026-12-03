@@ -31,6 +31,10 @@ A random walk with negative drift is a special case of a Markov chain.
 The Terras density theorem implies that almost every positive integer has a finite stopping time.
 The Collatz conjecture implies that every positive integer has a finite stopping time.
 Every positive integer has a finite stopping time if and only if no positive integer has an infinite stopping time.
+The Collatz conjecture is equivalent to the statement that the Syracuse map reaches 1 from every odd positive integer.
+The Collatz conjecture implies that almost all Collatz orbits attain almost bounded values, which Tao proved in 2019.
+A nontrivial cycle implies a cycle of length at least 17087915 (Eliahou, 1993).
+A random walk model of stopping times predicts that the total stopping time of n grows like 2 log n / log(4/3).
 
 ## Goldbach
 
@@ -44,12 +48,22 @@ The weak Goldbach conjecture is a theorem proved by Helfgott in 2013.
 The Hardy-Littlewood estimate predicts that the number of Goldbach representations grows like n divided by the square of log n.
 A sieve method implies that every large even number is the sum of a prime and a number with at most two prime factors (Chen, 1973).
 If an even number greater than 2 has no Goldbach representation, then the Goldbach conjecture is false.
+The Goldbach conjecture is equivalent to the statement that every integer greater than 5 is a sum of three primes.
+Ramaré's theorem implies that every even number is a sum of at most six primes (Ramaré, 1995).
+The Montgomery-Vaughan theorem implies that almost every even number is a sum of two primes (Montgomery and Vaughan, 1975).
+The Hardy-Littlewood estimate predicts that the smallest number of Goldbach representations near 2n grows like n divided by the square of log n.
 
 ## Erdős–Straus
 
 The Erdős–Straus conjecture is equivalent to the statement that 4/n is a sum of three unit fractions for every n greater than 1.
 The Erdős–Straus conjecture for primes implies the Erdős–Straus conjecture for every integer greater than 1.
 A parametric family of unit fraction identities implies a solution for every prime it represents.
+The Erdős–Straus conjecture is equivalent to the statement that 4/p is a sum of three unit fractions for every prime p.
+The Erdős–Straus conjecture is equivalent to the statement that 4/p is a sum of three unit fractions for every prime p congruent to 1 modulo 24.
+The Erdős–Straus conjecture is equivalent to the statement that 4/p is a sum of three unit fractions for every prime p that is a square modulo 840 (Mordell, 1969: the squares of units are 1, 121, 169, 289, 361 and 529).
+If a prime p with no representation of 4/p as a sum of three unit fractions exists, then the Erdős–Straus conjecture is false.
+The Erdős–Straus conjecture is a special case of the Erdős–Sierpiński problem on m/n as a sum of three unit fractions.
+The Elsholtz-Tao estimate predicts that the average number of solutions of 4/p as a sum of three unit fractions grows like the cube of log p (Elsholtz and Tao, 2013).
 
 ## Riemann hypothesis
 

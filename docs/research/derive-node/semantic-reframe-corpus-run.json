@@ -1,4 +1,1062 @@
 {
+ "erdos_straus": {
+  "schema": "semantic-reframe-v1",
+  "problem": "Prove the Erd\u0151s\u2013Straus conjecture",
+  "term": "erd\u0151s\u2013straus conjecture",
+  "frames": [
+   {
+    "kind": "generalization",
+    "frame": "erd\u0151s\u2013sierpi\u0144ski problem on m/n as a sum of three unit fractions",
+    "relation": "special_case_of(erd\u0151s\u2013straus conjecture, erd\u0151s\u2013sierpi\u0144ski problem on m/n as a sum of three unit fractions)",
+    "step": "6b8b797b6411b834",
+    "depth": 0,
+    "status": "stated",
+    "sources": [
+     "primer:erd\u0151s\u2013straus"
+    ],
+    "association": 0.112,
+    "proof": [
+     {
+      "id": "6b8b797b6411b834",
+      "statement": "special_case_of(erd\u0151s\u2013straus conjecture, erd\u0151s\u2013sierpi\u0144ski problem on m/n as a sum of three unit fractions)",
+      "rule": "STATED",
+      "sources": [
+       "primer:erd\u0151s\u2013straus"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "no_computable_form"
+    }
+   },
+   {
+    "kind": "necessary_condition",
+    "frame": "no prime p with no representation of 4/p as a sum of three unit fractions",
+    "relation": "implies(erd\u0151s\u2013straus conjecture, no prime p with no representation of 4/p as a sum of three unit fractions)",
+    "step": "1655223493541c10",
+    "depth": 1,
+    "status": "deduced",
+    "sources": [
+     "primer:erd\u0151s\u2013straus"
+    ],
+    "association": 0.115,
+    "proof": [
+     {
+      "id": "ac19eed6fb42c390",
+      "statement": "implies(prime p with no representation of 4/p as a sum of three unit fractions exists, erd\u0151s\u2013straus conjecture is false)",
+      "rule": "STATED",
+      "sources": [
+       "primer:erd\u0151s\u2013straus"
+      ]
+     },
+     {
+      "id": "1655223493541c10",
+      "statement": "implies(erd\u0151s\u2013straus conjecture, no prime p with no representation of 4/p as a sum of three unit fractions)",
+      "rule": "logic.contrapositive.v1",
+      "sources": [
+       "primer:erd\u0151s\u2013straus"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "agrees_on_range",
+     "parts": [
+      {
+       "range": [
+        2,
+        99991
+       ],
+       "agree": true,
+       "both": 9592,
+       "differ": [],
+       "detail": "4/n = 1/x + 1/y + 1/z solved exhaustively by the Math node for every prime up to 100000",
+       "tests": "Erd\u0151s\u2013Straus for every prime",
+       "seconds": 0.73
+      }
+     ]
+    }
+   },
+   {
+    "kind": "reformulation",
+    "frame": "4/n is a sum of three unit fractions for every n greater than 1",
+    "relation": "equivalent(erd\u0151s\u2013straus conjecture, 4/n is a sum of three unit fractions for every n greater than 1)",
+    "step": "ae7bbb7d26a5dc07",
+    "depth": 0,
+    "status": "stated",
+    "sources": [
+     "primer:erd\u0151s\u2013straus"
+    ],
+    "association": 0.12,
+    "proof": [
+     {
+      "id": "ae7bbb7d26a5dc07",
+      "statement": "equivalent(erd\u0151s\u2013straus conjecture, 4/n is a sum of three unit fractions for every n greater than 1)",
+      "rule": "STATED",
+      "sources": [
+       "primer:erd\u0151s\u2013straus"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "agrees_on_range",
+     "parts": [
+      {
+       "range": [
+        2,
+        20000
+       ],
+       "agree": true,
+       "both": 19999,
+       "differ": [],
+       "detail": "4/n = 1/x + 1/y + 1/z solved exhaustively by the Math node for every n with 2 <= n <= 20000",
+       "tests": "Erd\u0151s\u2013Straus for every n",
+       "seconds": 1.27
+      }
+     ]
+    }
+   },
+   {
+    "kind": "reformulation",
+    "frame": "4/p is a sum of three unit fractions for every prime p",
+    "relation": "equivalent(erd\u0151s\u2013straus conjecture, 4/p is a sum of three unit fractions for every prime p)",
+    "step": "a16085bcc3fb35ff",
+    "depth": 0,
+    "status": "stated",
+    "sources": [
+     "primer:erd\u0151s\u2013straus"
+    ],
+    "association": 0.141,
+    "proof": [
+     {
+      "id": "a16085bcc3fb35ff",
+      "statement": "equivalent(erd\u0151s\u2013straus conjecture, 4/p is a sum of three unit fractions for every prime p)",
+      "rule": "STATED",
+      "sources": [
+       "primer:erd\u0151s\u2013straus"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "agrees_on_range",
+     "parts": [
+      {
+       "range": [
+        2,
+        99991
+       ],
+       "agree": true,
+       "both": 9592,
+       "differ": [],
+       "detail": "4/n = 1/x + 1/y + 1/z solved exhaustively by the Math node for every prime up to 100000",
+       "tests": "Erd\u0151s\u2013Straus for every prime",
+       "seconds": 0.75
+      }
+     ]
+    }
+   },
+   {
+    "kind": "reformulation",
+    "frame": "4/p is a sum of three unit fractions for every prime p congruent to 1 modulo 24",
+    "relation": "equivalent(erd\u0151s\u2013straus conjecture, 4/p is a sum of three unit fractions for every prime p congruent to 1 modulo 24)",
+    "step": "ffe6704b3b39dabb",
+    "depth": 0,
+    "status": "stated",
+    "sources": [
+     "primer:erd\u0151s\u2013straus"
+    ],
+    "association": 0.13,
+    "proof": [
+     {
+      "id": "ffe6704b3b39dabb",
+      "statement": "equivalent(erd\u0151s\u2013straus conjecture, 4/p is a sum of three unit fractions for every prime p congruent to 1 modulo 24)",
+      "rule": "STATED",
+      "sources": [
+       "primer:erd\u0151s\u2013straus"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "agrees_on_range",
+     "parts": [
+      {
+       "range": [
+        73,
+        999961
+       ],
+       "agree": true,
+       "both": 9732,
+       "differ": [],
+       "detail": "4/n = 1/x + 1/y + 1/z solved exhaustively by the Math node for every prime p = 1 (mod 24) up to 1000000",
+       "tests": "Erd\u0151s\u2013Straus for primes = 1 mod 24",
+       "seconds": 4.03
+      }
+     ]
+    }
+   },
+   {
+    "kind": "reformulation",
+    "frame": "4/p is a sum of three unit fractions for every prime p that is a square modulo 840",
+    "relation": "equivalent(erd\u0151s\u2013straus conjecture, 4/p is a sum of three unit fractions for every prime p that is a square modulo 840)",
+    "step": "78d4a46d95acf7ec",
+    "depth": 0,
+    "status": "stated",
+    "sources": [
+     "primer:erd\u0151s\u2013straus"
+    ],
+    "association": 0.105,
+    "proof": [
+     {
+      "id": "78d4a46d95acf7ec",
+      "statement": "equivalent(erd\u0151s\u2013straus conjecture, 4/p is a sum of three unit fractions for every prime p that is a square modulo 840)",
+      "rule": "STATED",
+      "sources": [
+       "primer:erd\u0151s\u2013straus"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "agrees_on_range",
+     "parts": [
+      {
+       "range": [
+        1009,
+        1999561
+       ],
+       "agree": true,
+       "both": 4519,
+       "differ": [],
+       "detail": "4/n = 1/x + 1/y + 1/z solved exhaustively by the Math node for every prime p that is a square mod 840 up to 2000000",
+       "tests": "Erd\u0151s\u2013Straus for the primes Mordell leaves open",
+       "seconds": 2.84
+      }
+     ]
+    }
+   },
+   {
+    "kind": "refutation_route",
+    "frame": "prime p with no representation of 4/p as a sum of three unit fractions exists",
+    "relation": "implies(prime p with no representation of 4/p as a sum of three unit fractions exists, erd\u0151s\u2013straus conjecture is false)",
+    "step": "ac19eed6fb42c390",
+    "depth": 0,
+    "status": "stated",
+    "sources": [
+     "primer:erd\u0151s\u2013straus"
+    ],
+    "association": 0.115,
+    "proof": [
+     {
+      "id": "ac19eed6fb42c390",
+      "statement": "implies(prime p with no representation of 4/p as a sum of three unit fractions exists, erd\u0151s\u2013straus conjecture is false)",
+      "rule": "STATED",
+      "sources": [
+       "primer:erd\u0151s\u2013straus"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "no_witness_on_range",
+     "parts": [
+      {
+       "range": [
+        2,
+        99991
+       ],
+       "agree": true,
+       "both": 9592,
+       "differ": [],
+       "detail": "4/n = 1/x + 1/y + 1/z solved exhaustively by the Math node for every prime up to 100000",
+       "tests": "Erd\u0151s\u2013Straus for every prime",
+       "seconds": 0.8
+      }
+     ]
+    }
+   },
+   {
+    "kind": "related_map",
+    "frame": "prime number",
+    "relation": "is_a(erdos-straus conjecture (esc) concerns the representation of the fraction 4/p, prime number)",
+    "step": "6c790ff1c2526e0e",
+    "depth": 0,
+    "status": "stated",
+    "sources": [
+     "arxiv:2511.07465"
+    ],
+    "association": 0.138,
+    "proof": [
+     {
+      "id": "6c790ff1c2526e0e",
+      "statement": "is_a(erdos-straus conjecture (esc) concerns the representation of the fraction 4/p, prime number)",
+      "rule": "STATED",
+      "sources": [
+       "arxiv:2511.07465"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "no_computable_form"
+    }
+   },
+   {
+    "kind": "related_map",
+    "frame": "number with exactly two divisors",
+    "relation": "is_a(erdos-straus conjecture (esc) concerns the representation of the fraction 4/p, number with exactly two divisors)",
+    "step": "ad89f83e9cf29ef5",
+    "depth": 1,
+    "status": "deduced",
+    "sources": [
+     "arxiv:2511.07465",
+     "primer:numbers-and-parity"
+    ],
+    "association": -0.205,
+    "proof": [
+     {
+      "id": "6c790ff1c2526e0e",
+      "statement": "is_a(erdos-straus conjecture (esc) concerns the representation of the fraction 4/p, prime number)",
+      "rule": "STATED",
+      "sources": [
+       "arxiv:2511.07465"
+      ]
+     },
+     {
+      "id": "13a3a208ac5ae3cf",
+      "statement": "is_a(prime number, number with exactly two divisors)",
+      "rule": "STATED",
+      "sources": [
+       "primer:numbers-and-parity"
+      ]
+     },
+     {
+      "id": "ad89f83e9cf29ef5",
+      "statement": "is_a(erdos-straus conjecture (esc) concerns the representation of the fraction 4/p, number with exactly two divisors)",
+      "rule": "is_a.transitive.v1",
+      "sources": [
+       "arxiv:2511.07465",
+       "primer:numbers-and-parity"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "no_computable_form"
+    }
+   },
+   {
+    "kind": "related_map",
+    "frame": "pentatope number",
+    "relation": "is_a(erdos-straus conjecture (esc) concerns the representation of the fraction 4/p, pentatope number)",
+    "step": "14bc5aa1cb5e8427",
+    "depth": 1,
+    "status": "deduced",
+    "sources": [
+     "arxiv:2511.07465",
+     "wiki_math:251766:401 (number)"
+    ],
+    "association": 0.072,
+    "proof": [
+     {
+      "id": "6c790ff1c2526e0e",
+      "statement": "is_a(erdos-straus conjecture (esc) concerns the representation of the fraction 4/p, prime number)",
+      "rule": "STATED",
+      "sources": [
+       "arxiv:2511.07465"
+      ]
+     },
+     {
+      "id": "90327cbeac15a226",
+      "statement": "is_a(prime number, pentatope number)",
+      "rule": "STATED",
+      "sources": [
+       "wiki_math:251766:401 (number)"
+      ]
+     },
+     {
+      "id": "14bc5aa1cb5e8427",
+      "statement": "is_a(erdos-straus conjecture (esc) concerns the representation of the fraction 4/p, pentatope number)",
+      "rule": "is_a.transitive.v1",
+      "sources": [
+       "arxiv:2511.07465",
+       "wiki_math:251766:401 (number)"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "no_computable_form"
+    }
+   },
+   {
+    "kind": "related_map",
+    "frame": "positive integer",
+    "relation": "is_a(erdos-straus conjecture (esc) concerns the representation of the fraction 4/p, positive integer)",
+    "step": "1d0085f42d4f93cf",
+    "depth": 1,
+    "status": "deduced",
+    "sources": [
+     "arxiv:2511.07465",
+     "wiki_math:1676:List of numbers"
+    ],
+    "association": 0.049,
+    "proof": [
+     {
+      "id": "6c790ff1c2526e0e",
+      "statement": "is_a(erdos-straus conjecture (esc) concerns the representation of the fraction 4/p, prime number)",
+      "rule": "STATED",
+      "sources": [
+       "arxiv:2511.07465"
+      ]
+     },
+     {
+      "id": "b9e18c78cd3478de",
+      "statement": "is_a(prime number, positive integer)",
+      "rule": "STATED",
+      "sources": [
+       "wiki_math:1676:List of numbers"
+      ]
+     },
+     {
+      "id": "1d0085f42d4f93cf",
+      "statement": "is_a(erdos-straus conjecture (esc) concerns the representation of the fraction 4/p, positive integer)",
+      "rule": "is_a.transitive.v1",
+      "sources": [
+       "arxiv:2511.07465",
+       "wiki_math:1676:List of numbers"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "no_computable_form"
+    }
+   }
+  ],
+  "word_hands": {
+   "1": [
+    "conjecture",
+    "diophantine",
+    "egyptian",
+    "equation",
+    "erdos",
+    "form",
+    "fraction",
+    "integer",
+    "modulo",
+    "mordell",
+    "number",
+    "prime"
+   ],
+   "2": [
+    "2-adic",
+    "additive",
+    "algebra",
+    "attractor",
+    "automata",
+    "automaton",
+    "average",
+    "basis",
+    "binary",
+    "bound",
+    "bounded",
+    "carry"
+   ],
+   "3": [
+    "chain",
+    "chen",
+    "coefficient",
+    "collatz",
+    "complex",
+    "congruence",
+    "constant",
+    "convergence",
+    "criterion",
+    "curve",
+    "cycle",
+    "decidable"
+   ]
+  },
+  "strongest": [
+   [
+    "conjecture",
+    0.451
+   ],
+   [
+    "diophantine",
+    0.355
+   ],
+   [
+    "fraction",
+    0.333
+   ],
+   [
+    "erdos",
+    0.326
+   ],
+   [
+    "egyptian",
+    0.247
+   ],
+   [
+    "unit",
+    0.224
+   ],
+   [
+    "equation",
+    0.168
+   ],
+   [
+    "prime",
+    0.161
+   ],
+   [
+    "sum",
+    0.143
+   ],
+   [
+    "number",
+    0.098
+   ],
+   [
+    "problem",
+    0.087
+   ],
+   [
+    "form",
+    0.063
+   ]
+  ],
+  "related_results": [],
+  "closure": {
+   "steps": 280,
+   "capped": false,
+   "stated": 69
+  },
+  "abduction": [
+   {
+    "hypothesis": "elsholtz-tao estimate",
+    "explains": "average number of solutions of 4/p as a sum of three unit fractions grows like the cube of log p",
+    "observation": "average number of solutions of 4/p as a sum of three unit fractions",
+    "match": 0.58,
+    "status": "hypothesis",
+    "sources": [
+     "primer:erd\u0151s\u2013straus"
+    ],
+    "test": {
+     "predicted": 3.0,
+     "observed": 2.03,
+     "why": "the average of f(p) over primes p <= N is of order log^3 N (Elsholtz and Tao 2013, up to a log log N factor), so log(average) against log log p has slope 3",
+     "relative_error": 0.3233
+    }
+   }
+  ],
+  "induction": [
+   {
+    "series": "average number of solutions f(p) over 30 primes near p, 100 <= p <= 30000",
+    "x": [
+     101,
+     173,
+     283,
+     479,
+     797,
+     1361,
+     2251,
+     3779,
+     6337,
+     10639,
+     17863,
+     30011
+    ],
+    "y": [
+     31.733333333333334,
+     36.833333333333336,
+     41.4,
+     51.4,
+     60.53333333333333,
+     79.43333333333334,
+     84.03333333333333,
+     95.46666666666667,
+     104.2,
+     131.9,
+     132.23333333333332,
+     151.76666666666668
+    ],
+    "fits": [
+     {
+      "law": "log2",
+      "a": -1.754297,
+      "b": 1.447161,
+      "fitted_on": 8,
+      "held_out": 4,
+      "held_out_error": 0.07,
+      "status": "generalization"
+     },
+     {
+      "law": "log3",
+      "a": 17.457817,
+      "b": 0.145616,
+      "fitted_on": 8,
+      "held_out": 4,
+      "held_out_error": 0.1663,
+      "status": "generalization"
+     },
+     {
+      "law": "power",
+      "a": 1.956673,
+      "b": 0.321575,
+      "fitted_on": 8,
+      "held_out": 4,
+      "held_out_error": 0.2834,
+      "status": "generalization"
+     }
+    ]
+   }
+  ],
+  "seconds": 120.8,
+  "observations": {
+   "observation": "average number of solutions of 4/p as a sum of three unit fractions",
+   "rows": [
+    {
+     "p": 101,
+     "primes": [
+      101,
+      103,
+      107,
+      109,
+      113,
+      127,
+      131,
+      137,
+      139,
+      149,
+      151,
+      157,
+      163,
+      167,
+      173,
+      179,
+      181,
+      191,
+      193,
+      197,
+      199,
+      211,
+      223,
+      227,
+      229,
+      233,
+      239,
+      241,
+      251,
+      257
+     ],
+     "average": 31.733333333333334
+    },
+    {
+     "p": 173,
+     "primes": [
+      173,
+      179,
+      181,
+      191,
+      193,
+      197,
+      199,
+      211,
+      223,
+      227,
+      229,
+      233,
+      239,
+      241,
+      251,
+      257,
+      263,
+      269,
+      271,
+      277,
+      281,
+      283,
+      293,
+      307,
+      311,
+      313,
+      317,
+      331,
+      337,
+      347
+     ],
+     "average": 36.833333333333336
+    },
+    {
+     "p": 283,
+     "primes": [
+      283,
+      293,
+      307,
+      311,
+      313,
+      317,
+      331,
+      337,
+      347,
+      349,
+      353,
+      359,
+      367,
+      373,
+      379,
+      383,
+      389,
+      397,
+      401,
+      409,
+      419,
+      421,
+      431,
+      433,
+      439,
+      443,
+      449,
+      457,
+      461,
+      463
+     ],
+     "average": 41.4
+    },
+    {
+     "p": 479,
+     "primes": [
+      479,
+      487,
+      491,
+      499,
+      503,
+      509,
+      521,
+      523,
+      541,
+      547,
+      557,
+      563,
+      569,
+      571,
+      577,
+      587,
+      593,
+      599,
+      601,
+      607,
+      613,
+      617,
+      619,
+      631,
+      641,
+      643,
+      647,
+      653,
+      659,
+      661
+     ],
+     "average": 51.4
+    },
+    {
+     "p": 797,
+     "primes": [
+      797,
+      809,
+      811,
+      821,
+      823,
+      827,
+      829,
+      839,
+      853,
+      857,
+      859,
+      863,
+      877,
+      881,
+      883,
+      887,
+      907,
+      911,
+      919,
+      929,
+      937,
+      941,
+      947,
+      953,
+      967,
+      971,
+      977,
+      983,
+      991,
+      997
+     ],
+     "average": 60.53333333333333
+    },
+    {
+     "p": 1361,
+     "primes": [
+      1361,
+      1367,
+      1373,
+      1381,
+      1399,
+      1409,
+      1423,
+      1427,
+      1429,
+      1433,
+      1439,
+      1447,
+      1451,
+      1453,
+      1459,
+      1471,
+      1481,
+      1483,
+      1487,
+      1489,
+      1493,
+      1499,
+      1511,
+      1523,
+      1531,
+      1543,
+      1549,
+      1553,
+      1559,
+      1567
+     ],
+     "average": 79.43333333333334
+    },
+    {
+     "p": 2251,
+     "primes": [
+      2251,
+      2267,
+      2269,
+      2273,
+      2281,
+      2287,
+      2293,
+      2297,
+      2309,
+      2311,
+      2333,
+      2339,
+      2341,
+      2347,
+      2351,
+      2357,
+      2371,
+      2377,
+      2381,
+      2383,
+      2389,
+      2393,
+      2399,
+      2411,
+      2417,
+      2423,
+      2437,
+      2441,
+      2447,
+      2459
+     ],
+     "average": 84.03333333333333
+    },
+    {
+     "p": 3779,
+     "primes": [
+      3779,
+      3793,
+      3797,
+      3803,
+      3821,
+      3823,
+      3833,
+      3847,
+      3851,
+      3853,
+      3863,
+      3877,
+      3881,
+      3889,
+      3907,
+      3911,
+      3917,
+      3919,
+      3923,
+      3929,
+      3931,
+      3943,
+      3947,
+      3967,
+      3989,
+      4001,
+      4003,
+      4007,
+      4013,
+      4019
+     ],
+     "average": 95.46666666666667
+    },
+    {
+     "p": 6337,
+     "primes": [
+      6337,
+      6343,
+      6353,
+      6359,
+      6361,
+      6367,
+      6373,
+      6379,
+      6389,
+      6397,
+      6421,
+      6427,
+      6449,
+      6451,
+      6469,
+      6473,
+      6481,
+      6491,
+      6521,
+      6529,
+      6547,
+      6551,
+      6553,
+      6563,
+      6569,
+      6571,
+      6577,
+      6581,
+      6599,
+      6607
+     ],
+     "average": 104.2
+    },
+    {
+     "p": 10639,
+     "primes": [
+      10639,
+      10651,
+      10657,
+      10663,
+      10667,
+      10687,
+      10691,
+      10709,
+      10711,
+      10723,
+      10729,
+      10733,
+      10739,
+      10753,
+      10771,
+      10781,
+      10789,
+      10799,
+      10831,
+      10837,
+      10847,
+      10853,
+      10859,
+      10861,
+      10867,
+      10883,
+      10889,
+      10891,
+      10903,
+      10909
+     ],
+     "average": 131.9
+    },
+    {
+     "p": 17863,
+     "primes": [
+      17863,
+      17881,
+      17891,
+      17903,
+      17909,
+      17911,
+      17921,
+      17923,
+      17929,
+      17939,
+      17957,
+      17959,
+      17971,
+      17977,
+      17981,
+      17987,
+      17989,
+      18013,
+      18041,
+      18043,
+      18047,
+      18049,
+      18059,
+      18061,
+      18077,
+      18089,
+      18097,
+      18119,
+      18121,
+      18127
+     ],
+     "average": 132.23333333333332
+    },
+    {
+     "p": 30011,
+     "primes": [
+      30011,
+      30013,
+      30029,
+      30047,
+      30059,
+      30071,
+      30089,
+      30091,
+      30097,
+      30103,
+      30109,
+      30113,
+      30119,
+      30133,
+      30137,
+      30139,
+      30161,
+      30169,
+      30181,
+      30187,
+      30197,
+      30203,
+      30211,
+      30223,
+      30241,
+      30253,
+      30259,
+      30269,
+      30271,
+      30293
+     ],
+     "average": 151.76666666666668
+    }
+   ],
+   "exponent": 2.03
+  }
+ },
  "collatz": {
   "schema": "semantic-reframe-v1",
   "problem": "Prove the Collatz conjecture",
@@ -40,7 +1098,7 @@
     "sources": [
      "wiki_math:87959:Collatz conjecture"
     ],
-    "association": 0.085,
+    "association": 0.086,
     "proof": [
      {
       "id": "423a25d68d0643ff",
@@ -48,6 +1106,32 @@
       "rule": "STATED",
       "sources": [
        "wiki_math:87959:Collatz conjecture"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "no_computable_form"
+    }
+   },
+   {
+    "kind": "necessary_condition",
+    "frame": "almost all collatz orbits attain almost bounded values",
+    "relation": "implies(collatz conjecture, almost all collatz orbits attain almost bounded values)",
+    "step": "10141ccd375a3414",
+    "depth": 0,
+    "status": "stated",
+    "sources": [
+     "primer:collatz"
+    ],
+    "association": 0.144,
+    "proof": [
+     {
+      "id": "10141ccd375a3414",
+      "statement": "implies(collatz conjecture, almost all collatz orbits attain almost bounded values)",
+      "rule": "STATED",
+      "sources": [
+       "primer:collatz"
       ]
      }
     ],
@@ -132,7 +1216,7 @@
     "sources": [
      "primer:collatz"
     ],
-    "association": 0.145,
+    "association": 0.146,
     "proof": [
      {
       "id": "8e90538cb4b2dbfd",
@@ -165,7 +1249,7 @@
        "differ": [],
        "detail": "no trajectory from this range enters a nontrivial cycle (each reaches 1)",
        "tests": "no other cycle on the range",
-       "seconds": 1.09
+       "seconds": 0.96
       }
      ]
     }
@@ -180,7 +1264,7 @@
     "sources": [
      "primer:collatz"
     ],
-    "association": 0.058,
+    "association": 0.059,
     "proof": [
      {
       "id": "ff10ecc328dc8cef",
@@ -236,7 +1320,7 @@
     "sources": [
      "primer:collatz"
     ],
-    "association": 0.043,
+    "association": 0.044,
     "proof": [
      {
       "id": "960e52ff968206f3",
@@ -270,7 +1354,7 @@
     "sources": [
      "primer:collatz"
     ],
-    "association": -0.461,
+    "association": -0.46,
     "proof": [
      {
       "id": "50eef7ec2ce796e6",
@@ -320,7 +1404,7 @@
     "sources": [
      "arxiv:2502.16743"
     ],
-    "association": 0.123,
+    "association": 0.124,
     "proof": [
      {
       "id": "105c08f8e8a03cf8",
@@ -346,7 +1430,7 @@
     "sources": [
      "arxiv:1910.08497"
     ],
-    "association": 0.123,
+    "association": 0.124,
     "proof": [
      {
       "id": "0f6cd071e977465c",
@@ -372,7 +1456,7 @@
     "sources": [
      "primer:collatz"
     ],
-    "association": 0.092,
+    "association": 0.093,
     "proof": [
      {
       "id": "9b764c0af5ef0c93",
@@ -398,7 +1482,7 @@
        "differ": [],
        "detail": "n in the backward tree of 1 (values <= 2000000)  vs  the trajectory of n reaches 1 (values <= 2000000); 19 n exceed the cap on the way",
        "tests": "equivalence: backward tree vs forward trajectory",
-       "seconds": 0.24,
+       "seconds": 0.31,
        "bridge": {
         "statement": "Show 3*((m - 1)/3) + 1 = m",
         "status": "derived"
@@ -442,7 +1526,47 @@
        "differ": [],
        "detail": "no trajectory from this range enters a nontrivial cycle (each reaches 1)",
        "tests": "no other cycle on the range",
-       "seconds": 0.92
+       "seconds": 1.01
+      }
+     ]
+    }
+   },
+   {
+    "kind": "reformulation",
+    "frame": "syracuse map reaches 1 from every odd positive integer",
+    "relation": "equivalent(collatz conjecture, syracuse map reaches 1 from every odd positive integer)",
+    "step": "7cf8b3b4012bd414",
+    "depth": 0,
+    "status": "stated",
+    "sources": [
+     "primer:collatz"
+    ],
+    "association": 0.161,
+    "proof": [
+     {
+      "id": "7cf8b3b4012bd414",
+      "statement": "equivalent(collatz conjecture, syracuse map reaches 1 from every odd positive integer)",
+      "rule": "STATED",
+      "sources": [
+       "primer:collatz"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "agrees_on_range",
+     "parts": [
+      {
+       "range": [
+        2,
+        100000
+       ],
+       "agree": true,
+       "both": 99999,
+       "differ": [],
+       "detail": "each n drops below itself",
+       "tests": "every orbit on the range reaches 1 (Syracuse steps are Collatz steps)",
+       "seconds": 0.04
       }
      ]
     }
@@ -501,7 +1625,7 @@
     "sources": [
      "primer:collatz"
     ],
-    "association": 0.145,
+    "association": 0.146,
     "proof": [
      {
       "id": "8e90538cb4b2dbfd",
@@ -526,7 +1650,7 @@
        "differ": [],
        "detail": "no trajectory from this range enters a nontrivial cycle (each reaches 1)",
        "tests": "no other cycle on the range",
-       "seconds": 0.92
+       "seconds": 1.0
       }
      ]
     }
@@ -541,7 +1665,7 @@
     "sources": [
      "primer:collatz"
     ],
-    "association": 0.043,
+    "association": 0.044,
     "proof": [
      {
       "id": "960e52ff968206f3",
@@ -567,7 +1691,7 @@
     "sources": [
      "wiki_math:87959:Collatz conjecture"
     ],
-    "association": 0.085,
+    "association": 0.086,
     "proof": [
      {
       "id": "423a25d68d0643ff",
@@ -593,6 +1717,40 @@
    },
    {
     "kind": "refutation_route",
+    "frame": "almost all collatz orbits attain almost bounded values is false",
+    "relation": "implies(almost all collatz orbits attain almost bounded values is false, collatz conjecture is false)",
+    "step": "03a5d8d447146fca",
+    "depth": 1,
+    "status": "deduced",
+    "sources": [
+     "primer:collatz"
+    ],
+    "association": 0.144,
+    "proof": [
+     {
+      "id": "10141ccd375a3414",
+      "statement": "implies(collatz conjecture, almost all collatz orbits attain almost bounded values)",
+      "rule": "STATED",
+      "sources": [
+       "primer:collatz"
+      ]
+     },
+     {
+      "id": "03a5d8d447146fca",
+      "statement": "implies(almost all collatz orbits attain almost bounded values is false, collatz conjecture is false)",
+      "rule": "logic.contrapositive.v1",
+      "sources": [
+       "primer:collatz"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "no_computable_form"
+    }
+   },
+   {
+    "kind": "refutation_route",
     "frame": "divergent orbit",
     "relation": "implies(divergent orbit, collatz conjecture is false)",
     "step": "15a34bccacaccb7b",
@@ -601,7 +1759,7 @@
     "sources": [
      "primer:collatz"
     ],
-    "association": -0.461,
+    "association": -0.46,
     "proof": [
      {
       "id": "50eef7ec2ce796e6",
@@ -676,7 +1834,7 @@
        "differ": [],
        "detail": "each n drops below itself",
        "tests": "stopping times on the range",
-       "seconds": 0.05
+       "seconds": 0.04
       }
      ]
     }
@@ -725,7 +1883,7 @@
     "sources": [
      "primer:collatz"
     ],
-    "association": 0.058,
+    "association": 0.059,
     "proof": [
      {
       "id": "ff10ecc328dc8cef",
@@ -841,7 +1999,7 @@
     "sources": [
      "arxiv:2310.13035"
     ],
-    "association": 0.032,
+    "association": 0.033,
     "proof": [
      {
       "id": "699f03b1fb986c34",
@@ -894,7 +2052,7 @@
      "primer:collatz",
      "wiki_math:22031:Undecidable problem"
     ],
-    "association": 0.123,
+    "association": 0.124,
     "proof": [
      {
       "id": "08ff110d60e966b4",
@@ -982,7 +2140,7 @@
      "primer:collatz",
      "wiki_math:146401:Fallibilism"
     ],
-    "association": 0.123,
+    "association": 0.124,
     "proof": [
      {
       "id": "08ff110d60e966b4",
@@ -1098,7 +2256,7 @@
      "wiki_math:22013:Decision problem",
      "wiki_math:22031:Undecidable problem"
     ],
-    "association": -0.018,
+    "association": -0.017,
     "proof": [
      {
       "id": "08ff110d60e966b4",
@@ -1200,12 +2358,20 @@
     0.482
    ],
    [
+    "lagarias",
+    0.427
+   ],
+   [
+    "syracuse",
+    0.379
+   ],
+   [
     "trajectories",
     0.31
    ],
    [
     "odd",
-    0.293
+    0.296
    ],
    [
     "iterate",
@@ -1225,7 +2391,7 @@
    ],
    [
     "cycle",
-    0.199
+    0.2
    ],
    [
     "convergence",
@@ -1234,14 +2400,6 @@
    [
     "integer",
     0.193
-   ],
-   [
-    "orbit",
-    0.175
-   ],
-   [
-    "automata",
-    0.161
    ]
   ],
   "related_results": [
@@ -1256,9 +2414,9 @@
    }
   ],
   "closure": {
-   "steps": 184,
+   "steps": 226,
    "capped": false,
-   "stated": 40
+   "stated": 43
   },
   "abduction": [
    {
@@ -1276,79 +2434,237 @@
      "why": "v halvings with P(v = j) = 2^-j give E[log(3n/2^v / n)] = log(3/4)",
      "relative_error": 0.0001
     }
+   },
+   {
+    "hypothesis": "random walk model of stopping times",
+    "explains": "total stopping time of n grows like 2 log n / log(4/3)",
+    "observation": "total stopping time of n grows",
+    "match": 0.67,
+    "status": "hypothesis",
+    "sources": [
+     "primer:collatz"
+    ],
+    "test": {
+     "predicted": 6.95212,
+     "observed": 6.7949,
+     "why": "each T step multiplies n by 1/2 or 3/2 with probability 1/2, so log n falls by log(4/3)/2 per step: 2 log n / log(4/3) steps",
+     "relative_error": 0.0226
+    }
    }
   ],
-  "induction": {
-   "series": "classes mod 2**k that do not descend, k = 2..20",
-   "x": [
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20
-   ],
-   "y": [
-    1,
-    2,
-    3,
-    4,
-    8,
-    13,
-    19,
-    38,
-    64,
-    128,
-    226,
-    367,
-    734,
-    1295,
-    2114,
-    4228,
-    7495,
-    14990,
-    27328
-   ],
-   "fits": [
-    {
-     "law": "geometric",
-     "a": -1.1527,
-     "b": 0.541585,
-     "fitted_on": 13,
-     "held_out": 6,
-     "held_out_error": 0.4153,
-     "status": "generalization"
-    },
-    {
-     "law": "power",
-     "a": -3.341101,
-     "b": 3.365224,
-     "fitted_on": 13,
-     "held_out": 6,
-     "held_out_error": 0.9691,
-     "status": "generalization"
-    }
-   ]
-  },
-  "seconds": 32.98,
+  "induction": [
+   {
+    "series": "classes mod 2**k that do not descend, k = 2..20",
+    "x": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "y": [
+     1,
+     2,
+     3,
+     4,
+     8,
+     13,
+     19,
+     38,
+     64,
+     128,
+     226,
+     367,
+     734,
+     1295,
+     2114,
+     4228,
+     7495,
+     14990,
+     27328
+    ],
+    "fits": [
+     {
+      "law": "geometric",
+      "a": -1.1527,
+      "b": 0.541585,
+      "fitted_on": 13,
+      "held_out": 6,
+      "held_out_error": 0.4153,
+      "status": "generalization"
+     },
+     {
+      "law": "power",
+      "a": -3.341101,
+      "b": 3.365224,
+      "fitted_on": 13,
+      "held_out": 6,
+      "held_out_error": 0.9691,
+      "status": "generalization"
+     }
+    ]
+   },
+   {
+    "series": "largest total stopping time in [N, 2N)",
+    "x": [
+     1000,
+     1873,
+     3511,
+     6579,
+     12328,
+     23101,
+     43287,
+     81113,
+     151991,
+     284803,
+     533669,
+     1000000
+    ],
+    "y": [
+     115,
+     150,
+     165,
+     169,
+     178,
+     204,
+     221,
+     241,
+     278,
+     295,
+     329,
+     349
+    ],
+    "fits": [
+     {
+      "law": "power",
+      "a": 3.824563,
+      "b": 0.147955,
+      "fitted_on": 8,
+      "held_out": 4,
+      "held_out_error": 0.037,
+      "status": "generalization"
+     },
+     {
+      "law": "log3",
+      "a": 98.571785,
+      "b": 0.100802,
+      "fitted_on": 8,
+      "held_out": 4,
+      "held_out_error": 0.0441,
+      "status": "generalization"
+     },
+     {
+      "law": "log2",
+      "a": 60.247787,
+      "b": 1.413552,
+      "fitted_on": 8,
+      "held_out": 4,
+      "held_out_error": 0.0697,
+      "status": "generalization"
+     }
+    ]
+   }
+  ],
+  "seconds": 70.3,
   "observations": {
-   "observation": "trajectories decrease on average",
-   "value": -0.28764,
-   "n": 99999,
-   "detail": "mean log(next odd / n) over odd n"
+   "drift": {
+    "observation": "trajectories decrease on average",
+    "value": -0.28764,
+    "n": 99999,
+    "detail": "mean log(next odd / n) over odd n"
+   },
+   "stopping": {
+    "observation": "total stopping time of n grows",
+    "rows": [
+     {
+      "n": 1000,
+      "mean_steps": 49.869,
+      "mean_log": 7.2937,
+      "max_steps": 115
+     },
+     {
+      "n": 1873,
+      "mean_steps": 54.853,
+      "mean_log": 7.9214,
+      "max_steps": 150
+     },
+     {
+      "n": 3511,
+      "mean_steps": 59.269,
+      "mean_log": 8.5499,
+      "max_steps": 165
+     },
+     {
+      "n": 6579,
+      "mean_steps": 63.316,
+      "mean_log": 9.1779,
+      "max_steps": 169
+     },
+     {
+      "n": 12328,
+      "mean_steps": 67.111,
+      "mean_log": 9.8059,
+      "max_steps": 178
+     },
+     {
+      "n": 23101,
+      "mean_steps": 71.118,
+      "mean_log": 10.4339,
+      "max_steps": 204
+     },
+     {
+      "n": 43287,
+      "mean_steps": 75.569,
+      "mean_log": 11.0619,
+      "max_steps": 221
+     },
+     {
+      "n": 81113,
+      "mean_steps": 79.954,
+      "mean_log": 11.6899,
+      "max_steps": 241
+     },
+     {
+      "n": 151991,
+      "mean_steps": 84.321,
+      "mean_log": 12.3179,
+      "max_steps": 278
+     },
+     {
+      "n": 284803,
+      "mean_steps": 88.717,
+      "mean_log": 12.9458,
+      "max_steps": 295
+     },
+     {
+      "n": 533669,
+      "mean_steps": 93.045,
+      "mean_log": 13.5738,
+      "max_steps": 329
+     },
+     {
+      "n": 1000000,
+      "mean_steps": 97.376,
+      "mean_log": 14.2018,
+      "max_steps": 349
+     }
+    ],
+    "slope": 6.7949
+   }
   }
  },
  "goldbach": {
@@ -1511,7 +2827,7 @@
      "wiki_math:212431:Landau's problems",
      "wiki_math:217637:Goldbach's weak conjecture"
     ],
-    "association": 0.355,
+    "association": 0.356,
     "proof": [
      {
       "id": "fd223bcd2dfb83b7",
@@ -1554,7 +2870,7 @@
     "sources": [
      "primer:goldbach"
     ],
-    "association": 0.135,
+    "association": 0.134,
     "proof": [
      {
       "id": "1c78e51a9920bb33",
@@ -1630,6 +2946,46 @@
    },
    {
     "kind": "reformulation",
+    "frame": "every integer greater than 5 is a sum of three primes",
+    "relation": "equivalent(goldbach conjecture, every integer greater than 5 is a sum of three primes)",
+    "step": "8b2c93800e27892c",
+    "depth": 0,
+    "status": "stated",
+    "sources": [
+     "primer:goldbach"
+    ],
+    "association": 0.175,
+    "proof": [
+     {
+      "id": "8b2c93800e27892c",
+      "statement": "equivalent(goldbach conjecture, every integer greater than 5 is a sum of three primes)",
+      "rule": "STATED",
+      "sources": [
+       "primer:goldbach"
+      ]
+     }
+    ],
+    "replayed": true,
+    "check": {
+     "status": "agrees_on_range",
+     "parts": [
+      {
+       "range": [
+        6,
+        200000
+       ],
+       "agree": true,
+       "both": 199995,
+       "differ": [],
+       "detail": "m = third prime (2 or 3) + a Goldbach pair of m - third",
+       "tests": "every integer > 5 a sum of three primes",
+       "seconds": 0.05
+      }
+     ]
+    }
+   },
+   {
+    "kind": "reformulation",
     "frame": "sumset of the primes contains every even number greater than 2",
     "relation": "equivalent(goldbach conjecture, sumset of the primes contains every even number greater than 2)",
     "step": "40aae5599314a71c",
@@ -1678,7 +3034,7 @@
     "sources": [
      "primer:goldbach"
     ],
-    "association": 0.003,
+    "association": 0.002,
     "proof": [
      {
       "id": "ecfe0bd8861ca473",
@@ -1739,7 +3095,7 @@
      "primer:goldbach",
      "primer:numbers-and-parity"
     ],
-    "association": -0.002,
+    "association": -0.004,
     "proof": [
      {
       "id": "1c78e51a9920bb33",
@@ -1867,7 +3223,7 @@
      "primer:goldbach",
      "primer:numbers-and-parity"
     ],
-    "association": 0.045,
+    "association": 0.044,
     "proof": [
      {
       "id": "40aae5599314a71c",
@@ -1909,7 +3265,7 @@
        "differ": [],
        "detail": "2n in the sumset P + P  vs  2n is a sum of two primes",
        "tests": "equivalence: sumset P + P vs Goldbach",
-       "seconds": 0.38
+       "seconds": 0.48
       },
       {
        "range": [
@@ -2155,7 +3511,7 @@
      "wiki_math:212431:Landau's problems",
      "wiki_math:217637:Goldbach's weak conjecture"
     ],
-    "association": 0.355,
+    "association": 0.356,
     "proof": [
      {
       "id": "fd223bcd2dfb83b7",
@@ -2233,7 +3589,7 @@
     "sources": [
      "wiki_math:271684:Edward Waring"
     ],
-    "association": 0.197,
+    "association": 0.195,
     "proof": [
      {
       "id": "799602470a2a8b6c",
@@ -2246,7 +3602,21 @@
     ],
     "replayed": true,
     "check": {
-     "status": "no_computable_form"
+     "status": "agrees_on_range",
+     "parts": [
+      {
+       "range": [
+        6,
+        200000
+       ],
+       "agree": true,
+       "both": 199995,
+       "differ": [],
+       "detail": "m = third prime (2 or 3) + a Goldbach pair of m - third",
+       "tests": "every integer > 5 a sum of three primes",
+       "seconds": 0.05
+      }
+     ]
     }
    },
    {
@@ -2259,7 +3629,7 @@
     "sources": [
      "primer:goldbach"
     ],
-    "association": 0.277,
+    "association": 0.274,
     "proof": [
      {
       "id": "e65af4237fec81e8",
@@ -2278,21 +3648,23 @@
   ],
   "word_hands": {
    "1": [
-    "additive",
-    "algebra",
     "average",
     "binary",
     "bound",
     "coefficient",
-    "complex",
     "conjecture",
-    "constant",
     "density",
     "digit",
-    "distribution"
+    "distribution",
+    "diverges",
+    "double",
+    "equation",
+    "estimate"
    ],
    "2": [
     "2-adic",
+    "additive",
+    "algebra",
     "attractor",
     "automata",
     "automaton",
@@ -2301,11 +3673,13 @@
     "carry",
     "chain",
     "chen",
-    "collatz",
-    "congruence",
-    "convergence"
+    "collatz"
    ],
    "3": [
+    "complex",
+    "congruence",
+    "constant",
+    "convergence",
     "criterion",
     "curve",
     "cycle",
@@ -2313,61 +3687,57 @@
     "difference",
     "diophantine",
     "divergent",
-    "diverges",
-    "divisible",
-    "divisor",
-    "double",
-    "doubling"
+    "divisible"
    ]
   },
   "strongest": [
+   [
+    "helfgott",
+    0.518
+   ],
    [
     "conjecture",
     0.517
    ],
    [
-    "helfgott",
-    0.517
-   ],
-   [
     "prime",
-    0.336
+    0.335
    ],
    [
     "littlewood",
-    0.32
+    0.318
    ],
    [
     "euler",
-    0.297
-   ],
-   [
-    "hardy",
-    0.283
+    0.302
    ],
    [
     "diverges",
-    0.261
+    0.263
    ],
    [
     "odd",
-    0.258
+    0.26
    ],
    [
     "fermat",
-    0.25
+    0.254
    ],
    [
     "riemann",
-    0.223
+    0.232
+   ],
+   [
+    "hardy",
+    0.23
    ],
    [
     "sieve",
-    0.216
+    0.218
    ],
    [
     "binary",
-    0.198
+    0.199
    ]
   ],
   "related_results": [
@@ -2391,9 +3761,9 @@
    }
   ],
   "closure": {
-   "steps": 848,
+   "steps": 826,
    "capped": false,
-   "stated": 94
+   "stated": 95
   },
   "abduction": [
    {
@@ -2401,6 +3771,22 @@
     "explains": "number of goldbach representations grows like n divided by the square of log n",
     "observation": "number of goldbach representations grows",
     "match": 0.44,
+    "status": "hypothesis",
+    "sources": [
+     "primer:goldbach"
+    ],
+    "test": {
+     "predicted": 1.0,
+     "observed": 0.9692,
+     "why": "count / (C2 * singular factor * integral of dt/log^2 t) tends to 1",
+     "relative_error": 0.0308
+    }
+   },
+   {
+    "hypothesis": "hardy-littlewood estimate",
+    "explains": "smallest number of goldbach representations near 2n grows like n divided by the square of log n",
+    "observation": "number of goldbach representations grows",
+    "match": 0.36,
     "status": "hypothesis",
     "sources": [
      "primer:goldbach"
@@ -2421,420 +3807,726 @@
     "sources": [
      "primer:riemann-hypothesis"
     ]
+   },
+   {
+    "hypothesis": "hardy-littlewood estimate",
+    "explains": "smallest number of goldbach representations near 2n grows like n divided by the square of log n",
+    "observation": "smallest number of goldbach representations near 2n",
+    "match": 0.45,
+    "status": "hypothesis",
+    "sources": [
+     "primer:goldbach"
+    ]
    }
   ],
-  "induction": {
-   "series": "r(2n) divided by its singular factor (from the abduced Hardy-Littlewood hypothesis), at 40 points up to n = 100000",
-   "x": [
-    2500,
-    5000,
-    7500,
-    10000,
-    12500,
-    15000,
-    17500,
-    20000,
-    22500,
-    25000,
-    27500,
-    30000,
-    32500,
-    35000,
-    37500,
-    40000,
-    42500,
-    45000,
-    47500,
-    50000,
-    52500,
-    55000,
-    57500,
-    60000,
-    62500,
-    65000,
-    67500,
-    70000,
-    72500,
-    75000,
-    77500,
-    80000,
-    82500,
-    85000,
-    87500,
-    90000,
-    92500,
-    95000,
-    97500,
-    100000
-   ],
-   "y": [
-    57.00001425000356,
-    95.25002381250594,
-    133.1249833593771,
-    173.25004331251083,
-    198.00004950001235,
-    225.74997178125355,
-    264.375,
-    291.7500729375182,
-    314.62496067187993,
-    337.50008437502106,
-    384.0751248244156,
-    406.4999491875064,
-    426.9376334180105,
-    449.375,
-    484.4999394375076,
-    489.00012225003053,
-    530.1563328369269,
-    551.6249310468836,
-    560.9998831250243,
-    607.5001518750379,
-    636.5625,
-    629.1002044575664,
-    682.2615574606698,
-    708.749911406261,
-    717.0001792500448,
-    754.8752358985113,
-    769.499903812512,
-    778.125,
-    810.7232432401158,
-    851.2498935937633,
-    854.0502135125533,
-    897.000224250056,
-    892.012488849844,
-    916.1720181518778,
-    944.375,
-    969.3748788281401,
-    989.4788574545237,
-    1034.1664512153227,
-    1046.0312173115244,
-    1062.7502656875663
-   ],
-   "raw_fits": [
-    {
-     "law": "power",
-     "a": -2.191581,
-     "b": 0.84832,
-     "fitted_on": 28,
-     "held_out": 12,
-     "held_out_error": 0.3754,
-     "status": "generalization"
-    },
-    {
-     "law": "n_over_log2",
-     "a": -18.434609,
-     "b": 2.696676,
-     "fitted_on": 28,
-     "held_out": 12,
-     "held_out_error": 0.4228,
-     "status": "generalization"
-    }
-   ],
-   "fits": [
-    {
-     "law": "n_over_log2",
-     "a": 2.747082,
-     "b": 1.401935,
-     "fitted_on": 28,
-     "held_out": 12,
-     "held_out_error": 0.017,
-     "status": "generalization"
-    },
-    {
-     "law": "power",
-     "a": -2.176736,
-     "b": 0.792594,
-     "fitted_on": 28,
-     "held_out": 12,
-     "held_out_error": 0.0331,
-     "status": "generalization"
-    }
-   ]
-  },
-  "seconds": 25.13,
+  "induction": [
+   {
+    "series": "r(2n) divided by its singular factor, 40 points up to n = 100000",
+    "x": [
+     2500,
+     5000,
+     7500,
+     10000,
+     12500,
+     15000,
+     17500,
+     20000,
+     22500,
+     25000,
+     27500,
+     30000,
+     32500,
+     35000,
+     37500,
+     40000,
+     42500,
+     45000,
+     47500,
+     50000,
+     52500,
+     55000,
+     57500,
+     60000,
+     62500,
+     65000,
+     67500,
+     70000,
+     72500,
+     75000,
+     77500,
+     80000,
+     82500,
+     85000,
+     87500,
+     90000,
+     92500,
+     95000,
+     97500,
+     100000
+    ],
+    "y": [
+     57.00001425000356,
+     95.25002381250594,
+     133.1249833593771,
+     173.25004331251083,
+     198.00004950001235,
+     225.74997178125355,
+     264.375,
+     291.7500729375182,
+     314.62496067187993,
+     337.50008437502106,
+     384.0751248244156,
+     406.4999491875064,
+     426.9376334180105,
+     449.375,
+     484.4999394375076,
+     489.00012225003053,
+     530.1563328369269,
+     551.6249310468836,
+     560.9998831250243,
+     607.5001518750379,
+     636.5625,
+     629.1002044575664,
+     682.2615574606698,
+     708.749911406261,
+     717.0001792500448,
+     754.8752358985113,
+     769.499903812512,
+     778.125,
+     810.7232432401158,
+     851.2498935937633,
+     854.0502135125533,
+     897.000224250056,
+     892.012488849844,
+     916.1720181518778,
+     944.375,
+     969.3748788281401,
+     989.4788574545237,
+     1034.1664512153227,
+     1046.0312173115244,
+     1062.7502656875663
+    ],
+    "fits": [
+     {
+      "law": "n_over_log2",
+      "a": 2.747082,
+      "b": 1.401935,
+      "fitted_on": 28,
+      "held_out": 12,
+      "held_out_error": 0.017,
+      "status": "generalization"
+     },
+     {
+      "law": "power",
+      "a": -2.176736,
+      "b": 0.792594,
+      "fitted_on": 28,
+      "held_out": 12,
+      "held_out_error": 0.0331,
+      "status": "generalization"
+     }
+    ]
+   },
+   {
+    "series": "smallest r(2n) in 40 windows up to n = 500000 (lower edge of the comet)",
+    "x": [
+     13475,
+     25950,
+     38425,
+     50900,
+     63375,
+     75850,
+     88325,
+     100800,
+     113275,
+     125750,
+     138225,
+     150700,
+     163175,
+     175650,
+     188125,
+     200600,
+     213075,
+     225550,
+     238025,
+     250500,
+     262975,
+     275450,
+     287925,
+     300400,
+     312875,
+     325350,
+     337825,
+     350300,
+     362775,
+     375250,
+     387725,
+     400200,
+     412675,
+     425150,
+     437625,
+     450100,
+     462575,
+     475050,
+     487525,
+     500000
+    ],
+    "y": [
+     25,
+     196,
+     332,
+     452,
+     588,
+     694,
+     806,
+     914,
+     1029,
+     1137,
+     1225,
+     1334,
+     1430,
+     1534,
+     1624,
+     1738,
+     1817,
+     1919,
+     2011,
+     2086,
+     2201,
+     2298,
+     2387,
+     2481,
+     2563,
+     2648,
+     2745,
+     2820,
+     2911,
+     2995,
+     3106,
+     3199,
+     3274,
+     3365,
+     3451,
+     3540,
+     3624,
+     3712,
+     3766,
+     3888
+    ],
+    "fits": [
+     {
+      "law": "n_over_log2",
+      "a": -144.325534,
+      "b": 1.387535,
+      "fitted_on": 28,
+      "held_out": 12,
+      "held_out_error": 0.0088,
+      "status": "generalization"
+     },
+     {
+      "law": "power",
+      "a": -6.928506,
+      "b": 1.17826,
+      "fitted_on": 28,
+      "held_out": 12,
+      "held_out_error": 0.3093,
+      "status": "generalization"
+     }
+    ]
+   }
+  ],
+  "seconds": 50.6,
   "observations": {
-   "observation": "number of goldbach representations grows",
-   "rows": [
-    {
-     "n": 2500,
-     "count": 76,
-     "singular_factor": 1.333333,
-     "hardy_littlewood": 87.2,
-     "ratio": 0.872
-    },
-    {
-     "n": 5000,
-     "count": 127,
-     "singular_factor": 1.333333,
-     "hardy_littlewood": 142.8,
-     "ratio": 0.889
-    },
-    {
-     "n": 7500,
-     "count": 355,
-     "singular_factor": 2.666667,
-     "hardy_littlewood": 384.7,
-     "ratio": 0.923
-    },
-    {
-     "n": 10000,
-     "count": 231,
-     "singular_factor": 1.333333,
-     "hardy_littlewood": 238.5,
-     "ratio": 0.969
-    },
-    {
-     "n": 12500,
-     "count": 264,
-     "singular_factor": 1.333333,
-     "hardy_littlewood": 282.4,
-     "ratio": 0.935
-    },
-    {
-     "n": 15000,
-     "count": 602,
-     "singular_factor": 2.666667,
-     "hardy_littlewood": 649.0,
-     "ratio": 0.928
-    },
-    {
-     "n": 17500,
-     "count": 423,
-     "singular_factor": 1.6,
-     "hardy_littlewood": 438.3,
-     "ratio": 0.965
-    },
-    {
-     "n": 20000,
-     "count": 389,
-     "singular_factor": 1.333333,
-     "hardy_littlewood": 405.0,
-     "ratio": 0.961
-    },
-    {
-     "n": 22500,
-     "count": 839,
-     "singular_factor": 2.666667,
-     "hardy_littlewood": 887.4,
-     "ratio": 0.945
-    },
-    {
-     "n": 25000,
-     "count": 450,
-     "singular_factor": 1.333333,
-     "hardy_littlewood": 481.7,
-     "ratio": 0.934
-    },
-    {
-     "n": 27500,
-     "count": 569,
-     "singular_factor": 1.481481,
-     "hardy_littlewood": 576.6,
-     "ratio": 0.987
-    },
-    {
-     "n": 30000,
-     "count": 1084,
-     "singular_factor": 2.666667,
-     "hardy_littlewood": 1111.2,
-     "ratio": 0.976
-    },
-    {
-     "n": 32500,
-     "count": 621,
-     "singular_factor": 1.454545,
-     "hardy_littlewood": 645.5,
-     "ratio": 0.962
-    },
-    {
-     "n": 35000,
-     "count": 719,
-     "singular_factor": 1.6,
-     "hardy_littlewood": 752.7,
-     "ratio": 0.955
-    },
-    {
-     "n": 37500,
-     "count": 1292,
-     "singular_factor": 2.666667,
-     "hardy_littlewood": 1324.8,
-     "ratio": 0.975
-    },
-    {
-     "n": 40000,
-     "count": 652,
-     "singular_factor": 1.333333,
-     "hardy_littlewood": 697.1,
-     "ratio": 0.935
-    },
-    {
-     "n": 42500,
-     "count": 754,
-     "singular_factor": 1.422222,
-     "hardy_littlewood": 780.2,
-     "ratio": 0.966
-    },
-    {
-     "n": 45000,
-     "count": 1471,
-     "singular_factor": 2.666667,
-     "hardy_littlewood": 1530.9,
-     "ratio": 0.961
-    },
-    {
-     "n": 47500,
-     "count": 792,
-     "singular_factor": 1.411765,
-     "hardy_littlewood": 846.1,
-     "ratio": 0.936
-    },
-    {
-     "n": 50000,
-     "count": 810,
-     "singular_factor": 1.333333,
-     "hardy_littlewood": 832.5,
-     "ratio": 0.973
-    },
-    {
-     "n": 52500,
-     "count": 2037,
-     "singular_factor": 3.2,
-     "hardy_littlewood": 2077.3,
-     "ratio": 0.981
-    },
-    {
-     "n": 55000,
-     "count": 932,
-     "singular_factor": 1.481481,
-     "hardy_littlewood": 998.1,
-     "ratio": 0.934
-    },
-    {
-     "n": 57500,
-     "count": 953,
-     "singular_factor": 1.396825,
-     "hardy_littlewood": 975.2,
-     "ratio": 0.977
-    },
-    {
-     "n": 60000,
-     "count": 1890,
-     "singular_factor": 2.666667,
-     "hardy_littlewood": 1926.3,
-     "ratio": 0.981
-    },
-    {
-     "n": 62500,
-     "count": 956,
-     "singular_factor": 1.333333,
-     "hardy_littlewood": 995.2,
-     "ratio": 0.961
-    },
-    {
-     "n": 65000,
-     "count": 1098,
-     "singular_factor": 1.454545,
-     "hardy_littlewood": 1120.4,
-     "ratio": 0.98
-    },
-    {
-     "n": 67500,
-     "count": 2052,
-     "singular_factor": 2.666667,
-     "hardy_littlewood": 2117.4,
-     "ratio": 0.969
-    },
-    {
-     "n": 70000,
-     "count": 1245,
-     "singular_factor": 1.6,
-     "hardy_littlewood": 1308.2,
-     "ratio": 0.952
-    },
-    {
-     "n": 72500,
-     "count": 1121,
-     "singular_factor": 1.382716,
-     "hardy_littlewood": 1162.9,
-     "ratio": 0.964
-    },
-    {
-     "n": 75000,
-     "count": 2270,
-     "singular_factor": 2.666667,
-     "hardy_littlewood": 2304.9,
-     "ratio": 0.985
-    },
-    {
-     "n": 77500,
-     "count": 1178,
-     "singular_factor": 1.37931,
-     "hardy_littlewood": 1224.2,
-     "ratio": 0.962
-    },
-    {
-     "n": 80000,
-     "count": 1196,
-     "singular_factor": 1.333333,
-     "hardy_littlewood": 1214.1,
-     "ratio": 0.985
-    },
-    {
-     "n": 82500,
-     "count": 2643,
-     "singular_factor": 2.962963,
-     "hardy_littlewood": 2765.9,
-     "ratio": 0.956
-    },
-    {
-     "n": 85000,
-     "count": 1303,
-     "singular_factor": 1.422222,
-     "hardy_littlewood": 1360.1,
-     "ratio": 0.958
-    },
-    {
-     "n": 87500,
-     "count": 1511,
-     "singular_factor": 1.6,
-     "hardy_littlewood": 1566.4,
-     "ratio": 0.965
-    },
-    {
-     "n": 90000,
-     "count": 2585,
-     "singular_factor": 2.666667,
-     "hardy_littlewood": 2671.0,
-     "ratio": 0.968
-    },
-    {
-     "n": 92500,
-     "count": 1357,
-     "singular_factor": 1.371429,
-     "hardy_littlewood": 1404.5,
-     "ratio": 0.966
-    },
-    {
-     "n": 95000,
-     "count": 1460,
-     "singular_factor": 1.411765,
-     "hardy_littlewood": 1477.4,
-     "ratio": 0.988
-    },
-    {
-     "n": 97500,
-     "count": 3043,
-     "singular_factor": 2.909091,
-     "hardy_littlewood": 3109.2,
-     "ratio": 0.979
-    },
-    {
-     "n": 100000,
-     "count": 1417,
-     "singular_factor": 1.333333,
-     "hardy_littlewood": 1454.6,
-     "ratio": 0.974
-    }
-   ]
+   "counts": {
+    "observation": "number of goldbach representations grows",
+    "rows": [
+     {
+      "n": 2500,
+      "count": 76,
+      "singular_factor": 1.333333,
+      "hardy_littlewood": 87.2,
+      "ratio": 0.872
+     },
+     {
+      "n": 5000,
+      "count": 127,
+      "singular_factor": 1.333333,
+      "hardy_littlewood": 142.8,
+      "ratio": 0.889
+     },
+     {
+      "n": 7500,
+      "count": 355,
+      "singular_factor": 2.666667,
+      "hardy_littlewood": 384.7,
+      "ratio": 0.923
+     },
+     {
+      "n": 10000,
+      "count": 231,
+      "singular_factor": 1.333333,
+      "hardy_littlewood": 238.5,
+      "ratio": 0.969
+     },
+     {
+      "n": 12500,
+      "count": 264,
+      "singular_factor": 1.333333,
+      "hardy_littlewood": 282.4,
+      "ratio": 0.935
+     },
+     {
+      "n": 15000,
+      "count": 602,
+      "singular_factor": 2.666667,
+      "hardy_littlewood": 649.0,
+      "ratio": 0.928
+     },
+     {
+      "n": 17500,
+      "count": 423,
+      "singular_factor": 1.6,
+      "hardy_littlewood": 438.3,
+      "ratio": 0.965
+     },
+     {
+      "n": 20000,
+      "count": 389,
+      "singular_factor": 1.333333,
+      "hardy_littlewood": 405.0,
+      "ratio": 0.961
+     },
+     {
+      "n": 22500,
+      "count": 839,
+      "singular_factor": 2.666667,
+      "hardy_littlewood": 887.4,
+      "ratio": 0.945
+     },
+     {
+      "n": 25000,
+      "count": 450,
+      "singular_factor": 1.333333,
+      "hardy_littlewood": 481.7,
+      "ratio": 0.934
+     },
+     {
+      "n": 27500,
+      "count": 569,
+      "singular_factor": 1.481481,
+      "hardy_littlewood": 576.6,
+      "ratio": 0.987
+     },
+     {
+      "n": 30000,
+      "count": 1084,
+      "singular_factor": 2.666667,
+      "hardy_littlewood": 1111.2,
+      "ratio": 0.976
+     },
+     {
+      "n": 32500,
+      "count": 621,
+      "singular_factor": 1.454545,
+      "hardy_littlewood": 645.5,
+      "ratio": 0.962
+     },
+     {
+      "n": 35000,
+      "count": 719,
+      "singular_factor": 1.6,
+      "hardy_littlewood": 752.7,
+      "ratio": 0.955
+     },
+     {
+      "n": 37500,
+      "count": 1292,
+      "singular_factor": 2.666667,
+      "hardy_littlewood": 1324.8,
+      "ratio": 0.975
+     },
+     {
+      "n": 40000,
+      "count": 652,
+      "singular_factor": 1.333333,
+      "hardy_littlewood": 697.1,
+      "ratio": 0.935
+     },
+     {
+      "n": 42500,
+      "count": 754,
+      "singular_factor": 1.422222,
+      "hardy_littlewood": 780.2,
+      "ratio": 0.966
+     },
+     {
+      "n": 45000,
+      "count": 1471,
+      "singular_factor": 2.666667,
+      "hardy_littlewood": 1530.9,
+      "ratio": 0.961
+     },
+     {
+      "n": 47500,
+      "count": 792,
+      "singular_factor": 1.411765,
+      "hardy_littlewood": 846.1,
+      "ratio": 0.936
+     },
+     {
+      "n": 50000,
+      "count": 810,
+      "singular_factor": 1.333333,
+      "hardy_littlewood": 832.5,
+      "ratio": 0.973
+     },
+     {
+      "n": 52500,
+      "count": 2037,
+      "singular_factor": 3.2,
+      "hardy_littlewood": 2077.3,
+      "ratio": 0.981
+     },
+     {
+      "n": 55000,
+      "count": 932,
+      "singular_factor": 1.481481,
+      "hardy_littlewood": 998.1,
+      "ratio": 0.934
+     },
+     {
+      "n": 57500,
+      "count": 953,
+      "singular_factor": 1.396825,
+      "hardy_littlewood": 975.2,
+      "ratio": 0.977
+     },
+     {
+      "n": 60000,
+      "count": 1890,
+      "singular_factor": 2.666667,
+      "hardy_littlewood": 1926.3,
+      "ratio": 0.981
+     },
+     {
+      "n": 62500,
+      "count": 956,
+      "singular_factor": 1.333333,
+      "hardy_littlewood": 995.2,
+      "ratio": 0.961
+     },
+     {
+      "n": 65000,
+      "count": 1098,
+      "singular_factor": 1.454545,
+      "hardy_littlewood": 1120.4,
+      "ratio": 0.98
+     },
+     {
+      "n": 67500,
+      "count": 2052,
+      "singular_factor": 2.666667,
+      "hardy_littlewood": 2117.4,
+      "ratio": 0.969
+     },
+     {
+      "n": 70000,
+      "count": 1245,
+      "singular_factor": 1.6,
+      "hardy_littlewood": 1308.2,
+      "ratio": 0.952
+     },
+     {
+      "n": 72500,
+      "count": 1121,
+      "singular_factor": 1.382716,
+      "hardy_littlewood": 1162.9,
+      "ratio": 0.964
+     },
+     {
+      "n": 75000,
+      "count": 2270,
+      "singular_factor": 2.666667,
+      "hardy_littlewood": 2304.9,
+      "ratio": 0.985
+     },
+     {
+      "n": 77500,
+      "count": 1178,
+      "singular_factor": 1.37931,
+      "hardy_littlewood": 1224.2,
+      "ratio": 0.962
+     },
+     {
+      "n": 80000,
+      "count": 1196,
+      "singular_factor": 1.333333,
+      "hardy_littlewood": 1214.1,
+      "ratio": 0.985
+     },
+     {
+      "n": 82500,
+      "count": 2643,
+      "singular_factor": 2.962963,
+      "hardy_littlewood": 2765.9,
+      "ratio": 0.956
+     },
+     {
+      "n": 85000,
+      "count": 1303,
+      "singular_factor": 1.422222,
+      "hardy_littlewood": 1360.1,
+      "ratio": 0.958
+     },
+     {
+      "n": 87500,
+      "count": 1511,
+      "singular_factor": 1.6,
+      "hardy_littlewood": 1566.4,
+      "ratio": 0.965
+     },
+     {
+      "n": 90000,
+      "count": 2585,
+      "singular_factor": 2.666667,
+      "hardy_littlewood": 2671.0,
+      "ratio": 0.968
+     },
+     {
+      "n": 92500,
+      "count": 1357,
+      "singular_factor": 1.371429,
+      "hardy_littlewood": 1404.5,
+      "ratio": 0.966
+     },
+     {
+      "n": 95000,
+      "count": 1460,
+      "singular_factor": 1.411765,
+      "hardy_littlewood": 1477.4,
+      "ratio": 0.988
+     },
+     {
+      "n": 97500,
+      "count": 3043,
+      "singular_factor": 2.909091,
+      "hardy_littlewood": 3109.2,
+      "ratio": 0.979
+     },
+     {
+      "n": 100000,
+      "count": 1417,
+      "singular_factor": 1.333333,
+      "hardy_littlewood": 1454.6,
+      "ratio": 0.974
+     }
+    ]
+   },
+   "lower_edge": {
+    "observation": "smallest number of goldbach representations near 2n",
+    "rows": [
+     {
+      "n": 13475,
+      "smallest": 25,
+      "at": 1024
+     },
+     {
+      "n": 25950,
+      "smallest": 196,
+      "at": 13954
+     },
+     {
+      "n": 38425,
+      "smallest": 332,
+      "at": 26704
+     },
+     {
+      "n": 50900,
+      "smallest": 452,
+      "at": 38593
+     },
+     {
+      "n": 63375,
+      "smallest": 588,
+      "at": 51364
+     },
+     {
+      "n": 75850,
+      "smallest": 694,
+      "at": 63439
+     },
+     {
+      "n": 88325,
+      "smallest": 806,
+      "at": 76036
+     },
+     {
+      "n": 100800,
+      "smallest": 914,
+      "at": 88339
+     },
+     {
+      "n": 113275,
+      "smallest": 1029,
+      "at": 101006
+     },
+     {
+      "n": 125750,
+      "smallest": 1137,
+      "at": 113623
+     },
+     {
+      "n": 138225,
+      "smallest": 1225,
+      "at": 126754
+     },
+     {
+      "n": 150700,
+      "smallest": 1334,
+      "at": 138634
+     },
+     {
+      "n": 163175,
+      "smallest": 1430,
+      "at": 150796
+     },
+     {
+      "n": 175650,
+      "smallest": 1534,
+      "at": 163396
+     },
+     {
+      "n": 188125,
+      "smallest": 1624,
+      "at": 176224
+     },
+     {
+      "n": 200600,
+      "smallest": 1738,
+      "at": 192292
+     },
+     {
+      "n": 213075,
+      "smallest": 1817,
+      "at": 200929
+     },
+     {
+      "n": 225550,
+      "smallest": 1919,
+      "at": 214702
+     },
+     {
+      "n": 238025,
+      "smallest": 2011,
+      "at": 226456
+     },
+     {
+      "n": 250500,
+      "smallest": 2086,
+      "at": 239566
+     },
+     {
+      "n": 262975,
+      "smallest": 2201,
+      "at": 253321
+     },
+     {
+      "n": 275450,
+      "smallest": 2298,
+      "at": 263558
+     },
+     {
+      "n": 287925,
+      "smallest": 2387,
+      "at": 276064
+     },
+     {
+      "n": 300400,
+      "smallest": 2481,
+      "at": 288688
+     },
+     {
+      "n": 312875,
+      "smallest": 2563,
+      "at": 303904
+     },
+     {
+      "n": 325350,
+      "smallest": 2648,
+      "at": 313318
+     },
+     {
+      "n": 337825,
+      "smallest": 2745,
+      "at": 326101
+     },
+     {
+      "n": 350300,
+      "smallest": 2820,
+      "at": 337924
+     },
+     {
+      "n": 362775,
+      "smallest": 2911,
+      "at": 352771
+     },
+     {
+      "n": 375250,
+      "smallest": 2995,
+      "at": 363397
+     },
+     {
+      "n": 387725,
+      "smallest": 3106,
+      "at": 376582
+     },
+     {
+      "n": 400200,
+      "smallest": 3199,
+      "at": 387892
+     },
+     {
+      "n": 412675,
+      "smallest": 3274,
+      "at": 401332
+     },
+     {
+      "n": 425150,
+      "smallest": 3365,
+      "at": 413146
+     },
+     {
+      "n": 437625,
+      "smallest": 3451,
+      "at": 425419
+     },
+     {
+      "n": 450100,
+      "smallest": 3540,
+      "at": 438286
+     },
+     {
+      "n": 462575,
+      "smallest": 3624,
+      "at": 450682
+     },
+     {
+      "n": 475050,
+      "smallest": 3712,
+      "at": 466339
+     },
+     {
+      "n": 487525,
+      "smallest": 3766,
+      "at": 477329
+     },
+     {
+      "n": 500000,
+      "smallest": 3888,
+      "at": 490339
+     }
+    ]
+   }
   }
  },
  "riemann": {
@@ -2852,7 +4544,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.391,
+    "association": 0.411,
     "proof": [
      {
       "id": "5f7cfebfe17ac7ca",
@@ -2878,7 +4570,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.391,
+    "association": 0.411,
     "proof": [
      {
       "id": "bec87e52fd7eec25",
@@ -2904,7 +4596,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.039,
+    "association": 0.034,
     "proof": [
      {
       "id": "8b3ddf50d701c3ba",
@@ -2930,7 +4622,7 @@
     "sources": [
      "wiki_math:15623:Riemann hypothesis"
     ],
-    "association": 0.101,
+    "association": 0.106,
     "proof": [
      {
       "id": "f0aa69ffbb3e9ab2",
@@ -2956,7 +4648,7 @@
     "sources": [
      "wiki_math:399:Conjecture"
     ],
-    "association": 0.018,
+    "association": 0.023,
     "proof": [
      {
       "id": "95f8d21a5500c9cc",
@@ -2982,7 +4674,7 @@
     "sources": [
      "wiki_math:15619:Riemann hypothesis"
     ],
-    "association": 0.013,
+    "association": 0.017,
     "proof": [
      {
       "id": "be47b49b970021c2",
@@ -3008,7 +4700,7 @@
     "sources": [
      "wiki_math:15638:Riemann hypothesis"
     ],
-    "association": 0.109,
+    "association": 0.114,
     "proof": [
      {
       "id": "647385bfea204642",
@@ -3035,7 +4727,7 @@
      "primer:riemann-hypothesis",
      "wiki_math:87525:Riemann zeta function"
     ],
-    "association": 0.122,
+    "association": 0.126,
     "proof": [
      {
       "id": "8b3ddf50d701c3ba",
@@ -3078,7 +4770,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.039,
+    "association": 0.043,
     "proof": [
      {
       "id": "238c5b99811c1c1f",
@@ -3143,7 +4835,7 @@
        },
        "detail": "sigma(n) < exp(gamma) n log log n (Robin 1984: for all n > 5040 iff RH)",
        "tests": "Robin's inequality on the range",
-       "seconds": 0.91
+       "seconds": 0.93
       }
      ]
     }
@@ -3158,7 +4850,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.036,
+    "association": 0.037,
     "proof": [
      {
       "id": "3d53d4a1b53884c7",
@@ -3197,7 +4889,7 @@
        "strip_count": 649,
        "detail": "649 sign changes of Z(t) on the line vs N(T) = 649 zeros in the strip",
        "tests": "zeros on the critical line vs all zeros in the strip, up to a height",
-       "seconds": 0.04
+       "seconds": 0.06
       }
      ]
     }
@@ -3213,7 +4905,7 @@
      "primer:riemann-hypothesis",
      "wiki_math:217872:Fermat number"
     ],
-    "association": 0.01,
+    "association": 0.012,
     "proof": [
      {
       "id": "8b3ddf50d701c3ba",
@@ -3256,7 +4948,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.101,
+    "association": 0.104,
     "proof": [
      {
       "id": "8b3ddf50d701c3ba",
@@ -3298,7 +4990,7 @@
     "sources": [
      "wiki_math:87532:Riemann zeta function"
     ],
-    "association": 0.019,
+    "association": 0.02,
     "proof": [
      {
       "id": "9ba2e11d68cdf55f",
@@ -3324,7 +5016,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": -0.06,
+    "association": -0.061,
     "proof": [
      {
       "id": "2cfc6b8a9bf34f6e",
@@ -3350,7 +5042,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.122,
+    "association": 0.126,
     "proof": [
      {
       "id": "8254f681a137ad6a",
@@ -3381,7 +5073,7 @@
        "strip_count": 649,
        "detail": "649 sign changes of Z(t) on the line vs N(T) = 649 zeros in the strip",
        "tests": "zeros on the critical line vs all zeros in the strip, up to a height",
-       "seconds": 0.06
+       "seconds": 0.05
       }
      ]
     }
@@ -3422,7 +5114,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.005,
+    "association": 0.004,
     "proof": [
      {
       "id": "1e3e4462d830c640",
@@ -3448,7 +5140,7 @@
     "sources": [
      "wiki_math:15622:Riemann hypothesis"
     ],
-    "association": -0.035,
+    "association": -0.036,
     "proof": [
      {
       "id": "05beefaa06bcefdd",
@@ -3474,7 +5166,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.026,
+    "association": 0.031,
     "proof": [
      {
       "id": "3c1a603a74e18191",
@@ -3503,7 +5195,7 @@
        },
        "detail": "sigma(n) <= H_n + exp(H_n) log H_n (Lagarias 2002: for all n iff RH)",
        "tests": "Lagarias's inequality on the range",
-       "seconds": 0.91
+       "seconds": 0.97
       }
      ]
     }
@@ -3518,7 +5210,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.039,
+    "association": 0.043,
     "proof": [
      {
       "id": "c6b1c79bb580175f",
@@ -3575,7 +5267,7 @@
        },
        "detail": "sigma(n) < exp(gamma) n log log n (Robin 1984: for all n > 5040 iff RH)",
        "tests": "Robin's inequality on the range",
-       "seconds": 0.91
+       "seconds": 0.94
       }
      ]
     }
@@ -3590,7 +5282,7 @@
     "sources": [
      "wiki_math:405125:Mertens function"
     ],
-    "association": 0.05,
+    "association": 0.056,
     "proof": [
      {
       "id": "483deb53bc7bf7eb",
@@ -3616,7 +5308,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.007,
+    "association": 0.016,
     "proof": [
      {
       "id": "5968a88fa4067cd4",
@@ -3645,7 +5337,7 @@
        },
        "detail": "|pi(x) - li(x)| < sqrt(x) log x / (8 pi) (Schoenfeld 1976)",
        "tests": "Schoenfeld's bound on the range",
-       "seconds": 0.12
+       "seconds": 0.13
       }
      ]
     }
@@ -3660,7 +5352,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.074,
+    "association": 0.077,
     "proof": [
      {
       "id": "8254f681a137ad6a",
@@ -3707,7 +5399,7 @@
        "strip_count": 649,
        "detail": "649 sign changes of Z(t) on the line vs N(T) = 649 zeros in the strip",
        "tests": "zeros on the critical line vs all zeros in the strip, up to a height",
-       "seconds": 0.05
+       "seconds": 0.04
       }
      ]
     }
@@ -3722,7 +5414,7 @@
     "sources": [
      "wiki_math:398111:Li's criterion"
     ],
-    "association": 0.021,
+    "association": 0.022,
     "proof": [
      {
       "id": "fbc11d6dbf7eaf39",
@@ -3748,40 +5440,6 @@
    },
    {
     "kind": "reformulation",
-    "frame": "related is li's criterion",
-    "relation": "equivalent(riemann hypothesis, related is li's criterion)",
-    "step": "0d40ad0b48b57fb3",
-    "depth": 1,
-    "status": "deduced",
-    "sources": [
-     "wiki_math:15626:Riemann hypothesis"
-    ],
-    "association": 0.078,
-    "proof": [
-     {
-      "id": "f62dd11008cf2d25",
-      "statement": "equivalent(related is li's criterion, riemann hypothesis)",
-      "rule": "STATED",
-      "sources": [
-       "wiki_math:15626:Riemann hypothesis"
-      ]
-     },
-     {
-      "id": "0d40ad0b48b57fb3",
-      "statement": "equivalent(riemann hypothesis, related is li's criterion)",
-      "rule": "equivalent.symmetric.v1",
-      "sources": [
-       "wiki_math:15626:Riemann hypothesis"
-      ]
-     }
-    ],
-    "replayed": true,
-    "check": {
-     "status": "no_computable_form"
-    }
-   },
-   {
-    "kind": "reformulation",
     "frame": "weil's criterion is the statement that the positivity of a certain function",
     "relation": "equivalent(riemann hypothesis, weil's criterion is the statement that the positivity of a certain function)",
     "step": "713de5b957d26fd7",
@@ -3790,7 +5448,7 @@
     "sources": [
      "wiki_math:15626:Riemann hypothesis"
     ],
-    "association": 0.065,
+    "association": 0.068,
     "proof": [
      {
       "id": "0819db8e959cc8ff",
@@ -3824,7 +5482,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.039,
+    "association": 0.043,
     "proof": [
      {
       "id": "238c5b99811c1c1f",
@@ -3881,7 +5539,7 @@
        },
        "detail": "sigma(n) < exp(gamma) n log log n (Robin 1984: for all n > 5040 iff RH)",
        "tests": "Robin's inequality on the range",
-       "seconds": 0.91
+       "seconds": 1.25
       }
      ]
     }
@@ -3896,7 +5554,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.036,
+    "association": 0.037,
     "proof": [
      {
       "id": "3d53d4a1b53884c7",
@@ -3942,7 +5600,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.391,
+    "association": 0.411,
     "proof": [
      {
       "id": "bec87e52fd7eec25",
@@ -3976,7 +5634,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.039,
+    "association": 0.034,
     "proof": [
      {
       "id": "8b3ddf50d701c3ba",
@@ -4010,7 +5668,7 @@
     "sources": [
      "wiki_math:15623:Riemann hypothesis"
     ],
-    "association": 0.101,
+    "association": 0.106,
     "proof": [
      {
       "id": "f0aa69ffbb3e9ab2",
@@ -4044,7 +5702,7 @@
     "sources": [
      "wiki_math:399:Conjecture"
     ],
-    "association": 0.018,
+    "association": 0.023,
     "proof": [
      {
       "id": "95f8d21a5500c9cc",
@@ -4078,7 +5736,7 @@
     "sources": [
      "wiki_math:15619:Riemann hypothesis"
     ],
-    "association": 0.013,
+    "association": 0.017,
     "proof": [
      {
       "id": "be47b49b970021c2",
@@ -4112,7 +5770,7 @@
     "sources": [
      "wiki_math:15638:Riemann hypothesis"
     ],
-    "association": 0.109,
+    "association": 0.114,
     "proof": [
      {
       "id": "647385bfea204642",
@@ -4147,7 +5805,7 @@
      "primer:riemann-hypothesis",
      "wiki_math:87525:Riemann zeta function"
     ],
-    "association": 0.122,
+    "association": 0.126,
     "proof": [
      {
       "id": "8b3ddf50d701c3ba",
@@ -4200,7 +5858,7 @@
      "primer:riemann-hypothesis",
      "wiki_math:217872:Fermat number"
     ],
-    "association": 0.01,
+    "association": 0.012,
     "proof": [
      {
       "id": "8b3ddf50d701c3ba",
@@ -4252,7 +5910,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.101,
+    "association": 0.104,
     "proof": [
      {
       "id": "8b3ddf50d701c3ba",
@@ -4302,7 +5960,7 @@
     "sources": [
      "wiki_math:204708:L-function"
     ],
-    "association": 0.053,
+    "association": 0.056,
     "proof": [
      {
       "id": "3cf66e0632ebecf2",
@@ -4328,7 +5986,7 @@
     "sources": [
      "wiki_math:245693:Zeta constants"
     ],
-    "association": 0.051,
+    "association": 0.053,
     "proof": [
      {
       "id": "40a359d51d1a61a8",
@@ -4354,7 +6012,7 @@
     "sources": [
      "wiki_math:433763:Shintani zeta function"
     ],
-    "association": 0.208,
+    "association": 0.214,
     "proof": [
      {
       "id": "11fb7c3b1ab6e563",
@@ -4380,7 +6038,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.093,
+    "association": 0.063,
     "proof": [
      {
       "id": "06b609d948447a45",
@@ -4406,7 +6064,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.156,
+    "association": 0.163,
     "proof": [
      {
       "id": "1f4f787050481c24",
@@ -4432,7 +6090,7 @@
     "sources": [
      "primer:riemann-hypothesis"
     ],
-    "association": 0.086,
+    "association": 0.089,
     "proof": [
      {
       "id": "0610cc3eebd607f3",
@@ -4520,27 +6178,39 @@
   "strongest": [
    [
     "zeta",
-    0.557
+    0.574
+   ],
+   [
+    "elsholtz",
+    0.343
+   ],
+   [
+    "lagarias",
+    0.34
    ],
    [
     "integral",
-    0.304
+    0.3
    ],
    [
-    "goldbach",
-    0.223
-   ],
-   [
-    "ergodic",
-    0.217
+    "schinzel",
+    0.289
    ],
    [
     "littlewood",
-    0.215
+    0.262
+   ],
+   [
+    "goldbach",
+    0.232
+   ],
+   [
+    "ergodic",
+    0.218
    ],
    [
     "complex",
-    0.205
+    0.206
    ],
    [
     "gauss",
@@ -4551,25 +6221,13 @@
     0.197
    ],
    [
-    "theorem",
-    0.192
-   ],
-   [
-    "curve",
-    0.189
-   ],
-   [
-    "euler",
-    0.186
-   ],
-   [
     "function",
-    0.185
+    0.191
    ]
   ],
   "related_results": [],
   "closure": {
-   "steps": 1161,
+   "steps": 1123,
    "capped": false,
    "stated": 67
   },
@@ -4591,123 +6249,125 @@
     }
    }
   ],
-  "induction": {
-   "series": "max |pi(y) - li(y)| for y <= x, at 40 points up to x = 10^7",
-   "x": [
-    10000,
-    11937,
-    14251,
-    17012,
-    20309,
-    24244,
-    28942,
-    34551,
-    41246,
-    49238,
-    58780,
-    70170,
-    83767,
-    100000,
-    119377,
-    142510,
-    170125,
-    203091,
-    242446,
-    289426,
-    345510,
-    412462,
-    492388,
-    587801,
-    701703,
-    837677,
-    1000000,
-    1193776,
-    1425102,
-    1701254,
-    2030917,
-    2424462,
-    2894266,
-    3455107,
-    4124626,
-    4923882,
-    5878016,
-    7017038,
-    8376776,
-    10000000
-   ],
-   "y": [
-    23.467509588972007,
-    28.228297169297548,
-    28.228297169297548,
-    28.63479821549845,
-    34.10164292821901,
-    34.10164292821901,
-    34.10164292821901,
-    39.11504001971434,
-    39.11504001971434,
-    41.39587741836294,
-    42.73480261541681,
-    51.399575034706686,
-    51.399575034706686,
-    54.98468478651739,
-    56.953528151878345,
-    59.31107678960689,
-    70.14371100032622,
-    73.20781811064262,
-    74.25651501116954,
-    77.03586759828613,
-    94.00768606036945,
-    98.55185077932401,
-    108.28813521612756,
-    108.28813521612756,
-    113.73667281281814,
-    120.64767137372837,
-    136.12697613496857,
-    151.50899443640083,
-    151.50899443640083,
-    154.3297117739712,
-    175.39663441249286,
-    175.39663441249286,
-    189.75557574565755,
-    216.95675651993952,
-    243.41777198188356,
-    261.69474300934235,
-    281.0235203191987,
-    287.8111834641313,
-    291.98279524664395,
-    346.9420429923339
-   ],
-   "fits": [
-    {
-     "law": "power",
-     "a": -0.229805,
-     "b": 0.370015,
-     "fitted_on": 28,
-     "held_out": 12,
-     "held_out_error": 0.1087,
-     "status": "generalization"
-    },
-    {
-     "law": "sqrt_over_log",
-     "a": 5.330097,
-     "b": 1.809296,
-     "fitted_on": 28,
-     "held_out": 12,
-     "held_out_error": 0.1433,
-     "status": "generalization"
-    },
-    {
-     "law": "sqrt_log",
-     "a": 21.642793,
-     "b": 0.008559,
-     "fitted_on": 28,
-     "held_out": 12,
-     "held_out_error": 0.4266,
-     "status": "generalization"
-    }
-   ]
-  },
-  "seconds": 42.29,
+  "induction": [
+   {
+    "series": "max |pi(y) - li(y)| for y <= x, at 40 points up to x = 10^7",
+    "x": [
+     10000,
+     11937,
+     14251,
+     17012,
+     20309,
+     24244,
+     28942,
+     34551,
+     41246,
+     49238,
+     58780,
+     70170,
+     83767,
+     100000,
+     119377,
+     142510,
+     170125,
+     203091,
+     242446,
+     289426,
+     345510,
+     412462,
+     492388,
+     587801,
+     701703,
+     837677,
+     1000000,
+     1193776,
+     1425102,
+     1701254,
+     2030917,
+     2424462,
+     2894266,
+     3455107,
+     4124626,
+     4923882,
+     5878016,
+     7017038,
+     8376776,
+     10000000
+    ],
+    "y": [
+     23.467509588972007,
+     28.228297169297548,
+     28.228297169297548,
+     28.63479821549845,
+     34.10164292821901,
+     34.10164292821901,
+     34.10164292821901,
+     39.11504001971434,
+     39.11504001971434,
+     41.39587741836294,
+     42.73480261541681,
+     51.399575034706686,
+     51.399575034706686,
+     54.98468478651739,
+     56.953528151878345,
+     59.31107678960689,
+     70.14371100032622,
+     73.20781811064262,
+     74.25651501116954,
+     77.03586759828613,
+     94.00768606036945,
+     98.55185077932401,
+     108.28813521612756,
+     108.28813521612756,
+     113.73667281281814,
+     120.64767137372837,
+     136.12697613496857,
+     151.50899443640083,
+     151.50899443640083,
+     154.3297117739712,
+     175.39663441249286,
+     175.39663441249286,
+     189.75557574565755,
+     216.95675651993952,
+     243.41777198188356,
+     261.69474300934235,
+     281.0235203191987,
+     287.8111834641313,
+     291.98279524664395,
+     346.9420429923339
+    ],
+    "fits": [
+     {
+      "law": "power",
+      "a": -0.229805,
+      "b": 0.370015,
+      "fitted_on": 28,
+      "held_out": 12,
+      "held_out_error": 0.1087,
+      "status": "generalization"
+     },
+     {
+      "law": "sqrt_over_log",
+      "a": 5.330097,
+      "b": 1.809296,
+      "fitted_on": 28,
+      "held_out": 12,
+      "held_out_error": 0.1433,
+      "status": "generalization"
+     },
+     {
+      "law": "sqrt_log",
+      "a": 21.642793,
+      "b": 0.008559,
+      "fitted_on": 28,
+      "held_out": 12,
+      "held_out_error": 0.4266,
+      "status": "generalization"
+     }
+    ]
+   }
+  ],
+  "seconds": 91.9,
   "observations": {
    "zero_spacings": [
     {
@@ -4762,10 +6422,9 @@
   }
  },
  "table": {
-  "rows": 189424,
+  "rows": 190177,
   "sources": [
    "term_relations_math.json (rebuilt locally, not committed)"
   ]
- },
- "seconds": 105.9
+ }
 }
