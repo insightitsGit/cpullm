@@ -58,7 +58,8 @@ ALLOWED_HOSTS: Mapping[ProviderKind, frozenset[str]] = {
     ProviderKind.ANTHROPIC: frozenset({"api.anthropic.com"}),
     ProviderKind.GEMINI: frozenset({"generativelanguage.googleapis.com"}),
 }
-ROLES = frozenset({"producer", "reviewer", "interpreter", "seed_investigator", "query_planner", "synthesizer"})
+ROLES = frozenset({"producer", "reviewer", "interpreter", "seed_investigator", "query_planner", "synthesizer",
+                   "math_reformulator"})
 
 
 class EgressDenied(PermissionError):

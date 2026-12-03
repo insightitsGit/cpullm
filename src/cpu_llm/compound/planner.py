@@ -25,7 +25,7 @@ TASK_TYPES: dict[str, tuple[str, ...]] = {
     "cross_domain": ("cross_domain",), "document": ("document",), "finance": ("finance",),
     "healthcare": ("healthcare",), "research": ("research",), "nammade": ("nammade",),
     "conversation": ("conversation",), "discovery_synthesis": ("discovery_synthesis",),
-    "discovery_repair": ("discovery_repair",),
+    "discovery_repair": ("discovery_repair",), "derive": ("derive",),
 }
 # Under strict evidence only literal lookups and exact arithmetic are possible.
 STRICT_TASK_TYPES = {"factual": "strict_lookup", "comparison": "strict_lookup", "arithmetic": "strict_lookup",

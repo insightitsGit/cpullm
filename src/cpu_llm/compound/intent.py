@@ -40,11 +40,36 @@ _FINANCE = re.compile(
 _COMPARE = re.compile(r"^\s*(?:please\s+)?(?:compare|contrast)\b|\bdiffer(?:ence)?s? between\b", re.I)
 _RESEARCH = re.compile(r"^\s*(?:please\s+)?(?:research|investigate|explore)\b(?!.*\busing kbs?\b)", re.I)
 # Explicit specialist commands inside one sentence group start their own task.
-_COMMAND_SPLIT = re.compile(r"(?<=[.?!;])\s+(?:(?:also|and|then)\s*,?\s+)?(?=(?:frontier|deepen|math|compute|"
+_COMMAND_SPLIT = re.compile(r"(?<=[.?!;])\s+(?:(?:also|and|then)\s*,?\s+)?(?=(?:frontier|deepen|math|derive|compute|"
                             r"crossdomain|constraint check|nammade|research|synthesi[sz]e|discovery synthesis)\s*:)", re.I)
 _SYNTHESIS = re.compile(r"^\s*(?:please\s+)?(?:synthesi[sz]e|discovery synthesis)\s*:\s*", re.I)
 _DISCOVER = re.compile(r"^\s*(?:please\s+)?(?:discover|find)\s+(?:new\s+|untested\s+|novel\s+)?"
                        r"(?:hypothes[ie]s|connections|mechanisms|explanations)\b", re.I)
+
+# Derive: an explicit command, a statement in the Derive grammar, or a proof request about mathematics.
+_DERIVE_COMMAND = re.compile(r"^\s*(?:please\s+)?derive\s*:\s*", re.I)
+_PROOF_REQUEST = re.compile(r"^\s*(?:please\s+)?(?:prove|disprove|show|verify)(?:\s+that)?\b", re.I)
+_MATH_WORDS = re.compile(r"\b(?:conjecture|theorem|lemma|integers?|prime numbers?|primes|divisible|divides|"
+                         r"irrational|natural numbers?|modulo|parity|factorial|polynomial|"
+                         r"(?:is|are) (?:even|odd)|(?:even|odd) (?:integers?|numbers?))\b|\*\*|\^", re.I)
+
+
+def derive_request(text: str) -> str | None:
+    """The problem text when the prompt asks Derive for a proof, or None."""
+    from cpu_llm.derive_assist import open_problem
+    from cpu_llm.derive_node import _parse_problem
+    command = _DERIVE_COMMAND.match(text)
+    if command:
+        return text[command.end():].strip() or None
+    if _PROOF_REQUEST.match(text):
+        parsed = _parse_problem(text)
+        if not parsed.get('error') and parsed.get('kind') != 'simplify':
+            return text
+        if _MATH_WORDS.search(text):
+            return text
+    if open_problem(text) and re.search(r"\b(?:prove|proof|solve|true|holds?|settle)\b", text, re.I):
+        return text
+    return None
 
 
 @dataclass(frozen=True)
@@ -81,6 +106,9 @@ def _classify_one(query: str) -> tuple[str, dict[str, Any]]:
     problem = math_seed(text)
     if problem is not None:
         return "math", dict(problem=problem[0])
+    statement = derive_request(text)
+    if statement is not None:
+        return "derive", dict(problem=statement)
     topic = frontier_seed(text) or natural_frontier_topic(text)
     if topic:
         return "frontier", dict(topic=topic)

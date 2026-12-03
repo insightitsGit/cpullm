@@ -83,6 +83,8 @@ def register_default_engines(services: CompoundServices) -> None:
         pass
     else:
         register_discovery_engines(services.registry)
+    from cpu_llm.compound.engines.derive import register_derive_engines
+    register_derive_engines(services.registry)
     try:
         from cpu_llm.compound.assistants import register_assistants
     except ImportError:  # pragma: no cover

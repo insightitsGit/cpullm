@@ -322,7 +322,6 @@ You can also send JSON in the message: `{"patient_message": ..., "records": {...
 
 - Comparative benchmarks against real LLMs.
 - OAuth/OIDC credentials.
-- A Derive adapter.
 - Clinician validation of the healthcare prototype.
 - Write adapters for approved actions.
 
@@ -512,7 +511,8 @@ The Derive node answers *why* a mathematical statement holds. It goes back to th
 when the problem as written gets stuck, looks at it through another representation. Every step cites the definition
 or relation it uses, and every step is checked.
 
-It is **not wired into `ask` yet**; that is the next milestone. Call it from Python:
+Call it from Python, or through the [Meta-Orchestrator](#the-meta-orchestrator): with `orchestration=...`,
+"Show …", "Prove …" about integers or primes, a named conjecture, or `derive: <statement>` is planned onto Derive.
 
 ```python
 from cpu_llm.derive_node import derive, format_derivation
@@ -525,11 +525,14 @@ print(format_derivation(receipt))
 
 - **Sources.** Definitions and identities come from OpenStax first editions (*Algebra and Trigonometry*,
   *Precalculus* and *Prealgebra*, CC BY 4.0): 155 entries in `src/cpu_llm/data/derive_kb_openstax_1e.json`, each
-  with its section and exact sentence. Two representations that the books do not state (Euler's formulas) are
-  labelled `curated` and are never cited as textbook quotations.
+  with its section and exact sentence. Statements the books do not state are labelled `curated` and are never cited
+  as textbook quotations: Euler's formulas, residues, the definitions of even and odd integers, the division
+  algorithm, mathematical induction, and the factoring a^n − b^n = (a − b)(a^(n−1) + … + b^(n−1)).
 - **Reframing:**
   - exponential form for trigonometry;
-  - residues mod n for divisibility (a case split covering every integer);
+  - residues mod m for divisibility and parity (a case split covering every integer; up to m = 30, and up to 64
+    combined cases over several variables, so "Show (2*a + 1) + (2*b + 1) is even" works);
+  - factoring for differences of powers ("Show 4**k - 1 is divisible by 3", with the assumption k ≥ 1 stated);
   - pairing, telescoping and the geometric formula for sums;
   - repeated addition and distributivity for the meaning of arithmetic. "Explain 3*2 = 6" gives 3 + 3, citing
     "Multiplication is a way to represent repeated addition."
@@ -549,7 +552,50 @@ print(format_derivation(receipt))
 
   24 of the derivations exist only through reframing.
 - **Open:** sums of squares; symbolic products in explanations (a(b + c), (a + b)(a − b)); powers as repeated
-  multiplication. [Design](docs/derive-node-design.md).
+  multiplication; induction proofs (the definition is in the knowledge base; the search does not build them yet).
+  [Design](docs/derive-node-design.md).
+
+#### LLM-assisted Derive (`symbolic.llm_derive`, experimental)
+
+When Derive cannot settle a problem (a conjecture, or a statement in words), an external model can propose lemmas,
+special cases, necessary conditions and formal restatements in the Derive grammar. **The model proposes; Derive
+decides.**
+
+- **Checked one by one.** Each proposal is run through `derive()`, and is labelled derived, false
+  (counterexample), not derived, or not in the grammar.
+- **The problem is never promoted.** A derived lemma is published only as itself. A known open problem (Collatz,
+  Goldbach, twin primes, Riemann, …) keeps the status `open_problem`. A derived restatement of a worded problem
+  gives `lemmas_derived`, not `derived`, because the translation is not checked.
+- **A second round on failure.** If proposals fail, a second round sends the failures with Derive's reasons so the
+  model can rewrite them. There are at most two rounds of at most eight proposals.
+- **Knowledge-base gaps.** `kb_coverage` lists the definitions the model said a proof needs that the knowledge base
+  lacks.
+- **Deny-by-default.** It needs `hybrid=...`, the operator's external-intelligence flag, tenant disclosure, and a
+  provider with the `math_reformulator` role. Only the problem and Derive's own findings are sent: no knowledge-base
+  text and no tenant documents.
+- **CPU fallback.** In strict mode, or without permission, no call is made and the CPU engine `symbolic.derive`
+  answers.
+
+```python
+reply = app.ask("Prove the Collatz conjecture", orchestration={"mode": "adaptive"},
+                hybrid={"mode": "cpu_judge", "providers": ["my-llm"]})
+reply["derive"]["status"]          # open_problem
+reply["derive"]["proposals"]       # each with status, label, assumptions, rules used
+reply["derive"]["kb_coverage"]     # e.g. {"missing": ["stopping time"], ...}
+```
+
+**Test** (Claude acting as the model, 16 proposals across two rounds; `tests/test_derive_assist.py`):
+
+| | Collatz | Goldbach |
+|---|---|---|
+| Problem | `open_problem` | `open_problem` |
+| Derived lemmas | 6 | 5 |
+| False proposals caught | 2 | 2 |
+| Not in the grammar | 1 | 0 |
+
+Derived lemmas include 3(2k+1)+1 is even, 4^k − 1 is divisible by 3, (6k+5)² − 1 is divisible by 24, and the sum of
+two odd integers is even. No false statement was labelled derived. Before the knowledge-base additions, 4^k − 1, the
+two-variable parity and the modulus-24 lemmas were not derived.
 
 ### Research, invention and comparison
 
@@ -890,7 +936,7 @@ predate this release (`test_cycle_composition` ×2 and `test_request_pipeline_be
 PostgreSQL 16 with pgvector 0.8. The installed wheel was checked in a clean environment.
 [1.16.0 build validation](docs/releases/1.16.0-build-validation.md) · [Testing results](docs/testing-results.md).
 
-The compound-intelligence work, which is not yet in a PyPI release, reports **1,674 passed, 63 skipped and the
+The compound-intelligence work, which is not yet in a PyPI release, reports **1,693 passed, 62 skipped and the
 same 3 pre-existing failures** (after the Frontier fixes, speed-ups and knowledge-base validation). That run used
 the AI Doctor Engine installed, PostgreSQL 16 with pgvector 0.8 and the cached encoder.
 [Implementation Status](docs/designs/hybrid-intelligence/CPU-LLM_Implementation_Status.md).

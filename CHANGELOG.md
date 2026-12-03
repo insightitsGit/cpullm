@@ -7,6 +7,26 @@ so the README can describe the current version only.
 
 Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md), from the quantum computing audit.
 
+- **Derive in the Meta-Orchestrator, with an optional LLM proposer.** A new `derive` intent covers "Show …", "Prove
+  …" about integers or primes, named conjectures, and `derive: <statement>`.
+  - `symbolic.derive` (CPU) and `symbolic.llm_derive` are registered capabilities.
+  - In `symbolic.llm_derive`, an external model with the new `math_reformulator` role proposes lemmas in the
+    Derive grammar, and `derive()` checks each one (`cpu_llm.derive_assist`). Only derived statements are claimed,
+    as themselves, and known open problems stay `open_problem`.
+  - There are at most two rounds; the second round receives the failures and Derive's reasons.
+  - Strict mode and deny-by-default disclosure make no call.
+  - Claim-ledger value-conflict heuristics now skip formal statements, which read "divisible by 3" and "divisible
+    by 4" as conflicting.
+- **Derive knowledge base and coverage.**
+  - Curated (labelled, never quoted) definitions: even integer, odd integer, the division algorithm, mathematical
+    induction, and the difference-of-powers factoring.
+  - Divisibility now tries three methods in order:
+    - a direct factor;
+    - the factoring rule for a^n − b^n (with the assumption n ≥ 1 stated), new family `factoring`;
+    - residues over all variables (up to 64 cases; modulus up to 30, was 12).
+  - "Show 7**n - 1 is divisible by 6" was `incomplete` and is now derived by factoring. The residue-only family
+    still leaves it incomplete.
+
 - **Two-anchor families folded.** With n causes and m remedies of X, Frontier produced n(n-1)/2 entries "A and B
   may jointly drive X" and n x m entries "the increase in X from A may be offset by B" (28, then 35, of 50 entries
   on the forgetting corpus). Each relation and hub now keeps its best two two-anchor entries; the others are listed
