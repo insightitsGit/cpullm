@@ -1042,14 +1042,19 @@ class Appliance:
             if not enabled and style is not None:
                 from cpu_llm.stylistic.contracts import validate_profile
                 validate_profile(style)
+            document_snapshot = []
             result = execute_document(self, raw_message, document_plan, caller=caller, as_of=as_of,
-                                      strict=enabled, style=style, cycle_options=cycle_search)
+                                      strict=enabled, style=style, cycle_options=cycle_search,
+                                      snapshot_sink=document_snapshot)
             from cpu_llm.response_policy import classify_response_request
             result['response_plan'] = classify_response_request(content if prefix is None else message)
             result['response_plan']['document'] = document_plan
             if not enabled and result.get('research_plan'):
+                # The diagnostic scan reads the document's own snapshot: one read, one point in time.
+                from cpu_llm.nammade.execute import reusable_snapshot
                 attach_research_scan(self, result, raw_message, document_plan.get('topic'),
-                                     caller=caller, as_of=as_of, kappa=stiffness)
+                                     caller=caller, as_of=as_of, kappa=stiffness,
+                                     snapshot=reusable_snapshot(document_snapshot, caller=_caller_for(self, caller)))
             if result.get('document'):
                 result['document']['retrieval'] = dict(strategy='bounded_authorized_time_valid_snapshot',
                     deep_search_requested=deep or document_plan.get('deep_requested',False), graph_expansion=False,

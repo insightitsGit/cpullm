@@ -434,7 +434,9 @@ def _render_email(document):
     return '\n\n'.join(_md(p) for p in [subject,greeting,*paragraphs,'Regards,'])
 
 
-def execute_document(app, message, plan, *, caller=None, as_of=None, strict=False, style=None, cycle_options=None):
+def execute_document(app, message, plan, *, caller=None, as_of=None, strict=False, style=None, cycle_options=None,
+                     snapshot_sink=None):
+    """``snapshot_sink`` (a list) receives the (rows, as_of) snapshot read here, so post-stages reuse it."""
     from cpu_llm.pipeline import _caller_for
     from cpu_llm.access import source_allowed
     import psycopg
@@ -472,6 +474,8 @@ def execute_document(app, message, plan, *, caller=None, as_of=None, strict=Fals
         raise RuntimeError('document source scope violation')
     scanned_chunks = len(rows)
     snapshot_rows=rows
+    if snapshot_sink is not None:
+        snapshot_sink.append((rows, when))
     if research is not None:
         from cpu_llm.research_plan import select_research_rows
         rows = select_research_rows(research, rows)

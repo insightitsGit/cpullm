@@ -45,6 +45,19 @@ def research_scan_seed(message: str) -> str | None:
     return match[1].strip().rstrip(".!?") if match else None
 
 
+def reusable_snapshot(sink, *, caller):
+    """The snapshot another stage already read, when it fits this scan's limits and scope; else None."""
+    from cpu_llm.access import source_allowed
+
+    if not sink:
+        return None
+    rows, when = sink[0]
+    if len(rows) > 10000 or sum(len(row['chunk_text']) for row in rows) > 8_000_000:
+        return None
+    allowed = None if caller is None else caller.allowed_sources
+    return [row for row in rows if source_allowed(row['document_id'], allowed)], when
+
+
 def attach_research_scan(app, response, message, query, *, caller, as_of, kappa, snapshot=None):
     """Attach a diagnostic receipt without changing the research outcome or proof."""
     if not query or response.get("answer_status") not in {

@@ -17,6 +17,12 @@ Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md),
   - Strict mode and deny-by-default disclosure make no call.
   - Claim-ledger value-conflict heuristics now skip formal statements, which read "divisible by 3" and "divisible
     by 4" as conflicting.
+- **Long-standing test failures fixed.**
+  - A document request with a research plan read the source snapshot twice: once for the document and once for
+    the attached Nammade diagnostic scan. With no `as_of` given, the two reads could see different data. The scan
+    now reuses the document's snapshot (filtered to the caller's scope, and within the scan's own size limits).
+  - The fresh request-pipeline corpus test expected contract `v2-fresh`; the generator has produced `v3-fresh`
+    since it was added. The test now expects `v3-fresh`.
 - **Derive knowledge base and coverage.**
   - Curated (labelled, never quoted) definitions: even integer, odd integer, the division algorithm, mathematical
     induction, and the difference-of-powers factoring.
