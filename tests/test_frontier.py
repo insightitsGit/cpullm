@@ -660,3 +660,8 @@ def test_full_text_live_run_errors_are_rejected():
     assert [i['hub'] for i in ordered[:4]] == ['x', 'x', 'x', 'y'] and deferred == 3 and len(ordered) == 7
     for fragment in ('would entail', 'catastrophic forgetting caused', 'Adapter-based tuning methods better'):
         assert weak_term_reason(fragment), fragment
+    for fragment in ('cause hallucinations', 'help enhance model decoding', 'vast majority',
+                     'model from an arbitrary finetuning dataset'):
+        assert weak_term_reason(fragment), fragment
+    for term in ('retrieval latency for long documents', 'cause of hallucination', 'reward model hallucinations'):
+        assert weak_term_reason(term) is None, term

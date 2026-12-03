@@ -7,6 +7,12 @@ so the README can describe the current version only.
 
 Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md), from the quantum computing audit.
 
+- **Ingest about 2x faster on a large knowledge base.** Chunks are encoded in length order (a batch is padded to
+  its longest text; the same 32-chunk batch took 3.7 s or 10.3 s depending on the mix), and the word adjacency
+  used to sign each chunk is built once per document instead of once per chunk. On the 5,684-chunk hallucination
+  corpus a 36k-character paper went from 22-29 s to 13-14 s. Stored rows, order and vectors are unchanged.
+- **More Frontier fragments rejected** (hallucination corpus): verb-led terms ("cause hallucinations"), bare
+  "majority", and terms whose head is only a generic noun ("model from an arbitrary finetuning dataset").
 - **Knowledge-base validation** (`cpu_llm.kb_validation`, `Appliance.validate_kb`, `ingest(validate=...)`). The engines
   depend on the stored text, so the knowledge base can now be graded: text-extraction damage, bibliography, table
   and duplicate noise, topic coverage, and how many usable relations each document gives the engines, with a

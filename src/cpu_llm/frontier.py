@@ -309,6 +309,8 @@ _WH_START = frozenset('what whose which who whom how why where when although tho
 _CLAUSE = frozenset('have has had been is are was were be'.split())
 
 
+_BASE_VERB = frozenset('cause reduce mitigate prevent improve help enhance enable drive lead increase decrease '
+                       'induce trigger produce boost lower alleviate address'.split())
 _MODAL = frozenset('can cannot could may might must should would will shall'.split())
 _PURPOSE = re.compile(r'\bto\s+(?:help|enable|allow|ensure|make|support|achieve|demonstrate|show|keep|'
                       r'(?:reduc|mitigat|prevent|alleviat|avoid|overcom|address|improv|lower|minimi|combat|tackl|'
@@ -332,6 +334,8 @@ def usable_term(term):
     if any(t[:1].isupper() and t[1:].islower() and t.endswith('s') and _CUE.fullmatch(t)
            for t in _tokens(term)[1:]):
         return False                                  # "Conditional Finetuning Reduces Forgetting": a title clause
+    if len(tokens) > 1 and tokens[0] in _BASE_VERB and tokens[1] not in {'of', 'in', 'for', 'to'}:
+        return False                                  # "cause hallucinations", "help enhance decoding": a verb phrase
     if _PURPOSE.search(' '.join(tokens)):
         return False                                  # "method to help classifiers": names a purpose, not a thing
     if re.search(r'[^\x00-\x7f\u2019]', term) and len(tokens) == 1:
@@ -1125,7 +1129,8 @@ def _specificity(graph, keys):
 _VAGUE = frozenset("""associated somewhat such way case thing part lot year month day week time factor value result
     number amount level kind type aspect set use order fact example instance respect term half rest end top method
     approach technique work paper study edition ingredient enhancement condition impact similar increase behavior
-    behaviour match combination discrepancy occurrence observation finding phenomenon situation""".split())
+    behaviour match combination discrepancy occurrence observation finding phenomenon situation majority
+    minority""".split())
 # "problem", "challenge" name something only with a content modifier ("combination problem"); with no modifier or
 # only an evaluative one ("serious problems", "a major challenge") they name nothing measurable.
 _PROBLEM_HEAD = frozenset('problem challenge difficulty concern issue question performance'.split())
@@ -1226,6 +1231,10 @@ def _malformed(term):
         return True
     if len(content) == 1 and content[0] in _BARE_GENERIC:
         return True
+    cut = next((i for i, t in enumerate(lowered) if t in _HEAD_CUT and i), len(lowered))
+    head_words = _content(tokens[:cut])
+    if head_words and all(w in _BARE_GENERIC for w in head_words):
+        return True                                   # "model from an arbitrary dataset": the head names nothing
     if content[-1] in _PROBLEM_HEAD and all(w in _EVALUATIVE | _BARE_ADJECTIVE for w in content[:-1]):
         return True
     return term_head(term_key(term)) in _VAGUE
