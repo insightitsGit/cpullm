@@ -613,6 +613,18 @@ A076227. Derive derived the full step chains for n = 4k + 1, 16k + 3 and 32k + 1
 27k + 10. One false parity step was caught at k = 1. This is the "almost all n" stopping-time argument, not the
 conjecture, which stays `open_problem`. [Run report](docs/research/derive-node/COLLATZ-RUN.md).
 
+**Semantic reframing** (`cpu_llm.term_relations`, `cpu_llm.semantic_reframe`, experimental). Ingest writes typed
+term relations (word, math, logic) into a per-tenant table, with the chunk each came from. Fixed rules deduce
+restatements (equivalence, contrapositive, substitution of equivalent terms), and every step replays to its
+sources. Abduction matches Math-node observations to "X predicts Y" relations and tests the prediction. Induction
+fits laws to computed series and judges them on held-out points. For Goldbach, deduction found the
+symmetric-prime-pair and binary-digit restatements, and the Math node and Derive checked them. Abduction turned
+growing counts into the Hardy-Littlewood hypothesis (3% from the data), which then let induction fit n/log²n
+within 1.7% on held-out points. Collatz frames and the random-walk drift (0.01%) were checked the same way. The
+problems stay open: every restatement is as hard as the original. Open problems receive these frames in the
+derive-assist task, built from the public base table only.
+[Run report](docs/research/derive-node/SEMANTIC-REFRAME-RUN.md).
+
 ### Research, invention and comparison
 
 "Research X", "Investigate X" and "Propose a testable hypothesis about X" run three methods in parallel on one
@@ -952,7 +964,7 @@ predate this release (`test_cycle_composition` ×2 and `test_request_pipeline_be
 PostgreSQL 16 with pgvector 0.8. The installed wheel was checked in a clean environment.
 [1.16.0 build validation](docs/releases/1.16.0-build-validation.md) · [Testing results](docs/testing-results.md).
 
-The compound-intelligence work, which is not yet in a PyPI release, reports **1,722 passed, 62 skipped, 3 xfailed and no
+The compound-intelligence work, which is not yet in a PyPI release, reports **1,731 passed, 62 skipped, 3 xfailed and no
 failures** (the three long-standing failures were fixed; see the CHANGELOG). That run used
 the AI Doctor Engine installed, PostgreSQL 16 with pgvector 0.8 and the cached encoder.
 [Implementation Status](docs/designs/hybrid-intelligence/CPU-LLM_Implementation_Status.md).

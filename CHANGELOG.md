@@ -28,6 +28,16 @@ Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md),
   - `collatz_descent` probe: the residue classes mod 2**k whose shared parity steps bring n below itself (counts
     match OEIS A076227). Collatz run: Derive derived the step chains for 4k + 1, 16k + 3 and 32k + 11; the
     conjecture stays open. Fixed: the integer screen read "is odd" as "is divisible by 2".
+- **Semantic reframing (`cpu_llm.term_relations`, `cpu_llm.semantic_reframe`).**
+  - Ingest writes typed term relations (word cooccurrence; math: equivalent, conjugate, implies, special case,
+    inverse, predicts, is-a, KB identities) into `term_relations.json` in the tenant cache, one row per source
+    chunk. `tools/build_term_relations.py` builds the base table from the Derive KB, a math relations primer and
+    WikiText-2.
+  - Deduction by twelve fixed rules (including contrapositive and substitution of equivalents) with replayable
+    proofs; frames of a problem (reformulations, necessary and sufficient conditions, refutation routes,
+    generalizations); NPMI association from the word layer; Math-node checks per frame and Derive bridge
+    identities; abduction from observations to tested hypotheses; induction with held-out error.
+  - Derive assist sends open problems' frames (public base table only) to the model.
 - **Bug fixes.** A Derive-only request no longer also calls the generic hybrid producer
   (`hybrid.status = "handled_by_node"`); "Explain 3*4 = 12" and other operator-only Explain requests route to
   Derive.

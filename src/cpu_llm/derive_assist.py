@@ -84,7 +84,24 @@ def request_task(problem: str, direct: dict, *, kb, round_number: int, failures:
                 grammar=list(GRAMMAR), strategies=list(STRATEGIES), roles=list(ROLES),
                 max_proposals=MAX_PROPOSALS, previous_failures=failures[:MAX_PROPOSALS],
                 observations=(observations or [])[-MAX_PROPOSALS:], probes=_probe_names(),
+                frames=_frames(problem),
                 known_concepts=sorted(kb_concepts(kb))[:400])
+
+
+_FRAMES: dict[str, list] = {}
+
+
+def _frames(problem: str) -> list[dict]:
+    """Reframings of a known open problem from the public base relation table (never a tenant's own table)."""
+    if not open_problem(problem):
+        return []
+    if problem not in _FRAMES:
+        from cpu_llm.semantic_reframe import reframe, summary
+        try:
+            _FRAMES[problem] = summary(reframe(problem, check=False))
+        except (OSError, ValueError):
+            _FRAMES[problem] = []
+    return _FRAMES[problem]
 
 
 def _probe_names() -> dict[str, str]:
@@ -102,7 +119,8 @@ SYSTEM = (
     "strategy). List the definitions a proof would need in missing_concepts when they are not in "
     "known_concepts. To test a conjecture before proposing a proof, send {\"probe\": {\"name\", \"from\", \"to\", "
     "\"modulus\", \"residues\", \"primes_only\", \"classes\"}, \"role\": \"computation\"} with a name from probes; "
-    "its result returns as an observation. A probe is evidence for its range only. "
+    "its result returns as an observation. A probe is evidence for its range only. frames lists restatements "
+    "of the problem deduced from stated term relations; a proposal may work in any of them. "
     "Return JSON {\"proposals\": [{\"statement\", \"role\", \"relation\", \"strategy_hint\"} or {\"probe\", ...}], "
     "\"missing_concepts\": [string], \"notes\": string}.")
 

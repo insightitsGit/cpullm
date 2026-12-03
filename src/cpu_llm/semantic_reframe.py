@@ -1,0 +1,615 @@
+"""Semantic reframing: restate a problem through term relations, then infer and check.
+
+Input is only the term-relation table written at ingest (``cpu_llm.term_relations``). Nothing here searches a
+corpus at question time.
+
+1. **Deduction.** Application-owned composition rules (``RULES``) close the stated math relations: equivalence,
+   conjugacy, implication, special cases, is-a, and the contrapositive (the only rule that writes ``logic``
+   rows). Every derived relation keeps a replayable proof: rule id, parent step ids, and the source chunks.
+2. **Frames.** From the closure, the problem's frames are its reformulations (equivalent), necessary conditions
+   (it implies them), sufficient conditions (they imply it), refutation routes (they imply it is false),
+   generalizations (it is a special case of them), and related maps (conjugate or is-a frames of terms that
+   share the problem's name).
+3. **Word layer.** How strongly people connect a frame's terms with the problem's terms, as normalized PMI over
+   the table's sentence cooccurrences; ``relations.relation_hands`` lists the terms one to three hands away.
+   A frame that is valid by stated relations but weakly connected in text is the less-trodden kind.
+4. **Checks.** Each frame with a known computable form is compared with the problem, integer by integer, on a
+   bounded range by the Math node. Agreement is evidence for the range, never a proof.
+5. **Abduction.** A Math-node observation is matched to the objects of ``predicts`` rows; the subject becomes a
+   hypothesis, and its quantitative prediction, where one is known, is tested.
+6. **Induction.** A computed series is fitted by a few law families on its first part and judged on the held-out
+   rest.
+
+No result is labelled proved. Statuses: ``stated`` (a source sentence says it), ``deduced`` (composed from stated
+relations by the rules), ``agrees_on_range`` / ``disagrees`` (computed), ``hypothesis`` (abductive),
+``generalization`` (inductive, held-out).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+import time
+from typing import Any
+
+SCHEMA = 'semantic-reframe-v1'
+MAX_DEPTH = 3
+MAX_STEPS = 5000
+
+RULES = {
+    'equivalent.symmetric.v1': 'equivalent(x,y) -> equivalent(y,x)',
+    'conjugate.symmetric.v1': 'conjugate(x,y) -> conjugate(y,x)',
+    'inverse.symmetric.v1': 'inverse_of(x,y) -> inverse_of(y,x)',
+    'equivalent.transitive.v1': 'equivalent(x,y) & equivalent(y,z) -> equivalent(x,z)',
+    'conjugate.transitive.v1': 'conjugate(x,y) & conjugate(y,z) -> conjugate(x,z)',
+    'implies.transitive.v1': 'implies(x,y) & implies(y,z) -> implies(x,z)',
+    'equivalent.implies.v1': 'equivalent(x,y) & implies(y,z) -> implies(x,z)',
+    'implies.equivalent.v1': 'implies(x,y) & equivalent(y,z) -> implies(x,z)',
+    'special_case.transitive.v1': 'special_case_of(x,y) & special_case_of(y,z) -> special_case_of(x,z)',
+    'equivalent.special_case.v1': 'equivalent(x,y) & special_case_of(y,z) -> special_case_of(x,z)',
+    'is_a.transitive.v1': 'is_a(x,y) & is_a(y,z) -> is_a(x,z)',
+    'logic.contrapositive.v1': 'implies(x,y) -> implies(not y, not x)',
+    'equivalent.substitution.v1': 'equivalent(x,y) & equivalent(u,v) & u occurs in y -> equivalent(x, y[u := v])',
+}
+_SYMMETRIC = {'equivalent': 'equivalent.symmetric.v1', 'conjugate': 'conjugate.symmetric.v1',
+              'inverse_of': 'inverse.symmetric.v1'}
+_COMPOSE = {('equivalent', 'equivalent'): ('equivalent', 'equivalent.transitive.v1'),
+            ('conjugate', 'conjugate'): ('conjugate', 'conjugate.transitive.v1'),
+            ('implies', 'implies'): ('implies', 'implies.transitive.v1'),
+            ('equivalent', 'implies'): ('implies', 'equivalent.implies.v1'),
+            ('implies', 'equivalent'): ('implies', 'implies.equivalent.v1'),
+            ('special_case_of', 'special_case_of'): ('special_case_of', 'special_case.transitive.v1'),
+            ('equivalent', 'special_case_of'): ('special_case_of', 'equivalent.special_case.v1'),
+            ('is_a', 'is_a'): ('is_a', 'is_a.transitive.v1')}
+PROBLEM_TERMS = {'collatz': 'collatz conjecture', 'goldbach': 'goldbach conjecture',
+                 'erdos_straus': 'erdős–straus conjecture'}
+
+
+def _digest(value) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True, default=str).encode()).hexdigest()[:16]
+
+
+def key(phrase: str) -> str:
+    """The matching key of a phrase: 'an unbounded trajectory exists' and 'unbounded trajectory' meet."""
+    out = re.sub(r'\s+exists$', '', phrase.strip().lower())
+    return re.sub(r'^(?:a|an|the|some)\s+', '', out)
+
+
+def negate(phrase: str) -> str:
+    text = phrase.strip()
+    if text.endswith(' is false'):
+        return text[:-len(' is false')]
+    if text.endswith(' exists'):
+        return 'no ' + re.sub(r'^(?:a|an|some)\s+', '', text[:-len(' exists')])
+    if text.startswith('no '):
+        return text[3:] + ' exists'
+    if text.startswith('not '):
+        return text[4:]
+    return text + ' is false'
+
+
+# ----------------------------------------------------------------------------------------------------------
+# 1. Deduction
+
+
+def deduce(table, *, max_depth: int = MAX_DEPTH, max_steps: int = MAX_STEPS) -> dict[str, Any]:
+    """The bounded closure of the table's math relations. Returns {steps, by_fact, capped}."""
+    steps: dict[str, dict] = {}
+    by_fact: dict[tuple, dict] = {}
+    capped = False
+
+    def add(subject, relation, obj, rule, parents, sources, depth, span=None):
+        nonlocal capped
+        fact = (key(subject), relation, key(obj))
+        if fact in by_fact or fact[0] == fact[2]:
+            return None
+        if len(steps) >= max_steps:
+            capped = True
+            return None
+        payload = dict(subject=subject, relation=relation, object=obj, rule=rule, parents=parents,
+                       sources=sorted(set(sources)), depth=depth)
+        step = dict(id=_digest(payload), **payload)
+        if span:
+            step['span'] = span
+        steps[step['id']] = step
+        by_fact[fact] = step
+        return step
+
+    for row in table.rows:
+        if row.kind == 'math' and row.relation not in ('equals',):
+            add(row.subject, row.relation, row.object, 'STATED', [], [row.source], 0, row.span)
+    for depth in range(1, max_depth + 1):
+        current = sorted(by_fact.values(), key=lambda s: (s['depth'], s['id']))
+        by_subject: dict[str, list[dict]] = {}
+        for step in current:
+            by_subject.setdefault(key(step['subject']), []).append(step)
+        new = []
+        for step in current:
+            if step['relation'] in _SYMMETRIC:
+                new.append((step['object'], step['relation'], step['subject'], _SYMMETRIC[step['relation']],
+                            [step['id']], step['sources']))
+            if step['relation'] == 'implies' and step['rule'] != 'logic.contrapositive.v1':
+                new.append((negate(step['object']), 'implies', negate(step['subject']), 'logic.contrapositive.v1',
+                            [step['id']], step['sources']))
+            if step['relation'] == 'equivalent':
+                for inner in current:
+                    u = key(inner['subject'])
+                    if (inner['relation'] == 'equivalent' and inner['rule'] == 'STATED' and len(u.split()) >= 2
+                            and u != key(step['object']) and re.search(rf'\b{re.escape(u)}\b', key(step['object']))):
+                        replaced = re.sub(rf'\b{re.escape(u)}\b', key(inner['object']), key(step['object']), count=1)
+                        new.append((step['subject'], 'equivalent', replaced, 'equivalent.substitution.v1',
+                                    [step['id'], inner['id']], step['sources'] + inner['sources']))
+            for right in by_subject.get(key(step['object']), []):
+                composed = _COMPOSE.get((step['relation'], right['relation']))
+                if composed:
+                    new.append((step['subject'], composed[0], right['object'], composed[1],
+                                [step['id'], right['id']], step['sources'] + right['sources']))
+        changed = False
+        for subject, relation, obj, rule, parents, sources in new:
+            if add(subject, relation, obj, rule, parents, sources, depth):
+                changed = True
+        if capped or not changed:
+            break
+    return dict(steps=steps, by_fact=by_fact, capped=capped)
+
+
+def proof(closure: dict, step_id: str) -> list[dict]:
+    """The steps a derived relation rests on, leaves first."""
+    out, seen = [], set()
+
+    def walk(sid):
+        if sid in seen:
+            return
+        seen.add(sid)
+        step = closure['steps'][sid]
+        for parent in step['parents']:
+            walk(parent)
+        out.append(dict(id=sid, statement=f"{step['relation']}({step['subject']}, {step['object']})",
+                        rule=step['rule'], sources=step['sources']))
+    walk(step_id)
+    return out
+
+
+def verify(closure: dict, step_id: str, table) -> bool:
+    """Replay a proof: every leaf is a stated row in ``table``, every inner step follows from its parents."""
+    stated = {(key(r.subject), r.relation, key(r.object), r.source) for r in table.rows if r.kind == 'math'}
+    for item in proof(closure, step_id):
+        step = closure['steps'][item['id']]
+        if step['rule'] == 'STATED':
+            if not any((key(step['subject']), step['relation'], key(step['object']), s) in stated
+                       for s in step['sources']):
+                return False
+            continue
+        parents = [closure['steps'][p] for p in step['parents']]
+        if step['rule'] == 'equivalent.substitution.v1':
+            outer, inner = parents if len(parents) == 2 else (None, None)
+            ok = (outer is not None and inner['relation'] == 'equivalent' and outer['relation'] == 'equivalent'
+                  and key(step['object']) == re.sub(rf"\b{re.escape(key(inner['subject']))}\b",
+                                                    key(inner['object']), key(outer['object']), count=1))
+        elif step['rule'] in _SYMMETRIC.values():
+            ok = len(parents) == 1 and key(parents[0]['subject']) == key(step['object'])
+        elif step['rule'] == 'logic.contrapositive.v1':
+            ok = (len(parents) == 1 and key(negate(parents[0]['object'])) == key(step['subject'])
+                  and key(negate(parents[0]['subject'])) == key(step['object']))
+        else:
+            ok = (len(parents) == 2 and key(parents[0]['object']) == key(parents[1]['subject'])
+                  and _COMPOSE.get((parents[0]['relation'], parents[1]['relation']), (None, None))[1] == step['rule'])
+        if not ok:
+            return False
+    return True
+
+
+# ----------------------------------------------------------------------------------------------------------
+# 2. Frames and 3. the word layer
+
+
+def problem_term(problem: str) -> str:
+    from cpu_llm.derive_assist import open_problem
+    name = open_problem(problem)
+    if name in PROBLEM_TERMS:
+        return PROBLEM_TERMS[name]
+    from cpu_llm.term_relations import phrase
+    return phrase(problem)
+
+
+def frames(closure: dict, term: str) -> list[dict]:
+    target = key(term)
+    name_word = target.split()[0]
+    out = []
+    for (subject, relation, obj), step in closure['by_fact'].items():
+        kind = None
+        if subject == target and relation == 'equivalent':
+            kind = 'reformulation'
+        elif subject == target and relation == 'implies':
+            kind = 'necessary_condition'
+        elif obj == target and relation == 'implies':
+            kind = 'sufficient_condition'
+        elif obj == key(negate(term)) and relation == 'implies':
+            kind = 'refutation_route'
+        elif subject == target and relation == 'special_case_of':
+            kind = 'generalization'
+        elif (name_word in subject.split() and subject != target and relation in ('conjugate', 'is_a',
+                                                                                   'special_case_of')):
+            kind = 'related_map'
+        if kind:
+            other = step['subject'] if obj == target or kind in ('sufficient_condition', 'refutation_route') \
+                else step['object']
+            out.append(dict(kind=kind, frame=other, relation=f"{step['relation']}({step['subject']}, "
+                            f"{step['object']})", step=step['id'], depth=step['depth'],
+                            status='stated' if step['rule'] == 'STATED' else 'deduced',
+                            sources=step['sources']))
+    return sorted(out, key=lambda f: (f['kind'], f['depth'], f['frame']))
+
+
+def association(table, left: str, right: str) -> float | None:
+    """Mean normalized PMI between the math terms of two phrases over the table's sentence cooccurrences."""
+    from cpu_llm.term_relations import terms_in
+    pairs, counts, total = _cooccurrence(table)
+    a_terms, b_terms = terms_in(left), terms_in(right)
+    scores = []
+    for a in a_terms:
+        for b in b_terms:
+            if a == b:
+                continue
+            joint = pairs.get(tuple(sorted((a, b))), 0)
+            if not counts.get(a) or not counts.get(b):
+                continue
+            if joint == 0:
+                scores.append(-1.0)
+                continue
+            p_ab, p_a, p_b = joint / total, counts[a] / total, counts[b] / total
+            scores.append(math.log(p_ab / (p_a * p_b)) / -math.log(p_ab) if p_ab < 1 else 1.0)
+    return round(sum(scores) / len(scores), 3) if scores else None
+
+
+_COOC: dict[int, tuple] = {}
+
+
+def _cooccurrence(table):
+    if id(table) not in _COOC:
+        _COOC.clear()
+        _COOC[id(table)] = table.cooccurrence()
+    return _COOC[id(table)]
+
+
+def word_hands(table, text: str) -> dict[int, list[str]]:
+    from cpu_llm.relations import relation_hands
+    from cpu_llm.term_relations import terms_in
+    from prismrag_patch.store.types import GraphEdge
+    edges = [GraphEdge(r.subject, r.object, 'cooccurs', 1.0) for r in table.rows if r.relation == 'cooccurs']
+    seeds = [t for t in terms_in(text) if t not in HUBS]
+    return relation_hands(edges, seeds, limit=12)
+
+
+HUBS = frozenset({'conjecture', 'number', 'integer', 'theorem', 'set', 'function', 'map'})
+
+
+# ----------------------------------------------------------------------------------------------------------
+# 4. Checks: a frame against the problem, integer by integer
+
+
+def _sieve(limit: int) -> bytearray:
+    flags = bytearray([1]) * (limit + 1)
+    flags[0:2] = b'\x00\x00'
+    for p in range(2, int(limit ** 0.5) + 1):
+        if flags[p]:
+            flags[p * p::p] = bytearray(len(flags[p * p::p]))
+    return flags
+
+
+def _goldbach_set(limit_n: int) -> set[int]:
+    """n in [2, limit_n] with 2n a sum of two primes."""
+    prime = _sieve(2 * limit_n)
+    primes = [p for p in range(2, 2 * limit_n + 1) if prime[p]]
+    out = set()
+    for n in range(2, limit_n + 1):
+        for p in primes:
+            if p > n:
+                break
+            if prime[2 * n - p]:
+                out.add(n)
+                break
+    return out
+
+
+def check_midpoint(limit_n: int = 20_000) -> dict:
+    prime = _sieve(2 * limit_n)
+    midpoint = {n for n in range(2, limit_n + 1) if any(prime[n - d] and prime[n + d] for d in range(0, n - 1))}
+    goldbach = _goldbach_set(limit_n)
+    diff = sorted(midpoint ^ goldbach)
+    return dict(range=[2, limit_n], agree=not diff, both=len(midpoint & goldbach), differ=diff[:10],
+                detail='n is the midpoint of two primes  vs  2n is a sum of two primes')
+
+
+def check_sumset(limit_n: int = 20_000) -> dict:
+    prime = _sieve(2 * limit_n)
+    primes = [p for p in range(2, 2 * limit_n + 1) if prime[p]]
+    sums = set()
+    for i, p in enumerate(primes):
+        for q in primes[i:]:
+            if p + q > 2 * limit_n:
+                break
+            sums.add(p + q)
+    sumset = {n for n in range(2, limit_n + 1) if 2 * n in sums}
+    goldbach = _goldbach_set(limit_n)
+    diff = sorted(sumset ^ goldbach)
+    return dict(range=[2, limit_n], agree=not diff, both=len(sumset & goldbach), differ=diff[:10],
+                detail='2n in the sumset P + P  vs  2n is a sum of two primes')
+
+
+def check_backward_tree(limit_n: int = 10_000, cap: int = 2_000_000) -> dict:
+    """n in the backward tree of 1 with every value <= cap  vs  the trajectory of n reaches 1 below cap."""
+    tree, frontier = {1}, [1]
+    while frontier:
+        nxt = []
+        for m in frontier:
+            for child in ([2 * m] + ([(m - 1) // 3] if m % 6 == 4 and m > 4 else [])):
+                if child <= cap and child not in tree:
+                    tree.add(child)
+                    nxt.append(child)
+        frontier = nxt
+    forward = set()
+    for n in range(1, limit_n + 1):
+        value, ok = n, True
+        while value != 1:
+            value = value // 2 if value % 2 == 0 else 3 * value + 1
+            if value > cap:
+                ok = False
+                break
+        if ok:
+            forward.add(n)
+    backward = {n for n in range(1, limit_n + 1) if n in tree}
+    diff = sorted(backward ^ forward)
+    return dict(range=[1, limit_n], cap=cap, agree=not diff, both=len(backward & forward), differ=diff[:10],
+                detail=f'n in the backward tree of 1 (values <= {cap})  vs  the trajectory of n reaches 1 '
+                       f'(values <= {cap}); {limit_n - len(forward)} n exceed the cap on the way')
+
+
+def check_weak_goldbach(limit_n: int = 20_000) -> dict:
+    """Necessary condition: where Goldbach holds up to 2N, every odd m in [7, 2N + 3] is a sum of three primes."""
+    prime = _sieve(2 * limit_n + 3)
+    goldbach = _goldbach_set(limit_n)
+    odd = [m for m in range(7, 2 * limit_n + 4, 2)]
+    implied = [m for m in odd if (m - 3) // 2 in goldbach]
+    return dict(range=[7, 2 * limit_n + 3], agree=len(implied) == len(odd), both=len(implied), differ=[],
+                detail='each odd m >= 7 is 3 + (m - 3), and m - 3 is a Goldbach sum on this range')
+
+
+def check_parity_binary(limit_n: int = 100_000) -> dict:
+    bad = [n for n in range(limit_n + 1) if (n % 2 == 0) != (n & 1 == 0) or (n % 2 == 0 and n // 2 != n >> 1)]
+    return dict(range=[0, limit_n], agree=not bad, both=limit_n + 1 - len(bad), differ=bad[:10],
+                detail='n even  vs  last binary digit 0; n/2  vs  n >> 1')
+
+
+def check_cycles(limit_n: int = 100_000) -> dict:
+    """Every trajectory from n <= limit reaches 1, so none of them enters a cycle other than 1 -> 4 -> 2 -> 1."""
+    from cpu_llm.math_probe import probe
+    result = probe(dict(name='collatz', to=limit_n), seconds=30)
+    return dict(range=[1, limit_n], agree=result['status'] == 'computed', both=result['holds'],
+                differ=[c['n'] for c in result['counterexamples']],
+                detail='no trajectory from this range enters a nontrivial cycle (each reaches 1)')
+
+
+def check_stopping_time(limit_n: int = 100_000) -> dict:
+    """Every n in [2, limit] has a finite stopping time: its trajectory drops below n."""
+    bad = []
+    for n in range(2, limit_n + 1):
+        value, steps = n, 0
+        while value >= n and steps < 10_000:
+            value = value // 2 if value % 2 == 0 else 3 * value + 1
+            steps += 1
+        if value >= n:
+            bad.append(n)
+    return dict(range=[2, limit_n], agree=not bad, both=limit_n - 1 - len(bad), differ=bad[:10],
+                detail='each n drops below itself')
+
+
+def check_goldbach(limit_n: int = 20_000) -> dict:
+    got = _goldbach_set(limit_n)
+    missing = [n for n in range(2, limit_n + 1) if n not in got]
+    return dict(range=[4, 2 * limit_n], agree=not missing, both=len(got), differ=missing[:10],
+                detail='every even 2n in range is a sum of two primes (the problem itself, computed)')
+
+
+# (pattern, check, what it tests, a Derive bridge identity)
+CHECKS = (
+    (re.compile(r'midpoint of two primes|symmetric prime pair'), check_midpoint,
+     'equivalence: midpoint of two primes vs Goldbach', 'Show (n - d) + (n + d) = 2*n'),
+    (re.compile(r'sumset of the primes'), check_sumset, 'equivalence: sumset P + P vs Goldbach', None),
+    (re.compile(r'backward tree of 1'), check_backward_tree, 'equivalence: backward tree vs forward trajectory',
+     'Show 3*((m - 1)/3) + 1 = m'),
+    (re.compile(r'weak goldbach'), check_weak_goldbach, 'implication: Goldbach to weak Goldbach',
+     'Show 3 + (m - 3) = m'),
+    (re.compile(r'last binary digit|binary right shift|divisible by 2'), check_parity_binary,
+     'equivalence: even vs divisible by 2 vs last binary digit 0', None),
+    (re.compile(r'sum of two primes|goldbach representation'), check_goldbach, 'the statement on the range', None),
+    (re.compile(r'nontrivial cycle|only cycle is the trivial cycle'), check_cycles, 'no other cycle on the range',
+     None),
+    (re.compile(r'finite stopping time|infinite stopping time'), check_stopping_time, 'stopping times on the range',
+     None),
+)
+NOT_FINITE = re.compile(r'diverge|unbounded|infinite|almost every|undecidable|dense orbits|every large')
+
+
+def check_frame(frame: str, *, derive=True, kind: str | None = None) -> dict:
+    """Every check whose pattern the frame matches, each labelled with what it tests.
+
+    A refutation route ("X exists", "Y is false") is checked as a search for a witness: the checks of the
+    positive statement agreeing on the range means no witness was found there.
+    """
+    parts = []
+    for pattern, run, what, bridge in CHECKS:
+        if not pattern.search(frame):
+            continue
+        started = time.monotonic()
+        result = dict(run(), tests=what)
+        result['seconds'] = round(time.monotonic() - started, 2)
+        if bridge and derive:
+            from cpu_llm.derive_node import derive as run_derive
+            result['bridge'] = dict(statement=bridge, status=run_derive(bridge, seconds=10)['status'])
+        parts.append(result)
+    if parts:
+        agree = all(p['agree'] for p in parts)
+        if kind == 'refutation_route':
+            return dict(status='no_witness_on_range' if agree else 'witness_found', parts=parts)
+        return dict(status='agrees_on_range' if agree else 'disagrees', parts=parts)
+    if NOT_FINITE.search(frame):
+        return dict(status='not_checkable_on_a_finite_range')
+    return dict(status='no_computable_form')
+
+
+# ----------------------------------------------------------------------------------------------------------
+# 5. Abduction and 6. induction
+
+
+def collatz_drift(limit_n: int = 200_000) -> dict:
+    """Mean of log(next odd value / n) over odd n: the observed drift per odd step."""
+    total, count = 0.0, 0
+    for n in range(3, limit_n, 2):
+        m = 3 * n + 1
+        while m % 2 == 0:
+            m //= 2
+        total += math.log(m / n)
+        count += 1
+    mean = total / count
+    return dict(observation='trajectories decrease on average' if mean < 0 else 'trajectories increase on average',
+                value=round(mean, 5), n=count, detail='mean log(next odd / n) over odd n')
+
+
+def _li2(x: float, steps: int = 4000) -> float:
+    """The integral of dt / log(t)**2 from 2 to x (Simpson's rule in log t)."""
+    a, b = math.log(2), math.log(x)
+    h = (b - a) / steps
+    f = lambda u: math.exp(u) / u ** 2
+    return h / 3 * (f(a) + f(b) + sum((4 if i % 2 else 2) * f(a + i * h) for i in range(1, steps)))
+
+
+def goldbach_counts(limit_n: int = 100_000, windows: int = 40) -> dict:
+    """r(2n) = #{p <= q primes, p + q = 2n} at points up to limit, with the Hardy-Littlewood value
+    2 C2 * prod_{p | n, p > 2} (p - 1)/(p - 2) * integral_2^{2n} dt / log(t)**2 (counting p <= q halves 2 C2)."""
+    prime = _sieve(2 * limit_n)
+    primes = [p for p in range(3, 2 * limit_n + 1) if prime[p]]
+    c2 = 0.6601618158468696                     # twin prime constant
+    points = sorted({int(limit_n * (i + 1) / windows) for i in range(windows)})
+    rows = []
+    for n in points:
+        count = sum(1 for p in primes if p <= n and prime[2 * n - p])
+        factor, m = 1.0, n
+        for p in range(3, int(m ** 0.5) + 2, 2):
+            if m % p == 0:
+                factor *= (p - 1) / (p - 2)
+                while m % p == 0:
+                    m //= p
+        if m > 2 and m % 2:
+            factor *= (m - 1) / (m - 2)
+        hl = c2 * factor * _li2(2 * n)
+        rows.append(dict(n=n, count=count, singular_factor=round(factor, 6), hardy_littlewood=round(hl, 1),
+                         ratio=round(count / hl, 3)))
+    return dict(observation='number of goldbach representations grows', rows=rows)
+
+
+PREDICTIONS = {
+    'random walk with negative drift': ('collatz_drift', math.log(3 / 4),
+                                        'v halvings with P(v = j) = 2^-j give E[log(3n/2^v / n)] = log(3/4)'),
+    'hardy-littlewood estimate': ('goldbach_ratio', 1.0,
+                                  'count / (C2 * singular factor * integral of dt/log^2 t) tends to 1'),
+}
+
+
+def _tokens(text: str) -> set[str]:
+    return {w for w in re.findall(r'[a-z0-9\-]+', text.lower()) if len(w) > 2}
+
+
+def abduce(closure: dict, observation: str, measured: dict) -> list[dict]:
+    out = []
+    seen = _tokens(observation)
+    for (subject, relation, obj), step in closure['by_fact'].items():
+        if relation != 'predicts':
+            continue
+        overlap = len(seen & _tokens(obj)) / max(1, len(seen | _tokens(obj)))
+        if overlap < 0.3:
+            continue
+        item = dict(hypothesis=step['subject'], explains=step['object'], observation=observation,
+                    match=round(overlap, 2), status='hypothesis', sources=step['sources'])
+        prediction = PREDICTIONS.get(key(step['subject']))
+        if prediction:
+            name, value, why = prediction
+            got = measured.get(name)
+            if got is not None:
+                item['test'] = dict(predicted=round(value, 5), observed=got, why=why,
+                                    relative_error=round(abs(got - value) / abs(value), 4))
+        out.append(item)
+    return out
+
+
+LAWS = {
+    'geometric': (lambda x: x, lambda y: math.log(y)),              # log y = a + b x
+    'power': (lambda x: math.log(x), lambda y: math.log(y)),        # log y = a + b log x
+    'n_over_log2': (lambda x: x / math.log(x) ** 2, lambda y: y),   # y = a + b x / log^2 x
+}
+
+
+def _fit(xs, ys):
+    n = len(xs)
+    mx, my = sum(xs) / n, sum(ys) / n
+    sxx = sum((x - mx) ** 2 for x in xs)
+    b = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx if sxx else 0.0
+    return my - b * mx, b
+
+
+def induce(xs: list[float], ys: list[float], *, holdout: float = 0.3, laws=tuple(LAWS)) -> list[dict]:
+    """Fit each law on the first points and report its relative error on the held-out rest."""
+    cut = max(2, int(len(xs) * (1 - holdout)))
+    out = []
+    for name in laws:
+        fx, fy = LAWS[name]
+        try:
+            a, b = _fit([fx(x) for x in xs[:cut]], [fy(y) for y in ys[:cut]])
+        except (ValueError, ZeroDivisionError):
+            continue
+
+        def predict(x, a=a, b=b, name=name, fx=fx):
+            v = a + b * fx(x)
+            return math.exp(v) if name in ('geometric', 'power') else v
+        errors = [abs(predict(x) - y) / abs(y) for x, y in zip(xs[cut:], ys[cut:]) if y]
+        out.append(dict(law=name, a=round(a, 6), b=round(b, 6), fitted_on=cut, held_out=len(xs) - cut,
+                        held_out_error=round(max(errors), 4) if errors else None, status='generalization'))
+    return sorted(out, key=lambda r: (r['held_out_error'] is None, r['held_out_error'] or 0))
+
+
+# ----------------------------------------------------------------------------------------------------------
+
+
+def reframe(problem: str, *, table=None, check=True, observations: dict | None = None) -> dict[str, Any]:
+    """The reframing receipt for ``problem``."""
+    from cpu_llm.term_relations import base_table
+    started = time.monotonic()
+    table = table if table is not None else base_table()
+    closure = deduce(table)
+    term = problem_term(problem)
+    found = frames(closure, term)
+    for item in found:
+        item['association'] = association(table, term + ' ' + problem, item['frame'])
+        item['proof'] = proof(closure, item['step'])
+        item['replayed'] = verify(closure, item['step'], table)
+        if check:
+            item['check'] = check_frame(item['frame'], kind=item['kind'])
+    receipt = dict(schema=SCHEMA, problem=problem, term=term, rules=RULES, frames=found,
+                   word_hands=word_hands(table, term + ' ' + problem),
+                   closure=dict(steps=len(closure['steps']), capped=closure['capped'],
+                                stated=sum(s['rule'] == 'STATED' for s in closure['steps'].values())),
+                   abduction=[], induction={})
+    for observation, measured in (observations or {}).items():
+        receipt['abduction'] += abduce(closure, observation, measured)
+    receipt['seconds'] = round(time.monotonic() - started, 2)
+    return receipt
+
+
+def summary(receipt: dict, limit: int = 8) -> list[dict]:
+    """The frames worth sending to a model: deduced or checked first, least associated first."""
+    ranked = sorted(receipt['frames'], key=lambda f: (
+        (f.get('check') or {}).get('status') != 'agrees_on_range', f['status'] != 'deduced',
+        f['association'] if f['association'] is not None else 0.0))
+    return [dict(kind=f['kind'], frame=f['frame'], status=f['status'],
+                 check=(f.get('check') or {}).get('status')) for f in ranked[:limit]]

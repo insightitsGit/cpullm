@@ -1,0 +1,109 @@
+"""Term relations written at ingest, and semantic reframing by deduction, abduction and induction."""
+import math
+from types import SimpleNamespace
+
+from cpu_llm.term_relations import (RelationTable, base_table, extract_relations, load_table, merge_chunks,
+                                    phrase)
+from cpu_llm.semantic_reframe import (abduce, check_frame, collatz_drift, deduce, frames, induce, negate, proof,
+                                      reframe, verify)
+
+
+def test_relations_are_extracted_with_their_chunk():
+    rows = extract_relations('doc:1', 'An even number is equivalent to a number divisible by 2. '
+                                      'If a nontrivial cycle exists, then the Collatz conjecture is false. '
+                                      'The Collatz map is conjugate to the binary shift map (Lagarias, 1985). '
+                                      'The castle is a building with three towers.')
+    math_rows = {(r.subject, r.relation, r.object) for r in rows if r.kind == 'math'}
+    assert ('even number', 'equivalent', 'number divisible by 2') in math_rows
+    assert ('nontrivial cycle exists', 'implies', 'collatz conjecture is false') in math_rows
+    assert ('collatz map', 'conjugate', 'binary shift map') in math_rows          # citation stripped
+    assert not any('castle' in s for s, _, _ in math_rows)                         # not mathematical
+    assert all(r.source == 'doc:1' and r.span for r in rows)
+    assert any(r.kind == 'word' and r.relation == 'cooccurs' for r in rows)
+    assert phrase('The statement that every prime is odd.') == 'every prime is odd'
+
+
+def test_the_ingest_hook_appends_once_per_chunk(tmp_path):
+    from cpu_llm.pipeline import _term_relations
+    appliance = SimpleNamespace(term_relations_path=tmp_path / 'term_relations.json')
+    chunks = [('a', 'Halving is the inverse of doubling.'), ('b', 'Halving is the inverse of doubling.')]
+    assert _term_relations(appliance, chunks) == 4      # inverse_of and cooccurs, once per source chunk
+    assert _term_relations(appliance, chunks) == 0                  # idempotent
+    table = load_table(appliance.term_relations_path)
+    assert {r.source for r in table.rows} == {'a', 'b'}
+    assert merge_chunks(tmp_path / 'other.json', []) == 0 and (tmp_path / 'other.json').exists()
+
+
+def test_the_base_table_holds_kb_identities_and_the_primer():
+    table = base_table()
+    assert any(r.relation == 'equals' and r.status == 'checked' and r.source.startswith('derive-kb:')
+               for r in table.rows)
+    assert any(r.source.startswith('primer:') and r.relation == 'equivalent' for r in table.rows)
+    assert any(r.source.startswith('wikitext:') for r in table.rows)
+
+
+def test_every_deduced_relation_replays_and_a_tampered_one_does_not():
+    table = base_table()
+    closure = deduce(table)
+    assert closure['steps'] and all(verify(closure, sid, table) for sid in closure['steps'])
+    derived = next(s for s in closure['steps'].values() if s['rule'] == 'equivalent.substitution.v1')
+    tampered = dict(closure, steps=dict(closure['steps']))
+    tampered['steps'][derived['id']] = dict(derived, object='every integer is prime')
+    assert not verify(tampered, derived['id'], table)
+    assert verify(closure, derived['id'], table)
+    assert negate('nontrivial cycle exists') == 'no nontrivial cycle'
+    assert negate('collatz conjecture is false') == 'collatz conjecture'
+
+
+def test_goldbach_frames_are_deduced_and_checked():
+    receipt = reframe('Prove the Goldbach conjecture')
+    by_frame = {f['frame']: f for f in receipt['frames']}
+    symmetric = by_frame['every integer greater than 1 is the symmetric prime pair around n']
+    assert symmetric['status'] == 'deduced' and symmetric['kind'] == 'reformulation'
+    assert [p['rule'] for p in symmetric['proof']][-1] == 'equivalent.substitution.v1'
+    assert symmetric['check']['status'] == 'agrees_on_range'
+    assert symmetric['check']['parts'][0]['bridge'] == dict(statement='Show (n - d) + (n + d) = 2*n',
+                                                           status='derived')
+    route = by_frame['weak goldbach conjecture is false']
+    assert route['kind'] == 'refutation_route' and route['check']['status'] == 'no_witness_on_range'
+    assert all(f['replayed'] for f in receipt['frames'])
+
+
+def test_collatz_frames_and_the_finite_range_limit():
+    receipt = reframe('Prove the Collatz conjecture')
+    by_frame = {f['frame']: f for f in receipt['frames']}
+    assert by_frame['every positive integer lies in the backward tree of 1']['check']['status'] == 'agrees_on_range'
+    assert by_frame['no unbounded trajectory']['check']['status'] == 'not_checkable_on_a_finite_range'
+    assert by_frame['no nontrivial cycle']['status'] == 'deduced'           # contrapositive of a stated route
+    assert by_frame['binary shift map']['kind'] == 'related_map'
+    assert receipt['word_hands'][1]
+
+
+def test_abduction_tests_the_hypothesis_it_proposes():
+    closure = deduce(base_table())
+    drift = collatz_drift(20_000)
+    [item] = abduce(closure, drift['observation'], dict(collatz_drift=drift['value']))
+    assert item['hypothesis'] == 'random walk with negative drift' and item['status'] == 'hypothesis'
+    assert item['test']['relative_error'] < 0.01
+    assert abduce(closure, 'the moon is made of cheese', {}) == []
+
+
+def test_induction_prefers_the_law_that_predicts_held_out_points():
+    xs = [1000 * i for i in range(2, 30)]
+    ys = [3.0 * x / math.log(x) ** 2 for x in xs]
+    fits = induce(xs, ys, laws=('power', 'n_over_log2'))
+    assert fits[0]['law'] == 'n_over_log2' and fits[0]['held_out_error'] < 1e-6
+    assert all(f['status'] == 'generalization' for f in fits)
+
+
+def test_the_model_sees_frames_only_for_open_problems_and_only_from_the_public_table():
+    from cpu_llm.derive_assist import request_task
+    from cpu_llm.derive_kb import load_kb
+    kb = load_kb()
+    task = request_task('Prove the Goldbach conjecture', dict(status='needs_clarification'), kb=kb,
+                        round_number=1, failures=[])
+    assert task['frames'] and all(set(f) == {'kind', 'frame', 'status', 'check'} for f in task['frames'])
+    assert request_task('Show 3*k + 3 is divisible by 3', dict(status='incomplete'), kb=kb, round_number=1,
+                        failures=[])['frames'] == []
+    assert check_frame('the moon')['status'] == 'no_computable_form'
+    assert RelationTable().cooccurrence()[2] == 1

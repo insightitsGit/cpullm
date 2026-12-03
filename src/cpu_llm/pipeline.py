@@ -271,6 +271,7 @@ class Appliance:
         self.word_tags_path = cache / "word_tags.json"
         self.word_tags = load_word_index(self.word_tags_path)
         self.relations_path = cache / "word_relations.json"
+        self.term_relations_path = cache / "term_relations.json"
         from cpu_llm.knowledge_graph import KnowledgeGraph
         self.knowledge_graph = KnowledgeGraph(
             cache / "knowledge_graph.db",
@@ -390,6 +391,7 @@ class Appliance:
         bound = propositions or {}
         stored: list[tuple[str, np.ndarray]] = []
         edges = _passage_edges(self, chunks)
+        _term_relations(self, chunks)
         if getattr(self, "knowledge_graph", None) is not None:
             self.knowledge_graph.replace(chunks)
         indexer = _taxonomy_indexer(self)
@@ -439,6 +441,7 @@ class Appliance:
         ops: list[DeltaOp] = []
         indexer = _taxonomy_indexer(self)
         edges = _passage_edges(self, chunks)
+        _term_relations(self, chunks)
         signed_rows: list[np.ndarray] = []
         for (document_id, chunk_text), vector in zip(chunks, vectors):
             tensor = np.asarray(vector, dtype=np.float32).reshape(-1)
@@ -2932,6 +2935,16 @@ def _passage_edges(appliance: Appliance, chunks: list[tuple[str, str]]):
     from cpu_llm.relations import merge_passage_edges
 
     return merge_passage_edges(appliance.relations_path, chunks, appliance.word_tags)
+
+
+def _term_relations(appliance: Appliance, chunks: list[tuple[str, str]]) -> int:
+    """Typed term relations of ``chunks``, appended to the tenant's relation table with each chunk id."""
+    path = getattr(appliance, "term_relations_path", None)
+    if path is None:
+        return 0
+    from cpu_llm.term_relations import merge_chunks
+
+    return merge_chunks(path, chunks)
 
 
 def _signed_row(db, document_id: str, text: str, tensor: np.ndarray, edges):
