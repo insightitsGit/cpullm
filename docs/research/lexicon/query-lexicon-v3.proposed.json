@@ -1,0 +1,193 @@
+{
+  "version": "query-lexicon-v3",
+  "notes": [
+    "Backward compatible with v2: terms, phrases, retrieval_hints and expressions keep their keys.",
+    "applies_to says where an entry is used: 'query' (prompt interpretation) and/or 'ingest' (masking source text before relation extraction). Masking never rewrites stored evidence: the span is protected for parsing and the original text and offsets are kept.",
+    "Every entry carries examples: 'match' must match and 'no_match' must not. tools/validate_lexicon.py runs them."
+  ],
+  "slots": {
+    "OBJ": "(?:\\s+(?:the|a|an|my|your|our|their|his|her|its|this|that|these|those|it|them|him|me|us)(?:\\s+[\\w-]+){0,2})?"
+  },
+
+  "terms": [
+    {"word": "reside", "relation": "synonym", "target": "live", "sense": "geographic residence", "applies_to": ["query"]},
+    {"word": "dwell", "relation": "synonym", "target": "live", "sense": "geographic residence", "applies_to": ["query"]},
+    {"word": "inhabit", "relation": "synonym", "target": "live in", "sense": "geographic residence", "applies_to": ["query"]},
+    {"word": "hue", "relation": "synonym", "target": "color", "sense": "visual color", "applies_to": ["query"]},
+    {"word": "colour", "relation": "spelling_variant", "target": "color", "sense": "visual color", "applies_to": ["query", "ingest"]},
+    {"word": "habitat", "relation": "related", "target": "geographic range", "sense": "organism location", "applies_to": ["query"]},
+    {"word": "allowed", "relation": "antonym", "target": "forbidden", "sense": "permission", "applies_to": ["query", "ingest"]},
+    {"word": "permitted", "relation": "synonym", "target": "allowed", "sense": "permission", "applies_to": ["query", "ingest"]},
+    {"word": "prohibited", "relation": "synonym", "target": "forbidden", "sense": "permission", "applies_to": ["query", "ingest"]},
+    {"word": "safe", "relation": "antonym", "target": "unsafe", "sense": "safety", "applies_to": ["query", "ingest"]},
+    {"word": "refund", "relation": "related", "target": "repayment", "sense": "money returned", "applies_to": ["query"]},
+    {"word": "deregister", "relation": "synonym", "target": "cancel registration", "sense": "leave a register", "applies_to": ["query", "ingest"]},
+    {"word": "bank", "relation": "ambiguous", "target": "financial institution or river edge", "sense": "requires context", "applies_to": ["query"],
+     "senses": [
+       {"sense": "financial institution", "cues": ["account", "loan", "deposit", "interest", "branch", "transfer", "card"]},
+       {"sense": "river edge", "cues": ["river", "erosion", "flood", "shore", "stream", "fishing"]}]},
+    {"word": "rule", "relation": "ambiguous", "target": "regulation or update rule", "sense": "requires context", "applies_to": ["ingest"],
+     "senses": [
+       {"sense": "update rule of an automaton or map", "cues": ["cell", "automaton", "automata", "iteration", "map", "state"]},
+       {"sense": "regulation", "cues": ["law", "regulation", "comply", "authority", "policy"]}]},
+    {"word": "estimate", "relation": "ambiguous", "target": "bound or numerical approximation", "sense": "requires context", "applies_to": ["ingest"],
+     "senses": [
+       {"sense": "analytic bound", "cues": ["bound", "error term", "zero-free", "explicit", "inequality", "asymptotic"]},
+       {"sense": "numerical approximation", "cues": ["sample", "mean", "bias", "simulation", "measurement"]}]}
+  ],
+
+  "phrases": [
+    {"id": "opt-out-of", "pattern": "opt(?:s|ed|ing)?[\\s-]+out(?:\\s+of)?\\b", "sense": "withdraw from a scheme or activity",
+     "applies_to": ["query", "ingest"], "polarity": "exit", "antonym": "opt-in-to",
+     "examples": {"match": ["I want to opt out of the scheme", "she opted out", "the opt-out of VAT"], "no_match": ["opt into the scheme", "an optional output"]}},
+    {"id": "opt-in-to", "pattern": "opt(?:s|ed|ing)?[\\s-]+in(?:to|\\s+to)?\\b", "sense": "join a scheme or activity",
+     "applies_to": ["query", "ingest"], "polarity": "entry", "antonym": "opt-out-of",
+     "examples": {"match": ["opt in to marketing", "they opted into the plan", "an opt-in form"], "no_match": ["opt out of marketing"]}},
+    {"id": "sign-up-for", "pattern": "sign(?:s|ed|ing)?{OBJ}[\\s-]+up(?:\\s+(?:for|to))?\\b", "sense": "enroll",
+     "applies_to": ["query", "ingest"], "polarity": "entry", "antonym": "opt-out-of", "separable": true,
+     "examples": {"match": ["sign up for VAT", "she signed me up", "a sign-up form"], "no_match": ["sign the form", "upside"]}},
+    {"id": "step-down-from", "pattern": "step(?:s|ped|ping)?\\s+down(?:\\s+(?:from|as))?\\b", "sense": "resign from a role",
+     "applies_to": ["query", "ingest"], "polarity": "exit",
+     "examples": {"match": ["he stepped down as chair", "step down from the board"], "no_match": ["step downstairs", "a step-by-step guide"]}},
+    {"id": "hand-over", "pattern": "hand(?:s|ed|ing)?{OBJ}\\s+over\\b|\\bhandover\\b", "sense": "transfer possession or responsibility",
+     "applies_to": ["query", "ingest"], "separable": true,
+     "examples": {"match": ["hand over the keys", "she handed the keys over", "the handover"], "no_match": ["handle overflow"]}},
+    {"id": "take-over", "pattern": "(?:take|takes|took|taken|taking){OBJ}\\s+over\\b|\\btakeovers?\\b", "sense": "assume control or responsibility",
+     "applies_to": ["query", "ingest"], "separable": true,
+     "examples": {"match": ["take over the company", "a hostile takeover", "they took it over"], "no_match": ["take overtime", "take a look"]}},
+    {"id": "claim-back", "pattern": "claim(?:s|ed|ing)?{OBJ}\\s+back\\b", "sense": "seek a refund or recovery",
+     "applies_to": ["query", "ingest"], "separable": true,
+     "examples": {"match": ["claim back VAT", "claim the VAT back", "claimed it back"], "no_match": ["claim background"]}},
+    {"id": "bring-about", "pattern": "(?:bring|brings|brought|bringing)\\s+about\\b", "sense": "cause an outcome",
+     "applies_to": ["query", "ingest"], "relation": "causes",
+     "examples": {"match": ["what brought about the change"], "no_match": ["bring a book about cats"]}},
+    {"id": "carry-out", "pattern": "(?:carry|carries|carried|carrying){OBJ}\\s+out\\b", "sense": "perform an activity",
+     "applies_to": ["query", "ingest"], "separable": true,
+     "examples": {"match": ["carry out the test", "carried the test out"], "no_match": ["carry outdoors"]}},
+    {"id": "pay-back", "pattern": "(?:pay|pays|paid|paying){OBJ}\\s+back\\b|\\bpayback\\b", "sense": "repay",
+     "applies_to": ["query", "ingest"], "separable": true,
+     "examples": {"match": ["pay back the loan", "paid it back", "payback period"], "no_match": ["paid backup"]}},
+    {"id": "set-up", "pattern": "(?:set|sets|setting){OBJ}\\s+up\\b|\\bset-?ups?\\b", "sense": "establish or configure",
+     "applies_to": ["query", "ingest"], "separable": true,
+     "examples": {"match": ["set up an account", "set the account up", "the setup"], "no_match": ["set upper bounds", "a settlement"]}},
+    {"id": "look-up", "pattern": "look(?:s|ed|ing)?{OBJ}\\s+up\\b(?!\\s+to\\b)|\\blook-?ups?\\b", "sense": "seek information",
+     "applies_to": ["query"], "separable": true,
+     "examples": {"match": ["look up the rate", "looked the rate up", "a lookup table"], "no_match": ["look up to her", "looking upward"]}},
+    {"id": "rule-out", "pattern": "rul(?:e|es|ed|ing){OBJ}\\s+out\\b", "sense": "exclude a possibility",
+     "applies_to": ["query", "ingest"], "relation": "undermines", "separable": true,
+     "examples": {"match": ["this rules out a counterexample", "ruled it out"], "no_match": ["the rule outlined"]}},
+    {"id": "give-rise-to", "pattern": "(?:give|gives|gave|given|giving)\\s+rise\\s+to\\b", "sense": "cause or produce",
+     "applies_to": ["query", "ingest"], "relation": "causes",
+     "examples": {"match": ["zeros give rise to oscillations"], "no_match": ["give a rise"]}},
+    {"id": "account-for", "pattern": "\\baccount(?:s|ed|ing)\\s+for\\b|\\b(?:to|may|can|could|might|would|will|must|should|does|do|did)\\s+account\\s+for\\b", "sense": "explain",
+     "applies_to": ["query", "ingest"], "relation": "explains",
+     "examples": {"match": ["this accounts for the bias", "it may account for the drift"], "no_match": ["a bank account for savings"]}}
+  ],
+
+  "relation_phrases": {
+    "note": "Relation verbs for ingest-time extraction. direction 'forward' means subject -> object; 'reverse' means the object is the premise (\"A is implied by B\" is B -> A). strength 'sufficient' / 'necessary' / 'equivalent' / 'hedged' keeps what the source actually claims.",
+    "entries": [
+      {"id": "implies", "pattern": "\\bimpl(?:y|ies|ied|ying)\\b(?!\\s+by)", "relation": "supports", "direction": "forward", "strength": "sufficient",
+       "examples": {"match": ["RH implies the Lindelof hypothesis"], "no_match": ["RH is implied by GRH"]}},
+      {"id": "would-imply", "pattern": "\\bwould\\s+imply\\b", "relation": "supports", "direction": "forward", "strength": "hedged",
+       "examples": {"match": ["a trace formula would imply RH"], "no_match": ["implies RH"]}},
+      {"id": "is-implied-by", "pattern": "\\b(?:is|are|was|were)\\s+implied\\s+by\\b", "relation": "supports", "direction": "reverse", "strength": "sufficient",
+       "examples": {"match": ["RH is implied by GRH"], "no_match": ["RH implies"]}},
+      {"id": "follows-from", "pattern": "\\bfollow(?:s|ed)?\\s+from\\b", "relation": "supports", "direction": "reverse", "strength": "sufficient",
+       "examples": {"match": ["weak Goldbach follows from GRH"], "no_match": ["as follows: from"]}},
+      {"id": "is-equivalent-to", "pattern": "\\b(?:is|are)\\s+equivalent\\s+to\\b|\\bif\\s+and\\s+only\\s+if\\b|\\biff\\b", "relation": "equivalent", "direction": "both", "strength": "equivalent",
+       "examples": {"match": ["RH is equivalent to Robin's inequality", "x holds if and only if y"], "no_match": ["an equivalent of"]}},
+      {"id": "relies-on", "pattern": "\\bre(?:ly|lies|lied|lying)\\s+(?:heavily\\s+)?on\\b|\\bdepends?\\s+(?:only\\s+)?on\\b|\\bis\\s+determined\\s+by\\b", "relation": "constrains", "direction": "reverse", "strength": "necessary",
+       "examples": {"match": ["our estimates rely heavily on zero-free regions", "the error is determined by a zero-free region"], "no_match": ["reliable"]}},
+      {"id": "is-a-consequence-of", "pattern": "\\b(?:is|are)\\s+(?:a\\s+)?consequences?\\s+of\\b", "relation": "supports", "direction": "reverse", "strength": "sufficient",
+       "examples": {"match": ["Lindelof is a consequence of RH"], "no_match": ["the consequences"]}},
+      {"id": "is-a-special-case-of", "pattern": "\\b(?:is|are)\\s+(?:a\\s+)?special\\s+cases?\\s+of\\b", "relation": "special_case_of", "direction": "forward", "strength": "sufficient",
+       "examples": {"match": ["the weak form is a special case of the strong form"], "no_match": ["a special case"]}},
+      {"id": "conjectured", "pattern": "\\b(?:is|are|was|were)\\s+(?:widely\\s+)?(?:conjectured|believed|expected)\\b|\\bconjecturally\\b", "relation": null, "direction": null, "strength": "hedged",
+       "examples": {"match": ["it is conjectured that", "is widely believed"], "no_match": ["the conjecture"]}},
+      {"id": "under-assumption", "pattern": "\\b(?:assuming|under|conditional\\s+on)\\s+(?:the\\s+)?(?:GRH|RH|generalized\\s+Riemann\\s+hypothesis|Riemann\\s+hypothesis)\\b", "relation": "supports", "direction": "condition", "strength": "conditional",
+       "examples": {"match": ["assuming GRH, every odd number", "under the Riemann hypothesis"], "no_match": ["Riemann hypothesis implies"]}}
+    ]
+  },
+
+  "compounds": {
+    "note": "Multi-word terms masked as one unit at ingest so relations attach to the whole term. 'variants' are other spellings of the same term.",
+    "entries": [
+      {"id": "zero-free-region", "pattern": "zero[\\s-]free\\s+regions?", "kind": "term", "field": "math"},
+      {"id": "critical-line", "pattern": "critical\\s+line", "kind": "term", "field": "math"},
+      {"id": "critical-strip", "pattern": "critical\\s+strip", "kind": "term", "field": "math"},
+      {"id": "nontrivial-zeros", "pattern": "non[\\s-]?trivial\\s+zero(?:e)?s", "kind": "term", "field": "math"},
+      {"id": "prime-counting-function", "pattern": "prime[\\s-]counting\\s+functions?", "kind": "term", "field": "math"},
+      {"id": "prime-number-theorem", "pattern": "prime\\s+number\\s+theorem|\\bPNT\\b", "kind": "term", "field": "math"},
+      {"id": "riemann-hypothesis", "pattern": "(?<!generali[sz]ed\\s)(?<!extended\\s)Riemann\\s+hypothesis|\\bRH\\b", "kind": "statement", "field": "math"},
+      {"id": "generalized-riemann-hypothesis", "pattern": "generali[sz]ed\\s+Riemann\\s+hypothesis|\\bGRH\\b", "kind": "statement", "field": "math"},
+      {"id": "extended-riemann-hypothesis", "pattern": "extended\\s+Riemann\\s+hypothesis|\\bERH\\b", "kind": "statement", "field": "math"},
+      {"id": "lindelof-hypothesis", "pattern": "Lindel(?:ö|o|oe)f\\s+hypothesis", "kind": "statement", "field": "math"},
+      {"id": "strong-goldbach", "pattern": "(?:strong|binary)\\s+Goldbach(?:'s)?\\s+conjecture|Goldbach(?:'s)?\\s+conjecture(?!\\s*\\(?weak)", "kind": "statement", "field": "math"},
+      {"id": "weak-goldbach", "pattern": "(?:weak|ternary|odd)\\s+Goldbach(?:'s)?\\s+(?:conjecture|problem|theorem)|Goldbach(?:'s)?\\s+weak\\s+conjecture", "kind": "statement", "field": "math"},
+      {"id": "erdos-straus", "pattern": "Erd(?:ő|ö|o)s[\\s–-]+Straus(?:\\s+conjecture)?", "kind": "statement", "field": "math"},
+      {"id": "egyptian-fraction", "pattern": "Egyptian\\s+fractions?", "kind": "term", "field": "math"},
+      {"id": "unit-fraction", "pattern": "unit\\s+fractions?", "kind": "term", "field": "math"},
+      {"id": "collatz-map", "pattern": "Collatz\\s+(?:map|function|iteration|sequences?|conjecture|problem)|3n\\s*\\+\\s*1|3x\\s*\\+\\s*1|Syracuse\\s+(?:map|function|problem)", "kind": "term", "field": "math"},
+      {"id": "stopping-time", "pattern": "(?:total\\s+)?stopping\\s+times?", "kind": "term", "field": "math"},
+      {"id": "random-matrix", "pattern": "random\\s+matri(?:x|ces)(?:\\s+theory)?|\\bRMT\\b", "kind": "term", "field": "math"},
+      {"id": "gue", "pattern": "Gaussian\\s+unitary\\s+ensemble|\\bGUE\\b", "kind": "term", "field": "math"},
+      {"id": "goe", "pattern": "Gaussian\\s+orthogonal\\s+ensemble|\\bGOE\\b", "kind": "term", "field": "math"},
+      {"id": "pair-correlation", "pattern": "pair[\\s-]correlation(?:\\s+function|\\s+conjecture)?", "kind": "term", "field": "math"},
+      {"id": "ihara-zeta", "pattern": "Ihara\\s+zeta(?:\\s+function)?", "kind": "term", "field": "math"},
+      {"id": "ramanujan-graph", "pattern": "Ramanujan\\s+graphs?", "kind": "term", "field": "math"},
+      {"id": "random-walk", "pattern": "(?:loop[\\s-]erased\\s+)?random\\s+walks?", "kind": "term", "field": "math"},
+      {"id": "cellular-automaton", "pattern": "cellular\\s+automat(?:on|a)", "kind": "term", "field": "math"},
+      {"id": "finite-automaton", "pattern": "finite(?:[\\s-]state)?\\s+(?:automat(?:on|a)|transducers?|machines?)", "kind": "term", "field": "math"},
+      {"id": "circle-method", "pattern": "(?:Hardy[\\s–-]+Littlewood\\s+)?circle\\s+method", "kind": "term", "field": "math"},
+      {"id": "vat-registration", "pattern": "VAT\\s+registration", "kind": "term", "field": "tax"},
+      {"id": "data-center", "pattern": "data\\s+cent(?:er|re)s?", "kind": "term", "field": "general"},
+      {"id": "learning-rate", "pattern": "learning\\s+rates?", "kind": "term", "field": "ml"}
+    ]
+  },
+
+  "strength_order": {
+    "note": "stronger -> weaker: holding the stronger statement gives the weaker one, never the reverse. Used for chain composition (A => RH and GRH => C do not give A => C).",
+    "pairs": [
+      ["generalized-riemann-hypothesis", "riemann-hypothesis"],
+      ["extended-riemann-hypothesis", "riemann-hypothesis"],
+      ["riemann-hypothesis", "lindelof-hypothesis"],
+      ["strong-goldbach", "weak-goldbach"]
+    ],
+    "qualifiers": {
+      "stronger": ["generalized", "generalised", "extended", "grand", "strong", "uniform", "effective"],
+      "weaker": ["weak", "partial", "local", "almost all", "on average"]
+    }
+  },
+
+  "guards": {
+    "note": "Per-entry guards replace the single global guard: a negation flips polarity instead of blocking, a conditional marks the claim conditional.",
+    "negation": "\\b(?:not|no|never|without|cannot)\\b|n't",
+    "conditional": "\\b(?:if|unless|assuming|provided\\s+that)\\b",
+    "on_negation": "flip_polarity",
+    "on_conditional": "mark_conditional"
+  },
+
+  "retrieval_hints": [
+    {
+      "id": "vat-opt-out",
+      "phrase": "opt-out-of",
+      "sense": "cancellation of VAT registration",
+      "object_pattern": "\\s+(?:the\\s+)?VAT(?![\\w-]|\\s+(?:registration|refunds?|scheme|account)\\b)",
+      "suppress_pattern": "\\b(?:cancell?ing|deregistration)\\b|\\bbefore\\s+(?:(?:i|we|you|they)\\s+)?(?:first\\s+)?(?:register|registering|registration)\\b|\\b(?:about to|need to|must|have to|required to|going to|planning to)\\s+(?:first\\s+)?register\\b",
+      "append": " by cancelling my VAT registration"
+    }
+  ],
+
+  "expressions": [
+    {"id": "encounter-range", "relation": "equivalent_expression", "sense": "geographic range", "pattern": "where (?:would|could|can|might) (?:I|you|one) (?:encounter|see|find) (?P<entity>.+)", "canonical": "Where does {entity} live?"},
+    {"id": "residence", "relation": "equivalent_expression", "sense": "geographic residence", "pattern": "where (?:does|do) (?P<entity>.+?) (?:reside|dwell|live)", "canonical": "Where does {entity} live?"},
+    {"id": "found-range", "relation": "equivalent_expression", "sense": "geographic range", "pattern": "where (?:is|are) (?P<entity>.+?) (?:found|native to|distributed)", "canonical": "Where does {entity} live?"},
+    {"id": "hue", "relation": "equivalent_expression", "sense": "visual color", "pattern": "what (?:hue|colou?r|shade) (?:is|are) (?P<entity>.+)", "canonical": "What color is {entity}?"},
+    {"id": "category", "relation": "equivalent_expression", "sense": "type membership", "pattern": "which (?:category|class|group|kind) (?:does|do) (?P<entity>.+?) belong to", "canonical": "What type is {entity}?"},
+    {"id": "cause-question", "relation": "equivalent_expression", "sense": "cause of an effect", "pattern": "what (?:brings about|gives rise to|leads to|results in) (?P<entity>.+)", "canonical": "What causes {entity}?"},
+    {"id": "consequence", "relation": "equivalent_expression", "sense": "logical consequence", "pattern": "what (?:does|do) (?P<entity>.+?) (?:imply|entail)", "canonical": "What follows from {entity}?"},
+    {"id": "equivalent-forms", "relation": "equivalent_expression", "sense": "equivalent statements", "pattern": "what (?:is|are) (?P<entity>.+?) equivalent to", "canonical": "What statements are equivalent to {entity}?"},
+    {"id": "how-to-cancel", "relation": "equivalent_expression", "sense": "withdraw from a scheme", "pattern": "how (?:do|can) I (?:opt out of|leave|withdraw from|cancel) (?P<entity>.+)", "canonical": "How do I opt out of {entity}?"}
+  ]
+}
