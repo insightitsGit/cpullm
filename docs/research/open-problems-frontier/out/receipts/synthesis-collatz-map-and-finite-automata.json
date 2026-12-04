@@ -1,0 +1,2482 @@
+{
+ "prompt": "Synthesize: Collatz map and finite automata.",
+ "seconds": 8.0,
+ "result": {
+  "status": "hypotheses",
+  "answer_status": "hypotheses",
+  "answer_evidence": [],
+  "compound_hypotheses": [
+   {
+    "text": "previous state of one neighboring cell may constrain rule through state of cell.",
+    "premises": [
+     {
+      "subject": "previous state of one neighboring cell",
+      "predicate": "constrains",
+      "object": "state of cell",
+      "evidence": {
+       "document_id": "wiki-math-214269-p0001",
+       "quote": "[3] Toffoli & Margolus (1990) call these types of reversible cellular automata, in which the state of each cell depends only on the previous state of one neighboring cell, \"trivial\".",
+       "start": 0,
+       "end": 182,
+       "chunk_sha256": "ed55089c6b9459d2ef18a61874f342902348a56b43e3dcba4dbda69e40c69b00",
+       "source_class": "source_statement",
+       "evidence_id": "ev-d54f21c9f8dffb"
+      }
+     },
+     {
+      "subject": "state of cell",
+      "predicate": "constrains",
+      "object": "rule",
+      "evidence": {
+       "document_id": "wiki-math-214413-p0001",
+       "quote": "In mathematics and computability theory, an elementary cellular automaton is a one-dimensional cellular automaton where there are two possible states (labeled 0 and 1) and the rule to determine the state of a cell in the next generation depends only on the current state of the cell and its two immediate neighbors.",
+       "start": 0,
+       "end": 315,
+       "chunk_sha256": "d377a64629d9294a5ef2acfacd77b66bcaa0e242acd5e3596087d273608b0e6b",
+       "source_class": "source_statement",
+       "evidence_id": "ev-e5a3554524f337"
+      }
+     }
+    ]
+   },
+   {
+    "text": "state of cell may constrain Collatz sequences through rule (read as specific defined rules).",
+    "premises": [
+     {
+      "subject": "state of cell",
+      "predicate": "constrains",
+      "object": "rule",
+      "evidence": {
+       "document_id": "wiki-math-214413-p0001",
+       "quote": "In mathematics and computability theory, an elementary cellular automaton is a one-dimensional cellular automaton where there are two possible states (labeled 0 and 1) and the rule to determine the state of a cell in the next generation depends only on the current state of the cell and its two immediate neighbors.",
+       "start": 0,
+       "end": 315,
+       "chunk_sha256": "d377a64629d9294a5ef2acfacd77b66bcaa0e242acd5e3596087d273608b0e6b",
+       "source_class": "source_statement",
+       "evidence_id": "ev-e5a3554524f337"
+      }
+     },
+     {
+      "subject": "specific defined rules",
+      "predicate": "constrains",
+      "object": "Collatz sequences",
+      "evidence": {
+       "document_id": "2209-05995-p0001",
+       "quote": "By identifying and analyzing the forms of numbers, we discover that Collatz sequences are governed by very specific, well-defined rules, which we call cascades.",
+       "start": 117,
+       "end": 277,
+       "chunk_sha256": "cac68073f7d7b964e1c8b85556e58ea8b6fa94c12529e5bf1fedd33002f6ada5",
+       "source_class": "source_statement",
+       "evidence_id": "ev-9696fa3671cdf7"
+      }
+     }
+    ]
+   },
+   {
+    "text": "weaker assumption may affect strict complexity guarantee through Riemann hypothesis (read as finite covering hypothesis).",
+    "premises": [
+     {
+      "subject": "weaker assumption",
+      "predicate": "supports",
+      "object": "Riemann hypothesis",
+      "evidence": {
+       "document_id": "wiki-math-15636-p0001",
+       "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+       "start": 136,
+       "end": 489,
+       "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+       "source_class": "source_statement",
+       "evidence_id": "ev-3477cd01dcb257"
+      }
+     },
+     {
+      "subject": "weaker assumption",
+      "predicate": "supports",
+      "object": "Riemann hypothesis",
+      "evidence": {
+       "document_id": "wiki-math-285365-p0001",
+       "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+       "start": 136,
+       "end": 489,
+       "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+       "source_class": "source_statement",
+       "evidence_id": "ev-e5b7b7395bc8ea"
+      }
+     },
+     {
+      "subject": "finite covering hypothesis",
+      "predicate": "constrains",
+      "object": "strict complexity guarantee",
+      "evidence": {
+       "document_id": "2511-17716-p0001",
+       "quote": "A strict complexity guarantee for all primes remains conditional and depends on the finite covering hypothesis.",
+       "start": 1115,
+       "end": 1226,
+       "chunk_sha256": "26e95acbde320edf7d0bce7a319222f9c123b13b37a939e3ea635231389be367",
+       "source_class": "source_statement",
+       "evidence_id": "ev-9503c272c5901f"
+      }
+     }
+    ]
+   },
+   {
+    "text": "suitable analog of Selberg trace formula may affect strict complexity guarantee through Riemann hypothesis (read as finite covering hypothesis).",
+    "premises": [
+     {
+      "subject": "suitable analog of Selberg trace formula",
+      "predicate": "supports",
+      "object": "Riemann hypothesis",
+      "evidence": {
+       "document_id": "wiki-math-15637-p0001",
+       "quote": "Connes ( 1999, 2000 ) has described a relationship between the Riemann hypothesis and noncommutative geometry, and showed that a suitable analog of the Selberg trace formula for the action of the idèle class group on the adèle class space would imply the Riemann hypothesis.",
+       "start": 0,
+       "end": 274,
+       "chunk_sha256": "0c1bb3864e76dfe3faf627dfae05cc51c776bb8e75fde4498ae05a2c5d831f4e",
+       "source_class": "source_statement",
+       "evidence_id": "ev-c1ce9b6bc7be97"
+      }
+     },
+     {
+      "subject": "suitable analog of Selberg trace formula",
+      "predicate": "supports",
+      "object": "Riemann hypothesis",
+      "evidence": {
+       "document_id": "wiki-math-285366-p0001",
+       "quote": "Connes ( 1999, 2000 ) has described a relationship between the Riemann hypothesis and noncommutative geometry, and showed that a suitable analog of the Selberg trace formula for the action of the idèle class group on the adèle class space would imply the Riemann hypothesis.",
+       "start": 0,
+       "end": 274,
+       "chunk_sha256": "0c1bb3864e76dfe3faf627dfae05cc51c776bb8e75fde4498ae05a2c5d831f4e",
+       "source_class": "source_statement",
+       "evidence_id": "ev-4f832c6bdd0bbc"
+      }
+     },
+     {
+      "subject": "finite covering hypothesis",
+      "predicate": "constrains",
+      "object": "strict complexity guarantee",
+      "evidence": {
+       "document_id": "2511-17716-p0001",
+       "quote": "A strict complexity guarantee for all primes remains conditional and depends on the finite covering hypothesis.",
+       "start": 1115,
+       "end": 1226,
+       "chunk_sha256": "26e95acbde320edf7d0bce7a319222f9c123b13b37a939e3ea635231389be367",
+       "source_class": "source_statement",
+       "evidence_id": "ev-9503c272c5901f"
+      }
+     }
+    ]
+   },
+   {
+    "text": "previous state of one neighboring cell may increase Collatz sequences through state of cell, rule.",
+    "premises": [
+     {
+      "subject": "previous state of one neighboring cell",
+      "predicate": "constrains",
+      "object": "state of cell",
+      "evidence": {
+       "document_id": "wiki-math-214269-p0001",
+       "quote": "[3] Toffoli & Margolus (1990) call these types of reversible cellular automata, in which the state of each cell depends only on the previous state of one neighboring cell, \"trivial\".",
+       "start": 0,
+       "end": 182,
+       "chunk_sha256": "ed55089c6b9459d2ef18a61874f342902348a56b43e3dcba4dbda69e40c69b00",
+       "source_class": "source_statement",
+       "evidence_id": "ev-d54f21c9f8dffb"
+      }
+     },
+     {
+      "subject": "state of cell",
+      "predicate": "constrains",
+      "object": "rule",
+      "evidence": {
+       "document_id": "wiki-math-214413-p0001",
+       "quote": "In mathematics and computability theory, an elementary cellular automaton is a one-dimensional cellular automaton where there are two possible states (labeled 0 and 1) and the rule to determine the state of a cell in the next generation depends only on the current state of the cell and its two immediate neighbors.",
+       "start": 0,
+       "end": 315,
+       "chunk_sha256": "d377a64629d9294a5ef2acfacd77b66bcaa0e242acd5e3596087d273608b0e6b",
+       "source_class": "source_statement",
+       "evidence_id": "ev-e5a3554524f337"
+      }
+     },
+     {
+      "subject": "specific defined rules",
+      "predicate": "constrains",
+      "object": "Collatz sequences",
+      "evidence": {
+       "document_id": "2209-05995-p0001",
+       "quote": "By identifying and analyzing the forms of numbers, we discover that Collatz sequences are governed by very specific, well-defined rules, which we call cascades.",
+       "start": 117,
+       "end": 277,
+       "chunk_sha256": "cac68073f7d7b964e1c8b85556e58ea8b6fa94c12529e5bf1fedd33002f6ada5",
+       "source_class": "source_statement",
+       "evidence_id": "ev-9696fa3671cdf7"
+      }
+     }
+    ]
+   },
+   {
+    "text": "specific defined rules may explain changes in Collatz sequences that are attributed to state of cell.",
+    "premises": [
+     {
+      "subject": "specific defined rules",
+      "predicate": "constrains",
+      "object": "Collatz sequences",
+      "evidence": {
+       "document_id": "2209-05995-p0001",
+       "quote": "By identifying and analyzing the forms of numbers, we discover that Collatz sequences are governed by very specific, well-defined rules, which we call cascades.",
+       "start": 117,
+       "end": 277,
+       "chunk_sha256": "cac68073f7d7b964e1c8b85556e58ea8b6fa94c12529e5bf1fedd33002f6ada5",
+       "source_class": "source_statement",
+       "evidence_id": "ev-9696fa3671cdf7"
+      }
+     }
+    ]
+   },
+   {
+    "text": "finite covering hypothesis may explain changes in strict complexity guarantee that are attributed to weaker assumption.",
+    "premises": [
+     {
+      "subject": "finite covering hypothesis",
+      "predicate": "constrains",
+      "object": "strict complexity guarantee",
+      "evidence": {
+       "document_id": "2511-17716-p0001",
+       "quote": "A strict complexity guarantee for all primes remains conditional and depends on the finite covering hypothesis.",
+       "start": 1115,
+       "end": 1226,
+       "chunk_sha256": "26e95acbde320edf7d0bce7a319222f9c123b13b37a939e3ea635231389be367",
+       "source_class": "source_statement",
+       "evidence_id": "ev-9503c272c5901f"
+      }
+     }
+    ]
+   },
+   {
+    "text": "weaker assumption may support quite sharp bounds through Riemann hypothesis.",
+    "premises": [
+     {
+      "subject": "weaker assumption",
+      "predicate": "supports",
+      "object": "Riemann hypothesis",
+      "evidence": {
+       "document_id": "wiki-math-15636-p0001",
+       "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+       "start": 136,
+       "end": 489,
+       "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+       "source_class": "source_statement",
+       "evidence_id": "ev-3477cd01dcb257"
+      }
+     },
+     {
+      "subject": "weaker assumption",
+      "predicate": "supports",
+      "object": "Riemann hypothesis",
+      "evidence": {
+       "document_id": "wiki-math-285365-p0001",
+       "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+       "start": 136,
+       "end": 489,
+       "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+       "source_class": "source_statement",
+       "evidence_id": "ev-e5b7b7395bc8ea"
+      }
+     },
+     {
+      "subject": "Riemann hypothesis",
+      "predicate": "supports",
+      "object": "quite sharp bounds",
+      "evidence": {
+       "document_id": "wiki-math-15623-p0001",
+       "quote": "The Riemann hypothesis also implies quite sharp bounds for the growth rate of the zeta function in other regions of the critical strip.",
+       "start": 231,
+       "end": 366,
+       "chunk_sha256": "d5e837932b7083549df86896397ac0a7aa16bf5afb3a1770cda519bb2e1231f0",
+       "source_class": "source_statement",
+       "evidence_id": "ev-a9d47a3ae39959"
+      }
+     },
+     {
+      "subject": "Riemann hypothesis",
+      "predicate": "supports",
+      "object": "quite sharp bounds",
+      "evidence": {
+       "document_id": "wiki-math-285352-p0001",
+       "quote": "The Riemann hypothesis also implies quite sharp bounds for the growth rate of the zeta function in other regions of the critical strip.",
+       "start": 231,
+       "end": 366,
+       "chunk_sha256": "d5e837932b7083549df86896397ac0a7aa16bf5afb3a1770cda519bb2e1231f0",
+       "source_class": "source_statement",
+       "evidence_id": "ev-fd41e9acec45b2"
+      }
+     }
+    ]
+   },
+   {
+    "text": "suitable analog of Selberg trace formula and weaker assumption may jointly support Riemann hypothesis, each covering what the other leaves open.",
+    "premises": [
+     {
+      "subject": "suitable analog of Selberg trace formula",
+      "predicate": "supports",
+      "object": "Riemann hypothesis",
+      "evidence": {
+       "document_id": "wiki-math-15637-p0001",
+       "quote": "Connes ( 1999, 2000 ) has described a relationship between the Riemann hypothesis and noncommutative geometry, and showed that a suitable analog of the Selberg trace formula for the action of the idèle class group on the adèle class space would imply the Riemann hypothesis.",
+       "start": 0,
+       "end": 274,
+       "chunk_sha256": "0c1bb3864e76dfe3faf627dfae05cc51c776bb8e75fde4498ae05a2c5d831f4e",
+       "source_class": "source_statement",
+       "evidence_id": "ev-c1ce9b6bc7be97"
+      }
+     },
+     {
+      "subject": "suitable analog of Selberg trace formula",
+      "predicate": "supports",
+      "object": "Riemann hypothesis",
+      "evidence": {
+       "document_id": "wiki-math-285366-p0001",
+       "quote": "Connes ( 1999, 2000 ) has described a relationship between the Riemann hypothesis and noncommutative geometry, and showed that a suitable analog of the Selberg trace formula for the action of the idèle class group on the adèle class space would imply the Riemann hypothesis.",
+       "start": 0,
+       "end": 274,
+       "chunk_sha256": "0c1bb3864e76dfe3faf627dfae05cc51c776bb8e75fde4498ae05a2c5d831f4e",
+       "source_class": "source_statement",
+       "evidence_id": "ev-4f832c6bdd0bbc"
+      }
+     },
+     {
+      "subject": "weaker assumption",
+      "predicate": "supports",
+      "object": "Riemann hypothesis",
+      "evidence": {
+       "document_id": "wiki-math-15636-p0001",
+       "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+       "start": 136,
+       "end": 489,
+       "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+       "source_class": "source_statement",
+       "evidence_id": "ev-3477cd01dcb257"
+      }
+     },
+     {
+      "subject": "weaker assumption",
+      "predicate": "supports",
+      "object": "Riemann hypothesis",
+      "evidence": {
+       "document_id": "wiki-math-285365-p0001",
+       "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+       "start": 136,
+       "end": 489,
+       "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+       "source_class": "source_statement",
+       "evidence_id": "ev-e5b7b7395bc8ea"
+      }
+     }
+    ]
+   },
+   {
+    "text": "weaker assumption may support strong bounds through Riemann hypothesis.",
+    "premises": [
+     {
+      "subject": "weaker assumption",
+      "predicate": "supports",
+      "object": "Riemann hypothesis",
+      "evidence": {
+       "document_id": "wiki-math-15636-p0001",
+       "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+       "start": 136,
+       "end": 489,
+       "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+       "source_class": "source_statement",
+       "evidence_id": "ev-3477cd01dcb257"
+      }
+     },
+     {
+      "subject": "weaker assumption",
+      "predicate": "supports",
+      "object": "Riemann hypothesis",
+      "evidence": {
+       "document_id": "wiki-math-285365-p0001",
+       "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+       "start": 136,
+       "end": 489,
+       "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+       "source_class": "source_statement",
+       "evidence_id": "ev-e5b7b7395bc8ea"
+      }
+     },
+     {
+      "subject": "Riemann hypothesis",
+      "predicate": "supports",
+      "object": "strong bounds",
+      "evidence": {
+       "document_id": "wiki-math-15619-p0001",
+       "quote": "The Riemann hypothesis implies strong bounds on the growth of many other arithmetic functions, in addition to the primes counting function above.",
+       "start": 336,
+       "end": 481,
+       "chunk_sha256": "c3c15381d534de791267883ab8b67eaa70fb217d05c3ae93fdbd0af766ed23b7",
+       "source_class": "source_statement",
+       "evidence_id": "ev-6487a951e06230"
+      }
+     },
+     {
+      "subject": "Riemann hypothesis",
+      "predicate": "supports",
+      "object": "strong bounds",
+      "evidence": {
+       "document_id": "wiki-math-285348-p0001",
+       "quote": "The Riemann hypothesis implies strong bounds on the growth of many other arithmetic functions, in addition to the primes counting function above.",
+       "start": 336,
+       "end": 481,
+       "chunk_sha256": "c3c15381d534de791267883ab8b67eaa70fb217d05c3ae93fdbd0af766ed23b7",
+       "source_class": "source_statement",
+       "evidence_id": "ev-6d77b23e52258a"
+      }
+     }
+    ]
+   },
+   {
+    "text": "AI tools and geometry of Collatz graph may jointly drive construction, and their effects may compound.",
+    "premises": [
+     {
+      "subject": "AI tools",
+      "predicate": "causes",
+      "object": "construction",
+      "evidence": {
+       "document_id": "2609-32140-p0001",
+       "quote": "This work is a human-AI collaboration: AI tools contributed substantially to the construction, the experiments and the writing.",
+       "start": 1270,
+       "end": 1397,
+       "chunk_sha256": "3f2f0581dd1b1eceeecff6a872beae81fec998d838ae918cbb02ed4eb0607a6c",
+       "source_class": "source_statement",
+       "evidence_id": "ev-ee359f1b7dd872"
+      }
+     },
+     {
+      "subject": "geometry of Collatz graph",
+      "predicate": "causes",
+      "object": "construction of regular expression",
+      "evidence": {
+       "document_id": "1907-00775-p0001",
+       "quote": "In this paper, we find that the geometry of the Collatz graph naturally leads to the construction of a regular expression, $\\texttt{reg}_k(x)$, which defines $\\mathcal{E} \\text{Pred}_k(x)$.",
+       "start": 714,
+       "end": 903,
+       "chunk_sha256": "379c6be0a01b05c05ce0f3274b7348c864b27798bed2d4b3f108dc226f2f5ea1",
+       "source_class": "source_statement",
+       "evidence_id": "ev-03e2fac0e5f6b3"
+      }
+     }
+    ]
+   },
+   {
+    "text": "Infinity and past may interact in their effect on steps.",
+    "premises": [
+     {
+      "subject": "Infinity",
+      "predicate": "increases",
+      "object": "steps",
+      "evidence": {
+       "document_id": "2305-16161-p0001",
+       "quote": "Infinity increasing steps on the Collatz sequences.",
+       "start": 0,
+       "end": 51,
+       "chunk_sha256": "2cb50f39f45b7ed25b1a2cdea0cb41c8a503900b22dd91427d7de430b8266a31",
+       "source_class": "source_statement",
+       "evidence_id": "ev-ee5254cf8fdc20"
+      }
+     },
+     {
+      "subject": "past",
+      "predicate": "constrains",
+      "object": "step",
+      "evidence": {
+       "document_id": "wiki-math-135458-p0001",
+       "quote": "There are a number of interesting models of random paths in which each step depends on the past in a complicated manner.",
+       "start": 266,
+       "end": 386,
+       "chunk_sha256": "088a6be26282a0a06ffa2d5d56514a5efe0757a2ba709e3e49a4c0f65475c731",
+       "source_class": "source_statement",
+       "evidence_id": "ev-4c7b0a3acd8a52"
+      }
+     }
+    ]
+   },
+   {
+    "text": "strict complexity guarantee and strong bounds may move together because both depend on finite covering hypothesis.",
+    "premises": [
+     {
+      "subject": "finite covering hypothesis",
+      "predicate": "constrains",
+      "object": "strict complexity guarantee",
+      "evidence": {
+       "document_id": "2511-17716-p0001",
+       "quote": "A strict complexity guarantee for all primes remains conditional and depends on the finite covering hypothesis.",
+       "start": 1115,
+       "end": 1226,
+       "chunk_sha256": "26e95acbde320edf7d0bce7a319222f9c123b13b37a939e3ea635231389be367",
+       "source_class": "source_statement",
+       "evidence_id": "ev-9503c272c5901f"
+      }
+     },
+     {
+      "subject": "Riemann hypothesis",
+      "predicate": "supports",
+      "object": "strong bounds",
+      "evidence": {
+       "document_id": "wiki-math-15619-p0001",
+       "quote": "The Riemann hypothesis implies strong bounds on the growth of many other arithmetic functions, in addition to the primes counting function above.",
+       "start": 336,
+       "end": 481,
+       "chunk_sha256": "c3c15381d534de791267883ab8b67eaa70fb217d05c3ae93fdbd0af766ed23b7",
+       "source_class": "source_statement",
+       "evidence_id": "ev-6487a951e06230"
+      }
+     },
+     {
+      "subject": "Riemann hypothesis",
+      "predicate": "supports",
+      "object": "strong bounds",
+      "evidence": {
+       "document_id": "wiki-math-285348-p0001",
+       "quote": "The Riemann hypothesis implies strong bounds on the growth of many other arithmetic functions, in addition to the primes counting function above.",
+       "start": 336,
+       "end": 481,
+       "chunk_sha256": "c3c15381d534de791267883ab8b67eaa70fb217d05c3ae93fdbd0af766ed23b7",
+       "source_class": "source_statement",
+       "evidence_id": "ev-6d77b23e52258a"
+      }
+     }
+    ]
+   },
+   {
+    "text": "strict complexity guarantee and quite sharp bounds may move together because both depend on finite covering hypothesis.",
+    "premises": [
+     {
+      "subject": "finite covering hypothesis",
+      "predicate": "constrains",
+      "object": "strict complexity guarantee",
+      "evidence": {
+       "document_id": "2511-17716-p0001",
+       "quote": "A strict complexity guarantee for all primes remains conditional and depends on the finite covering hypothesis.",
+       "start": 1115,
+       "end": 1226,
+       "chunk_sha256": "26e95acbde320edf7d0bce7a319222f9c123b13b37a939e3ea635231389be367",
+       "source_class": "source_statement",
+       "evidence_id": "ev-9503c272c5901f"
+      }
+     },
+     {
+      "subject": "Riemann hypothesis",
+      "predicate": "supports",
+      "object": "quite sharp bounds",
+      "evidence": {
+       "document_id": "wiki-math-15623-p0001",
+       "quote": "The Riemann hypothesis also implies quite sharp bounds for the growth rate of the zeta function in other regions of the critical strip.",
+       "start": 231,
+       "end": 366,
+       "chunk_sha256": "d5e837932b7083549df86896397ac0a7aa16bf5afb3a1770cda519bb2e1231f0",
+       "source_class": "source_statement",
+       "evidence_id": "ev-a9d47a3ae39959"
+      }
+     },
+     {
+      "subject": "Riemann hypothesis",
+      "predicate": "supports",
+      "object": "quite sharp bounds",
+      "evidence": {
+       "document_id": "wiki-math-285352-p0001",
+       "quote": "The Riemann hypothesis also implies quite sharp bounds for the growth rate of the zeta function in other regions of the critical strip.",
+       "start": 231,
+       "end": 366,
+       "chunk_sha256": "d5e837932b7083549df86896397ac0a7aa16bf5afb3a1770cda519bb2e1231f0",
+       "source_class": "source_statement",
+       "evidence_id": "ev-fd41e9acec45b2"
+      }
+     }
+    ]
+   },
+   {
+    "text": "construction and Lean formalisation may move together because both depend on AI tools.",
+    "premises": [
+     {
+      "subject": "AI tools",
+      "predicate": "causes",
+      "object": "construction",
+      "evidence": {
+       "document_id": "2609-32140-p0001",
+       "quote": "This work is a human-AI collaboration: AI tools contributed substantially to the construction, the experiments and the writing.",
+       "start": 1270,
+       "end": 1397,
+       "chunk_sha256": "3f2f0581dd1b1eceeecff6a872beae81fec998d838ae918cbb02ed4eb0607a6c",
+       "source_class": "source_statement",
+       "evidence_id": "ev-ee359f1b7dd872"
+      }
+     },
+     {
+      "subject": "AI tools",
+      "predicate": "causes",
+      "object": "Lean formalisation",
+      "evidence": {
+       "document_id": "2606-15159-p0001",
+       "quote": "This work is a human-AI collaboration: AI tools (notably Anthropic's Claude, used through Claude Code) contributed substantially to the Lean formalisation, the experiments, and the writing; correspondingly, every result is machine-checked in Lean 4 / Mathlib (no sorry; two cited classical axioms, plus the native_decide compiler-trust base for the finite computations), so its correctness is independent of the tools used.",
+       "start": 1450,
+       "end": 1873,
+       "chunk_sha256": "70274d2e58bbf696a9d3f2a78ca1e028b2b42f83ddd55d5f48b86bc00701aa1e",
+       "source_class": "source_statement",
+       "evidence_id": "ev-d6b8a1b13ee4e9"
+      }
+     }
+    ]
+   }
+  ],
+  "judgment": {
+   "outcome": "hypotheses",
+   "complete": true
+  },
+  "discovery_synthesis": {
+   "schema": "discovery-synthesis-v1",
+   "run_id": "syn-53b790ba12f74a968d32985b6e586fdd-q1.discovery.synthesis",
+   "snapshot_id": "snap-c91f37fcca6ad2fc",
+   "topic": "Collatz map and finite automata",
+   "status": "hypotheses",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "hypotheses": [
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-8699e72caaa08f41",
+     "text": "previous state of one neighboring cell may constrain rule through state of cell.",
+     "pattern": "chain",
+     "subjects": [
+      "previous state of one neighboring cell"
+     ],
+     "predicate": "constrains",
+     "object": "rule",
+     "via": [
+      "state of cell"
+     ],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "state of cell",
+     "producer": "frontier",
+     "model": null,
+     "operator": "seed",
+     "generation": 0,
+     "parent_ids": [],
+     "inherited": [],
+     "added": "",
+     "premises": [
+      {
+       "subject": "previous state of one neighboring cell",
+       "predicate": "constrains",
+       "object": "state of cell",
+       "evidence": {
+        "document_id": "wiki-math-214269-p0001",
+        "quote": "[3] Toffoli & Margolus (1990) call these types of reversible cellular automata, in which the state of each cell depends only on the previous state of one neighboring cell, \"trivial\".",
+        "start": 0,
+        "end": 182,
+        "chunk_sha256": "ed55089c6b9459d2ef18a61874f342902348a56b43e3dcba4dbda69e40c69b00",
+        "source_class": "source_statement",
+        "evidence_id": "ev-d54f21c9f8dffb"
+       }
+      },
+      {
+       "subject": "state of cell",
+       "predicate": "constrains",
+       "object": "rule",
+       "evidence": {
+        "document_id": "wiki-math-214413-p0001",
+        "quote": "In mathematics and computability theory, an elementary cellular automaton is a one-dimensional cellular automaton where there are two possible states (labeled 0 and 1) and the rule to determine the state of a cell in the next generation depends only on the current state of the cell and its two immediate neighbors.",
+        "start": 0,
+        "end": 315,
+        "chunk_sha256": "d377a64629d9294a5ef2acfacd77b66bcaa0e242acd5e3596087d273608b0e6b",
+        "source_class": "source_statement",
+        "evidence_id": "ev-e5a3554524f337"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+     ],
+     "predictions": [],
+     "falsification_test": "Compare settings where previous state of one neighboring cell differs while other inputs are matched. The hypothesis fails if rule does not stay bounded with previous state of one neighboring cell, or if fixing state of cell removes no part of the effect.",
+     "origin_id": "36fc64801b69",
+     "origin_scores": {
+      "source_support": 0.8,
+      "deductive_relevance": 0.498,
+      "novelty": 0.488
+     },
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "absent_explicit_claim",
+      "value": 1.0,
+      "scope": "inspected corpus; lexical check; paraphrases are not detected",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 1.0,
+      "coherence": 1.0,
+      "novelty": 1.0,
+      "specificity": 0.6667,
+      "falsifiability": 0.7,
+      "diversity": 1.0
+     },
+     "score": 0.905,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": null,
+     "evaluator": "discovery-synthesis-v1"
+    },
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-7c2c0ee92cb81253",
+     "text": "state of cell may constrain Collatz sequences through rule (read as specific defined rules).",
+     "pattern": "chain",
+     "subjects": [
+      "state of cell"
+     ],
+     "predicate": "constrains",
+     "object": "Collatz sequences",
+     "via": [
+      "rule"
+     ],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "rule",
+     "producer": "frontier",
+     "model": null,
+     "operator": "seed",
+     "generation": 0,
+     "parent_ids": [],
+     "inherited": [],
+     "added": "",
+     "premises": [
+      {
+       "subject": "state of cell",
+       "predicate": "constrains",
+       "object": "rule",
+       "evidence": {
+        "document_id": "wiki-math-214413-p0001",
+        "quote": "In mathematics and computability theory, an elementary cellular automaton is a one-dimensional cellular automaton where there are two possible states (labeled 0 and 1) and the rule to determine the state of a cell in the next generation depends only on the current state of the cell and its two immediate neighbors.",
+        "start": 0,
+        "end": 315,
+        "chunk_sha256": "d377a64629d9294a5ef2acfacd77b66bcaa0e242acd5e3596087d273608b0e6b",
+        "source_class": "source_statement",
+        "evidence_id": "ev-e5a3554524f337"
+       }
+      },
+      {
+       "subject": "specific defined rules",
+       "predicate": "constrains",
+       "object": "Collatz sequences",
+       "evidence": {
+        "document_id": "2209-05995-p0001",
+        "quote": "By identifying and analyzing the forms of numbers, we discover that Collatz sequences are governed by very specific, well-defined rules, which we call cascades.",
+        "start": 117,
+        "end": 277,
+        "chunk_sha256": "cac68073f7d7b964e1c8b85556e58ea8b6fa94c12529e5bf1fedd33002f6ada5",
+        "source_class": "source_statement",
+        "evidence_id": "ev-9696fa3671cdf7"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+     ],
+     "predictions": [],
+     "falsification_test": "Compare settings where state of cell differs while other inputs are matched. The hypothesis fails if Collatz sequences does not stay bounded with state of cell, or if fixing rule (read as specific defined rules) removes no part of the effect.",
+     "origin_id": "14b3ff985aae",
+     "origin_scores": {
+      "source_support": 0.8,
+      "deductive_relevance": 0.418,
+      "novelty": 0.65
+     },
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "absent_explicit_claim",
+      "value": 1.0,
+      "scope": "inspected corpus; lexical check; paraphrases are not detected",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 1.0,
+      "coherence": 1.0,
+      "novelty": 1.0,
+      "specificity": 0.6667,
+      "falsifiability": 0.7,
+      "diversity": 0.5
+     },
+     "score": 0.88,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": null,
+     "evaluator": "discovery-synthesis-v1"
+    },
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-6d94523253b51446",
+     "text": "weaker assumption may affect strict complexity guarantee through Riemann hypothesis (read as finite covering hypothesis).",
+     "pattern": "chain",
+     "subjects": [
+      "weaker assumption"
+     ],
+     "predicate": "affects",
+     "object": "strict complexity guarantee",
+     "via": [
+      "Riemann hypothesis"
+     ],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "riemann hypothesis",
+     "producer": "frontier",
+     "model": null,
+     "operator": "seed",
+     "generation": 0,
+     "parent_ids": [],
+     "inherited": [],
+     "added": "",
+     "premises": [
+      {
+       "subject": "weaker assumption",
+       "predicate": "supports",
+       "object": "Riemann hypothesis",
+       "evidence": {
+        "document_id": "wiki-math-15636-p0001",
+        "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+        "start": 136,
+        "end": 489,
+        "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+        "source_class": "source_statement",
+        "evidence_id": "ev-3477cd01dcb257"
+       }
+      },
+      {
+       "subject": "weaker assumption",
+       "predicate": "supports",
+       "object": "Riemann hypothesis",
+       "evidence": {
+        "document_id": "wiki-math-285365-p0001",
+        "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+        "start": 136,
+        "end": 489,
+        "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+        "source_class": "source_statement",
+        "evidence_id": "ev-e5b7b7395bc8ea"
+       }
+      },
+      {
+       "subject": "finite covering hypothesis",
+       "predicate": "constrains",
+       "object": "strict complexity guarantee",
+       "evidence": {
+        "document_id": "2511-17716-p0001",
+        "quote": "A strict complexity guarantee for all primes remains conditional and depends on the finite covering hypothesis.",
+        "start": 1115,
+        "end": 1226,
+        "chunk_sha256": "26e95acbde320edf7d0bce7a319222f9c123b13b37a939e3ea635231389be367",
+        "source_class": "source_statement",
+        "evidence_id": "ev-9503c272c5901f"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+     ],
+     "predictions": [],
+     "falsification_test": "Compare settings where weaker assumption differs while other inputs are matched. The hypothesis fails if strict complexity guarantee does not change with weaker assumption, or if fixing Riemann hypothesis (read as finite covering hypothesis) removes no part of the effect.",
+     "origin_id": "bd98a9316e65",
+     "origin_scores": {
+      "source_support": 0.7,
+      "deductive_relevance": 0.34,
+      "novelty": 0.75
+     },
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "absent_explicit_claim",
+      "value": 1.0,
+      "scope": "inspected corpus; lexical check; paraphrases are not detected",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 1.0,
+      "coherence": 0.6,
+      "novelty": 1.0,
+      "specificity": 1.0,
+      "falsifiability": 0.7,
+      "diversity": 0.2
+     },
+     "score": 0.835,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": null,
+     "evaluator": "discovery-synthesis-v1"
+    },
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-905ce8b5c8fa3817",
+     "text": "suitable analog of Selberg trace formula may affect strict complexity guarantee through Riemann hypothesis (read as finite covering hypothesis).",
+     "pattern": "chain",
+     "subjects": [
+      "suitable analog of Selberg trace formula"
+     ],
+     "predicate": "affects",
+     "object": "strict complexity guarantee",
+     "via": [
+      "Riemann hypothesis"
+     ],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "riemann hypothesis",
+     "producer": "frontier",
+     "model": null,
+     "operator": "seed",
+     "generation": 0,
+     "parent_ids": [],
+     "inherited": [],
+     "added": "",
+     "premises": [
+      {
+       "subject": "suitable analog of Selberg trace formula",
+       "predicate": "supports",
+       "object": "Riemann hypothesis",
+       "evidence": {
+        "document_id": "wiki-math-15637-p0001",
+        "quote": "Connes ( 1999, 2000 ) has described a relationship between the Riemann hypothesis and noncommutative geometry, and showed that a suitable analog of the Selberg trace formula for the action of the idèle class group on the adèle class space would imply the Riemann hypothesis.",
+        "start": 0,
+        "end": 274,
+        "chunk_sha256": "0c1bb3864e76dfe3faf627dfae05cc51c776bb8e75fde4498ae05a2c5d831f4e",
+        "source_class": "source_statement",
+        "evidence_id": "ev-c1ce9b6bc7be97"
+       }
+      },
+      {
+       "subject": "suitable analog of Selberg trace formula",
+       "predicate": "supports",
+       "object": "Riemann hypothesis",
+       "evidence": {
+        "document_id": "wiki-math-285366-p0001",
+        "quote": "Connes ( 1999, 2000 ) has described a relationship between the Riemann hypothesis and noncommutative geometry, and showed that a suitable analog of the Selberg trace formula for the action of the idèle class group on the adèle class space would imply the Riemann hypothesis.",
+        "start": 0,
+        "end": 274,
+        "chunk_sha256": "0c1bb3864e76dfe3faf627dfae05cc51c776bb8e75fde4498ae05a2c5d831f4e",
+        "source_class": "source_statement",
+        "evidence_id": "ev-4f832c6bdd0bbc"
+       }
+      },
+      {
+       "subject": "finite covering hypothesis",
+       "predicate": "constrains",
+       "object": "strict complexity guarantee",
+       "evidence": {
+        "document_id": "2511-17716-p0001",
+        "quote": "A strict complexity guarantee for all primes remains conditional and depends on the finite covering hypothesis.",
+        "start": 1115,
+        "end": 1226,
+        "chunk_sha256": "26e95acbde320edf7d0bce7a319222f9c123b13b37a939e3ea635231389be367",
+        "source_class": "source_statement",
+        "evidence_id": "ev-9503c272c5901f"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+     ],
+     "predictions": [],
+     "falsification_test": "Compare settings where suitable analog of Selberg trace formula differs while other inputs are matched. The hypothesis fails if strict complexity guarantee does not change with suitable analog of Selberg trace formula, or if fixing Riemann hypothesis (read as finite covering hypothesis) removes no part of the effect.",
+     "origin_id": "094f83f80201",
+     "origin_scores": {
+      "source_support": 0.65,
+      "deductive_relevance": 0.349,
+      "novelty": 0.767
+     },
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "absent_explicit_claim",
+      "value": 1.0,
+      "scope": "inspected corpus; lexical check; paraphrases are not detected",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 1.0,
+      "coherence": 0.6,
+      "novelty": 1.0,
+      "specificity": 1.0,
+      "falsifiability": 0.7,
+      "diversity": 0.2
+     },
+     "score": 0.835,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": null,
+     "evaluator": "discovery-synthesis-v1"
+    },
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-43e9c48b52ef900d",
+     "text": "previous state of one neighboring cell may increase Collatz sequences through state of cell, rule.",
+     "pattern": "chain",
+     "subjects": [
+      "previous state of one neighboring cell"
+     ],
+     "predicate": "increases",
+     "object": "Collatz sequences",
+     "via": [
+      "state of cell",
+      "rule"
+     ],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "state of cell",
+     "producer": "cpu_synthesis",
+     "model": null,
+     "operator": "upstream_extension",
+     "generation": 1,
+     "parent_ids": [
+      "cand-7c2c0ee92cb81253"
+     ],
+     "inherited": [
+      "state of cell may constrain Collatz sequences through rule (read as specific defined rules)."
+     ],
+     "added": "Upstream driver previous state of one neighboring cell acting through state of cell",
+     "premises": [
+      {
+       "subject": "previous state of one neighboring cell",
+       "predicate": "constrains",
+       "object": "state of cell",
+       "evidence": {
+        "document_id": "wiki-math-214269-p0001",
+        "quote": "[3] Toffoli & Margolus (1990) call these types of reversible cellular automata, in which the state of each cell depends only on the previous state of one neighboring cell, \"trivial\".",
+        "start": 0,
+        "end": 182,
+        "chunk_sha256": "ed55089c6b9459d2ef18a61874f342902348a56b43e3dcba4dbda69e40c69b00",
+        "source_class": "source_statement",
+        "evidence_id": "ev-d54f21c9f8dffb"
+       }
+      },
+      {
+       "subject": "state of cell",
+       "predicate": "constrains",
+       "object": "rule",
+       "evidence": {
+        "document_id": "wiki-math-214413-p0001",
+        "quote": "In mathematics and computability theory, an elementary cellular automaton is a one-dimensional cellular automaton where there are two possible states (labeled 0 and 1) and the rule to determine the state of a cell in the next generation depends only on the current state of the cell and its two immediate neighbors.",
+        "start": 0,
+        "end": 315,
+        "chunk_sha256": "d377a64629d9294a5ef2acfacd77b66bcaa0e242acd5e3596087d273608b0e6b",
+        "source_class": "source_statement",
+        "evidence_id": "ev-e5a3554524f337"
+       }
+      },
+      {
+       "subject": "specific defined rules",
+       "predicate": "constrains",
+       "object": "Collatz sequences",
+       "evidence": {
+        "document_id": "2209-05995-p0001",
+        "quote": "By identifying and analyzing the forms of numbers, we discover that Collatz sequences are governed by very specific, well-defined rules, which we call cascades.",
+        "start": 117,
+        "end": 277,
+        "chunk_sha256": "cac68073f7d7b964e1c8b85556e58ea8b6fa94c12529e5bf1fedd33002f6ada5",
+        "source_class": "source_statement",
+        "evidence_id": "ev-9696fa3671cdf7"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes previous state of one neighboring cell changes state of cell enough to matter."
+     ],
+     "predictions": [
+      "Changing previous state of one neighboring cell shifts Collatz sequences."
+     ],
+     "falsification_test": "Vary previous state of one neighboring cell with state of cell held fixed; the extension fails if Collatz sequences still responds.",
+     "origin_id": null,
+     "origin_scores": {},
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "absent_explicit_claim",
+      "value": 1.0,
+      "scope": "inspected corpus; lexical check; paraphrases are not detected",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 1.0,
+      "coherence": 0.3,
+      "novelty": 1.0,
+      "specificity": 0.75,
+      "falsifiability": 1.0,
+      "diversity": 0.5
+     },
+     "score": 0.7975,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": {
+      "lead_status": "needs_semantic_resolution",
+      "verdict": "all_links_supported",
+      "research_actions": [
+       "bridge_review",
+       "qualification_review",
+       "ed73fcf363a41e96",
+       "152d768f932c8895"
+      ],
+      "incomplete": false
+     },
+     "evaluator": "discovery-synthesis-v1"
+    },
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-5ec64df108711c3b",
+     "text": "specific defined rules may explain changes in Collatz sequences that are attributed to state of cell.",
+     "pattern": "direct",
+     "subjects": [
+      "specific defined rules"
+     ],
+     "predicate": "affects",
+     "object": "Collatz sequences",
+     "via": [],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "specific defined rules",
+     "producer": "cpu_synthesis",
+     "model": null,
+     "operator": "competing_explanation",
+     "generation": 1,
+     "parent_ids": [
+      "cand-7c2c0ee92cb81253"
+     ],
+     "inherited": [
+      "state of cell may constrain Collatz sequences through rule (read as specific defined rules)."
+     ],
+     "added": "Competing driver specific defined rules of Collatz sequences",
+     "premises": [
+      {
+       "subject": "specific defined rules",
+       "predicate": "constrains",
+       "object": "Collatz sequences",
+       "evidence": {
+        "document_id": "2209-05995-p0001",
+        "quote": "By identifying and analyzing the forms of numbers, we discover that Collatz sequences are governed by very specific, well-defined rules, which we call cascades.",
+        "start": 117,
+        "end": 277,
+        "chunk_sha256": "cac68073f7d7b964e1c8b85556e58ea8b6fa94c12529e5bf1fedd33002f6ada5",
+        "source_class": "source_statement",
+        "evidence_id": "ev-9696fa3671cdf7"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes specific defined rules varies across the settings where the parent effect was seen."
+     ],
+     "predictions": [
+      "With specific defined rules held fixed, the parent effect on Collatz sequences shrinks."
+     ],
+     "falsification_test": "Hold specific defined rules fixed; the competing explanation fails if the parent effect is unchanged.",
+     "origin_id": null,
+     "origin_scores": {},
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "endpoints_co_mentioned",
+      "value": 0.3,
+      "document_id": "2209-05995-p0001",
+      "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 1.0,
+      "coherence": 0.6,
+      "novelty": 0.3,
+      "specificity": 1.0,
+      "falsifiability": 1.0,
+      "diversity": 1.0
+     },
+     "score": 0.78,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": null,
+     "evaluator": "discovery-synthesis-v1"
+    },
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-d8e9c0b41b7f8eac",
+     "text": "finite covering hypothesis may explain changes in strict complexity guarantee that are attributed to weaker assumption.",
+     "pattern": "direct",
+     "subjects": [
+      "finite covering hypothesis"
+     ],
+     "predicate": "affects",
+     "object": "strict complexity guarantee",
+     "via": [],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "finite covering hypothesis",
+     "producer": "cpu_synthesis",
+     "model": null,
+     "operator": "competing_explanation",
+     "generation": 1,
+     "parent_ids": [
+      "cand-6d94523253b51446"
+     ],
+     "inherited": [
+      "weaker assumption may affect strict complexity guarantee through Riemann hypothesis (read as finite covering hypothesis)."
+     ],
+     "added": "Competing driver finite covering hypothesis of strict complexity guarantee",
+     "premises": [
+      {
+       "subject": "finite covering hypothesis",
+       "predicate": "constrains",
+       "object": "strict complexity guarantee",
+       "evidence": {
+        "document_id": "2511-17716-p0001",
+        "quote": "A strict complexity guarantee for all primes remains conditional and depends on the finite covering hypothesis.",
+        "start": 1115,
+        "end": 1226,
+        "chunk_sha256": "26e95acbde320edf7d0bce7a319222f9c123b13b37a939e3ea635231389be367",
+        "source_class": "source_statement",
+        "evidence_id": "ev-9503c272c5901f"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes finite covering hypothesis varies across the settings where the parent effect was seen."
+     ],
+     "predictions": [
+      "With finite covering hypothesis held fixed, the parent effect on strict complexity guarantee shrinks."
+     ],
+     "falsification_test": "Hold finite covering hypothesis fixed; the competing explanation fails if the parent effect is unchanged.",
+     "origin_id": null,
+     "origin_scores": {},
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "endpoints_co_mentioned",
+      "value": 0.3,
+      "document_id": "2511-17716-p0001",
+      "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 1.0,
+      "coherence": 0.6,
+      "novelty": 0.3,
+      "specificity": 1.0,
+      "falsifiability": 1.0,
+      "diversity": 1.0
+     },
+     "score": 0.78,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": null,
+     "evaluator": "discovery-synthesis-v1"
+    },
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-97af84fcb8acaaaa",
+     "text": "weaker assumption may support quite sharp bounds through Riemann hypothesis.",
+     "pattern": "chain",
+     "subjects": [
+      "weaker assumption"
+     ],
+     "predicate": "supports",
+     "object": "quite sharp bounds",
+     "via": [
+      "Riemann hypothesis"
+     ],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "riemann hypothesis",
+     "producer": "frontier",
+     "model": null,
+     "operator": "seed",
+     "generation": 0,
+     "parent_ids": [],
+     "inherited": [],
+     "added": "",
+     "premises": [
+      {
+       "subject": "weaker assumption",
+       "predicate": "supports",
+       "object": "Riemann hypothesis",
+       "evidence": {
+        "document_id": "wiki-math-15636-p0001",
+        "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+        "start": 136,
+        "end": 489,
+        "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+        "source_class": "source_statement",
+        "evidence_id": "ev-3477cd01dcb257"
+       }
+      },
+      {
+       "subject": "weaker assumption",
+       "predicate": "supports",
+       "object": "Riemann hypothesis",
+       "evidence": {
+        "document_id": "wiki-math-285365-p0001",
+        "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+        "start": 136,
+        "end": 489,
+        "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+        "source_class": "source_statement",
+        "evidence_id": "ev-e5b7b7395bc8ea"
+       }
+      },
+      {
+       "subject": "Riemann hypothesis",
+       "predicate": "supports",
+       "object": "quite sharp bounds",
+       "evidence": {
+        "document_id": "wiki-math-15623-p0001",
+        "quote": "The Riemann hypothesis also implies quite sharp bounds for the growth rate of the zeta function in other regions of the critical strip.",
+        "start": 231,
+        "end": 366,
+        "chunk_sha256": "d5e837932b7083549df86896397ac0a7aa16bf5afb3a1770cda519bb2e1231f0",
+        "source_class": "source_statement",
+        "evidence_id": "ev-a9d47a3ae39959"
+       }
+      },
+      {
+       "subject": "Riemann hypothesis",
+       "predicate": "supports",
+       "object": "quite sharp bounds",
+       "evidence": {
+        "document_id": "wiki-math-285352-p0001",
+        "quote": "The Riemann hypothesis also implies quite sharp bounds for the growth rate of the zeta function in other regions of the critical strip.",
+        "start": 231,
+        "end": 366,
+        "chunk_sha256": "d5e837932b7083549df86896397ac0a7aa16bf5afb3a1770cda519bb2e1231f0",
+        "source_class": "source_statement",
+        "evidence_id": "ev-fd41e9acec45b2"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+     ],
+     "predictions": [],
+     "falsification_test": "Construct a coherent case where weaker assumption is accepted. The hypothesis fails if quite sharp bounds still fails in that case, or if the argument does not need Riemann hypothesis.",
+     "origin_id": "234fbb17a696",
+     "origin_scores": {
+      "source_support": 0.7,
+      "deductive_relevance": 0.529,
+      "novelty": 0.722
+     },
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "absent_explicit_claim",
+      "value": 1.0,
+      "scope": "inspected corpus; lexical check; paraphrases are not detected",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 1.0,
+      "coherence": 0.3,
+      "novelty": 1.0,
+      "specificity": 1.0,
+      "falsifiability": 0.7,
+      "diversity": 0.2
+     },
+     "score": 0.775,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": {
+      "lead_status": "needs_semantic_resolution",
+      "verdict": "all_links_supported",
+      "research_actions": [
+       "bridge_review",
+       "qualification_review",
+       "ed73fcf363a41e96",
+       "152d768f932c8895"
+      ],
+      "incomplete": false
+     },
+     "evaluator": "discovery-synthesis-v1"
+    },
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-d38f1c5de249b3dc",
+     "text": "suitable analog of Selberg trace formula and weaker assumption may jointly support Riemann hypothesis, each covering what the other leaves open.",
+     "pattern": "convergent",
+     "subjects": [
+      "suitable analog of Selberg trace formula",
+      "weaker assumption"
+     ],
+     "predicate": "jointly_support",
+     "object": "Riemann hypothesis",
+     "via": [],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "riemann hypothesis",
+     "producer": "frontier",
+     "model": null,
+     "operator": "seed",
+     "generation": 0,
+     "parent_ids": [],
+     "inherited": [],
+     "added": "",
+     "premises": [
+      {
+       "subject": "suitable analog of Selberg trace formula",
+       "predicate": "supports",
+       "object": "Riemann hypothesis",
+       "evidence": {
+        "document_id": "wiki-math-15637-p0001",
+        "quote": "Connes ( 1999, 2000 ) has described a relationship between the Riemann hypothesis and noncommutative geometry, and showed that a suitable analog of the Selberg trace formula for the action of the idèle class group on the adèle class space would imply the Riemann hypothesis.",
+        "start": 0,
+        "end": 274,
+        "chunk_sha256": "0c1bb3864e76dfe3faf627dfae05cc51c776bb8e75fde4498ae05a2c5d831f4e",
+        "source_class": "source_statement",
+        "evidence_id": "ev-c1ce9b6bc7be97"
+       }
+      },
+      {
+       "subject": "suitable analog of Selberg trace formula",
+       "predicate": "supports",
+       "object": "Riemann hypothesis",
+       "evidence": {
+        "document_id": "wiki-math-285366-p0001",
+        "quote": "Connes ( 1999, 2000 ) has described a relationship between the Riemann hypothesis and noncommutative geometry, and showed that a suitable analog of the Selberg trace formula for the action of the idèle class group on the adèle class space would imply the Riemann hypothesis.",
+        "start": 0,
+        "end": 274,
+        "chunk_sha256": "0c1bb3864e76dfe3faf627dfae05cc51c776bb8e75fde4498ae05a2c5d831f4e",
+        "source_class": "source_statement",
+        "evidence_id": "ev-4f832c6bdd0bbc"
+       }
+      },
+      {
+       "subject": "weaker assumption",
+       "predicate": "supports",
+       "object": "Riemann hypothesis",
+       "evidence": {
+        "document_id": "wiki-math-15636-p0001",
+        "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+        "start": 136,
+        "end": 489,
+        "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+        "source_class": "source_statement",
+        "evidence_id": "ev-3477cd01dcb257"
+       }
+      },
+      {
+       "subject": "weaker assumption",
+       "predicate": "supports",
+       "object": "Riemann hypothesis",
+       "evidence": {
+        "document_id": "wiki-math-285365-p0001",
+        "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+        "start": 136,
+        "end": 489,
+        "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+        "source_class": "source_statement",
+        "evidence_id": "ev-e5b7b7395bc8ea"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+     ],
+     "predictions": [],
+     "falsification_test": "Assess Riemann hypothesis against suitable analog of Selberg trace formula alone, weaker assumption alone, and both together. The hypothesis fails if the combined case adds nothing to the stronger single case.",
+     "origin_id": "66239302df49",
+     "origin_scores": {
+      "source_support": 0.65,
+      "deductive_relevance": 0.421,
+      "novelty": 0.75
+     },
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "endpoints_co_mentioned",
+      "value": 0.3,
+      "document_id": "wiki-math-15636-p0001",
+      "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 1.0,
+      "coherence": 1.0,
+      "novelty": 0.3,
+      "specificity": 1.0,
+      "falsifiability": 0.7,
+      "diversity": 0.2
+     },
+     "score": 0.775,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": null,
+     "evaluator": "discovery-synthesis-v1"
+    },
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-d3bdd347bd440940",
+     "text": "weaker assumption may support strong bounds through Riemann hypothesis.",
+     "pattern": "chain",
+     "subjects": [
+      "weaker assumption"
+     ],
+     "predicate": "supports",
+     "object": "strong bounds",
+     "via": [
+      "Riemann hypothesis"
+     ],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "riemann hypothesis",
+     "producer": "frontier",
+     "model": null,
+     "operator": "seed",
+     "generation": 0,
+     "parent_ids": [],
+     "inherited": [],
+     "added": "",
+     "premises": [
+      {
+       "subject": "weaker assumption",
+       "predicate": "supports",
+       "object": "Riemann hypothesis",
+       "evidence": {
+        "document_id": "wiki-math-15636-p0001",
+        "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+        "start": 136,
+        "end": 489,
+        "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+        "source_class": "source_statement",
+        "evidence_id": "ev-3477cd01dcb257"
+       }
+      },
+      {
+       "subject": "weaker assumption",
+       "predicate": "supports",
+       "object": "Riemann hypothesis",
+       "evidence": {
+        "document_id": "wiki-math-285365-p0001",
+        "quote": "Turán also showed that a somewhat weaker assumption, the nonexistence of zeros with real part greater than 1+ N −1/2+ε for large N in the finite Dirichlet series above, would also imply the Riemann hypothesis, but Montgomery (1983) showed that for all sufficiently large N these series have zeros with real part greater than 1 + (log log N )/(4 log N ).",
+        "start": 136,
+        "end": 489,
+        "chunk_sha256": "39c82b41f0d5eab5fe83ba6b1dca69af247defe37552e37cbc16205c67b256a2",
+        "source_class": "source_statement",
+        "evidence_id": "ev-e5b7b7395bc8ea"
+       }
+      },
+      {
+       "subject": "Riemann hypothesis",
+       "predicate": "supports",
+       "object": "strong bounds",
+       "evidence": {
+        "document_id": "wiki-math-15619-p0001",
+        "quote": "The Riemann hypothesis implies strong bounds on the growth of many other arithmetic functions, in addition to the primes counting function above.",
+        "start": 336,
+        "end": 481,
+        "chunk_sha256": "c3c15381d534de791267883ab8b67eaa70fb217d05c3ae93fdbd0af766ed23b7",
+        "source_class": "source_statement",
+        "evidence_id": "ev-6487a951e06230"
+       }
+      },
+      {
+       "subject": "Riemann hypothesis",
+       "predicate": "supports",
+       "object": "strong bounds",
+       "evidence": {
+        "document_id": "wiki-math-285348-p0001",
+        "quote": "The Riemann hypothesis implies strong bounds on the growth of many other arithmetic functions, in addition to the primes counting function above.",
+        "start": 336,
+        "end": 481,
+        "chunk_sha256": "c3c15381d534de791267883ab8b67eaa70fb217d05c3ae93fdbd0af766ed23b7",
+        "source_class": "source_statement",
+        "evidence_id": "ev-6d77b23e52258a"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+     ],
+     "predictions": [],
+     "falsification_test": "Construct a coherent case where weaker assumption is accepted. The hypothesis fails if strong bounds still fails in that case, or if the argument does not need Riemann hypothesis.",
+     "origin_id": "cad4af212e7b",
+     "origin_scores": {
+      "source_support": 0.7,
+      "deductive_relevance": 0.51,
+      "novelty": 0.75
+     },
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "absent_explicit_claim",
+      "value": 1.0,
+      "scope": "inspected corpus; lexical check; paraphrases are not detected",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 1.0,
+      "coherence": 0.3,
+      "novelty": 1.0,
+      "specificity": 1.0,
+      "falsifiability": 0.7,
+      "diversity": 0.2
+     },
+     "score": 0.775,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": {
+      "lead_status": "needs_semantic_resolution",
+      "verdict": "all_links_supported",
+      "research_actions": [
+       "bridge_review",
+       "qualification_review",
+       "ed73fcf363a41e96",
+       "152d768f932c8895"
+      ],
+      "incomplete": false
+     },
+     "evaluator": "discovery-synthesis-v1"
+    },
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-e4bf8099a43b9efc",
+     "text": "AI tools and geometry of Collatz graph may jointly drive construction, and their effects may compound.",
+     "pattern": "convergent",
+     "subjects": [
+      "AI tools",
+      "geometry of Collatz graph"
+     ],
+     "predicate": "jointly_drive",
+     "object": "construction",
+     "via": [],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "construction",
+     "producer": "frontier",
+     "model": null,
+     "operator": "seed",
+     "generation": 0,
+     "parent_ids": [],
+     "inherited": [],
+     "added": "",
+     "premises": [
+      {
+       "subject": "AI tools",
+       "predicate": "causes",
+       "object": "construction",
+       "evidence": {
+        "document_id": "2609-32140-p0001",
+        "quote": "This work is a human-AI collaboration: AI tools contributed substantially to the construction, the experiments and the writing.",
+        "start": 1270,
+        "end": 1397,
+        "chunk_sha256": "3f2f0581dd1b1eceeecff6a872beae81fec998d838ae918cbb02ed4eb0607a6c",
+        "source_class": "source_statement",
+        "evidence_id": "ev-ee359f1b7dd872"
+       }
+      },
+      {
+       "subject": "geometry of Collatz graph",
+       "predicate": "causes",
+       "object": "construction of regular expression",
+       "evidence": {
+        "document_id": "1907-00775-p0001",
+        "quote": "In this paper, we find that the geometry of the Collatz graph naturally leads to the construction of a regular expression, $\\texttt{reg}_k(x)$, which defines $\\mathcal{E} \\text{Pred}_k(x)$.",
+        "start": 714,
+        "end": 903,
+        "chunk_sha256": "379c6be0a01b05c05ce0f3274b7348c864b27798bed2d4b3f108dc226f2f5ea1",
+        "source_class": "source_statement",
+        "evidence_id": "ev-03e2fac0e5f6b3"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+     ],
+     "predictions": [],
+     "falsification_test": "Vary AI tools and geometry of Collatz graph separately and together. The hypothesis fails if the joint change in construction equals the sum of the separate changes.",
+     "origin_id": "c0a619a9d1bf",
+     "origin_scores": {
+      "source_support": 0.8,
+      "deductive_relevance": 0.414,
+      "novelty": 0.65
+     },
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "endpoints_co_mentioned",
+      "value": 0.3,
+      "document_id": "1907-00775-p0001",
+      "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 1.0,
+      "coherence": 1.0,
+      "novelty": 0.3,
+      "specificity": 0.6667,
+      "falsifiability": 0.7,
+      "diversity": 1.0
+     },
+     "score": 0.765,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": null,
+     "evaluator": "discovery-synthesis-v1"
+    },
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-4adac8d56e6e1bfc",
+     "text": "Infinity and past may interact in their effect on steps.",
+     "pattern": "convergent",
+     "subjects": [
+      "Infinity",
+      "past"
+     ],
+     "predicate": "jointly_affect",
+     "object": "steps",
+     "via": [],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "step",
+     "producer": "frontier",
+     "model": null,
+     "operator": "seed",
+     "generation": 0,
+     "parent_ids": [],
+     "inherited": [],
+     "added": "",
+     "premises": [
+      {
+       "subject": "Infinity",
+       "predicate": "increases",
+       "object": "steps",
+       "evidence": {
+        "document_id": "2305-16161-p0001",
+        "quote": "Infinity increasing steps on the Collatz sequences.",
+        "start": 0,
+        "end": 51,
+        "chunk_sha256": "2cb50f39f45b7ed25b1a2cdea0cb41c8a503900b22dd91427d7de430b8266a31",
+        "source_class": "source_statement",
+        "evidence_id": "ev-ee5254cf8fdc20"
+       }
+      },
+      {
+       "subject": "past",
+       "predicate": "constrains",
+       "object": "step",
+       "evidence": {
+        "document_id": "wiki-math-135458-p0001",
+        "quote": "There are a number of interesting models of random paths in which each step depends on the past in a complicated manner.",
+        "start": 266,
+        "end": 386,
+        "chunk_sha256": "088a6be26282a0a06ffa2d5d56514a5efe0757a2ba709e3e49a4c0f65475c731",
+        "source_class": "source_statement",
+        "evidence_id": "ev-4c7b0a3acd8a52"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+     ],
+     "predictions": [],
+     "falsification_test": "Vary Infinity and past separately and together. The hypothesis fails if the joint change in steps equals the sum of the separate changes.",
+     "origin_id": "4d70815499a1",
+     "origin_scores": {
+      "source_support": 0.8,
+      "deductive_relevance": 0.341,
+      "novelty": 0.65
+     },
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "endpoints_co_mentioned",
+      "value": 0.3,
+      "document_id": "2305-16161-p0001",
+      "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 1.0,
+      "coherence": 0.6,
+      "novelty": 0.3,
+      "specificity": 0.0,
+      "falsifiability": 0.7,
+      "diversity": 1.0
+     },
+     "score": 0.585,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": null,
+     "evaluator": "discovery-synthesis-v1"
+    },
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-c88b358afc254a96",
+     "text": "strict complexity guarantee and strong bounds may move together because both depend on finite covering hypothesis.",
+     "pattern": "divergent",
+     "subjects": [
+      "strict complexity guarantee",
+      "strong bounds"
+     ],
+     "predicate": "common_driver",
+     "object": "finite covering hypothesis",
+     "via": [],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "finite covering hypothesis",
+     "producer": "frontier",
+     "model": null,
+     "operator": "seed",
+     "generation": 0,
+     "parent_ids": [],
+     "inherited": [],
+     "added": "",
+     "premises": [
+      {
+       "subject": "finite covering hypothesis",
+       "predicate": "constrains",
+       "object": "strict complexity guarantee",
+       "evidence": {
+        "document_id": "2511-17716-p0001",
+        "quote": "A strict complexity guarantee for all primes remains conditional and depends on the finite covering hypothesis.",
+        "start": 1115,
+        "end": 1226,
+        "chunk_sha256": "26e95acbde320edf7d0bce7a319222f9c123b13b37a939e3ea635231389be367",
+        "source_class": "source_statement",
+        "evidence_id": "ev-9503c272c5901f"
+       }
+      },
+      {
+       "subject": "Riemann hypothesis",
+       "predicate": "supports",
+       "object": "strong bounds",
+       "evidence": {
+        "document_id": "wiki-math-15619-p0001",
+        "quote": "The Riemann hypothesis implies strong bounds on the growth of many other arithmetic functions, in addition to the primes counting function above.",
+        "start": 336,
+        "end": 481,
+        "chunk_sha256": "c3c15381d534de791267883ab8b67eaa70fb217d05c3ae93fdbd0af766ed23b7",
+        "source_class": "source_statement",
+        "evidence_id": "ev-6487a951e06230"
+       }
+      },
+      {
+       "subject": "Riemann hypothesis",
+       "predicate": "supports",
+       "object": "strong bounds",
+       "evidence": {
+        "document_id": "wiki-math-285348-p0001",
+        "quote": "The Riemann hypothesis implies strong bounds on the growth of many other arithmetic functions, in addition to the primes counting function above.",
+        "start": 336,
+        "end": 481,
+        "chunk_sha256": "c3c15381d534de791267883ab8b67eaa70fb217d05c3ae93fdbd0af766ed23b7",
+        "source_class": "source_statement",
+        "evidence_id": "ev-6d77b23e52258a"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+     ],
+     "predictions": [],
+     "falsification_test": "Track strict complexity guarantee and strong bounds across periods where finite covering hypothesis changes and where it does not. The hypothesis fails if they co-vary just as strongly when finite covering hypothesis is held fixed.",
+     "origin_id": "5af34f1680e8",
+     "origin_scores": {
+      "source_support": 0.8,
+      "deductive_relevance": 0.417,
+      "novelty": 0.708
+     },
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "endpoints_co_mentioned",
+      "value": 0.3,
+      "document_id": "2511-17716-p0001",
+      "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 0.0,
+      "coherence": 0.6,
+      "novelty": 0.3,
+      "specificity": 1.0,
+      "falsifiability": 0.7,
+      "diversity": 0.5
+     },
+     "score": 0.46,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": null,
+     "evaluator": "discovery-synthesis-v1"
+    },
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-d80c7087d972fb66",
+     "text": "strict complexity guarantee and quite sharp bounds may move together because both depend on finite covering hypothesis.",
+     "pattern": "divergent",
+     "subjects": [
+      "strict complexity guarantee",
+      "quite sharp bounds"
+     ],
+     "predicate": "common_driver",
+     "object": "finite covering hypothesis",
+     "via": [],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "finite covering hypothesis",
+     "producer": "frontier",
+     "model": null,
+     "operator": "seed",
+     "generation": 0,
+     "parent_ids": [],
+     "inherited": [],
+     "added": "",
+     "premises": [
+      {
+       "subject": "finite covering hypothesis",
+       "predicate": "constrains",
+       "object": "strict complexity guarantee",
+       "evidence": {
+        "document_id": "2511-17716-p0001",
+        "quote": "A strict complexity guarantee for all primes remains conditional and depends on the finite covering hypothesis.",
+        "start": 1115,
+        "end": 1226,
+        "chunk_sha256": "26e95acbde320edf7d0bce7a319222f9c123b13b37a939e3ea635231389be367",
+        "source_class": "source_statement",
+        "evidence_id": "ev-9503c272c5901f"
+       }
+      },
+      {
+       "subject": "Riemann hypothesis",
+       "predicate": "supports",
+       "object": "quite sharp bounds",
+       "evidence": {
+        "document_id": "wiki-math-15623-p0001",
+        "quote": "The Riemann hypothesis also implies quite sharp bounds for the growth rate of the zeta function in other regions of the critical strip.",
+        "start": 231,
+        "end": 366,
+        "chunk_sha256": "d5e837932b7083549df86896397ac0a7aa16bf5afb3a1770cda519bb2e1231f0",
+        "source_class": "source_statement",
+        "evidence_id": "ev-a9d47a3ae39959"
+       }
+      },
+      {
+       "subject": "Riemann hypothesis",
+       "predicate": "supports",
+       "object": "quite sharp bounds",
+       "evidence": {
+        "document_id": "wiki-math-285352-p0001",
+        "quote": "The Riemann hypothesis also implies quite sharp bounds for the growth rate of the zeta function in other regions of the critical strip.",
+        "start": 231,
+        "end": 366,
+        "chunk_sha256": "d5e837932b7083549df86896397ac0a7aa16bf5afb3a1770cda519bb2e1231f0",
+        "source_class": "source_statement",
+        "evidence_id": "ev-fd41e9acec45b2"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+     ],
+     "predictions": [],
+     "falsification_test": "Track strict complexity guarantee and quite sharp bounds across periods where finite covering hypothesis changes and where it does not. The hypothesis fails if they co-vary just as strongly when finite covering hypothesis is held fixed.",
+     "origin_id": "b1cf264f4364",
+     "origin_scores": {
+      "source_support": 0.8,
+      "deductive_relevance": 0.426,
+      "novelty": 0.731
+     },
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "endpoints_co_mentioned",
+      "value": 0.3,
+      "document_id": "2511-17716-p0001",
+      "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 0.0,
+      "coherence": 0.6,
+      "novelty": 0.3,
+      "specificity": 1.0,
+      "falsifiability": 0.7,
+      "diversity": 0.5
+     },
+     "score": 0.46,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": null,
+     "evaluator": "discovery-synthesis-v1"
+    },
+    {
+     "schema": "discovery-candidate-v1",
+     "candidate_id": "cand-c6c7476280de018c",
+     "text": "construction and Lean formalisation may move together because both depend on AI tools.",
+     "pattern": "divergent",
+     "subjects": [
+      "construction",
+      "Lean formalisation"
+     ],
+     "predicate": "common_driver",
+     "object": "AI tools",
+     "via": [],
+     "polarity": "positive",
+     "modality": "hypothetical",
+     "scope": "authorized snapshot",
+     "mechanism": "ai tool",
+     "producer": "frontier",
+     "model": null,
+     "operator": "seed",
+     "generation": 0,
+     "parent_ids": [],
+     "inherited": [],
+     "added": "",
+     "premises": [
+      {
+       "subject": "AI tools",
+       "predicate": "causes",
+       "object": "construction",
+       "evidence": {
+        "document_id": "2609-32140-p0001",
+        "quote": "This work is a human-AI collaboration: AI tools contributed substantially to the construction, the experiments and the writing.",
+        "start": 1270,
+        "end": 1397,
+        "chunk_sha256": "3f2f0581dd1b1eceeecff6a872beae81fec998d838ae918cbb02ed4eb0607a6c",
+        "source_class": "source_statement",
+        "evidence_id": "ev-ee359f1b7dd872"
+       }
+      },
+      {
+       "subject": "AI tools",
+       "predicate": "causes",
+       "object": "Lean formalisation",
+       "evidence": {
+        "document_id": "2606-15159-p0001",
+        "quote": "This work is a human-AI collaboration: AI tools (notably Anthropic's Claude, used through Claude Code) contributed substantially to the Lean formalisation, the experiments, and the writing; correspondingly, every result is machine-checked in Lean 4 / Mathlib (no sorry; two cited classical axioms, plus the native_decide compiler-trust base for the finite computations), so its correctness is independent of the tools used.",
+        "start": 1450,
+        "end": 1873,
+        "chunk_sha256": "70274d2e58bbf696a9d3f2a78ca1e028b2b42f83ddd55d5f48b86bc00701aa1e",
+        "source_class": "source_statement",
+        "evidence_id": "ev-d6b8a1b13ee4e9"
+       }
+      }
+     ],
+     "assumptions": [
+      "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+     ],
+     "predictions": [],
+     "falsification_test": "Track construction and Lean formalisation across periods where AI tools changes and where it does not. The hypothesis fails if they co-vary just as strongly when AI tools is held fixed.",
+     "origin_id": "1f55f08f55c2",
+     "origin_scores": {
+      "source_support": 0.8,
+      "deductive_relevance": 0.429,
+      "novelty": 0.628
+     },
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "gate": "passed",
+     "gate_reasons": [],
+     "novelty": {
+      "corpus": "endpoints_co_mentioned",
+      "value": 0.3,
+      "document_id": "2606-15159-p0001",
+      "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+      "run": "distinct_from_prior_candidates",
+      "external": "not_assessed"
+     },
+     "scores": {
+      "evidence": 0.0,
+      "coherence": 0.6,
+      "novelty": 0.3,
+      "specificity": 0.6667,
+      "falsifiability": 0.7,
+      "diversity": 1.0
+     },
+     "score": 0.435,
+     "score_coverage": 1.0,
+     "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+     "deepen": null,
+     "evaluator": "discovery-synthesis-v1"
+    }
+   ],
+   "generations": [
+    {
+     "generation": 0,
+     "population": 12,
+     "archive": 12,
+     "best_score": 0.915,
+     "mechanisms": 7,
+     "new": 12
+    },
+    {
+     "generation": 1,
+     "population": 15,
+     "archive": 18,
+     "best_score": 0.9375,
+     "mechanisms": 9,
+     "new": 6
+    },
+    {
+     "generation": 2,
+     "population": 15,
+     "archive": 20,
+     "best_score": 0.9375,
+     "mechanisms": 9,
+     "new": 2,
+     "exhausted": true
+    },
+    {
+     "generation": 3,
+     "population": 15,
+     "archive": 20,
+     "best_score": 0.9375,
+     "mechanisms": 9,
+     "new": 0
+    }
+   ],
+   "producers": {
+    "frontier": {
+     "producer": "frontier",
+     "status": "hypotheses",
+     "returned": 13,
+     "survivors": 13,
+     "relation_edges": 366,
+     "scoped_edges": 64,
+     "candidates_rejected": {
+      "abductive:no_explanatory_relation": 6,
+      "abductive:unrelated_bridge": 4,
+      "pre_thinker:artefact": 34,
+      "pre_thinker:malformed": 21,
+      "pre_thinker:restates_source": 2,
+      "pre_thinker:single_source": 5
+     },
+     "topic_terms": [
+      "collatz",
+      "map",
+      "finite",
+      "automata"
+     ],
+     "focus_terms": [
+      "collatz",
+      "map",
+      "finite",
+      "automata"
+     ],
+     "incomplete": false,
+     "stop_reason": null
+    },
+    "invention": {
+     "producer": "invention",
+     "status": "research_question",
+     "returned": 0,
+     "relationships": 1,
+     "complete": true
+    }
+   },
+   "producer_contributions": {
+    "cpu_synthesis": 3,
+    "frontier": 12
+   },
+   "operator_contributions": {
+    "competing_explanation": 2,
+    "downstream_extension": 3,
+    "recombination": 2,
+    "upstream_extension": 1
+   },
+   "synthesized_in_final": 3,
+   "rejected": 29,
+   "rejected_reasons": {
+    "duplicate": 19,
+    "weak term 'two immediate neighbors' (malformed)": 3,
+    "weak term 'smaller bound S' (malformed)": 3,
+    "weak term '34' (malformed)": 3,
+    "circular": 1
+   },
+   "quarantined": [
+    {
+     "candidate_id": "cand-44d2dab45bc5955b",
+     "reasons": [
+      "outside the objective's terms"
+     ],
+     "text": "construction and Lean formalisation may common driver writing through AI tools."
+    },
+    {
+     "candidate_id": "cand-50f43f4f5449dcc9",
+     "reasons": [
+      "outside the objective's terms"
+     ],
+     "text": "construction and Lean formalisation may common driver experiments through AI tools."
+    },
+    {
+     "candidate_id": "cand-cffcc9145f7e83a7",
+     "reasons": [
+      "outside the objective's terms"
+     ],
+     "text": "suitable analog of Selberg trace formula and weaker assumption may jointly support quite sharp bounds through Riemann hypothesis."
+    },
+    {
+     "candidate_id": "cand-fa5dc9c5d97e3b1e",
+     "reasons": [
+      "unresolved head-noun bridge"
+     ],
+     "text": "previous state of one neighboring cell may affect Collatz sequences through state of cell, rule."
+    },
+    {
+     "candidate_id": "cand-1a532770f4b8fb7f",
+     "reasons": [
+      "outside the objective's terms"
+     ],
+     "text": "suitable analog of Selberg trace formula and weaker assumption may affect strict complexity guarantee through Riemann hypothesis."
+    }
+   ],
+   "deepened": 3,
+   "weights": {
+    "evidence": 0.25,
+    "coherence": 0.2,
+    "novelty": 0.2,
+    "specificity": 0.15,
+    "falsifiability": 0.15,
+    "diversity": 0.05
+   },
+   "options": {
+    "max_generations": 3,
+    "population": 30,
+    "max_new": 60,
+    "max_seconds": 120.0,
+    "per_mechanism": 3,
+    "deepen_top": 3,
+    "plateau": 2,
+    "external_calls": 6,
+    "min_improvement": 0.01,
+    "external": false,
+    "producers": [
+     "frontier",
+     "invention"
+    ]
+   },
+   "novelty_scope": "inspected corpus only (lexical); not worldwide novelty; external prior art not assessed",
+   "stop_reason": "converged",
+   "incomplete": false,
+   "elapsed_seconds": 7.851,
+   "report": "Discovery synthesis on 'Collatz map and finite automata': 15 UNVERIFIED_HYPOTHESIS leads after 3 generation(s); stop reason: converged.\nNone is established; each needs the listed test. Novelty is checked only against the inspected sources.\n1. [UNVERIFIED_HYPOTHESIS] previous state of one neighboring cell may constrain rule through state of cell. (seed, frontier; score 0.91, coverage 1.00)\n   Established premises: wiki-math-214269-p0001, wiki-math-214413-p0001.\n   Disproof test: Compare settings where previous state of one neighboring cell differs while other inputs are matched. The hypothesis fails if rule does not stay bounded with previous state of one neighboring cell, or if fixing state of cell removes no part of the effect.\n2. [UNVERIFIED_HYPOTHESIS] state of cell may constrain Collatz sequences through rule (read as specific defined rules). (seed, frontier; score 0.88, coverage 1.00)\n   Established premises: wiki-math-214413-p0001, 2209-05995-p0001.\n   Disproof test: Compare settings where state of cell differs while other inputs are matched. The hypothesis fails if Collatz sequences does not stay bounded with state of cell, or if fixing rule (read as specific defined rules) removes no part of the effect.\n3. [UNVERIFIED_HYPOTHESIS] weaker assumption may affect strict complexity guarantee through Riemann hypothesis (read as finite covering hypothesis). (seed, frontier; score 0.83, coverage 1.00)\n   Established premises: wiki-math-15636-p0001, wiki-math-285365-p0001, 2511-17716-p0001.\n   Disproof test: Compare settings where weaker assumption differs while other inputs are matched. The hypothesis fails if strict complexity guarantee does not change with weaker assumption, or if fixing Riemann hypothesis (read as finite covering hypothesis) removes no part of the effect.\n4. [UNVERIFIED_HYPOTHESIS] suitable analog of Selberg trace formula may affect strict complexity guarantee through Riemann hypothesis (read as finite covering hypothesis). (seed, frontier; score 0.83, coverage 1.00)\n   Established premises: wiki-math-15637-p0001, wiki-math-285366-p0001, 2511-17716-p0001.\n   Disproof test: Compare settings where suitable analog of Selberg trace formula differs while other inputs are matched. The hypothesis fails if strict complexity guarantee does not change with suitable analog of Selberg trace formula, or if fixing Riemann hypothesis (read as finite covering hypothesis) removes no part of the effect.\n5. [UNVERIFIED_HYPOTHESIS] previous state of one neighboring cell may increase Collatz sequences through state of cell, rule. (upstream_extension, cpu_synthesis; score 0.80, coverage 1.00)\n   Established premises: wiki-math-214269-p0001, wiki-math-214413-p0001, 2209-05995-p0001.\n   Speculative step: Upstream driver previous state of one neighboring cell acting through state of cell.\n   Disproof test: Vary previous state of one neighboring cell with state of cell held fixed; the extension fails if Collatz sequences still responds.\n   Deepen: needs_semantic_resolution.\n6. [UNVERIFIED_HYPOTHESIS] specific defined rules may explain changes in Collatz sequences that are attributed to state of cell. (competing_explanation, cpu_synthesis; score 0.78, coverage 1.00)\n   Established premises: 2209-05995-p0001.\n   Speculative step: Competing driver specific defined rules of Collatz sequences.\n   Disproof test: Hold specific defined rules fixed; the competing explanation fails if the parent effect is unchanged.\n7. [UNVERIFIED_HYPOTHESIS] finite covering hypothesis may explain changes in strict complexity guarantee that are attributed to weaker assumption. (competing_explanation, cpu_synthesis; score 0.78, coverage 1.00)\n   Established premises: 2511-17716-p0001.\n   Speculative step: Competing driver finite covering hypothesis of strict complexity guarantee.\n   Disproof test: Hold finite covering hypothesis fixed; the competing explanation fails if the parent effect is unchanged.\n8. [UNVERIFIED_HYPOTHESIS] weaker assumption may support quite sharp bounds through Riemann hypothesis. (seed, frontier; score 0.78, coverage 1.00)\n   Established premises: wiki-math-15636-p0001, wiki-math-285365-p0001, wiki-math-15623-p0001, wiki-math-285352-p0001.\n   Disproof test: Construct a coherent case where weaker assumption is accepted. The hypothesis fails if quite sharp bounds still fails in that case, or if the argument does not need Riemann hypothesis.\n   Deepen: needs_semantic_resolution.\n9. [UNVERIFIED_HYPOTHESIS] suitable analog of Selberg trace formula and weaker assumption may jointly support Riemann hypothesis, each covering what the other leaves open. (seed, frontier; score 0.78, coverage 1.00)\n   Established premises: wiki-math-15637-p0001, wiki-math-285366-p0001, wiki-math-15636-p0001, wiki-math-285365-p0001.\n   Disproof test: Assess Riemann hypothesis against suitable analog of Selberg trace formula alone, weaker assumption alone, and both together. The hypothesis fails if the combined case adds nothing to the stronger single case.\n10. [UNVERIFIED_HYPOTHESIS] weaker assumption may support strong bounds through Riemann hypothesis. (seed, frontier; score 0.78, coverage 1.00)\n   Established premises: wiki-math-15636-p0001, wiki-math-285365-p0001, wiki-math-15619-p0001, wiki-math-285348-p0001.\n   Disproof test: Construct a coherent case where weaker assumption is accepted. The hypothesis fails if strong bounds still fails in that case, or if the argument does not need Riemann hypothesis.\n   Deepen: needs_semantic_resolution.",
+   "external": {
+    "status": "cpu_only"
+   }
+  },
+  "incomplete": false,
+  "orchestration": {
+   "schema": "compound-orchestration-v1",
+   "mode": "research",
+   "request": {
+    "request_id": "53b790ba12f74a968d32985b6e586fdd",
+    "tenant_id": "open_problems_2",
+    "question_sha256": "ff5bf983458edc6bbbae8eb2d28332d880c125df8ab5421e05dcdf0ebb38610a",
+    "caller_id": null,
+    "scoped": false,
+    "strict": false,
+    "policy_version": "1",
+    "snapshot_id": null,
+    "as_of": null,
+    "mode": "research"
+   },
+   "plan": {
+    "schema": "compound-plan-v1",
+    "tasks": [
+     {
+      "task_id": "q1.discovery.synthesis",
+      "capability": "discovery.synthesis",
+      "goal": "discovery_synthesis",
+      "depends_on": [],
+      "origin": "plan"
+     }
+    ],
+    "gaps": [],
+    "decisions": [
+     {
+      "task": "q1",
+      "intent": "discovery_synthesis",
+      "types": [
+       "discovery_synthesis"
+      ],
+      "chosen": [
+       "discovery.synthesis"
+      ],
+      "rejected": []
+     }
+    ]
+   },
+   "plan_digest": "bbb712e3f1fc7c3d",
+   "stop_reason": "completed",
+   "executed": [
+    {
+     "task_id": "q1.discovery.synthesis",
+     "capability_id": "discovery.synthesis",
+     "capability_version": "1.0.0",
+     "status": "ok",
+     "answer_status": "hypotheses",
+     "complete": true,
+     "stop_reason": null,
+     "claim_ids": [
+      "cl-e391ffc3f663a7",
+      "cl-56c43655d16422",
+      "cl-24cccb1855840f",
+      "cl-1f114d883784cc",
+      "cl-bf77cf9654f550",
+      "cl-da2291feaef9fe",
+      "cl-eb7c7e0a9ce68e",
+      "cl-5fad428ae5f82b",
+      "cl-54790494e751ca",
+      "cl-03d613f321c3d4",
+      "cl-d70c99731d940a",
+      "cl-170d0dfb6ab324",
+      "cl-10dcddd91f414d",
+      "cl-0b2f80c77e3874",
+      "cl-79961622dc104d"
+     ],
+     "claim_statuses": {
+      "cl-e391ffc3f663a7": "unverified_hypothesis",
+      "cl-56c43655d16422": "unverified_hypothesis",
+      "cl-24cccb1855840f": "unverified_hypothesis",
+      "cl-1f114d883784cc": "unverified_hypothesis",
+      "cl-bf77cf9654f550": "unverified_hypothesis",
+      "cl-da2291feaef9fe": "unverified_hypothesis",
+      "cl-eb7c7e0a9ce68e": "unverified_hypothesis",
+      "cl-5fad428ae5f82b": "unverified_hypothesis",
+      "cl-54790494e751ca": "unverified_hypothesis",
+      "cl-03d613f321c3d4": "unverified_hypothesis",
+      "cl-d70c99731d940a": "unverified_hypothesis",
+      "cl-170d0dfb6ab324": "unverified_hypothesis",
+      "cl-10dcddd91f414d": "unverified_hypothesis",
+      "cl-0b2f80c77e3874": "unverified_hypothesis",
+      "cl-79961622dc104d": "unverified_hypothesis"
+     },
+     "evidence_ids": [],
+     "errors": [],
+     "usage": {}
+    }
+   ],
+   "follow_ups": [],
+   "ledger": {
+    "claims": 15,
+    "evidence": 17,
+    "duplicates": 0,
+    "by_status": {
+     "unverified_hypothesis": 15
+    },
+    "conflicts": [],
+    "hypotheses_promoted": 0
+   },
+   "budget": {
+    "limits": {
+     "max_rounds": 3,
+     "max_node_calls": 24,
+     "max_seconds": 300,
+     "max_parallel": 2,
+     "max_external_calls": 6,
+     "max_tokens_out": 48000,
+     "max_tokens_in": 12000,
+     "max_cost_micro_usd": 0,
+     "max_claims": 64,
+     "max_candidates": 60
+    },
+    "used": {
+     "node_calls": 1,
+     "rounds": 1,
+     "external_calls": 0,
+     "tokens_out": 0,
+     "tokens_in": 0,
+     "cost_micro_usd": 0,
+     "claims": 0,
+     "candidates": 0
+    },
+    "elapsed_seconds": 7.9568
+   },
+   "versions": {
+    "discovery.synthesis": "1.0.0"
+   },
+   "response_owner": "meta_orchestrator",
+   "hypotheses_promoted": 0,
+   "index_writes": 0,
+   "external_calls": [],
+   "publication": {
+    "decision": "single_task_passthrough",
+    "task_id": "q1.discovery.synthesis",
+    "answer_status": "hypotheses"
+   },
+   "decision_digest": "dc3c5f6ec5d4d77d",
+   "fallback": {
+    "configured": false,
+    "trigger_status": "hypotheses",
+    "used": false,
+    "reason": "not_configured"
+   },
+   "intent": {
+    "schema": "compound-intent-v1",
+    "planner_status": "single",
+    "tasks": [
+     {
+      "key": "q1",
+      "intent": "discovery_synthesis",
+      "query": "Synthesize: Collatz map and finite automata."
+     }
+    ]
+   }
+  }
+ },
+ "reply": "Discovery synthesis on 'Collatz map and finite automata': 15 UNVERIFIED_HYPOTHESIS leads after 3 generation(s); stop reason: converged.\nNone is established; each needs the listed test. Novelty is checked only against the inspected sources.\n1. [UNVERIFIED_HYPOTHESIS] previous state of one neighboring cell may constrain rule through state of cell. (seed, frontier; score 0.91, coverage 1.00)\n   Established premises: wiki-math-214269-p0001, wiki-math-214413-p0001.\n   Disproof test: Compare settings where previous state of one neighboring cell differs while other inputs are matched. The hypothesis fails if rule does not stay bounded with previous state of one neighboring cell, or if fixing state of cell removes no part of the effect.\n2. [UNVERIFIED_HYPOTHESIS] state of cell may constrain Collatz sequences through rule (read as specific defined rules). (seed, frontier; score 0.88, coverage 1.00)\n   Established premises: wiki-math-214413-p0001, 2209-05995-p0001.\n   Disproof test: Compare settings where state of cell differs while other inputs are matched. The hypothesis fails if Collatz sequences does not stay bounded with state of cell, or if fixing rule (read as specific defined rules) removes no part of the effect.\n3. [UNVERIFIED_HYPOTHESIS] weaker assumption may affect strict complexity guarantee through Riemann hypothesis (read as finite covering hypothesis). (seed, frontier; score 0.83, coverage 1.00)\n   Established premises: wiki-math-15636-p0001, wiki-math-285365-p0001, 2511-17716-p0001.\n   Disproof test: Compare settings where weaker assumption differs while other inputs are matched. The hypothesis fails if strict complexity guarantee does not change with weaker assumption, or if fixing Riemann hypothesis (read as finite covering hypothesis) removes no part of the effect.\n4. [UNVERIFIED_HYPOTHESIS] suitable analog of Selberg trace formula may affect strict complexity guarantee through Riemann hypothesis (read as finite covering hypothesis). (seed, frontier; score 0.83, coverage 1.00)\n   Established premises: wiki-math-15637-p0001, wiki-math-285366-p0001, 2511-17716-p0001.\n   Disproof test: Compare settings where suitable analog of Selberg trace formula differs while other inputs are matched. The hypothesis fails if strict complexity guarantee does not change with suitable analog of Selberg trace formula, or if fixing Riemann hypothesis (read as finite covering hypothesis) removes no part of the effect.\n5. [UNVERIFIED_HYPOTHESIS] previous state of one neighboring cell may increase Collatz sequences through state of cell, rule. (upstream_extension, cpu_synthesis; score 0.80, coverage 1.00)\n   Established premises: wiki-math-214269-p0001, wiki-math-214413-p0001, 2209-05995-p0001.\n   Speculative step: Upstream driver previous state of one neighboring cell acting through state of cell.\n   Disproof test: Vary previous state of one neighboring cell with state of cell held fixed; the extension fails if Collatz sequences still responds.\n   Deepen: needs_semantic_resolution.\n6. [UNVERIFIED_HYPOTHESIS] specific defined rules may explain changes in Collatz sequences that are attributed to state of cell. (competing_explanation, cpu_synthesis; score 0.78, coverage 1.00)\n   Established premises: 2209-05995-p0001.\n   Speculative step: Competing driver specific defined rules of Collatz sequences.\n   Disproof test: Hold specific defined rules fixed; the competing explanation fails if the parent effect is unchanged.\n7. [UNVERIFIED_HYPOTHESIS] finite covering hypothesis may explain changes in strict complexity guarantee that are attributed to weaker assumption. (competing_explanation, cpu_synthesis; score 0.78, coverage 1.00)\n   Established premises: 2511-17716-p0001.\n   Speculative step: Competing driver finite covering hypothesis of strict complexity guarantee.\n   Disproof test: Hold finite covering hypothesis fixed; the competing explanation fails if the parent effect is unchanged.\n8. [UNVERIFIED_HYPOTHESIS] weaker assumption may support quite sharp bounds through Riemann hypothesis. (seed, frontier; score 0.78, coverage 1.00)\n   Established premises: wiki-math-15636-p0001, wiki-math-285365-p0001, wiki-math-15623-p0001, wiki-math-285352-p0001.\n   Disproof test: Construct a coherent case where weaker assumption is accepted. The hypothesis fails if quite sharp bounds still fails in that case, or if the argument does not need Riemann hypothesis.\n   Deepen: needs_semantic_resolution.\n9. [UNVERIFIED_HYPOTHESIS] suitable analog of Selberg trace formula and weaker assumption may jointly support Riemann hypothesis, each covering what the other leaves open. (seed, frontier; score 0.78, coverage 1.00)\n   Established premises: wiki-math-15637-p0001, wiki-math-285366-p0001, wiki-math-15636-p0001, wiki-math-285365-p0001.\n   Disproof test: Assess Riemann hypothesis against suitable analog of Selberg trace formula alone, weaker assumption alone, and both together. The hypothesis fails if the combined case adds nothing to the stronger single case.\n10. [UNVERIFIED_HYPOTHESIS] weaker assumption may support strong bounds through Riemann hypothesis. (seed, frontier; score 0.78, coverage 1.00)\n   Established premises: wiki-math-15636-p0001, wiki-math-285365-p0001, wiki-math-15619-p0001, wiki-math-285348-p0001.\n   Disproof test: Construct a coherent case where weaker assumption is accepted. The hypothesis fails if strong bounds still fails in that case, or if the argument does not need Riemann hypothesis.\n   Deepen: needs_semantic_resolution."
+}

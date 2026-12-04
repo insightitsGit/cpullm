@@ -1,0 +1,111 @@
+# Frontier and Discovery Synthesis on the open-problems chunks
+
+Date: 2026-12-04. Branch `claude/cpullm-master-implementation-xlk0se` (not merged to main).
+
+## What was run
+
+- **Corpus.** `scripts/build_corpus.py` selected 2,826 passages from 2,799 sources that bear on the Collatz,
+  Goldbach and Erdős–Straus conjectures, the Riemann hypothesis, and the cross-field links the semantic proposals
+  found (Ihara zeta, random matrices/GUE, stopping times and martingales, automata).
+  - By source: wiki_math 1,871, arXiv 608, cross-field arXiv 302, ProofWiki 10, Wikipedia 7, primer 1.
+  - Two Wikipedia pages are still noise.
+- **Ingest.** The passages went into a new tenant, `open-problems-2`, with `consolidate="end"`.
+  - Time: 4,130 s, all spent in the CPU sentence encoder. Peak RSS was 3.9 GB.
+  - The first attempt never finished. `merge_chunks` re-read and rewrote the whole relation table once per
+    document, so ingest time grew quadratically with the number of documents. Fixed in `6c3fafb` with a regression test.
+- **Nodes.** `scripts/run.py` sent `orchestration={"mode": "research", "deepen_top": 2, "synthesis": "auto"}`.
+  - Frontier, 8 topics: the orchestrator ran Frontier, then Deepen on the top two, then the Discovery Synthesis
+    node on the Frontier seeds.
+  - "Synthesize:", 6 cross-field pairs: the Discovery Synthesis node directly.
+- **Outputs.** Receipts are in `out/receipts/`, the per-run log is `out/runs.json`, and `scripts/summarize.py`
+  produced `out/summary.json`.
+
+## Guarantees held
+
+- Every output is `UNVERIFIED_HYPOTHESIS`.
+- `hypotheses_promoted = 0` and no index writes, in all 14 runs.
+- Every lead cites the chunks it was built from and states a disproof test.
+- No external model was called.
+
+## What came back
+
+The "on-topic" column counts returned leads whose text names the topic's own words, for example "collatz" for
+Collatz. It measures topic drift, not quality.
+
+| Run | Frontier (returned / generated, on-topic) | Synthesis leads, on-topic of top 10 |
+|---|---|---|
+| Frontier: Collatz conjecture | 36 / 165, **0/36** | 30, **0/10** |
+| Frontier: Goldbach conjecture | 36 / 130, 13/36 | 30, 4/10 |
+| Frontier: Erdős–Straus conjecture | 35 / 158, **0/35** | 30, **0/10** |
+| Frontier: Riemann hypothesis | 34 / 191, 32/34 | 30, 9/10 |
+| Frontier: zeros of the Riemann zeta function | 50 / 369, 34/50 | 30, 7/10 |
+| Frontier: Ihara zeta function | 29 / 236, 2/29 | 30, 0/10 |
+| Frontier: random matrix theory | 35 / 194, 5/35 | 30, 4/10 |
+| Frontier: stopping time of the Collatz map | 6 / 55 (shortage), 0/6 | none; bridge ran, judged "adequate" |
+| Synthesize: zeta zeros + random matrix theory | — | 30, 6/10 |
+| Synthesize: Ihara zeta + Riemann hypothesis | — | 30, 7/10 |
+| Synthesize: Collatz stopping time + random walk | — | 30, 8/10 |
+| Synthesize: Collatz map + finite automata | — | 15, 3/10 |
+| Synthesize: Erdős–Straus + Egyptian fractions | — | 30, 0/10 |
+| Synthesize: Goldbach + circle method | — | 30, 4/10 |
+
+### Representative leads (all unverified)
+
+**Riemann hypothesis.** This was the best-focused run.
+
+- "quite sharp bounds and strong bounds may stand or fall together because both rest on Riemann hypothesis"
+- "a suitable analog of the Selberg trace formula may support the weak Goldbach conjecture through the
+  (generalized) Riemann hypothesis"
+
+Both restate known conditional structure: results of the form "under GRH …", and Selberg trace formula analogues.
+They are correct-shaped but not new.
+
+**Zeta zeros + random matrix theory.** The top recombination lead:
+
+- "percolation transition may decrease local quantum field theory through distribution of largest eigenvalue
+  λ_max, loop-erased random walk, …"
+
+It chains statistical-physics abstracts and does not touch the zeta–GUE link, which the semantic-reframe round
+had already tested (GUE spacing variance 0.173 vs GOE 0.285).
+
+**Collatz map + finite automata.**
+
+- "state of cell may constrain Collatz sequences through rule"
+
+This is the only Collatz-specific structural lead. It points at the automaton or transducer view, which
+`analogy_tests.collatz_transducer` already makes exact for n ≤ 1e5.
+
+**Collatz stopping time + random walk.** The leads are about loop-erased random walks and freezing transitions, not
+about the Collatz stopping time. The relevant prediction (random-walk stopping slope 6.95 vs the observed 6.80) is
+already in the semantic-reframe receipts.
+
+## Defects found (not fixed in this round)
+
+1. **Generic focus words cause topic drift.** For "Collatz conjecture" the focus terms were `collatz` and
+   `conjecture`. Every Collatz passage loses to the many passages stating "X implies Y conjecture", so all 36
+   Frontier leads were about Cramér, Legendre, Andrica, twin-prime and Goldbach. Erdős–Straus drifted the same way.
+   - Fix to consider: when a topic has a distinctive name word, drop the generic words (conjecture, hypothesis,
+     theory, function, map, time) from the focus terms, or require the name word.
+2. **The name "Erdős" was cut to the focus term `erdo`.** The topic tokenizer strips the accented letter instead of
+   folding it, so "Erdős–Straus" never matches the corpus spelling "Erdos–Straus". `term_relations.fold`
+   already handles this and could be reused.
+3. **Synthesis seeds ignore the topic when Frontier drifts.** Collatz, Goldbach, Erdős–Straus, "Erdős–Straus +
+   Egyptian fractions" and "Goldbach + circle method" produced the same top three leads (GRH → Andrica via the
+   Parity conjecture; Hasse → Legendre/Andrica via the Weil conjectures). Synthesis evolves whatever the
+   seeds are and has no check of its own that the seeds match the requested topic.
+4. **The bridge judges adequacy without checking the topic.** "Stopping time of the Collatz map" ended in a
+   shortage: 6 leads against a target of 10, none on topic. As designed, the orchestrator scheduled the bridge
+   (`discovery_repair`). The bridge answered "adequate on the original query; stop reason adequate_candidates" and
+   tried no repaired query, although none of its leads names Collatz or stopping. Its adequacy test counts
+   candidates, not whether they are on topic.
+
+## Verdict
+
+- **Pipeline.** The nodes ran end to end at research scale and every safety property held: nothing was promoted
+  or written to the index, every lead cites its premises, and every lead states a disproof test.
+- **Open problems.** None of the four moved. No lead is a candidate result.
+- **On-topic leads.** The Riemann hypothesis leads restate known conditional structure. The automata lead points
+  at a view that was already tested.
+- **Collatz and Erdős–Straus.** Their runs are dominated by topic drift: defects 1–4 above.
+- **Value of the run.** It found defects that make Frontier and Synthesis weaker on name-led topics. Fixing 1–4
+  should come before running these nodes on open problems again.
