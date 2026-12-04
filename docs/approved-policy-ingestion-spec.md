@@ -87,3 +87,24 @@ The six remaining decisions were all insufficient:
 - `dev-86` (expected yes) needs facts and rules for the compensation claim. The source supports using the offer letter to evidence terms.
 
 This measures retrieval and decision replay with reviewed inputs. Automatic extraction from unfamiliar policy documents remains a separate experiment.
+
+The proposed [CPU-first keyphrase fallback](cpu-first-keyphrase-fallback-spec.md) adds a local extraction stage for retrieval hints.
+
+### Optional interpretation assistance
+
+Configure `Appliance(policy_assistant=callback)` to suggest checks on unresolved approved-policy requests. The callback accepts a system prompt and a JSON string containing the policy topic, scenario, approved rule conditions and their cited excerpts, and unconfirmed fact names. Configure the callback with a provider authorized to receive that data. Its JSON reply supplies only `rule_ids` and `fact_requests`.
+
+CPU-LLM bounds and validates both lists against the approved rules and unknown facts. It exposes valid suggestions under `policy.assistance` with status `unverified_suggestion`. The deterministic decision uses the full approved rule set and caller-supplied facts. The caller can confirm any missing fact and resubmit it through the ordinary scenario format. The callback is optional and completed decisions use CPU-LLM alone.
+
+The proposed [bounded evidence recovery stage](evidence-recovery-spec.md) uses these suggestions alongside local context and retrieval checks.
+
+### Verified partial policy answers
+
+Call `app.evaluate_policy_claims({claim_id: approved_policy_request, ...}, caller=caller, as_of=as_of)`
+with up to eight explicit reviewed-policy requests. Each request goes through PrismThinker's
+policy evaluator. PrismShine checks the governing source excerpts before the response exposes
+them as cited evidence. The response is `partial` when some claims yield verified decisions
+and others remain unresolved. Each claim retains its own status, reasoning, and citations.
+
+The caller supplies the claims and established scenario facts. Grammar Logic can guide that
+decomposition, and automatic compilation from raw passages remains future work.

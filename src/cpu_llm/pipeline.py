@@ -198,6 +198,7 @@ class Appliance:
         small_talk: bool = True,
         external_llm_fallback: ExternalLLMFallback | None = None,
         query_rewriter: Any = None,
+        policy_assistant: Any = None,
         literature_reviewer: Any = None,
         prismlexicon: bool = False,
         state_dir: str | Path | None = None,
@@ -214,6 +215,9 @@ class Appliance:
         if query_rewriter is not None and not callable(query_rewriter):
             raise ValueError("query_rewriter must be a callable or None")
         self.query_rewriter = query_rewriter
+        if policy_assistant is not None and not callable(policy_assistant):
+            raise ValueError("policy_assistant must be a callable or None")
+        self.policy_assistant = policy_assistant
         if literature_reviewer is not None and not callable(literature_reviewer):
             raise ValueError('literature_reviewer must be a callable or None')
         self.literature_reviewer = literature_reviewer
@@ -749,6 +753,12 @@ class Appliance:
                                      budget=budget, as_of=as_of, caller=caller)
 
     @lexical_delivery
+    def evaluate_policy_claims(self, claims, *, caller=None, as_of=None):
+        """Return per-claim verified decisions for explicitly reviewed policy requests."""
+        from cpu_llm.policy_claims import evaluate_claims
+
+        return evaluate_claims(self, claims, caller=caller, as_of=as_of)
+
     def ask(
         self,
         message: str,
@@ -785,6 +795,7 @@ class Appliance:
         compute: bool | dict | None = None,
         orchestration: bool | dict | None = None,
         hybrid: dict | None = None,
+        recovery: dict | None = None,
     ) -> dict[str, Any]:
         """Separate explicit compound requests; each task uses the full pipeline."""
         from cpu_llm.request_planner import dispatch_request
@@ -793,6 +804,10 @@ class Appliance:
         raw_message = message
         enabled, content = requested(message, strict_evidence)
         enabled = enabled or getattr(self, 'strict_evidence', False)
+        if recovery is not None:
+            from cpu_llm.evidence_recovery import validate_recovery
+
+            recovery = validate_recovery(recovery)
         if re.match(r"^\s*(?:approved )?policy:", content, re.IGNORECASE):
             if (any((discover, imagine, deep, math, finance, invent, nammade))
                     or any(value is not None for value in (propositions, payment, authority, objective,
@@ -801,7 +816,8 @@ class Appliance:
                 raise ValueError("Submit policy decisions and other specialist requests separately.")
             from cpu_llm.policy_node import execute_policy
 
-            return execute_policy(self, content, caller=caller, as_of=as_of, strict=enabled)
+            return execute_policy(self, content, caller=caller, as_of=as_of, strict=enabled,
+                                  recovery=recovery)
         if orchestration is not None or hybrid is not None:
             # Opt-in Meta-Intelligence Orchestrator (Design 01). The default path below is unchanged.
             from cpu_llm.compound.orchestrator import run_orchestrated, validate_orchestration
@@ -1128,7 +1144,17 @@ class Appliance:
             causal_graph=causal_graph, realization=realization, account=account, grade=grade,
             child_safety=child_safety, session_id=session_id, caller=caller, as_of=as_of)
         result = dispatch_request(self, message, propositions, options)
-        if not specialist and getattr(self, "query_rewriter", None) is not None:
+        if recovery is not None and not specialist and session_id is None and not any(
+                value is not None for value in (propositions, payment, authority, objective, hypothesis, causal_graph)):
+            if recovery["recursive"]:
+                from cpu_llm.recursive_retrieval import run_recursive_retrieval
+
+                result = run_recursive_retrieval(self, dispatch_request, message, options, result, recovery)
+            else:
+                from cpu_llm.evidence_recovery import recover_retrieval
+
+                result = recover_retrieval(self, dispatch_request, message, propositions, options, result, recovery)
+        elif recovery is None and not specialist and getattr(self, "query_rewriter", None) is not None:
             from cpu_llm.query_rewrite import retry_retrieval
 
             if self.guard.check(raw_message).decision == "allow":
@@ -1147,7 +1173,7 @@ class Appliance:
             result['original_message'] = raw_message
         remember_invention(self, key, result)
         fallback = getattr(self, 'external_llm_fallback', None)
-        if (fallback is not None and fallback.enabled and not specialist and session_id is None
+        if (recovery is None and fallback is not None and fallback.enabled and not specialist and session_id is None
                 and not any((discover, imagine, deep, math, finance))
                 and self.guard.check(raw_message).decision == 'allow'):
             result = fallback.apply(raw_message, result)
@@ -1176,7 +1202,8 @@ class Appliance:
         caller: Any | None = None,
         as_of: int | None = None,
         _response_budget: int | None = None,
-        _retrieval_hint: str | None = None,
+        _retrieval_hint: str | tuple[str, ...] | None = None,
+        _retained_hits: list | None = None,
     ) -> dict[str, Any]:
         if realization not in {"deterministic", "evidence_neural", "model01"}:
             raise ValueError("realization must be deterministic, evidence_neural, or model01")
@@ -1333,6 +1360,7 @@ class Appliance:
                 "allowed_sources": None if context is None else context.allowed_sources,
                 "as_of": as_of,
                 "retrieval_hint": _retrieval_hint,
+                "retained_hits": _retained_hits,
             }
             if effective is None and _open_sense_question(chosen, as_of=as_of, allowed=checker.check(message).decision == 'allow'):
                 sense_outcome = _sense_clarification(self, message, session_key)
@@ -3262,7 +3290,8 @@ def _retrieve(appliance: Appliance):
         # dedicated retry, one rewrite can add scoped candidates.
         seen = {str(hit['document_id']) for hit in hits}
         variants = intent.get('dictionary', {}).get('variants', [])[:1]
-        if (hint := turn.get("retrieval_hint")) and hint != message and hint not in variants:
+        hint = turn.get("retrieval_hint")
+        if isinstance(hint, str) and hint != message and hint not in variants:
             variants = [*variants, hint]
         for variant in variants:
             variant_tensor = appliance.index.encode_query(variant)
@@ -3274,6 +3303,21 @@ def _retrieve(appliance: Appliance):
                 if str(hit['document_id']) not in seen:
                     hits.append(hit)
                     seen.add(str(hit['document_id']))
+        if isinstance(hint, tuple):
+            fused = {}
+            scores = {}
+            for phrase in hint:
+                if allowed is None:
+                    ranked = appliance.index.search(phrase, top_k=5, as_of=as_of)
+                else:
+                    ranked = appliance.index.search_allowed(phrase, set(allowed), top_k=5, as_of=as_of)
+                for rank, hit in enumerate(ranked, 1):
+                    key = str(hit['document_id'])
+                    if key not in seen:
+                        fused.setdefault(key, hit)
+                        scores[key] = scores.get(key, 0) + 1 / (60 + rank)
+            for key in sorted(scores, key=scores.get, reverse=True)[:retrieval_budget]:
+                hits.append(fused[key])
         hits = keep_allowed(hits, allowed)
         # These legacy lookup helpers read current rows without a validity
         # predicate. Historical turns must use only time-filtered searches.
@@ -3289,6 +3333,14 @@ def _retrieve(appliance: Appliance):
         hits, attribute_search = retrieve_missing_attribute(
             appliance.index, message, hits, intent, allowed=allowed, as_of=as_of)
         hits = rank_channel_hits(hits, intent)
+        if (retained := turn.get("retained_hits")) is not None:
+            # This list belongs to one recursive request. Reapply source scope
+            # before using any hit from a previous round.
+            prior = keep_allowed(retained, allowed)
+            by_id = {hit["document_id"]: hit for hit in prior}
+            by_id.update((hit["document_id"], hit) for hit in hits)
+            hits = list(by_id.values())[:15]
+            retained[:] = hits[:10]
         from cpu_llm.corrections import conflict_among
 
         conflict = conflict_among(appliance.memory, hits)

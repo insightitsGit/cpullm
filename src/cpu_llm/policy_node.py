@@ -223,7 +223,7 @@ def read_policy_source(app, prefix, *, as_of=None):
     return rows, snapshot
 
 
-def execute_policy(app, message, *, caller=None, as_of=None, strict=False):
+def execute_policy(app, message, *, caller=None, as_of=None, strict=False, recovery=None):
     from cpu_llm.pipeline import _caller_for
 
     def response(status, text, details=None, evidence=None):
@@ -242,7 +242,11 @@ def execute_policy(app, message, *, caller=None, as_of=None, strict=False):
         from cpu_llm.policy_ingestion import APPROVED_REQUEST
 
     request_pattern = APPROVED_REQUEST if approved else _REQUEST
-    if len(message) > MAX_TEXT or not (request := request_pattern.fullmatch(message.strip())):
+    parsed_message = message.strip()
+    if approved and recovery and recovery["date"]:
+        parsed_message = re.sub(r"(?im)^(Effective on: )today[ \t]*(?=\r?\nScenario:)",
+                                lambda match: match[1] + recovery["date"], parsed_message, count=1)
+    if len(message) > MAX_TEXT or not (request := request_pattern.fullmatch(parsed_message)):
         if approved:
             return response("needs_clarification", "Provide Approved policy, Source, Effective on, and Scenario.")
         return response("needs_clarification", "Provide Policy, Source, and Scenario on separate lines.")
@@ -257,6 +261,8 @@ def execute_policy(app, message, *, caller=None, as_of=None, strict=False):
     except ValueError:
         return response("insufficient_evidence", "The policy snapshot could not be read within validation limits.")
     details = {"stage": "policy_rule", "source": prefix, "as_of": snapshot}
+    if parsed_message != message.strip():
+        details["date_resolution"] = {"value": recovery["date"], "source": "declared_timezone"}
     try:
         topic = request["topic"].casefold().strip()
         if approved:
@@ -274,9 +280,22 @@ def execute_policy(app, message, *, caller=None, as_of=None, strict=False):
         return response("unsupported", str(exc), details)
     if not clauses:
         return response("insufficient_evidence", "No supported section for the requested policy was found.", details)
+
+    assistant = (getattr(app, "policy_assistant", None)
+                 if approved and (recovery is None or recovery["model"]) else None)
+
+    def add_suggestions(facts):
+        if assistant is not None:
+            from cpu_llm.policy_assist import suggest_policy_checks
+
+            suggestions = suggest_policy_checks(assistant, topic, request["scenario"], clauses, facts)
+            if suggestions is not None:
+                details["assistance"] = suggestions
+
     try:
         result = evaluate_policy(clauses, ancestors, request["scenario"])
     except PolicyFormatError as exc:
+        add_suggestions({})
         return response("needs_clarification", str(exc), details)
     result["rules"] = [{"id": key, "allowed": rule.allowed, "overrides": rule.overrides,
                         "conditions": rule.groups, "evidence": rule.evidence}
@@ -288,6 +307,8 @@ def execute_policy(app, message, *, caller=None, as_of=None, strict=False):
                 evidence.append(span)
     details.update(result)
     outcome = result["decision"]
+    if outcome in {"clarify", "insufficient"}:
+        add_suggestions(result["facts"])
     if outcome == "clarify":
         text = "The decision depends on: " + ", ".join(result["decisive_unknowns"]) + "."
         return response("needs_clarification", text, details, evidence)

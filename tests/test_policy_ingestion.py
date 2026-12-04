@@ -81,6 +81,60 @@ def test_requires_exact_approval_and_fresh_source(tmp_path):
     app.catalog_chunks.assert_not_called()
 
 
+def test_optional_policy_assistant_suggests_checks_without_deciding(tmp_path):
+    app, _ = fixture(tmp_path)
+    reviewed = draft(app)
+    app.publish_policy(reviewed, approval_sha256=reviewed["approval_sha256"])
+    request = query(scenario="unused")
+    baseline = app.ask(request)
+    app.policy_assistant = Mock(return_value='{"rule_ids":["final"],"fact_requests":["final sale"]}')
+    result = app.ask(request)
+    assert result["policy"].pop("assistance") == {
+        "status": "unverified_suggestion", "rule_ids": ["final"], "fact_requests": ["final sale"],
+    }
+    assert result == baseline
+    app.policy_assistant.assert_called_once()
+    assert EXCEPTION in app.policy_assistant.call_args.args[1]
+    app.ask(query())
+    app.policy_assistant.assert_called_once()
+
+    for raw in (
+        '{"rule_ids":["unknown"],"fact_requests":[]}',
+        '{"rule_ids":["standard"],"fact_requests":["unused"]}',
+        '{"rule_ids":["standard"],"fact_requests":[],"decision":"allow"}',
+    ):
+        app.policy_assistant.return_value = raw
+        assert app.ask(request) == baseline
+    app.policy_assistant.side_effect = TimeoutError
+    assert app.ask(request) == baseline
+
+
+def test_reviewed_claims_return_verified_partial_with_grounding(tmp_path):
+    app, chunks = fixture(tmp_path)
+    quote = ("You do not have to order and pay for the product yourself - "
+             "a friend, local council, charity or housing association can do it for you.")
+    chunks["vat-p0001"] = quote
+    reviewed = app.draft_policy(
+        "vat", "paying for a qualifying aid",
+        llm_policy_extractor(lambda _: {"rules": [
+            rule("someone-else-can-pay", "allow", "qualifying aid", "vat-p0001", quote),
+        ]}),
+        effective_from="2026-07-01",
+    )
+    app.publish_policy(reviewed, approval_sha256=reviewed["approval_sha256"])
+    suffix = "\nSource: vat\nEffective on: 2026-07-03\nScenario:\nqualifying aid"
+    result = app.evaluate_policy_claims({
+        "Payment by another person": "Approved policy: paying for a qualifying aid" + suffix,
+        "Refund after purchase": "Approved policy: refund after purchase" + suffix,
+    })
+    assert result["answer_status"] == "partial", [(t["status"], t["text"], t.get("grounding")) for t in result["task_results"]]
+    payment, refund = result["task_results"]
+    assert payment["policy"]["decision"] == "allow"
+    assert payment["grounding"][0]["shine_ok"] is True
+    assert result["answer_evidence"][0]["quote"] == quote
+    assert refund["status"] == "insufficient_evidence"
+
+
 def test_effective_dates_overlap_and_publication_retry(tmp_path):
     app, _ = fixture(tmp_path)
     first = draft(app, effective_until="2026-08-01")
