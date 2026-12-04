@@ -134,6 +134,19 @@ def test_possibilistic_necessity_is_one_minus_possibility_of_complement():
 
 # --- embed-first mode spot-checks ---
 
+def test_appliance_can_call_any_node_both_ways():
+    from cpu_llm.pipeline import Appliance
+    app = object.__new__(Appliance)
+    app.tenant_id = "test"
+    assert len(app.reasoning_nodes()) == 18
+    decided = app.reason("probabilistic", prior=0.5, likelihood_if_true=0.9, likelihood_if_false=0.1)
+    assert decided["value"] == pytest.approx(0.9) and decided["index_write"] is False
+    embedded = app.reason("fuzzy", mode="embed", signals=[0.75, 0.45], theta=0.5)
+    assert embedded["representation"] == [0.5, 0.0] and embedded["claim_status"] == CLAIM_STATUS
+    with pytest.raises(ValueError):
+        app.reason("fuzzy", mode="sideways", degrees=[0.5])
+
+
 def test_embed_modes_produce_representations():
     assert get("fuzzy").embed(signals=[0.75, 0.45], theta=0.5) == [0.5, 0.0]
     probs = get("probabilistic").embed(scores=[2.0, 0.0, 0.0])

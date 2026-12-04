@@ -881,6 +881,31 @@ class Appliance:
                            "reason": "no_eligible_shift" if shift is None else "guard"})
         return {"prepared": prepared, "fallback": fallback, "stages": stages}
 
+    def reasoning_nodes(self):
+        """List the conceptual-reasoning nodes (name, mathematical equivalent, supported modes)."""
+        from cpu_llm.reasoning import describe
+        return describe()
+
+    def reason(self, node, *, mode="decide", **payload):
+        """Call one conceptual-reasoning node by name. Advisory: it never changes a deterministic answer and
+        writes nothing to the index. ``mode='decide'`` returns the node's graded verdict; ``mode='embed'``
+        returns its representation. Both carry ``claim_status='UNVERIFIED_HYPOTHESIS'``."""
+        from cpu_llm.reasoning import get
+        from cpu_llm.reasoning.base import ReasoningResult
+        engine = get(node)
+        if mode == "embed":
+            out = engine.embed(**payload)
+            if isinstance(out, ReasoningResult):
+                return out.public()
+            if hasattr(out, "tolist"):
+                out = out.tolist()
+            return dict(schema=f"reasoning.{node}.embed", node=node, mode="embed",
+                        claim_status="UNVERIFIED_HYPOTHESIS", promotion="blocked", index_write=False,
+                        representation=out)
+        if mode != "decide":
+            raise ValueError("mode must be 'decide' or 'embed'")
+        return engine.decide(**payload).public()
+
     @lexical_delivery
     def ask(
         self,
