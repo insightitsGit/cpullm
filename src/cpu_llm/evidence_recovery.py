@@ -23,14 +23,18 @@ def validate_recovery(config):
         return None
     if not isinstance(config, dict) or set(config) - {
             "rounds", "timezone", "location", "model", "trace", "keyphrase_connections",
-            "evidence_refinement", "recursive"}:
+            "evidence_refinement", "recursive", "staged", "reviewed_plans"}:
         raise ValueError("unknown recovery option")
     rounds = config.get("rounds", 5)
     if type(rounds) is not int or not 1 <= rounds <= 10:
         raise ValueError("recovery rounds must be between 1 and 10")
-    flags = ("model", "trace", "keyphrase_connections", "evidence_refinement", "recursive")
+    flags = ("model", "trace", "keyphrase_connections", "evidence_refinement", "recursive", "staged")
     if any(type(config.get(key, False)) is not bool for key in flags):
         raise ValueError("recovery flags must be Boolean")
+    plans = config.get("reviewed_plans")
+    if plans is not None and (not config.get("staged") or not isinstance(plans, (list, tuple))
+                              or len(plans) > 32):
+        raise ValueError("reviewed_plans requires staged recovery and at most 32 plans")
     location = config.get("location")
     if location is not None and (not isinstance(location, str) or not 1 <= len(location.strip()) <= 100
                                  or any(not char.isprintable() for char in location)):
@@ -43,7 +47,8 @@ def validate_recovery(config):
     if timezone is not None and zone is None:
         raise ValueError("recovery timezone must be an IANA timezone")
     return {"rounds": rounds, "date": datetime.now(zone).date().isoformat() if zone else None,
-            "location": location, **{key: config.get(key, False) for key in flags}}
+            "location": location, "reviewed_plans": plans,
+            **{key: config.get(key, False) for key in flags}}
 
 
 def _model_hint(complete, data):

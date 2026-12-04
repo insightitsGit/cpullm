@@ -42,7 +42,8 @@ def _next_prompt(question, keywords, passages, used, complete, blueprint=None):
     return None
 
 
-def run_recursive_retrieval(app, dispatch, question, options, initial, config):
+def run_recursive_retrieval(app, dispatch, question, options, initial, config, *,
+                            retained_hits=None, expanded=None):
     if (initial.get("answer_status") != "insufficient_evidence"
             or initial.get("guard_decision") != "allow"
             or any(initial.get(key) for key in ("task_results", "access_error", "needs_clarification"))
@@ -51,7 +52,8 @@ def run_recursive_retrieval(app, dispatch, question, options, initial, config):
 
     masks = interpret_prompt(question)["phrase_masks"]
     annotations = (initial.get("prompt_ingestion") or {}).get("annotations", {}).get("spans", [])
-    blueprint = build_blueprint(question, masks, annotations)
+    backend = getattr(getattr(app, "references", None), "backend", None)
+    blueprint = build_blueprint(question, masks, annotations, reference_backend=backend)
     keywords = tuple(term for term in _connection_phrases(question, masks)
                      if 0 < len(term) <= 100 and term.isprintable()
                      and app.guard.check(term).decision == "allow")
@@ -64,7 +66,26 @@ def run_recursive_retrieval(app, dispatch, question, options, initial, config):
     prompt = keywords if len(keywords) >= 2 else None
     result = initial
     stop = "no_keywords"
-    retained_hits = []
+    if retained_hits is None:
+        retained_hits = []
+    if expanded is not None:
+        payload = expanded["payload"]
+        blueprint = payload.get("grammar_blueprint") or blueprint
+        evidence.update((row["chunk_id"], row) for row in payload["retrieved_passages"])
+        seen_passages.update(evidence)
+        for item in (initial.get("recursive_retrieval") or {}).get("rounds", []):
+            prior = item.get("retrieval_prompt")
+            if isinstance(prior, str):
+                used.add(prior.strip().casefold())
+        prompt = _next_prompt(question, keywords, list(evidence.values()), used, None, blueprint)
+        if prompt is None and blueprint is not None:
+            prompt = _next_prompt(question, keywords, list(evidence.values()), used, None)
+        stop = "no_new_prompt"
+        if prompt is not None:
+            if len(prompt) > 500 or not prompt.isprintable() or app.guard.check(prompt).decision != "allow":
+                prompt = None
+            else:
+                used.add(prompt.strip().casefold())
     for index in range(config["rounds"]):
         if prompt is None:
             break
@@ -108,6 +129,8 @@ def run_recursive_retrieval(app, dispatch, question, options, initial, config):
             break
         used.add(prompt.strip().casefold())
     receipt = {"rounds": rounds, "stop_reason": stop}
+    if config["trace"]:
+        receipt["returned_evidence"] = list(evidence.values())[:24]
     if config["trace"] and blueprint is not None:
         receipt["grammar_logic"] = {"blueprint": blueprint, "candidate_chunk_ids":
                                    evidence_candidates(blueprint, list(evidence.values()))}

@@ -4,18 +4,24 @@ from cpu_llm.grammar_logic import build_blueprint
 from cpu_llm.query_dictionary import interpret_prompt
 
 
-def resolve_blueprint_claims(app, question, plans, *, caller=None, as_of=None):
+def resolve_blueprint_claims(app, question, plans, *, caller=None, as_of=None, baseline=None, expanded=None):
     if not isinstance(plans, (list, tuple)) or len(plans) > 32:
         raise ValueError("reviewed claim plans must be a list of at most 32 entries")
-    baseline = app.ask(question, caller=caller, as_of=as_of, recovery={"recursive": True, "trace": True})
+    if baseline is None:
+        baseline = app.ask(question, caller=caller, as_of=as_of, recovery={"recursive": True, "trace": True})
     if (baseline.get("answer_status") != "insufficient_evidence"
             or baseline.get("guard_decision") != "allow"):
         return baseline
-    blueprint = (baseline.get("recursive_retrieval") or {}).get("grammar_logic", {}).get("blueprint")
+    payload = expanded["payload"] if expanded is not None else None
+    blueprint = (payload or {}).get("grammar_blueprint")
+    if blueprint is None:
+        blueprint = (baseline.get("recursive_retrieval") or {}).get("grammar_logic", {}).get("blueprint")
     if blueprint is None:
         intent = interpret_prompt(question)
         annotations = (baseline.get("prompt_ingestion") or {}).get("annotations", {}).get("spans", [])
-        blueprint = build_blueprint(question, intent["phrase_masks"], annotations)
+        backend = getattr(getattr(app, "references", None), "backend", None)
+        blueprint = build_blueprint(question, intent["phrase_masks"], annotations,
+                                    reference_backend=backend)
     if blueprint is None:
         return baseline
 
@@ -41,6 +47,7 @@ def resolve_blueprint_claims(app, question, plans, *, caller=None, as_of=None):
         return {**baseline, "claim_matches": decisions}
 
     reviewed = app.evaluate_policy_claims(claims, caller=caller, as_of=as_of)
+    retrieved = {row["chunk_id"]: row["excerpt"] for row in payload["retrieved_passages"]} if payload is not None else None
     tasks = reviewed["task_results"]
     lines = []
     unresolved = []
@@ -55,6 +62,12 @@ def resolve_blueprint_claims(app, question, plans, *, caller=None, as_of=None):
                 task.pop("policy")
                 task.pop("grounding", None)
                 task.update(status="insufficient_evidence", text="The governing rule is outside the reviewed claim plan.",
+                            answer_evidence=[])
+            elif retrieved is not None and any(
+                    proof["quote"] not in retrieved.get(proof["document_id"], "") for proof in task["answer_evidence"]):
+                task.pop("policy")
+                task.pop("grounding", None)
+                task.update(status="insufficient_evidence", text="The expanded request did not retrieve the governing evidence.",
                             answer_evidence=[])
         if task["answer_evidence"]:
             scope = ", ".join(task["assumptions"])

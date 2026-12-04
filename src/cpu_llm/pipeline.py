@@ -765,6 +765,64 @@ class Appliance:
 
         return resolve_blueprint_claims(self, question, plans, caller=caller, as_of=as_of)
 
+    def prepare_expanded_policy_prompt(self, question, *, plans=None, caller=None, as_of=None):
+        """Assemble a reasoning prompt from a scoped retrieval or reviewed-claim run."""
+        from cpu_llm.expanded_policy_prompt import assemble_expanded_policy_prompt
+
+        if plans is None:
+            result = self.ask(question, caller=caller, as_of=as_of, recovery={"recursive": True, "trace": True})
+        else:
+            result = self.answer_reviewed_blueprint(question, plans, caller=caller, as_of=as_of)
+        backend = getattr(getattr(self, "references", None), "backend", None)
+        return assemble_expanded_policy_prompt(question, result, reference_backend=backend)
+
+    async def deliberate_policy_prompt(self, question, *, plans=None, caller=None, as_of=None):
+        """Run an offline Cognition review over the expanded policy prompt."""
+        from cpu_llm.policy_deliberation import deliberate_expanded_policy
+
+        prepared = self.prepare_expanded_policy_prompt(question, plans=plans, caller=caller, as_of=as_of)
+        return await deliberate_expanded_policy(prepared)
+
+    async def suggest_policy_fallback(self, question, complete, *, cognition=False, plans=None,
+                                      caller=None, as_of=None):
+        """Request an unverified model interpretation when scoped policy evidence is insufficient."""
+        from time import perf_counter
+        from cpu_llm.expanded_policy_fallback import suggest_expanded_policy_answer
+        from cpu_llm.expanded_policy_prompt import assemble_expanded_policy_prompt
+
+        started = perf_counter()
+        result = self.ask(question, caller=caller, as_of=as_of,
+                          recovery={"staged": True, "reviewed_plans": plans})
+        stages = list((result.get("staged_recovery") or {}).get("stages") or [])
+        if not stages:
+            stages.append({"stage": "normal_answer", "status": result.get("answer_status") or result.get("status"),
+                           "elapsed_ms": round((perf_counter() - started) * 1000, 2),
+                           "reply": (result.get("reply") or {}).get("text"),
+                           "stop_reason": "returned_before_recovery"})
+        if plans is not None and not any(stage["stage"] == "reviewed_logic" for stage in stages):
+            from cpu_llm.blueprint_claims import resolve_blueprint_claims
+
+            started = perf_counter()
+            result = resolve_blueprint_claims(self, question, plans, caller=caller, as_of=as_of,
+                                             baseline=result)
+            stages.append({"stage": "reviewed_claims", "status": result.get("answer_status"),
+                           "elapsed_ms": round((perf_counter() - started) * 1000, 2),
+                           "matches": result.get("claim_matches", []),
+                           "outcomes": [{"id": row["id"], "status": row["status"]}
+                                        for row in result.get("reviewed_claims", [])]})
+        started = perf_counter()
+        prepared = assemble_expanded_policy_prompt(question, result)
+        stages.append({"stage": "final_expand", "status": prepared["payload"]["status"],
+                       "elapsed_ms": round((perf_counter() - started) * 1000, 2),
+                       "chunk_ids": [row["chunk_id"] for row in prepared["payload"]["retrieved_passages"]]})
+        started = perf_counter()
+        fallback = await suggest_expanded_policy_answer(prepared, complete, cognition=cognition)
+        stages.append({"stage": "llm_fallback", "status": fallback["status"], "cognition": cognition,
+                       "elapsed_ms": round((perf_counter() - started) * 1000, 2),
+                       "proposed_decision": (fallback.get("proposal") or {}).get("decision"),
+                       "error_type": fallback.get("error_type")})
+        return {"prepared": prepared, "fallback": fallback, "stages": stages}
+
     def ask(
         self,
         message: str,
@@ -1149,10 +1207,18 @@ class Appliance:
             payment=payment, authority=authority, objective=objective, hypothesis=hypothesis,
             causal_graph=causal_graph, realization=realization, account=account, grade=grade,
             child_safety=child_safety, session_id=session_id, caller=caller, as_of=as_of)
+        from time import perf_counter
+
+        started = perf_counter()
         result = dispatch_request(self, message, propositions, options)
         if recovery is not None and not specialist and session_id is None and not any(
                 value is not None for value in (propositions, payment, authority, objective, hypothesis, causal_graph)):
-            if recovery["recursive"]:
+            if recovery["staged"]:
+                from cpu_llm.staged_policy_recovery import run_staged_recovery
+
+                result = run_staged_recovery(self, dispatch_request, message, options, result, recovery,
+                                             initial_ms=round((perf_counter() - started) * 1000, 2))
+            elif recovery["recursive"]:
                 from cpu_llm.recursive_retrieval import run_recursive_retrieval
 
                 result = run_recursive_retrieval(self, dispatch_request, message, options, result, recovery)

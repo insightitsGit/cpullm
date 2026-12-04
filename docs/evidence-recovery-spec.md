@@ -58,6 +58,52 @@ evidence. It uses the action and object to guide the next search and records
 candidate chunk IDs by field in the recursive trace. Candidate links indicate
 phrase overlap. Verified decisions still require the usual evidence checks.
 
+When an optional reference backend is configured, the blueprint can retain
+entity-binding candidates across sentences in the current question and scenario.
+It verifies character offsets against the original text. An explicit intent
+followed by “is this allowed?” records an action reference independently of
+the entity backend. These bindings do not create policy facts or establish scope.
+
+Call `app.prepare_expanded_policy_prompt(question, plans=plans)` to assemble a
+reasoning prompt from a scoped retrieval or reviewed-claim run. The optional
+plans use the reviewed-claim path. The returned JSON-compatible payload holds
+the original request, grammar and reference bindings, bounded excerpts from
+initial and recursive retrieval, reviewed checks, and reported unknowns.
+The method also renders the payload as text and makes no additional model call.
+
+Call `await app.deliberate_policy_prompt(question, plans=plans)` to pass the
+expanded prompt to PrismCognition in offline mode. The returned artifact is
+unverified planning metadata. Raw retrieved passages are supplied as context,
+without registering them as verified claim-level judgments. This path leaves
+all existing policy decisions and citations unchanged.
+
+Call `await app.suggest_policy_fallback(question, complete, cognition=False)`
+to prepare the same payload and optionally ask a caller-configured LLM for an
+interpretation when the result remains insufficient or partial. Set
+`cognition=True` to add offline planning notes first. The callback must be
+authorized to receive the scoped passages. CPU-LLM validates the proposal
+shape and citation IDs and returns it as unverified. The model proposal does
+not become a policy decision.
+
+Select `app.ask(question, recovery={"staged": True})` to run the recovery
+subgraph after an insufficient ordinary answer. ChorusGraph runs the local
+recovery checks, a first recursive pass, prompt expansion, and a second
+recursive pass seeded by the expanded payload. Both recursive passes evaluate
+the original question and share retained hits. Each pass has the configured
+round limit. The graph exits early when the result is no longer insufficient.
+`suggest_policy_fallback` uses this path before building the final expanded
+payload and calling its optional LLM. Neither recursive pass uses the LLM.
+
+Pass `reviewed_plans` inside staged recovery to evaluate approved claims with
+PrismThinker immediately after the first expansion. A supported claim must cite
+governing evidence present in that expanded payload. The second recursive pass
+can seek additional evidence while the graph retains an already verified partial.
+
+Inspect `staged_recovery.stages` for normal-answer, recovery, expansion, and
+recursive-pass status, timing, and chunk IDs. Recursive records retain their
+query and stop reason. The fallback entry point returns the same trace followed
+by optional reviewed-claim checks, final expansion, and LLM fallback status.
+
 The rule parser also handles pronoun-led modal and auxiliary questions, questions
 after a scenario, and explicit intent followed by an “is this allowed?” question.
 Recursive passes retain up to ten earlier scoped hits and allow new candidates

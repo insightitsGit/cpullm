@@ -21,13 +21,49 @@ def _terms(text):
     return {word for word in re.findall(r"\b\w{3,}\b", text.casefold()) if word not in _STOP}
 
 
-def build_blueprint(message, masks, annotations=()):
+def _reference_bindings(message, backend):
+    if backend is None or len(message) > 4000:
+        return []
+    bindings = []
+    for boundary in list(re.finditer(r"[.!?]\s+", message))[:10]:
+        offset = boundary.end()
+        mention_text = re.split(r"[.!?]", message[offset:], maxsplit=1)[0]
+        context = message[:offset].rstrip()
+        if not re.search(r"\b(?:it|its|he|him|his|she|her|they|them|their|this|that|these|those)\b",
+                         mention_text, re.I):
+            continue
+        try:
+            proposed, _ = backend.analyze(context, mention_text)
+        except Exception:
+            continue
+        for item in proposed:
+            start, end = item.get("start"), item.get("end")
+            left, right = item.get("source_start"), item.get("source_end")
+            if (all(type(value) is int for value in (start, end, left, right))
+                    and 0 <= start < end <= len(mention_text) and 0 <= left < right <= len(context)
+                    and context[left:right] == item.get("antecedent")):
+                bindings.append({"mention": mention_text[start:end], "start": offset + start,
+                                 "end": offset + end, "antecedent": context[left:right],
+                                 "source_start": left, "source_end": right,
+                                 "kind": "entity_candidate", "backend": item.get("backend")})
+    return bindings
+
+
+def build_blueprint(message, masks, annotations=(), *, reference_backend=None):
     indirect = _INDIRECT.match(message)
     modal = _MODAL.search(message)
     if indirect is not None and (modal is None or indirect.start() < modal.start()):
         fields = indirect.groupdict()
         fields["action_meaning"] = fields["action"]
         fields["stated_events"] = _events(message[indirect.end():])
+        reference = re.search(r"\b(?:this|that)\b", message[indirect.end("modal"):indirect.end()], re.I)
+        start = indirect.end("modal") + reference.start()
+        fields["reference_bindings"] = [{
+            "mention": reference[0], "start": start, "end": start + len(reference[0]),
+            "antecedent": message[indirect.start("action"):indirect.end("object")],
+            "source_start": indirect.start("action"), "source_end": indirect.end("object"),
+            "kind": "proposed_action", "backend": "grammar",
+        }, *_reference_bindings(message, reference_backend)]
         return fields
     if modal is None:
         return None
@@ -61,7 +97,8 @@ def build_blueprint(message, masks, annotations=()):
     if not obj:
         return None
     return {"subject": actor, "modal": modal["modal"], "action": verb, "action_meaning": meaning,
-            "object": obj, "stated_events": _events(scenario)}
+            "object": obj, "stated_events": _events(scenario),
+            "reference_bindings": _reference_bindings(message, reference_backend)}
 
 
 def _events(text):

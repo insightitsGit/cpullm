@@ -156,6 +156,11 @@ def test_reviewed_claims_return_verified_partial_with_grounding(tmp_path):
     assert "If qualifying aid" in automatic["reply"]["text"]
     assert "does not settle the refund" in automatic["reply"]["text"]
     assert automatic["answer_evidence"][0]["quote"] == quote
+    from cpu_llm.blueprint_claims import resolve_blueprint_claims
+    expanded = {"payload": {"retrieved_passages": [{"chunk_id": "vat-p0001", "excerpt": "Unrelated excerpt."}]}}
+    missing_span = resolve_blueprint_claims(app, qualified, plans, baseline=baseline, expanded=expanded)
+    assert missing_span["answer_status"] == "insufficient_evidence"
+    assert missing_span["reviewed_claims"][0]["answer_evidence"] == []
     wrong_rule = {**plans[0], "rule_ids": ["some-other-rule"]}
     excluded = app.answer_reviewed_blueprint(qualified, [wrong_rule])
     assert excluded["answer_status"] == "insufficient_evidence"

@@ -53,3 +53,28 @@ def test_grammar_blueprint_handles_auxiliaries_and_questions_after_context():
     for question, subject, action, obj in cases:
         blueprint = build_blueprint(question, interpret_prompt(question)["phrase_masks"])
         assert (blueprint["subject"], blueprint["action"], blueprint["object"]) == (subject, action, obj)
+
+
+def test_blueprint_keeps_verified_offsets_for_optional_reference_candidates():
+    request = "Can I reclaim the VAT? I bought a mobility vehicle. I paid for it."
+    backend = Mock()
+    left = request.index("a mobility vehicle")
+    backend.analyze.return_value = ([{
+        "start": 11, "end": 13, "source_start": left, "source_end": left + len("a mobility vehicle"),
+        "antecedent": "a mobility vehicle", "backend": "test",
+    }], [])
+    blueprint = build_blueprint(request, [], reference_backend=backend)
+    binding = blueprint["reference_bindings"][0]
+    assert binding["mention"] == "it"
+    assert request[binding["start"]:binding["end"]] == "it"
+    assert binding["antecedent"] == "a mobility vehicle"
+    assert blueprint["object"] == "the VAT"
+
+
+def test_blueprint_resolves_explicit_action_reference_without_entity_guess():
+    request = "I am planning to transfer the role. Is this allowed?"
+    blueprint = build_blueprint(request, [])
+    binding = blueprint["reference_bindings"][0]
+    assert binding["kind"] == "proposed_action"
+    assert binding["antecedent"] == "transfer the role"
+    assert request[binding["start"]:binding["end"]] == "this"
