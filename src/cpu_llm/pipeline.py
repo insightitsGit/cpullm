@@ -881,6 +881,7 @@ class Appliance:
                            "reason": "no_eligible_shift" if shift is None else "guard"})
         return {"prepared": prepared, "fallback": fallback, "stages": stages}
 
+    @lexical_delivery
     def ask(
         self,
         message: str,
