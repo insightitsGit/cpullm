@@ -13,8 +13,22 @@ import pathlib
 import sys
 import time
 
+import numpy as np
+
 from cpu_llm.fuzzy_recovery import fuzzy_conceptual_recovery
 from cpu_llm.pipeline import Appliance
+from vectorprism.tensor_contract import PSMTensorContract as C
+
+
+def dense_encoder(pipeline):
+    """The pipeline tensor carries a 16-d non-semantic header; cosine must use the dense core [16:384] only."""
+    raw = pipeline.encode_texts
+
+    def encode(texts):
+        vectors = np.asarray(raw(list(texts)), dtype=float)
+        return vectors[:, C.DENSE_CORE.start:C.DENSE_CORE.end]
+
+    return encode
 
 
 def slug(text):
@@ -24,7 +38,7 @@ def slug(text):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     runs_path, out, namespace = pathlib.Path(args[0]), pathlib.Path(args[1]), args[2]
-    theta = next((float(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--theta=")), 0.55)
+    theta = next((float(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--theta=")), 0.62)
     (out / "receipts").mkdir(parents=True, exist_ok=True)
     runs = json.loads(runs_path.read_text())
     topics = [(r["problem"], r["topic"]) for r in runs["runs"]
@@ -32,7 +46,7 @@ def main():
     log = dict(namespace=namespace, theta=theta, source=str(runs_path), runs=[])
     with Appliance(namespace=namespace) as app:
         rows, _ = app.index.strict_source_rows(None)
-        encode = app.index.pipeline.encode_texts
+        encode = dense_encoder(app.index.pipeline)
         log["chunks"] = len(rows)
         for problem, topic in topics:
             t0 = time.perf_counter()

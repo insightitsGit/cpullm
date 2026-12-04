@@ -213,3 +213,68 @@ Rerun after the dictionary/mask change:
 ```
 python scripts/combined.py ../derive-node/semantic-reframe-corpus-run.json out-combined-v2 <tenant> TABLE.json...
 ```
+
+## Advisory fuzzy-logic / generic-conceptual recovery (`out-fuzzy/`)
+
+A separate recovery pass, run on the 25 Frontier topics that returned insufficient evidence or a shortage
+in the combined run. The discovery path builds Frontier's graph with no encoder, so it connects only terms
+that share a head noun. This pass adds the two techniques by name:
+
+- **generic conceptual** — match the topic to graph terms by sentence-encoder cosine, not shared words, so a
+  conceptually near term enters the neighbourhood with no word in common.
+- **fuzzy logic** — each match is a degree of membership (a linear ramp from a cosine floor θ to 1.0), and a
+  lead's confidence is the fuzzy-AND (product t-norm) of the membership and the edge weight.
+
+Module: `src/cpu_llm/fuzzy_recovery.py`. Harness: `scripts/fuzzy_run.py`. It never touches the deterministic
+Frontier result, writes nothing to the index, and labels every lead `UNVERIFIED_HYPOTHESIS` with promotion
+blocked and source spans. CPU-only callers (no encoder) get `status=skipped`.
+
+### An encoder bug found and fixed first
+
+The pipeline's 1024-d tensor is not a plain embedding: dimensions `[0:16]` are a header control manifest
+(`PSMTensorContract.HEADER`), one slot of which holds ~1.8e26. Taking cosine over the full tensor makes every
+pair look identical (cosine 1.0). The first run "recovered" all 25 topics for that reason and was discarded.
+The semantic vector is the dense core `[16:384]` (`PSMTensorContract.DENSE_CORE`); the retrieval engine already
+slices it, and the harness now does too. On the dense core the cosines are sensible: "no nontrivial cycle" ~
+"periodic orbit" = 0.71, "Riemann hypothesis" ~ "zeros of the zeta function" = 0.75, unrelated pairs ~0.44–0.59.
+Because the unrelated baseline is ~0.5, θ is set to 0.62.
+
+### Outcome
+
+| | Result |
+|---|---|
+| Topics (insufficient or shortage) | 25 |
+| Recovered an advisory lead | **3** |
+| Still empty | 22 |
+| Index writes / promotions | 0 / 0 |
+
+The three, read against their sources:
+
+1. **Collatz, "every positive integer has a finite stopping time"** → nearest concept "concept of stopped
+   martingale" (cos 0.74). The conceptual bridge is **right** — stopping time ↔ stopped martingale is the
+   martingale analogy the semantic-reframe round already explored — but the edge that term carries is generic
+   ("...causes series of important theorems"), so the lead has no value.
+2. **Goldbach, "every even number greater than 2 is a sum of two primes"** → nearest concepts "Goldbach weak
+   conjecture" (0.76) and "Goldbach conjecture" (0.73). Generic-conceptual matching **correctly** recognised the
+   restatement that exact scoping missed (no shared stemmed word). The downstream edge is the known GRH ⇒ weak
+   Goldbach structure and the fringe "inverse quantum deformation" edge — nothing new.
+3. **Goldbach, "sumset of the primes contains every even number..."** → same Goldbach concepts; same known/fringe
+   edges.
+
+### What the experiment shows
+
+- The technique **does** what it should: it reaches the conceptually correct neighbours that exact head-noun
+  scoping drops (stopping-time ~ martingale, the two Goldbach restatements). That is a real, visible effect.
+- It produces **no new valuable lead**. In every recovered case the conceptual bridge is sound but the relation
+  edge the neighbour carries is generic or already known. The bottleneck is relation-extraction quality, not
+  conceptual reach — the same conclusion as the earlier rounds, and the reason for the dictionary/mask work.
+- Memberships are modest (0.30–0.36) because real matches top out at ~0.74–0.76 against a ~0.5 baseline; the
+  ranking is sound but the absolute confidence is low, as an advisory signal should be.
+- A side finding reinforcing the above: the dependency parser extracts causal edges ("X causes Y") but not plain
+  implication ("X implies Y") in short forms, which is part of why the math-implication chains are so thin.
+
+Rerun after the dictionary/mask re-ingest (relations are richer then):
+
+```
+python scripts/fuzzy_run.py out-combined/runs.json out-fuzzy-v2 <tenant> [--theta=0.62]
+```
