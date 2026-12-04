@@ -1,10 +1,20 @@
 """Route grammar blueprints to explicitly reviewed claim plans."""
 from cpu_llm.claim_applicability import match_claim, validate_claim_plan
 from cpu_llm.grammar_logic import build_blueprint
+from cpu_llm.policy_gap_resolver import resolve_policy_gaps, validate_gap_answers
 from cpu_llm.query_dictionary import interpret_prompt
 
 
-def resolve_blueprint_claims(app, question, plans, *, caller=None, as_of=None, baseline=None, expanded=None):
+def _belongs_to_plan(task, match):
+    policy = task.get("policy") or {}
+    approval, allowed_rules = match
+    governing = {key for branch in policy.get("branches", []) for key in branch["governing_rules"]}
+    return ((policy.get("publication") or {}).get("approval_sha256") == approval
+            and bool(governing) and governing <= allowed_rules)
+
+
+def resolve_blueprint_claims(app, question, plans, *, caller=None, as_of=None, baseline=None,
+                             expanded=None, gap_answers=None):
     if not isinstance(plans, (list, tuple)) or len(plans) > 32:
         raise ValueError("reviewed claim plans must be a list of at most 32 entries")
     if baseline is None:
@@ -25,7 +35,7 @@ def resolve_blueprint_claims(app, question, plans, *, caller=None, as_of=None, b
     if blueprint is None:
         return baseline
 
-    claims, assumptions, matched, decisions = {}, {}, {}, []
+    claims, assumptions, matched, decisions, confirmed = {}, {}, {}, [], {}
     for plan in plans:
         constraints = validate_claim_plan(plan)
         key = plan["id"]
@@ -47,18 +57,25 @@ def resolve_blueprint_claims(app, question, plans, *, caller=None, as_of=None, b
         return {**baseline, "claim_matches": decisions}
 
     reviewed = app.evaluate_policy_claims(claims, caller=caller, as_of=as_of)
+    if gap_answers is not None:
+        confirmed = validate_gap_answers(resolve_policy_gaps(plans, {
+            "reviewed_claims": [task for task in reviewed["task_results"]
+                                if _belongs_to_plan(task, matched[task["id"]])],
+        }), gap_answers)
+        for key, facts in confirmed.items():
+            field_lines = [f"{fact} = {str(value).lower()}" for fact, value in facts.items()]
+            claims[key] += "\n" + "\n".join(field_lines)
+        reviewed = app.evaluate_policy_claims(claims, caller=caller, as_of=as_of)
     retrieved = {row["chunk_id"]: row["excerpt"] for row in payload["retrieved_passages"]} if payload is not None else None
     tasks = reviewed["task_results"]
     lines = []
     unresolved = []
     for task in tasks:
         task["assumptions"] = assumptions[task["id"]]
-        if task["answer_evidence"]:
-            approval, allowed_rules = matched[task["id"]]
-            policy = task["policy"]
-            governing = {key for branch in policy["branches"] for key in branch["governing_rules"]}
-            if (policy["publication"]["approval_sha256"] != approval or not governing
-                    or not governing <= allowed_rules):
+        if task["id"] in confirmed:
+            task["confirmed_facts"] = confirmed[task["id"]]
+        if task["answer_evidence"] or task["status"] == "needs_clarification":
+            if not _belongs_to_plan(task, matched[task["id"]]):
                 task.pop("policy")
                 task.pop("grounding", None)
                 task.update(status="insufficient_evidence", text="The governing rule is outside the reviewed claim plan.",
@@ -78,11 +95,16 @@ def resolve_blueprint_claims(app, question, plans, *, caller=None, as_of=None, b
             lines.append(line)
         else:
             unresolved.append(f"{task['id']}: {task['text']}")
+    gaps = resolve_policy_gaps(plans, {"reviewed_claims": tasks})
+    questions = [question for gap in gaps for question in gap.get("questions", [])]
     if not lines:
-        return {**baseline, "reviewed_claims": tasks, "claim_matches": decisions}
-    text = "\n".join([*lines, *unresolved, baseline["reply"]["text"]])
+        result = {**baseline, "reviewed_claims": tasks, "claim_matches": decisions, "policy_gaps": gaps}
+        if questions:
+            result["reply"] = {**baseline["reply"], "text": "\n".join([baseline["reply"]["text"], *questions])}
+        return result
+    text = "\n".join([*lines, *unresolved, *questions, baseline["reply"]["text"]])
     evidence = [proof for task in tasks for proof in task["answer_evidence"]]
     return {**baseline, "answer_status": "partial", "status": "partial",
-            "reviewed_claims": tasks, "claim_matches": decisions, "answer_evidence": evidence,
+            "reviewed_claims": tasks, "claim_matches": decisions, "policy_gaps": gaps, "answer_evidence": evidence,
             "reply": {"text": text, "body": text, "answer_status": "partial",
                       "answer_evidence": evidence}}

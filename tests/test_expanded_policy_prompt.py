@@ -78,3 +78,24 @@ def test_expanded_fallback_keeps_the_decision_unverified_and_checks_citation_sco
     callback.reset_mock()
     assert asyncio.run(suggest_expanded_policy_answer(prepared, callback))["status"] == "skipped"
     callback.assert_not_called()
+
+
+def test_partial_fallback_targets_evidence_gaps_and_skips_missing_user_facts():
+    callback = Mock(return_value='{"decision":"insufficient","answer":"The refund rule is missing.",'
+                                 '"citations":[],"missing":["refund rule"]}')
+    prepared = assemble_expanded_policy_prompt("Can I recover VAT?", {
+        "answer_status": "partial", "guard_decision": "allow",
+        "passages": [{"document_id": "policy-1", "chunk_text": "Certain purchases qualify for relief."}],
+        "policy_gaps": [{"claim_id": "refund", "kind": "rule_or_evidence", "query": "post-purchase refund"}],
+    })
+    result = asyncio.run(suggest_expanded_policy_answer(prepared, callback))
+    assert result["status"] == "unverified_proposal"
+    assert "Preserve the verified reviewed claims" in callback.call_args.args[1]
+    assert '"claim_id": "refund"' in callback.call_args.args[1]
+    assert prepared["payload"]["status"] == "partial"
+    prepared["payload"]["policy_gaps"] = [{"claim_id": "refund", "kind": "case_fact"}]
+    callback.reset_mock()
+    assert asyncio.run(suggest_expanded_policy_answer(prepared, callback)) == {
+        "status": "skipped", "reason": "needs_case_facts",
+    }
+    callback.assert_not_called()

@@ -14,10 +14,25 @@ _SYSTEM = (
 
 
 async def suggest_expanded_policy_answer(prepared, complete, *, cognition=False):
+    if complete is None:
+        return {"status": "skipped", "reason": "llm_disabled"}
     payload = prepared["payload"]
     if payload["status"] not in {"insufficient_evidence", "partial"} or not payload["retrieved_passages"]:
         return {"status": "skipped"}
+    gaps = payload.get("policy_gaps") or []
+    if gaps and all(gap.get("kind") == "case_fact" for gap in gaps):
+        return {"status": "skipped", "reason": "needs_case_facts"}
     prompt = prepared["prompt"]
+    if payload["status"] == "partial":
+        targets = [gap for gap in gaps if gap.get("kind") != "case_fact"]
+        prompt += (
+            "\n\nPartial-answer follow-up\n"
+            "Preserve the verified reviewed claims and their conditions. Propose a response "
+            "only for the unresolved part of the original request. Do not rewrite the "
+            "verified answer or assume any unconfirmed case fact. If the excerpts cannot "
+            "close the gap, identify the missing rule or passage.\n"
+            + json.dumps({"remaining_evidence_gaps": targets}, ensure_ascii=False)
+        )
     planning = None
     if cognition:
         from cpu_llm.policy_deliberation import deliberate_expanded_policy

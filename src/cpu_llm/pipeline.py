@@ -745,12 +745,12 @@ class Appliance:
                               witnesses=witnesses, caller=caller)
 
     def retrieve_policy_rules(self, source, topic, effective_on, query, *,
-                              top_k=5, budget=10, as_of=None, caller=None):
+                              top_k=5, budget=10, as_of=None, caller=None, relations=None):
         """Retrieve approved rules and expand their cited links in scope."""
         from cpu_llm.policy_ingestion import retrieve_policy_rules
 
         return retrieve_policy_rules(self, source, topic, effective_on, query, top_k=top_k,
-                                     budget=budget, as_of=as_of, caller=caller)
+                                     budget=budget, as_of=as_of, caller=caller, relations=relations)
 
     @lexical_delivery
     def evaluate_policy_claims(self, claims, *, caller=None, as_of=None):
@@ -764,6 +764,13 @@ class Appliance:
         from cpu_llm.blueprint_claims import resolve_blueprint_claims
 
         return resolve_blueprint_claims(self, question, plans, caller=caller, as_of=as_of)
+
+    def resume_policy_gap(self, question, plans, answers, *, caller=None, as_of=None):
+        """Recheck reviewed policy claims with explicitly confirmed missing facts."""
+        from cpu_llm.blueprint_claims import resolve_blueprint_claims
+
+        return resolve_blueprint_claims(self, question, plans, caller=caller, as_of=as_of,
+                                        gap_answers=answers)
 
     def prepare_expanded_policy_prompt(self, question, *, plans=None, caller=None, as_of=None):
         """Assemble a reasoning prompt from a scoped retrieval or reviewed-claim run."""
@@ -783,8 +790,8 @@ class Appliance:
         prepared = self.prepare_expanded_policy_prompt(question, plans=plans, caller=caller, as_of=as_of)
         return await deliberate_expanded_policy(prepared)
 
-    async def suggest_policy_fallback(self, question, complete, *, cognition=False, plans=None,
-                                      caller=None, as_of=None):
+    async def suggest_policy_fallback(self, question, complete=None, *, cognition=False, plans=None,
+                                      caller=None, as_of=None, action_statistics=None, typed_rule_links=True):
         """Request an unverified model interpretation when scoped policy evidence is insufficient."""
         from time import perf_counter
         from cpu_llm.expanded_policy_fallback import suggest_expanded_policy_answer
@@ -792,7 +799,8 @@ class Appliance:
 
         started = perf_counter()
         result = self.ask(question, caller=caller, as_of=as_of,
-                          recovery={"staged": True, "reviewed_plans": plans})
+                          recovery={"staged": True, "reviewed_plans": plans,
+                                    "action_statistics": action_statistics, "typed_rule_links": typed_rule_links})
         stages = list((result.get("staged_recovery") or {}).get("stages") or [])
         if not stages:
             stages.append({"stage": "normal_answer", "status": result.get("answer_status") or result.get("status"),
@@ -820,7 +828,57 @@ class Appliance:
         stages.append({"stage": "llm_fallback", "status": fallback["status"], "cognition": cognition,
                        "elapsed_ms": round((perf_counter() - started) * 1000, 2),
                        "proposed_decision": (fallback.get("proposal") or {}).get("decision"),
+                       "reason": fallback.get("reason"),
                        "error_type": fallback.get("error_type")})
+        from cpu_llm.policy_vector_retry import retrieve_policy_shift, select_policy_shift
+
+        shift = select_policy_shift(prepared["payload"])
+        if shift is not None and all(self.guard.check(text).decision == "allow"
+                                     for text in (question, shift.target, shift.subtract)):
+            from cpu_llm.request_planner import dispatch_request
+
+            started = perf_counter()
+            context = _caller_for(self, caller)
+            existing = {row["chunk_id"] for row in prepared["payload"]["retrieved_passages"]}
+            retry_passages = keep_allowed(retrieve_policy_shift(
+                self.index, question, shift, allowed=None if context is None else context.allowed_sources,
+                as_of=as_of,
+            ), None if context is None else context.allowed_sources)
+            new_ids = [row["document_id"] for row in retry_passages if row["document_id"] not in existing]
+            candidate = dispatch_request(self, question, None, {
+                "caller": caller, "as_of": as_of, "_retrieval_hint": shift,
+            }) if new_ids else {}
+            passed = (candidate.get("answer_status") == "answered" and candidate.get("audit_passed") is True
+                      and bool(candidate.get("answer_evidence")) and not candidate.get("access_error"))
+            candidate_status = candidate.get("answer_status") or candidate.get("status")
+            stages.append({"stage": "vector_retry", "status": "searched" if new_ids else "no_new_evidence",
+                           "target_claim": shift.claim_id, "target_query": shift.target,
+                           "retrieved_chunk_ids": [row["document_id"] for row in retry_passages],
+                           "evaluation_status": candidate_status,
+                           "reply": (candidate.get("reply") or {}).get("text"),
+                           "new_chunk_ids": new_ids,
+                           "verified_answer": passed,
+                           "elapsed_ms": round((perf_counter() - started) * 1000, 2)})
+            if passed:
+                result = candidate
+            elif plans is not None and new_ids:
+                from cpu_llm.blueprint_claims import resolve_blueprint_claims
+
+                combined = {**result, "passages": [*(result.get("passages") or []), *retry_passages]}
+                expanded = assemble_expanded_policy_prompt(question, combined)
+                adjudicated = resolve_blueprint_claims(
+                    self, question, plans, caller=caller, as_of=as_of,
+                    baseline={**combined, "answer_status": "insufficient_evidence"}, expanded=expanded,
+                )
+                prior_claims = {row["id"] for row in result.get("reviewed_claims", []) if row.get("answer_evidence")}
+                verified_claims = {row["id"] for row in adjudicated.get("reviewed_claims", [])
+                                   if row.get("answer_evidence")}
+                if prior_claims < verified_claims:
+                    result = adjudicated
+            prepared = assemble_expanded_policy_prompt(question, result)
+        else:
+            stages.append({"stage": "vector_retry", "status": "skipped",
+                           "reason": "no_eligible_shift" if shift is None else "guard"})
         return {"prepared": prepared, "fallback": fallback, "stages": stages}
 
     def ask(
@@ -1274,7 +1332,7 @@ class Appliance:
         caller: Any | None = None,
         as_of: int | None = None,
         _response_budget: int | None = None,
-        _retrieval_hint: str | tuple[str, ...] | None = None,
+        _retrieval_hint: Any = None,
         _retained_hits: list | None = None,
     ) -> dict[str, Any]:
         if realization not in {"deterministic", "evidence_neural", "model01"}:
@@ -3390,6 +3448,17 @@ def _retrieve(appliance: Appliance):
                         scores[key] = scores.get(key, 0) + 1 / (60 + rank)
             for key in sorted(scores, key=scores.get, reverse=True)[:retrieval_budget]:
                 hits.append(fused[key])
+        from cpu_llm.policy_vector_retry import PolicyVectorShift, shifted_tensor
+
+        if isinstance(hint, PolicyVectorShift):
+            tensor = shifted_tensor(appliance.index, z_query, hint)
+            if tensor is not None:
+                if allowed is None:
+                    extra = appliance.index.search(hint.target, top_k=5, query_tensor=tensor, as_of=as_of)
+                else:
+                    extra = appliance.index.search_allowed(
+                        hint.target, set(allowed), top_k=5, query_tensor=tensor, as_of=as_of)
+                hits.extend(hit for hit in extra if str(hit["document_id"]) not in seen)
         hits = keep_allowed(hits, allowed)
         # These legacy lookup helpers read current rows without a validity
         # predicate. Historical turns must use only time-filtered searches.

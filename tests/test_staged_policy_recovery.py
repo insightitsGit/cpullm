@@ -24,7 +24,8 @@ def test_chorus_recovery_feeds_first_pass_evidence_into_second_pass(monkeypatch)
     assert calls[0].kwargs["retained_hits"] is calls[1].kwargs["retained_hits"]
     assert calls[1].kwargs["expanded"]["payload"]["retrieved_passages"][0]["chunk_id"] == "one"
     assert [row["stage"] for row in result["staged_recovery"]["stages"]] == [
-        "normal_answer", "recovery", "recursive_first", "expand", "reviewed_logic", "recursive_second",
+        "normal_answer", "recovery", "recursive_first", "expand", "reviewed_logic",
+        "boolean_branches", "typed_rule_links", "expand_partial", "recursive_second",
     ]
     assert result["staged_recovery"]["stages"][3]["chunk_ids"] == ["one"]
 
@@ -52,10 +53,14 @@ def test_reviewed_logic_runs_after_expansion_and_preserves_partial(monkeypatch):
         {"chunk_id": "one", "excerpt": "An approved excerpt."},
     ]}}
     partial = {**first, "answer_status": "partial", "reviewed_claims": [
-        {"id": "one", "status": "derived_inference"},
+        {"id": "one", "status": "derived_inference", "text": "The court can appoint a replacement.",
+         "policy": {"decision": "allow"}, "answer_evidence": [
+             {"document_id": "one", "quote": "An approved excerpt."},
+         ]},
     ]}
     monkeypatch.setattr(module, "recover_retrieval", Mock(return_value=initial))
-    monkeypatch.setattr(module, "run_recursive_retrieval", Mock(side_effect=[first, first]))
+    recursive = Mock(side_effect=[first, first])
+    monkeypatch.setattr(module, "run_recursive_retrieval", recursive)
     evaluate = Mock(side_effect=[partial, first])
     monkeypatch.setattr(module, "resolve_blueprint_claims", evaluate)
     result = run_staged_recovery(SimpleNamespace(), Mock(), "Can I transfer this?", {}, initial,
@@ -63,3 +68,36 @@ def test_reviewed_logic_runs_after_expansion_and_preserves_partial(monkeypatch):
     assert result["answer_status"] == "partial"
     assert evaluate.call_args_list[0].kwargs["expanded"]["payload"]["retrieved_passages"][0]["chunk_id"] == "one"
     assert result["staged_recovery"]["stages"][4]["status"] == "partial"
+    second_payload = recursive.call_args.kwargs["expanded"]["payload"]
+    assert second_payload["verified_partial"][0]["verified_statement"] == "The court can appoint a replacement."
+    assert second_payload["original_request"] == "Can I transfer this?"
+
+
+def test_linked_evidence_is_carried_to_the_second_pass(monkeypatch):
+    import cpu_llm.staged_policy_recovery as module
+
+    initial = {"guard_decision": "allow", "answer_status": "insufficient_evidence"}
+    reviewed = {**initial, "reviewed_claims": [
+        {"id": "appointment", "status": "insufficient_evidence", "text": "Missing procedure."},
+    ]}
+    monkeypatch.setattr(module, "recover_retrieval", Mock(return_value=initial))
+    recurse = Mock(return_value=initial)
+    monkeypatch.setattr(module, "run_recursive_retrieval", recurse)
+    monkeypatch.setattr(module, "resolve_blueprint_claims", Mock(return_value=reviewed))
+    linked = Mock(return_value={
+        "publication": {"approval_sha256": "a" * 64},
+        "expansions": [{"to": "application", "relation": "requires"}],
+        "evidence": {"application": [{"document_id": "doc-2", "quote": "Apply to manage the account."}]},
+    })
+    plan = {"id": "appointment", "source": "doc", "topic": "appointment",
+            "effective_on": "2026-12-04", "approval_sha256": "a" * 64}
+    config = validate_recovery({"staged": True, "typed_rule_links": True, "reviewed_plans": [plan]})
+    app = SimpleNamespace(retrieve_policy_rules=linked)
+    result = run_staged_recovery(app, Mock(), "Can I take over?", {"as_of": 17}, initial, config)
+    assert linked.call_args.kwargs["as_of"] == 17
+    assert linked.call_args.kwargs["relations"] == {"requires", "overrides", "has_exception", "applies_to"}
+    assert recurse.call_args.kwargs["expanded"]["payload"]["retrieved_passages"] == [
+        {"chunk_id": "doc-2", "excerpt": "Apply to manage the account."},
+    ]
+    stage = next(row for row in result["staged_recovery"]["stages"] if row["stage"] == "typed_rule_links")
+    assert stage["status"] == "linked_evidence"

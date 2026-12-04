@@ -197,6 +197,41 @@ def test_typed_blueprint_returns_reviewed_partial(question, action, obj, topic, 
     assert result["answer_evidence"][0]["quote"] == quote
 
 
+def test_gap_resolver_can_resume_a_requested_fact(tmp_path):
+    app, chunks = fixture(tmp_path)
+    chunks["appeal-p0001"] = "Applicants with a refusal notice can appeal."
+    chunks["appeal-p0002"] = "Applicants without a refusal notice cannot appeal."
+    allow = rule("allow-notice", "allow", "refusal notice received", "appeal-p0001", chunks["appeal-p0001"])
+    deny = rule("deny-no-notice", "deny", "refusal notice received", "appeal-p0002", chunks["appeal-p0002"])
+    deny["conditions"][0][0]["value"] = False
+    topic = "appeal the decision"
+    draft = app.draft_policy("appeal", topic, llm_policy_extractor(lambda _: {"rules": [allow, deny]}),
+                             effective_from="2026-07-01")
+    app.publish_policy(draft, approval_sha256=draft["approval_sha256"])
+    question = "Can I appeal the decision?"
+    normal_ask = app.ask
+    baseline = {"answer_status": "insufficient_evidence", "guard_decision": "allow",
+                "reply": {"text": "The request needs further evidence."}}
+    app.ask = Mock(side_effect=lambda text, **kwargs: baseline if text == question else normal_ask(text, **kwargs))
+    plans = [{"id": "appeal", "topic": topic, "source": "appeal", "effective_on": "2026-07-03",
+              "action": "appeal", "object": "the decision", "scope": {}, "polarity": "positive",
+              "approval_sha256": draft["approval_sha256"], "rule_ids": ["allow-notice", "deny-no-notice"]}]
+
+    result = app.answer_reviewed_blueprint(question, plans)
+    assert result["policy_gaps"][0]["unknown_facts"] == ["refusal notice received"]
+    witnesses = result["policy_gaps"][0]["branch_witnesses"]["refusal notice received"]
+    assert [(r["assignment"]["refusal notice received"], r["decision"]) for r in witnesses] == [
+        (False, "deny"), (True, "allow"),
+    ]
+    assert "Can you confirm" in result["reply"]["text"]
+    with pytest.raises(ValueError, match="requested fact"):
+        app.resume_policy_gap(question, plans, {"appeal": {"unrelated fact": True}})
+    resumed = app.resume_policy_gap(question, plans, {"appeal": {"refusal notice received": False}})
+    assert resumed["policy_gaps"] == []
+    assert resumed["reviewed_claims"][0]["confirmed_facts"] == {"refusal notice received": False}
+    assert resumed["reviewed_claims"][0]["policy"]["decision"] == "deny"
+
+
 def test_effective_dates_overlap_and_publication_retry(tmp_path):
     app, _ = fixture(tmp_path)
     first = draft(app, effective_until="2026-08-01")

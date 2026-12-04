@@ -1,5 +1,6 @@
 """Use retrieved passages to plan bounded retries of the original question."""
 import re
+from collections import deque
 from time import monotonic
 
 from cpu_llm.evidence_recovery import _connection_phrases, _model_hint, _ranked_keyphrases
@@ -43,7 +44,7 @@ def _next_prompt(question, keywords, passages, used, complete, blueprint=None):
 
 
 def run_recursive_retrieval(app, dispatch, question, options, initial, config, *,
-                            retained_hits=None, expanded=None):
+                            retained_hits=None, expanded=None, claim_gaps=None):
     if (initial.get("answer_status") != "insufficient_evidence"
             or initial.get("guard_decision") != "allow"
             or any(initial.get(key) for key in ("task_results", "access_error", "needs_clarification"))
@@ -68,24 +69,43 @@ def run_recursive_retrieval(app, dispatch, question, options, initial, config, *
     stop = "no_keywords"
     if retained_hits is None:
         retained_hits = []
+    targets = deque()
+    active_claim = None
+    verified_context = []
     if expanded is not None:
         payload = expanded["payload"]
         blueprint = payload.get("grammar_blueprint") or blueprint
+        verified_context = payload.get("verified_partial", [])
         evidence.update((row["chunk_id"], row) for row in payload["retrieved_passages"])
         seen_passages.update(evidence)
         for item in (initial.get("recursive_retrieval") or {}).get("rounds", []):
             prior = item.get("retrieval_prompt")
             if isinstance(prior, str):
                 used.add(prior.strip().casefold())
-        prompt = _next_prompt(question, keywords, list(evidence.values()), used, None, blueprint)
-        if prompt is None and blueprint is not None:
-            prompt = _next_prompt(question, keywords, list(evidence.values()), used, None)
-        stop = "no_new_prompt"
-        if prompt is not None:
-            if len(prompt) > 500 or not prompt.isprintable() or app.guard.check(prompt).decision != "allow":
-                prompt = None
-            else:
-                used.add(prompt.strip().casefold())
+        if claim_gaps is None:
+            prompt = _next_prompt(question, keywords, list(evidence.values()), used, None, blueprint)
+            if prompt is None and blueprint is not None:
+                prompt = _next_prompt(question, keywords, list(evidence.values()), used, None)
+            stop = "no_new_prompt"
+            if prompt is not None:
+                if len(prompt) > 500 or not prompt.isprintable() or app.guard.check(prompt).decision != "allow":
+                    prompt = None
+                else:
+                    used.add(prompt.strip().casefold())
+    if claim_gaps is not None:
+        for gap in claim_gaps:
+            query = gap.get("query")
+            if isinstance(query, str) and 1 <= len(query.strip()) <= 500 and query.isprintable():
+                key = " ".join(query.casefold().split())
+                if key not in used and app.guard.check(query).decision == "allow":
+                    used.add(key)
+                    targets.append((gap["claim_id"], query))
+        if targets:
+            active_claim, prompt = targets.popleft()
+        else:
+            prompt = None
+            stop = ("needs_case_facts" if any(gap["kind"] == "case_fact" for gap in claim_gaps)
+                    else "no_new_claim_query")
     for index in range(config["rounds"]):
         if prompt is None:
             break
@@ -103,6 +123,8 @@ def run_recursive_retrieval(app, dispatch, question, options, initial, config, *
         new_ids = list(dict.fromkeys(key for key in returned if key not in seen_passages))
         seen_passages.update(returned)
         item = {"round": index + 1, "status": retry.get("answer_status")}
+        if active_claim is not None:
+            item["target_claim"] = active_claim
         if reason := (retry.get("reviewed") or {}).get("reason"):
             item["reason"] = reason
         if config["trace"]:
@@ -115,6 +137,15 @@ def run_recursive_retrieval(app, dispatch, question, options, initial, config, *
         if retry.get("answer_status") != "insufficient_evidence" or retry.get("access_error"):
             stop = "retry_stopped"
             break
+        if active_claim is not None:
+            if not targets:
+                stop = "claim_queries_exhausted"
+                break
+            if index + 1 == config["rounds"] or monotonic() >= deadline:
+                stop = "budget"
+                break
+            active_claim, prompt = targets.popleft()
+            continue
         if not new_ids:
             stop = "no_new_evidence"
             break
@@ -131,6 +162,8 @@ def run_recursive_retrieval(app, dispatch, question, options, initial, config, *
     receipt = {"rounds": rounds, "stop_reason": stop}
     if config["trace"]:
         receipt["returned_evidence"] = list(evidence.values())[:24]
+        if verified_context:
+            receipt["verified_context"] = [claim["id"] for claim in verified_context]
     if config["trace"] and blueprint is not None:
         receipt["grammar_logic"] = {"blueprint": blueprint, "candidate_chunk_ids":
                                    evidence_candidates(blueprint, list(evidence.values()))}

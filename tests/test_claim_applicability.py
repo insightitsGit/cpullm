@@ -46,3 +46,14 @@ def test_reviewed_aliases_keep_employment_evidence_distinct_from_compensation():
     assert match_claim("", blueprint, plan) == "matched"
     assert match_claim("", {**blueprint, "action": "claim", "action_meaning": "claim",
                             "object": "compensation"}, plan) == "action_mismatch"
+
+
+def test_limited_rule_does_not_match_a_universal_request():
+    plan = validate_claim_plan({
+        "id": "relief", "topic": "relief", "source": "vat", "effective_on": "2026-12-04",
+        "action": "qualify", "object": "VAT relief", "polarity": "positive", "scope": {},
+        "approval_sha256": "a" * 64, "rule_ids": ["limited-relief"],
+    })
+    blueprint = {"subject": "all mobility vehicles", "action": "qualify",
+                 "action_meaning": "qualify", "object": "for VAT relief"}
+    assert match_claim("", blueprint, plan) == "quantifier_mismatch"

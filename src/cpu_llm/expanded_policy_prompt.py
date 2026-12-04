@@ -41,6 +41,7 @@ def assemble_expanded_policy_prompt(question, result, *, reference_backend=None)
         reviewed.append({
             "id": claim["id"], "status": claim.get("status"),
             "decision": policy.get("decision") if verified else None,
+            "verified_statement": claim.get("text") if verified else None,
             "assumptions": claim.get("assumptions", []),
             "unknown_facts": [key for key, value in policy.get("facts", {}).items() if value is None],
             "evidence": [{"chunk_id": proof["document_id"], "quote": proof["quote"]}
@@ -54,7 +55,10 @@ def assemble_expanded_policy_prompt(question, result, *, reference_backend=None)
         "retrieved_passages": [{"chunk_id": key, "excerpt": text} for key, text in list(passages.items())[:24]],
         "candidate_chunk_ids": grammar.get("candidate_chunk_ids", {}) if allowed else {},
         "reviewed_claims": reviewed,
+        "verified_partial": [claim for claim in reviewed if claim["decision"] is not None]
+                            if status == "partial" else [],
         "claim_matches": result.get("claim_matches", []) if allowed else [],
+        "policy_gaps": result.get("policy_gaps", []) if allowed else [],
         "unresolved": {
             "status": "unknown" if status in _OPEN_STATUSES else "none_reported",
             "engine_reply": (result.get("reply") or {}).get("text"),

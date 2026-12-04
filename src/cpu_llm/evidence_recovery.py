@@ -6,6 +6,7 @@ from time import monotonic
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from cpu_llm.query_dictionary import interpret_prompt
+from cpu_llm.recovery_priority import validate_action_statistics
 
 
 _TIME = re.compile(r"\b(today|now|current|yesterday|tomorrow)\b", re.I)
@@ -23,12 +24,14 @@ def validate_recovery(config):
         return None
     if not isinstance(config, dict) or set(config) - {
             "rounds", "timezone", "location", "model", "trace", "keyphrase_connections",
-            "evidence_refinement", "recursive", "staged", "reviewed_plans"}:
+            "evidence_refinement", "recursive", "staged", "reviewed_plans", "action_statistics",
+            "typed_rule_links"}:
         raise ValueError("unknown recovery option")
     rounds = config.get("rounds", 5)
     if type(rounds) is not int or not 1 <= rounds <= 10:
         raise ValueError("recovery rounds must be between 1 and 10")
-    flags = ("model", "trace", "keyphrase_connections", "evidence_refinement", "recursive", "staged")
+    flags = ("model", "trace", "keyphrase_connections", "evidence_refinement", "recursive", "staged",
+             "typed_rule_links")
     if any(type(config.get(key, False)) is not bool for key in flags):
         raise ValueError("recovery flags must be Boolean")
     plans = config.get("reviewed_plans")
@@ -48,6 +51,7 @@ def validate_recovery(config):
         raise ValueError("recovery timezone must be an IANA timezone")
     return {"rounds": rounds, "date": datetime.now(zone).date().isoformat() if zone else None,
             "location": location, "reviewed_plans": plans,
+            "action_statistics": validate_action_statistics(config.get("action_statistics")),
             **{key: config.get(key, False) for key in flags}}
 
 

@@ -378,7 +378,7 @@ def load_policy(app, prefix, topic, effective_on, rows):
 
 
 def retrieve_policy_rules(app, source, topic, effective_on, query, *, top_k=5, budget=10,
-                          as_of=None, caller=None):
+                          as_of=None, caller=None, relations=None):
     """Retrieve approved rule seeds and expand cited relationships within that publication."""
     from cpu_llm.pipeline import _caller_for
 
@@ -401,6 +401,8 @@ def retrieve_policy_rules(app, source, topic, effective_on, query, *, top_k=5, b
     # belongs solely to retrieval; the approved override stays directed.
     links.extend({**link, "from": link["to"], "to": link["from"], "relation": "has_exception"}
                  for link in publication["links"] if link["relation"] == "overrides")
+    if relations is not None:
+        links = [link for link in links if link["relation"] in relations]
     expanded = expand_links(seeds, links, allowed=ids, budget=budget)
     return {"publication": publication, "seed_rule_ids": seeds, **expanded,
             "evidence": {key: clauses[key].evidence for key in expanded["ids"]}}

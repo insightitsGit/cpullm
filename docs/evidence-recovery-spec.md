@@ -85,6 +85,20 @@ authorized to receive the scoped passages. CPU-LLM validates the proposal
 shape and citation IDs and returns it as unverified. The model proposal does
 not become a policy decision.
 
+If the expanded result is partial and still has an evidence gap after the LLM
+proposal, the fallback entry point tries one dense-vector search. It subtracts
+the first verified excerpt's dense embedding and adds the open claim's search
+embedding. The retry searches the same authorized scope and evaluates the
+original question. A new result replaces the partial only if CPU-LLM verifies a
+full answer or verifies additional reviewed claims. Missing facts do not
+trigger vector search.
+
+Pass `complete=None` to disable the LLM without disabling vector retrieval.
+The vector search runs directly within the same caller scope and snapshot.
+If it finds new passages, CPU-LLM and the reviewed-claim evaluator can check
+them independently. A clarification in the ordinary request parser does not
+prevent the retrieved passages from reaching the reviewed claims.
+
 Select `app.ask(question, recovery={"staged": True})` to run the recovery
 subgraph after an insufficient ordinary answer. ChorusGraph runs the local
 recovery checks, a first recursive pass, prompt expansion, and a second
@@ -98,6 +112,41 @@ Pass `reviewed_plans` inside staged recovery to evaluate approved claims with
 PrismThinker immediately after the first expansion. A supported claim must cite
 governing evidence present in that expanded payload. The second recursive pass
 can seek additional evidence while the graph retains an already verified partial.
+If the first logic evaluation returns a partial, the graph expands the request
+again before the second pass. The expanded payload carries the verified
+statement, assumptions, citations, and open claims. The second pass still
+evaluates the original question and targets only unresolved evidence gaps.
+When reviewed logic identifies open claims, the second pass searches each distinct
+evidence gap using its plan's optional `search_hint` or reviewed topic. A missing
+case fact remains a clarification item. Every retry checks the original question,
+and a search that adds nothing can still be followed by a different open claim.
+The `boolean_branches` node in the staged graph records evaluator witnesses for
+decisive unknowns. Each witness pair holds the other facts constant and shows the
+opposite decisions. The fallback trace uses those results to distinguish user
+clarifications from evidence searches.
+
+Reviewed claim plans can declare a universal quantifier. Limited plans do not
+match explicit universal questions. This check is conservative and uses the
+parsed subject and object rather than attempting general first-order reasoning.
+
+The fallback accepts optional `action_statistics` by claim ID with measured
+`successes`, `trials`, and caller-supplied `benefit` and `cost`. A Beta(1, 1)
+prior yields a smoothed success estimate used only to order recovery actions.
+Missing measurements leave the baseline ordering intact. This estimate is
+about the recovery action and does not measure whether a policy claim is true.
+
+The `typed_rule_links` stage follows approved `requires`, `overrides`,
+`has_exception`, and `applies_to` links under the source authorization and
+bound publication. Exact excerpts from linked rules can reach the next
+evaluation. Link rank and structural analogy do not prove applicability.
+
+Reviewed claim replies include `policy_gaps`. Case-fact gaps carry exact fact
+names and clarification questions. Evidence gaps carry the reviewed search hint
+and the reason the claim remained unresolved. Use
+`app.resume_policy_gap(question, plans, {"claim-id": {"requested fact": True}})`
+to resume with explicit Boolean answers. CPU-LLM rechecks the reviewed plan and
+accepts only facts the evaluator currently requests. Approved publication and
+citation checks still apply. The resolver does not browse for new sources.
 
 Inspect `staged_recovery.stages` for normal-answer, recovery, expansion, and
 recursive-pass status, timing, and chunk IDs. Recursive records retain their

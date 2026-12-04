@@ -4,6 +4,7 @@ import re
 
 _NEGATION = re.compile(r"\b(?:not|never|cannot|no|without)\b|n['’]t\b", re.I)
 _DISJUNCTION = re.compile(r"\b(?:or|either|versus)\b", re.I)
+_UNIVERSAL = re.compile(r"\b(?:all|every|each)\b", re.I)
 _LOCATION_CUES = {
     "origin": r"\b(?:from|originating in)\s+(?:the\s+)?",
     "destination": r"\b(?:to|into|destined for)\s+(?:the\s+)?",
@@ -41,9 +42,12 @@ def validate_claim_plan(plan):
         raise ValueError("reviewed claim plan requires explicit scope constraints")
     if plan.get("polarity") not in {"positive", "negative"}:
         raise ValueError("reviewed claim plan requires an explicit polarity")
+    quantifier = plan.get("quantifier", "limited")
+    if quantifier not in ("limited", "universal"):
+        raise ValueError("reviewed claim quantifier must be limited or universal")
     return {"action": _values(plan.get("action")), "object": _values(plan.get("object")),
             "polarity": plan["polarity"], "scope": {key: _values(value) for key, value in scope.items()},
-            "rule_ids": frozenset(required)}
+            "rule_ids": frozenset(required), "quantifier": quantifier}
 
 
 def match_claim(question, blueprint, constraints):
@@ -54,6 +58,8 @@ def match_claim(question, blueprint, constraints):
         return "action_mismatch"
     if _DISJUNCTION.search(obj) or not any(_phrase(obj, term) for term in constraints["object"]):
         return "object_mismatch"
+    if _UNIVERSAL.search(f"{blueprint['subject']} {obj}") and constraints["quantifier"] != "universal":
+        return "quantifier_mismatch"
     polarity = "negative" if _NEGATION.search(f"{action} {obj}") else "positive"
     if polarity != constraints["polarity"]:
         return "polarity_mismatch"

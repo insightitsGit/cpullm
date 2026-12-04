@@ -78,3 +78,23 @@ def test_blueprint_resolves_explicit_action_reference_without_entity_guess():
     assert binding["kind"] == "proposed_action"
     assert binding["antecedent"] == "transfer the role"
     assert request[binding["start"]:binding["end"]] == "this"
+
+
+def test_recursive_searches_next_claim_even_if_first_returns_no_new_evidence():
+    app = Mock()
+    app.guard.check.return_value.decision = "allow"
+    app.references = None
+    unchanged = {"answer_status": "insufficient_evidence", "guard_decision": "allow",
+                 "passages": [{"document_id": "one", "chunk_text": "Existing rule."}]}
+    dispatch = Mock(return_value=unchanged)
+    gaps = [{"claim_id": "refund", "kind": "rule_or_evidence", "query": "post-purchase refund"},
+            {"claim_id": "eligibility", "kind": "rule_or_evidence", "query": "vehicle eligibility"},
+            {"claim_id": "timing", "kind": "case_fact", "unknown_facts": ["purchase date"]}]
+    result = run_recursive_retrieval(app, dispatch, "Can I claim back VAT?", {"as_of": 17}, unchanged,
+        validate_recovery({"trace": True}), expanded={"payload": {
+            "retrieved_passages": [{"chunk_id": "one", "excerpt": "Existing rule."}]}}, claim_gaps=gaps)
+    assert [call.args[3]["_retrieval_hint"] for call in dispatch.call_args_list] == [
+        "post-purchase refund", "vehicle eligibility",
+    ]
+    assert [row["target_claim"] for row in result["recursive_retrieval"]["rounds"]] == ["refund", "eligibility"]
+    assert result["recursive_retrieval"]["stop_reason"] == "claim_queries_exhausted"

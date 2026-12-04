@@ -34,3 +34,21 @@ Local artifacts are under `output/ai-discovery/policy-revisions/`.
 - `vat-dev119-ownuse-rerun-result.json` records the separate CPU-LLM partial-answer pilot.
 
 For a follow-up, score verified partial answers, correct refusals, and unsupported claims separately from exact labels. Check rule applicability by actor, object, timing, and direction before counting a citation-backed statement as verified. Use the [independent review handoff](policy-claim-research-handoff.md) to define the claim-level reference judgments.
+
+## Staged replay with three reviewed claim plans
+
+The follow-up replay supplied reviewed plans for deputyship, employment evidence,
+and own-use VAT relief to the same staged benchmark runner. The approved rules
+were published from exact copies of the frozen excerpts in an isolated validation
+namespace. The full-label score remained 18/24 with no regressions. The graph
+returned verified partial answers on `dev-28`, `dev-86`, and `dev-119`.
+
+The deputyship response distinguished prohibited direct handover from the
+conditional appointment route. The employment response cited the offer-letter
+rule without settling compensation. The VAT response conditioned own-use
+relief on the item qualifying without granting a refund. These three partials
+are tracked separately from the full-label score. Manually reviewed plans were
+used. The remaining misses did not have claim plans in this run.
+
+The local runner and receipt are `replay-policy-staged-with-claim-plans.py` and
+`policy-24-staged-with-claim-plans.json` in the artifact directory above.
