@@ -40,6 +40,9 @@ _TEXT_FORMS = (
     ('convergent', re.compile(r'^gains in (?P<c>.+?) from (?P<a>.+?) may be offset by (?P<b>.+?)$', re.I)),
     ('divergent', re.compile(r'^(?P<a>.+?) and (?P<b>.+?) may (?:move together|stand or fall together) because '
                              r'both (?:depend on|rest on) (?P<c>.+?)$', re.I)),
+    ('divergent', re.compile(r'^(?P<a>.+?) and (?P<b>.+?) may both follow from (?P<c>.+?): .*$', re.I)),
+    ('convergent', re.compile(r'^(?P<a>.+?) and (?P<b>.+?) may be separate (?P<verb>routes to|objections to) '
+                              r'(?P<c>.+?): .*$', re.I)),
 )
 
 
@@ -148,7 +151,8 @@ def read_hypothesis(value, *, free_form=True):
                         'contribute to': 'causes', 'affect': 'affects', 'support': 'supports',
                         'undermine': 'undermines', 'jointly drive': 'jointly_drive',
                         'jointly constrain': 'co_constrain', 'jointly support': 'jointly_support',
-                        'jointly undermine': 'jointly_undermine', 'both reduce': 'jointly_reduce'}.get(verb.lower() if verb else None)
+                        'jointly undermine': 'jointly_undermine', 'both reduce': 'jointly_reduce',
+                        'routes to': 'jointly_support', 'objections to': 'jointly_undermine'}.get(verb.lower() if verb else None)
             via = tuple(_term(v) for v in re.split(r'\s+and\s+then\s+', b, flags=re.I)) if pattern == 'chain' else ()
             if len(via) > 2:
                 raise ValueError('Frontier supports at most three path links.')

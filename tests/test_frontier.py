@@ -433,8 +433,17 @@ def test_hub_terms_are_spread_but_never_cause_a_shortage():
     assert len(set(hubs)) >= 2
 
 
-def test_encoder_rejects_head_noun_bridges_that_mean_different_things():
+def test_a_shared_head_alone_does_not_join_a_chain():
+    # "training capacity" and "grid capacity" share only the head noun: not the same thing, encoder or not.
     rows = rows_of('Chip supply limits training capacity.', 'Grid capacity drives data center growth.')
+    plain = run_frontier('capacity', rows)
+    assert plain['bridge_check'] == 'head_noun' and plain['candidates_passed']['abductive'] == 0
+    assert plain['candidates_rejected'].get('abductive:unrelated_bridge', 0) >= 1
+
+
+def test_encoder_rejects_head_noun_bridges_that_mean_different_things():
+    # These share a modifier too ("memory"), so only the encoder can tell them apart.
+    rows = rows_of('Chip supply limits memory training capacity.', 'Memory grid capacity drives data center growth.')
     plain = run_frontier('capacity', rows)
     assert plain['bridge_check'] == 'head_noun' and plain['candidates_passed']['abductive'] >= 1
     import numpy as np

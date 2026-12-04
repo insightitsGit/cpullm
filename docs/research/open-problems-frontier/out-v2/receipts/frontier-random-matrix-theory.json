@@ -1,0 +1,736 @@
+{
+ "prompt": "Frontier: random matrix theory.",
+ "seconds": 17.0,
+ "result": {
+  "message": "Frontier: random matrix theory.",
+  "tenant_id": "open_problems_2",
+  "status": "shortage",
+  "answer_status": "shortage",
+  "answer": null,
+  "audit_passed": false,
+  "needs_clarification": false,
+  "answer_evidence": [
+   {
+    "document_id": "0912-3273-p0001",
+    "quote": "The correlations among the energy levels mediated by the additional mode in the mixed domain considerably reduce the level repulsions.",
+    "start": 1065,
+    "end": 1199,
+    "chunk_sha256": "041f810d93aa7de3da16d5439bbde88569e84f13e93218e2c912625a5be49b20",
+    "relation": "decreases",
+    "subject": "correlations",
+    "object": "level repulsions",
+    "hedged": false,
+    "origin": "dependency_parse"
+   },
+   {
+    "document_id": "0711-2707-p0001",
+    "quote": "Within a random matrix model we calculate the variance of the vacuum energy over several ensembles and find evidence that the level repulsion leads to suppression of the vacuum energy.",
+    "start": 1193,
+    "end": 1377,
+    "chunk_sha256": "0da07c17debf471ec50120e295bfd21a96b0f6a9fc060d033c42f413c2f1abac",
+    "relation": "causes",
+    "subject": "level repulsion",
+    "object": "suppression of vacuum energy",
+    "hedged": false,
+    "origin": "dependency_parse"
+   },
+   {
+    "document_id": "1307-4490-p0001",
+    "quote": "The spin diagonal resonance intensity correlations determine a new time/energy scale for a validity of random matrix theory.",
+    "start": 1065,
+    "end": 1189,
+    "chunk_sha256": "54b4f702066076218e8be61a85a912ffc4147d6be24194b3784c2840159c717c",
+    "relation": "constrains",
+    "subject": "spin diagonal resonance intensity correlations",
+    "object": "time energy scale",
+    "hedged": false,
+    "origin": "dependency_parse"
+   }
+  ],
+  "task_results": [
+   {
+    "id": "q1",
+    "task_id": "q1.discovery.frontier",
+    "capability": "discovery.frontier",
+    "query": "Frontier: random matrix theory.",
+    "status": "shortage",
+    "result": {
+     "message": "Frontier: random matrix theory.",
+     "tenant_id": "open_problems_2",
+     "status": "shortage",
+     "answer_status": "shortage",
+     "answer": null,
+     "audit_passed": false,
+     "answer_evidence": [
+      {
+       "document_id": "0912-3273-p0001",
+       "quote": "The correlations among the energy levels mediated by the additional mode in the mixed domain considerably reduce the level repulsions.",
+       "start": 1065,
+       "end": 1199,
+       "chunk_sha256": "041f810d93aa7de3da16d5439bbde88569e84f13e93218e2c912625a5be49b20",
+       "relation": "decreases",
+       "subject": "correlations",
+       "object": "level repulsions",
+       "hedged": false,
+       "origin": "dependency_parse"
+      },
+      {
+       "document_id": "0711-2707-p0001",
+       "quote": "Within a random matrix model we calculate the variance of the vacuum energy over several ensembles and find evidence that the level repulsion leads to suppression of the vacuum energy.",
+       "start": 1193,
+       "end": 1377,
+       "chunk_sha256": "0da07c17debf471ec50120e295bfd21a96b0f6a9fc060d033c42f413c2f1abac",
+       "relation": "causes",
+       "subject": "level repulsion",
+       "object": "suppression of vacuum energy",
+       "hedged": false,
+       "origin": "dependency_parse"
+      },
+      {
+       "document_id": "0912-3273-p0001",
+       "quote": "The correlations among the energy levels mediated by the additional mode in the mixed domain considerably reduce the level repulsions.",
+       "start": 1065,
+       "end": 1199,
+       "chunk_sha256": "041f810d93aa7de3da16d5439bbde88569e84f13e93218e2c912625a5be49b20",
+       "relation": "decreases",
+       "subject": "correlations",
+       "object": "level repulsions",
+       "hedged": false,
+       "origin": "dependency_parse"
+      },
+      {
+       "document_id": "1307-4490-p0001",
+       "quote": "The spin diagonal resonance intensity correlations determine a new time/energy scale for a validity of random matrix theory.",
+       "start": 1065,
+       "end": 1189,
+       "chunk_sha256": "54b4f702066076218e8be61a85a912ffc4147d6be24194b3784c2840159c717c",
+       "relation": "constrains",
+       "subject": "spin diagonal resonance intensity correlations",
+       "object": "time energy scale",
+       "hedged": false,
+       "origin": "dependency_parse"
+      }
+     ],
+     "reply": {
+      "text": "Frontier hypotheses for random matrix theory. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 130. Passed abductive check: 29; deductive check: 29; pre-thinker validation: 2.\n\n1. correlations may reduce suppression of vacuum energy through level repulsions.\n[0912-3273-p0001] The correlations among the energy levels mediated by the additional mode in the mixed domain considerably reduce the level repulsions.\n[0711-2707-p0001] Within a random matrix model we calculate the variance of the vacuum energy over several ensembles and find evidence that the level repulsion leads to suppression of the vacuum energy.\nFalsification test: Compare settings where correlations differs while other inputs are matched. The hypothesis fails if suppression of vacuum energy does not fall with correlations, or if fixing level repulsions removes no part of the effect.\nDeepen check: all links supported (correlations -> level repulsions: supported, level repulsions -> suppression of vacuum energy: supported).\nLead status: testable.\nComposition: conditional; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.67, novelty 0.54.\n\n2. level repulsions and time energy scale may move together because both depend on correlations.\n[0912-3273-p0001] The correlations among the energy levels mediated by the additional mode in the mixed domain considerably reduce the level repulsions.\n[1307-4490-p0001] The spin diagonal resonance intensity correlations determine a new time/energy scale for a validity of random matrix theory.\nFalsification test: Track level repulsions and time energy scale across periods where correlations changes and where it does not. The hypothesis fails if they co-vary just as strongly when correlations is held fixed.\nDeepen check: all links supported (correlations -> level repulsions: supported, correlations -> time energy scale: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.58, novelty 0.65.\n\nTopic drift warning: only 0% of entries mention the topic terms. Most frequent terms: correlations, suppression of vacuum energy, level repulsions, time energy scale. Rephrase the topic the way the field does.\n\nOnly 2 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+      "body": "Frontier hypotheses for random matrix theory. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 130. Passed abductive check: 29; deductive check: 29; pre-thinker validation: 2.\n\n1. correlations may reduce suppression of vacuum energy through level repulsions.\n[0912-3273-p0001] The correlations among the energy levels mediated by the additional mode in the mixed domain considerably reduce the level repulsions.\n[0711-2707-p0001] Within a random matrix model we calculate the variance of the vacuum energy over several ensembles and find evidence that the level repulsion leads to suppression of the vacuum energy.\nFalsification test: Compare settings where correlations differs while other inputs are matched. The hypothesis fails if suppression of vacuum energy does not fall with correlations, or if fixing level repulsions removes no part of the effect.\nDeepen check: all links supported (correlations -> level repulsions: supported, level repulsions -> suppression of vacuum energy: supported).\nLead status: testable.\nComposition: conditional; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.67, novelty 0.54.\n\n2. level repulsions and time energy scale may move together because both depend on correlations.\n[0912-3273-p0001] The correlations among the energy levels mediated by the additional mode in the mixed domain considerably reduce the level repulsions.\n[1307-4490-p0001] The spin diagonal resonance intensity correlations determine a new time/energy scale for a validity of random matrix theory.\nFalsification test: Track level repulsions and time energy scale across periods where correlations changes and where it does not. The hypothesis fails if they co-vary just as strongly when correlations is held fixed.\nDeepen check: all links supported (correlations -> level repulsions: supported, correlations -> time energy scale: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.58, novelty 0.65.\n\nTopic drift warning: only 0% of entries mention the topic terms. Most frequent terms: correlations, suppression of vacuum energy, level repulsions, time energy scale. Rephrase the topic the way the field does.\n\nOnly 2 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+     },
+     "needs_clarification": false,
+     "judgment": {
+      "outcome": "shortage",
+      "complete": false
+     },
+     "routing": {
+      "schema": "flag-routing-contract-v1",
+      "executed_nodes": [],
+      "post_stages": [
+       "frontier_snapshot",
+       "frontier_generate",
+       "frontier_abductive",
+       "frontier_deductive",
+       "frontier_pre_thinker",
+       "frontier_rank"
+      ]
+     },
+     "frontier": {
+      "schema": "frontier-v1",
+      "triggered": true,
+      "topic": "random matrix theory",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "potentially_nondeterministic": true,
+      "limits": {
+       "max_rounds": 1000,
+       "max_candidates": 200000,
+       "max_edges": 50000,
+       "max_bytes": 67108864,
+       "max_seconds": 60.0,
+       "batch_size": 256,
+       "max_path_edges": 2,
+       "max_results": 50,
+       "min_results": 10
+      },
+      "topic_terms": [
+       "random",
+       "matrix",
+       "theory"
+      ],
+      "focus_terms": [
+       "random",
+       "matrix"
+      ],
+      "chunk_count": 2825,
+      "candidate_search_complete": true,
+      "deepened": 2,
+      "leading_check": {
+       "requested": 2,
+       "checked": 2,
+       "complete": true,
+       "stop_reason": null
+      },
+      "parser": "en_core_web_lg",
+      "bridge_check": "encoder",
+      "encoded_terms": 35,
+      "folded_pairs": 0,
+      "hub_deferred": 0,
+      "topic_match": {
+       "focus_terms": [
+        "matrix",
+        "random"
+       ],
+       "matched_chunks": 622,
+       "on_topic_share": 0.0,
+       "drift_warning": {
+        "most_frequent_terms": [
+         "correlations",
+         "suppression of vacuum energy",
+         "level repulsions",
+         "time energy scale"
+        ],
+        "advice": "Few entries mention the topic terms; rephrase the topic the way the field does."
+       }
+      },
+      "status": "shortage",
+      "hypotheses": [
+       {
+        "id": "5270031c1e74",
+        "text": "correlations may reduce suppression of vacuum energy through level repulsions.",
+        "pattern": "chain",
+        "relation": "decreases",
+        "anchors": [
+         "correlations",
+         "suppression of vacuum energy"
+        ],
+        "via": [
+         "level repulsions"
+        ],
+        "claim_status": "UNVERIFIED_HYPOTHESIS",
+        "promotion": "blocked",
+        "source_ids": [
+         "0912-3273-p0001",
+         "0711-2707-p0001"
+        ],
+        "citations": [
+         {
+          "document_id": "0912-3273-p0001",
+          "quote": "The correlations among the energy levels mediated by the additional mode in the mixed domain considerably reduce the level repulsions.",
+          "start": 1065,
+          "end": 1199,
+          "chunk_sha256": "041f810d93aa7de3da16d5439bbde88569e84f13e93218e2c912625a5be49b20",
+          "relation": "decreases",
+          "subject": "correlations",
+          "object": "level repulsions",
+          "hedged": false,
+          "origin": "dependency_parse"
+         },
+         {
+          "document_id": "0711-2707-p0001",
+          "quote": "Within a random matrix model we calculate the variance of the vacuum energy over several ensembles and find evidence that the level repulsion leads to suppression of the vacuum energy.",
+          "start": 1193,
+          "end": 1377,
+          "chunk_sha256": "0da07c17debf471ec50120e295bfd21a96b0f6a9fc060d033c42f413c2f1abac",
+          "relation": "causes",
+          "subject": "level repulsion",
+          "object": "suppression of vacuum energy",
+          "hedged": false,
+          "origin": "dependency_parse"
+         }
+        ],
+        "scores": {
+         "source_support": 0.8,
+         "deductive_relevance": 0.667,
+         "novelty": 0.538
+        },
+        "falsification_test": "Compare settings where correlations differs while other inputs are matched. The hypothesis fails if suppression of vacuum energy does not fall with correlations, or if fixing level repulsions removes no part of the effect.",
+        "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+        "supporting_paths": 1,
+        "rule_verdict": null,
+        "hub": "level repulsion",
+        "check": {
+         "verdict": "all_links_supported",
+         "lead_status": "testable",
+         "incomplete": false,
+         "direction_check": {
+          "requested": "decreases",
+          "status": "consistent",
+          "observed": [
+           "decreases"
+          ],
+          "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+         },
+         "composition": {
+          "status": "conditional",
+          "bridges": [],
+          "qualifications": [],
+          "source_contexts": [],
+          "scope_differences": [],
+          "context_coverage": "not_recorded",
+          "interaction": {
+           "status": "not_applicable",
+           "reason": "Individual effects do not establish a joint interaction."
+          },
+          "assumptions": [
+           "Source terms denote compatible quantities and settings.",
+           "Composed source relationships are not causal identification."
+          ],
+          "scientific_validity": "not_established"
+         },
+         "plan_readiness": "needs_input",
+         "design": "mediation",
+         "novelty_kb": "not_requested",
+         "links": [
+          {
+           "source": "correlations",
+           "target": "level repulsions",
+           "status": "supported",
+           "counter": []
+          },
+          {
+           "source": "level repulsions",
+           "target": "suppression of vacuum energy",
+           "status": "supported",
+           "counter": []
+          }
+         ]
+        }
+       },
+       {
+        "id": "ec32f9c99756",
+        "text": "level repulsions and time energy scale may move together because both depend on correlations.",
+        "pattern": "divergent",
+        "relation": "common_driver",
+        "anchors": [
+         "level repulsions",
+         "time energy scale",
+         "correlations"
+        ],
+        "via": [],
+        "claim_status": "UNVERIFIED_HYPOTHESIS",
+        "promotion": "blocked",
+        "source_ids": [
+         "0912-3273-p0001",
+         "1307-4490-p0001"
+        ],
+        "citations": [
+         {
+          "document_id": "0912-3273-p0001",
+          "quote": "The correlations among the energy levels mediated by the additional mode in the mixed domain considerably reduce the level repulsions.",
+          "start": 1065,
+          "end": 1199,
+          "chunk_sha256": "041f810d93aa7de3da16d5439bbde88569e84f13e93218e2c912625a5be49b20",
+          "relation": "decreases",
+          "subject": "correlations",
+          "object": "level repulsions",
+          "hedged": false,
+          "origin": "dependency_parse"
+         },
+         {
+          "document_id": "1307-4490-p0001",
+          "quote": "The spin diagonal resonance intensity correlations determine a new time/energy scale for a validity of random matrix theory.",
+          "start": 1065,
+          "end": 1189,
+          "chunk_sha256": "54b4f702066076218e8be61a85a912ffc4147d6be24194b3784c2840159c717c",
+          "relation": "constrains",
+          "subject": "spin diagonal resonance intensity correlations",
+          "object": "time energy scale",
+          "hedged": false,
+          "origin": "dependency_parse"
+         }
+        ],
+        "scores": {
+         "source_support": 0.8,
+         "deductive_relevance": 0.577,
+         "novelty": 0.65
+        },
+        "falsification_test": "Track level repulsions and time energy scale across periods where correlations changes and where it does not. The hypothesis fails if they co-vary just as strongly when correlations is held fixed.",
+        "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+        "supporting_paths": 1,
+        "rule_verdict": null,
+        "hub": "correlation",
+        "check": {
+         "verdict": "all_links_supported",
+         "lead_status": "needs_review",
+         "incomplete": false,
+         "direction_check": {
+          "requested": "common_driver",
+          "status": "unspecified",
+          "observed": []
+         },
+         "composition": {
+          "status": "requires_review",
+          "bridges": [
+           {
+            "link": 1,
+            "requested": "correlations",
+            "source_term": "spin diagonal resonance intensity correlations",
+            "citation": {
+             "document_id": "1307-4490-p0001",
+             "quote": "The spin diagonal resonance intensity correlations determine a new time/energy scale for a validity of random matrix theory.",
+             "start": 1065,
+             "end": 1189,
+             "chunk_sha256": "54b4f702066076218e8be61a85a912ffc4147d6be24194b3784c2840159c717c",
+             "relation": "constrains",
+             "subject": "spin diagonal resonance intensity correlations",
+             "object": "time energy scale",
+             "hedged": false,
+             "endpoint_match": "contained"
+            },
+            "status": "requires_review",
+            "kind": "modifier",
+            "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+           }
+          ],
+          "qualifications": [],
+          "source_contexts": [],
+          "scope_differences": [],
+          "context_coverage": "not_recorded",
+          "interaction": {
+           "status": "not_applicable",
+           "reason": "Individual effects do not establish a joint interaction."
+          },
+          "assumptions": [
+           "Source terms denote compatible quantities and settings.",
+           "Composed source relationships are not causal identification."
+          ],
+          "scientific_validity": "not_established"
+         },
+         "plan_readiness": "needs_input",
+         "design": "common cause",
+         "novelty_kb": "not_requested",
+         "links": [
+          {
+           "source": "correlations",
+           "target": "level repulsions",
+           "status": "supported",
+           "counter": []
+          },
+          {
+           "source": "correlations",
+           "target": "time energy scale",
+           "status": "supported",
+           "counter": []
+          }
+         ]
+        }
+       }
+      ],
+      "survivors": 2,
+      "candidates_generated": 130,
+      "candidates_passed": {
+       "abductive": 29,
+       "deductive": 29,
+       "pre_thinker": 2
+      },
+      "candidates_rejected": {
+       "abductive:no_explanatory_relation": 23,
+       "abductive:unrelated_bridge": 78,
+       "pre_thinker:artefact": 14,
+       "pre_thinker:generic_term": 1,
+       "pre_thinker:malformed": 11,
+       "pre_thinker:single_source": 1
+      },
+      "relation_edges": 366,
+      "scoped_edges": 63,
+      "budget_used": {
+       "rounds": 1,
+       "candidates": 130,
+       "edges": 380,
+       "bytes": 205415,
+       "seconds": 2.788
+      },
+      "incomplete": false,
+      "stop_reason": null,
+      "shortage": {
+       "returned": 2,
+       "target_min": 10,
+       "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+      },
+      "snapshot": {
+       "as_of": 1796357682,
+       "chunk_count": 2825
+      },
+      "source_quality": {
+       "checked_chunks": 3,
+       "flagged_chunks": 0,
+       "flagged_hypotheses": 0,
+       "by_issue": {}
+      }
+     }
+    }
+   },
+   {
+    "id": "q1.discovery.frontier.deepen1",
+    "task_id": "q1.discovery.frontier.deepen1",
+    "capability": "discovery.deepen",
+    "query": "Deepen: correlations may reduce suppression of vacuum energy through level repulsions.",
+    "status": "deepened",
+    "follow_up": true
+   },
+   {
+    "id": "q1.discovery.frontier.deepen2",
+    "task_id": "q1.discovery.frontier.deepen2",
+    "capability": "discovery.deepen",
+    "query": "Deepen: level repulsions and time energy scale may move together because both depend on correlations.",
+    "status": "deepened",
+    "follow_up": true
+   },
+   {
+    "id": "q1.discovery.frontier.bridge",
+    "task_id": "q1.discovery.frontier.bridge",
+    "capability": "discovery.bridge",
+    "query": "Frontier: random matrix theory.",
+    "status": "shortage",
+    "follow_up": true
+   }
+  ],
+  "incomplete": false,
+  "stop_reason": null,
+  "judgment": {
+   "schema": "compound-judgment-v1",
+   "outcome": "shortage",
+   "verification": "per_task_and_ledger",
+   "complete": true
+  },
+  "orchestration": {
+   "schema": "compound-orchestration-v1",
+   "mode": "research",
+   "request": {
+    "request_id": "69df3e00d5ff408db3b39ad2f6e1b576",
+    "tenant_id": "open_problems_2",
+    "question_sha256": "79513888abd6cbd8bd3f36dd0c3af0b5d791c203d93461628770fbbf8051adf1",
+    "caller_id": null,
+    "scoped": false,
+    "strict": false,
+    "policy_version": "1",
+    "snapshot_id": null,
+    "as_of": null,
+    "mode": "research"
+   },
+   "plan": {
+    "schema": "compound-plan-v1",
+    "tasks": [
+     {
+      "task_id": "q1.discovery.frontier",
+      "capability": "discovery.frontier",
+      "goal": "frontier",
+      "depends_on": [],
+      "origin": "plan"
+     }
+    ],
+    "gaps": [],
+    "decisions": [
+     {
+      "task": "q1",
+      "intent": "frontier",
+      "types": [
+       "frontier"
+      ],
+      "chosen": [
+       "discovery.frontier"
+      ],
+      "rejected": []
+     }
+    ]
+   },
+   "plan_digest": "5f03db5e4946ee7a",
+   "stop_reason": "completed",
+   "executed": [
+    {
+     "task_id": "q1.discovery.frontier",
+     "capability_id": "discovery.frontier",
+     "capability_version": "1.16.0",
+     "status": "ok",
+     "answer_status": "shortage",
+     "complete": false,
+     "stop_reason": null,
+     "claim_ids": [
+      "cl-0a680d3ad41bbe",
+      "cl-1e58de6f0c512e"
+     ],
+     "claim_statuses": {
+      "cl-0a680d3ad41bbe": "unverified_hypothesis",
+      "cl-1e58de6f0c512e": "unverified_hypothesis"
+     },
+     "evidence_ids": [
+      "ev-4b75707cebe408",
+      "ev-81f6b505a25591",
+      "ev-8205c1b311d804"
+     ],
+     "errors": [],
+     "usage": {}
+    },
+    {
+     "task_id": "q1.discovery.frontier.deepen1",
+     "capability_id": "discovery.deepen",
+     "capability_version": "1.16.0",
+     "status": "ok",
+     "answer_status": "deepened",
+     "complete": true,
+     "stop_reason": null,
+     "claim_ids": [],
+     "claim_statuses": {},
+     "evidence_ids": [
+      "ev-4b75707cebe408",
+      "ev-81f6b505a25591"
+     ],
+     "errors": [],
+     "usage": {}
+    },
+    {
+     "task_id": "q1.discovery.frontier.deepen2",
+     "capability_id": "discovery.deepen",
+     "capability_version": "1.16.0",
+     "status": "ok",
+     "answer_status": "deepened",
+     "complete": true,
+     "stop_reason": null,
+     "claim_ids": [],
+     "claim_statuses": {},
+     "evidence_ids": [
+      "ev-4b75707cebe408",
+      "ev-8205c1b311d804"
+     ],
+     "errors": [],
+     "usage": {}
+    },
+    {
+     "task_id": "q1.discovery.frontier.bridge",
+     "capability_id": "discovery.bridge",
+     "capability_version": "1.0.0",
+     "status": "ok",
+     "answer_status": "shortage",
+     "complete": true,
+     "stop_reason": null,
+     "claim_ids": [
+      "cl-db94ca6a44e214",
+      "cl-2003302630e934"
+     ],
+     "claim_statuses": {
+      "cl-db94ca6a44e214": "unverified_hypothesis",
+      "cl-2003302630e934": "unverified_hypothesis"
+     },
+     "evidence_ids": [],
+     "errors": [],
+     "usage": {}
+    }
+   ],
+   "follow_ups": [
+    {
+     "task_id": "q1.discovery.frontier.deepen1",
+     "parent_id": "q1.discovery.frontier",
+     "goal": "deepen"
+    },
+    {
+     "task_id": "q1.discovery.frontier.deepen2",
+     "parent_id": "q1.discovery.frontier",
+     "goal": "deepen"
+    },
+    {
+     "task_id": "q1.discovery.frontier.bridge",
+     "parent_id": "q1.discovery.frontier",
+     "goal": "discovery_repair"
+    }
+   ],
+   "ledger": {
+    "claims": 2,
+    "evidence": 3,
+    "duplicates": 2,
+    "by_status": {
+     "unverified_hypothesis": 2
+    },
+    "conflicts": [],
+    "hypotheses_promoted": 0
+   },
+   "budget": {
+    "limits": {
+     "max_rounds": 3,
+     "max_node_calls": 24,
+     "max_seconds": 300,
+     "max_parallel": 2,
+     "max_external_calls": 6,
+     "max_tokens_out": 48000,
+     "max_tokens_in": 12000,
+     "max_cost_micro_usd": 0,
+     "max_claims": 64,
+     "max_candidates": 60
+    },
+    "used": {
+     "node_calls": 4,
+     "rounds": 2,
+     "external_calls": 0,
+     "tokens_out": 0,
+     "tokens_in": 0,
+     "cost_micro_usd": 0,
+     "claims": 0,
+     "candidates": 0
+    },
+    "elapsed_seconds": 16.9714
+   },
+   "versions": {
+    "discovery.frontier": "1.16.0",
+    "discovery.deepen": "1.16.0",
+    "discovery.bridge": "1.0.0"
+   },
+   "response_owner": "meta_orchestrator",
+   "hypotheses_promoted": 0,
+   "index_writes": 0,
+   "external_calls": [],
+   "publication": {
+    "decision": "composed",
+    "sections": 4,
+    "conflicts": 0,
+    "answer_status": "shortage"
+   },
+   "decision_digest": "4bd37bd50311938f",
+   "fallback": {
+    "configured": false,
+    "trigger_status": "shortage",
+    "used": false,
+    "reason": "not_configured"
+   },
+   "intent": {
+    "schema": "compound-intent-v1",
+    "planner_status": "single",
+    "tasks": [
+     {
+      "key": "q1",
+      "intent": "frontier",
+      "query": "Frontier: random matrix theory."
+     }
+    ]
+   }
+  },
+  "evidence_panel": {
+   "schema": "evidence-panel-v1",
+   "sources": [
+    {
+     "document_id": "0912-3273-p0001",
+     "excerpt": "The correlations among the energy levels mediated by the additional mode in the mixed domain considerably reduce the level repulsions.",
+     "role": "answer",
+     "start": 1065,
+     "end": 1199,
+     "chunk_sha256": "041f810d93aa7de3da16d5439bbde88569e84f13e93218e2c912625a5be49b20"
+    },
+    {
+     "document_id": "0711-2707-p0001",
+     "excerpt": "Within a random matrix model we calculate the variance of the vacuum energy over several ensembles and find evidence that the level repulsion leads to suppression of the vacuum energy.",
+     "role": "answer",
+     "start": 1193,
+     "end": 1377,
+     "chunk_sha256": "0da07c17debf471ec50120e295bfd21a96b0f6a9fc060d033c42f413c2f1abac"
+    },
+    {
+     "document_id": "1307-4490-p0001",
+     "excerpt": "The spin diagonal resonance intensity correlations determine a new time/energy scale for a validity of random matrix theory.",
+     "role": "answer",
+     "start": 1065,
+     "end": 1189,
+     "chunk_sha256": "54b4f702066076218e8be61a85a912ffc4147d6be24194b3784c2840159c717c"
+    }
+   ],
+   "calculations": []
+  }
+ },
+ "reply": "q1 [UNVERIFIED_HYPOTHESIS] Frontier hypotheses for random matrix theory. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 130. Passed abductive check: 29; deductive check: 29; pre-thinker validation: 2.\n\n1. correlations may reduce suppression of vacuum energy through level repulsions.\n[0912-3273-p0001] The correlations among the energy levels mediated by the additional mode in the mixed domain considerably reduce the level repulsions.\n[0711-2707-p0001] Within a random matrix model we calculate the variance of the vacuum energy over several ensembles and find evidence that the level repulsion leads to suppression of the vacuum energy.\nFalsification test: Compare settings where correlations differs while other inputs are matched. The hypothesis fails if suppression of vacuum energy does not fall with correlations, or if fixing level repulsions removes no part of the effect.\nDeepen check: all links supported (correlations -> level repulsions: supported, level repulsions -> suppression of vacuum energy: supported).\nLead status: testable.\nComposition: conditional; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.67, novelty 0.54.\n\n2. level repulsions and time energy scale may move together because both depend on correlations.\n[0912-3273-p0001] The correlations among the energy levels mediated by the additional mode in the mixed domain considerably reduce the level repulsions.\n[1307-4490-p0001] The spin diagonal resonance intensity correlations determine a new time/energy scale for a validity of random matrix theory.\nFalsification test: Track level repulsions and time energy scale across periods where correlations changes and where it does not. The hypothesis fails if they co-vary just as strongly when correlations is held fixed.\nDeepen check: all links supported (correlations -> level repulsions: supported, correlations -> time energy scale: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.58, novelty 0.65.\n\nTopic drift warning: only 0% of entries mention the topic terms. Most frequent terms: correlations, suppression of vacuum energy, level repulsions, time energy scale. Rephrase the topic the way the field does.\n\nOnly 2 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.\n\nq1.discovery.frontier.deepen1 [UNVERIFIED_HYPOTHESIS] Deepen: correlations may reduce suppression of vacuum energy through level repulsions.\nOverall: all links supported. This remains an unverified hypothesis; the evidence below is what the authorized sources state about each link.\nLead status: testable.\nEnd-to-end direction: consistent.\nComposition assessment: conditional. Component support does not establish a joint effect or causal validity.\n\nLink correlations -> level repulsions: supported (1 supporting, 0 contrary).\n  + [0912-3273-p0001] The correlations among the energy levels mediated by the additional mode in the mixed domain considerably reduce the level repulsions.\n\nLink level repulsions -> suppression of vacuum energy: supported (1 supporting, 0 contrary).\n  + [0711-2707-p0001] Within a random matrix model we calculate the variance of the vacuum energy over several ensembles and find evidence that the level repulsion leads to suppression of the vacuum energy.\n\nExisting setups that measure one of its terms:\n  [1303-5665-p0001] We also demonstrate, for the scattering version of the power-law banded random matrix model at criticality, that the scaling exponents $\\sigma_q$ of the inverse moments of Wigner delay times, $\\bra \\tau_{\\tbox W}^{-q} \\ket \\propto N^{-\\sigma_q}$ where $N$ is the linear size of the system, are related to the level compressibility $\\chi$ as $\\sigma_q\\approx q(1-\\chi)[1+q\\chi]^{-1}$ for a limited range of $q$; thus providing a way to probe level correlations by means of scattering experiments.\n\nTest plan (mediation):\n  1. Vary correlations across matched settings and measure suppression of vacuum energy.\n  2. No additional outcome cause was extracted; this does not establish absence of confounding.\n  3. Repeat with level repulsions held fixed or blocked to test whether it carries the effect.\n  Fails if: suppression of vacuum energy does not change when correlations varies with the controls fixed, or holding level repulsions fixed leaves the effect unchanged.\nPlan readiness: needs input; experiment not executed.\n  Suggested procedure for correlations (not validated): [1303-5665-p0001] We also demonstrate, for the scattering version of the power-law banded random matrix model at criticality, that the scaling exponents $\\sigma_q$ of the inverse moments of Wigner delay times, $\\bra \\tau_{\\tbox W}^{-q} \\ket \\propto N^{-\\sigma_q}$ where $N$ is the linear size of the system, are related to the level compressibility $\\chi$ as $\\sigma_q\\approx q(1-\\chi)[1+q\\chi]^{-1}$ for a limited range of $q$; thus providing a way to probe level correlations by means of scattering experiments.\n  Required: intervention levels for correlations.\n  Required: feasible intervention or justified observational design for correlations.\n  Required: measurement procedure for suppression of vacuum energy.\n  Required: unit or explicit categorical scale for suppression of vacuum energy.\n  Required: a measurable outcome (this term is not a metric) for suppression of vacuum energy.\n  Required: measurement procedure for level repulsions.\n  Required: unit or explicit categorical scale for level repulsions.\n  Required: replicates.\n  Required: acceptance_criterion.\nNovelty: not requested; external review: not requested. Scientific novelty not established.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.\n\nq1.discovery.frontier.deepen2 [UNVERIFIED_HYPOTHESIS] Deepen: level repulsions and time energy scale may move together because both depend on correlations.\nOverall: all links supported. This remains an unverified hypothesis; the evidence below is what the authorized sources state about each link.\nLead status: needs review.\nEnd-to-end direction: unspecified.\nComposition assessment: requires review. Component support does not establish a joint effect or causal validity.\n  Review meaning: spin diagonal resonance intensity correlations versus correlations.\n\nLink correlations -> level repulsions: supported (1 supporting, 0 contrary).\n  + [0912-3273-p0001] The correlations among the energy levels mediated by the additional mode in the mixed domain considerably reduce the level repulsions.\n\nLink correlations -> time energy scale: supported (1 supporting, 0 contrary).\n  + [1307-4490-p0001] The spin diagonal resonance intensity correlations determine a new time/energy scale for a validity of random matrix theory.\n\nExisting setups that measure one of its terms:\n  [1303-5665-p0001] We also demonstrate, for the scattering version of the power-law banded random matrix model at criticality, that the scaling exponents $\\sigma_q$ of the inverse moments of Wigner delay times, $\\bra \\tau_{\\tbox W}^{-q} \\ket \\propto N^{-\\sigma_q}$ where $N$ is the linear size of the system, are related to the level compressibility $\\chi$ as $\\sigma_q\\approx q(1-\\chi)[1+q\\chi]^{-1}$ for a limited range of $q$; thus providing a way to probe level correlations by means of scattering experiments.\n\nTest plan (common cause):\n  1. Vary correlations and measure level repulsions and time energy scale.\n  2. No additional outcome cause was extracted; this does not establish absence of confounding.\n  3. Check whether level repulsions and time energy scale still co-vary when correlations is held fixed.\n  Fails if: level repulsions and time energy scale co-vary just as strongly when correlations is held fixed, or correlations moves neither.\nPlan readiness: needs input; experiment not executed.\n  Suggested procedure for correlations (not validated): [1303-5665-p0001] We also demonstrate, for the scattering version of the power-law banded random matrix model at criticality, that the scaling exponents $\\sigma_q$ of the inverse moments of Wigner delay times, $\\bra \\tau_{\\tbox W}^{-q} \\ket \\propto N^{-\\sigma_q}$ where $N$ is the linear size of the system, are related to the level compressibility $\\chi$ as $\\sigma_q\\approx q(1-\\chi)[1+q\\chi]^{-1}$ for a limited range of $q$; thus providing a way to probe level correlations by means of scattering experiments.\n  Required: intervention levels for correlations.\n  Required: feasible intervention or justified observational design for correlations.\n  Required: measurement procedure for level repulsions.\n  Required: unit or explicit categorical scale for level repulsions.\n  Required: measurement procedure for time energy scale.\n  Required: unit or explicit categorical scale for time energy scale.\n  Required: replicates.\n  Required: acceptance_criterion.\n  Required: Resolve semantic, scope or evidence concerns.\nNovelty: not requested; external review: not requested. Scientific novelty not established.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.\n\nq1.discovery.frontier.bridge [UNVERIFIED_HYPOTHESIS] Adaptive discovery bridge: topic_drift on the original query; stop reason no_improvement.\n- Retried 'random' (decomposition, deterministic): 0 candidates.\n- Retried 'matrix' (decomposition, deterministic): 0 candidates.\n- Retried 'random number' (mechanism_focus, deterministic): 0 candidates.\n- Retried 'random matrix' (mechanism_focus, deterministic): 0 candidates.\n- Retried 'random walk' (mechanism_focus, deterministic): 0 candidates.\n- Retried 'random theory' (mechanism_focus, deterministic): 0 candidates.\n[UNVERIFIED_HYPOTHESIS] correlations may reduce suppression of vacuum energy through level repulsions. (query: random matrix theory)\n[UNVERIFIED_HYPOTHESIS] level repulsions and time energy scale may move together because both depend on correlations. (query: random matrix theory)"
+}

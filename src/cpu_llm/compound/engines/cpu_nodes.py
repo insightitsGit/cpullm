@@ -64,6 +64,8 @@ def legacy_receipt(task: TaskEnvelope, version: str, response: dict[str, Any], *
     invention = response.get("invention") or {}
     if frontier.get("hypotheses"):
         receipt.typed_output["hypotheses"] = list(frontier["hypotheses"])
+        if frontier.get("topic_match"):
+            receipt.typed_output["topic_match"] = dict(frontier["topic_match"])
         receipt.stop_reason = frontier.get("stop_reason")
         for item in frontier["hypotheses"]:
             claims.append(Claim(text=item["text"], status=EpistemicStatus.UNVERIFIED_HYPOTHESIS, provenance=prov,
