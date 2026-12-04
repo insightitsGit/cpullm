@@ -25,7 +25,7 @@ def test_chorus_recovery_feeds_first_pass_evidence_into_second_pass(monkeypatch)
     assert calls[1].kwargs["expanded"]["payload"]["retrieved_passages"][0]["chunk_id"] == "one"
     assert [row["stage"] for row in result["staged_recovery"]["stages"]] == [
         "normal_answer", "recovery", "recursive_first", "expand", "reviewed_logic",
-        "boolean_branches", "typed_rule_links", "expand_partial", "recursive_second",
+        "boolean_branches", "typed_rule_links", "expand_partial", "recursive_second", "clarify",
     ]
     assert result["staged_recovery"]["stages"][3]["chunk_ids"] == ["one"]
 

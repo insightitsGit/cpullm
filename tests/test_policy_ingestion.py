@@ -215,6 +215,7 @@ def test_gap_resolver_can_resume_a_requested_fact(tmp_path):
     app.ask = Mock(side_effect=lambda text, **kwargs: baseline if text == question else normal_ask(text, **kwargs))
     plans = [{"id": "appeal", "topic": topic, "source": "appeal", "effective_on": "2026-07-03",
               "action": "appeal", "object": "the decision", "scope": {}, "polarity": "positive",
+              "fact_questions": {"refusal notice received": "Did you receive a refusal notice?"},
               "approval_sha256": draft["approval_sha256"], "rule_ids": ["allow-notice", "deny-no-notice"]}]
 
     result = app.answer_reviewed_blueprint(question, plans)
@@ -223,7 +224,8 @@ def test_gap_resolver_can_resume_a_requested_fact(tmp_path):
     assert [(r["assignment"]["refusal notice received"], r["decision"]) for r in witnesses] == [
         (False, "deny"), (True, "allow"),
     ]
-    assert "Can you confirm" in result["reply"]["text"]
+    assert "Did you receive a refusal notice?" in result["reply"]["text"]
+    assert result["policy_clarification"]["fact"] == "refusal notice received"
     with pytest.raises(ValueError, match="requested fact"):
         app.resume_policy_gap(question, plans, {"appeal": {"unrelated fact": True}})
     resumed = app.resume_policy_gap(question, plans, {"appeal": {"refusal notice received": False}})

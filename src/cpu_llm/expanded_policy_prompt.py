@@ -59,6 +59,7 @@ def assemble_expanded_policy_prompt(question, result, *, reference_backend=None)
                             if status == "partial" else [],
         "claim_matches": result.get("claim_matches", []) if allowed else [],
         "policy_gaps": result.get("policy_gaps", []) if allowed else [],
+        "policy_clarification": result.get("policy_clarification") if allowed else None,
         "unresolved": {
             "status": "unknown" if status in _OPEN_STATUSES else "none_reported",
             "engine_reply": (result.get("reply") or {}).get("text"),

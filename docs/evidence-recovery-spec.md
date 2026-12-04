@@ -148,6 +148,13 @@ to resume with explicit Boolean answers. CPU-LLM rechecks the reviewed plan and
 accepts only facts the evaluator currently requests. Approved publication and
 citation checks still apply. The resolver does not browse for new sources.
 
+After recovery the `clarify` node selects one question whose Boolean branches
+show different outcomes. Reviewed plans can provide a natural-language
+`fact_questions` mapping keyed by exact fact name. If a rule is missing,
+the node returns `needs_policy_evidence` instead of asking an unrelated
+personal question. The response retains any verified partial answer, and
+the selected question is available under `policy_clarification`.
+
 Inspect `staged_recovery.stages` for normal-answer, recovery, expansion, and
 recursive-pass status, timing, and chunk IDs. Recursive records retain their
 query and stop reason. The fallback entry point returns the same trace followed

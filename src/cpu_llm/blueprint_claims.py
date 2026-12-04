@@ -1,6 +1,7 @@
 """Route grammar blueprints to explicitly reviewed claim plans."""
 from cpu_llm.claim_applicability import match_claim, validate_claim_plan
 from cpu_llm.grammar_logic import build_blueprint
+from cpu_llm.policy_clarification import policy_clarification
 from cpu_llm.policy_gap_resolver import resolve_policy_gaps, validate_gap_answers
 from cpu_llm.query_dictionary import interpret_prompt
 
@@ -96,15 +97,18 @@ def resolve_blueprint_claims(app, question, plans, *, caller=None, as_of=None, b
         else:
             unresolved.append(f"{task['id']}: {task['text']}")
     gaps = resolve_policy_gaps(plans, {"reviewed_claims": tasks})
-    questions = [question for gap in gaps for question in gap.get("questions", [])]
+    next_step = policy_clarification(gaps, plans)
+    questions = [next_step["question"]] if next_step["status"] == "ask_case_fact" else []
     if not lines:
-        result = {**baseline, "reviewed_claims": tasks, "claim_matches": decisions, "policy_gaps": gaps}
+        result = {**baseline, "reviewed_claims": tasks, "claim_matches": decisions, "policy_gaps": gaps,
+                  "policy_clarification": next_step}
         if questions:
             result["reply"] = {**baseline["reply"], "text": "\n".join([baseline["reply"]["text"], *questions])}
         return result
     text = "\n".join([*lines, *unresolved, *questions, baseline["reply"]["text"]])
     evidence = [proof for task in tasks for proof in task["answer_evidence"]]
     return {**baseline, "answer_status": "partial", "status": "partial",
-            "reviewed_claims": tasks, "claim_matches": decisions, "policy_gaps": gaps, "answer_evidence": evidence,
+            "reviewed_claims": tasks, "claim_matches": decisions, "policy_gaps": gaps,
+            "policy_clarification": next_step, "answer_evidence": evidence,
             "reply": {"text": text, "body": text, "answer_status": "partial",
                       "answer_evidence": evidence}}

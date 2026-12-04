@@ -9,6 +9,7 @@ from cpu_llm.blueprint_claims import resolve_blueprint_claims
 from cpu_llm.evidence_recovery import recover_retrieval
 from cpu_llm.expanded_policy_prompt import assemble_expanded_policy_prompt
 from cpu_llm.policy_gap_resolver import resolve_policy_gaps
+from cpu_llm.policy_clarification import policy_clarification
 from cpu_llm.policy_node import PolicyApprovalMissing, PolicyFormatError, PostgresError
 from cpu_llm.recursive_retrieval import run_recursive_retrieval
 from cpu_llm.recovery_priority import prioritize_recovery
@@ -137,13 +138,24 @@ def run_staged_recovery(app, dispatch, question, options, initial, config, *, in
         if unresolved(result) and partial.get("answer_status") == "partial":
             result = {**result, **partial, "recursive_retrieval": receipt}
         elif unresolved(result) and partial.get("policy_gaps"):
-            questions = [question for gap in partial["policy_gaps"] for question in gap.get("questions", [])]
             result = {**result, "policy_gaps": partial["policy_gaps"],
                       "reviewed_claims": partial.get("reviewed_claims", [])}
-            if questions:
-                reply = result.get("reply") or {}
-                result["reply"] = {**reply, "text": "\n".join(filter(None, [reply.get("text"), *questions]))}
         return {"result": result, "second_recursive": receipt, "claim_gaps": gaps}
+
+    def clarify(state):
+        result = state["result"]
+        if result.get("answer_status") not in {"partial", "insufficient_evidence"}:
+            return {"clarification_step": {"status": "skipped", "reason": "request_resolved"}}
+        gaps = prioritize_recovery(result.get("policy_gaps", []), config["action_statistics"])
+        step = policy_clarification(gaps, config.get("reviewed_plans") or [])
+        result = {**result, "policy_clarification": step}
+        if step["status"] == "ask_case_fact":
+            reply = result.get("reply") or {}
+            old_question = (state["result"].get("policy_clarification") or {}).get("question")
+            body = (reply.get("text") or "").removesuffix("\n" + old_question) if old_question else reply.get("text")
+            text = "\n".join(filter(None, [body, step["question"]]))
+            result["reply"] = {**reply, "text": text, "body": text}
+        return {"result": result, "clarification_step": step}
 
     def traced(name, execute):
         def node(state):
@@ -167,6 +179,8 @@ def run_staged_recovery(app, dispatch, question, options, initial, config, *, in
                 record.update(updates["rule_links"])
             elif name == "expand_partial":
                 record.update(updates["partial_expansion"])
+            elif name == "clarify":
+                record.update(updates["clarification_step"])
             else:
                 key = "evidence_recovery" if name == "recovery" else "recursive_retrieval"
                 receipt = result.get(key) or {}
@@ -184,7 +198,7 @@ def run_staged_recovery(app, dispatch, question, options, initial, config, *, in
                      ("boolean_branches", check_boolean_branches),
                      ("typed_rule_links", find_linked_rules),
                      ("expand_partial", expand_partial),
-                     ("recursive_second", second_pass)):
+                     ("recursive_second", second_pass), ("clarify", clarify)):
         graph.add_node(name, dict_node_adapter(traced(name, fn), hop=name))
     graph.add_edge(START, "recovery")
     for first, next_node in (("recovery", "recursive_first"), ("recursive_first", "expand")):
@@ -195,11 +209,13 @@ def run_staged_recovery(app, dispatch, question, options, initial, config, *, in
     graph.add_edge("boolean_branches", "typed_rule_links")
     graph.add_edge("typed_rule_links", "expand_partial")
     graph.add_edge("expand_partial", "recursive_second")
-    graph.add_edge("recursive_second", END)
+    graph.add_edge("recursive_second", "clarify")
+    graph.add_edge("clarify", END)
     state = graph.compile().invoke({"result": initial})
     return {**state["result"], "staged_recovery": {
         "first_recursive": state.get("first_recursive"), "second_recursive": state.get("second_recursive"),
         "expanded_between_passes": state.get("first_expanded") is not None,
         "claim_gaps": state.get("claim_gaps", []),
-        "stages": stages, "stop_reason": stages[-1].get("stop_reason") or "completed",
+        "stages": stages, "stop_reason": next((row["stop_reason"] for row in reversed(stages)
+                                               if row.get("stop_reason")), "completed"),
     }}
