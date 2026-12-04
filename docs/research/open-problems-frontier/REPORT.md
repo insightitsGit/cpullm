@@ -138,3 +138,78 @@ these steps follow:
 2. Rerun the 14 runs into `out-v3/`.
 3. Collect and verify the leads with the same scripts.
 4. Compare `out/`, `out-v2/` and `out-v3/` side by side.
+
+## Combined run: reframing outputs as Frontier topics and Synthesis seeds (`out-combined/`)
+
+The first two runs used bare problem names. This run started both nodes from the semantic reframing receipts
+(`../derive-node/semantic-reframe-corpus-run.json`). The script is `scripts/combined.py`. It used the same
+tenant (`open-problems-2`, 2,825 passages) and the engine as it was before the dictionary/mask change.
+
+- **Frontier in research mode** ran on 25 topics. Each topic was a computationally checked reframe of a problem,
+  or a cross-field analogue it had been tested against. Example: "no nontrivial cycle", rather than "Collatz conjecture".
+  - By problem: 1 Erdős–Straus, 9 Collatz, 7 Goldbach, 8 Riemann.
+- **Seeded Discovery Synthesis**, one run per problem. The seeds were the reframing frames and the analogy proposals.
+  Each premise cites the relation-table row and the source sentence it came from.
+  - Frames of kind `related_map` were not used as seeds. Those frames name a related object, not a logical
+    consequence, so reading them as "supports" would assert something the source does not say.
+  - Sufficient conditions are seeded as frame ⇒ problem. My first pass seeded them the other way round, which was
+    my error. Only the seeded runs were repeated after the fix.
+
+### Outcome
+
+| | Result |
+|---|---|
+| Frontier topics | 25: 14 insufficient evidence, 11 shortage (Goldbach 6, Collatz 2, Riemann 2, Erdős–Straus 1) |
+| Seeded Synthesis | 111 seeds in, 59 returned. Of those, 56 are the seeds themselves, which are known reframings and not new. 3 are new: Goldbach competing explanation 1, Riemann recombination 2 |
+| Distinct leads after collection | 67, of which 8 come from neither a seed nor a reframing |
+| Those 8, after the rule checks | 4 survive |
+| Valid on reading | 2, both trivial; **none has value** |
+
+The four survivors, read against their sources:
+
+1. **GRH and "inverse quantum deformation of a closed curve" are separate routes to weak Goldbach.** This lead also
+   appeared in `out-v2`. Its form is valid, but it has no value: weak Goldbach is proved (Helfgott 2013), and the
+   second source is fringe.
+2. **Hilbert–Pólya ⇒ RH ⇒ prime number theorem.** Valid, but trivial. Anything that implies RH implies every
+   consequence of RH, and the PNT has been proved since 1896.
+3. **Hilbert–Pólya ⇒ RH ⇒ "most profound secret of prime numbers".** Trivial, and the endpoint says nothing.
+   The generic-term filter missed it.
+4. **"Inverse quantum deformation … may explain changes in Goldbach conjecture that are attributed to [a
+   reformulation of it]".** Malformed. The competing-explanation operator applied a causal template to two
+   logically equivalent statements.
+
+### Defects this run exposed
+
+10. **Sentence-length topics lose their focus.** A topic such as "every even number greater than 2 is a sum of two
+    primes" scopes on ordinary words (even, number, sum, prime). Frontier then returns "strong bias" leads that join
+    a paper on signature bits to a paper on regression residuals.
+    - Fix to consider: run Frontier on the frame's term, not its sentence. Or let the query lexicon mark the
+      frame's head phrase as the focus.
+11. **LaTeX list markers pass as terms.** "iii)~We" became a term. The fragment filter should reject terms that
+    start with a list marker or contain `~`.
+12. **Synthesis recombination can pass through its own conclusion.** A first-pass lead read "divergent orbit may
+    decrease collatz conjecture through collatz conjecture, generalized collatz problem". A chain's `via` must
+    not contain its object.
+13. **The competing-explanation and recombination operators use causal verbs on logical premises.** They write
+    "may increase", "may decrease" and "explain changes in" where the premises are implications. The verb should
+    follow the premise kind ("may imply", "would refute"), as Frontier now does.
+14. **"Most profound secret of prime numbers" is not flagged as an empty term.** The modifier list should cover
+    evaluative words such as profound, deep, important and famous.
+15. **Seeded Synthesis mostly returns its input.** 56 of 59 returned hypotheses are the seeds. With seeds that
+    already passed the reframing checks, the operators find few joins in this corpus. That is consistent with the
+    thin relation extraction that the dictionary/mask change is meant to fix.
+
+### What this means
+
+Using the reframing outputs did not change the answer. On this corpus and this engine, no lead advances any of the
+four problems. The run did confirm three things:
+
+- The reframing techniques are now wired into both nodes. Reruns are a single command.
+- The guarantees still hold: no promotion, no index writes, and every lead cites its premises and their source rows.
+- Where the nodes say anything new, it is either a known consequence or a defect from the list above.
+
+Rerun after the dictionary/mask change:
+
+```
+python scripts/combined.py ../derive-node/semantic-reframe-corpus-run.json out-combined-v2 <tenant> TABLE.json...
+```

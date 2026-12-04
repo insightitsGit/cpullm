@@ -27,7 +27,9 @@ MAX_FRAMES, MAX_ANALOGS, MAX_WORDS = 6, 3, 12
 _REL = re.compile(r'^(\w+)\((.*)\)$')
 # Which way a frame's relation runs, as a logical support: (subject, object) of the seed.
 DIRECTION = dict(reformulation='frame->term', necessary_condition='term->frame', generalization='frame->term',
-                 refutation_route='frame-|term', special_case='term->frame')
+                 refutation_route='frame-|term', special_case='term->frame', sufficient_condition='frame->term')
+# Frame kinds that state no logical direction (a related object, not a consequence or a sufficient condition).
+NO_DIRECTION = {'related_map'}
 
 
 def slug(text):
@@ -61,12 +63,14 @@ def premise_for(statement, index):
 def seeds_for(receipt, index):
     term, seeds = receipt['term'], []
     for frame in receipt['frames']:
-        if len(frame['frame'].split()) > MAX_WORDS:
+        if len(frame['frame'].split()) > MAX_WORDS or frame['kind'] in NO_DIRECTION:
             continue
         premises = tuple(p for p in (premise_for(step['statement'], index) for step in frame.get('proof') or ()) if p)
         if not premises:
             continue
-        way = DIRECTION.get(frame['kind'], 'term->frame')
+        way = DIRECTION.get(frame['kind'])
+        if way is None:
+            continue
         subject, obj = (frame['frame'], term) if way.startswith('frame') else (term, frame['frame'])
         predicate = 'undermines' if '-|' in way else 'supports'
         status = (frame.get('check') or {}).get('status', 'unchecked')
@@ -85,7 +89,7 @@ def seeds_for(receipt, index):
         seeds.append(Candidate(subjects=(item['anchor'],), predicate='supports' if item['relation'] in (
                                    'implies', 'predicts', 'equivalent') else 'affects',
                                object=item['transferred'], pattern='direct',
-                               text=f"{item['anchor']} may {item['relation'].replace('_', ' ')} {item['transferred']} (analogy via {item['analog']}; "
+                               text=f"{item['anchor']} may be analogous to {item['transferred']} (analogy via {item['analog']}; "
                                     f"test: {test.get('name', 'none')} {test.get('verdict', '')}).".replace(' )', ')'),
                                producer='semantic_proposal', premises=(premise,),
                                assumptions=(f"shared words {', '.join(item.get('shared') or [])}",)))
@@ -109,14 +113,17 @@ def main():
     (out / 'receipts').mkdir(parents=True, exist_ok=True)
     reframes = json.loads(reframe_path.read_text())
     index = table_index(tables)
-    log = dict(namespace=namespace, runs=[])
+    log_path = out / 'runs.json'
+    log = json.loads(log_path.read_text()) if '--seeded-only' in sys.argv and log_path.exists() else dict(runs=[])
+    log['namespace'] = namespace
+    log['runs'] = [r for r in log['runs'] if r['kind'] != 'seeded_synthesis']
     with Appliance(namespace=namespace) as app:
         rows, _ = app.index.strict_source_rows(None)
         log['chunks'] = len(rows)
         for name, receipt in reframes.items():
             if name == 'table' or (only and name not in only):
                 continue
-            for topic in topics_for(receipt):
+            for topic in ([] if '--seeded-only' in sys.argv else topics_for(receipt)):
                 t0 = time.perf_counter()
                 result = app.ask(f'Frontier: {topic}.', orchestration=ORCH)
                 seconds = round(time.perf_counter() - t0, 1)
@@ -145,7 +152,7 @@ def main():
             print('seeded', name, len(seeds), 'seeds ->', synthesis['status'], len(synthesis['hypotheses']),
                   dict(synthesis.get('operator_contributions') or {}), seconds, flush=True)
     log['max_rss_mb'] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1)
-    (out / 'runs.json').write_text(json.dumps(log, indent=1, ensure_ascii=False, default=str))
+    log_path.write_text(json.dumps(log, indent=1, ensure_ascii=False, default=str))
 
 
 if __name__ == '__main__':
