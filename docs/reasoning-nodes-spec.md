@@ -162,6 +162,25 @@ contract (inputs → representation).
 - **embed** `similarities, labels?` → a possibility distribution normalised so the most similar outcome has
   `π=1`.
 
+## Applied recovery (`cpu_llm.reasoning_recovery`)
+
+The nodes are used together where the deterministic engines find nothing on a topic. `reasoning_recovery(topic,
+rows, encode)` — exposed as `app.reasoning_recovery(topic)` — takes the fuzzy conceptual reach and scores each
+lead with an ensemble: **fuzzy** (membership), **inductive** (Laplace support from the number of distinct sources
+carrying the relation), **evidential** (Dempster-Shafer combination into one belief), and **abductive**
+(convergent endpoints ranked as competing explanations). It is advisory on the same terms as every node, and
+skips with no encoder.
+
+Two triggers, as requested:
+
+- **Frontier found nothing on the topic** — the discovery **bridge** engine attaches it when its deterministic
+  repair still ends `insufficient_evidence` (`discovery_bridge.reasoning_recovery`).
+- **Invention** — the invention producer attaches it when the Invention core returns no proposal
+  (`producers.invention.reasoning_recovery`).
+
+Measured on the open-problems corpus it reproduces the fuzzy pass's reach (3/25) and adds calibrated,
+source-weighted belief; see `docs/research/open-problems-frontier/REPORT.md`.
+
 ## Guarantees
 
 - No node writes to the index, promotes a hypothesis, or alters a deterministic answer. Every output is

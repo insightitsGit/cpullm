@@ -129,6 +129,17 @@ class BridgeEngine(Engine):
         if result["source_request"]:
             lines.append(result["source_request"]["instruction"] + " Terms: "
                          + ", ".join(result["source_request"]["terms"]) + ".")
+        # Frontier found nothing on the topic even after repair: reach conceptually with the reasoning nodes.
+        if status == "insufficient_evidence" and hasattr(run.app, "reasoning_recovery"):
+            recovery = run.app.reasoning_recovery(topic, rows=snapshot.rows)
+            result["reasoning_recovery"] = recovery
+            recovered = recovery.get("leads") or []
+            if recovered:
+                lines.append(f"Conceptual recovery (advisory, reasoning nodes {', '.join(recovery['nodes_used'])}): "
+                             f"{len(recovered)} graded leads from near-topic evidence. Not verified; not promoted.")
+                for lead in recovered[:5]:
+                    lines.append(f"[UNVERIFIED_HYPOTHESIS] {lead['text']} "
+                                 f"(belief {lead['ensemble']['evidential_belief']:.2f})")
         response = _response(status, "\n".join(lines), hypotheses, discovery_bridge=result)
         return legacy_receipt(task, self.manifest.version, response, ctx=ctx, started=started)
 

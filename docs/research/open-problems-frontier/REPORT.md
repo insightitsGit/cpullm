@@ -278,3 +278,41 @@ Rerun after the dictionary/mask re-ingest (relations are richer then):
 ```
 python scripts/fuzzy_run.py out-combined/runs.json out-fuzzy-v2 <tenant> [--theta=0.62]
 ```
+
+## Multi-node reasoning recovery (`out-reasoning/`)
+
+The fuzzy pass was the first reasoning node; the recovery now runs the **node ensemble**. When Frontier
+returns `insufficient_evidence` (it found nothing on the topic) or an invention request yields no seed, the
+appliance runs `app.reasoning_recovery(topic)`, which takes the fuzzy conceptual reach and scores each lead with
+four nodes: **fuzzy** (membership in the topic's conceptual neighbourhood), **inductive** (Laplace support from
+the count of distinct sources carrying the relation), **evidential** (Dempster-Shafer combination of those two
+masses into one belief), and **abductive** (endpoints several leads converge on, ranked as competing
+explanations). It stays advisory — no index write, `UNVERIFIED_HYPOTHESIS`, `promotion="blocked"` — and skips
+cleanly with no encoder, so CPU-only callers are unaffected.
+
+It is wired at the two triggers the request named: the discovery **bridge** engine attaches it when its
+deterministic repair still ends `insufficient_evidence`, and the **invention** producer attaches it when the
+Invention core returns no proposal.
+
+### Outcome (`open-problems-2`, 2825 chunks, 25 insufficient/shortage topics, θ=0.62)
+
+| Topic | Leads | Top lead anchor → relation → endpoint | sources | belief |
+|---|---|---|---|---|
+| Goldbach (sum of two primes) | 1 | Goldbach weak conjecture → supports → generalized Riemann hypothesis | 2 | 0.75 |
+| Goldbach (sumset of primes) | 2 | Goldbach weak conjecture → supports → generalized Riemann hypothesis | 2 | 0.73 |
+| Collatz (finite stopping time) | 1 | stopped martingale → causes → series of important theorems | 1 | 0.66 |
+
+### What the ensemble adds, and what it does not
+
+- **Reach is unchanged: 3/25**, the same three the fuzzy pass recovered. The ensemble does not widen conceptual
+  reach — that is still bottlenecked by relation-extraction quality, not by the number of reasoning modes.
+- What it adds is **calibrated confidence**: the belief rises with the count of independent sources carrying the
+  relation (both Goldbach leads, at 2 sources, score ~0.74; the single-source Collatz lead scores 0.66) while the
+  low fuzzy membership (0.32–0.36) keeps the absolute belief modest, as an advisory signal should be. Endpoints
+  that several leads share are surfaced as `convergent_endpoints` via the abductive node.
+- The conclusion from the fuzzy round stands: the bridge is sound, the carried relation is generic or already
+  known. Re-measure after the dictionary/mask re-ingest:
+
+```
+python scripts/reasoning_run.py out-combined/runs.json out-reasoning-v2 <tenant> [--theta=0.62]
+```

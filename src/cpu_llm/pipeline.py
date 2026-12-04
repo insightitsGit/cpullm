@@ -906,6 +906,28 @@ class Appliance:
             raise ValueError("mode must be 'decide' or 'embed'")
         return engine.decide(**payload).public()
 
+    def reasoning_recovery(self, topic, *, rows=None, as_of=None, nodes=None, theta=None):
+        """Advisory multi-node conceptual recovery for a topic the deterministic engines could not resolve.
+
+        Used for invention seeds and when Frontier returns ``insufficient_evidence`` (it found nothing on the
+        topic). It reaches for conceptually related evidence with the reasoning nodes and returns graded,
+        source-cited ``UNVERIFIED_HYPOTHESIS`` leads. It never changes a deterministic answer and writes nothing
+        to the index. With no encoder it reports a skip, so CPU-only callers keep working.
+        """
+        from cpu_llm.reasoning_recovery import dense_encoder, reasoning_recovery
+        pipeline = getattr(getattr(self, "index", None), "pipeline", None)
+        if pipeline is None:
+            return dict(schema="reasoning-recovery-v1", topic=topic, status="skipped", reason="no_encoder",
+                        claim_status="UNVERIFIED_HYPOTHESIS", promotion="blocked", index_write=False, leads=[])
+        if rows is None:
+            rows, _ = self.index.strict_source_rows(None, as_of=as_of)
+        extra = {}
+        if nodes is not None:
+            extra["nodes"] = nodes
+        if theta is not None:
+            extra["theta"] = theta
+        return reasoning_recovery(topic, rows, dense_encoder(pipeline), **extra)
+
     @lexical_delivery
     def ask(
         self,
