@@ -1,0 +1,202 @@
+{
+  "protocol": "reviewed passages, named fact vocabulary and reviewed case facts",
+  "model": "Qwen3-4B Q4_K_M",
+  "cases": [
+    {
+      "id": "dev-70",
+      "source": "approved-policy-3",
+      "topic": "benchmark dev-70",
+      "expected": "yes",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"fact_vocabulary:violent offence\", \"value: true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-3-p0001\",\n          \"quote\": \"Your approved driving instructor (ADI) registration can be suspended if the ADI registrar thinks you pose a significant threat to public safety.\\nFor example, if you:\\nhave been convicted of a sexual or violent offence\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"allow\",\n      \"overrides\": \"r1\",\n      \"conditions\": [[\"fact_vocabulary:violent offence\", \"value: false\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-3-p0001\",\n          \"quote\": \"Your approved driving instructor (ADI) registration can be suspended if the ADI registrar thinks you pose a significant threat to public safety.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-3-p0002\",\n          \"quote\": \"You can use a judicial review to challenge the way in which the ADI registrar made the decision to suspend you.\"\n        }\n      ]\n    }\n  ]\n}",
+      "review": "structural_validation_failed",
+      "error": "The completion quote must occur exactly once in its chunk."
+    },
+    {
+      "id": "dev-132",
+      "source": "approved-policy-17",
+      "topic": "benchmark dev-132",
+      "expected": "no",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"rule-a\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[\"fact:previously owned\", \"false\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-17-p0001\",\n          \"quote\": \"Use writing down allowances instead if: you’ve already claimed AIA on items worth a total of more than the AIA amount the item doesn’t qualify for AIA (for example, cars, gifts or things you owned before you used them in your business)\"\n        }\n      ]\n    },\n    {\n      \"id\": \"rule-b\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"rule-a\",\n      \"conditions\": [[\"fact:previously owned\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-17-p0001\",\n          \"quote\": \"Use writing down allowances instead if: you’ve already claimed AIA on items worth a total of more than the AIA amount the item doesn’t qualify for AIA (for example, cars, gifts or things you owned before you used them in your business)\"\n        }\n      ]\n    }\n  ]\n}",
+      "review": "structural_validation_failed",
+      "error": "The completion quote must occur exactly once in its chunk."
+    },
+    {
+      "id": "dev-224",
+      "source": "approved-policy-8",
+      "topic": "benchmark dev-224",
+      "expected": "conditional",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"rule-1\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"meets binding rules\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-8-p0002\",\n          \"quote\": \"You must apply for a permit if you do not.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"rule-2\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-8-p0002\",\n          \"quote\": \"You must check you meet the general binding rules.\"\n        }\n      ]\n    }\n  ]\n}",
+      "review": "structural_validation_failed",
+      "error": "The completion quote must occur exactly once in its chunk."
+    },
+    {
+      "id": "dev-118",
+      "source": "approved-policy-14",
+      "topic": "benchmark dev-118",
+      "expected": "insufficient",
+      "review": "reference_did_not_supply_executable_rule"
+    },
+    {
+      "id": "dev-136",
+      "source": "approved-policy-5",
+      "topic": "benchmark dev-136",
+      "expected": "yes",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[\"fact:registered before reference date\", \"false\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-5-p0005\",\n          \"quote\": \"You didn’t register for Corporation Tax before your accounting reference date\\nYou must file 2 tax returns - one for the period you were dormant and one for the period you were trading.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"fact:registered before reference date\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-5-p0005\",\n          \"quote\": \"Check the ‘notice to deliver a Company Tax Return’ you get after your first year. If it covers your dormant and trading periods you must file 2 tax returns - one for your trading period and one for your dormant period.\"\n        }\n      ]\n    }\n  ]\n}",
+      "review": "structural_validation_failed",
+      "error": "A rule condition requires a fact name and a Boolean value."
+    },
+    {
+      "id": "dev-78",
+      "source": "approved-policy-12",
+      "topic": "benchmark dev-78",
+      "expected": "no",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\"age >= 41\", \"length_of_service >= 2\", \"not opted for early retirement\"]\n      ],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-12-p0014\",\n          \"quote\": \"To be eligible, an individual must: be an employee working under a contract of employment have at least 2 years’ continuous service\"\n        },\n        {\n          \"document_id\": \"approved-policy-12-p0015\",\n          \"quote\": \"have been dismissed, laid off or put on short-time working - those who opted for early retirement do not qualify\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r1\",\n      \"conditions\": [\n        [\"opted for early retirement\"]\n      ],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-12-p0015\",\n          \"quote\": \"have been dismissed, laid off or put on short-time working - those who opted for early retirement do not qualify\"\n        }\n      ]\n    }\n  ]\n}",
+      "review": "structural_validation_failed",
+      "error": "The completion quote must occur exactly once in its chunk."
+    },
+    {
+      "id": "dev-50",
+      "source": "approved-policy-10",
+      "topic": "benchmark dev-50",
+      "expected": "conditional",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[\"claims payments\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-10-p0001\",\n          \"quote\": \"You must use the Rural Land Register (RLR) to register agricultural land.\"\n        },\n        {\n          \"document_id\": \"approved-policy-10-p0001\",\n          \"quote\": \"You must register your land with both the RLR and HM Land Registry to claim from most land-based funding schemes, including: Environmental Stewardship schemes the English Woodland Grant Scheme\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"farms land\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-10-p0001\",\n          \"quote\": \"You only need to register land that you want to claim payments on. This includes land that: you farm\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"qualifying land\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-10-p0001\",\n          \"quote\": \"You only need to register land that you want to claim payments on. This includes land that: qualifies for land-based payment schemes, for example because it has environmental value\"\n        }\n      ]\n    }\n  ]\n}",
+      "review": "structural_validation_failed",
+      "error": "The completion quote must occur exactly once in its chunk."
+    },
+    {
+      "id": "dev-163",
+      "source": "approved-policy-9",
+      "topic": "benchmark dev-163",
+      "expected": "yes",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[\"refused application\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-9-p0006\",\n          \"quote\": \"You can appeal in writing to HMRC within 30 days of their decision if you think it’s wrong.\"\n        },\n        {\n          \"document_id\": \"approved-policy-9-p0006\",\n          \"quote\": \"If you’re not satisfied with the outcome you have a further 30 days to appeal to the tax tribunal.\"\n        }\n      ]\n    }\n  ]\n}",
+      "review": "structural_validation_failed",
+      "error": "A rule condition requires a fact name and a Boolean value."
+    },
+    {
+      "id": "dev-4",
+      "source": "approved-policy-15",
+      "topic": "benchmark dev-4",
+      "expected": "no",
+      "review": "reference_did_not_supply_executable_rule"
+    },
+    {
+      "id": "dev-95",
+      "source": "approved-policy-11",
+      "topic": "benchmark dev-95",
+      "expected": "conditional",
+      "review": "numeric_rule_outside_boolean_profile"
+    },
+    {
+      "id": "dev-28",
+      "source": "approved-policy-2",
+      "topic": "benchmark dev-28",
+      "expected": "yes",
+      "review": "reference_did_not_supply_executable_rule"
+    },
+    {
+      "id": "dev-119",
+      "source": "approved-policy-14",
+      "topic": "benchmark dev-119",
+      "expected": "no",
+      "review": "reference_did_not_supply_executable_rule"
+    },
+    {
+      "id": "dev-162",
+      "source": "approved-policy-9",
+      "topic": "benchmark dev-162",
+      "expected": "conditional",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[\"amateur\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-9-p0002\",\n          \"quote\": \"You must also: be organised on an amateur basis\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"amateur\", \"false\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-9-p0002\",\n          \"quote\": \"You must also: be organised on an amateur basis\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[\"constitution\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-9-p0002\",\n          \"quote\": \"You must also: be set up with a formal constitution, known as a governing document\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r4\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"constitution\", \"false\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-9-p0002\",\n          \"quote\": \"You must also: be set up with a formal constitution, known as a governing document\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r5\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[\"location\", \"uk-eu-iceland-liechtenstein-norway\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-9-p0002\",\n          \"quote\": \"be set up and provide facilities in the UK, the EU, Iceland, Liechtenstein or Norway (but in one country only)\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r6\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"location\", \"not uk-eu-iceland-liechtenstein-norway\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-9-p0002\",\n          \"quote\": \"be set up and provide facilities in the UK, the EU, Iceland, Liechtenstein or Norway (but in one country only)\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r7\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[\"open and affordable\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-9-p0002\",\n          \"quote\": \"be open to the whole community and have affordable membership fees\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r8\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"open and affordable\", \"false\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-9-p0002\",\n          \"quote\": \"be open to the whole community and have affordable membership fees\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r9\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[\"participation threshold\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-9-p0002\",\n          \"quote\": \"Under the new rules from 1 April 2015, at least 50% of members must take part.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r10\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"participation threshold\", \"false\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-9-p0002\",\n          \"quote\": \"Under the new rules from 1 April 2015, at least 50% of members must take part.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r11\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[\"fit management\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-9-p0002\",\n          \"quote\": \"be managed by ‘fit and proper persons’\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r12\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"fit management\", \"false",
+      "review": "structural_validation_failed",
+      "error": "The completion must return a JSON object."
+    },
+    {
+      "id": "dev-33",
+      "source": "approved-policy-10",
+      "topic": "benchmark dev-33",
+      "expected": "yes",
+      "review": "reference_did_not_supply_executable_rule"
+    },
+    {
+      "id": "dev-104",
+      "source": "approved-policy-7",
+      "topic": "benchmark dev-104",
+      "expected": "no",
+      "review": "numeric_rule_outside_boolean_profile"
+    },
+    {
+      "id": "dev-113",
+      "source": "approved-policy-8",
+      "topic": "benchmark dev-113",
+      "expected": "conditional",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"rule-1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[\"meets binding rules\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-8-p0002\",\n          \"quote\": \"You must follow the general binding rules if you’re the operator of a septic tank or small sewage treatment plant.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"rule-2\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"meets binding rules\", \"false\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-8-p0002\",\n          \"quote\": \"You must apply for a permit if you do not.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"rule-3\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"daily over two cubic metres\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-8-p0003\",\n          \"quote\": \"You must apply for a permit if you release (‘discharge’): to a well, borehole or other deep structure more than 2 cubic metres (2,000 litres) per day.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"rule-4\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"deep discharge\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-8-p0003\",\n          \"quote\": \"You must apply for a permit if you release (‘discharge’): to a well, borehole or other deep structure more than 2 cubic metres (2,000 litres) per day.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"rule-5\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"protection zone\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-8-p0004\",\n          \"quote\": \"You must also read the additional rules for discharging sewage to the ground.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"rule-6\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[\"daily over two cubic metres\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-8-p0006\",\n          \"quote\": \"There are different forms if you discharge: between 2 and 15 cubic metres per day\"\n        }\n      ]\n    }\n  ]\n}",
+      "review": "structural_validation_failed",
+      "error": "The completion quote must occur exactly once in its chunk."
+    },
+    {
+      "id": "dev-204",
+      "source": "approved-policy-16",
+      "topic": "benchmark dev-204",
+      "expected": "yes",
+      "review": "numeric_rule_outside_boolean_profile"
+    },
+    {
+      "id": "dev-17",
+      "source": "approved-policy-13",
+      "topic": "benchmark dev-17",
+      "expected": "no",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"rule-1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[\"fostering for adoption\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-13-p0001\",\n          \"quote\": \"If you’re fostering for adoption you’ll be entitled to adoption pay and leave from when the child comes to live with you.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"rule-2\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-13-p0001\",\n          \"quote\": \"You do not have a statutory right to time off work to care for foster children.\"\n        }\n      ]\n    }\n  ]\n}",
+      "review": "structural_validation_failed",
+      "error": "A rule condition requires a fact name and a Boolean value."
+    },
+    {
+      "id": "dev-205",
+      "source": "approved-policy-16",
+      "topic": "benchmark dev-205",
+      "expected": "conditional",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[\"fact\", \"exception confirmed\", \"true\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-16-p0007\",\n          \"quote\": \"You can apply for a registration ‘exception’ if your taxable turnover goes over the threshold temporarily.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r1\",\n      \"conditions\": [[\"fact\", \"exception confirmed\", \"false\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-16-p0007\",\n          \"quote\": \"You can apply for a registration ‘exception’ if your taxable turnover goes over the threshold temporarily.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-16-p0008\",\n          \"quote\": \"Write to HMRC with evidence showing why you believe your VAT taxable turnover will not go over the deregistration threshold of £83,000 in the next 12 months.\"\n        }\n      ]\n    }\n  ]\n}",
+      "review": "structural_validation_failed",
+      "error": "A rule condition requires a fact name and a Boolean value."
+    },
+    {
+      "id": "dev-71",
+      "source": "approved-policy-3",
+      "topic": "benchmark dev-71",
+      "expected": "yes",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\"remained registered\", \"true\"]\n      ],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-3-p0003\",\n          \"quote\": \"You can get compensation if your approved driving instructor (ADI) registration was suspended, but you were not taken off the ADI register.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\"suspended\", \"true\"]\n      ],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-3-p0003\",\n          \"quote\": \"You can get compensation if your approved driving instructor (ADI) registration was suspended, but you were not taken off the ADI register.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\"remained registered\", \"true\"]\n      ],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-3-p0003\",\n          \"quote\": \"This includes cases where: you win an appeal against the decision to take you off the register\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r4\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\"remained registered\", \"true\"]\n      ],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-3-p0003\",\n          \"quote\": \"the registrar considers taking you off the register, but then ends the suspension and lets you stay on the register\"\n        }\n      ]\n    },\n    {\n      \"id\": \"r5\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\"remained registered\", \"true\"]\n      ],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-3-p0003\",\n          \"quote\": \"the registrar has not made a decision about taking you off the register within 75 days\"\n        }\n      ]\n    }\n  ]\n}",
+      "review": "structural_validation_failed",
+      "error": "The completion quote must occur exactly once in its chunk."
+    },
+    {
+      "id": "dev-216",
+      "source": "approved-policy-6",
+      "topic": "benchmark dev-216",
+      "expected": "no",
+      "review": "reference_did_not_supply_executable_rule"
+    },
+    {
+      "id": "dev-168",
+      "source": "approved-policy-1",
+      "topic": "benchmark dev-168",
+      "expected": "yes",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"rule-1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[\"alevel result\"]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-1-p0002\",\n          \"quote\": \"You can challenge the result of a GCSE, AS level or A level exam.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"rule-2\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [[]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-1-p0002\",\n          \"quote\": \"You cannot request a review yourself unless you’re a private candidate, for example you were home schooled.\"\n        }\n      ]\n    }\n  ]\n}",
+      "review": "structural_validation_failed",
+      "error": "A rule condition requires a fact name and a Boolean value."
+    },
+    {
+      "id": "dev-131",
+      "source": "approved-policy-17",
+      "topic": "benchmark dev-131",
+      "expected": "no",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"rule-1\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"item is integral feature\",\n            \"value\": \"true\"\n          }\n        ]\n      ],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-17-p0003\",\n          \"quote\": \"Integral features are: lifts, escalators and moving walkways, space and water heating systems, air-conditioning and air cooling systems, hot and cold water systems (but not toilet and kitchen facilities).\"\n        }\n      ]\n    },\n    {\n      \"id\": \"rule-2\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [[]],\n      \"evidence\": [\n        {\n          \"document_id\": \"approved-policy-17-p0003\",\n          \"quote\": \"You can claim AIA on these items apart from cars. Only claim writing down allowances at 6% if you’ve already claimed AIA on items worth a total of more than the AIA amount.\"\n        }\n      ]\n    }\n  ]\n}",
+      "review": "structural_validation_failed",
+      "error": "The completion quote must occur exactly once in its chunk."
+    },
+    {
+      "id": "dev-86",
+      "source": "approved-policy-4",
+      "topic": "benchmark dev-86",
+      "expected": "yes",
+      "review": "reference_did_not_supply_executable_rule"
+    }
+  ]
+}

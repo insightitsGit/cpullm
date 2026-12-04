@@ -197,6 +197,7 @@ class Appliance:
         strict_evidence: bool = False,
         small_talk: bool = True,
         external_llm_fallback: ExternalLLMFallback | None = None,
+        query_rewriter: Any = None,
         literature_reviewer: Any = None,
         prismlexicon: bool = False,
         state_dir: str | Path | None = None,
@@ -210,6 +211,9 @@ class Appliance:
             raise ValueError('small_talk must be a boolean')
         self.small_talk = small_talk
         self.external_llm_fallback = external_llm_fallback
+        if query_rewriter is not None and not callable(query_rewriter):
+            raise ValueError("query_rewriter must be a callable or None")
+        self.query_rewriter = query_rewriter
         if literature_reviewer is not None and not callable(literature_reviewer):
             raise ValueError('literature_reviewer must be a callable or None')
         self.literature_reviewer = literature_reviewer
@@ -716,6 +720,34 @@ class Appliance:
 
         return scan_leptogenesis(hypothesis, axes=axes, limits=limits)
 
+    def draft_policy(self, source, topic, extractor, *, effective_from, effective_until=None, links=None, caller=None):
+        """Extract a reviewable draft from one authorized source without publishing it."""
+        from cpu_llm.policy_ingestion import draft_policy
+
+        return draft_policy(self, source, topic, extractor, effective_from=effective_from,
+                            effective_until=effective_until, links=links, caller=caller)
+
+    def check_policy_draft(self, draft, witnesses, *, caller=None):
+        """Evaluate reviewer-supplied cases against the draft before publication."""
+        from cpu_llm.policy_ingestion import check_policy_draft
+
+        return check_policy_draft(self, draft, witnesses, caller=caller)
+
+    def publish_policy(self, draft, *, approval_sha256, supersedes=None, witnesses=None, caller=None):
+        """Commit the reviewed draft and index its individual rules."""
+        from cpu_llm.policy_ingestion import publish_policy
+
+        return publish_policy(self, draft, approval_sha256=approval_sha256, supersedes=supersedes,
+                              witnesses=witnesses, caller=caller)
+
+    def retrieve_policy_rules(self, source, topic, effective_on, query, *,
+                              top_k=5, budget=10, as_of=None, caller=None):
+        """Retrieve approved rules and expand their cited links in scope."""
+        from cpu_llm.policy_ingestion import retrieve_policy_rules
+
+        return retrieve_policy_rules(self, source, topic, effective_on, query, top_k=top_k,
+                                     budget=budget, as_of=as_of, caller=caller)
+
     @lexical_delivery
     def ask(
         self,
@@ -761,6 +793,15 @@ class Appliance:
         raw_message = message
         enabled, content = requested(message, strict_evidence)
         enabled = enabled or getattr(self, 'strict_evidence', False)
+        if re.match(r"^\s*(?:approved )?policy:", content, re.IGNORECASE):
+            if (any((discover, imagine, deep, math, finance, invent, nammade))
+                    or any(value is not None for value in (propositions, payment, authority, objective,
+                        hypothesis, causal_graph, cycle_search, inference, hybrid))
+                    or any(value not in (None, False) for value in (compute, frontier, deepen, orchestration))):
+                raise ValueError("Submit policy decisions and other specialist requests separately.")
+            from cpu_llm.policy_node import execute_policy
+
+            return execute_policy(self, content, caller=caller, as_of=as_of, strict=enabled)
         if orchestration is not None or hybrid is not None:
             # Opt-in Meta-Intelligence Orchestrator (Design 01). The default path below is unchanged.
             from cpu_llm.compound.orchestrator import run_orchestrated, validate_orchestration
@@ -1081,11 +1122,17 @@ class Appliance:
             raise ValueError("realization must be deterministic, evidence_neural, or model01")
         if (payment is None) != (authority is None):
             raise ValueError("a payment turn needs both a proposal and an authority snapshot")
-        result = dispatch_request(self, message, propositions, dict(
+        options = dict(
             discover=discover, imagine=imagine, deep=deep, math=math, finance=finance,
             payment=payment, authority=authority, objective=objective, hypothesis=hypothesis,
             causal_graph=causal_graph, realization=realization, account=account, grade=grade,
-            child_safety=child_safety, session_id=session_id, caller=caller, as_of=as_of))
+            child_safety=child_safety, session_id=session_id, caller=caller, as_of=as_of)
+        result = dispatch_request(self, message, propositions, options)
+        if not specialist and getattr(self, "query_rewriter", None) is not None:
+            from cpu_llm.query_rewrite import retry_retrieval
+
+            if self.guard.check(raw_message).decision == "allow":
+                result = retry_retrieval(self, dispatch_request, message, propositions, options, result)
         from cpu_llm.inference import augment_retrieved_inference
         inference_context = _caller_for(self, caller)
         result = augment_retrieved_inference(result, content, as_of=as_of,
@@ -1129,6 +1176,7 @@ class Appliance:
         caller: Any | None = None,
         as_of: int | None = None,
         _response_budget: int | None = None,
+        _retrieval_hint: str | None = None,
     ) -> dict[str, Any]:
         if realization not in {"deterministic", "evidence_neural", "model01"}:
             raise ValueError("realization must be deterministic, evidence_neural, or model01")
@@ -1284,6 +1332,7 @@ class Appliance:
                 "response_plan": response_plan,
                 "allowed_sources": None if context is None else context.allowed_sources,
                 "as_of": as_of,
+                "retrieval_hint": _retrieval_hint,
             }
             if effective is None and _open_sense_question(chosen, as_of=as_of, allowed=checker.check(message).decision == 'allow'):
                 sense_outcome = _sense_clarification(self, message, session_key)
@@ -3209,10 +3258,13 @@ def _retrieve(appliance: Appliance):
             hits = appliance.index.search_allowed(
                 message, set(allowed), top_k=retrieval_budget, query_tensor=z_query, as_of=as_of
             )
-        # Preserve the original prompt/tensor; encode at most one equivalent
-        # expression through the same VectorPrism pipeline for extra recall.
+        # Keep original ranking inputs. A dictionary variant and, on a
+        # dedicated retry, one rewrite can add scoped candidates.
         seen = {str(hit['document_id']) for hit in hits}
-        for variant in intent.get('dictionary', {}).get('variants', [])[:1]:
+        variants = intent.get('dictionary', {}).get('variants', [])[:1]
+        if (hint := turn.get("retrieval_hint")) and hint != message and hint not in variants:
+            variants = [*variants, hint]
+        for variant in variants:
             variant_tensor = appliance.index.encode_query(variant)
             if allowed is None:
                 extra = appliance.index.search(variant, top_k=5, query_tensor=variant_tensor, as_of=as_of)

@@ -181,6 +181,11 @@ the existing conversation path. See [the research assessment contract](deepen-no
 
 ## Explicit rule inference
 
+**Policy:** followed by **Source:** and **Scenario:** on separate lines evaluates
+an authored Boolean policy section. **Approved policy:** adds an **Effective on:**
+line and selects a reviewed publication with verified original evidence.
+[Policy execution](policy-rule-node-spec.md) · [Approved ingestion](approved-policy-ingestion-spec.md)
+
 The repository source includes an experimental InferenceNode for registered
 rule forms. For example, ingest “The elephant is bigger than the donkey” and
 “The donkey is bigger than the cat,” then ask “Infer whether the elephant is
