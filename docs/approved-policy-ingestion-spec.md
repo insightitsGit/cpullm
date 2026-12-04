@@ -108,3 +108,17 @@ and others remain unresolved. Each claim retains its own status, reasoning, and 
 
 The caller supplies the claims and established scenario facts. Grammar Logic can guide that
 decomposition, and automatic compilation from raw passages remains future work.
+
+Use `app.answer_reviewed_blueprint(question, plans)` to route a question that remains
+insufficient after recursive retrieval to reviewed claims. Each caller-configured plan
+declares action and object aliases, claim ID, approved policy topic, source, effective
+date, approval digest, allowed governing rule IDs, polarity, and an explicit `scope`
+object. Scope constraints can specify actor, origin, destination, jurisdiction, or
+timing. Supply an empty scope only when the reviewed plan has no additional
+applicability constraints. A missing required constraint suppresses the match and
+is recorded in `claim_matches`.
+
+Optional assumptions are displayed alongside any supported answer. They cannot
+bypass applicability checks. The actual governing rules must belong to the approved
+publication and allowed rule IDs. A narrower supported claim leaves the original
+question unresolved. Claim plans and rule semantics still require review.

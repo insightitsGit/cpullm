@@ -759,6 +759,12 @@ class Appliance:
 
         return evaluate_claims(self, claims, caller=caller, as_of=as_of)
 
+    def answer_reviewed_blueprint(self, question, plans, *, caller=None, as_of=None):
+        """Match an unresolved question to caller-configured reviewed claim plans."""
+        from cpu_llm.blueprint_claims import resolve_blueprint_claims
+
+        return resolve_blueprint_claims(self, question, plans, caller=caller, as_of=as_of)
+
     def ask(
         self,
         message: str,

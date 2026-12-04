@@ -134,6 +134,63 @@ def test_reviewed_claims_return_verified_partial_with_grounding(tmp_path):
     assert result["answer_evidence"][0]["quote"] == quote
     assert refund["status"] == "insufficient_evidence"
 
+    question = "Can my mother claim back the VAT paid on the mobility vehicle?"
+    original_ask = app.ask
+    baseline = {"answer_status": "insufficient_evidence", "guard_decision": "allow",
+                "reply": {"text": "The source does not settle the refund."}}
+    app.ask = Mock(side_effect=lambda text, **kwargs: baseline if text == question else original_ask(text, **kwargs))
+    plans = [
+        {"id": "Payment by another person", "action": ["claim back", "reclaim"], "object": "qualifying mobility aid",
+         "topic": "paying for a qualifying aid", "source": "vat", "effective_on": "2026-07-03",
+         "approval_sha256": reviewed["approval_sha256"], "rule_ids": ["someone-else-can-pay"],
+         "polarity": "positive", "scope": {"actor": "my mother"},
+         "assumptions": ["qualifying aid"]},
+    ]
+    excluded = app.answer_reviewed_blueprint(question, plans)
+    assert excluded["answer_status"] == "insufficient_evidence"
+    assert excluded["claim_matches"] == [{"id": "Payment by another person", "match_decision": "object_mismatch"}]
+    qualified = "Can my mother claim back the VAT paid on the qualifying mobility aid?"
+    app.ask = Mock(side_effect=lambda text, **kwargs: baseline if text == qualified else original_ask(text, **kwargs))
+    automatic = app.answer_reviewed_blueprint(qualified, plans)
+    assert automatic["answer_status"] == "partial"
+    assert "If qualifying aid" in automatic["reply"]["text"]
+    assert "does not settle the refund" in automatic["reply"]["text"]
+    assert automatic["answer_evidence"][0]["quote"] == quote
+    wrong_rule = {**plans[0], "rule_ids": ["some-other-rule"]}
+    excluded = app.answer_reviewed_blueprint(qualified, [wrong_rule])
+    assert excluded["answer_status"] == "insufficient_evidence"
+    assert excluded["reviewed_claims"][0]["answer_evidence"] == []
+
+
+@pytest.mark.parametrize("question, action, obj, topic, quote, outcome", [
+    ("Can I hand over management of the account to my brother?", "hand over", "management of the account",
+     "direct handover", "You cannot hand over management of the account - only the Court of Protection can appoint a new deputy.",
+     "deny"),
+    ("Can I use the email as evidence and obtain compensation?", "use", "email as evidence",
+     "employment evidence", "Contract terms could be in an offer letter from the employer.", "allow"),
+])
+def test_typed_blueprint_returns_reviewed_partial(question, action, obj, topic, quote, outcome, tmp_path):
+    app, chunks = fixture(tmp_path)
+    chunks["guidance-p0001"] = quote
+    draft_rule = rule("verified", outcome, "applicable", "guidance-p0001", quote)
+    draft_rule["conditions"] = [[]]
+    approved = app.draft_policy("guidance", topic, llm_policy_extractor(lambda _: {"rules": [draft_rule]}),
+                                effective_from="2026-07-01")
+    app.publish_policy(approved, approval_sha256=approved["approval_sha256"])
+    normal_ask = app.ask
+    app.ask = Mock(side_effect=lambda text, **kwargs: {
+        "answer_status": "insufficient_evidence", "guard_decision": "allow",
+        "reply": {"text": "The original question remains unresolved."},
+    } if text == question else normal_ask(text, **kwargs))
+    result = app.answer_reviewed_blueprint(question, [{
+        "id": topic, "action": action, "object": obj, "scope": {"actor": "I"}, "polarity": "positive",
+        "topic": topic, "source": "guidance", "effective_on": "2026-07-03",
+        "approval_sha256": approved["approval_sha256"], "rule_ids": ["verified"],
+    }])
+    assert result["answer_status"] == "partial"
+    assert result["reviewed_claims"][0]["policy"]["decision"] == outcome
+    assert result["answer_evidence"][0]["quote"] == quote
+
 
 def test_effective_dates_overlap_and_publication_retry(tmp_path):
     app, _ = fixture(tmp_path)
