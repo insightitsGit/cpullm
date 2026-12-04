@@ -1,0 +1,317 @@
+{
+ "prompt": "Frontier: every positive integer lies in the backward tree of 1.",
+ "seconds": 9.8,
+ "result": {
+  "message": "Frontier: every positive integer lies in the backward tree of 1.",
+  "tenant_id": "open_problems_2",
+  "status": "insufficient_evidence",
+  "answer_status": "insufficient_evidence",
+  "answer": null,
+  "audit_passed": false,
+  "needs_clarification": false,
+  "answer_evidence": [],
+  "task_results": [
+   {
+    "id": "q1",
+    "task_id": "q1.discovery.frontier",
+    "capability": "discovery.frontier",
+    "query": "Frontier: every positive integer lies in the backward tree of 1.",
+    "status": "insufficient_evidence",
+    "result": {
+     "message": "Frontier: every positive integer lies in the backward tree of 1.",
+     "tenant_id": "open_problems_2",
+     "status": "insufficient_evidence",
+     "answer_status": "insufficient_evidence",
+     "answer": null,
+     "audit_passed": false,
+     "answer_evidence": [],
+     "reply": {
+      "text": "Frontier hypotheses for every positive integer lies in the backward tree of 1. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 19. Passed abductive check: 16; deductive check: 16; pre-thinker validation: 0.\n\nOnly 0 hypotheses survived the filters (target at least 10). The list is not padded.\nNo candidate survived the filters.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+      "body": "Frontier hypotheses for every positive integer lies in the backward tree of 1. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 19. Passed abductive check: 16; deductive check: 16; pre-thinker validation: 0.\n\nOnly 0 hypotheses survived the filters (target at least 10). The list is not padded.\nNo candidate survived the filters.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+     },
+     "needs_clarification": false,
+     "judgment": {
+      "outcome": "insufficient_evidence",
+      "complete": false
+     },
+     "routing": {
+      "schema": "flag-routing-contract-v1",
+      "executed_nodes": [],
+      "post_stages": [
+       "frontier_snapshot",
+       "frontier_generate",
+       "frontier_abductive",
+       "frontier_deductive",
+       "frontier_pre_thinker",
+       "frontier_rank"
+      ]
+     },
+     "frontier": {
+      "schema": "frontier-v1",
+      "triggered": true,
+      "topic": "every positive integer lies in the backward tree of 1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "potentially_nondeterministic": true,
+      "limits": {
+       "max_rounds": 1000,
+       "max_candidates": 200000,
+       "max_edges": 50000,
+       "max_bytes": 67108864,
+       "max_seconds": 60.0,
+       "batch_size": 256,
+       "max_path_edges": 2,
+       "max_results": 50,
+       "min_results": 10
+      },
+      "topic_terms": [
+       "positive",
+       "integer",
+       "lie",
+       "backward",
+       "tree"
+      ],
+      "focus_terms": [
+       "positive",
+       "integer",
+       "lie",
+       "backward",
+       "tree"
+      ],
+      "chunk_count": 2825,
+      "candidate_search_complete": true,
+      "deepened": 0,
+      "leading_check": {
+       "requested": 0,
+       "checked": 0,
+       "complete": true,
+       "stop_reason": null
+      },
+      "parser": "en_core_web_lg",
+      "bridge_check": "encoder",
+      "encoded_terms": 10,
+      "folded_pairs": 0,
+      "hub_deferred": 0,
+      "topic_match": {
+       "focus_terms": [
+        "backward",
+        "integer",
+        "lie",
+        "positive",
+        "tree"
+       ],
+       "matched_chunks": 782,
+       "on_topic_share": null,
+       "drift_warning": null
+      },
+      "status": "insufficient_evidence",
+      "hypotheses": [],
+      "survivors": 0,
+      "candidates_generated": 19,
+      "candidates_passed": {
+       "abductive": 16,
+       "deductive": 16,
+       "pre_thinker": 0
+      },
+      "candidates_rejected": {
+       "abductive:no_explanatory_relation": 3,
+       "pre_thinker:generic_term": 1,
+       "pre_thinker:malformed": 14,
+       "pre_thinker:restates_source": 1
+      },
+      "relation_edges": 366,
+      "scoped_edges": 31,
+      "budget_used": {
+       "rounds": 1,
+       "candidates": 19,
+       "edges": 380,
+       "bytes": 203815,
+       "seconds": 1.143
+      },
+      "incomplete": false,
+      "stop_reason": null,
+      "shortage": {
+       "returned": 0,
+       "target_min": 10,
+       "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+      },
+      "snapshot": {
+       "as_of": 1796358199,
+       "chunk_count": 2825
+      },
+      "source_quality": {
+       "checked_chunks": 0,
+       "flagged_chunks": 0,
+       "flagged_hypotheses": 0,
+       "by_issue": {}
+      }
+     }
+    }
+   },
+   {
+    "id": "q1.discovery.frontier.bridge",
+    "task_id": "q1.discovery.frontier.bridge",
+    "capability": "discovery.bridge",
+    "query": "Frontier: every positive integer lies in the backward tree of 1.",
+    "status": "insufficient_evidence",
+    "follow_up": true
+   }
+  ],
+  "incomplete": false,
+  "stop_reason": null,
+  "judgment": {
+   "schema": "compound-judgment-v1",
+   "outcome": "insufficient_evidence",
+   "verification": "per_task_and_ledger",
+   "complete": true
+  },
+  "orchestration": {
+   "schema": "compound-orchestration-v1",
+   "mode": "research",
+   "request": {
+    "request_id": "7ad44274d4dd4b2c9acec00d6c2666c6",
+    "tenant_id": "open_problems_2",
+    "question_sha256": "927e3e2ac4cd4be74246e557ffbc5d474115f1625f6bbc4bd06571fdf9562086",
+    "caller_id": null,
+    "scoped": false,
+    "strict": false,
+    "policy_version": "1",
+    "snapshot_id": null,
+    "as_of": null,
+    "mode": "research"
+   },
+   "plan": {
+    "schema": "compound-plan-v1",
+    "tasks": [
+     {
+      "task_id": "q1.discovery.frontier",
+      "capability": "discovery.frontier",
+      "goal": "frontier",
+      "depends_on": [],
+      "origin": "plan"
+     }
+    ],
+    "gaps": [],
+    "decisions": [
+     {
+      "task": "q1",
+      "intent": "frontier",
+      "types": [
+       "frontier"
+      ],
+      "chosen": [
+       "discovery.frontier"
+      ],
+      "rejected": []
+     }
+    ]
+   },
+   "plan_digest": "5f03db5e4946ee7a",
+   "stop_reason": "completed",
+   "executed": [
+    {
+     "task_id": "q1.discovery.frontier",
+     "capability_id": "discovery.frontier",
+     "capability_version": "1.16.0",
+     "status": "ok",
+     "answer_status": "insufficient_evidence",
+     "complete": false,
+     "stop_reason": null,
+     "claim_ids": [],
+     "claim_statuses": {},
+     "evidence_ids": [],
+     "errors": [],
+     "usage": {}
+    },
+    {
+     "task_id": "q1.discovery.frontier.bridge",
+     "capability_id": "discovery.bridge",
+     "capability_version": "1.0.0",
+     "status": "ok",
+     "answer_status": "insufficient_evidence",
+     "complete": true,
+     "stop_reason": null,
+     "claim_ids": [],
+     "claim_statuses": {},
+     "evidence_ids": [],
+     "errors": [],
+     "usage": {}
+    }
+   ],
+   "follow_ups": [
+    {
+     "task_id": "q1.discovery.frontier.bridge",
+     "parent_id": "q1.discovery.frontier",
+     "goal": "discovery_repair"
+    }
+   ],
+   "ledger": {
+    "claims": 0,
+    "evidence": 0,
+    "duplicates": 0,
+    "by_status": {},
+    "conflicts": [],
+    "hypotheses_promoted": 0
+   },
+   "budget": {
+    "limits": {
+     "max_rounds": 3,
+     "max_node_calls": 24,
+     "max_seconds": 300,
+     "max_parallel": 2,
+     "max_external_calls": 6,
+     "max_tokens_out": 48000,
+     "max_tokens_in": 12000,
+     "max_cost_micro_usd": 0,
+     "max_claims": 64,
+     "max_candidates": 60
+    },
+    "used": {
+     "node_calls": 2,
+     "rounds": 2,
+     "external_calls": 0,
+     "tokens_out": 0,
+     "tokens_in": 0,
+     "cost_micro_usd": 0,
+     "claims": 0,
+     "candidates": 0
+    },
+    "elapsed_seconds": 9.7976
+   },
+   "versions": {
+    "discovery.frontier": "1.16.0",
+    "discovery.bridge": "1.0.0"
+   },
+   "response_owner": "meta_orchestrator",
+   "hypotheses_promoted": 0,
+   "index_writes": 0,
+   "external_calls": [],
+   "publication": {
+    "decision": "composed",
+    "sections": 2,
+    "conflicts": 0,
+    "answer_status": "insufficient_evidence"
+   },
+   "decision_digest": "091d7dffb8b02ceb",
+   "fallback": {
+    "configured": false,
+    "trigger_status": "insufficient_evidence",
+    "used": false,
+    "reason": "not_configured"
+   },
+   "intent": {
+    "schema": "compound-intent-v1",
+    "planner_status": "single",
+    "tasks": [
+     {
+      "key": "q1",
+      "intent": "frontier",
+      "query": "Frontier: every positive integer lies in the backward tree of 1."
+     }
+    ]
+   }
+  }
+ },
+ "reply": "q1 [Not established by the sources] Frontier hypotheses for every positive integer lies in the backward tree of 1. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 19. Passed abductive check: 16; deductive check: 16; pre-thinker validation: 0.\n\nOnly 0 hypotheses survived the filters (target at least 10). The list is not padded.\nNo candidate survived the filters.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.\n\nq1.discovery.frontier.bridge [Not established by the sources] Adaptive discovery bridge: incompatible_relations on the original query; stop reason no_improvement.\n- Retried 'positive' (decomposition, deterministic): 0 candidates.\n- Retried 'integer' (decomposition, deterministic): 0 candidates.\n- Retried 'lies' (decomposition, deterministic): 0 candidates.\n- Retried 'positive integers' (mechanism_focus, deterministic): 0 candidates.\n- Retried 'positive number' (mechanism_focus, deterministic): 0 candidates.\n- Retried 'positive function' (mechanism_focus, deterministic): 0 candidates."
+}
