@@ -257,6 +257,9 @@ class Evaluation:
                     deepen=self.deepen, evaluator=self.evaluator)
 
 
+MAX_TERM_WORDS = 12
+
+
 def objective_terms_of(topic: str) -> set[str]:
     """The topic's distinctive terms: kind words ("conjecture", "function") only when nothing else names it."""
     from cpu_llm.frontier import KIND_TEXT
@@ -271,6 +274,8 @@ def gate(candidate: Candidate, *, index: RelationIndex, verifier: ClaimVerifier,
     if not candidate.object or not all(candidate.subjects) or not candidate.text:
         return "rejected", ["malformed"]
     from cpu_llm.frontier import weak_term_reason
+    if any(len(t.split()) > MAX_TERM_WORDS or ";" in t for t in (*candidate.subjects, candidate.object)):
+        return "rejected", ["a term is a sentence fragment, not a term"]
     weak = next(((t, weak_term_reason(t)) for t in (*candidate.subjects, candidate.object) if weak_term_reason(t)), None)
     if weak and candidate.operator != "seed":
         return "rejected", [f"weak term {weak[0]!r} ({weak[1]})"]

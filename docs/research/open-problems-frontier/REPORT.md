@@ -109,3 +109,32 @@ already in the semantic-reframe receipts.
 - **Collatz and Erdős–Straus.** Their runs are dominated by topic drift: defects 1–4 above.
 - **Value of the run.** It found defects that make Frontier and Synthesis weaker on name-led topics. Fixing 1–4
   should come before running these nodes on open problems again.
+
+## After the fixes (baseline before the dictionary/mask change)
+
+The same 14 runs were repeated on the same loaded tenant (`out-v2/`) after commit `9c268cd` and its follow-up. The
+follow-up fixed further leaks the first rerun showed:
+
+- A bare generic join term ("estimates", "rule", "error") no longer joins two papers.
+- Sentence fragments are no longer accepted as terms.
+- A mixed logical and causal pair is read as two routes, not a compounding mechanism.
+- Bridge repairs keep the objective: no kind-word-only queries, no noise words, and no off-objective candidates.
+
+| | First run (`out/`) | After fixes (`out-v2/`) |
+|---|---|---|
+| Distinct leads | 172 (496 outputs) | 3 (4 outputs) |
+| Survive the rule checks | 14 | 1 |
+| Valid on reading | 1 (Erdős Problem 690 dependency) | 1 (GRH / "quantum deformation" are separate routes to weak Goldbach; valid in form, no value: weak Goldbach is proved and the second source is fringe) |
+| Runs that abstain (insufficient evidence) | 0 | 12 of 14 |
+
+The nodes now abstain instead of drifting. That is the correct behaviour on this corpus, but it also shows how
+little the relation extraction gets out of 2,826 passages: Collatz yields 24 candidates, all rejected.
+
+**Next.** The owner is adding a dictionary and mask system to the engine, so that multi-word expressions ("opt
+out", and similarly "zero-free region", "stopping time", "Egyptian fraction") keep their connections. Once it lands,
+these steps follow:
+
+1. Re-ingest the corpus. Relations are extracted at ingest, so the loaded tenant must be rebuilt (about 70 minutes).
+2. Rerun the 14 runs into `out-v3/`.
+3. Collect and verify the leads with the same scripts.
+4. Compare `out/`, `out-v2/` and `out-v3/` side by side.

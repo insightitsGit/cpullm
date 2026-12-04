@@ -191,6 +191,23 @@ class QueryRepairProposal:
                     source=self.source, claim_status="search_term_not_fact")
 
 
+_FOCUS_WORD = re.compile(r"[A-Za-z][A-Za-z]{2,}(?:-[A-Za-z]{2,})*")
+_NOISE_WORDS = frozenset("""we our us they their this that these those its it displaystyle mathrm mathbf frac left
+    right text operatorname cdot quad also thus hence here there""".split())
+
+
+def _objective(objective: str) -> tuple[set[str], set[str]]:
+    """The objective's distinctive terms, and the kind words among its terms."""
+    from cpu_llm.compound.discovery.synthesis import objective_terms_of
+    distinct = objective_terms_of(objective)
+    return distinct, set(content_terms(objective)) - distinct
+
+
+def names_objective(candidate: Any, distinct: set[str]) -> bool:
+    terms = getattr(candidate, "terms", None) or ()
+    return bool({t for term in terms for t in content_terms(term)} & distinct)
+
+
 def deterministic_repairs(diag: DiscoveryDiagnostic, objective: str, vocabulary: Vocabulary,
                           limit: int = 6) -> list[QueryRepairProposal]:
     """Synonym/variant expansion, decomposition, abstraction and mechanism focus from snapshot vocabulary."""
@@ -214,8 +231,10 @@ def deterministic_repairs(diag: DiscoveryDiagnostic, objective: str, vocabulary:
         for word in shown:
             out.append(("decomposition", word, "one objective term at a time"))
     if present:
-        for neighbour in vocabulary.neighbours(set(present), limit=4):
+        for neighbour in vocabulary.neighbours(set(present), limit=12):
             word = vocabulary.surface(neighbour)
+            if not _FOCUS_WORD.fullmatch(word) or word.casefold() in _NOISE_WORDS:
+                continue                      # "we", "1", "s-", "displaystyle" focus nothing
             out.append(("mechanism_focus", f"{shown[0]} {word}", f"'{word}' co-occurs with '{shown[0]}'"))
     proposals, seen = [], set()
     for strategy, text, why in out:
@@ -275,8 +294,10 @@ def validate_proposal(proposal: Any, *, diag: DiscoveryDiagnostic, objective: st
         return None, "no content terms"
     if sum(1 for t in terms if not vocabulary.covers(t)) / len(terms) > 0.5:
         return None, "outside the authorized sources' vocabulary"
-    objective_terms = set(content_terms(objective))
-    linked = objective_terms | set(vocabulary.neighbours(objective_terms & set(vocabulary.frequency), limit=40))
+    distinct, kinds = _objective(objective)
+    if kinds and terms <= kinds:
+        return None, "only kind words"       # "conjecture" alone is every conjecture, not this one
+    linked = distinct | set(vocabulary.neighbours(distinct & set(vocabulary.frequency), limit=40))
     if not terms & linked:
         return None, "objective drift"
     return proposal, "valid"
@@ -372,7 +393,17 @@ def run_bridge(objective: str, rows: list[dict], *, node: str = "frontier", app=
         with futures.ThreadPoolExecutor(max_workers=max(1, int(opts["concurrency"])), thread_name_prefix="bridge") as pool:
             outcomes = list(pool.map(lambda p: (p, *produce(p.query_text)), accepted))
         new_ids, new_terms, diagnostics = set(), set(), []
+        distinct, _kinds = _objective(objective)
+        off_objective = 0
         for proposal, cands, rec in outcomes:
+            # A repaired query serves the objective only through candidates that still name it, or name the
+            # variant a synonym or abstraction repair put in place of a term the sources lack.
+            allowed = set(distinct)
+            if proposal.repair_strategy in ("synonym_expansion", "abstraction_shift"):
+                allowed |= set(content_terms(proposal.query_text)) - _kinds
+            kept = [c for c in cands if names_objective(c, allowed)]
+            off_objective += len(cands) - len(kept)
+            cands = kept
             diag = diagnose(rec, query=proposal.query_text, node=node, run_id=run_id, objective=objective,
                             vocabulary=vocabulary, previous=[a.attempt_id for a in attempts],
                             min_candidates=opts["min_candidates"])
@@ -386,7 +417,7 @@ def run_bridge(objective: str, rows: list[dict], *, node: str = "frontier", app=
         covered |= new_terms
         rounds.append(dict(round=len(rounds) + 1, accepted=[p.public() for p in accepted],
                            new_distinct_candidates=len(new_ids), newly_covered_terms=sorted(new_terms),
-                           external_error=external_error))
+                           off_objective_dropped=off_objective, external_error=external_error))
         if len(best) >= opts["min_candidates"]:
             stop = "adequate_candidates"
             break

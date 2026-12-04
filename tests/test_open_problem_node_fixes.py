@@ -116,3 +116,69 @@ def test_generic_endpoints_are_dropped():
     for term in ('proof of the Riemann hypothesis', 'Riemann hypothesis', 'learning rate', 'Collatz problem',
                  'explicit estimates for prime counting functions'):
         assert not empty_term(term), term
+
+
+# 5b. A bare generic noun joins nothing, even when both papers use the same word.
+def test_bare_generic_term_joins_nothing():
+    assert not same_thing('estimate', 'bias corrected mean estimate')
+    assert not same_thing('rule', 'specific defined rule')
+    rows = rows_of('Explicit zero-free regions for the Riemann zeta function constrain our estimates.',
+                   'Our estimates cause quantum ergodicity for expander graphs.')
+    receipt = run_frontier('Riemann zeta function', rows)
+    assert not any('ergodicity' in t for t in texts(receipt))
+
+
+# 9b. A sentence fragment is not a term, even in a seed.
+def test_sentence_fragment_is_not_a_term():
+    from cpu_llm.compound.claims import ClaimVerifier
+    from cpu_llm.compound.discovery.synthesis import RelationIndex, Snapshot
+    rows = rows_of('The Riemann hypothesis has various weaker consequences.')
+    fragment = ('various weaker consequences as well; one is the Lindelof hypothesis on the rate of growth of the zeta '
+                'function on the critical line')
+    seed = Candidate(subjects=('been verified to hold for the first ten trillion zeros',), predicate='relates_to',
+                     object=fragment, text='Prototype a shared interface.', producer='invention', pattern='design')
+    verdict, reasons = gate(seed, index=RelationIndex.build(rows), verifier=ClaimVerifier(Snapshot(rows)), seen=set(),
+                            objective_terms={'riemann'})
+    assert verdict == 'rejected'
+
+
+# 7b. A logical premise and a causal premise on one conclusion are two routes, not a compounding mechanism.
+def test_mixed_logical_and_causal_premises_are_two_routes():
+    rows = rows_of('The generalized Riemann hypothesis supports the weak Goldbach conjecture.',
+                   'The circle method estimate causes the weak Goldbach conjecture.')
+    receipt = run_frontier('weak Goldbach conjecture', rows)
+    assert not any('compound' in t for t in texts(receipt))
+    assert empty_term('error') and not empty_term('error term in the prime number theorem')
+
+
+# 4b. Bridge repairs keep the objective: no kind-word-only queries, no noise words, no off-objective candidates.
+def test_bridge_repairs_keep_the_objective():
+    from cpu_llm.compound.discovery.bridge import (DiscoveryDiagnostic, QueryRepairProposal, run_bridge,
+                                                   validate_proposal)
+    from cpu_llm.compound.discovery.synthesis import Snapshot
+    rows = rows_of('Collatz sequences obey cascade rules.', 'The parity conjecture supports the Legendre conjecture.')
+    vocabulary = Vocabulary(Snapshot(rows))
+    diag = DiscoveryDiagnostic(run_id='r', objective_id='o', snapshot_id='s', node='frontier',
+                               attempted_query='Collatz conjecture', status='shortage', candidate_counts={},
+                               rejection_reasons={}, topic_coverage={}, missing_terms=[])
+    make = lambda text: QueryRepairProposal(query_id='q', parent_attempt_id=diag.attempt_id,  # noqa: E731
+                                            target_node='frontier', query_text=text,
+                                            repair_strategy='decomposition', rationale='r')
+    assert validate_proposal(make('conjecture'), diag=diag, objective='Collatz conjecture', vocabulary=vocabulary,
+                             tried=set()) == (None, 'only kind words')
+    assert validate_proposal(make('Collatz'), diag=diag, objective='Collatz conjecture', vocabulary=vocabulary,
+                             tried=set())[1] == 'valid'
+    off = Candidate(subjects=('parity conjecture',), predicate='supports', object='Legendre conjecture',
+                    text='t', producer='frontier', pattern='direct')
+    on = Candidate(subjects=('cascade rules',), predicate='constrains', object='Collatz sequences',
+                   text='u', producer='frontier', pattern='direct')
+    calls = []
+
+    def produce(query):
+        calls.append(query)
+        if len(calls) == 1:
+            return [], dict(status='shortage', returned=0, scoped_edges=1, candidates_rejected={'x': 1})
+        return [off, on], dict(status='hypotheses', returned=2)
+    result = run_bridge('Collatz conjecture', rows, produce=produce)
+    assert 'conjecture' not in calls[1:]
+    assert [c['object'] for c in result['candidates']] == ['Collatz sequences']

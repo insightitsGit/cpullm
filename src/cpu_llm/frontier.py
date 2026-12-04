@@ -907,7 +907,12 @@ def same_thing(left, right):
         return True
     head = term_head(left)
     left_words, right_words = set(left.split()) - _stop(), set(right.split()) - _stop()
-    return bool((left_words & right_words) - {head}) or left_words <= right_words or right_words <= left_words
+    if (left_words & right_words) - {head}:
+        return True
+    # "forgetting" is the general case of "catastrophic forgetting"; a bare generic noun ("estimates", "rule")
+    # is not the general case of anything in particular.
+    shorter = left if len(left_words) <= len(right_words) else right
+    return (left_words <= right_words or right_words <= left_words) and not empty_term(shorter)
 
 
 # Qualifiers that make a statement stronger or weaker than the plain one: GRH implies RH, not the reverse;
@@ -1028,6 +1033,8 @@ def _bridge(left, right, similar):
 
 def _join(left, right, similar):
     """A Frontier join: a bridge (``_bridge``) between terms that can stand for the same thing."""
+    if empty_term(left.surface) or empty_term(right.surface):
+        return None          # "our estimates" in one paper and "our estimate" in another are not one thing
     base = _bridge(left, right, similar)
     if base is None or base == 1.0:
         return base
@@ -1078,9 +1085,13 @@ def abductive_check(candidate, similar=None):
         return None, 'unrelated_bridge'
     if candidate.pattern == 'convergent':
         signs = {_sign(first.kind), _sign(second.kind)}
-        if {first.kind, second.kind} <= _LOGICAL:
-            relation = {frozenset({'supports'}): 'jointly_support', frozenset({'undermines'}): 'jointly_undermine'}.get(
-                frozenset({first.kind, second.kind}), 'contested')
+        if {first.kind, second.kind} & _LOGICAL:
+            # One logical premise is enough to make this about what follows, not about a joint mechanism.
+            signs = frozenset(_sign(kind) for kind in (first.kind, second.kind))
+            if None in signs:
+                return None, 'incoherent_composition'     # "constrains" and "supports" do not combine
+            relation = {frozenset({1}): 'jointly_support', frozenset({-1}): 'jointly_undermine'}.get(
+                signs, 'contested')
             # Two sources each giving a sufficient condition is a weak claim: two routes, not a joint mechanism.
             return dict(relation=relation, certainty=0.6 * shared, anchors=(first.subject, second.subject, first.object),
                         keys=(first.subject_key, second.subject_key, first.object_key), via=[],
@@ -1331,7 +1342,7 @@ def _malformed(term):
 # "numerical evidence", "standard conjectures", "a weaker assumption", "unsolved problems".
 _EMPTY_MATH_HEAD = frozenset(_stem(w) for w in '''proof proposition conjecture hypothesis theorem evidence
     assumption bound estimate rule data step series correctness representability connection construction
-    division infinity past rate gain theory function care distance problem'''.split())
+    division infinity past rate gain theory function care distance problem error'''.split())
 _EMPTY_MODIFIER = frozenset('''quite sharp sharper numerical unsolved stronger weaker certain suitable famous
     classical previous'''.split()) | _EVALUATIVE | _BARE_ADJECTIVE | _DEICTIC | _COMPARATIVE
 

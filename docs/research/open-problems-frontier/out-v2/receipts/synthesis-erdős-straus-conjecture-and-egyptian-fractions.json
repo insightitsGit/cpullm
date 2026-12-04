@@ -1,0 +1,249 @@
+{
+ "prompt": "Synthesize: Erdős–Straus conjecture and Egyptian fractions.",
+ "seconds": 3.9,
+ "result": {
+  "status": "insufficient_evidence",
+  "answer_status": "insufficient_evidence",
+  "answer_evidence": [],
+  "compound_hypotheses": [],
+  "judgment": {
+   "outcome": "insufficient_evidence",
+   "complete": true
+  },
+  "discovery_synthesis": {
+   "schema": "discovery-synthesis-v1",
+   "run_id": "syn-f1d0ea4baa974c499cdd26ddbaf9bf00-q1.discovery.synthesis",
+   "snapshot_id": "snap-c91f37fcca6ad2fc",
+   "topic": "Erdős–Straus conjecture and Egyptian fractions",
+   "status": "insufficient_evidence",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "hypotheses": [],
+   "generations": [
+    {
+     "generation": 0,
+     "population": 0,
+     "archive": 0,
+     "best_score": 0.0,
+     "mechanisms": 0,
+     "new": 0
+    }
+   ],
+   "producers": {
+    "frontier": {
+     "producer": "frontier",
+     "status": "insufficient_evidence",
+     "returned": 0,
+     "survivors": 0,
+     "relation_edges": 366,
+     "scoped_edges": 40,
+     "candidates_rejected": {
+      "abductive:no_explanatory_relation": 3,
+      "abductive:unrelated_bridge": 20,
+      "pre_thinker:artefact": 34,
+      "pre_thinker:malformed": 19
+     },
+     "topic_terms": [
+      "erdo",
+      "straus",
+      "conjecture",
+      "egyptian",
+      "fraction"
+     ],
+     "focus_terms": [
+      "erdo",
+      "straus",
+      "egyptian",
+      "fraction"
+     ],
+     "topic_match": {
+      "focus_terms": [
+       "egyptian",
+       "erdo",
+       "fraction",
+       "straus"
+      ],
+      "matched_chunks": 350,
+      "on_topic_share": null,
+      "drift_warning": null
+     },
+     "incomplete": false,
+     "stop_reason": null
+    },
+    "invention": {
+     "producer": "invention",
+     "status": "research_question",
+     "returned": 0,
+     "relationships": 0,
+     "complete": true
+    }
+   },
+   "producer_contributions": {},
+   "operator_contributions": {},
+   "synthesized_in_final": 0,
+   "rejected": 0,
+   "rejected_reasons": {},
+   "quarantined": [],
+   "deepened": 0,
+   "weights": {
+    "evidence": 0.25,
+    "coherence": 0.2,
+    "novelty": 0.2,
+    "specificity": 0.15,
+    "falsifiability": 0.15,
+    "diversity": 0.05
+   },
+   "options": {
+    "max_generations": 3,
+    "population": 30,
+    "max_new": 60,
+    "max_seconds": 120.0,
+    "per_mechanism": 3,
+    "deepen_top": 3,
+    "plateau": 2,
+    "external_calls": 6,
+    "min_improvement": 0.01,
+    "external": false,
+    "producers": [
+     "frontier",
+     "invention"
+    ]
+   },
+   "novelty_scope": "inspected corpus only (lexical); not worldwide novelty; external prior art not assessed",
+   "stop_reason": "empty_population",
+   "incomplete": false,
+   "elapsed_seconds": 3.753,
+   "report": "Discovery synthesis on 'Erdős–Straus conjecture and Egyptian fractions': 0 UNVERIFIED_HYPOTHESIS leads after 0 generation(s); stop reason: empty_population.\nNone is established; each needs the listed test. Novelty is checked only against the inspected sources.",
+   "external": {
+    "status": "cpu_only"
+   }
+  },
+  "incomplete": false,
+  "orchestration": {
+   "schema": "compound-orchestration-v1",
+   "mode": "research",
+   "request": {
+    "request_id": "f1d0ea4baa974c499cdd26ddbaf9bf00",
+    "tenant_id": "open_problems_2",
+    "question_sha256": "e25d117dea6f9a7611273c9c27e44d9ded0e281721850757515078fd68fb9afb",
+    "caller_id": null,
+    "scoped": false,
+    "strict": false,
+    "policy_version": "1",
+    "snapshot_id": null,
+    "as_of": null,
+    "mode": "research"
+   },
+   "plan": {
+    "schema": "compound-plan-v1",
+    "tasks": [
+     {
+      "task_id": "q1.discovery.synthesis",
+      "capability": "discovery.synthesis",
+      "goal": "discovery_synthesis",
+      "depends_on": [],
+      "origin": "plan"
+     }
+    ],
+    "gaps": [],
+    "decisions": [
+     {
+      "task": "q1",
+      "intent": "discovery_synthesis",
+      "types": [
+       "discovery_synthesis"
+      ],
+      "chosen": [
+       "discovery.synthesis"
+      ],
+      "rejected": []
+     }
+    ]
+   },
+   "plan_digest": "bbb712e3f1fc7c3d",
+   "stop_reason": "completed",
+   "executed": [
+    {
+     "task_id": "q1.discovery.synthesis",
+     "capability_id": "discovery.synthesis",
+     "capability_version": "1.0.0",
+     "status": "ok",
+     "answer_status": "insufficient_evidence",
+     "complete": true,
+     "stop_reason": null,
+     "claim_ids": [],
+     "claim_statuses": {},
+     "evidence_ids": [],
+     "errors": [],
+     "usage": {}
+    }
+   ],
+   "follow_ups": [],
+   "ledger": {
+    "claims": 0,
+    "evidence": 0,
+    "duplicates": 0,
+    "by_status": {},
+    "conflicts": [],
+    "hypotheses_promoted": 0
+   },
+   "budget": {
+    "limits": {
+     "max_rounds": 3,
+     "max_node_calls": 24,
+     "max_seconds": 300,
+     "max_parallel": 2,
+     "max_external_calls": 6,
+     "max_tokens_out": 48000,
+     "max_tokens_in": 12000,
+     "max_cost_micro_usd": 0,
+     "max_claims": 64,
+     "max_candidates": 60
+    },
+    "used": {
+     "node_calls": 1,
+     "rounds": 1,
+     "external_calls": 0,
+     "tokens_out": 0,
+     "tokens_in": 0,
+     "cost_micro_usd": 0,
+     "claims": 0,
+     "candidates": 0
+    },
+    "elapsed_seconds": 3.8503
+   },
+   "versions": {
+    "discovery.synthesis": "1.0.0"
+   },
+   "response_owner": "meta_orchestrator",
+   "hypotheses_promoted": 0,
+   "index_writes": 0,
+   "external_calls": [],
+   "publication": {
+    "decision": "single_task_passthrough",
+    "task_id": "q1.discovery.synthesis",
+    "answer_status": "insufficient_evidence"
+   },
+   "decision_digest": "c2b76e737007b914",
+   "fallback": {
+    "configured": false,
+    "trigger_status": "insufficient_evidence",
+    "used": false,
+    "reason": "not_configured"
+   },
+   "intent": {
+    "schema": "compound-intent-v1",
+    "planner_status": "single",
+    "tasks": [
+     {
+      "key": "q1",
+      "intent": "discovery_synthesis",
+      "query": "Synthesize: Erdős–Straus conjecture and Egyptian fractions."
+     }
+    ]
+   }
+  }
+ },
+ "reply": "Discovery synthesis on 'Erdős–Straus conjecture and Egyptian fractions': 0 UNVERIFIED_HYPOTHESIS leads after 0 generation(s); stop reason: empty_population.\nNone is established; each needs the listed test. Novelty is checked only against the inspected sources."
+}
