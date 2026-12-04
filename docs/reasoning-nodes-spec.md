@@ -181,6 +181,19 @@ Two triggers, as requested:
 Measured on the open-problems corpus it reproduces the fuzzy pass's reach (3/25) and adds calibrated,
 source-weighted belief; see `docs/research/open-problems-frontier/REPORT.md`.
 
+### Discovery Synthesis panel (`cpu_llm.compound.discovery.reasoning_panel`)
+
+Discovery Synthesis evolves relation-chain hypotheses (`subjects -> via… -> object`, each link backed by a source
+premise). `reasoning_panel(candidate, index, encode=…, peers=…)` runs the eighteen nodes against one such chain
+and returns, per node, a graded reading or an honest `not_applicable` with the reason. A node runs only where a
+*faithful* mapping exists — forcing a temporal or spatial node onto a chain with no such structure would
+manufacture a meaningless number — so twelve logic/uncertainty modes always apply, three vector modes
+(analogical, case-based, rough-set) apply with an encoder, and temporal/spatial report `not_applicable`.
+`consensus` is the mean of the applied readings: a display aid, explicitly not a probability, and it never feeds
+the synthesis score. `run_synthesis` attaches the panel to the top `reasoning_top` survivors (default 5, advisory
+and post-scoring); it writes nothing and does not change the gate, novelty or score. A worked panel on a real
+non-math lead is in `docs/reviews/2026-11-25-quantum-computing/reasoning-panel-note.md`.
+
 ## Guarantees
 
 - No node writes to the index, promotes a hypothesis, or alters a deterministic answer. Every output is
