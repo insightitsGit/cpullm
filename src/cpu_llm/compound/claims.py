@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from fractions import Fraction
 from typing import Any, Iterable, Sequence
@@ -58,8 +59,13 @@ def _stem(token: str) -> str:
     return token
 
 
+def _fold(text: str) -> str:
+    """Accents dropped, so "Erdős" is one word, "erdos", not "erd" and "s"."""
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+
+
 def content_terms(text: str) -> list[str]:
-    return [_stem(t) for t in _WORD.findall(text.casefold()) if t not in _STOP and not _NEGATION.fullmatch(t)]
+    return [_stem(t) for t in _WORD.findall(_fold(text).casefold()) if t not in _STOP and not _NEGATION.fullmatch(t)]
 
 
 def numbers(text: str) -> list[tuple[Fraction, str]]:

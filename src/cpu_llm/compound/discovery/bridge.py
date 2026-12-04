@@ -135,6 +135,10 @@ def diagnose(receipt: Mapping[str, Any], *, query: str, node: str, run_id: str, 
                                candidate_counts=counts, rejection_reasons=rejected, topic_coverage=coverage,
                                missing_terms=missing, previous_attempt_ids=list(previous))
     returned = counts["returned"] or 0
+    match = receipt.get("topic_match") or {}
+    share = match.get("on_topic_share")
+    on_topic = returned if share is None else int(round(share * returned))
+    counts["on_topic"] = on_topic
     if receipt.get("status") == "blocked":
         diag.classification, diag.detail = "access_denied", "the request was refused by policy"
     elif receipt.get("status") == "unavailable":
@@ -145,6 +149,11 @@ def diagnose(receipt: Mapping[str, Any], *, query: str, node: str, run_id: str, 
         diag.classification, diag.detail = "missing_coverage", "the authorized snapshot is empty"
     elif not terms:
         diag.classification, diag.detail = "ambiguity", "the request names no content terms"
+    elif returned and match.get("drift_warning") and on_topic < min_candidates:
+        # Candidates that do not name the request are not an answer to it, however many there are.
+        diag.classification = "topic_drift"
+        diag.detail = (f"{on_topic} of {returned} candidates name the request's terms "
+                       f"{', '.join(match.get('focus_terms') or [])}")
     elif returned >= min_candidates:
         diag.classification, diag.detail = "adequate", f"{returned} candidates"
     elif not any(coverage.values()):

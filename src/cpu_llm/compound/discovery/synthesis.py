@@ -257,6 +257,14 @@ class Evaluation:
                     deepen=self.deepen, evaluator=self.evaluator)
 
 
+def objective_terms_of(topic: str) -> set[str]:
+    """The topic's distinctive terms: kind words ("conjecture", "function") only when nothing else names it."""
+    from cpu_llm.frontier import KIND_TEXT
+    terms = set(content_terms(topic))
+    named = terms - set(content_terms(KIND_TEXT))
+    return named or terms
+
+
 def gate(candidate: Candidate, *, index: RelationIndex, verifier: ClaimVerifier, seen: set[str],
          objective_terms: set[str]) -> tuple[str, list[str]]:
     reasons = []
@@ -282,7 +290,8 @@ def gate(candidate: Candidate, *, index: RelationIndex, verifier: ClaimVerifier,
     if verdict.claim.status is EpistemicStatus.CONFLICTING_EVIDENCE:
         reasons.append("sources conflict on the direct claim")
     terms = {t for term in candidate.terms for t in content_terms(term)}
-    if objective_terms and not (terms & objective_terms) and candidate.operator not in ("seed",):
+    if objective_terms and not (terms & objective_terms):
+        # Seeds too: a Frontier that drifted off the topic must not set the population (they are kept, quarantined).
         return "quarantined", ["outside the objective's terms"]
     if "unresolved" in candidate.added:
         return "quarantined", ["unresolved head-noun bridge"]
@@ -384,7 +393,7 @@ def run_synthesis(topic: str, rows: list[dict], *, options: Mapping[str, Any] | 
     verifier = ClaimVerifier(snapshot)
     index = RelationIndex.build(rows)
     deepen = deepen if deepen is not None else default_deepen(rows, index)
-    objective_terms = set(content_terms(topic))
+    objective_terms = objective_terms_of(topic)
     producers: dict[str, dict[str, Any]] = {}
     pool: list[Candidate] = list(seeds or [])
     if seeds is None:

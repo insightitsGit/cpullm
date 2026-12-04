@@ -206,6 +206,7 @@ def frontier_candidates(topic: str, rows: list[dict], *, limits=None, screen=Non
         survivors=receipt.get("survivors"), relation_edges=receipt.get("relation_edges"),
         scoped_edges=receipt.get("scoped_edges"), candidates_rejected=receipt.get("candidates_rejected"),
         topic_terms=receipt.get("topic_terms"), focus_terms=receipt.get("focus_terms"),
+        topic_match=receipt.get("topic_match"),
         incomplete=receipt.get("incomplete"), stop_reason=receipt.get("stop_reason"))
 
 

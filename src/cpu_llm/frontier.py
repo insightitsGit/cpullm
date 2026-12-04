@@ -792,17 +792,32 @@ def build_graph(rows, budget):
     return graph
 
 
+# Words that say what kind of thing a topic is, not which one: "Collatz conjecture", "Ihara zeta function",
+# "stopping time of the Collatz map". When a topic also has a distinctive word, these do not scope: with
+# "conjecture" in the focus every "X implies Y conjecture" sentence counts as on topic.
+KIND_TEXT = '''conjecture hypothesis theorem lemma problem question theory function map mapping time equation
+    inequality formula series sequence method model number numbers law principle criterion constant'''
+KIND_WORDS = frozenset(_stem(w) for w in KIND_TEXT.split())
+
+
+def distinctive(stems):
+    """The stems that name which thing a topic is about; all of them if every stem is a kind word."""
+    named = [s for s in stems if s not in KIND_WORDS]
+    return named or list(stems)
+
+
 def topic_focus(topic, graph):
     """Topic stems that discriminate within this snapshot.
 
     A stem that appears in more than half of the chunks is background for this
     corpus (for example ``AI`` in an AI-only namespace) and does not scope.
+    Kind words ("conjecture", "function") do not scope when the topic has a distinctive word.
     """
     stems = list(dict.fromkeys(_content(_tokens(topic))))
     present = [s for s in stems if graph.document_frequency.get(s)]
     background = {s for s in present if graph.chunk_count and graph.document_frequency[s] > graph.chunk_count / 2}
     focus = [s for s in present if s not in background]
-    return stems, present, focus or present
+    return stems, distinctive(present), distinctive(focus or present)
 
 
 def scope_edges(graph, focus):
@@ -879,6 +894,37 @@ def related(left, right):
     if head in _GENERIC_HEAD and not (set(left.split()) & set(right.split())) - {head} - _stop():
         return None
     return 0.8
+
+
+def same_thing(left, right):
+    """Whether two terms that share a head noun can stand for the same thing in a chain.
+
+    A shared head alone is not enough ("Goldbach weak conjecture" is not "Parity conjecture", "distribution of
+    path" is not "distribution of largest eigenvalue"): the terms must also share a modifier, or one must be the
+    other with modifiers added ("forgetting", "catastrophic forgetting").
+    """
+    if left == right:
+        return True
+    head = term_head(left)
+    left_words, right_words = set(left.split()) - _stop(), set(right.split()) - _stop()
+    return bool((left_words & right_words) - {head}) or left_words <= right_words or right_words <= left_words
+
+
+# Qualifiers that make a statement stronger or weaker than the plain one: GRH implies RH, not the reverse;
+# the strong Goldbach conjecture implies the weak one.
+_STRONGER = frozenset('generalized generalised extended grand strong stronger uniform effective explicit'.split())
+_WEAKER = frozenset('weak weaker partial local'.split())
+
+
+def strength_gap(have, need):
+    """Why holding ``have`` does not give ``need`` (a stronger qualifier in ``need``), or None."""
+    have_words, need_words = set(have.split()), set(need.split())
+    added, dropped = need_words - have_words, have_words - need_words
+    if added & _STRONGER:
+        return f'needs the stronger {sorted(added & _STRONGER)[0]} form'
+    if dropped & _WEAKER:
+        return f'holds only the {sorted(dropped & _WEAKER)[0]} form'
+    return None
 
 
 def generate(edges, limits):
@@ -980,6 +1026,14 @@ def _bridge(left, right, similar):
     return None if score is None or score < BRIDGE_SIMILARITY else round(min(score, 0.95), 3)
 
 
+def _join(left, right, similar):
+    """A Frontier join: a bridge (``_bridge``) between terms that can stand for the same thing."""
+    base = _bridge(left, right, similar)
+    if base is None or base == 1.0:
+        return base
+    return base if same_thing(left.key, right.key) else None
+
+
 def abductive_check(candidate, similar=None):
     """The candidate must form a coherent explanatory relation between its anchors.
 
@@ -992,10 +1046,13 @@ def abductive_check(candidate, similar=None):
     if candidate.pattern == 'chain':
         kind, certainty, via = edges[0].kind, 1.0, []
         for previous, edge in zip(edges, edges[1:]):
-            bridge = _bridge(_Term(previous.object_key, previous.object), _Term(edge.subject_key, edge.subject),
+            bridge = _join(_Term(previous.object_key, previous.object), _Term(edge.subject_key, edge.subject),
                              similar)
             if bridge is None:
                 return None, 'unrelated_bridge'
+            if bridge < 1.0 and previous.kind in _LOGICAL and edge.kind in _LOGICAL \
+                    and strength_gap(previous.object_key, edge.subject_key):
+                return None, 'strength_order'      # "A implies RH" and "GRH implies C" do not give "A implies C"
             certainty *= bridge
             via.append(previous.object if bridge == 1.0 else f'{previous.object} (read as {edge.subject})')
             step = compose(kind, edge.kind)
@@ -1014,9 +1071,9 @@ def abductive_check(candidate, similar=None):
     first, second = edges
     if first.kind not in _CAUSAL or second.kind not in _CAUSAL:
         return None, 'no_explanatory_relation'
-    shared = (_bridge(_Term(first.object_key, first.object), _Term(second.object_key, second.object), similar)
+    shared = (_join(_Term(first.object_key, first.object), _Term(second.object_key, second.object), similar)
               if candidate.pattern == 'convergent' else
-              _bridge(_Term(first.subject_key, first.subject), _Term(second.subject_key, second.subject), similar))
+              _join(_Term(first.subject_key, first.subject), _Term(second.subject_key, second.subject), similar))
     if shared is None:
         return None, 'unrelated_bridge'
     if candidate.pattern == 'convergent':
@@ -1024,7 +1081,8 @@ def abductive_check(candidate, similar=None):
         if {first.kind, second.kind} <= _LOGICAL:
             relation = {frozenset({'supports'}): 'jointly_support', frozenset({'undermines'}): 'jointly_undermine'}.get(
                 frozenset({first.kind, second.kind}), 'contested')
-            return dict(relation=relation, certainty=0.85 * shared, anchors=(first.subject, second.subject, first.object),
+            # Two sources each giving a sufficient condition is a weak claim: two routes, not a joint mechanism.
+            return dict(relation=relation, certainty=0.6 * shared, anchors=(first.subject, second.subject, first.object),
                         keys=(first.subject_key, second.subject_key, first.object_key), via=[],
                         same_quantity=shared < 1.0), None
         if first.kind == second.kind == 'decreases':
@@ -1042,8 +1100,10 @@ def abductive_check(candidate, similar=None):
         return dict(relation=relation, certainty=certainty * shared, anchors=(first.subject, second.subject, first.object),
                     keys=(first.subject_key, second.subject_key, first.object_key), via=[],
                     same_quantity=shared < 1.0), None
-    relation = 'common_ground' if {first.kind, second.kind} <= _LOGICAL else 'common_driver'
-    return dict(relation=relation, certainty=0.8 * shared, anchors=(first.object, second.object, first.subject),
+    # Logical: C implies A and C implies B does not make A and B equivalent; they are separate consequences.
+    logical = bool({first.kind, second.kind} & _LOGICAL)
+    relation = 'common_ground' if logical else 'common_driver'
+    return dict(relation=relation, certainty=(0.5 if logical else 0.8) * shared, anchors=(first.object, second.object, first.subject),
                 keys=(first.object_key, second.object_key, first.subject_key), via=[],
                 same_quantity=shared < 1.0), None
 
@@ -1267,6 +1327,29 @@ def _malformed(term):
     return head in _VAGUE
 
 
+# Heads that name nothing in particular unless a modifier says which one: "proof", "strong bounds",
+# "numerical evidence", "standard conjectures", "a weaker assumption", "unsolved problems".
+_EMPTY_MATH_HEAD = frozenset(_stem(w) for w in '''proof proposition conjecture hypothesis theorem evidence
+    assumption bound estimate rule data step series correctness representability connection construction
+    division infinity past rate gain theory function care distance problem'''.split())
+_EMPTY_MODIFIER = frozenset('''quite sharp sharper numerical unsolved stronger weaker certain suitable famous
+    classical previous'''.split()) | _EVALUATIVE | _BARE_ADJECTIVE | _DEICTIC | _COMPARATIVE
+
+
+def empty_term(term):
+    """True for a term whose head is a generic mathematical noun with no modifier that says which one."""
+    content = _content(_tokens(term))
+    head = term_head(term_key(term))
+    if not content or _stem(head) not in _EMPTY_MATH_HEAD:
+        return False
+    key = term_key(term).split()
+    cut = next((i for i, t in enumerate(key) if t in _HEAD_CUT and i), len(key))
+    if any(w not in _stop() for w in key[cut + 1:]):
+        return False                                  # "proof of the Riemann hypothesis" says which proof
+    words = [w for w in key[:cut] if w not in _stop()]
+    return all(w in _EMPTY_MODIFIER or _stem(w) in _EMPTY_MATH_HEAD for w in words)
+
+
 def weak_term_reason(term):
     """Why ``term`` cannot anchor a hypothesis (artefact, malformed, vague or not a noun phrase), or None."""
     reason = artefact_reason(term)
@@ -1274,6 +1357,8 @@ def weak_term_reason(term):
         return reason
     if not usable_term(term):
         return 'not_a_noun_phrase'
+    if empty_term(term):
+        return 'generic_term'
     return 'malformed' if _malformed(term) else None
 
 
@@ -1292,6 +1377,8 @@ def pre_thinker_check(candidate, reading, graph):
         return None, 'artefact'
     if any(_malformed(term) for term in terms):
         return None, 'malformed'
+    if any(empty_term(term) for term in reading['anchors']):
+        return None, 'generic_term'          # "proof", "strong bounds", "numerical evidence" name nothing
     keys = reading['keys']
     if candidate.pattern == 'chain':
         path = [candidate.edges[0].subject_key] + [edge.object_key for edge in candidate.edges]
@@ -1379,14 +1466,16 @@ def hypothesis_text(candidate, reading):
     if reading['relation'] == 'jointly_affect':
         return f'{a} and {b} may interact in their effect on {hub}.'
     if reading['relation'] == 'jointly_support':
-        return f'{a} and {b} may jointly support {hub}, each covering what the other leaves open.'
+        return (f'{a} and {b} may be separate routes to {hub}: if either is refuted, the other may still '
+                f'establish {hub}.')
     if reading['relation'] == 'jointly_undermine':
-        return f'{a} and {b} may jointly undermine {hub}, so answering one objection may leave the other standing.'
+        return f'{a} and {b} may be separate objections to {hub}: answering one may leave the other standing.'
     if reading['relation'] == 'contested':
         up, down = (a, b) if _sign(edges[0].kind) == 1 else (b, a)
         return f'The support that {up} gives {hub} may be cancelled by {down}.'
     if reading['relation'] == 'common_ground':
-        return f'{a} and {b} may stand or fall together because both rest on {hub}.'
+        return (f'{a} and {b} may both follow from {hub}: establishing {hub} would settle both, but neither '
+                f'settles the other.')
     return f'{a} and {b} may move together because both depend on {hub}.'
 
 
