@@ -1,0 +1,4291 @@
+{
+ "schema": "discovery-synthesis-v1",
+ "run_id": "syn-quantum-attack-on-the-elliptic-curve-discrete-logarithm-prob",
+ "snapshot_id": "snap-18325677b0f6ce43",
+ "topic": "quantum attack on the elliptic curve discrete logarithm problem",
+ "status": "hypotheses",
+ "claim_status": "UNVERIFIED_HYPOTHESIS",
+ "promotion": "blocked",
+ "index_write": false,
+ "hypotheses": [
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-c48cb6140085ebf8",
+   "text": "prohibitive resource overhead may increase tradeoff through quantum error correction, Quantum computing.",
+   "pattern": "chain",
+   "subjects": [
+    "prohibitive resource overhead"
+   ],
+   "predicate": "increases",
+   "object": "tradeoff",
+   "via": [
+    "quantum error correction",
+    "Quantum computing"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "Quantum computing",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-a051863a858a09d3"
+   ],
+   "inherited": [
+    "prohibitive resource overhead may constrain Quantum computing through quantum error correction (read as quantum error correction for high fidelity)."
+   ],
+   "added": "Downstream consequence on tradeoff through Quantum computing",
+   "premises": [
+    {
+     "subject": "prohibitive resource overhead",
+     "predicate": "constrains",
+     "object": "quantum error correction",
+     "evidence": {
+      "document_id": "2509-00417-p0001",
+      "quote": "Quantum algorithms face significant challenges due to qubit susceptibility to environmental noise, and quantum error correction typically requires prohibitive resource overhead.",
+      "start": 65,
+      "end": 242,
+      "chunk_sha256": "59969330f0d18e8a5da5c7d5affb0c4bf6b1b50ad8ba2786816b19f85a0191d8",
+      "source_class": "source_statement",
+      "evidence_id": "ev-55403398369474"
+     }
+    },
+    {
+     "subject": "quantum error correction for high fidelity",
+     "predicate": "constrains",
+     "object": "Quantum computing",
+     "evidence": {
+      "document_id": "2511-06124-p0001",
+      "quote": "Quantum computing relies on quantum error correction for high-fidelity logical operations, but scaling to achieve near-term quantum utility is highly resource-intensive.",
+      "start": 68,
+      "end": 237,
+      "chunk_sha256": "71c2b26ee8cd252143ee1f573519e167ded23d302d1160d47f7b728abb82872a",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1b69c9e5358f50"
+     }
+    },
+    {
+     "subject": "quantum computing",
+     "predicate": "decreases",
+     "object": "tradeoff",
+     "evidence": {
+      "document_id": "2002-08944-p0001",
+      "quote": "Our result limits the extent to which quantum computing may decrease this tradeoff.",
+      "start": 750,
+      "end": 833,
+      "chunk_sha256": "43619440fd0389275150baa2f5305ca51bc55304e23000bbb5fde93b17eac9ad",
+      "source_class": "source_statement",
+      "evidence_id": "ev-7a569894139af6"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "Assumes the effect on Quantum computing is large enough to move tradeoff."
+   ],
+   "predictions": [
+    "Settings with higher prohibitive resource overhead show a shifted tradeoff."
+   ],
+   "falsification_test": "Hold Quantum computing fixed; the extension fails if tradeoff still responds, or if tradeoff does not respond when Quantum computing changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 1.0,
+    "specificity": 0.75,
+    "falsifiability": 1.0,
+    "diversity": 1.0
+   },
+   "score": 0.9625,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 2,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 1
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "applied",
+      "value": 0.7077,
+      "label": "best relation-parallel chain in the population",
+      "detail": {
+       "like": "prohibitive resource overhead may constrain Quantum computing through quantum error correction (read as quantum error correction for high fidelity)."
+      }
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 0.8383,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "aggressive rekeying and performance of proposed scheme may offset worst case approximation guarantees through quantum computations."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "normalised twin-network response"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 0.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 3
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 4
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 0.5,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 2
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.7945,
+    "by_family": {
+     "logic": {
+      "mean": 0.8,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.8889,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.6759,
+      "n": 5
+     }
+    },
+    "applied": 16,
+    "support": {
+     "high": [
+      "analogical",
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic"
+     ],
+     "low": [
+      "counterfactual",
+      "deductive"
+     ],
+     "spread": 1.0
+    },
+    "conflict": true,
+    "rationale": "supported by analogical, argumentation, case_based, causal, compositional, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual, deductive; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.80, uncertainty 0.89, structural 0.68.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-33130e46493f059b",
+   "text": "elliptic curve cryptography may constrain Securing the massive, long-lived data streams through privacy protocols (read as protocols).",
+   "pattern": "chain",
+   "subjects": [
+    "elliptic curve cryptography"
+   ],
+   "predicate": "constrains",
+   "object": "Securing the massive, long-lived data streams",
+   "via": [
+    "privacy protocols"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "privacy protocol",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "elliptic curve cryptography",
+     "predicate": "constrains",
+     "object": "privacy protocols",
+     "evidence": {
+      "document_id": "2608-22645-p0001",
+      "quote": "Public blockchains expose the complete transaction graph, and the privacy protocols deployed to obscure it rely almost exclusively on elliptic-curve cryptography, whose discrete-logarithm foundations fall to Shor's algorithm.",
+      "start": 127,
+      "end": 352,
+      "chunk_sha256": "37f6e8a2a04d41d6f989715adb6819012babea6b64611edb6f9fe198bdd74664",
+      "source_class": "source_statement",
+      "evidence_id": "ev-b08dbfc892d6f1"
+     }
+    },
+    {
+     "subject": "protocols",
+     "predicate": "constrains",
+     "object": "Securing the massive, long-lived data streams",
+     "evidence": {
+      "document_id": "2511-15272-p0001",
+      "quote": "Securing the massive, long-lived data streams from these systems requires protocols that are both quantum-resistant and highly scalable.",
+      "start": 210,
+      "end": 346,
+      "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1ef303d0ec5f89"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where elliptic curve cryptography differs while other inputs are matched. The hypothesis fails if Securing the massive, long-lived data streams does not stay bounded with elliptic curve cryptography, or if fixing privacy protocols (read as protocols) removes no part of the effect.",
+   "origin_id": "7357e2f5870a",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.397,
+    "novelty": 0.619
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 1.0,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 1.0
+   },
+   "score": 0.955,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 2,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 1
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "applied",
+      "value": 0.7722,
+      "label": "best relation-parallel chain in the population",
+      "detail": {
+       "like": "secure curves for instantation may constrain Securing the massive, long-lived data streams through isogeny based cryptographic protocols (read as protocols)."
+      }
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 1.0,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "secure curves for instantation may constrain Securing the massive, long-lived data streams through isogeny based cryptographic protocols (read as protocols)."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "normalised twin-network response"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 0.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 2
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 3
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 0.5,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 2
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.8045,
+    "by_family": {
+     "logic": {
+      "mean": 0.8,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.8778,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.7211,
+      "n": 5
+     }
+    },
+    "applied": 16,
+    "support": {
+     "high": [
+      "analogical",
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic"
+     ],
+     "low": [
+      "counterfactual",
+      "deductive"
+     ],
+     "spread": 1.0
+    },
+    "conflict": true,
+    "rationale": "supported by analogical, argumentation, case_based, causal, compositional, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual, deductive; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.80, uncertainty 0.88, structural 0.72.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-51813d0e07214f69",
+   "text": "connectivity of qubits may constrain Realizing this transition through Designs for quantum error correction (read as design).",
+   "pattern": "chain",
+   "subjects": [
+    "connectivity of qubits"
+   ],
+   "predicate": "constrains",
+   "object": "Realizing this transition",
+   "via": [
+    "Designs for quantum error correction"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "design for quantum error correction",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "connectivity of qubits",
+     "predicate": "constrains",
+     "object": "Designs for quantum error correction",
+     "evidence": {
+      "document_id": "2404-15989-p0001",
+      "quote": "Designs for quantum error correction depend strongly on the connectivity of the qubits.",
+      "start": 83,
+      "end": 170,
+      "chunk_sha256": "4d0a7837ef2e59f17d513cbb8a164547e48ab55b31e203df39db1a5a8185eca8",
+      "source_class": "source_statement",
+      "evidence_id": "ev-0630f30aaaa7e2"
+     }
+    },
+    {
+     "subject": "design",
+     "predicate": "constrains",
+     "object": "Realizing this transition",
+     "evidence": {
+      "document_id": "2609-10965-p0001",
+      "quote": "Realizing this transition requires co-design across algorithms, fault-tolerant implementations, and hardware resources.",
+      "start": 272,
+      "end": 391,
+      "chunk_sha256": "ddb60f2da3659ec7182a66e54f887a5193df82e4dcbbeba1875dc9f7c46ca6dd",
+      "source_class": "source_statement",
+      "evidence_id": "ev-23cf7b43283037"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where connectivity of qubits differs while other inputs are matched. The hypothesis fails if Realizing this transition does not stay bounded with connectivity of qubits, or if fixing Designs for quantum error correction (read as design) removes no part of the effect.",
+   "origin_id": "ab81f99dc9de",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.415,
+    "novelty": 0.577
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 1.0,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 1.0
+   },
+   "score": 0.955,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 2,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 0.6,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 2
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "applied",
+      "value": 0.6768,
+      "label": "best relation-parallel chain in the population",
+      "detail": {
+       "like": "quantum computing attacks may explain changes in V2X SCMS that are attributed to higher likelihood of collisions."
+      }
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 0.8257,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "aggressive rekeying may increase meaningful outputs through quantum computations (read as computations)."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "normalised twin-network response"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 0.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 2
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 3
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 0.5,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 2
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.7835,
+    "by_family": {
+     "logic": {
+      "mean": 0.8,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.8667,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.6672,
+      "n": 5
+     }
+    },
+    "applied": 16,
+    "support": {
+     "high": [
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic"
+     ],
+     "low": [
+      "counterfactual",
+      "deductive"
+     ],
+     "spread": 1.0
+    },
+    "conflict": true,
+    "rationale": "supported by argumentation, case_based, causal, compositional, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual, deductive; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.80, uncertainty 0.87, structural 0.67.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-a051863a858a09d3",
+   "text": "prohibitive resource overhead may constrain Quantum computing through quantum error correction (read as quantum error correction for high fidelity).",
+   "pattern": "chain",
+   "subjects": [
+    "prohibitive resource overhead"
+   ],
+   "predicate": "constrains",
+   "object": "Quantum computing",
+   "via": [
+    "quantum error correction"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "quantum error correction",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "prohibitive resource overhead",
+     "predicate": "constrains",
+     "object": "quantum error correction",
+     "evidence": {
+      "document_id": "2509-00417-p0001",
+      "quote": "Quantum algorithms face significant challenges due to qubit susceptibility to environmental noise, and quantum error correction typically requires prohibitive resource overhead.",
+      "start": 65,
+      "end": 242,
+      "chunk_sha256": "59969330f0d18e8a5da5c7d5affb0c4bf6b1b50ad8ba2786816b19f85a0191d8",
+      "source_class": "source_statement",
+      "evidence_id": "ev-55403398369474"
+     }
+    },
+    {
+     "subject": "quantum error correction for high fidelity",
+     "predicate": "constrains",
+     "object": "Quantum computing",
+     "evidence": {
+      "document_id": "2511-06124-p0001",
+      "quote": "Quantum computing relies on quantum error correction for high-fidelity logical operations, but scaling to achieve near-term quantum utility is highly resource-intensive.",
+      "start": 68,
+      "end": 237,
+      "chunk_sha256": "71c2b26ee8cd252143ee1f573519e167ded23d302d1160d47f7b728abb82872a",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1b69c9e5358f50"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where prohibitive resource overhead differs while other inputs are matched. The hypothesis fails if Quantum computing does not stay bounded with prohibitive resource overhead, or if fixing quantum error correction (read as quantum error correction for high fidelity) removes no part of the effect.",
+   "origin_id": "129993336e35",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.408,
+    "novelty": 0.6
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 1.0,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 1.0
+   },
+   "score": 0.955,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": {
+    "lead_status": "needs_review",
+    "verdict": "all_links_supported",
+    "research_actions": [
+     "bridge_review",
+     "qualification_review",
+     "08ff300bae9fd00b",
+     "b3523ffd9516643c"
+    ],
+    "incomplete": false
+   },
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 2,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 1
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "applied",
+      "value": 0.7077,
+      "label": "best relation-parallel chain in the population",
+      "detail": {
+       "like": "prohibitive resource overhead may increase tradeoff through quantum error correction, Quantum computing."
+      }
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 0.8057,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "Montgomery curve may constrain Pairing based cryptographic schemes through elliptic curve (read as called pairing friendly elliptic curves)."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "normalised twin-network response"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 0.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 2
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 3
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 0.5,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 2
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.7883,
+    "by_family": {
+     "logic": {
+      "mean": 0.8,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.8778,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.6693,
+      "n": 5
+     }
+    },
+    "applied": 16,
+    "support": {
+     "high": [
+      "analogical",
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic"
+     ],
+     "low": [
+      "counterfactual",
+      "deductive"
+     ],
+     "spread": 1.0
+    },
+    "conflict": true,
+    "rationale": "supported by analogical, argumentation, case_based, causal, compositional, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual, deductive; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.80, uncertainty 0.88, structural 0.67.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-2783fbc31f7792af",
+   "text": "Montgomery curve may constrain Pairing based cryptographic schemes through elliptic curve (read as called pairing friendly elliptic curves).",
+   "pattern": "chain",
+   "subjects": [
+    "Montgomery curve"
+   ],
+   "predicate": "constrains",
+   "object": "Pairing based cryptographic schemes",
+   "via": [
+    "elliptic curve"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "elliptic curve",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "Montgomery curve",
+     "predicate": "is_a",
+     "object": "elliptic curve",
+     "evidence": {
+      "document_id": "wikipedia-montgomery-curve-p0001",
+      "quote": "In mathematics, the Montgomery curve is a form of elliptic curve introduced by Peter L. Montgomery in 1987, different from the usual Weierstrass form.",
+      "start": 0,
+      "end": 150,
+      "chunk_sha256": "3650c88277ced1b681560b8c81b9f4b3718376221366549ae365d5950b86802f",
+      "source_class": "source_statement",
+      "evidence_id": "ev-b7cb1996e549fc"
+     }
+    },
+    {
+     "subject": "called pairing friendly elliptic curves",
+     "predicate": "constrains",
+     "object": "Pairing based cryptographic schemes",
+     "evidence": {
+      "document_id": "1605-02328-p0001",
+      "quote": "Pairing-based cryptographic schemes require so-called pairing-friendly elliptic curves, which have special properties.",
+      "start": 82,
+      "end": 200,
+      "chunk_sha256": "9a4b16e3f789b466a2b6a42f43465331f64f70a958d08798f81d53a3f5574669",
+      "source_class": "source_statement",
+      "evidence_id": "ev-9868b1000323e3"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where Montgomery curve differs while other inputs are matched. The hypothesis fails if Pairing based cryptographic schemes does not stay bounded with Montgomery curve, or if fixing elliptic curve (read as called pairing friendly elliptic curves) removes no part of the effect.",
+   "origin_id": "1325ba351097",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.467,
+    "novelty": 0.683
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 1.0,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 0.5
+   },
+   "score": 0.93,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 0.6,
+    "not_applicable": 2,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 1
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "applied",
+      "value": 0.792,
+      "label": "best relation-parallel chain in the population",
+      "detail": {
+       "like": "called pairing friendly elliptic curves may explain changes in Pairing based cryptographic schemes that are attributed to Montgomery curve."
+      }
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 1.0,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "j invariant may constrain Pairing based cryptographic schemes through elliptic curve (read as called pairing friendly elliptic curves)."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 0.6,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 0.6,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "normalised twin-network response"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 0.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 0.6,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 2
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 3
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 0.6,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 0.5,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 2
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.7057,
+    "by_family": {
+     "logic": {
+      "mean": 0.72,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.7444,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.6451,
+      "n": 5
+     }
+    },
+    "applied": 16,
+    "support": {
+     "high": [
+      "analogical",
+      "argumentation",
+      "case_based",
+      "evidential",
+      "modal",
+      "nonmonotonic",
+      "probabilistic"
+     ],
+     "low": [
+      "counterfactual",
+      "deductive"
+     ],
+     "spread": 1.0
+    },
+    "conflict": true,
+    "rationale": "supported by analogical, argumentation, case_based, evidential, modal, nonmonotonic, probabilistic; but weak on counterfactual, deductive; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.72, uncertainty 0.74, structural 0.65.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-564f1820b3271787",
+   "text": "j invariant may constrain Pairing based cryptographic schemes through elliptic curve (read as called pairing friendly elliptic curves).",
+   "pattern": "chain",
+   "subjects": [
+    "j invariant"
+   ],
+   "predicate": "constrains",
+   "object": "Pairing based cryptographic schemes",
+   "via": [
+    "elliptic curve"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "elliptic curve",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "j invariant",
+     "predicate": "constrains",
+     "object": "elliptic curve",
+     "evidence": {
+      "document_id": "wikipedia-supersingular-elliptic-curve-p0020",
+      "quote": "Over an algebraically closed field, an elliptic curve is determined by its j-invariant, so the number of isomorphism classes is finite.",
+      "start": 113,
+      "end": 248,
+      "chunk_sha256": "0ce939604b995d8baf35578c4ffa2ab3d1247db11af7c481479f17ca3bbf33e7",
+      "source_class": "source_statement",
+      "evidence_id": "ev-8aae4f0022dc85"
+     }
+    },
+    {
+     "subject": "called pairing friendly elliptic curves",
+     "predicate": "constrains",
+     "object": "Pairing based cryptographic schemes",
+     "evidence": {
+      "document_id": "1605-02328-p0001",
+      "quote": "Pairing-based cryptographic schemes require so-called pairing-friendly elliptic curves, which have special properties.",
+      "start": 82,
+      "end": 200,
+      "chunk_sha256": "9a4b16e3f789b466a2b6a42f43465331f64f70a958d08798f81d53a3f5574669",
+      "source_class": "source_statement",
+      "evidence_id": "ev-9868b1000323e3"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where j invariant differs while other inputs are matched. The hypothesis fails if Pairing based cryptographic schemes does not stay bounded with j invariant, or if fixing elliptic curve (read as called pairing friendly elliptic curves) removes no part of the effect.",
+   "origin_id": "3b83b5ea4a05",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.551,
+    "novelty": 0.683
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 1.0,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 0.5
+   },
+   "score": 0.93,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-d408a8831f383b6d",
+   "text": "secure curves for instantation may constrain Securing the massive, long-lived data streams through isogeny based cryptographic protocols (read as protocols).",
+   "pattern": "chain",
+   "subjects": [
+    "secure curves for instantation"
+   ],
+   "predicate": "constrains",
+   "object": "Securing the massive, long-lived data streams",
+   "via": [
+    "isogeny based cryptographic protocols"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "isogeny based cryptographic protocol",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "secure curves for instantation",
+     "predicate": "constrains",
+     "object": "isogeny based cryptographic protocols",
+     "evidence": {
+      "document_id": "2602-02263-p0001",
+      "quote": "This problem has recently gained considerable attention as many isogeny-based cryptographic protocols require such ``secure'' curves for instantation, while existing methods achieve this only in a trusted-setup setting.",
+      "start": 221,
+      "end": 440,
+      "chunk_sha256": "21eb3c27451b8598eba95b3e125f1f1b2654e1ecfbb0e476207269e888fe255d",
+      "source_class": "source_statement",
+      "evidence_id": "ev-16ba062eae1dc3"
+     }
+    },
+    {
+     "subject": "protocols",
+     "predicate": "constrains",
+     "object": "Securing the massive, long-lived data streams",
+     "evidence": {
+      "document_id": "2511-15272-p0001",
+      "quote": "Securing the massive, long-lived data streams from these systems requires protocols that are both quantum-resistant and highly scalable.",
+      "start": 210,
+      "end": 346,
+      "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1ef303d0ec5f89"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where secure curves for instantation differs while other inputs are matched. The hypothesis fails if Securing the massive, long-lived data streams does not stay bounded with secure curves for instantation, or if fixing isogeny based cryptographic protocols (read as protocols) removes no part of the effect.",
+   "origin_id": "3e4787da740d",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.467,
+    "novelty": 0.65
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 1.0,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 0.5
+   },
+   "score": 0.93,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-52b6b79030e27739",
+   "text": "aggressive rekeying may increase meaningful outputs through quantum computations (read as computations).",
+   "pattern": "chain",
+   "subjects": [
+    "aggressive rekeying"
+   ],
+   "predicate": "increases",
+   "object": "meaningful outputs",
+   "via": [
+    "quantum computations"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "quantum computation",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "aggressive rekeying",
+     "predicate": "increases",
+     "object": "quantum computations",
+     "evidence": {
+      "document_id": "2603-01091-p0001",
+      "quote": "Encrypted Client Hello forces indiscriminate bulk collection, inflating the archive the adversary must retain, while aggressive rekeying and larger key exchange parameters multiply the quantum computations required to recover plaintext.",
+      "start": 907,
+      "end": 1143,
+      "chunk_sha256": "57101760eb96ee30601ba4f4f1f75d4f90357e7d3cbd2ec5989b8d80d23be749",
+      "source_class": "source_statement",
+      "evidence_id": "ev-3424d7647461a7"
+     }
+    },
+    {
+     "subject": "computations",
+     "predicate": "causes",
+     "object": "meaningful outputs",
+     "evidence": {
+      "document_id": "2306-05622-p0001",
+      "quote": "In the Noisy Intermediate Scale Quantum (NISQ) era, finding implementations of quantum algorithms that minimize the number of expensive and error prone multi-qubit gates is vital to ensure computations produce meaningful outputs.",
+      "start": 59,
+      "end": 288,
+      "chunk_sha256": "4b12738d52dd43177634501136496acb012610fdb6edb218425ef57ca7451149",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1c9e4c609e1a75"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where aggressive rekeying differs while other inputs are matched. The hypothesis fails if meaningful outputs does not rise with aggressive rekeying, or if fixing quantum computations (read as computations) removes no part of the effect.",
+   "origin_id": "04159f0534f2",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.415,
+    "novelty": 0.628
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 1.0,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 0.3333
+   },
+   "score": 0.9217,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-4344387c6cd5f0a5",
+   "text": "parameters may constrain valid interference patterns through exact quantum circuit (read as quantum circuit).",
+   "pattern": "chain",
+   "subjects": [
+    "parameters"
+   ],
+   "predicate": "constrains",
+   "object": "valid interference patterns",
+   "via": [
+    "exact quantum circuit"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "exact quantum circuit",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "parameters",
+     "predicate": "constrains",
+     "object": "exact quantum circuit",
+     "evidence": {
+      "document_id": "wikipedia-shor-s-algorithm-p0015",
+      "quote": "The exact quantum circuit depends on the parameters a and N, which define the problem.",
+      "start": 534,
+      "end": 620,
+      "chunk_sha256": "481f1bf9be73a418c1000d516540e096dbf4321baca7fb47e7a6f15d989b537a",
+      "source_class": "source_statement",
+      "evidence_id": "ev-7739067e3619d5"
+     }
+    },
+    {
+     "subject": "quantum circuit",
+     "predicate": "causes",
+     "object": "valid interference patterns",
+     "evidence": {
+      "document_id": "2507-10592-p0001",
+      "quote": "The quantum circuit, over 67,000 layers deep, produced valid interference patterns despite extreme circuit depth, and classical post-processing revealed k = 7 in the top 100 invertible (a, b) results.",
+      "start": 574,
+      "end": 774,
+      "chunk_sha256": "433fd55db4620176f75fcf29627a5abc380c2fdf44a1f847e31f99621081ba68",
+      "source_class": "source_statement",
+      "evidence_id": "ev-a1ce6c32870a1c"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where parameters differs while other inputs are matched. The hypothesis fails if valid interference patterns does not stay bounded with parameters, or if fixing exact quantum circuit (read as quantum circuit) removes no part of the effect.",
+   "origin_id": "c73737c3e7f4",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.364,
+    "novelty": 0.6
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 1.0,
+    "specificity": 0.6667,
+    "falsifiability": 0.7,
+    "diversity": 1.0
+   },
+   "score": 0.905,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-5e9694c3b860d80c",
+   "text": "secrecy of per nonce may constrain interest through Security of Elliptic Curve Digital Signature (read as security).",
+   "pattern": "chain",
+   "subjects": [
+    "secrecy of per nonce"
+   ],
+   "predicate": "constrains",
+   "object": "interest",
+   "via": [
+    "Security of Elliptic Curve Digital Signature"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "security of elliptic curve digital signature",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "secrecy of per nonce",
+     "predicate": "constrains",
+     "object": "Security of Elliptic Curve Digital Signature",
+     "evidence": {
+      "document_id": "2602-01491-p0001",
+      "quote": "Security of Elliptic Curve Digital Signature Algorithm (ECDSA) depends on the secrecy of the per-signature nonce.",
+      "start": 92,
+      "end": 205,
+      "chunk_sha256": "ec21de0bbc440c6f32bc964513d1227c5a7ffe109a0246eecd5cf1ceb39b0062",
+      "source_class": "source_statement",
+      "evidence_id": "ev-d3a9487e6b6875"
+     }
+    },
+    {
+     "subject": "security",
+     "predicate": "causes",
+     "object": "interest",
+     "evidence": {
+      "document_id": "1110-1046-p0001",
+      "quote": "This interest is mainly caused by the same level of security with relatively small keys provided by ECC comparing to large key size in Rivest Shamir Adleman (RSA).",
+      "start": 383,
+      "end": 546,
+      "chunk_sha256": "ab091e9a9cb8804ba2bf27c8b350bee9f408ac5b0577874bdb10ae2a729a2412",
+      "source_class": "source_statement",
+      "evidence_id": "ev-83286eccf6e82d"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where secrecy of per nonce differs while other inputs are matched. The hypothesis fails if interest does not stay bounded with secrecy of per nonce, or if fixing Security of Elliptic Curve Digital Signature (read as security) removes no part of the effect.",
+   "origin_id": "bcfead518034",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.392,
+    "novelty": 0.532
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 1.0,
+    "specificity": 0.6667,
+    "falsifiability": 0.7,
+    "diversity": 1.0
+   },
+   "score": 0.905,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-36e5747f8f0185bd",
+   "text": "quantum arithmetic may affect public key cryptographic foundations through Quantum computers (read as Large scale quantum computers).",
+   "pattern": "chain",
+   "subjects": [
+    "quantum arithmetic"
+   ],
+   "predicate": "affects",
+   "object": "public key cryptographic foundations",
+   "via": [
+    "Quantum computers"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "quantum computer",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "quantum arithmetic",
+     "predicate": "constrains",
+     "object": "Quantum computers",
+     "evidence": {
+      "document_id": "arxiv-https-arxiv-org-abs-quant-ph-9511018-p0001",
+      "quote": "Quantum computers require quantum arithmetic.",
+      "start": 55,
+      "end": 100,
+      "chunk_sha256": "57aaf1ecc92887f4f4c22bbea82046e6aaa1f4d33443dda3ce15340cfbfa46fc",
+      "source_class": "source_statement",
+      "evidence_id": "ev-e77c77a5f2d9b5"
+     }
+    },
+    {
+     "subject": "Large scale quantum computers",
+     "predicate": "undermines",
+     "object": "public key cryptographic foundations",
+     "evidence": {
+      "document_id": "2605-04129-p0001",
+      "quote": "Large-scale quantum computers threaten the public-key cryptographic foundations underpinning today's network security infrastructures.",
+      "start": 82,
+      "end": 216,
+      "chunk_sha256": "25694424c2e3d39ba9959d9f95ab2d7eca4387825b56c3e42b8396831bd2cd22",
+      "source_class": "source_statement",
+      "evidence_id": "ev-eba30b845f3846"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where quantum arithmetic differs while other inputs are matched. The hypothesis fails if public key cryptographic foundations does not change with quantum arithmetic, or if fixing Quantum computers (read as Large scale quantum computers) removes no part of the effect.",
+   "origin_id": "4e158ee1e0ea",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.285,
+    "novelty": 0.668
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 1.0
+   },
+   "score": 0.875,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-217046efaf0f5174",
+   "text": "secure curves for instantation may affect total delay of authentication phase through isogeny based cryptographic protocols (read as protocol).",
+   "pattern": "chain",
+   "subjects": [
+    "secure curves for instantation"
+   ],
+   "predicate": "affects",
+   "object": "total delay of authentication phase",
+   "via": [
+    "isogeny based cryptographic protocols"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "isogeny based cryptographic protocol",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "secure curves for instantation",
+     "predicate": "constrains",
+     "object": "isogeny based cryptographic protocols",
+     "evidence": {
+      "document_id": "2602-02263-p0001",
+      "quote": "This problem has recently gained considerable attention as many isogeny-based cryptographic protocols require such ``secure'' curves for instantation, while existing methods achieve this only in a trusted-setup setting.",
+      "start": 221,
+      "end": 440,
+      "chunk_sha256": "21eb3c27451b8598eba95b3e125f1f1b2654e1ecfbb0e476207269e888fe255d",
+      "source_class": "source_statement",
+      "evidence_id": "ev-16ba062eae1dc3"
+     }
+    },
+    {
+     "subject": "protocol",
+     "predicate": "decreases",
+     "object": "total delay of authentication phase",
+     "evidence": {
+      "document_id": "2208-00901-p0001",
+      "quote": "The protocol not only meets the pre-defined security requirements, but also reduces the total delay of the authentication phase based on the pre-negotiation and fewer authentication transmission.",
+      "start": 959,
+      "end": 1154,
+      "chunk_sha256": "e8c3cc993e6df336a21c7a1bdf510dba8c757796774f58846de0ddfc2d457a5e",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1087fd63956519"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where secure curves for instantation differs while other inputs are matched. The hypothesis fails if total delay of authentication phase does not change with secure curves for instantation, or if fixing isogeny based cryptographic protocols (read as protocol) removes no part of the effect.",
+   "origin_id": "fa8aab754286",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.351,
+    "novelty": 0.636
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 0.5
+   },
+   "score": 0.85,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-275e9710b37d63f0",
+   "text": "Las Vegas algorithm may affect total delay of authentication phase through elliptic curve discrete logarithm problem, protocols.",
+   "pattern": "chain",
+   "subjects": [
+    "Las Vegas algorithm"
+   ],
+   "predicate": "affects",
+   "object": "total delay of authentication phase",
+   "via": [
+    "elliptic curve discrete logarithm problem",
+    "protocols"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "protocols",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-a25ec092996c152f"
+   ],
+   "inherited": [
+    "Las Vegas algorithm may affect protocols through elliptic curve discrete logarithm problem."
+   ],
+   "added": "Downstream consequence on total delay of authentication phase through protocols",
+   "premises": [
+    {
+     "subject": "Las Vegas algorithm",
+     "predicate": "decreases",
+     "object": "elliptic curve discrete logarithm problem",
+     "evidence": {
+      "document_id": "2607-09814-p0001",
+      "quote": "The Las Vegas algorithm reduces the elliptic curve discrete logarithm problem to finding a zero minor in a matrix.",
+      "start": 229,
+      "end": 343,
+      "chunk_sha256": "a41c220aeba2a5bd2d1c301043f91e167b8b051d8a471f800794dfdfe5da30d9",
+      "source_class": "source_statement",
+      "evidence_id": "ev-fbce2ee5df7bbb"
+     }
+    },
+    {
+     "subject": "elliptic curve discrete logarithm problem",
+     "predicate": "constrains",
+     "object": "protocols",
+     "evidence": {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "source_class": "source_statement",
+      "evidence_id": "ev-80871026d782bf"
+     }
+    },
+    {
+     "subject": "protocol",
+     "predicate": "decreases",
+     "object": "total delay of authentication phase",
+     "evidence": {
+      "document_id": "2208-00901-p0001",
+      "quote": "The protocol not only meets the pre-defined security requirements, but also reduces the total delay of the authentication phase based on the pre-negotiation and fewer authentication transmission.",
+      "start": 959,
+      "end": 1154,
+      "chunk_sha256": "e8c3cc993e6df336a21c7a1bdf510dba8c757796774f58846de0ddfc2d457a5e",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1087fd63956519"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "Assumes the effect on protocols is large enough to move total delay of authentication phase."
+   ],
+   "predictions": [
+    "Settings with higher Las Vegas algorithm show a shifted total delay of authentication phase."
+   ],
+   "falsification_test": "Hold protocols fixed; the extension fails if total delay of authentication phase still responds, or if total delay of authentication phase does not respond when protocols changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.75,
+    "falsifiability": 1.0,
+    "diversity": 0.3333
+   },
+   "score": 0.8492,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-36aa00bff25c5879",
+   "text": "elliptic curve discrete logarithm problem and secure curves for instantation may affect Securing the massive, long-lived data streams through protocols.",
+   "pattern": "convergent",
+   "subjects": [
+    "elliptic curve discrete logarithm problem",
+    "secure curves for instantation"
+   ],
+   "predicate": "affects",
+   "object": "Securing the massive, long-lived data streams",
+   "via": [
+    "protocols"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "protocols",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-ddf59e328acc0407"
+   ],
+   "inherited": [
+    "elliptic curve discrete logarithm problem and secure curves for instantation may jointly constrain protocols, so relieving one may shift the bottleneck to the other."
+   ],
+   "added": "Downstream consequence on Securing the massive, long-lived data streams through protocols",
+   "premises": [
+    {
+     "subject": "elliptic curve discrete logarithm problem",
+     "predicate": "constrains",
+     "object": "protocols",
+     "evidence": {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "source_class": "source_statement",
+      "evidence_id": "ev-80871026d782bf"
+     }
+    },
+    {
+     "subject": "secure curves for instantation",
+     "predicate": "constrains",
+     "object": "isogeny based cryptographic protocols",
+     "evidence": {
+      "document_id": "2602-02263-p0001",
+      "quote": "This problem has recently gained considerable attention as many isogeny-based cryptographic protocols require such ``secure'' curves for instantation, while existing methods achieve this only in a trusted-setup setting.",
+      "start": 221,
+      "end": 440,
+      "chunk_sha256": "21eb3c27451b8598eba95b3e125f1f1b2654e1ecfbb0e476207269e888fe255d",
+      "source_class": "source_statement",
+      "evidence_id": "ev-16ba062eae1dc3"
+     }
+    },
+    {
+     "subject": "protocols",
+     "predicate": "constrains",
+     "object": "Securing the massive, long-lived data streams",
+     "evidence": {
+      "document_id": "2511-15272-p0001",
+      "quote": "Securing the massive, long-lived data streams from these systems requires protocols that are both quantum-resistant and highly scalable.",
+      "start": 210,
+      "end": 346,
+      "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1ef303d0ec5f89"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "Assumes the effect on protocols is large enough to move Securing the massive, long-lived data streams."
+   ],
+   "predictions": [
+    "Settings with higher elliptic curve discrete logarithm problem and secure curves for instantation show a shifted Securing the massive, long-lived data streams."
+   ],
+   "falsification_test": "Hold protocols fixed; the extension fails if Securing the massive, long-lived data streams still responds, or if Securing the massive, long-lived data streams does not respond when protocols changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.75,
+    "falsifiability": 1.0,
+    "diversity": 0.3333
+   },
+   "score": 0.8492,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-a8b312f7ee7fd12d",
+   "text": "elliptic curve discrete logarithm problem and structure of abelian groups may affect Securing the massive, long-lived data streams through protocols.",
+   "pattern": "convergent",
+   "subjects": [
+    "elliptic curve discrete logarithm problem",
+    "structure of abelian groups"
+   ],
+   "predicate": "affects",
+   "object": "Securing the massive, long-lived data streams",
+   "via": [
+    "protocols"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "protocols",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-eb02d699a6e70e81"
+   ],
+   "inherited": [
+    "elliptic curve discrete logarithm problem and structure of abelian groups may jointly constrain protocols, so relieving one may shift the bottleneck to the other."
+   ],
+   "added": "Downstream consequence on Securing the massive, long-lived data streams through protocols",
+   "premises": [
+    {
+     "subject": "elliptic curve discrete logarithm problem",
+     "predicate": "constrains",
+     "object": "protocols",
+     "evidence": {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "source_class": "source_statement",
+      "evidence_id": "ev-80871026d782bf"
+     }
+    },
+    {
+     "subject": "structure of abelian groups",
+     "predicate": "constrains",
+     "object": "public key exchange protocols",
+     "evidence": {
+      "document_id": "1103-4093-p0001",
+      "quote": "Most common public key cryptosystems and public key exchange protocols presently in use, such as the RSA algorithm, Diffie-Hellman, and elliptic curve methods are number theory based and hence depend on the structure of abelian groups.",
+      "start": 76,
+      "end": 311,
+      "chunk_sha256": "15533713ae4200f6e9ef7fb38b264e2a9295a35b296ae2237103d3861dba723e",
+      "source_class": "source_statement",
+      "evidence_id": "ev-ba7cab156bf0d6"
+     }
+    },
+    {
+     "subject": "protocols",
+     "predicate": "constrains",
+     "object": "Securing the massive, long-lived data streams",
+     "evidence": {
+      "document_id": "2511-15272-p0001",
+      "quote": "Securing the massive, long-lived data streams from these systems requires protocols that are both quantum-resistant and highly scalable.",
+      "start": 210,
+      "end": 346,
+      "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1ef303d0ec5f89"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "Assumes the effect on protocols is large enough to move Securing the massive, long-lived data streams."
+   ],
+   "predictions": [
+    "Settings with higher elliptic curve discrete logarithm problem and structure of abelian groups show a shifted Securing the massive, long-lived data streams."
+   ],
+   "falsification_test": "Hold protocols fixed; the extension fails if Securing the massive, long-lived data streams still responds, or if Securing the massive, long-lived data streams does not respond when protocols changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.75,
+    "falsifiability": 1.0,
+    "diversity": 0.3333
+   },
+   "score": 0.8492,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-a25ec092996c152f",
+   "text": "Las Vegas algorithm may affect protocols through elliptic curve discrete logarithm problem.",
+   "pattern": "chain",
+   "subjects": [
+    "Las Vegas algorithm"
+   ],
+   "predicate": "affects",
+   "object": "protocols",
+   "via": [
+    "elliptic curve discrete logarithm problem"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "elliptic curve discrete logarithm problem",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "Las Vegas algorithm",
+     "predicate": "decreases",
+     "object": "elliptic curve discrete logarithm problem",
+     "evidence": {
+      "document_id": "2607-09814-p0001",
+      "quote": "The Las Vegas algorithm reduces the elliptic curve discrete logarithm problem to finding a zero minor in a matrix.",
+      "start": 229,
+      "end": 343,
+      "chunk_sha256": "a41c220aeba2a5bd2d1c301043f91e167b8b051d8a471f800794dfdfe5da30d9",
+      "source_class": "source_statement",
+      "evidence_id": "ev-fbce2ee5df7bbb"
+     }
+    },
+    {
+     "subject": "elliptic curve discrete logarithm problem",
+     "predicate": "constrains",
+     "object": "protocols",
+     "evidence": {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "source_class": "source_statement",
+      "evidence_id": "ev-80871026d782bf"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where Las Vegas algorithm differs while other inputs are matched. The hypothesis fails if protocols does not change with Las Vegas algorithm, or if fixing elliptic curve discrete logarithm problem removes no part of the effect.",
+   "origin_id": "1574e7a49697",
+   "origin_scores": {
+    "source_support": 0.55,
+    "deductive_relevance": 0.599,
+    "novelty": 0.486
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.6667,
+    "falsifiability": 0.7,
+    "diversity": 1.0
+   },
+   "score": 0.825,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-412711f259f805b4",
+   "text": "computational complexity of trapdoor discrete logarithm and rank metric decoding problems may jointly constrain security of trilinear maps, so relieving one may shift the bottleneck to the other.",
+   "pattern": "convergent",
+   "subjects": [
+    "computational complexity of trapdoor discrete logarithm",
+    "rank metric decoding problems"
+   ],
+   "predicate": "co_constrain",
+   "object": "security of trilinear maps",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "security of trilinear map",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "computational complexity of trapdoor discrete logarithm",
+     "predicate": "constrains",
+     "object": "security of trilinear maps",
+     "evidence": {
+      "document_id": "2002-07923-p0001",
+      "quote": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+      "start": 1304,
+      "end": 1604,
+      "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3",
+      "source_class": "source_statement",
+      "evidence_id": "ev-7dd64bb1d9ac13"
+     }
+    },
+    {
+     "subject": "rank metric decoding problems",
+     "predicate": "constrains",
+     "object": "security",
+     "evidence": {
+      "document_id": "1911-13119-p0001",
+      "quote": "The security only relies on rank metric decoding problems, and does not require to hide the structure of a code.",
+      "start": 382,
+      "end": 494,
+      "chunk_sha256": "2d63a577d63e3d135be4c657f0220f00e63c5843a4572f80555908a0dc4e4c5d",
+      "source_class": "source_statement",
+      "evidence_id": "ev-db9a83fb9c20c2"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Relieve computational complexity of trapdoor discrete logarithm alone while measuring security of trilinear maps. The hypothesis fails if security of trilinear maps keeps improving without rank metric decoding problems becoming the binding limit, or if relieving rank metric decoding problems alone has no effect.",
+   "origin_id": "ef1b0c3f7719",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.594,
+    "novelty": 0.6
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "1908-06891-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 1.0
+   },
+   "score": 0.815,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-0b8dd95f2437506b",
+   "text": "aggressive rekeying and performance of proposed scheme may offset worst case approximation guarantees through quantum computations.",
+   "pattern": "convergent",
+   "subjects": [
+    "aggressive rekeying",
+    "performance of proposed scheme"
+   ],
+   "predicate": "offset",
+   "object": "worst case approximation guarantees",
+   "via": [
+    "quantum computations"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "quantum computations",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-a86f0e99c7bd1c43"
+   ],
+   "inherited": [
+    "The increase in quantum computations from aggressive rekeying may be offset by performance of proposed scheme."
+   ],
+   "added": "Downstream consequence on worst case approximation guarantees through quantum computations",
+   "premises": [
+    {
+     "subject": "aggressive rekeying",
+     "predicate": "increases",
+     "object": "quantum computations",
+     "evidence": {
+      "document_id": "2603-01091-p0001",
+      "quote": "Encrypted Client Hello forces indiscriminate bulk collection, inflating the archive the adversary must retain, while aggressive rekeying and larger key exchange parameters multiply the quantum computations required to recover plaintext.",
+      "start": 907,
+      "end": 1143,
+      "chunk_sha256": "57101760eb96ee30601ba4f4f1f75d4f90357e7d3cbd2ec5989b8d80d23be749",
+      "source_class": "source_statement",
+      "evidence_id": "ev-3424d7647461a7"
+     }
+    },
+    {
+     "subject": "performance of proposed scheme",
+     "predicate": "decreases",
+     "object": "computation",
+     "evidence": {
+      "document_id": "2106-15890-p0001",
+      "quote": "The performance of our proposed scheme provides a high degree of detection accuracy with minimal detection time and significantly reduces the computation, communication and storage overhead.",
+      "start": 1818,
+      "end": 2008,
+      "chunk_sha256": "91772f24a7fe6f7f4aecfe85f83baeda0bf0877fa16add2cad7c92cbd977f88b",
+      "source_class": "source_statement",
+      "evidence_id": "ev-6b31d49bb34bcb"
+     }
+    },
+    {
+     "subject": "quantum computation",
+     "predicate": "increases",
+     "object": "worst case approximation guarantees",
+     "evidence": {
+      "document_id": "2610-09584-p0001",
+      "quote": "Our results show, under explicit complexity assumptions, that quantum computation can improve worst-case approximation guarantees.",
+      "start": 1749,
+      "end": 1879,
+      "chunk_sha256": "a33373a23ccc80912bd2bf484fe6f7cae013cf5fcedd243f40caac23719d3f23",
+      "source_class": "source_statement",
+      "evidence_id": "ev-ce5dae7df30038"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "Assumes the effect on quantum computations is large enough to move worst case approximation guarantees."
+   ],
+   "predictions": [
+    "Settings with higher aggressive rekeying and performance of proposed scheme show a shifted worst case approximation guarantees."
+   ],
+   "falsification_test": "Hold quantum computations fixed; the extension fails if worst case approximation guarantees still responds, or if worst case approximation guarantees does not respond when quantum computations changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.3,
+    "coherence": 1.0,
+    "novelty": 1.0,
+    "specificity": 1.0,
+    "falsifiability": 1.0,
+    "diversity": 0.3333
+   },
+   "score": 0.7917,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": {
+    "lead_status": "coverage_gap",
+    "verdict": "unsupported",
+    "research_actions": [
+     "add_sources",
+     "0ded165d172ed598",
+     "16aada3510ea9a0a",
+     "28ea69f7ba5696d8"
+    ],
+    "incomplete": false
+   },
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-5270b17a4b52fcbb",
+   "text": "larger key exchange parameters and performance of proposed scheme may offset worst case approximation guarantees through quantum computations.",
+   "pattern": "convergent",
+   "subjects": [
+    "larger key exchange parameters",
+    "performance of proposed scheme"
+   ],
+   "predicate": "offset",
+   "object": "worst case approximation guarantees",
+   "via": [
+    "quantum computations"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "quantum computations",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-5d1f7bdc6611fe0a"
+   ],
+   "inherited": [
+    "The increase in quantum computations from larger key exchange parameters may be offset by performance of proposed scheme."
+   ],
+   "added": "Downstream consequence on worst case approximation guarantees through quantum computations",
+   "premises": [
+    {
+     "subject": "larger key exchange parameters",
+     "predicate": "increases",
+     "object": "quantum computations",
+     "evidence": {
+      "document_id": "2603-01091-p0001",
+      "quote": "Encrypted Client Hello forces indiscriminate bulk collection, inflating the archive the adversary must retain, while aggressive rekeying and larger key exchange parameters multiply the quantum computations required to recover plaintext.",
+      "start": 907,
+      "end": 1143,
+      "chunk_sha256": "57101760eb96ee30601ba4f4f1f75d4f90357e7d3cbd2ec5989b8d80d23be749",
+      "source_class": "source_statement",
+      "evidence_id": "ev-3424d7647461a7"
+     }
+    },
+    {
+     "subject": "performance of proposed scheme",
+     "predicate": "decreases",
+     "object": "computation",
+     "evidence": {
+      "document_id": "2106-15890-p0001",
+      "quote": "The performance of our proposed scheme provides a high degree of detection accuracy with minimal detection time and significantly reduces the computation, communication and storage overhead.",
+      "start": 1818,
+      "end": 2008,
+      "chunk_sha256": "91772f24a7fe6f7f4aecfe85f83baeda0bf0877fa16add2cad7c92cbd977f88b",
+      "source_class": "source_statement",
+      "evidence_id": "ev-6b31d49bb34bcb"
+     }
+    },
+    {
+     "subject": "quantum computation",
+     "predicate": "increases",
+     "object": "worst case approximation guarantees",
+     "evidence": {
+      "document_id": "2610-09584-p0001",
+      "quote": "Our results show, under explicit complexity assumptions, that quantum computation can improve worst-case approximation guarantees.",
+      "start": 1749,
+      "end": 1879,
+      "chunk_sha256": "a33373a23ccc80912bd2bf484fe6f7cae013cf5fcedd243f40caac23719d3f23",
+      "source_class": "source_statement",
+      "evidence_id": "ev-ce5dae7df30038"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "Assumes the effect on quantum computations is large enough to move worst case approximation guarantees."
+   ],
+   "predictions": [
+    "Settings with higher larger key exchange parameters and performance of proposed scheme show a shifted worst case approximation guarantees."
+   ],
+   "falsification_test": "Hold quantum computations fixed; the extension fails if worst case approximation guarantees still responds, or if worst case approximation guarantees does not respond when quantum computations changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.3,
+    "coherence": 1.0,
+    "novelty": 1.0,
+    "specificity": 1.0,
+    "falsifiability": 1.0,
+    "diversity": 0.3333
+   },
+   "score": 0.7917,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": {
+    "lead_status": "coverage_gap",
+    "verdict": "unsupported",
+    "research_actions": [
+     "add_sources",
+     "c101d3dc8852f8c7",
+     "b3bfd9f79dcfed2f",
+     "28ea69f7ba5696d8"
+    ],
+    "incomplete": false
+   },
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-b6c8682a0d5f6a9b",
+   "text": "higher likelihood of collisions may affect difficulty of DLP through attack (read as Pohlig Hellman attack).",
+   "pattern": "chain",
+   "subjects": [
+    "higher likelihood of collisions"
+   ],
+   "predicate": "affects",
+   "object": "difficulty of DLP",
+   "via": [
+    "attack"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "attack",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "higher likelihood of collisions",
+     "predicate": "constrains",
+     "object": "attack",
+     "evidence": {
+      "document_id": "wikipedia-birthday-attack-p0001",
+      "quote": "The attack depends on the higher likelihood of collisions found between random attack attempts and a fixed degree of permutations (pigeonholes).",
+      "start": 209,
+      "end": 353,
+      "chunk_sha256": "b287d315f21ab2cd8fc862b396a2d78e228f5c6e41ba31daad04d253b8ea8301",
+      "source_class": "source_statement",
+      "evidence_id": "ev-63d2f707859b76"
+     }
+    },
+    {
+     "subject": "Pohlig Hellman attack",
+     "predicate": "decreases",
+     "object": "difficulty of DLP",
+     "evidence": {
+      "document_id": "wikipedia-hyperelliptic-curve-cryptography-p0004",
+      "quote": "The Pohlig-Hellman attack reduces the difficulty of the DLP by looking at the order of the group we are working with.",
+      "start": 212,
+      "end": 329,
+      "chunk_sha256": "a55d390080f23360484022d313d3e123d5f2d7b1ac6b5871c28dbdfcabb55cdc",
+      "source_class": "source_statement",
+      "evidence_id": "ev-cc25fd175718ea"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where higher likelihood of collisions differs while other inputs are matched. The hypothesis fails if difficulty of DLP does not change with higher likelihood of collisions, or if fixing attack (read as Pohlig Hellman attack) removes no part of the effect.",
+   "origin_id": "08ec5c1bce5c",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.347,
+    "novelty": 0.668
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.6667,
+    "falsifiability": 0.7,
+    "diversity": 0.3333
+   },
+   "score": 0.7917,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-d677f1cae434fb30",
+   "text": "higher likelihood of collisions may affect V2X SCMS through attack (read as quantum computing attacks).",
+   "pattern": "chain",
+   "subjects": [
+    "higher likelihood of collisions"
+   ],
+   "predicate": "affects",
+   "object": "V2X SCMS",
+   "via": [
+    "attack"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "attack",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "higher likelihood of collisions",
+     "predicate": "constrains",
+     "object": "attack",
+     "evidence": {
+      "document_id": "wikipedia-birthday-attack-p0001",
+      "quote": "The attack depends on the higher likelihood of collisions found between random attack attempts and a fixed degree of permutations (pigeonholes).",
+      "start": 209,
+      "end": 353,
+      "chunk_sha256": "b287d315f21ab2cd8fc862b396a2d78e228f5c6e41ba31daad04d253b8ea8301",
+      "source_class": "source_statement",
+      "evidence_id": "ev-63d2f707859b76"
+     }
+    },
+    {
+     "subject": "quantum computing attacks",
+     "predicate": "undermines",
+     "object": "V2X SCMS",
+     "evidence": {
+      "document_id": "2501-07028-p0001",
+      "quote": "Therefore, the V2X SCMS is threatened by quantum computing attacks.",
+      "start": 446,
+      "end": 513,
+      "chunk_sha256": "fd66526661a37bfeae5b016a9f2f02df947f066be2e868c0eef2d34c50cb4cd6",
+      "source_class": "source_statement",
+      "evidence_id": "ev-54fe86a4ed6da8"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where higher likelihood of collisions differs while other inputs are matched. The hypothesis fails if V2X SCMS does not change with higher likelihood of collisions, or if fixing attack (read as quantum computing attacks) removes no part of the effect.",
+   "origin_id": "2a7b441d0ad6",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.386,
+    "novelty": 0.623
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.6667,
+    "falsifiability": 0.7,
+    "diversity": 0.3333
+   },
+   "score": 0.7917,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-e7d7937bc021cb00",
+   "text": "higher likelihood of collisions may affect effectiveness of traditional defence techniques through attack (read as intrusion attacks).",
+   "pattern": "chain",
+   "subjects": [
+    "higher likelihood of collisions"
+   ],
+   "predicate": "affects",
+   "object": "effectiveness of traditional defence techniques",
+   "via": [
+    "attack"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "attack",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "higher likelihood of collisions",
+     "predicate": "constrains",
+     "object": "attack",
+     "evidence": {
+      "document_id": "wikipedia-birthday-attack-p0001",
+      "quote": "The attack depends on the higher likelihood of collisions found between random attack attempts and a fixed degree of permutations (pigeonholes).",
+      "start": 209,
+      "end": 353,
+      "chunk_sha256": "b287d315f21ab2cd8fc862b396a2d78e228f5c6e41ba31daad04d253b8ea8301",
+      "source_class": "source_statement",
+      "evidence_id": "ev-63d2f707859b76"
+     }
+    },
+    {
+     "subject": "intrusion attacks",
+     "predicate": "decreases",
+     "object": "effectiveness of traditional defence techniques",
+     "evidence": {
+      "document_id": "2212-00966-p0001",
+      "quote": "The large volume and high complexity of such intrusion attacks have impeded the effectiveness of most traditional defence techniques.",
+      "start": 276,
+      "end": 409,
+      "chunk_sha256": "42426c866b3abd8b9980911353a5f2f37b2a4096b602d51130bc8f0f774017e0",
+      "source_class": "source_statement",
+      "evidence_id": "ev-f2537876c59b67"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where higher likelihood of collisions differs while other inputs are matched. The hypothesis fails if effectiveness of traditional defence techniques does not change with higher likelihood of collisions, or if fixing attack (read as intrusion attacks) removes no part of the effect.",
+   "origin_id": "5d96f85e07c2",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.351,
+    "novelty": 0.6
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.6667,
+    "falsifiability": 0.7,
+    "diversity": 0.3333
+   },
+   "score": 0.7917,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-8d550fa59612d059",
+   "text": "apparent inability and rank metric decoding problems may jointly constrain security of elliptic curve cryptography, so relieving one may shift the bottleneck to the other.",
+   "pattern": "convergent",
+   "subjects": [
+    "apparent inability",
+    "rank metric decoding problems"
+   ],
+   "predicate": "co_constrain",
+   "object": "security of elliptic curve cryptography",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "security of elliptic curve cryptography",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "apparent inability",
+     "predicate": "constrains",
+     "object": "security of elliptic curve cryptography",
+     "evidence": {
+      "document_id": "wikipedia-elliptic-curve-cryptography-p0014",
+      "quote": "The security of elliptic curve cryptography depends on the ability to compute point multiplication efficiently and the apparent inability to reverse it for properly chosen curves and key sizes.",
+      "start": 642,
+      "end": 835,
+      "chunk_sha256": "9061ee37b3d016c841a749d485103d358aae0faa869d01d6793e9f43920d5bdb",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1c363dc282aefb"
+     }
+    },
+    {
+     "subject": "rank metric decoding problems",
+     "predicate": "constrains",
+     "object": "security",
+     "evidence": {
+      "document_id": "1911-13119-p0001",
+      "quote": "The security only relies on rank metric decoding problems, and does not require to hide the structure of a code.",
+      "start": 382,
+      "end": 494,
+      "chunk_sha256": "2d63a577d63e3d135be4c657f0220f00e63c5843a4572f80555908a0dc4e4c5d",
+      "source_class": "source_statement",
+      "evidence_id": "ev-db9a83fb9c20c2"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Relieve apparent inability alone while measuring security of elliptic curve cryptography. The hypothesis fails if security of elliptic curve cryptography keeps improving without rank metric decoding problems becoming the binding limit, or if relieving rank metric decoding problems alone has no effect.",
+   "origin_id": "11c8a30804b6",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.474,
+    "novelty": 0.663
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "wikipedia-elliptic-curve-cryptography-p0014",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 0.5
+   },
+   "score": 0.79,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-ef2e97c6660414ea",
+   "text": "apparent inability and secrecy of per nonce may jointly constrain security of elliptic curve cryptography, so relieving one may shift the bottleneck to the other.",
+   "pattern": "convergent",
+   "subjects": [
+    "apparent inability",
+    "secrecy of per nonce"
+   ],
+   "predicate": "co_constrain",
+   "object": "security of elliptic curve cryptography",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "security of elliptic curve cryptography",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "apparent inability",
+     "predicate": "constrains",
+     "object": "security of elliptic curve cryptography",
+     "evidence": {
+      "document_id": "wikipedia-elliptic-curve-cryptography-p0014",
+      "quote": "The security of elliptic curve cryptography depends on the ability to compute point multiplication efficiently and the apparent inability to reverse it for properly chosen curves and key sizes.",
+      "start": 642,
+      "end": 835,
+      "chunk_sha256": "9061ee37b3d016c841a749d485103d358aae0faa869d01d6793e9f43920d5bdb",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1c363dc282aefb"
+     }
+    },
+    {
+     "subject": "secrecy of per nonce",
+     "predicate": "constrains",
+     "object": "Security of Elliptic Curve Digital Signature",
+     "evidence": {
+      "document_id": "2602-01491-p0001",
+      "quote": "Security of Elliptic Curve Digital Signature Algorithm (ECDSA) depends on the secrecy of the per-signature nonce.",
+      "start": 92,
+      "end": 205,
+      "chunk_sha256": "ec21de0bbc440c6f32bc964513d1227c5a7ffe109a0246eecd5cf1ceb39b0062",
+      "source_class": "source_statement",
+      "evidence_id": "ev-d3a9487e6b6875"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Relieve apparent inability alone while measuring security of elliptic curve cryptography. The hypothesis fails if security of elliptic curve cryptography keeps improving without secrecy of per nonce becoming the binding limit, or if relieving secrecy of per nonce alone has no effect.",
+   "origin_id": "71c44452819c",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.474,
+    "novelty": 0.636
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "wikipedia-elliptic-curve-cryptography-p0014",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 0.5
+   },
+   "score": 0.79,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-19ea89d5ae350552",
+   "text": "Pohlig Hellman attack may explain changes in difficulty of DLP that are attributed to higher likelihood of collisions.",
+   "pattern": "direct",
+   "subjects": [
+    "Pohlig Hellman attack"
+   ],
+   "predicate": "affects",
+   "object": "difficulty of DLP",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "Pohlig Hellman attack",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "competing_explanation",
+   "generation": 1,
+   "parent_ids": [
+    "cand-b6c8682a0d5f6a9b"
+   ],
+   "inherited": [
+    "higher likelihood of collisions may affect difficulty of DLP through attack (read as Pohlig Hellman attack)."
+   ],
+   "added": "Competing driver Pohlig Hellman attack of difficulty of DLP",
+   "premises": [
+    {
+     "subject": "Pohlig Hellman attack",
+     "predicate": "decreases",
+     "object": "difficulty of DLP",
+     "evidence": {
+      "document_id": "wikipedia-hyperelliptic-curve-cryptography-p0004",
+      "quote": "The Pohlig-Hellman attack reduces the difficulty of the DLP by looking at the order of the group we are working with.",
+      "start": 212,
+      "end": 329,
+      "chunk_sha256": "a55d390080f23360484022d313d3e123d5f2d7b1ac6b5871c28dbdfcabb55cdc",
+      "source_class": "source_statement",
+      "evidence_id": "ev-cc25fd175718ea"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes Pohlig Hellman attack varies across the settings where the parent effect was seen."
+   ],
+   "predictions": [
+    "With Pohlig Hellman attack held fixed, the parent effect on difficulty of DLP shrinks."
+   ],
+   "falsification_test": "Hold Pohlig Hellman attack fixed; the competing explanation fails if the parent effect is unchanged.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "wikipedia-hyperelliptic-curve-cryptography-p0004",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 1.0,
+    "diversity": 1.0
+   },
+   "score": 0.78,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-1cee9480b5e09e5a",
+   "text": "quantum circuit may explain changes in valid interference patterns that are attributed to parameters.",
+   "pattern": "direct",
+   "subjects": [
+    "quantum circuit"
+   ],
+   "predicate": "affects",
+   "object": "valid interference patterns",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "quantum circuit",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "competing_explanation",
+   "generation": 1,
+   "parent_ids": [
+    "cand-4344387c6cd5f0a5"
+   ],
+   "inherited": [
+    "parameters may constrain valid interference patterns through exact quantum circuit (read as quantum circuit)."
+   ],
+   "added": "Competing driver quantum circuit of valid interference patterns",
+   "premises": [
+    {
+     "subject": "quantum circuit",
+     "predicate": "causes",
+     "object": "valid interference patterns",
+     "evidence": {
+      "document_id": "2507-10592-p0001",
+      "quote": "The quantum circuit, over 67,000 layers deep, produced valid interference patterns despite extreme circuit depth, and classical post-processing revealed k = 7 in the top 100 invertible (a, b) results.",
+      "start": 574,
+      "end": 774,
+      "chunk_sha256": "433fd55db4620176f75fcf29627a5abc380c2fdf44a1f847e31f99621081ba68",
+      "source_class": "source_statement",
+      "evidence_id": "ev-a1ce6c32870a1c"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes quantum circuit varies across the settings where the parent effect was seen."
+   ],
+   "predictions": [
+    "With quantum circuit held fixed, the parent effect on valid interference patterns shrinks."
+   ],
+   "falsification_test": "Hold quantum circuit fixed; the competing explanation fails if the parent effect is unchanged.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2507-10592-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 1.0,
+    "diversity": 1.0
+   },
+   "score": 0.78,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-9cd192d65251fc5b",
+   "text": "quantum computing attacks may explain changes in V2X SCMS that are attributed to higher likelihood of collisions.",
+   "pattern": "direct",
+   "subjects": [
+    "quantum computing attacks"
+   ],
+   "predicate": "affects",
+   "object": "V2X SCMS",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "quantum computing attacks",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "competing_explanation",
+   "generation": 1,
+   "parent_ids": [
+    "cand-d677f1cae434fb30"
+   ],
+   "inherited": [
+    "higher likelihood of collisions may affect V2X SCMS through attack (read as quantum computing attacks)."
+   ],
+   "added": "Competing driver quantum computing attacks of V2X SCMS",
+   "premises": [
+    {
+     "subject": "quantum computing attacks",
+     "predicate": "undermines",
+     "object": "V2X SCMS",
+     "evidence": {
+      "document_id": "2501-07028-p0001",
+      "quote": "Therefore, the V2X SCMS is threatened by quantum computing attacks.",
+      "start": 446,
+      "end": 513,
+      "chunk_sha256": "fd66526661a37bfeae5b016a9f2f02df947f066be2e868c0eef2d34c50cb4cd6",
+      "source_class": "source_statement",
+      "evidence_id": "ev-54fe86a4ed6da8"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes quantum computing attacks varies across the settings where the parent effect was seen."
+   ],
+   "predictions": [
+    "With quantum computing attacks held fixed, the parent effect on V2X SCMS shrinks."
+   ],
+   "falsification_test": "Hold quantum computing attacks fixed; the competing explanation fails if the parent effect is unchanged.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2501-07028-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 1.0,
+    "diversity": 1.0
+   },
+   "score": 0.78,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-c745030966f37459",
+   "text": "intrusion attacks may explain changes in effectiveness of traditional defence techniques that are attributed to higher likelihood of collisions.",
+   "pattern": "direct",
+   "subjects": [
+    "intrusion attacks"
+   ],
+   "predicate": "affects",
+   "object": "effectiveness of traditional defence techniques",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "intrusion attacks",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "competing_explanation",
+   "generation": 1,
+   "parent_ids": [
+    "cand-e7d7937bc021cb00"
+   ],
+   "inherited": [
+    "higher likelihood of collisions may affect effectiveness of traditional defence techniques through attack (read as intrusion attacks)."
+   ],
+   "added": "Competing driver intrusion attacks of effectiveness of traditional defence techniques",
+   "premises": [
+    {
+     "subject": "intrusion attacks",
+     "predicate": "decreases",
+     "object": "effectiveness of traditional defence techniques",
+     "evidence": {
+      "document_id": "2212-00966-p0001",
+      "quote": "The large volume and high complexity of such intrusion attacks have impeded the effectiveness of most traditional defence techniques.",
+      "start": 276,
+      "end": 409,
+      "chunk_sha256": "42426c866b3abd8b9980911353a5f2f37b2a4096b602d51130bc8f0f774017e0",
+      "source_class": "source_statement",
+      "evidence_id": "ev-f2537876c59b67"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes intrusion attacks varies across the settings where the parent effect was seen."
+   ],
+   "predictions": [
+    "With intrusion attacks held fixed, the parent effect on effectiveness of traditional defence techniques shrinks."
+   ],
+   "falsification_test": "Hold intrusion attacks fixed; the competing explanation fails if the parent effect is unchanged.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2212-00966-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 1.0,
+    "diversity": 1.0
+   },
+   "score": 0.78,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-db0f5e4d8718f1e6",
+   "text": "called pairing friendly elliptic curves may explain changes in Pairing based cryptographic schemes that are attributed to Montgomery curve.",
+   "pattern": "direct",
+   "subjects": [
+    "called pairing friendly elliptic curves"
+   ],
+   "predicate": "affects",
+   "object": "Pairing based cryptographic schemes",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "called pairing friendly elliptic curves",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "competing_explanation",
+   "generation": 1,
+   "parent_ids": [
+    "cand-2783fbc31f7792af"
+   ],
+   "inherited": [
+    "Montgomery curve may constrain Pairing based cryptographic schemes through elliptic curve (read as called pairing friendly elliptic curves)."
+   ],
+   "added": "Competing driver called pairing friendly elliptic curves of Pairing based cryptographic schemes",
+   "premises": [
+    {
+     "subject": "called pairing friendly elliptic curves",
+     "predicate": "constrains",
+     "object": "Pairing based cryptographic schemes",
+     "evidence": {
+      "document_id": "1605-02328-p0001",
+      "quote": "Pairing-based cryptographic schemes require so-called pairing-friendly elliptic curves, which have special properties.",
+      "start": 82,
+      "end": 200,
+      "chunk_sha256": "9a4b16e3f789b466a2b6a42f43465331f64f70a958d08798f81d53a3f5574669",
+      "source_class": "source_statement",
+      "evidence_id": "ev-9868b1000323e3"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes called pairing friendly elliptic curves varies across the settings where the parent effect was seen."
+   ],
+   "predictions": [
+    "With called pairing friendly elliptic curves held fixed, the parent effect on Pairing based cryptographic schemes shrinks."
+   ],
+   "falsification_test": "Hold called pairing friendly elliptic curves fixed; the competing explanation fails if the parent effect is unchanged.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "1605-02328-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 1.0,
+    "diversity": 1.0
+   },
+   "score": 0.78,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-eabd34c8bb6bddf8",
+   "text": "Large scale quantum computers may explain changes in public key cryptographic foundations that are attributed to quantum arithmetic.",
+   "pattern": "direct",
+   "subjects": [
+    "Large scale quantum computers"
+   ],
+   "predicate": "affects",
+   "object": "public key cryptographic foundations",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "Large scale quantum computers",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "competing_explanation",
+   "generation": 1,
+   "parent_ids": [
+    "cand-36e5747f8f0185bd"
+   ],
+   "inherited": [
+    "quantum arithmetic may affect public key cryptographic foundations through Quantum computers (read as Large scale quantum computers)."
+   ],
+   "added": "Competing driver Large scale quantum computers of public key cryptographic foundations",
+   "premises": [
+    {
+     "subject": "Large scale quantum computers",
+     "predicate": "undermines",
+     "object": "public key cryptographic foundations",
+     "evidence": {
+      "document_id": "2605-04129-p0001",
+      "quote": "Large-scale quantum computers threaten the public-key cryptographic foundations underpinning today's network security infrastructures.",
+      "start": 82,
+      "end": 216,
+      "chunk_sha256": "25694424c2e3d39ba9959d9f95ab2d7eca4387825b56c3e42b8396831bd2cd22",
+      "source_class": "source_statement",
+      "evidence_id": "ev-eba30b845f3846"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes Large scale quantum computers varies across the settings where the parent effect was seen."
+   ],
+   "predictions": [
+    "With Large scale quantum computers held fixed, the parent effect on public key cryptographic foundations shrinks."
+   ],
+   "falsification_test": "Hold Large scale quantum computers fixed; the competing explanation fails if the parent effect is unchanged.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2605-04129-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 1.0,
+    "diversity": 1.0
+   },
+   "score": 0.78,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  }
+ ],
+ "generations": [
+  {
+   "generation": 0,
+   "population": 28,
+   "archive": 50,
+   "best_score": 0.955,
+   "mechanisms": 17,
+   "new": 50
+  },
+  {
+   "generation": 1,
+   "population": 30,
+   "archive": 79,
+   "best_score": 0.9563,
+   "mechanisms": 21,
+   "new": 29,
+   "exhausted": true
+  },
+  {
+   "generation": 2,
+   "population": 30,
+   "archive": 79,
+   "best_score": 0.9563,
+   "mechanisms": 21,
+   "new": 0
+  }
+ ],
+ "producers": {
+  "frontier": {
+   "producer": "frontier",
+   "status": "hypotheses",
+   "returned": 50,
+   "survivors": 96,
+   "relation_edges": 699,
+   "scoped_edges": 321,
+   "candidates_rejected": {
+    "abductive:incoherent_composition": 29,
+    "abductive:no_explanatory_relation": 34,
+    "abductive:unrelated_bridge": 474,
+    "pre_thinker:artefact": 48,
+    "pre_thinker:circular": 8,
+    "pre_thinker:generic_term": 6,
+    "pre_thinker:malformed": 569,
+    "pre_thinker:restates_source": 1,
+    "pre_thinker:single_source": 27
+   },
+   "topic_terms": [
+    "quantum",
+    "attack",
+    "elliptic",
+    "curve",
+    "discrete",
+    "logarithm",
+    "problem"
+   ],
+   "focus_terms": [
+    "quantum",
+    "attack",
+    "elliptic",
+    "curve",
+    "discrete",
+    "logarithm"
+   ],
+   "topic_match": {
+    "focus_terms": [
+     "attack",
+     "curve",
+     "discrete",
+     "elliptic",
+     "logarithm",
+     "quantum"
+    ],
+    "matched_chunks": 1517,
+    "on_topic_share": 0.56,
+    "drift_warning": null
+   },
+   "incomplete": false,
+   "stop_reason": null
+  },
+  "invention": {
+   "producer": "invention",
+   "status": "insufficient_evidence",
+   "returned": 0,
+   "relationships": 0,
+   "complete": true,
+   "reasoning_recovery": {
+    "schema": "reasoning-recovery-v1",
+    "topic": "quantum attack on the elliptic curve discrete logarithm problem",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "nodes_used": [
+     "fuzzy",
+     "inductive",
+     "evidential",
+     "abductive"
+    ],
+    "leads": [
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "quantum attack on the elliptic curve discrete logarithm problem is conceptually close to \u201c$O(n \\log qubits\u201d (membership 0.45); that term constrains \u201cShor circuit\u201d in the sources.",
+      "confidence": 0.4473,
+      "membership": 0.4473,
+      "anchor": "$O(n \\log qubits",
+      "relation": "constrains",
+      "endpoint": "Shor circuit",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "2310-00899-p0001",
+        "quote": "We achieve the best of Shor and Regev (upto a logarithmic factor in the space complexity): on the one hand, Regev's circuit requires $O(n^{3/2})$ qubits and $O(n^{3/2} \\log n)$ gates, while Shor's circuit requires $O(n^2 \\log n)$ gates but only $O(n \\log n)$ qubits.",
+        "start": 451,
+        "end": 717
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.4473,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.7236
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "quantum attack on the elliptic curve discrete logarithm problem is conceptually close to \u201clog\u2061(q+1\u201d (membership 0.40); that term constrains \u201ccomputation of Q\u201d in the sources.",
+      "confidence": 0.3965,
+      "membership": 0.3965,
+      "anchor": "log\u2061(q+1",
+      "relation": "constrains",
+      "endpoint": "computation of Q",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "wikipedia-counting-points-on-elliptic-curves-p0010",
+        "quote": "The computation of Q requires log\u2061(q+1) doublings and w additions, where w is the number of nonzero digits in the binary representation of q+1; note that knowledge of the jP and 2mP allows us to reduce the number of doublings.",
+        "start": 234,
+        "end": 460
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3965,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6983
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "quantum attack on the elliptic curve discrete logarithm problem is conceptually close to \u201cO(log4q\u201d (membership 0.37); that term constrains \u201cmultiplication\u201d in the sources.",
+      "confidence": 0.3696,
+      "membership": 0.3696,
+      "anchor": "O(log4q",
+      "relation": "constrains",
+      "endpoint": "multiplication",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "wikipedia-schoof-s-algorithm-p0027",
+        "quote": "Thus each multiplication in the ring R requires O(log4q) multiplications in \ud835\udd3dq which in turn requires O(log2q) bit operations.",
+        "start": 479,
+        "end": 605
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3696,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6848
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "quantum attack on the elliptic curve discrete logarithm problem is conceptually close to \u201cfewer qubits\u201d (membership 0.32); that term constrains \u201cvariants\u201d in the sources.",
+      "confidence": 0.3182,
+      "membership": 0.3182,
+      "anchor": "fewer qubits",
+      "relation": "constrains",
+      "endpoint": "variants",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "2608-11563-p0001",
+        "quote": "Logical resource estimates show that both variants require fewer qubits and lower T-count and T-depth than optimized folding Barrett reduction.",
+        "start": 1056,
+        "end": 1199
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3182,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6591
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "quantum attack on the elliptic curve discrete logarithm problem is conceptually close to \u201cGrovers algorithm\u201d (membership 0.32); that term undermines \u201chash based functions\u201d in the sources.",
+      "confidence": 0.3161,
+      "membership": 0.3161,
+      "anchor": "Grovers algorithm",
+      "relation": "undermines",
+      "endpoint": "hash based functions",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "2508-17296-p0001",
+        "quote": "Grovers algorithm undermines hash-based functions, increasing the feasibility of fifty one percent attacks and hash collisions.",
+        "start": 612,
+        "end": 739
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3161,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6581
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "quantum attack on the elliptic curve discrete logarithm problem is conceptually close to \u201cp}{\\log Q}\\right)$\u201d (membership 0.31); that term decreases \u201cmethod\u201d in the sources.",
+      "confidence": 0.3112,
+      "membership": 0.3112,
+      "anchor": "p}{\\log Q}\\right)$",
+      "relation": "decreases",
+      "endpoint": "method",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "2505-01845-p0001",
+        "quote": "The method reduces the time complexity from $\u0398(Q \\log p)$ to $\u0398\\left(\\frac{Q \\log p}{\\log Q}\\right)$ and achieves a memory complexity of $\u0398\\left(\\frac{Q \\log p}{\\log^2 Q}\\right)$.",
+        "start": 464,
+        "end": 643
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3112,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6556
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "quantum attack on the elliptic curve discrete logarithm problem is conceptually close to \u201chybrid post-quantum key exchange mechanisms\u201d (membership 0.31); that term supports \u201c49.3% of domains\u201d in the sources.",
+      "confidence": 0.3109,
+      "membership": 0.3109,
+      "anchor": "hybrid post-quantum key exchange mechanisms",
+      "relation": "supports",
+      "endpoint": "49.3% of domains",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "2606-16473-p0001",
+        "quote": "Furthermore, 49.3% of domains support hybrid post-quantum key exchange mechanisms (e.g., MLKEM768 with X25519), whereas 50.7% continue to use classical key exchange, reflecting partial transition.",
+        "start": 948,
+        "end": 1144
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3109,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6555
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "quantum attack on the elliptic curve discrete logarithm problem is conceptually close to \u201clog2(d\u201d (membership 0.31); that term constrains \u201calgorithm\u201d in the sources.",
+      "confidence": 0.3053,
+      "membership": 0.3053,
+      "anchor": "log2(d",
+      "relation": "constrains",
+      "endpoint": "algorithm",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "wikipedia-elliptic-curve-point-multiplication-p0015",
+        "quote": "This algorithm requires log2(d) iterations of point doubling and addition to compute the full point multiplication.",
+        "start": 0,
+        "end": 115
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3053,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6526
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "quantum attack on the elliptic curve discrete logarithm problem is conceptually close to \u201c$4300 logical qubits\u201d (membership 0.30); that term constrains \u201cbreaking the NIST P-256 curve, which\u201d in the sources.",
+      "confidence": 0.3044,
+      "membership": 0.3044,
+      "anchor": "$4300 logical qubits",
+      "relation": "constrains",
+      "endpoint": "breaking the NIST P-256 curve, which",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "2510-23212-p0001",
+        "quote": "In particular, breaking the NIST P-256 curve, which underlies most modern public-key infrastructures and the security of Bitcoin, requires about $4300$ logical qubits and logical Toffoli fidelity about $10^{-9}$.",
+        "start": 1415,
+        "end": 1627
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3044,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6522
+      }
+     }
+    ],
+    "status": "advisory_leads",
+    "neighbourhood": [
+     {
+      "term": "$O(n \\log qubits",
+      "cosine": 0.7513,
+      "membership": 0.4473
+     },
+     {
+      "term": "log\u2061(q+1",
+      "cosine": 0.7284,
+      "membership": 0.3965
+     },
+     {
+      "term": "O(log4q",
+      "cosine": 0.7163,
+      "membership": 0.3696
+     },
+     {
+      "term": "fewer qubits",
+      "cosine": 0.6932,
+      "membership": 0.3182
+     },
+     {
+      "term": "Grovers algorithm",
+      "cosine": 0.6922,
+      "membership": 0.3161
+     },
+     {
+      "term": "p}{\\log Q}\\right)$",
+      "cosine": 0.69,
+      "membership": 0.3112
+     },
+     {
+      "term": "hybrid post-quantum key exchange mechanisms",
+      "cosine": 0.6899,
+      "membership": 0.3109
+     },
+     {
+      "term": "log2(d",
+      "cosine": 0.6874,
+      "membership": 0.3053
+     },
+     {
+      "term": "$4300 logical qubits",
+      "cosine": 0.687,
+      "membership": 0.3044
+     },
+     {
+      "term": "classical Pollard rho algorithm",
+      "cosine": 0.6785,
+      "membership": 0.2856
+     }
+    ]
+   }
+  }
+ },
+ "producer_contributions": {
+  "cpu_synthesis": 12,
+  "frontier": 18
+ },
+ "operator_contributions": {
+  "competing_explanation": 16,
+  "downstream_extension": 11,
+  "recombination": 2
+ },
+ "synthesized_in_final": 12,
+ "rejected": 32,
+ "rejected_reasons": {
+  "duplicate": 25,
+  "weak term 'fact' (malformed)": 3,
+  "weak term 'co' (malformed)": 2,
+  "contradicted by an aligned source sentence": 2
+ },
+ "quarantined": [
+  {
+   "candidate_id": "cand-110682f17f6fa03e",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "The increase in cost from arXiv may be offset by non-local connections."
+  },
+  {
+   "candidate_id": "cand-5b839e80230f2730",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "The increase in cost from arXiv may be offset by basic strategy."
+  },
+  {
+   "candidate_id": "cand-2a0ce93695071e1d",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "performance of proposed scheme may reduce meaningful outputs through computation."
+  },
+  {
+   "candidate_id": "cand-ecc2c05a15a6e660",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "structure of abelian groups may constrain Securing the massive, long-lived data streams through public key exchange protocols (read as protocols)."
+  },
+  {
+   "candidate_id": "cand-605af4c3de0db3ab",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "design may increase meaningful outputs through computation."
+  },
+  {
+   "candidate_id": "cand-bd3e51df0b0ff20c",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "computational intractability of integer factorization and rank metric decoding problems may jointly constrain security of modern public key cryptographic, so relieving one may shift the bottleneck to the other."
+  },
+  {
+   "candidate_id": "cand-5f802ca9ac33ff30",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "collaborative training of medical AI models and distributed training may move together because both depend on Federated Learning."
+  },
+  {
+   "candidate_id": "cand-bc26db2e0162fe51",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "computational intractability of integer factorization may constrain interesting questions through security of modern public key cryptographic (read as security of candidate cryptographic trilinear maps)."
+  },
+  {
+   "candidate_id": "cand-4ba11a4b02740548",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "security of isogeny based cryptosystem and security of multivariate cryptosystems may move together because both depend on hardness."
+  },
+  {
+   "candidate_id": "cand-f2ed72ef0aa2c6c0",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "computational intractability of integer factorization may constrain interest through security of modern public key cryptographic (read as security)."
+  },
+  {
+   "candidate_id": "cand-9cd182bebd4c9b94",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "deployed systems and digital signature systems may move together because both depend on NIST P-256."
+  },
+  {
+   "candidate_id": "cand-d7663c2c09005fbf",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "deployed systems and exchange may move together because both depend on NIST P-256."
+  },
+  {
+   "candidate_id": "cand-f8340d746d707521",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "deployed systems and digital signature systems may move together because both depend on secp256k1."
+  },
+  {
+   "candidate_id": "cand-1f93ee429e8b0385",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "security of cryptosystems and security of isogeny based cryptosystem may move together because both depend on hardness."
+  },
+  {
+   "candidate_id": "cand-e5a22a43e8cab940",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "design may constrain scalability through Realizing this transition (read as transition)."
+  },
+  {
+   "candidate_id": "cand-3be5021d0fd11c8d",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "difficulty of problem and common public key cryptosystems may move together because both depend on structure."
+  },
+  {
+   "candidate_id": "cand-5f01fb8f47b84e9c",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "structure of abelian groups may affect total delay of authentication phase through public key exchange protocols (read as protocol)."
+  },
+  {
+   "candidate_id": "cand-277c3287c21476cf",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "difficulty of problem and public key exchange protocols may move together because both depend on structure."
+  },
+  {
+   "candidate_id": "cand-e305ed62acbe41ab",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "design and larger key exchange parameters may jointly drive computation, and their effects may compound."
+  },
+  {
+   "candidate_id": "cand-fab3c1003b130152",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "primitives may affect total delay of authentication phase through critical network protocols (read as protocol)."
+  }
+ ],
+ "deepened": 3,
+ "reasoned": 5,
+ "weights": {
+  "evidence": 0.25,
+  "coherence": 0.2,
+  "novelty": 0.2,
+  "specificity": 0.15,
+  "falsifiability": 0.15,
+  "diversity": 0.05
+ },
+ "options": {
+  "max_generations": 3,
+  "population": 30,
+  "max_new": 60,
+  "max_seconds": 120.0,
+  "per_mechanism": 3,
+  "deepen_top": 3,
+  "plateau": 2,
+  "external_calls": 6,
+  "min_improvement": 0.01,
+  "reasoning_top": 5,
+  "external": false,
+  "producers": [
+   "frontier",
+   "invention"
+  ]
+ },
+ "novelty_scope": "inspected corpus only (lexical); not worldwide novelty; external prior art not assessed",
+ "stop_reason": "converged",
+ "incomplete": false,
+ "elapsed_seconds": 53.067,
+ "report": "Discovery synthesis on 'quantum attack on the elliptic curve discrete logarithm problem': 30 UNVERIFIED_HYPOTHESIS leads after 2 generation(s); stop reason: converged.\nNone is established; each needs the listed test. Novelty is checked only against the inspected sources.\n1. [UNVERIFIED_HYPOTHESIS] prohibitive resource overhead may increase tradeoff through quantum error correction, Quantum computing. (downstream_extension, cpu_synthesis; score 0.96, coverage 1.00)\n   Established premises: 2509-00417-p0001, 2511-06124-p0001, 2002-08944-p0001.\n   Speculative step: Downstream consequence on tradeoff through Quantum computing.\n   Disproof test: Hold Quantum computing fixed; the extension fails if tradeoff still responds, or if tradeoff does not respond when Quantum computing changes.\n   Reasoning nodes: consensus 0.7945 across 16 applicable modes (2 n/a); advisory, not a probability.\n2. [UNVERIFIED_HYPOTHESIS] elliptic curve cryptography may constrain Securing the massive, long-lived data streams through privacy protocols (read as protocols). (seed, frontier; score 0.95, coverage 1.00)\n   Established premises: 2608-22645-p0001, 2511-15272-p0001.\n   Disproof test: Compare settings where elliptic curve cryptography differs while other inputs are matched. The hypothesis fails if Securing the massive, long-lived data streams does not stay bounded with elliptic curve cryptography, or if fixing privacy protocols (read as protocols) removes no part of the effect.\n   Reasoning nodes: consensus 0.8045 across 16 applicable modes (2 n/a); advisory, not a probability.\n3. [UNVERIFIED_HYPOTHESIS] connectivity of qubits may constrain Realizing this transition through Designs for quantum error correction (read as design). (seed, frontier; score 0.95, coverage 1.00)\n   Established premises: 2404-15989-p0001, 2609-10965-p0001.\n   Disproof test: Compare settings where connectivity of qubits differs while other inputs are matched. The hypothesis fails if Realizing this transition does not stay bounded with connectivity of qubits, or if fixing Designs for quantum error correction (read as design) removes no part of the effect.\n   Reasoning nodes: consensus 0.7835 across 16 applicable modes (2 n/a); advisory, not a probability.\n4. [UNVERIFIED_HYPOTHESIS] prohibitive resource overhead may constrain Quantum computing through quantum error correction (read as quantum error correction for high fidelity). (seed, frontier; score 0.95, coverage 1.00)\n   Established premises: 2509-00417-p0001, 2511-06124-p0001.\n   Disproof test: Compare settings where prohibitive resource overhead differs while other inputs are matched. The hypothesis fails if Quantum computing does not stay bounded with prohibitive resource overhead, or if fixing quantum error correction (read as quantum error correction for high fidelity) removes no part of the effect.\n   Deepen: needs_review.\n   Reasoning nodes: consensus 0.7883 across 16 applicable modes (2 n/a); advisory, not a probability.\n5. [UNVERIFIED_HYPOTHESIS] Montgomery curve may constrain Pairing based cryptographic schemes through elliptic curve (read as called pairing friendly elliptic curves). (seed, frontier; score 0.93, coverage 1.00)\n   Established premises: wikipedia-montgomery-curve-p0001, 1605-02328-p0001.\n   Disproof test: Compare settings where Montgomery curve differs while other inputs are matched. The hypothesis fails if Pairing based cryptographic schemes does not stay bounded with Montgomery curve, or if fixing elliptic curve (read as called pairing friendly elliptic curves) removes no part of the effect.\n   Reasoning nodes: consensus 0.7057 across 16 applicable modes (2 n/a); advisory, not a probability.\n6. [UNVERIFIED_HYPOTHESIS] j invariant may constrain Pairing based cryptographic schemes through elliptic curve (read as called pairing friendly elliptic curves). (seed, frontier; score 0.93, coverage 1.00)\n   Established premises: wikipedia-supersingular-elliptic-curve-p0020, 1605-02328-p0001.\n   Disproof test: Compare settings where j invariant differs while other inputs are matched. The hypothesis fails if Pairing based cryptographic schemes does not stay bounded with j invariant, or if fixing elliptic curve (read as called pairing friendly elliptic curves) removes no part of the effect.\n7. [UNVERIFIED_HYPOTHESIS] secure curves for instantation may constrain Securing the massive, long-lived data streams through isogeny based cryptographic protocols (read as protocols). (seed, frontier; score 0.93, coverage 1.00)\n   Established premises: 2602-02263-p0001, 2511-15272-p0001.\n   Disproof test: Compare settings where secure curves for instantation differs while other inputs are matched. The hypothesis fails if Securing the massive, long-lived data streams does not stay bounded with secure curves for instantation, or if fixing isogeny based cryptographic protocols (read as protocols) removes no part of the effect.\n8. [UNVERIFIED_HYPOTHESIS] aggressive rekeying may increase meaningful outputs through quantum computations (read as computations). (seed, frontier; score 0.92, coverage 1.00)\n   Established premises: 2603-01091-p0001, 2306-05622-p0001.\n   Disproof test: Compare settings where aggressive rekeying differs while other inputs are matched. The hypothesis fails if meaningful outputs does not rise with aggressive rekeying, or if fixing quantum computations (read as computations) removes no part of the effect.\n9. [UNVERIFIED_HYPOTHESIS] parameters may constrain valid interference patterns through exact quantum circuit (read as quantum circuit). (seed, frontier; score 0.91, coverage 1.00)\n   Established premises: wikipedia-shor-s-algorithm-p0015, 2507-10592-p0001.\n   Disproof test: Compare settings where parameters differs while other inputs are matched. The hypothesis fails if valid interference patterns does not stay bounded with parameters, or if fixing exact quantum circuit (read as quantum circuit) removes no part of the effect.\n10. [UNVERIFIED_HYPOTHESIS] secrecy of per nonce may constrain interest through Security of Elliptic Curve Digital Signature (read as security). (seed, frontier; score 0.91, coverage 1.00)\n   Established premises: 2602-01491-p0001, 1110-1046-p0001.\n   Disproof test: Compare settings where secrecy of per nonce differs while other inputs are matched. The hypothesis fails if interest does not stay bounded with secrecy of per nonce, or if fixing Security of Elliptic Curve Digital Signature (read as security) removes no part of the effect."
+}
