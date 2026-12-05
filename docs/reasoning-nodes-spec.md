@@ -194,6 +194,27 @@ the synthesis score. `run_synthesis` attaches the panel to the top `reasoning_to
 and post-scoring); it writes nothing and does not change the gate, novelty or score. A worked panel on a real
 non-math lead is in `docs/reviews/2026-11-25-quantum-computing/reasoning-panel-note.md`.
 
+### Consume in all directions: the unified router and shared aggregate
+
+The nodes are reachable from every direction through one entry rather than per-surface wiring:
+
+- **Direct claim** — `app.reason_about(subject, relation, object, via=…, premises=…, context=False)` (and the
+  module function `cpu_llm.compound.discovery.reasoning_panel.reason_about`). The caller names a claim and nothing
+  else: the router builds the candidate, selects the faithful modes, runs all eighteen, and returns the grouped
+  summary. `context=True` pulls the authorized snapshot so competing/opposing evidence feeds the abductive,
+  argumentation and non-monotonic modes; off by default so a direct call stays fast and needs no KB scan.
+- **Synthesis** — `run_synthesis(..., reasoning_top=N)` attaches the same panel to the top survivors.
+- **Recovery** — `app.reasoning_recovery(topic)` scores Frontier-insufficient / invention leads with the
+  fuzzy→inductive→evidential→abductive ensemble (its own surface; leads are not relation chains, so it keeps its
+  per-lead scoring rather than the 18-node panel).
+
+Every panel surface reports the same way through `cpu_llm.reasoning.aggregate.aggregate(nodes)`, which groups the
+readings by reasoning *family* (logic / uncertainty / structural / geometric), gives each family's mean, flags a
+`conflict` when applied modes span more than `CONFLICT_SPREAD` with both strong support and strong doubt, and
+writes one short `rationale`. It invents no reading and carries no verdict of truth: `consensus` stays a display
+aid, every input is `UNVERIFIED_HYPOTHESIS`, and the output never feeds a score. So whichever direction a claim
+arrives from, its node readings come back grouped and conflict-aware in one shape.
+
 ## Guarantees
 
 - No node writes to the index, promotes a hypothesis, or alters a deterministic answer. Every output is
@@ -215,7 +236,8 @@ node's exact maths, the `embed` representations, and the appliance dispatcher in
 
 - Registering the nodes as compound engines (capability ids, manifests, policy authorization, receipts) so the
   meta-orchestrator can schedule them like Frontier/Synthesis. Would reuse the existing registry, not replace it.
-- An `ask(reasoning=[...])` option that attaches an advisory `reasoning_panel` to a finished answer, with a
-  per-node adapter mapping the answer's evidence to each node's payload.
+- An `ask(reasoning=[...])` option that attaches the panel to a finished answer in the legacy `ask` path. The
+  direct `app.reason_about(...)` entry already covers calling the panel on any claim; this would additionally
+  auto-extract the claim from a finished discovery answer's top hypothesis.
 - Re-measuring the embed modes on the open-problems corpus after the dictionary/mask re-ingest, as done for
   fuzzy.

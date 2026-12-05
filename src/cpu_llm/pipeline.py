@@ -928,6 +928,26 @@ class Appliance:
             extra["theta"] = theta
         return reasoning_recovery(topic, rows, dense_encoder(pipeline), **extra)
 
+    def reason_about(self, subject, relation, object, *, via=(), premises=(), context=False, as_of=None):
+        """Reason about one claim with every applicable conceptual node (auto-routed).
+
+        One call: the router selects the faithful modes, builds their payloads, runs them, and returns readings
+        grouped by family (logic / uncertainty / structural) with disagreements flagged and a short rationale.
+        ``premises`` are source citations backing the claim's links; ``context=True`` pulls the authorized snapshot
+        so competing/opposing evidence is considered (slower on a large KB). Advisory: nothing is written or
+        promoted; the result is ``UNVERIFIED_HYPOTHESIS``.
+        """
+        from cpu_llm.compound.discovery.reasoning_panel import reason_about
+        pipeline = getattr(getattr(self, "index", None), "pipeline", None)
+        encode = None
+        rows = None
+        if pipeline is not None:
+            from cpu_llm.reasoning_recovery import dense_encoder
+            encode = dense_encoder(pipeline)
+            if context:
+                rows, _ = self.index.strict_source_rows(None, as_of=as_of)
+        return reason_about(subject, relation, object, via=via, premises=premises, rows=rows, encode=encode)
+
     @lexical_delivery
     def ask(
         self,

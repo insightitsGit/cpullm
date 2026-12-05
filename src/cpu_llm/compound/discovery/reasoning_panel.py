@@ -28,6 +28,29 @@ _INAPPLICABLE = {
 }
 
 
+def reason_about(subject, relation, object, *, via=(), premises=(), rows=None, encode=None, peers=()):
+    """Unified entry: reason about one claim with every applicable node, auto-building payloads.
+
+    ``subject``/``relation``/``object`` (and optional ``via`` mediators) name the claim. ``premises`` are source
+    citations (dicts with document_id, quote, subject, relation, object, start, end) that back its links; ``rows``
+    are authorized snapshot rows used to find competing/opposing evidence. The caller picks no nodes and builds no
+    per-node payload — the router selects the faithful modes, runs them, and returns the grouped, conflict-aware
+    summary. Advisory: nothing is written or promoted.
+    """
+    from cpu_llm.compound.discovery.candidates import _premises as build_premises
+    from cpu_llm.compound.discovery.synthesis import RelationIndex
+
+    subjects = tuple(subject) if isinstance(subject, (list, tuple)) else (subject,)
+    cand = Candidate(subjects=subjects, predicate=str(relation or "affects"), object=str(object),
+                     via=tuple(via), pattern="chain" if len(subjects) == 1 else "convergent",
+                     text=f"{' and '.join(subjects)} {relation} {object}", producer="reason_about",
+                     premises=build_premises(premises or ()))
+    index = RelationIndex.build(list(rows or []))
+    opposing = index.opposing(cand.subjects[0], cand.predicate, cand.object) \
+        if len(cand.subjects) == 1 and not cand.via else []
+    return reasoning_panel(cand, index, encode=encode, peers=peers, opposing=opposing)
+
+
 def _chain(candidate: Candidate):
     """Return the ordered links of the chain and, per link, a source strength (0 if unsupported)."""
     path = (*candidate.via, candidate.object)
@@ -165,14 +188,13 @@ def reasoning_panel(candidate: Candidate, index, *, encode=None, peers: Sequence
     for node, reason in _INAPPLICABLE.items():
         readings[node] = _na(node, reason)
 
-    applied = [r["value"] for r in readings.values() if r["status"] == "applied" and r["value"] is not None]
-    consensus = round(sum(applied) / len(applied), 4) if applied else None
+    from cpu_llm.reasoning.aggregate import aggregate
+    node_list = [readings[n] for n in sorted(readings)]
+    summary = aggregate(node_list)
     return dict(schema=PANEL_SCHEMA, claim_status="UNVERIFIED_HYPOTHESIS", promotion="blocked", index_write=False,
                 coverage=round(coverage, 3), chain_strength=round(chain_strength, 4),
-                consensus=consensus, consensus_note="mean of applicable modes; a display aid, not a probability",
-                applied=sum(1 for r in readings.values() if r["status"] == "applied"),
                 not_applicable=sum(1 for r in readings.values() if r["status"] == "not_applicable"),
-                nodes=[readings[n] for n in sorted(readings)])
+                nodes=node_list, **summary)
 
 
 def _vectors(encode, terms):
