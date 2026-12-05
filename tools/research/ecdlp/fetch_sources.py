@@ -20,7 +20,9 @@ from cpu_llm.literature_arxiv import API, parse_feed  # noqa: E402
 RELEVANT = re.compile(r'elliptic|discrete.log|ECDLP|ECC|isogen|pairing|Pollard|kangaroo|baby.step|Pohlig|'
                       r'index calculus|Semaev|summation polynomial|Weil (?:descent|restriction)|Frobenius|Schoof|'
                       r'point counting|supersingular|anomalous|crypt|Shor|abelian variet|hyperelliptic|Jacobian|'
-                      r'divisibility sequence|canonical lift|elliptic net|Gr(?:o|ö|oe)bner', re.I)
+                      r'divisibility sequence|canonical lift|elliptic net|Gr(?:o|ö|oe)bner|'
+                      r'quantum|qubit|Toffoli|fault.toleran|windowed arithmetic|modular (?:multiplication|exponentiation)|'
+                      r'secp256|Eker|CSIDH|SIDH|SIKE|post.quantum|lattice surgery|magic state|Regev', re.I)
 AGENT = {'User-Agent': 'cpu-llm-research/1.0'}
 WIKI_API = 'https://en.wikipedia.org/w/api.php'
 
@@ -88,6 +90,24 @@ ARXIV_QUERIES = [
     'all:"anomalous" AND all:"Smart"', 'all:"Satoh-Araki"', 'all:"p-adic elliptic logarithm"',
     'all:"canonical lift" AND all:"discrete logarithm"', 'all:"SmartSSSA" OR all:"prime-field anomalous"',
     'all:"Frey" AND all:"Rueck" AND all:elliptic', 'all:"Tate pairing" AND all:"discrete logarithm"',
+    # quantum pass: the Shor-on-ECDLP route, resource estimates, arithmetic subroutines, and PQC-adjacent families
+    'all:Shor AND all:"discrete logarithm"', 'all:Shor AND all:"elliptic curve" AND all:resource',
+    'all:quantum AND all:"elliptic curve discrete logarithm"', 'all:secp256k1', 'all:secp256k1 AND all:quantum',
+    'all:secp256r1 AND all:quantum', 'all:"resource estimate" AND all:"elliptic curve"',
+    'all:"resource estimates" AND all:Shor', 'all:Toffoli AND all:"elliptic curve"',
+    'all:"windowed arithmetic"', 'all:"windowed quantum arithmetic"', 'all:"quantum arithmetic" AND all:modular',
+    'all:"modular multiplication" AND all:quantum', 'all:"modular exponentiation" AND all:quantum',
+    'all:"fault-tolerant" AND all:"elliptic curve"', 'all:"logical qubits" AND all:"elliptic curve"',
+    'all:"Ekera" AND all:"discrete logarithm"', 'all:"short discrete logarithm"', 'all:"short discrete logarithms"',
+    'all:"general discrete logarithms" AND all:quantum', 'all:Bitcoin AND all:quantum AND all:"elliptic curve"',
+    'all:cryptocurrency AND all:quantum AND all:"elliptic curve"', 'all:isogeny AND all:quantum',
+    'all:CSIDH', 'all:"SIDH" OR all:"SIKE"', 'all:quantum AND all:"point addition"',
+    'cat:quant-ph AND all:"elliptic curve"', 'cat:quant-ph AND all:"discrete logarithm"',
+    'all:Regev AND all:factoring', 'all:quantum AND all:"modular inverse"', 'all:"lattice surgery" AND all:Shor',
+    'all:"magic state" AND all:"elliptic curve"', 'all:"T-count" AND all:"elliptic curve"',
+    'all:"quantum circuit" AND all:"elliptic curve" AND all:"discrete logarithm"',
+    'all:"Chevignard" AND all:factoring', 'all:"spacetime volume" AND all:Shor',
+    'all:"post-quantum" AND all:"elliptic curve"', 'all:"harvest now decrypt later"',
 ]
 
 # third pass also adds these articles, which do exist on Wikipedia (the first pass missed them under other titles)
