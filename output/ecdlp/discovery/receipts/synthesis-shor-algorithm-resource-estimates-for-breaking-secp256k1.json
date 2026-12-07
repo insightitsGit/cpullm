@@ -1,0 +1,3648 @@
+{
+ "schema": "discovery-synthesis-v1",
+ "run_id": "syn-shor-algorithm-resource-estimates-for-breaking-secp256k1",
+ "snapshot_id": "snap-18325677b0f6ce43",
+ "topic": "Shor algorithm resource estimates for breaking secp256k1",
+ "status": "hypotheses",
+ "claim_status": "UNVERIFIED_HYPOTHESIS",
+ "promotion": "blocked",
+ "index_write": false,
+ "hypotheses": [
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-275e9710b37d63f0",
+   "text": "Las Vegas algorithm may affect total delay of authentication phase through elliptic curve discrete logarithm problem, protocols.",
+   "pattern": "chain",
+   "subjects": [
+    "Las Vegas algorithm"
+   ],
+   "predicate": "affects",
+   "object": "total delay of authentication phase",
+   "via": [
+    "elliptic curve discrete logarithm problem",
+    "protocols"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "protocols",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-a25ec092996c152f"
+   ],
+   "inherited": [
+    "Las Vegas algorithm may affect protocols through elliptic curve discrete logarithm problem."
+   ],
+   "added": "Downstream consequence on total delay of authentication phase through protocols",
+   "premises": [
+    {
+     "subject": "Las Vegas algorithm",
+     "predicate": "decreases",
+     "object": "elliptic curve discrete logarithm problem",
+     "evidence": {
+      "document_id": "2607-09814-p0001",
+      "quote": "The Las Vegas algorithm reduces the elliptic curve discrete logarithm problem to finding a zero minor in a matrix.",
+      "start": 229,
+      "end": 343,
+      "chunk_sha256": "a41c220aeba2a5bd2d1c301043f91e167b8b051d8a471f800794dfdfe5da30d9",
+      "source_class": "source_statement",
+      "evidence_id": "ev-fbce2ee5df7bbb"
+     }
+    },
+    {
+     "subject": "elliptic curve discrete logarithm problem",
+     "predicate": "constrains",
+     "object": "protocols",
+     "evidence": {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "source_class": "source_statement",
+      "evidence_id": "ev-80871026d782bf"
+     }
+    },
+    {
+     "subject": "protocol",
+     "predicate": "decreases",
+     "object": "total delay of authentication phase",
+     "evidence": {
+      "document_id": "2208-00901-p0001",
+      "quote": "The protocol not only meets the pre-defined security requirements, but also reduces the total delay of the authentication phase based on the pre-negotiation and fewer authentication transmission.",
+      "start": 959,
+      "end": 1154,
+      "chunk_sha256": "e8c3cc993e6df336a21c7a1bdf510dba8c757796774f58846de0ddfc2d457a5e",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1087fd63956519"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "Assumes the effect on protocols is large enough to move total delay of authentication phase."
+   ],
+   "predictions": [
+    "Settings with higher Las Vegas algorithm show a shifted total delay of authentication phase."
+   ],
+   "falsification_test": "Hold protocols fixed; the extension fails if total delay of authentication phase still responds, or if total delay of authentication phase does not respond when protocols changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.75,
+    "falsifiability": 1.0,
+    "diversity": 0.5
+   },
+   "score": 0.8575,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": {
+    "lead_status": "needs_review",
+    "verdict": "all_links_supported",
+    "research_actions": [
+     "qualification_review",
+     "bb6fefde6bc06451",
+     "6bc450fd8c02d4ff",
+     "0ecabe7b722f9c81"
+    ],
+    "incomplete": false
+   },
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 2,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 1
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "applied",
+      "value": 0.7561,
+      "label": "best relation-parallel chain in the population",
+      "detail": {
+       "like": "Las Vegas algorithm may affect protocols through elliptic curve discrete logarithm problem."
+      }
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 0.7802,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "distillation algorithms may affect Tampering with the timestamp through resources (read as computational resources)."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "normalised twin-network response"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 1.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 3
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 4
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 0.25,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 4
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.8408,
+    "by_family": {
+     "logic": {
+      "mean": 1.0,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.8889,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.6239,
+      "n": 5
+     }
+    },
+    "applied": 16,
+    "support": {
+     "high": [
+      "analogical",
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "deductive",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic"
+     ],
+     "low": [
+      "counterfactual",
+      "rough_set"
+     ],
+     "spread": 0.75
+    },
+    "conflict": true,
+    "rationale": "supported by analogical, argumentation, case_based, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual, rough_set; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.89, structural 0.62.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-c56c370d4f6a86d7",
+   "text": "Las Vegas algorithm may affect Securing the massive, long-lived data streams through elliptic curve discrete logarithm problem, protocols.",
+   "pattern": "chain",
+   "subjects": [
+    "Las Vegas algorithm"
+   ],
+   "predicate": "affects",
+   "object": "Securing the massive, long-lived data streams",
+   "via": [
+    "elliptic curve discrete logarithm problem",
+    "protocols"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "protocols",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-a25ec092996c152f"
+   ],
+   "inherited": [
+    "Las Vegas algorithm may affect protocols through elliptic curve discrete logarithm problem."
+   ],
+   "added": "Downstream consequence on Securing the massive, long-lived data streams through protocols",
+   "premises": [
+    {
+     "subject": "Las Vegas algorithm",
+     "predicate": "decreases",
+     "object": "elliptic curve discrete logarithm problem",
+     "evidence": {
+      "document_id": "2607-09814-p0001",
+      "quote": "The Las Vegas algorithm reduces the elliptic curve discrete logarithm problem to finding a zero minor in a matrix.",
+      "start": 229,
+      "end": 343,
+      "chunk_sha256": "a41c220aeba2a5bd2d1c301043f91e167b8b051d8a471f800794dfdfe5da30d9",
+      "source_class": "source_statement",
+      "evidence_id": "ev-fbce2ee5df7bbb"
+     }
+    },
+    {
+     "subject": "elliptic curve discrete logarithm problem",
+     "predicate": "constrains",
+     "object": "protocols",
+     "evidence": {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "source_class": "source_statement",
+      "evidence_id": "ev-80871026d782bf"
+     }
+    },
+    {
+     "subject": "protocols",
+     "predicate": "constrains",
+     "object": "Securing the massive, long-lived data streams",
+     "evidence": {
+      "document_id": "2511-15272-p0001",
+      "quote": "Securing the massive, long-lived data streams from these systems requires protocols that are both quantum-resistant and highly scalable.",
+      "start": 210,
+      "end": 346,
+      "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1ef303d0ec5f89"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "Assumes the effect on protocols is large enough to move Securing the massive, long-lived data streams."
+   ],
+   "predictions": [
+    "Settings with higher Las Vegas algorithm show a shifted Securing the massive, long-lived data streams."
+   ],
+   "falsification_test": "Hold protocols fixed; the extension fails if Securing the massive, long-lived data streams still responds, or if Securing the massive, long-lived data streams does not respond when protocols changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.75,
+    "falsifiability": 1.0,
+    "diversity": 0.5
+   },
+   "score": 0.8575,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": {
+    "lead_status": "needs_review",
+    "verdict": "all_links_supported",
+    "research_actions": [
+     "qualification_review",
+     "bb6fefde6bc06451",
+     "6bc450fd8c02d4ff",
+     "05c1e5fa2debf11c"
+    ],
+    "incomplete": false
+   },
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 2,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 1
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "applied",
+      "value": 0.8032,
+      "label": "best relation-parallel chain in the population",
+      "detail": {
+       "like": "Las Vegas algorithm may affect protocols through elliptic curve discrete logarithm problem."
+      }
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 0.8068,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "distillation algorithms may affect Tampering with the timestamp through resources (read as computational resources)."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "normalised twin-network response"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 1.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 3
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 4
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 3
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.8506,
+    "by_family": {
+     "logic": {
+      "mean": 1.0,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.8889,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.6553,
+      "n": 5
+     }
+    },
+    "applied": 16,
+    "support": {
+     "high": [
+      "analogical",
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "deductive",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic"
+     ],
+     "low": [
+      "counterfactual",
+      "rough_set"
+     ],
+     "spread": 0.6667
+    },
+    "conflict": true,
+    "rationale": "supported by analogical, argumentation, case_based, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual, rough_set; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.89, structural 0.66.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-a25ec092996c152f",
+   "text": "Las Vegas algorithm may affect protocols through elliptic curve discrete logarithm problem.",
+   "pattern": "chain",
+   "subjects": [
+    "Las Vegas algorithm"
+   ],
+   "predicate": "affects",
+   "object": "protocols",
+   "via": [
+    "elliptic curve discrete logarithm problem"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "elliptic curve discrete logarithm problem",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "Las Vegas algorithm",
+     "predicate": "decreases",
+     "object": "elliptic curve discrete logarithm problem",
+     "evidence": {
+      "document_id": "2607-09814-p0001",
+      "quote": "The Las Vegas algorithm reduces the elliptic curve discrete logarithm problem to finding a zero minor in a matrix.",
+      "start": 229,
+      "end": 343,
+      "chunk_sha256": "a41c220aeba2a5bd2d1c301043f91e167b8b051d8a471f800794dfdfe5da30d9",
+      "source_class": "source_statement",
+      "evidence_id": "ev-fbce2ee5df7bbb"
+     }
+    },
+    {
+     "subject": "elliptic curve discrete logarithm problem",
+     "predicate": "constrains",
+     "object": "protocols",
+     "evidence": {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "source_class": "source_statement",
+      "evidence_id": "ev-80871026d782bf"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where Las Vegas algorithm differs while other inputs are matched. The hypothesis fails if protocols does not change with Las Vegas algorithm, or if fixing elliptic curve discrete logarithm problem removes no part of the effect.",
+   "origin_id": "1574e7a49697",
+   "origin_scores": {
+    "source_support": 0.55,
+    "deductive_relevance": 0.395,
+    "novelty": 0.486
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.6667,
+    "falsifiability": 0.7,
+    "diversity": 1.0
+   },
+   "score": 0.825,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": {
+    "lead_status": "needs_review",
+    "verdict": "all_links_supported",
+    "research_actions": [
+     "qualification_review",
+     "bb6fefde6bc06451",
+     "6bc450fd8c02d4ff",
+     "94593bfc6df81a64"
+    ],
+    "incomplete": false
+   },
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 2,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 1
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "applied",
+      "value": 0.8032,
+      "label": "best relation-parallel chain in the population",
+      "detail": {
+       "like": "Las Vegas algorithm may affect Securing the massive, long-lived data streams through elliptic curve discrete logarithm problem, protocols."
+      }
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 0.845,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "secp256k1 may affect secrecy through exchange."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "normalised twin-network response"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 1.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 2
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 3
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 3
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.8488,
+    "by_family": {
+     "logic": {
+      "mean": 1.0,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.8778,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.663,
+      "n": 5
+     }
+    },
+    "applied": 16,
+    "support": {
+     "high": [
+      "analogical",
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "deductive",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic"
+     ],
+     "low": [
+      "counterfactual",
+      "rough_set"
+     ],
+     "spread": 0.6667
+    },
+    "conflict": true,
+    "rationale": "supported by analogical, argumentation, case_based, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual, rough_set; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.88, structural 0.66.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-37dd3d8269fee1f5",
+   "text": "efficient solution of of problems and proof of Hensel lemma may jointly drive efficient algorithms, and their effects may compound.",
+   "pattern": "convergent",
+   "subjects": [
+    "efficient solution of of problems",
+    "proof of Hensel lemma"
+   ],
+   "predicate": "jointly_drive",
+   "object": "efficient algorithms",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "efficient algorithm",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "efficient solution of of problems",
+     "predicate": "causes",
+     "object": "efficient algorithms",
+     "evidence": {
+      "document_id": "2011-03779-p0001",
+      "quote": "We show that the efficient solution of some of these problems result in efficient algorithms for inverting systems of multivariate polynomials corresponding to affine automorphisms, which implies that such problems are as computationally difficult as breaking multivariate encryption.",
+      "start": 519,
+      "end": 803,
+      "chunk_sha256": "4d57a53385b1e1ec04a3f0c1548ad5889d4cdb5d81cbff6109ba9c100c2090ca",
+      "source_class": "source_statement",
+      "evidence_id": "ev-20e477edc0404a"
+     }
+    },
+    {
+     "subject": "proof of Hensel lemma",
+     "predicate": "causes",
+     "object": "efficient algorithm for Hensel lifting",
+     "evidence": {
+      "document_id": "wikipedia-hensel-s-lemma-p0004",
+      "quote": "The proof of Hensel's lemma is constructive, and leads to an efficient algorithm for Hensel lifting, which is fundamental for factoring polynomials, and gives the most efficient known algorithm for exact linear algebra over the rational numbers.",
+      "start": 0,
+      "end": 245,
+      "chunk_sha256": "420cd1b831bc6460468ed6ccd4adb12bc2e602841eb17233e65e1b5600d622aa",
+      "source_class": "source_statement",
+      "evidence_id": "ev-ea3319bfddd3fa"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Vary efficient solution of of problems and proof of Hensel lemma separately and together. The hypothesis fails if the joint change in efficient algorithms equals the sum of the separate changes.",
+   "origin_id": "8e0aedffbac5",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.399,
+    "novelty": 0.623
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2011-03779-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 1.0
+   },
+   "score": 0.815,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 4,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 1.0,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 0
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no parallel single-link chain to map against"
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 0.8773,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "correspondence and index calculus may interact in their effect on first family of algorithms."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "needs a single driver to intervene on"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 1.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 2
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 3
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 0.5,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 2
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.9269,
+    "by_family": {
+     "logic": {
+      "mean": 1.0,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.9333,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.7924,
+      "n": 3
+     }
+    },
+    "applied": 14,
+    "support": {
+     "high": [
+      "abductive",
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "deductive",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic"
+     ],
+     "low": [],
+     "spread": 0.5
+    },
+    "conflict": false,
+    "rationale": "supported by abductive, argumentation, case_based, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; the applicable modes agree; by family: logic 1.00, uncertainty 0.93, structural 0.79.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-4b87df0b1f7c9454",
+   "text": "choice of set and Elkies primes may jointly constrain complexity of generic algorithms, so relieving one may shift the bottleneck to the other.",
+   "pattern": "convergent",
+   "subjects": [
+    "choice of set",
+    "Elkies primes"
+   ],
+   "predicate": "co_constrain",
+   "object": "complexity of generic algorithms",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "complexity of generic algorithm",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "choice of set",
+     "predicate": "constrains",
+     "object": "complexity of generic algorithms",
+     "evidence": {
+      "document_id": "arxiv-https-arxiv-org-abs-math-0606771-p0001",
+      "quote": "The complexity of generic algorithms for solving the constrained DLP depends on the choice of the set.",
+      "start": 205,
+      "end": 307,
+      "chunk_sha256": "257d9d9bef9a3482065e210854445f015d9fe6a84b9804793aa7a73cd9f83970",
+      "source_class": "source_statement",
+      "evidence_id": "ev-80defbd02580f8"
+     }
+    },
+    {
+     "subject": "Elkies primes",
+     "predicate": "constrains",
+     "object": "asymptotic complexity of algorithm",
+     "evidence": {
+      "document_id": "wikipedia-schoof-elkies-atkin-algorithm-p0004",
+      "quote": "In the case of an Atkin prime, we can gain some information from the factorization pattern of \u03a6l(X,j(E)) in \ud835\udd3dl[X], which constrains the possibilities for the number of points modulo l, but the asymptotic complexity of the algorithm depends entirely on the Elkies primes.",
+      "start": 0,
+      "end": 270,
+      "chunk_sha256": "163b54f28d75d73e8766bfc2536e4ace5f88629017a4931468845562cc193809",
+      "source_class": "source_statement",
+      "evidence_id": "ev-9f4a57e7f0a7eb"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Relieve choice of set alone while measuring complexity of generic algorithms. The hypothesis fails if complexity of generic algorithms keeps improving without Elkies primes becoming the binding limit, or if relieving Elkies primes alone has no effect.",
+   "origin_id": "bdd5f1f5bbbe",
+   "origin_scores": {
+    "source_support": 0.55,
+    "deductive_relevance": 0.395,
+    "novelty": 0.608
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "arxiv-https-arxiv-org-abs-math-0606771-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 1.0
+   },
+   "score": 0.815,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 4,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 1.0,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 0
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no parallel single-link chain to map against"
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 0.8553,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "efficient solution of of problems and proof of Hensel lemma may jointly drive efficient algorithms, and their effects may compound."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "needs a single driver to intervene on"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 1.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 2
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 3
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 3
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.9135,
+    "by_family": {
+     "logic": {
+      "mean": 1.0,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.9333,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.7295,
+      "n": 3
+     }
+    },
+    "applied": 14,
+    "support": {
+     "high": [
+      "abductive",
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "deductive",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic"
+     ],
+     "low": [
+      "rough_set"
+     ],
+     "spread": 0.6667
+    },
+    "conflict": true,
+    "rationale": "supported by abductive, argumentation, case_based, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on rough_set; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.93, structural 0.73.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-65b4df52e5f1641e",
+   "text": "distillation algorithms may affect Tampering with the timestamp through resources (read as computational resources).",
+   "pattern": "chain",
+   "subjects": [
+    "distillation algorithms"
+   ],
+   "predicate": "affects",
+   "object": "Tampering with the timestamp",
+   "via": [
+    "resources"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "resource",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "distillation algorithms",
+     "predicate": "decreases",
+     "object": "resources",
+     "evidence": {
+      "document_id": "1002-0537-p0001",
+      "quote": "Other distillation algorithms could reduce the resources for Ising anyons substantially.",
+      "start": 732,
+      "end": 820,
+      "chunk_sha256": "6879a1dfe360bc41074d4bc60e52bc4330703f51f3b0f1b34d6c7710cde516fb",
+      "source_class": "source_statement",
+      "evidence_id": "ev-07fe0ab134a781"
+     }
+    },
+    {
+     "subject": "computational resources",
+     "predicate": "constrains",
+     "object": "Tampering with the timestamp",
+     "evidence": {
+      "document_id": "wikipedia-trusted-timestamping-p0012",
+      "quote": "Tampering with the timestamp would require more computational resources than the rest of the network combined, and cannot be done unnoticed in an actively defended blockchain.",
+      "start": 495,
+      "end": 670,
+      "chunk_sha256": "5ca193181aab8b53293c58e4ca480253efaff8531437d832982198b2b027b2b4",
+      "source_class": "source_statement",
+      "evidence_id": "ev-5dc5d1aa92ff49"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where distillation algorithms differs while other inputs are matched. The hypothesis fails if Tampering with the timestamp does not change with distillation algorithms, or if fixing resources (read as computational resources) removes no part of the effect.",
+   "origin_id": "ffb8956d0c3f",
+   "origin_scores": {
+    "source_support": 0.55,
+    "deductive_relevance": 0.419,
+    "novelty": 0.628
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.6667,
+    "falsifiability": 0.7,
+    "diversity": 0.25
+   },
+   "score": 0.7875,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-9eabc42898e4cf22",
+   "text": "computational resources may explain changes in Tampering with the timestamp that are attributed to distillation algorithms.",
+   "pattern": "direct",
+   "subjects": [
+    "computational resources"
+   ],
+   "predicate": "affects",
+   "object": "Tampering with the timestamp",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "computational resources",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "competing_explanation",
+   "generation": 1,
+   "parent_ids": [
+    "cand-65b4df52e5f1641e"
+   ],
+   "inherited": [
+    "distillation algorithms may affect Tampering with the timestamp through resources (read as computational resources)."
+   ],
+   "added": "Competing driver computational resources of Tampering with the timestamp",
+   "premises": [
+    {
+     "subject": "computational resources",
+     "predicate": "constrains",
+     "object": "Tampering with the timestamp",
+     "evidence": {
+      "document_id": "wikipedia-trusted-timestamping-p0012",
+      "quote": "Tampering with the timestamp would require more computational resources than the rest of the network combined, and cannot be done unnoticed in an actively defended blockchain.",
+      "start": 495,
+      "end": 670,
+      "chunk_sha256": "5ca193181aab8b53293c58e4ca480253efaff8531437d832982198b2b027b2b4",
+      "source_class": "source_statement",
+      "evidence_id": "ev-5dc5d1aa92ff49"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes computational resources varies across the settings where the parent effect was seen."
+   ],
+   "predictions": [
+    "With computational resources held fixed, the parent effect on Tampering with the timestamp shrinks."
+   ],
+   "falsification_test": "Hold computational resources fixed; the competing explanation fails if the parent effect is unchanged.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "wikipedia-trusted-timestamping-p0012",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 1.0,
+    "diversity": 1.0
+   },
+   "score": 0.78,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-34c1a7700d9e576f",
+   "text": "improvements may affect Tampering with the timestamp through resources (read as computational resources).",
+   "pattern": "chain",
+   "subjects": [
+    "improvements"
+   ],
+   "predicate": "affects",
+   "object": "Tampering with the timestamp",
+   "via": [
+    "resources"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "resource",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "improvements",
+     "predicate": "decreases",
+     "object": "resources",
+     "evidence": {
+      "document_id": "1902-02332-p0001",
+      "quote": "We use state-of-the-art optimized circuits, though further improvements in their implementation would also reduce the resources needed to implement these attacks.",
+      "start": 916,
+      "end": 1078,
+      "chunk_sha256": "53fe849d5be715b921a5346606078f7c0db05bd2d934be1bd13a074ca7757b17",
+      "source_class": "source_statement",
+      "evidence_id": "ev-659485d534ed77"
+     }
+    },
+    {
+     "subject": "computational resources",
+     "predicate": "constrains",
+     "object": "Tampering with the timestamp",
+     "evidence": {
+      "document_id": "wikipedia-trusted-timestamping-p0012",
+      "quote": "Tampering with the timestamp would require more computational resources than the rest of the network combined, and cannot be done unnoticed in an actively defended blockchain.",
+      "start": 495,
+      "end": 670,
+      "chunk_sha256": "5ca193181aab8b53293c58e4ca480253efaff8531437d832982198b2b027b2b4",
+      "source_class": "source_statement",
+      "evidence_id": "ev-5dc5d1aa92ff49"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where improvements differs while other inputs are matched. The hypothesis fails if Tampering with the timestamp does not change with improvements, or if fixing resources (read as computational resources) removes no part of the effect.",
+   "origin_id": "da3d4824478f",
+   "origin_scores": {
+    "source_support": 0.55,
+    "deductive_relevance": 0.318,
+    "novelty": 0.6
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.3333,
+    "falsifiability": 0.7,
+    "diversity": 0.25
+   },
+   "score": 0.7375,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-aeef1052db62cf95",
+   "text": "secp256k1 may affect secrecy through exchange.",
+   "pattern": "chain",
+   "subjects": [
+    "secp256k1"
+   ],
+   "predicate": "affects",
+   "object": "secrecy",
+   "via": [
+    "exchange"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "exchange",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "exchange",
+     "evidence": {
+      "document_id": "2509-04097-p0001",
+      "quote": "Whilst many key exchange and digital signature systems still rely on NIST P-256 (secp256r1) and secp256k1, offering around 128-bit security, there is an increasing demand for transparent and reproducible curves at the 256-bit security level.",
+      "start": 62,
+      "end": 303,
+      "chunk_sha256": "19ae8ef114541b181d275a55ec872af550bd74d55eb218ca6802f494779f8760",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4726f51671c7c7"
+     }
+    },
+    {
+     "subject": "exchange",
+     "predicate": "supports",
+     "object": "secrecy",
+     "evidence": {
+      "document_id": "wikipedia-post-quantum-cryptography-p0036",
+      "quote": "Both the Ring-LWE key exchange and supersingular isogeny Diffie\u2013Hellman (SIDH) key exchange can support forward secrecy in one exchange with the other party.",
+      "start": 0,
+      "end": 157,
+      "chunk_sha256": "ec55ccae7b84dad5b1de932c0abdb4992dca2cc260540895a16ef26ae9b2ab17",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4918d1d0f9658a"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where secp256k1 differs while other inputs are matched. The hypothesis fails if secrecy does not change with secp256k1, or if fixing exchange removes no part of the effect.",
+   "origin_id": "1003450300d4",
+   "origin_scores": {
+    "source_support": 0.55,
+    "deductive_relevance": 0.325,
+    "novelty": 0.65
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.0,
+    "falsifiability": 0.7,
+    "diversity": 0.3333
+   },
+   "score": 0.6917,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-e65a33bd6dc85b07",
+   "text": "correspondence and index calculus may interact in their effect on first family of algorithms.",
+   "pattern": "convergent",
+   "subjects": [
+    "correspondence",
+    "index calculus"
+   ],
+   "predicate": "jointly_affect",
+   "object": "first family of algorithms",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "first family of algorithm",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "correspondence",
+     "predicate": "constrains",
+     "object": "first family of algorithms",
+     "evidence": {
+      "document_id": "2307-02879-p0001",
+      "quote": "The first family of algorithms relies on the correspondence between Drinfeld modules and Anderson motives, reducing the computation to linear algebra over a polynomial ring.",
+      "start": 495,
+      "end": 668,
+      "chunk_sha256": "3438efaabab1476b41870406e75a80d335e302e65b99d24a558aa2498868aae8",
+      "source_class": "source_statement",
+      "evidence_id": "ev-09e645a48377cc"
+     }
+    },
+    {
+     "subject": "index calculus",
+     "predicate": "causes",
+     "object": "family of algorithms",
+     "evidence": {
+      "document_id": "wikipedia-index-calculus-algorithm-p0002",
+      "quote": "Dedicated to the discrete logarithm in (\u2124/q\u2124)\u2217 where q is a prime, index calculus leads to a family of algorithms adapted to finite fields and to some families of elliptic curves.",
+      "start": 0,
+      "end": 179,
+      "chunk_sha256": "2e7af27315c44eeea28d91463559504f78693624eab310d2e8232214ec82bfd6",
+      "source_class": "source_statement",
+      "evidence_id": "ev-f1bd303371655a"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Vary correspondence and index calculus separately and together. The hypothesis fails if the joint change in first family of algorithms equals the sum of the separate changes.",
+   "origin_id": "c2cc677a52eb",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.312,
+    "novelty": 0.55
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2307-02879-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 0.6667,
+    "falsifiability": 0.7,
+    "diversity": 1.0
+   },
+   "score": 0.685,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-06a50d3b6308ebe5",
+   "text": "distillation algorithms and improvements may both reduce resources, and their gains may overlap rather than add up.",
+   "pattern": "convergent",
+   "subjects": [
+    "distillation algorithms",
+    "improvements"
+   ],
+   "predicate": "jointly_reduce",
+   "object": "resources",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "resource",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "distillation algorithms",
+     "predicate": "decreases",
+     "object": "resources",
+     "evidence": {
+      "document_id": "1002-0537-p0001",
+      "quote": "Other distillation algorithms could reduce the resources for Ising anyons substantially.",
+      "start": 732,
+      "end": 820,
+      "chunk_sha256": "6879a1dfe360bc41074d4bc60e52bc4330703f51f3b0f1b34d6c7710cde516fb",
+      "source_class": "source_statement",
+      "evidence_id": "ev-07fe0ab134a781"
+     }
+    },
+    {
+     "subject": "improvements",
+     "predicate": "decreases",
+     "object": "resources",
+     "evidence": {
+      "document_id": "1902-02332-p0001",
+      "quote": "We use state-of-the-art optimized circuits, though further improvements in their implementation would also reduce the resources needed to implement these attacks.",
+      "start": 916,
+      "end": 1078,
+      "chunk_sha256": "53fe849d5be715b921a5346606078f7c0db05bd2d934be1bd13a074ca7757b17",
+      "source_class": "source_statement",
+      "evidence_id": "ev-659485d534ed77"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+   ],
+   "predictions": [],
+   "falsification_test": "Measure resources under distillation algorithms alone, improvements alone and both together. The hypothesis fails if the combined reduction equals the sum of the separate reductions.",
+   "origin_id": "06b77e7af016",
+   "origin_scores": {
+    "source_support": 0.55,
+    "deductive_relevance": 0.385,
+    "novelty": 0.628
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "1002-0537-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 0.3,
+    "specificity": 0.3333,
+    "falsifiability": 0.7,
+    "diversity": 0.25
+   },
+   "score": 0.6775,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-31565446cb1e6ef5",
+   "text": "deployed systems and digital signature systems may affect secrecy through secp256k1, exchange.",
+   "pattern": "chain",
+   "subjects": [
+    "deployed systems",
+    "digital signature systems"
+   ],
+   "predicate": "affects",
+   "object": "secrecy",
+   "via": [
+    "secp256k1",
+    "exchange"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "secp256k1",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "recombination",
+   "generation": 1,
+   "parent_ids": [
+    "cand-f8340d746d707521",
+    "cand-aeef1052db62cf95"
+   ],
+   "inherited": [
+    "deployed systems and digital signature systems may move together because both depend on secp256k1.",
+    "secp256k1 may affect secrecy through exchange."
+   ],
+   "added": "New end-to-end conclusion from deployed systems and digital signature systems to secrecy across secp256k1",
+   "premises": [
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "deployed systems",
+     "evidence": {
+      "document_id": "2604-21261-p0001",
+      "quote": "While many deployed systems rely on NIST P-256 and secp256k1, which target approximately 128-bit classical security, higher security applications typically consider curves such as NIST P-521, Curve448, and Brainpool P512.",
+      "start": 384,
+      "end": 605,
+      "chunk_sha256": "995acf803f44385889cdbf9bd05199c05ba2f48aa1309f7960411bb86be20522",
+      "source_class": "source_statement",
+      "evidence_id": "ev-b78f6dcf8efe10"
+     }
+    },
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "digital signature systems",
+     "evidence": {
+      "document_id": "2509-04097-p0001",
+      "quote": "Whilst many key exchange and digital signature systems still rely on NIST P-256 (secp256r1) and secp256k1, offering around 128-bit security, there is an increasing demand for transparent and reproducible curves at the 256-bit security level.",
+      "start": 62,
+      "end": 303,
+      "chunk_sha256": "19ae8ef114541b181d275a55ec872af550bd74d55eb218ca6802f494779f8760",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4726f51671c7c7"
+     }
+    },
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "exchange",
+     "evidence": {
+      "document_id": "2509-04097-p0001",
+      "quote": "Whilst many key exchange and digital signature systems still rely on NIST P-256 (secp256r1) and secp256k1, offering around 128-bit security, there is an increasing demand for transparent and reproducible curves at the 256-bit security level.",
+      "start": 62,
+      "end": 303,
+      "chunk_sha256": "19ae8ef114541b181d275a55ec872af550bd74d55eb218ca6802f494779f8760",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4726f51671c7c7"
+     }
+    },
+    {
+     "subject": "exchange",
+     "predicate": "supports",
+     "object": "secrecy",
+     "evidence": {
+      "document_id": "wikipedia-post-quantum-cryptography-p0036",
+      "quote": "Both the Ring-LWE key exchange and supersingular isogeny Diffie\u2013Hellman (SIDH) key exchange can support forward secrecy in one exchange with the other party.",
+      "start": 0,
+      "end": 157,
+      "chunk_sha256": "ec55ccae7b84dad5b1de932c0abdb4992dca2cc260540895a16ef26ae9b2ab17",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4918d1d0f9658a"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes secp256k1 and secp256k1 name the same quantity.",
+    "Assumes both parent mechanisms operate in the same setting."
+   ],
+   "predictions": [
+    "Changing deployed systems and digital signature systems shifts secrecy in the some direction."
+   ],
+   "falsification_test": "Vary deployed systems and digital signature systems with secp256k1, exchange measured; the hypothesis fails if secrecy does not respond, or responds while secp256k1 is unchanged.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.5,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.4,
+    "falsifiability": 1.0,
+    "diversity": 0.3333
+   },
+   "score": 0.6717,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-08f8e2aa0a0e018f",
+   "text": "computational potentiality and exploration of alternative factoring algorithms may affect limited memory through constraints.",
+   "pattern": "divergent",
+   "subjects": [
+    "computational potentiality",
+    "exploration of alternative factoring algorithms"
+   ],
+   "predicate": "affects",
+   "object": "limited memory",
+   "via": [
+    "constraints"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "constraints",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-e106ca3f1a3d843a"
+   ],
+   "inherited": [
+    "computational potentiality and exploration of alternative factoring algorithms may both follow from constraints: establishing constraints would settle both, but neither settles the other."
+   ],
+   "added": "Downstream consequence on limited memory through constraints",
+   "premises": [
+    {
+     "subject": "constraints",
+     "predicate": "constrains",
+     "object": "computational potentiality",
+     "evidence": {
+      "document_id": "1211-2087-p0001",
+      "quote": "Wireless Sensor Network (WSN) has several major constraints likes inadequate source of energy, restricted computational potentiality and limited memory.",
+      "start": 367,
+      "end": 519,
+      "chunk_sha256": "ff492eea1b3282992f1c4bc1f6329f67c2fdad863354eb711cdb062b7604a1b7",
+      "source_class": "source_statement",
+      "evidence_id": "ev-14764bac447b09"
+     }
+    },
+    {
+     "subject": "constraints",
+     "predicate": "supports",
+     "object": "exploration of alternative factoring algorithms",
+     "evidence": {
+      "document_id": "2606-17647-p0001",
+      "quote": "These constraints have motivated the exploration of alternative factoring algorithms with different structural and resource trade-offs.",
+      "start": 503,
+      "end": 638,
+      "chunk_sha256": "595aa47f5169d156f16e42d0ab3e9b921d286c3c86b14fdfa111933d64dd44a4",
+      "source_class": "source_statement",
+      "evidence_id": "ev-69706175a36d88"
+     }
+    },
+    {
+     "subject": "constraints",
+     "predicate": "constrains",
+     "object": "limited memory",
+     "evidence": {
+      "document_id": "1211-2087-p0001",
+      "quote": "Wireless Sensor Network (WSN) has several major constraints likes inadequate source of energy, restricted computational potentiality and limited memory.",
+      "start": 367,
+      "end": 519,
+      "chunk_sha256": "ff492eea1b3282992f1c4bc1f6329f67c2fdad863354eb711cdb062b7604a1b7",
+      "source_class": "source_statement",
+      "evidence_id": "ev-14764bac447b09"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "Assumes the effect on constraints is large enough to move limited memory."
+   ],
+   "predictions": [
+    "Settings with higher computational potentiality and exploration of alternative factoring algorithms show a shifted limited memory."
+   ],
+   "falsification_test": "Hold constraints fixed; the extension fails if limited memory still responds, or if limited memory does not respond when constraints changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "1211-2087-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.3333,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 0.75,
+    "falsifiability": 1.0,
+    "diversity": 0.25
+   },
+   "score": 0.5383,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-f42e164f30e4d905",
+   "text": "limited memory and exploration of alternative factoring algorithms may affect computational potentiality through constraints.",
+   "pattern": "divergent",
+   "subjects": [
+    "limited memory",
+    "exploration of alternative factoring algorithms"
+   ],
+   "predicate": "affects",
+   "object": "computational potentiality",
+   "via": [
+    "constraints"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "constraints",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-1b56b42d50ada04a"
+   ],
+   "inherited": [
+    "limited memory and exploration of alternative factoring algorithms may both follow from constraints: establishing constraints would settle both, but neither settles the other."
+   ],
+   "added": "Downstream consequence on computational potentiality through constraints",
+   "premises": [
+    {
+     "subject": "constraints",
+     "predicate": "constrains",
+     "object": "limited memory",
+     "evidence": {
+      "document_id": "1211-2087-p0001",
+      "quote": "Wireless Sensor Network (WSN) has several major constraints likes inadequate source of energy, restricted computational potentiality and limited memory.",
+      "start": 367,
+      "end": 519,
+      "chunk_sha256": "ff492eea1b3282992f1c4bc1f6329f67c2fdad863354eb711cdb062b7604a1b7",
+      "source_class": "source_statement",
+      "evidence_id": "ev-14764bac447b09"
+     }
+    },
+    {
+     "subject": "constraints",
+     "predicate": "supports",
+     "object": "exploration of alternative factoring algorithms",
+     "evidence": {
+      "document_id": "2606-17647-p0001",
+      "quote": "These constraints have motivated the exploration of alternative factoring algorithms with different structural and resource trade-offs.",
+      "start": 503,
+      "end": 638,
+      "chunk_sha256": "595aa47f5169d156f16e42d0ab3e9b921d286c3c86b14fdfa111933d64dd44a4",
+      "source_class": "source_statement",
+      "evidence_id": "ev-69706175a36d88"
+     }
+    },
+    {
+     "subject": "constraints",
+     "predicate": "constrains",
+     "object": "computational potentiality",
+     "evidence": {
+      "document_id": "1211-2087-p0001",
+      "quote": "Wireless Sensor Network (WSN) has several major constraints likes inadequate source of energy, restricted computational potentiality and limited memory.",
+      "start": 367,
+      "end": 519,
+      "chunk_sha256": "ff492eea1b3282992f1c4bc1f6329f67c2fdad863354eb711cdb062b7604a1b7",
+      "source_class": "source_statement",
+      "evidence_id": "ev-14764bac447b09"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "Assumes the effect on constraints is large enough to move computational potentiality."
+   ],
+   "predictions": [
+    "Settings with higher limited memory and exploration of alternative factoring algorithms show a shifted computational potentiality."
+   ],
+   "falsification_test": "Hold constraints fixed; the extension fails if computational potentiality still responds, or if computational potentiality does not respond when constraints changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "1211-2087-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.3333,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 0.75,
+    "falsifiability": 1.0,
+    "diversity": 0.25
+   },
+   "score": 0.5383,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-ddf34ced9345a7d8",
+   "text": "resources and space usage of Regev factoring algorithm may affect Tampering with the timestamp through improvements, resources.",
+   "pattern": "chain",
+   "subjects": [
+    "resources",
+    "space usage of Regev factoring algorithm"
+   ],
+   "predicate": "affects",
+   "object": "Tampering with the timestamp",
+   "via": [
+    "improvements",
+    "resources"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "improvements",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "recombination",
+   "generation": 1,
+   "parent_ids": [
+    "cand-092e2aac626e55a2",
+    "cand-34c1a7700d9e576f"
+   ],
+   "inherited": [
+    "resources and space usage of Regev factoring algorithm may move together because both depend on improvements.",
+    "improvements may affect Tampering with the timestamp through resources (read as computational resources)."
+   ],
+   "added": "New end-to-end conclusion from resources and space usage of Regev factoring algorithm to Tampering with the timestamp across improvements",
+   "premises": [
+    {
+     "subject": "improvements",
+     "predicate": "decreases",
+     "object": "resources",
+     "evidence": {
+      "document_id": "1902-02332-p0001",
+      "quote": "We use state-of-the-art optimized circuits, though further improvements in their implementation would also reduce the resources needed to implement these attacks.",
+      "start": 916,
+      "end": 1078,
+      "chunk_sha256": "53fe849d5be715b921a5346606078f7c0db05bd2d934be1bd13a074ca7757b17",
+      "source_class": "source_statement",
+      "evidence_id": "ev-659485d534ed77"
+     }
+    },
+    {
+     "subject": "improvements",
+     "predicate": "decreases",
+     "object": "space usage of Regev factoring algorithm",
+     "evidence": {
+      "document_id": "2610-06733-p0001",
+      "quote": "Our improvements reduce the space usage of Regev's factoring algorithm to $n+M(n)+O(\\sqrt{n})$, where $M(n)$ is the space required for an in-place multiplication.",
+      "start": 1016,
+      "end": 1178,
+      "chunk_sha256": "61f85085fb10aeebcf24b54551df6bba262076fb27905cb867832a8788de28e9",
+      "source_class": "source_statement",
+      "evidence_id": "ev-6e11644bf2a666"
+     }
+    },
+    {
+     "subject": "computational resources",
+     "predicate": "constrains",
+     "object": "Tampering with the timestamp",
+     "evidence": {
+      "document_id": "wikipedia-trusted-timestamping-p0012",
+      "quote": "Tampering with the timestamp would require more computational resources than the rest of the network combined, and cannot be done unnoticed in an actively defended blockchain.",
+      "start": 495,
+      "end": 670,
+      "chunk_sha256": "5ca193181aab8b53293c58e4ca480253efaff8531437d832982198b2b027b2b4",
+      "source_class": "source_statement",
+      "evidence_id": "ev-5dc5d1aa92ff49"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes improvements and improvements name the same quantity.",
+    "Assumes both parent mechanisms operate in the same setting."
+   ],
+   "predictions": [
+    "Changing resources and space usage of Regev factoring algorithm shifts Tampering with the timestamp in the some direction."
+   ],
+   "falsification_test": "Vary resources and space usage of Regev factoring algorithm with improvements, resources measured; the hypothesis fails if Tampering with the timestamp does not respond, or responds while improvements is unchanged.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "wikipedia-trusted-timestamping-p0012",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.5,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 0.4,
+    "falsifiability": 1.0,
+    "diversity": 0.25
+   },
+   "score": 0.5275,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-cd2782a0476f3554",
+   "text": "deployed systems and exchange may affect secrecy through secp256k1, exchange.",
+   "pattern": "chain",
+   "subjects": [
+    "deployed systems",
+    "exchange"
+   ],
+   "predicate": "affects",
+   "object": "secrecy",
+   "via": [
+    "secp256k1",
+    "exchange"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "secp256k1",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "recombination",
+   "generation": 1,
+   "parent_ids": [
+    "cand-d2b2510688936472",
+    "cand-aeef1052db62cf95"
+   ],
+   "inherited": [
+    "deployed systems and exchange may move together because both depend on secp256k1.",
+    "secp256k1 may affect secrecy through exchange."
+   ],
+   "added": "New end-to-end conclusion from deployed systems and exchange to secrecy across secp256k1",
+   "premises": [
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "deployed systems",
+     "evidence": {
+      "document_id": "2604-21261-p0001",
+      "quote": "While many deployed systems rely on NIST P-256 and secp256k1, which target approximately 128-bit classical security, higher security applications typically consider curves such as NIST P-521, Curve448, and Brainpool P512.",
+      "start": 384,
+      "end": 605,
+      "chunk_sha256": "995acf803f44385889cdbf9bd05199c05ba2f48aa1309f7960411bb86be20522",
+      "source_class": "source_statement",
+      "evidence_id": "ev-b78f6dcf8efe10"
+     }
+    },
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "exchange",
+     "evidence": {
+      "document_id": "2509-04097-p0001",
+      "quote": "Whilst many key exchange and digital signature systems still rely on NIST P-256 (secp256r1) and secp256k1, offering around 128-bit security, there is an increasing demand for transparent and reproducible curves at the 256-bit security level.",
+      "start": 62,
+      "end": 303,
+      "chunk_sha256": "19ae8ef114541b181d275a55ec872af550bd74d55eb218ca6802f494779f8760",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4726f51671c7c7"
+     }
+    },
+    {
+     "subject": "exchange",
+     "predicate": "supports",
+     "object": "secrecy",
+     "evidence": {
+      "document_id": "wikipedia-post-quantum-cryptography-p0036",
+      "quote": "Both the Ring-LWE key exchange and supersingular isogeny Diffie\u2013Hellman (SIDH) key exchange can support forward secrecy in one exchange with the other party.",
+      "start": 0,
+      "end": 157,
+      "chunk_sha256": "ec55ccae7b84dad5b1de932c0abdb4992dca2cc260540895a16ef26ae9b2ab17",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4918d1d0f9658a"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes secp256k1 and secp256k1 name the same quantity.",
+    "Assumes both parent mechanisms operate in the same setting."
+   ],
+   "predictions": [
+    "Changing deployed systems and exchange shifts secrecy in the some direction."
+   ],
+   "falsification_test": "Vary deployed systems and exchange with secp256k1, exchange measured; the hypothesis fails if secrecy does not respond, or responds while secp256k1 is unchanged.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "1910-04351-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.5,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 0.2,
+    "falsifiability": 1.0,
+    "diversity": 0.3333
+   },
+   "score": 0.5017,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-8a4709bc815dacf9",
+   "text": "deployed systems and exchange may affect digital signature systems through secp256k1.",
+   "pattern": "divergent",
+   "subjects": [
+    "deployed systems",
+    "exchange"
+   ],
+   "predicate": "affects",
+   "object": "digital signature systems",
+   "via": [
+    "secp256k1"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "secp256k1",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-d2b2510688936472"
+   ],
+   "inherited": [
+    "deployed systems and exchange may move together because both depend on secp256k1."
+   ],
+   "added": "Downstream consequence on digital signature systems through secp256k1",
+   "premises": [
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "deployed systems",
+     "evidence": {
+      "document_id": "2604-21261-p0001",
+      "quote": "While many deployed systems rely on NIST P-256 and secp256k1, which target approximately 128-bit classical security, higher security applications typically consider curves such as NIST P-521, Curve448, and Brainpool P512.",
+      "start": 384,
+      "end": 605,
+      "chunk_sha256": "995acf803f44385889cdbf9bd05199c05ba2f48aa1309f7960411bb86be20522",
+      "source_class": "source_statement",
+      "evidence_id": "ev-b78f6dcf8efe10"
+     }
+    },
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "exchange",
+     "evidence": {
+      "document_id": "2509-04097-p0001",
+      "quote": "Whilst many key exchange and digital signature systems still rely on NIST P-256 (secp256r1) and secp256k1, offering around 128-bit security, there is an increasing demand for transparent and reproducible curves at the 256-bit security level.",
+      "start": 62,
+      "end": 303,
+      "chunk_sha256": "19ae8ef114541b181d275a55ec872af550bd74d55eb218ca6802f494779f8760",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4726f51671c7c7"
+     }
+    },
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "digital signature systems",
+     "evidence": {
+      "document_id": "2509-04097-p0001",
+      "quote": "Whilst many key exchange and digital signature systems still rely on NIST P-256 (secp256r1) and secp256k1, offering around 128-bit security, there is an increasing demand for transparent and reproducible curves at the 256-bit security level.",
+      "start": 62,
+      "end": 303,
+      "chunk_sha256": "19ae8ef114541b181d275a55ec872af550bd74d55eb218ca6802f494779f8760",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4726f51671c7c7"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "Assumes the effect on secp256k1 is large enough to move digital signature systems."
+   ],
+   "predictions": [
+    "Settings with higher deployed systems and exchange show a shifted digital signature systems."
+   ],
+   "falsification_test": "Hold secp256k1 fixed; the extension fails if digital signature systems still responds, or if digital signature systems does not respond when secp256k1 changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2404-16837-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.3333,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 0.5,
+    "falsifiability": 1.0,
+    "diversity": 0.25
+   },
+   "score": 0.5008,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-e12baed0fe083e4c",
+   "text": "deployed systems and digital signature systems may affect exchange through secp256k1.",
+   "pattern": "divergent",
+   "subjects": [
+    "deployed systems",
+    "digital signature systems"
+   ],
+   "predicate": "affects",
+   "object": "exchange",
+   "via": [
+    "secp256k1"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "secp256k1",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-f8340d746d707521"
+   ],
+   "inherited": [
+    "deployed systems and digital signature systems may move together because both depend on secp256k1."
+   ],
+   "added": "Downstream consequence on exchange through secp256k1",
+   "premises": [
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "deployed systems",
+     "evidence": {
+      "document_id": "2604-21261-p0001",
+      "quote": "While many deployed systems rely on NIST P-256 and secp256k1, which target approximately 128-bit classical security, higher security applications typically consider curves such as NIST P-521, Curve448, and Brainpool P512.",
+      "start": 384,
+      "end": 605,
+      "chunk_sha256": "995acf803f44385889cdbf9bd05199c05ba2f48aa1309f7960411bb86be20522",
+      "source_class": "source_statement",
+      "evidence_id": "ev-b78f6dcf8efe10"
+     }
+    },
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "digital signature systems",
+     "evidence": {
+      "document_id": "2509-04097-p0001",
+      "quote": "Whilst many key exchange and digital signature systems still rely on NIST P-256 (secp256r1) and secp256k1, offering around 128-bit security, there is an increasing demand for transparent and reproducible curves at the 256-bit security level.",
+      "start": 62,
+      "end": 303,
+      "chunk_sha256": "19ae8ef114541b181d275a55ec872af550bd74d55eb218ca6802f494779f8760",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4726f51671c7c7"
+     }
+    },
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "exchange",
+     "evidence": {
+      "document_id": "2509-04097-p0001",
+      "quote": "Whilst many key exchange and digital signature systems still rely on NIST P-256 (secp256r1) and secp256k1, offering around 128-bit security, there is an increasing demand for transparent and reproducible curves at the 256-bit security level.",
+      "start": 62,
+      "end": 303,
+      "chunk_sha256": "19ae8ef114541b181d275a55ec872af550bd74d55eb218ca6802f494779f8760",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4726f51671c7c7"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "Assumes the effect on secp256k1 is large enough to move exchange."
+   ],
+   "predictions": [
+    "Settings with higher deployed systems and digital signature systems show a shifted exchange."
+   ],
+   "falsification_test": "Hold secp256k1 fixed; the extension fails if exchange still responds, or if exchange does not respond when secp256k1 changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2404-16837-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.3333,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 0.5,
+    "falsifiability": 1.0,
+    "diversity": 0.25
+   },
+   "score": 0.5008,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-1b56b42d50ada04a",
+   "text": "limited memory and exploration of alternative factoring algorithms may both follow from constraints: establishing constraints would settle both, but neither settles the other.",
+   "pattern": "divergent",
+   "subjects": [
+    "limited memory",
+    "exploration of alternative factoring algorithms"
+   ],
+   "predicate": "common_ground",
+   "object": "constraints",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "constraint",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "constraints",
+     "predicate": "constrains",
+     "object": "limited memory",
+     "evidence": {
+      "document_id": "1211-2087-p0001",
+      "quote": "Wireless Sensor Network (WSN) has several major constraints likes inadequate source of energy, restricted computational potentiality and limited memory.",
+      "start": 367,
+      "end": 519,
+      "chunk_sha256": "ff492eea1b3282992f1c4bc1f6329f67c2fdad863354eb711cdb062b7604a1b7",
+      "source_class": "source_statement",
+      "evidence_id": "ev-14764bac447b09"
+     }
+    },
+    {
+     "subject": "constraints",
+     "predicate": "supports",
+     "object": "exploration of alternative factoring algorithms",
+     "evidence": {
+      "document_id": "2606-17647-p0001",
+      "quote": "These constraints have motivated the exploration of alternative factoring algorithms with different structural and resource trade-offs.",
+      "start": 503,
+      "end": 638,
+      "chunk_sha256": "595aa47f5169d156f16e42d0ab3e9b921d286c3c86b14fdfa111933d64dd44a4",
+      "source_class": "source_statement",
+      "evidence_id": "ev-69706175a36d88"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+   ],
+   "predictions": [],
+   "falsification_test": "Find a position that keeps limited memory and rejects exploration of alternative factoring algorithms, or the reverse, without giving up constraints. The hypothesis fails if such a position is coherent.",
+   "origin_id": "bb2a554415ae",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.341,
+    "novelty": 0.623
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "1211-2087-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 0.6667,
+    "falsifiability": 0.7,
+    "diversity": 0.25
+   },
+   "score": 0.3975,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-e106ca3f1a3d843a",
+   "text": "computational potentiality and exploration of alternative factoring algorithms may both follow from constraints: establishing constraints would settle both, but neither settles the other.",
+   "pattern": "divergent",
+   "subjects": [
+    "computational potentiality",
+    "exploration of alternative factoring algorithms"
+   ],
+   "predicate": "common_ground",
+   "object": "constraints",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "constraint",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "constraints",
+     "predicate": "constrains",
+     "object": "computational potentiality",
+     "evidence": {
+      "document_id": "1211-2087-p0001",
+      "quote": "Wireless Sensor Network (WSN) has several major constraints likes inadequate source of energy, restricted computational potentiality and limited memory.",
+      "start": 367,
+      "end": 519,
+      "chunk_sha256": "ff492eea1b3282992f1c4bc1f6329f67c2fdad863354eb711cdb062b7604a1b7",
+      "source_class": "source_statement",
+      "evidence_id": "ev-14764bac447b09"
+     }
+    },
+    {
+     "subject": "constraints",
+     "predicate": "supports",
+     "object": "exploration of alternative factoring algorithms",
+     "evidence": {
+      "document_id": "2606-17647-p0001",
+      "quote": "These constraints have motivated the exploration of alternative factoring algorithms with different structural and resource trade-offs.",
+      "start": 503,
+      "end": 638,
+      "chunk_sha256": "595aa47f5169d156f16e42d0ab3e9b921d286c3c86b14fdfa111933d64dd44a4",
+      "source_class": "source_statement",
+      "evidence_id": "ev-69706175a36d88"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+   ],
+   "predictions": [],
+   "falsification_test": "Find a position that keeps computational potentiality and rejects exploration of alternative factoring algorithms, or the reverse, without giving up constraints. The hypothesis fails if such a position is coherent.",
+   "origin_id": "57502b066010",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.348,
+    "novelty": 0.623
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "1211-2087-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 0.6667,
+    "falsifiability": 0.7,
+    "diversity": 0.25
+   },
+   "score": 0.3975,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-f8340d746d707521",
+   "text": "deployed systems and digital signature systems may move together because both depend on secp256k1.",
+   "pattern": "divergent",
+   "subjects": [
+    "deployed systems",
+    "digital signature systems"
+   ],
+   "predicate": "common_driver",
+   "object": "secp256k1",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "secp256k1",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "deployed systems",
+     "evidence": {
+      "document_id": "2604-21261-p0001",
+      "quote": "While many deployed systems rely on NIST P-256 and secp256k1, which target approximately 128-bit classical security, higher security applications typically consider curves such as NIST P-521, Curve448, and Brainpool P512.",
+      "start": 384,
+      "end": 605,
+      "chunk_sha256": "995acf803f44385889cdbf9bd05199c05ba2f48aa1309f7960411bb86be20522",
+      "source_class": "source_statement",
+      "evidence_id": "ev-b78f6dcf8efe10"
+     }
+    },
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "digital signature systems",
+     "evidence": {
+      "document_id": "2509-04097-p0001",
+      "quote": "Whilst many key exchange and digital signature systems still rely on NIST P-256 (secp256r1) and secp256k1, offering around 128-bit security, there is an increasing demand for transparent and reproducible curves at the 256-bit security level.",
+      "start": 62,
+      "end": 303,
+      "chunk_sha256": "19ae8ef114541b181d275a55ec872af550bd74d55eb218ca6802f494779f8760",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4726f51671c7c7"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+   ],
+   "predictions": [],
+   "falsification_test": "Track deployed systems and digital signature systems across periods where secp256k1 changes and where it does not. The hypothesis fails if they co-vary just as strongly when secp256k1 is held fixed.",
+   "origin_id": "e83234b11df5",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.408,
+    "novelty": 0.578
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "1808-02988-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 0.6667,
+    "falsifiability": 0.7,
+    "diversity": 0.25
+   },
+   "score": 0.3975,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-092e2aac626e55a2",
+   "text": "resources and space usage of Regev factoring algorithm may move together because both depend on improvements.",
+   "pattern": "divergent",
+   "subjects": [
+    "resources",
+    "space usage of Regev factoring algorithm"
+   ],
+   "predicate": "common_driver",
+   "object": "improvements",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "improvement",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "improvements",
+     "predicate": "decreases",
+     "object": "resources",
+     "evidence": {
+      "document_id": "1902-02332-p0001",
+      "quote": "We use state-of-the-art optimized circuits, though further improvements in their implementation would also reduce the resources needed to implement these attacks.",
+      "start": 916,
+      "end": 1078,
+      "chunk_sha256": "53fe849d5be715b921a5346606078f7c0db05bd2d934be1bd13a074ca7757b17",
+      "source_class": "source_statement",
+      "evidence_id": "ev-659485d534ed77"
+     }
+    },
+    {
+     "subject": "improvements",
+     "predicate": "decreases",
+     "object": "space usage of Regev factoring algorithm",
+     "evidence": {
+      "document_id": "2610-06733-p0001",
+      "quote": "Our improvements reduce the space usage of Regev's factoring algorithm to $n+M(n)+O(\\sqrt{n})$, where $M(n)$ is the space required for an in-place multiplication.",
+      "start": 1016,
+      "end": 1178,
+      "chunk_sha256": "61f85085fb10aeebcf24b54551df6bba262076fb27905cb867832a8788de28e9",
+      "source_class": "source_statement",
+      "evidence_id": "ev-6e11644bf2a666"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+   ],
+   "predictions": [],
+   "falsification_test": "Track resources and space usage of Regev factoring algorithm across periods where improvements changes and where it does not. The hypothesis fails if they co-vary just as strongly when improvements is held fixed.",
+   "origin_id": "b74e3c0478af",
+   "origin_scores": {
+    "source_support": 0.55,
+    "deductive_relevance": 0.477,
+    "novelty": 0.577
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "1902-02332-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 0.3333,
+    "falsifiability": 0.7,
+    "diversity": 1.0
+   },
+   "score": 0.385,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-d2b2510688936472",
+   "text": "deployed systems and exchange may move together because both depend on secp256k1.",
+   "pattern": "divergent",
+   "subjects": [
+    "deployed systems",
+    "exchange"
+   ],
+   "predicate": "common_driver",
+   "object": "secp256k1",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "secp256k1",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "deployed systems",
+     "evidence": {
+      "document_id": "2604-21261-p0001",
+      "quote": "While many deployed systems rely on NIST P-256 and secp256k1, which target approximately 128-bit classical security, higher security applications typically consider curves such as NIST P-521, Curve448, and Brainpool P512.",
+      "start": 384,
+      "end": 605,
+      "chunk_sha256": "995acf803f44385889cdbf9bd05199c05ba2f48aa1309f7960411bb86be20522",
+      "source_class": "source_statement",
+      "evidence_id": "ev-b78f6dcf8efe10"
+     }
+    },
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "exchange",
+     "evidence": {
+      "document_id": "2509-04097-p0001",
+      "quote": "Whilst many key exchange and digital signature systems still rely on NIST P-256 (secp256r1) and secp256k1, offering around 128-bit security, there is an increasing demand for transparent and reproducible curves at the 256-bit security level.",
+      "start": 62,
+      "end": 303,
+      "chunk_sha256": "19ae8ef114541b181d275a55ec872af550bd74d55eb218ca6802f494779f8760",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4726f51671c7c7"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+   ],
+   "predictions": [],
+   "falsification_test": "Track deployed systems and exchange across periods where secp256k1 changes and where it does not. The hypothesis fails if they co-vary just as strongly when secp256k1 is held fixed.",
+   "origin_id": "ffbbeb7ed195",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.4,
+    "novelty": 0.663
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2504-09584-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 0.3333,
+    "falsifiability": 0.7,
+    "diversity": 0.25
+   },
+   "score": 0.3475,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  }
+ ],
+ "generations": [
+  {
+   "generation": 0,
+   "population": 13,
+   "archive": 38,
+   "best_score": 0.825,
+   "mechanisms": 9,
+   "new": 38
+  },
+  {
+   "generation": 1,
+   "population": 23,
+   "archive": 50,
+   "best_score": 0.8575,
+   "mechanisms": 11,
+   "new": 12
+  },
+  {
+   "generation": 2,
+   "population": 23,
+   "archive": 55,
+   "best_score": 0.8575,
+   "mechanisms": 11,
+   "new": 5,
+   "exhausted": true
+  },
+  {
+   "generation": 3,
+   "population": 23,
+   "archive": 55,
+   "best_score": 0.8575,
+   "mechanisms": 11,
+   "new": 0
+  }
+ ],
+ "producers": {
+  "frontier": {
+   "producer": "frontier",
+   "status": "hypotheses",
+   "returned": 38,
+   "survivors": 38,
+   "relation_edges": 699,
+   "scoped_edges": 212,
+   "candidates_rejected": {
+    "abductive:incoherent_composition": 37,
+    "abductive:no_explanatory_relation": 2,
+    "abductive:unrelated_bridge": 437,
+    "pre_thinker:artefact": 71,
+    "pre_thinker:circular": 2,
+    "pre_thinker:generic_term": 1,
+    "pre_thinker:malformed": 857,
+    "pre_thinker:single_source": 16
+   },
+   "topic_terms": [
+    "shor",
+    "algorithm",
+    "resource",
+    "estimate",
+    "breaking",
+    "secp256k1"
+   ],
+   "focus_terms": [
+    "shor",
+    "algorithm",
+    "resource",
+    "estimate",
+    "breaking",
+    "secp256k1"
+   ],
+   "topic_match": {
+    "focus_terms": [
+     "algorithm",
+     "breaking",
+     "estimate",
+     "resource",
+     "secp256k1",
+     "shor"
+    ],
+    "matched_chunks": 910,
+    "on_topic_share": 0.34,
+    "drift_warning": null
+   },
+   "incomplete": false,
+   "stop_reason": null
+  },
+  "invention": {
+   "producer": "invention",
+   "status": "insufficient_evidence",
+   "returned": 0,
+   "relationships": 0,
+   "complete": true,
+   "reasoning_recovery": {
+    "schema": "reasoning-recovery-v1",
+    "topic": "Shor algorithm resource estimates for breaking secp256k1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "nodes_used": [
+     "fuzzy",
+     "inductive",
+     "evidential",
+     "abductive"
+    ],
+    "leads": [
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "Shor algorithm resource estimates for breaking secp256k1 is conceptually close to \u201cNIST P-256\u201d (membership 0.35); that term constrains \u201cexchange\u201d in the sources.",
+      "confidence": 0.3474,
+      "membership": 0.3474,
+      "anchor": "NIST P-256",
+      "relation": "constrains",
+      "endpoint": "exchange",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "2509-04097-p0001",
+        "quote": "Whilst many key exchange and digital signature systems still rely on NIST P-256 (secp256r1) and secp256k1, offering around 128-bit security, there is an increasing demand for transparent and reproducible curves at the 256-bit security level.",
+        "start": 62,
+        "end": 303
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3474,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6737
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "Shor algorithm resource estimates for breaking secp256k1 is conceptually close to \u201cNIST P-256\u201d (membership 0.35); that term constrains \u201cdigital signature systems\u201d in the sources.",
+      "confidence": 0.3474,
+      "membership": 0.3474,
+      "anchor": "NIST P-256",
+      "relation": "constrains",
+      "endpoint": "digital signature systems",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "2509-04097-p0001",
+        "quote": "Whilst many key exchange and digital signature systems still rely on NIST P-256 (secp256r1) and secp256k1, offering around 128-bit security, there is an increasing demand for transparent and reproducible curves at the 256-bit security level.",
+        "start": 62,
+        "end": 303
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3474,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6737
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "Shor algorithm resource estimates for breaking secp256k1 is conceptually close to \u201cNIST P-256\u201d (membership 0.35); that term constrains \u201cdeployed systems\u201d in the sources.",
+      "confidence": 0.3474,
+      "membership": 0.3474,
+      "anchor": "NIST P-256",
+      "relation": "constrains",
+      "endpoint": "deployed systems",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "2604-21261-p0001",
+        "quote": "While many deployed systems rely on NIST P-256 and secp256k1, which target approximately 128-bit classical security, higher security applications typically consider curves such as NIST P-521, Curve448, and Brainpool P512.",
+        "start": 384,
+        "end": 605
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3474,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6737
+      }
+     }
+    ],
+    "status": "advisory_leads",
+    "neighbourhood": [
+     {
+      "term": "NIST P-256",
+      "cosine": 0.7063,
+      "membership": 0.3474
+     },
+     {
+      "term": "related suspicious aspects of NIST P",
+      "cosine": 0.6741,
+      "membership": 0.2758
+     },
+     {
+      "term": "quantum error correction",
+      "cosine": 0.6616,
+      "membership": 0.248
+     },
+     {
+      "term": "constant time CSIDH-512 design",
+      "cosine": 0.6578,
+      "membership": 0.2396
+     },
+     {
+      "term": "time lower bounds",
+      "cosine": 0.6576,
+      "membership": 0.2392
+     },
+     {
+      "term": "limitations of noisy intermediate scale quantum",
+      "cosine": 0.6566,
+      "membership": 0.237
+     },
+     {
+      "term": "Designs for quantum error correction",
+      "cosine": 0.6535,
+      "membership": 0.2299
+     },
+     {
+      "term": "refuted 2026 claim of efficient quantum",
+      "cosine": 0.6473,
+      "membership": 0.2163
+     },
+     {
+      "term": "835 logical qubits",
+      "cosine": 0.6449,
+      "membership": 0.211
+     },
+     {
+      "term": "high computational cost large model sizes",
+      "cosine": 0.6419,
+      "membership": 0.2043
+     }
+    ]
+   }
+  }
+ },
+ "producer_contributions": {
+  "cpu_synthesis": 10,
+  "frontier": 13
+ },
+ "operator_contributions": {
+  "competing_explanation": 3,
+  "downstream_extension": 6,
+  "recombination": 8
+ },
+ "synthesized_in_final": 10,
+ "rejected": 57,
+ "rejected_reasons": {
+  "duplicate": 36,
+  "weak term '$S' (malformed)": 6,
+  "weak term 'result' (meta_noun)": 6,
+  "weak term 'two technical ingredients' (malformed)": 3,
+  "weak term 'systems' (malformed)": 3,
+  "weak term 'few existing works' (malformed)": 3
+ },
+ "quarantined": [
+  {
+   "candidate_id": "cand-4113799e5c16c57f",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "direct Boolean mapping may constrain Realizing this transition through Conventional designs (read as design)."
+  },
+  {
+   "candidate_id": "cand-2a0ce93695071e1d",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "performance of proposed scheme may reduce meaningful outputs through computation."
+  },
+  {
+   "candidate_id": "cand-605af4c3de0db3ab",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "design may increase meaningful outputs through computation."
+  },
+  {
+   "candidate_id": "cand-d9abfb4c4b35193e",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "O(log4q and transformer may jointly constrain multiplication, so relieving one may shift the bottleneck to the other."
+  },
+  {
+   "candidate_id": "cand-ec53fcd1934b6741",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "Finesse may affect Realizing this transition through design."
+  },
+  {
+   "candidate_id": "cand-6fd67dcb8aeec310",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "deployed cryptocurrencies and privacy protocols may move together because both depend on elliptic curve cryptography."
+  },
+  {
+   "candidate_id": "cand-33130e46493f059b",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "elliptic curve cryptography may constrain Securing the massive, long-lived data streams through privacy protocols (read as protocols)."
+  },
+  {
+   "candidate_id": "cand-64e669fc61fe4ba3",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "Realizing this transition and computation may move together because both depend on design."
+  },
+  {
+   "candidate_id": "cand-dc1d1a7b1d86b611",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "blockchain platforms and privacy protocols may move together because both depend on elliptic curve cryptography."
+  },
+  {
+   "candidate_id": "cand-ecc2c05a15a6e660",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "structure of abelian groups may constrain Securing the massive, long-lived data streams through public key exchange protocols (read as protocols)."
+  },
+  {
+   "candidate_id": "cand-f76c48fe1f45f13b",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "security of elliptic curve cryptography and security of energy supply may move together because both depend on ability."
+  },
+  {
+   "candidate_id": "cand-9cd182bebd4c9b94",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "deployed systems and digital signature systems may move together because both depend on NIST P-256."
+  },
+  {
+   "candidate_id": "cand-3750e7baf653e7f2",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "ability and secrecy of per nonce may jointly constrain security of elliptic curve cryptography, so relieving one may shift the bottleneck to the other."
+  },
+  {
+   "candidate_id": "cand-c167d85d1b408158",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "direct Boolean mapping and Finesse may interact in their effect on Conventional designs."
+  },
+  {
+   "candidate_id": "cand-5f01fb8f47b84e9c",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "structure of abelian groups may affect total delay of authentication phase through public key exchange protocols (read as protocol)."
+  },
+  {
+   "candidate_id": "cand-e7a96b10f26418f9",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "elliptic curve discrete logarithm problem may constrain Securing the massive, long-lived data streams through protocols."
+  },
+  {
+   "candidate_id": "cand-c7209f737d826fb0",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "elliptic curve discrete logarithm problem may affect total delay of authentication phase through protocols."
+  },
+  {
+   "candidate_id": "cand-f1af16f09133c646",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "NIST P-256 may affect secrecy through exchange."
+  },
+  {
+   "candidate_id": "cand-354d4717d0a7a590",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "Realizing this transition and PBC accelerators may move together because both depend on design."
+  },
+  {
+   "candidate_id": "cand-d7663c2c09005fbf",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "deployed systems and exchange may move together because both depend on NIST P-256."
+  }
+ ],
+ "deepened": 3,
+ "reasoned": 5,
+ "weights": {
+  "evidence": 0.25,
+  "coherence": 0.2,
+  "novelty": 0.2,
+  "specificity": 0.15,
+  "falsifiability": 0.15,
+  "diversity": 0.05
+ },
+ "options": {
+  "max_generations": 3,
+  "population": 30,
+  "max_new": 60,
+  "max_seconds": 120.0,
+  "per_mechanism": 3,
+  "deepen_top": 3,
+  "plateau": 2,
+  "external_calls": 6,
+  "min_improvement": 0.01,
+  "reasoning_top": 5,
+  "external": false,
+  "producers": [
+   "frontier",
+   "invention"
+  ]
+ },
+ "novelty_scope": "inspected corpus only (lexical); not worldwide novelty; external prior art not assessed",
+ "stop_reason": "converged",
+ "incomplete": false,
+ "elapsed_seconds": 27.489,
+ "report": "Discovery synthesis on 'Shor algorithm resource estimates for breaking secp256k1': 23 UNVERIFIED_HYPOTHESIS leads after 3 generation(s); stop reason: converged.\nNone is established; each needs the listed test. Novelty is checked only against the inspected sources.\n1. [UNVERIFIED_HYPOTHESIS] Las Vegas algorithm may affect total delay of authentication phase through elliptic curve discrete logarithm problem, protocols. (downstream_extension, cpu_synthesis; score 0.86, coverage 1.00)\n   Established premises: 2607-09814-p0001, 2501-13733-p0001, 2208-00901-p0001.\n   Speculative step: Downstream consequence on total delay of authentication phase through protocols.\n   Disproof test: Hold protocols fixed; the extension fails if total delay of authentication phase still responds, or if total delay of authentication phase does not respond when protocols changes.\n   Deepen: needs_review.\n   Reasoning nodes: consensus 0.8408 across 16 applicable modes (2 n/a); advisory, not a probability.\n2. [UNVERIFIED_HYPOTHESIS] Las Vegas algorithm may affect Securing the massive, long-lived data streams through elliptic curve discrete logarithm problem, protocols. (downstream_extension, cpu_synthesis; score 0.86, coverage 1.00)\n   Established premises: 2607-09814-p0001, 2501-13733-p0001, 2511-15272-p0001.\n   Speculative step: Downstream consequence on Securing the massive, long-lived data streams through protocols.\n   Disproof test: Hold protocols fixed; the extension fails if Securing the massive, long-lived data streams still responds, or if Securing the massive, long-lived data streams does not respond when protocols changes.\n   Deepen: needs_review.\n   Reasoning nodes: consensus 0.8506 across 16 applicable modes (2 n/a); advisory, not a probability.\n3. [UNVERIFIED_HYPOTHESIS] Las Vegas algorithm may affect protocols through elliptic curve discrete logarithm problem. (seed, frontier; score 0.82, coverage 1.00)\n   Established premises: 2607-09814-p0001, 2501-13733-p0001.\n   Disproof test: Compare settings where Las Vegas algorithm differs while other inputs are matched. The hypothesis fails if protocols does not change with Las Vegas algorithm, or if fixing elliptic curve discrete logarithm problem removes no part of the effect.\n   Deepen: needs_review.\n   Reasoning nodes: consensus 0.8488 across 16 applicable modes (2 n/a); advisory, not a probability.\n4. [UNVERIFIED_HYPOTHESIS] efficient solution of of problems and proof of Hensel lemma may jointly drive efficient algorithms, and their effects may compound. (seed, frontier; score 0.81, coverage 1.00)\n   Established premises: 2011-03779-p0001, wikipedia-hensel-s-lemma-p0004.\n   Disproof test: Vary efficient solution of of problems and proof of Hensel lemma separately and together. The hypothesis fails if the joint change in efficient algorithms equals the sum of the separate changes.\n   Reasoning nodes: consensus 0.9269 across 14 applicable modes (4 n/a); advisory, not a probability.\n5. [UNVERIFIED_HYPOTHESIS] choice of set and Elkies primes may jointly constrain complexity of generic algorithms, so relieving one may shift the bottleneck to the other. (seed, frontier; score 0.81, coverage 1.00)\n   Established premises: arxiv-https-arxiv-org-abs-math-0606771-p0001, wikipedia-schoof-elkies-atkin-algorithm-p0004.\n   Disproof test: Relieve choice of set alone while measuring complexity of generic algorithms. The hypothesis fails if complexity of generic algorithms keeps improving without Elkies primes becoming the binding limit, or if relieving Elkies primes alone has no effect.\n   Reasoning nodes: consensus 0.9135 across 14 applicable modes (4 n/a); advisory, not a probability.\n6. [UNVERIFIED_HYPOTHESIS] distillation algorithms may affect Tampering with the timestamp through resources (read as computational resources). (seed, frontier; score 0.79, coverage 1.00)\n   Established premises: 1002-0537-p0001, wikipedia-trusted-timestamping-p0012.\n   Disproof test: Compare settings where distillation algorithms differs while other inputs are matched. The hypothesis fails if Tampering with the timestamp does not change with distillation algorithms, or if fixing resources (read as computational resources) removes no part of the effect.\n7. [UNVERIFIED_HYPOTHESIS] computational resources may explain changes in Tampering with the timestamp that are attributed to distillation algorithms. (competing_explanation, cpu_synthesis; score 0.78, coverage 1.00)\n   Established premises: wikipedia-trusted-timestamping-p0012.\n   Speculative step: Competing driver computational resources of Tampering with the timestamp.\n   Disproof test: Hold computational resources fixed; the competing explanation fails if the parent effect is unchanged.\n8. [UNVERIFIED_HYPOTHESIS] improvements may affect Tampering with the timestamp through resources (read as computational resources). (seed, frontier; score 0.74, coverage 1.00)\n   Established premises: 1902-02332-p0001, wikipedia-trusted-timestamping-p0012.\n   Disproof test: Compare settings where improvements differs while other inputs are matched. The hypothesis fails if Tampering with the timestamp does not change with improvements, or if fixing resources (read as computational resources) removes no part of the effect.\n9. [UNVERIFIED_HYPOTHESIS] secp256k1 may affect secrecy through exchange. (seed, frontier; score 0.69, coverage 1.00)\n   Established premises: 2509-04097-p0001, wikipedia-post-quantum-cryptography-p0036.\n   Disproof test: Compare settings where secp256k1 differs while other inputs are matched. The hypothesis fails if secrecy does not change with secp256k1, or if fixing exchange removes no part of the effect.\n10. [UNVERIFIED_HYPOTHESIS] correspondence and index calculus may interact in their effect on first family of algorithms. (seed, frontier; score 0.69, coverage 1.00)\n   Established premises: 2307-02879-p0001, wikipedia-index-calculus-algorithm-p0002.\n   Disproof test: Vary correspondence and index calculus separately and together. The hypothesis fails if the joint change in first family of algorithms equals the sum of the separate changes."
+}

@@ -225,7 +225,11 @@ def invention_candidates(app, seed: str, rows: list[dict]) -> tuple[list[Candida
     receipt = dict(triggered=True, proposals=[], complete=True)
     response = _innovation_options(host, seed, rows, None, receipt, result)
     proposals = (response.get("invention") or {}).get("proposals") or []
-    return [from_invention(p) for p in proposals], dict(
+    producer_receipt = dict(
         producer="invention", status=response.get("answer_status"), returned=len(proposals),
         relationships=len((response.get("invention") or {}).get("relationships") or ()),
         complete=(response.get("invention") or {}).get("complete"))
+    # Invention found no seed: reach for conceptually related evidence with the reasoning nodes (advisory only).
+    if not proposals and hasattr(app, "reasoning_recovery"):
+        producer_receipt["reasoning_recovery"] = app.reasoning_recovery(seed, rows=rows)
+    return [from_invention(p) for p in proposals], producer_receipt

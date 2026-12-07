@@ -881,6 +881,74 @@ class Appliance:
                            "reason": "no_eligible_shift" if shift is None else "guard"})
         return {"prepared": prepared, "fallback": fallback, "stages": stages}
 
+    def reasoning_nodes(self):
+        """List the conceptual-reasoning nodes (name, mathematical equivalent, supported modes)."""
+        from cpu_llm.reasoning import describe
+        return describe()
+
+    def reason(self, node, *, mode="decide", **payload):
+        """Call one conceptual-reasoning node by name. Advisory: it never changes a deterministic answer and
+        writes nothing to the index. ``mode='decide'`` returns the node's graded verdict; ``mode='embed'``
+        returns its representation. Both carry ``claim_status='UNVERIFIED_HYPOTHESIS'``."""
+        from cpu_llm.reasoning import get
+        from cpu_llm.reasoning.base import ReasoningResult
+        engine = get(node)
+        if mode == "embed":
+            out = engine.embed(**payload)
+            if isinstance(out, ReasoningResult):
+                return out.public()
+            if hasattr(out, "tolist"):
+                out = out.tolist()
+            return dict(schema=f"reasoning.{node}.embed", node=node, mode="embed",
+                        claim_status="UNVERIFIED_HYPOTHESIS", promotion="blocked", index_write=False,
+                        representation=out)
+        if mode != "decide":
+            raise ValueError("mode must be 'decide' or 'embed'")
+        return engine.decide(**payload).public()
+
+    def reasoning_recovery(self, topic, *, rows=None, as_of=None, nodes=None, theta=None):
+        """Advisory multi-node conceptual recovery for a topic the deterministic engines could not resolve.
+
+        Used for invention seeds and when Frontier returns ``insufficient_evidence`` (it found nothing on the
+        topic). It reaches for conceptually related evidence with the reasoning nodes and returns graded,
+        source-cited ``UNVERIFIED_HYPOTHESIS`` leads. It never changes a deterministic answer and writes nothing
+        to the index. With no encoder it reports a skip, so CPU-only callers keep working.
+        """
+        from cpu_llm.reasoning_recovery import dense_encoder, reasoning_recovery
+        pipeline = getattr(getattr(self, "index", None), "pipeline", None)
+        if pipeline is None:
+            return dict(schema="reasoning-recovery-v1", topic=topic, status="skipped", reason="no_encoder",
+                        claim_status="UNVERIFIED_HYPOTHESIS", promotion="blocked", index_write=False, leads=[])
+        if rows is None:
+            rows, _ = self.index.strict_source_rows(None, as_of=as_of)
+        extra = {}
+        if nodes is not None:
+            extra["nodes"] = nodes
+        if theta is not None:
+            extra["theta"] = theta
+        return reasoning_recovery(topic, rows, dense_encoder(pipeline), **extra)
+
+    def reason_about(self, subject, relation, object, *, via=(), premises=(), context=False, as_of=None):
+        """Reason about one claim with every applicable conceptual node (auto-routed).
+
+        One call: the router selects the faithful modes, builds their payloads, runs them, and returns readings
+        grouped by family (logic / uncertainty / structural) with disagreements flagged and a short rationale.
+        ``premises`` are source citations backing the claim's links; ``context=True`` pulls the authorized snapshot
+        so competing/opposing evidence is considered (slower on a large KB). Advisory: nothing is written or
+        promoted; the result is ``UNVERIFIED_HYPOTHESIS``.
+        """
+        from cpu_llm.compound.discovery.reasoning_panel import reason_about
+        pipeline = getattr(getattr(self, "index", None), "pipeline", None)
+        encode = None
+        rows = None
+        if pipeline is not None:
+            from cpu_llm.reasoning_recovery import dense_encoder
+            encode = dense_encoder(pipeline)
+            if context:
+                rows, _ = self.index.strict_source_rows(None, as_of=as_of)
+        return reason_about(subject, relation, object, via=via, premises=premises, rows=rows, encode=encode)
+
+    @lexical_delivery
     def ask(
         self,
         message: str,
