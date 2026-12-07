@@ -11,8 +11,8 @@
    "entry": "smooth group order",
    "length": 4,
    "steps": [
-    "smooth group order increases Pohlig-Hellman",
-    "Pohlig-Hellman causes subgroup discrete logarithms",
+    "smooth group order increases Pohlig Hellman",
+    "Pohlig Hellman causes subgroup discrete logarithms",
     "Subgroup discrete logarithms causes discrete logarithm",
     "discrete logarithm causes private key recovery"
    ],
@@ -43,16 +43,23 @@
    "panel": {
     "consensus": 0.881,
     "conflict": true
-   }
+   },
+   "chain": [
+    "smooth group order",
+    "Pohlig Hellman",
+    "subgroup discrete logarithms",
+    "discrete logarithm",
+    "private key recovery"
+   ]
   },
   {
    "entry": "Magic state distillation",
    "length": 4,
    "steps": [
     "Magic state distillation increases quantum error correction",
-    "Quantum error correction increases fault-tolerant quantum computer",
-    "fault-tolerant quantum computer increases Shor's algorithm",
-    "Shor's algorithm increases private key recovery"
+    "Quantum error correction increases fault tolerant quantum computer",
+    "fault tolerant quantum computer increases Shor algorithm",
+    "Shor algorithm increases private key recovery"
    ],
    "citations": [
     {
@@ -81,13 +88,20 @@
    "panel": {
     "consensus": 0.881,
     "conflict": true
-   }
+   },
+   "chain": [
+    "Magic state distillation",
+    "quantum error correction",
+    "fault tolerant quantum computer",
+    "Shor algorithm",
+    "private key recovery"
+   ]
   },
   {
-   "entry": "Side-channel attacks",
+   "entry": "Side channel attacks",
    "length": 3,
    "steps": [
-    "Side-channel attacks increases nonce leakage",
+    "Side channel attacks increases nonce leakage",
     "Nonce leakage causes hidden number problem",
     "hidden number problem increases private key recovery"
    ],
@@ -113,13 +127,19 @@
    "panel": {
     "consensus": 0.881,
     "conflict": true
-   }
+   },
+   "chain": [
+    "Side channel attacks",
+    "nonce leakage",
+    "hidden number problem",
+    "private key recovery"
+   ]
   },
   {
-   "entry": "Side-channel attacks",
+   "entry": "Side channel attacks",
    "length": 3,
    "steps": [
-    "Side-channel attacks causes partial nonce leakage",
+    "Side channel attacks causes partial nonce leakage",
     "Partial nonce leakage causes hidden number problem",
     "hidden number problem increases private key recovery"
    ],
@@ -145,13 +165,19 @@
    "panel": {
     "consensus": 0.881,
     "conflict": true
-   }
+   },
+   "chain": [
+    "Side channel attacks",
+    "partial nonce leakage",
+    "hidden number problem",
+    "private key recovery"
+   ]
   },
   {
-   "entry": "Cache-timing leakage",
+   "entry": "Cache timing leakage",
    "length": 3,
    "steps": [
-    "Cache-timing leakage increases nonce leakage",
+    "Cache timing leakage increases nonce leakage",
     "Nonce leakage causes hidden number problem",
     "hidden number problem increases private key recovery"
    ],
@@ -177,13 +203,19 @@
    "panel": {
     "consensus": 0.881,
     "conflict": true
-   }
+   },
+   "chain": [
+    "Cache timing leakage",
+    "nonce leakage",
+    "hidden number problem",
+    "private key recovery"
+   ]
   },
   {
-   "entry": "Cache-timing leakage",
+   "entry": "Cache timing leakage",
    "length": 3,
    "steps": [
-    "Cache-timing leakage causes partial nonce leakage",
+    "Cache timing leakage causes partial nonce leakage",
     "Partial nonce leakage causes hidden number problem",
     "hidden number problem increases private key recovery"
    ],
@@ -209,7 +241,13 @@
    "panel": {
     "consensus": 0.881,
     "conflict": true
-   }
+   },
+   "chain": [
+    "Cache timing leakage",
+    "partial nonce leakage",
+    "hidden number problem",
+    "private key recovery"
+   ]
   },
   {
    "entry": "hardware fault",
@@ -241,7 +279,13 @@
    "panel": {
     "consensus": 0.9167,
     "conflict": true
-   }
+   },
+   "chain": [
+    "hardware fault",
+    "nonce leakage",
+    "hidden number problem",
+    "private key recovery"
+   ]
   },
   {
    "entry": "LadderLeak",
@@ -273,7 +317,13 @@
    "panel": {
     "consensus": 0.881,
     "conflict": true
-   }
+   },
+   "chain": [
+    "LadderLeak",
+    "nonce leakage",
+    "hidden number problem",
+    "private key recovery"
+   ]
   },
   {
    "entry": "LadderLeak",
@@ -305,7 +355,13 @@
    "panel": {
     "consensus": 0.881,
     "conflict": true
-   }
+   },
+   "chain": [
+    "LadderLeak",
+    "partial nonce leakage",
+    "hidden number problem",
+    "private key recovery"
+   ]
   },
   {
    "entry": "Minerva",
@@ -337,7 +393,13 @@
    "panel": {
     "consensus": 0.881,
     "conflict": true
-   }
+   },
+   "chain": [
+    "Minerva",
+    "partial nonce leakage",
+    "hidden number problem",
+    "private key recovery"
+   ]
   },
   {
    "entry": "Lattice reduction",
@@ -369,7 +431,13 @@
    "panel": {
     "consensus": 0.881,
     "conflict": true
-   }
+   },
+   "chain": [
+    "Lattice reduction",
+    "short lattice vector",
+    "secret nonce",
+    "private key recovery"
+   ]
   },
   {
    "entry": "Pollard rho",
@@ -401,7 +469,13 @@
    "panel": {
     "consensus": 0.881,
     "conflict": true
-   }
+   },
+   "chain": [
+    "Pollard rho",
+    "collision",
+    "discrete logarithm",
+    "private key recovery"
+   ]
   }
  ],
  "nonce_reuse_verification": {

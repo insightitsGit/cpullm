@@ -114,35 +114,62 @@ def verify_nonce_reuse(app):
                 checks=results, verified=verified)
 
 
+# Goals showcase how the same engine, KB and path search answer different questions: attack goals surface
+# attack pipelines; a security goal surfaces the supporting (defensive) factors via `supports` edges.
+DEFAULT_GOALS = [
+    "private key recovery",
+    "the discrete logarithm",
+    "the hidden number problem",
+    "Shor's algorithm",
+    "ECDSA security",
+]
+
+
+def slug(text):
+    return "".join(c if c.isalnum() else "-" for c in text.casefold()).strip("-")[:60]
+
+
+def propose(app, adj, goal):
+    goal_key = term_key(goal)
+    paths = find_paths(adj, goal_key)[:MAX_METHODS]
+    methods = []
+    for path in paths:
+        method = render_method(path)
+        ev = app.reason_about(method["entry"], "enables", goal,
+                              premises=[dict(document_id=c["document_id"], quote=c["quote"],
+                                             subject=method["entry"], relation="enables", object=goal,
+                                             start=0, end=len(c["quote"] or "")) for c in method["citations"]])
+        method["panel"] = dict(consensus=ev.get("consensus"), conflict=ev.get("conflict"))
+        method["chain"] = [path[0]["subject"]] + [s["object"] for s in path]
+        methods.append(method)
+    return methods
+
+
 def main():
     state, out = Path(sys.argv[1]), Path(sys.argv[2])
     namespace = sys.argv[3] if len(sys.argv) > 3 else "ecdsakb"
+    goals = sys.argv[4].split(";") if len(sys.argv) > 4 else DEFAULT_GOALS
     out.mkdir(parents=True, exist_ok=True)
+    index = dict(schema="ecdsa-methods-index-v1", namespace=namespace, goals=[])
     with Appliance(namespace=namespace, state_dir=state) as app:
         rows, _ = app.index.strict_source_rows(None)
         adj, label = build_edges(rows)
-        goal_key = term_key(GOAL)
-        paths = find_paths(adj, goal_key)[:MAX_METHODS]
-        methods = [render_method(p) for p in paths]
-        for m in methods:  # advisory panel read on the end-to-end claim
-            ev = app.reason_about(m["entry"], "enables", GOAL,
-                                  premises=[dict(document_id=c["document_id"], quote=c["quote"],
-                                                 subject=m["entry"], relation="enables", object=GOAL,
-                                                 start=0, end=len(c["quote"] or "")) for c in m["citations"]])
-            m["panel"] = dict(consensus=ev.get("consensus"), conflict=ev.get("conflict"))
-        verification = verify_nonce_reuse(app)
-    payload = dict(schema="ecdsa-methods-v2", goal=GOAL, namespace=namespace, rows=len(rows),
-                   claim_status="UNVERIFIED_HYPOTHESIS", promotion="blocked", index_write=False,
-                   methods=methods, nonce_reuse_verification=verification)
-    (out / "methods.json").write_text(json.dumps(payload, indent=1, default=str), "utf-8")
-    print(f"multi-step methods to '{GOAL}':", len(methods), f"(rows={len(rows)})")
-    for m in methods:
-        print(f"  [{m['length']} steps, panel {m['panel']['consensus']}] " + "  ->  ".join(
-            [m["steps"][0].split()[0]] + [s["object"] for s in paths[methods.index(m)]]))
-        for step in m["steps"]:
-            print(f"        - {step}")
-    print("nonce-reuse recovery verified by engine math:", verification["verified"])
-    print("WROTE", out / "methods.json")
+        for goal in goals:
+            methods = propose(app, adj, goal)
+            payload = dict(schema="ecdsa-methods-v2", goal=goal, namespace=namespace, rows=len(rows),
+                           claim_status="UNVERIFIED_HYPOTHESIS", promotion="blocked", index_write=False,
+                           methods=methods)
+            if "recovery" in goal.casefold():
+                payload["nonce_reuse_verification"] = verify_nonce_reuse(app)
+            (out / f"methods-{slug(goal)}.json").write_text(json.dumps(payload, indent=1, default=str), "utf-8")
+            index["goals"].append(dict(goal=goal, methods=len(methods),
+                                       verified=bool(payload.get("nonce_reuse_verification", {}).get("verified"))))
+            print(f"\n=== GOAL: {goal!r}  ({len(methods)} methods) ===", flush=True)
+            for m in methods:
+                print(f"  [{m['length']} steps, panel {m['panel']['consensus']}] " + "  ->  ".join(m["chain"]),
+                      flush=True)
+    (out / "methods-index.json").write_text(json.dumps(index, indent=1, default=str), "utf-8")
+    print("\nWROTE", out / "methods-index.json")
 
 
 if __name__ == "__main__":
