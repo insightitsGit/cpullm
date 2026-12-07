@@ -989,6 +989,18 @@ class Appliance:
                 rows, _ = self.index.strict_source_rows(None, as_of=as_of)
         return reason_about(subject, relation, object, via=via, premises=premises, rows=rows, encode=encode)
 
+    def hypothesize(self, topic, *, max_claims=12):
+        """Bring every generator, the eighteen reasoning nodes, and the math checker to one topic (one KB).
+
+        Composes existing routes only: screened Frontier and conceptual_frontier generate premise-backed
+        relation claims; the eighteen-node panel evaluates each; the engine's own math detector checks any
+        quantitative sub-claim; claims are ranked so grounded, cross-corroborated, testable candidates lead.
+        Advisory: every claim is an UNVERIFIED_HYPOTHESIS, nothing is promoted or indexed. Returns a ranked
+        receipt; see ``cpu_llm.hypothesize`` for the cross-KB runner.
+        """
+        from cpu_llm.hypothesize import hypothesize_one
+        return hypothesize_one(self, topic, namespace=getattr(self, "namespace", None), max_claims=max_claims)
+
     @lexical_delivery
     def ask(
         self,
