@@ -886,6 +886,47 @@ class Appliance:
         from cpu_llm.reasoning import describe
         return describe()
 
+    def conceptual_frontier(self, topic, *, caller=None, as_of=None, limits=None, strict_evidence=False):
+        """Generate advisory hypotheses from a bounded scoped retrieval snapshot."""
+        from time import time
+        from psycopg import Error as PostgresError
+        from cpu_llm.conceptual_frontier import conceptual_target, run_pilot
+        from cpu_llm.frontier import FrontierLimits
+        from cpu_llm.reasoning_recovery import dense_encoder
+        from cpu_llm.strict_evidence import requested
+
+        if not isinstance(topic, str) or not topic.strip() or len(topic) > 1000:
+            raise ValueError("conceptual frontier requires a topic of up to 1000 characters")
+        strict, query = requested(topic, strict_evidence)
+        empty = {"schema": "conceptual-frontier-v1", "topic": topic, "claim_status": "UNVERIFIED_HYPOTHESIS",
+                 "promotion": "blocked", "index_write": False, "candidates": [], "rotations": []}
+        if self.guard.check(topic).decision != "allow":
+            return {**empty, "status": "policy_blocked", "stop_reason": "guard"}
+        if strict or getattr(self, "strict_evidence", False):
+            return {**empty, "status": "policy_blocked", "stop_reason": "strict_evidence"}
+        target = conceptual_target(query)
+        if target is None:
+            return {**empty, "status": "insufficient_evidence", "stop_reason": "no_target_concept"}
+        context = _caller_for(self, caller)
+        allowed = None if context is None else context.allowed_sources
+        if allowed is not None and not allowed:
+            return {**empty, "status": "insufficient_evidence", "stop_reason": "empty_scope"}
+        pipeline = getattr(self.index, "pipeline", None)
+        if pipeline is None:
+            return {**empty, "status": "unavailable", "stop_reason": "no_encoder"}
+        limits = limits or FrontierLimits(max_candidates=1000, max_edges=256, max_results=20,
+                                          min_results=1, max_seconds=10)
+        snapshot = int(time()) if as_of is None else as_of
+        try:
+            hits = (self.index.search(query, top_k=24, as_of=snapshot) if allowed is None else
+                    self.index.search_allowed(query, allowed, top_k=24, as_of=snapshot))
+        except (PostgresError, RuntimeError, OSError):
+            return {**empty, "status": "unavailable", "stop_reason": "retrieval_failed"}
+        rows = keep_allowed(hits, allowed)
+        result = run_pilot(target, rows, dense_encoder(pipeline), limits=limits)
+        return {**result, "topic": topic, "target_concept": target, "snapshot": snapshot,
+                "retrieved_chunk_ids": [row["document_id"] for row in rows]}
+
     def reason(self, node, *, mode="decide", **payload):
         """Call one conceptual-reasoning node by name. Advisory: it never changes a deterministic answer and
         writes nothing to the index. ``mode='decide'`` returns the node's graded verdict; ``mode='embed'``

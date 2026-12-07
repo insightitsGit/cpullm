@@ -9,13 +9,19 @@ checks.**
 [![Code license Apache 2.0](https://img.shields.io/badge/Code-Apache_2.0-green)](https://github.com/insightitsGit/cpullm/blob/main/LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue)](https://github.com/insightitsGit/cpullm/blob/main/pyproject.toml)
 
-**Latest release:** [1.16.0](https://pypi.org/project/cpu-llm/1.16.0/), which strengthens Deepen's research review. 1.15.0 added the
+**CPU-LLM 1.17.0** adds targeted follow-up questions for reviewed policies and advisory Conceptual Frontier reasoning.
+The [policy case study](https://github.com/insightitsGit/cpullm/blob/v1.17.0/docs/articles/how-can-ai-apply-policy-without-guessing.md)
+includes the 24 frozen cases, model comparisons, and executed follow-up traces. See the
+[release notes](https://github.com/insightitsGit/cpullm/blob/v1.17.0/docs/releases/1.17.0.md).
+
+**Earlier versions:** [1.16.0 source notes](https://github.com/insightitsGit/cpullm/blob/v1.17.0/docs/releases/1.16.0.md) describe Deepen's research review.
+[1.15.0 on PyPI](https://pypi.org/project/cpu-llm/1.15.0/) added the
 [Frontier](#frontier-ranked-hypotheses-across-a-knowledge-base) and
 [Deepen](#deepen-examine-one-hypothesis) hypothesis nodes. See the [changelog](https://github.com/insightitsGit/cpullm/blob/main/CHANGELOG.md).
 Author **Amin Parva, Independent Engineer**. Code under Apache 2.0; free for individuals and teams.
 [Enterprise enquiries](https://www.insightits.com/research-tools/cpu-llm).
 
-**New on main (not yet released on PyPI):**
+**Highlights in 1.17.0:**
 
 - **[Compound intelligence](#compound-intelligence-opt-in) (opt-in):** a
   [Meta-Orchestrator](#the-meta-orchestrator) that plans and budgets multi-node work, optional
@@ -80,9 +86,9 @@ Python 3.11 or later. About 3 GB of RAM for a running appliance.
 **1. Install.**
 
 ```shell
-python -m pip install "cpu-llm==1.16.0"
+python -m pip install "cpu-llm==1.17.0"
 # Optional, recommended for Frontier and Deepen: a dependency parser.
-python -m pip install "cpu-llm[prompt_nlp]==1.16.0"
+python -m pip install "cpu-llm[prompt_nlp]==1.17.0"
 python -m spacy download en_core_web_lg      # or en_core_web_sm
 ```
 
@@ -354,11 +360,11 @@ You can also send JSON in the message: `{"patient_message": ..., "records": {...
 | `shortage` | Frontier found fewer than 10 hypotheses; the list is not padded | As above; expect fewer |
 | `research_question` | Relevant sources but no testable proposal; a research question is returned | Present it as a question |
 | `nammade` | A passage-comparison scan | Diagnostic only |
-| `insufficient_evidence` | The sources do not settle it | Say so; ingest more material if appropriate |
+| `insufficient_evidence` | The available facts or sources do not settle the question | Check `policy_clarification` on a reviewed policy response |
 | `unsupported` | Outside what the route can answer (for example strict mode on an open question) | Rephrase as an explicit question, or use another route |
 | `conflicting`, `contradicted` | The sources disagree, or explicitly contradict the requested relation | Show both sides; do not pick one |
 | `needs_clarification` | The request is ambiguous; `reply.text` is the question to ask | Ask the user, then repeat with the same `session_id` |
-| `partial` | A budget or snapshot limit stopped the work; results may be incomplete | Use with care; check `incomplete` and `stop_reason` |
+| `partial` | Some reviewed policy claims were verified, or a budget or snapshot limit stopped the work | Preserve verified claims and citations. Check `policy_clarification`, `incomplete`, and `stop_reason` when present |
 | `unavailable` | The database could not be read; `error.kind` is `storage_unavailable` | Fix the database (run `cpu-llm-doctor`) and retry; never treat as an empty result |
 | `blocked` | The guard or access policy refused the request | Do not retry the same request |
 | `conversation` | A built-in social reply ("Who are you?") | No evidence involved |
@@ -367,6 +373,15 @@ You can also send JSON in the message: `{"patient_message": ..., "records": {...
 There is no single "verified" flag. For a production integration, read the layers in order: transport errors,
 delivery holds, the producing node, then evidence. The [consumer guide](https://github.com/insightitsGit/cpullm/blob/main/docs/library-consumer-guide.md#result-routing-for-an-agent)
 gives a helper that collects them.
+
+### Follow-up questions for reviewed policies
+
+With reviewed claim plans, staged policy recovery preserves verified claims and citations. When a missing case fact
+can change a partial or insufficient result, CPU-LLM adds a focused question to `reply.text` and returns the
+claim and fact keys in `policy_clarification`. Pass the user's confirmed Boolean fact to
+`app.resume_policy_gap(question, plans, answers)` along with prior confirmations. Missing approved rules are
+reported as policy evidence gaps.
+[Python example and policy recovery guide](https://github.com/insightitsGit/cpullm/blob/v1.17.0/README.md#follow-up-questions-for-reviewed-policies)
 
 ## Using CPU-LLM from an AI agent
 

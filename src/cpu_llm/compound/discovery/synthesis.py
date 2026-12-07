@@ -545,6 +545,12 @@ def run_synthesis(topic: str, rows: list[dict], *, options: Mapping[str, Any] | 
                   novelty_scope="inspected corpus only (lexical); not worldwide novelty; external prior art not assessed",
                   stop_reason=stop_reason, incomplete=stop_reason in ("deadline", "cancelled"),
                   elapsed_seconds=round(clock() - started, 3))
+    remaining = opts["max_seconds"] - (clock() - started)
+    if remaining > 0 and not (cancel is not None and cancel.cancelled):
+        from cpu_llm.conceptual_frontier import snapshot_advisory
+        pipeline = getattr(getattr(app, "index", None), "pipeline", None)
+        result["conceptual_frontier"] = snapshot_advisory(topic, rows, pipeline, max_seconds=min(3, remaining))
+        result["elapsed_seconds"] = round(clock() - started, 3)
     result["report"] = report(result)
     return result
 

@@ -3,7 +3,16 @@
 Release notes for each version are in [docs/releases](docs/releases). This file summarizes what each release added,
 so the README can describe the current version only.
 
-## Unreleased (Frontier/Deepen v2)
+## 1.17.0
+
+- Reviewed policy recovery preserves cited partial answers and asks for one case fact
+  when it can change an incomplete decision. Structured confirmations can resume evaluation.
+- Frontier and Discovery Synthesis return advisory Conceptual Frontier results from scoped evidence.
+  Frontier includes the 18-node reasoning panel on its top hypothesis.
+- The policy case study records all 24 frozen questions, model evaluations, and follow-up traces.
+  [Release notes](docs/releases/1.17.0.md)
+
+### Research and orchestration changes
 
 Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md), from the quantum computing audit.
 

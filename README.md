@@ -9,13 +9,20 @@ checks.**
 [![Code license Apache 2.0](https://img.shields.io/badge/Code-Apache_2.0-green)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue)](pyproject.toml)
 
-**Latest release:** [1.16.0](https://pypi.org/project/cpu-llm/1.16.0/), which strengthens Deepen's research review. 1.15.0 added the
+**Prepared release:** [1.17.0](docs/releases/1.17.0.md) adds targeted follow-up questions for reviewed policies and
+advisory Conceptual Frontier reasoning. The [policy case study](docs/articles/how-can-ai-apply-policy-without-guessing.md)
+includes the 24 frozen cases, model comparisons, and executed follow-up traces. See the
+[PDF](docs/articles/how-can-an-llm-apply-the-right-policy-after-the-rules-change.pdf) and
+[scored model replies](docs/articles/policy-workflow-model-evaluations.json).
+
+**Earlier versions:** [1.16.0 source notes](docs/releases/1.16.0.md) describe Deepen's research review.
+[1.15.0 on PyPI](https://pypi.org/project/cpu-llm/1.15.0/) added the
 [Frontier](#frontier-ranked-hypotheses-across-a-knowledge-base) and
 [Deepen](#deepen-examine-one-hypothesis) hypothesis nodes. See the [changelog](CHANGELOG.md).
 Author **Amin Parva, Independent Engineer**. Code under Apache 2.0; free for individuals and teams.
 [Enterprise enquiries](https://www.insightits.com/research-tools/cpu-llm).
 
-**New on main (not yet released on PyPI):**
+**Highlights in the 1.17.0 source:**
 
 - **[Compound intelligence](#compound-intelligence-opt-in) (opt-in):** a
   [Meta-Orchestrator](#the-meta-orchestrator) that plans and budgets multi-node work, optional
@@ -80,9 +87,9 @@ Python 3.11 or later. About 3 GB of RAM for a running appliance.
 **1. Install.**
 
 ```shell
-python -m pip install "cpu-llm==1.16.0"
+python -m pip install cpu-llm
 # Optional, recommended for Frontier and Deepen: a dependency parser.
-python -m pip install "cpu-llm[prompt_nlp]==1.16.0"
+python -m pip install "cpu-llm[prompt_nlp]"
 python -m spacy download en_core_web_lg      # or en_core_web_sm
 ```
 

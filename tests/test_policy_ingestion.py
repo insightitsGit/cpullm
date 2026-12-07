@@ -308,3 +308,27 @@ def test_explicit_supersession_preserves_history_and_rolls_back_failed_projectio
     assert app.ask(query("2026-07-31"))["policy"]["publication"]["effective_until"] == "2026-08-01"
     publication = app.ask(query("2026-08-01"))["policy"]["publication"]
     assert publication["approval_sha256"] == current and publication["supersedes"] == prior
+
+
+def test_amendment_changes_outcome_at_effective_date_with_case_facts_held_constant(tmp_path):
+    app, chunks = fixture(tmp_path)
+    revised = "Unused purchases cannot be returned."
+    chunks["store-p0003"] = revised
+    first = draft(app)
+    app.publish_policy(first, approval_sha256=first["approval_sha256"])
+
+    second = app.draft_policy("store", "returns", llm_policy_extractor(lambda _: {"rules": [
+        rule("standard", "allow", "unused", "store-p0001", GENERAL),
+        rule("final", "deny", "final sale", "store-p0002", EXCEPTION, "standard"),
+        rule("unused-excluded", "deny", "unused", "store-p0003", revised, "standard"),
+    ]}), effective_from="2026-08-01")
+    app.publish_policy(second, approval_sha256=second["approval_sha256"], supersedes=first["approval_sha256"])
+
+    facts = "unused\nnot final sale"
+    before = app.ask(query("2026-07-31", facts))
+    after = app.ask(query("2026-08-01", facts))
+    assert before["policy"]["decision"] == "allow"
+    assert before["policy"]["publication"]["approval_sha256"] == first["approval_sha256"]
+    assert after["policy"]["decision"] == "deny"
+    assert after["policy"]["publication"]["approval_sha256"] == second["approval_sha256"]
+    assert revised in [citation["quote"] for citation in after["answer_evidence"]]

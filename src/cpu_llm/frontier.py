@@ -1984,6 +1984,21 @@ def execute_frontier(app, message, topic, *, options=None, caller=None, as_of=No
                            encode=getattr(pipeline, 'encode_texts', None), screen=options.get('screen'),
                            axiom_sources=options.get('axiom_sources') or tuple(getattr(app, 'axiom_sources', ()) or ()))
     receipt['snapshot'] = dict(as_of=when, chunk_count=len(rows))
+    from cpu_llm.conceptual_frontier import snapshot_advisory
+    receipt['conceptual_frontier'] = snapshot_advisory(topic, rows, pipeline)
+    if receipt['hypotheses']:
+        from cpu_llm.compound.discovery.candidates import from_frontier
+        from cpu_llm.compound.discovery.reasoning_panel import reasoning_panel
+        from cpu_llm.compound.discovery.synthesis import RelationIndex
+        from cpu_llm.reasoning_recovery import dense_encoder
+
+        encoder = dense_encoder(pipeline) if callable(getattr(pipeline, 'encode_texts', None)) else None
+        lead, *peers = [from_frontier(item) for item in receipt['hypotheses'][:5]]
+        index = RelationIndex.build(rows[:24])
+        opposing = index.opposing(lead.subjects[0], lead.predicate, lead.object) if (
+            len(lead.subjects) == 1 and not lead.via) else []
+        receipt['hypotheses'][0]['reasoning'] = reasoning_panel(
+            lead, index, encode=encoder, peers=peers, opposing=opposing)
     # The engine is only as good as the stored text: flag hypotheses whose cited chunks are damaged or noisy.
     from cpu_llm.kb_validation import citation_warnings
     receipt['source_quality'] = citation_warnings(receipt['hypotheses'], rows)

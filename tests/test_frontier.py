@@ -534,6 +534,8 @@ def test_appliance_runs_check_on_leading_entries_by_default():
     app = appliance(wide_corpus())
     receipt = app.ask('Frontier: accelerator capacity.')['frontier']
     assert receipt['deepened'] == 5 and all('check' in h for h in receipt['hypotheses'][:5])
+    assert len(receipt['hypotheses'][0]['reasoning']['nodes']) == 18
+    assert receipt['conceptual_frontier']['promotion'] == 'blocked'
     assert 'check' not in receipt['hypotheses'][5]
     off = appliance(wide_corpus()).ask('accelerator capacity', frontier=dict(deepen_top=0))['frontier']
     assert off['deepened'] == 0

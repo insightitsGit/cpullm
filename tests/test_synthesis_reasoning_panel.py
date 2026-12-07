@@ -53,6 +53,7 @@ def test_synthesis_attaches_panel_without_changing_scores():
     base = run_synthesis("heat and work", rows, options={"reasoning_top": 0})
     withp = run_synthesis("heat and work", rows, options={"reasoning_top": 5})
     assert base["status"] == withp["status"]
+    assert withp["conceptual_frontier"]["stop_reason"] == "no_encoder"
     # scores are identical with and without the advisory panel
     bs = {h["candidate_id"]: h["score"] for h in base["hypotheses"]}
     for h in withp["hypotheses"]:
