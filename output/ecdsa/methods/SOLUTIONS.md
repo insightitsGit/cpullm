@@ -1,63 +1,59 @@
-# Suggested ECDSA key-recovery methods (engine-assembled, math-verified where exact)
+# Suggested ECDSA key-recovery methods — multi-step algorithms assembled by the engine
 
-Produced by `tools/research/ecdsa/propose_methods.py` from `app.hypothesize("private key recovery")` over the
-clean `ecdsafacts` KB. These are **known** attacks — the value here is that the engine assembled each one from
-its own cited facts and rendered it as a procedure, and that the one with an exact algebraic core is verified by
-the engine's math node. Every method is an `UNVERIFIED_HYPOTHESIS` about applicability to a given target; the
-math check proves the recovery arithmetic on the shown instance only.
+Produced by `tools/research/ecdsa/propose_methods.py` over the clean `ecdsakb` KB (82 cited facts). The engine
+reads its own relation graph and follows **forward, non-preventive** edges to the goal *private key recovery*,
+emitting each simple path as a numbered algorithm with a citation per step. Preventive edges
+(`undermines`/`decreases`/`constrains`) are excluded, so defenses (e.g. RFC 6979 deterministic nonces) are no
+longer mis-chained into an attack — the spurious method from the previous run is gone.
 
-## Method 1 — Private key recovery from a reused nonce  (math-verified)
+These are **known** attacks. The value is that the engine assembles each as an ordered, cited procedure, and
+that the one with an exact algebraic core is **verified by the engine's math node**. Advisory: every method is an
+`UNVERIFIED_HYPOTHESIS` about applicability; the math check proves the recovery arithmetic on the shown instance
+only; nothing is promoted or indexed.
 
-**Steps (each a cited KB fact):**
-1. A reused nonce produces a solvable linear system. `[ref:NguyenShparlinski2003]`
-2. The solvable linear system yields the private key. `[ref:NguyenShparlinski2003]`
+## A. Recovery from a reused nonce — MATH-VERIFIED ✅
 
-**Algorithm (instantiation of the chain):** given two signatures `(r, s1)`, `(r, s2)` on message hashes
-`h1, h2` that reuse the same nonce `k` under group order `n`:
 ```
-k = (h1 - h2) * (s1 - s2)^-1         (mod n)
-d = (s1 * k - h1) * r^-1             (mod n)
+k = (h1 − h2)·(s1 − s2)^-1 mod n ;   d = (s1·k − h1)·r^-1 mod n
 ```
+Concrete instance `n=23, d=7, k=5, r=11, h1=3, h2=9 → s1=16, s2=8`. The engine's math node confirmed the
+recovered key satisfies both signature identities `n | (sᵢ·k − hᵢ − r·d)` with exact arithmetic:
+`16·5−3−11·7 = 0` and `8·5−9−11·7 = −46 = −2·23`. **verified: true.**
 
-**Engine verification (concrete instance, no curve needed):** `n=23, d=7, k=5, r=11, h1=3, h2=9` give
-`s1=16, s2=8`. The recovered key must satisfy each signature identity `n | (s_i*k - h_i - r*d)`. The math node
-computed, with exact fractions:
-- `16*5 - 3 - 11*7 = 0`  → divisible by 23 ✓
-- `8*5 - 9 - 11*7 = -46` → `-46 / 23 = -2` ✓
+## B. Side-channel / fault → hidden number problem → key  (panel 0.88–0.92)
 
-So the recovered `d=7` satisfies both signatures — the method is proven on this instance. **verified: true.**
+Engine-assembled 3-step paths (all end at private key recovery via the HNP):
+- **hardware fault → nonce leakage → hidden number problem → key** (panel 0.92, top)
+- **side-channel attack → (partial) nonce leakage → HNP → key**
+- **cache-timing leakage → (partial) nonce leakage → HNP → key**
+- **LadderLeak / Minerva → partial nonce leakage → HNP → key**
 
-## Method 2 — Private key recovery from a biased / partially-leaked nonce (hidden number problem)
+Each step cited (Benger 2014 FLUSH+RELOAD, LadderLeak 2020, Minerva 2020, Boneh–Venkatesan 1996).
 
-1. Biased nonces (or partial nonce leakage) produce the hidden number problem. `[ref:BonehVenkatesan1996 / ref:NguyenShparlinski2003]`
-2. The hidden number problem yields the private key (via lattice reduction, LLL/BKZ). `[ref:BonehVenkatesan1996]`
+## C. The lattice mechanism behind the HNP (3-step)
 
-Panel consensus 0.88. Ready falsification test attached (vary nonce bias, check recovery rate). Not reduced to
-exact arithmetic here (lattice reduction is not a closed-form the math node checks), so it is suggested, not
-machine-verified.
+**lattice reduction → short lattice vector → secret nonce → key.** This is the solver inside method B: LLL/BKZ
+reduction yields a short vector, which reveals the nonce, which yields the private key.
 
-## Method 3 — Private key recovery from fault / invalid-curve attacks
+## D. Classical ECDLP solvers (as algorithms)
 
-1. Fault injection enables private key recovery. `[ref:FaultAttacks]`
-2. Invalid-curve attacks enable private key recovery. `[ref:BiehlMeyerMueller2000]`
+- **Pollard rho → collision → discrete logarithm → key** (generic, √n time).
+- **Pohlig-Hellman → subgroup discrete logarithms → discrete logarithm → key** — *requires a smooth group
+  order*. The KB also records "a prime group order undermines Pohlig-Hellman" and "secp256k1 has a prime group
+  order", so this method does **not** apply to secp256k1 — it is a method for curves of smooth/composite order.
 
-Panel consensus 0.91 (top-ranked, conflict=false). Suggested; no closed-form arithmetic core.
+## E. Quantum route (4-step build-up)
 
-## Method 4 — Quantum: via point multiplication (Shor)
+**magic state distillation → quantum error correction → fault-tolerant quantum computer → Shor's algorithm →
+private key recovery.** The engine assembled the full fault-tolerance build-up. The KB records the cost gate:
+breaking a 256-bit curve needs ≈2330 logical qubits / ≈1,000,000 physical qubits — i.e. not near-term.
 
-1. Shor's algorithm requires point multiplication. `[ref:ProosZalka2003]`
-2. Shor's algorithm yields the private key. `[ref:Shor1997]`
+## Honest limits
 
-Links the quantum route; conditional on a fault-tolerant quantum computer (the KB also records the ~2330
-logical-qubit requirement for a 256-bit curve). Suggested, not near-term.
-
-## Honest caveats
-
-- **Known, not novel.** Every method restates an established attack present in the KB facts.
-- **One spurious method was produced and is excluded above:** *"Deterministic nonces → private key recovery"*
-  (chaining "deterministic nonces reduce nonce reuse" + "nonce reuse enables recovery"). The chainer does **not
-  track relation polarity**, so it treated a *preventive* (reduces) edge as contributing. Deterministic nonces
-  (RFC 6979) are a *defense*, not an attack. This is a real limitation of the current chaining, and the panel did
-  not catch it — worth fixing (respect negative/`reduces`/`undermines` edges when composing a path to a goal).
-- The math node verifies **exact arithmetic only**; it has no modular-inverse route, so the verification above is
-  framed as integer divisibility, which is equivalent and fully in-engine.
+- **Known, not novel.** Every method restates an established attack present in the KB facts; the engine composes
+  and (where exact) verifies them, it does not discover new cryptanalysis.
+- **Applicability is unverified.** The panel consensus (~0.88) and the path structure say the chain is coherent
+  and grounded, not that it breaks a given target. Only method A is machine-checked, and only on its toy instance.
+- **Math scope.** The math node verifies exact arithmetic (`+ − × ÷`, factoring); it has no modular-inverse
+  route, so method A's check is framed as integer divisibility (equivalent, fully in-engine). The lattice and
+  quantum methods have no closed form the math node can check — they are suggested, not verified.

@@ -1,122 +1,407 @@
 {
- "schema": "ecdsa-methods-v1",
+ "schema": "ecdsa-methods-v2",
  "goal": "private key recovery",
- "namespace": "ecdsafacts",
+ "namespace": "ecdsakb",
+ "rows": 82,
  "claim_status": "UNVERIFIED_HYPOTHESIS",
  "promotion": "blocked",
  "index_write": false,
  "methods": [
   {
-   "entry": "Invalid-curve attacks",
-   "relation": "jointly_drive",
+   "entry": "smooth group order",
+   "length": 4,
    "steps": [
-    "Invalid-curve attacks enable private key recovery.",
-    "A signature fault enables private key recovery."
+    "smooth group order increases Pohlig-Hellman",
+    "Pohlig-Hellman causes subgroup discrete logarithms",
+    "Subgroup discrete logarithms causes discrete logarithm",
+    "discrete logarithm causes private key recovery"
+   ],
+   "citations": [
+    {
+     "document_id": "ref-pohlighellman1978-05-p0001",
+     "quote": "A smooth group order enables Pohlig-Hellman."
+    },
+    {
+     "document_id": "ref-pohlighellman1978-03-p0001",
+     "quote": "Pohlig-Hellman produces subgroup discrete logarithms."
+    },
+    {
+     "document_id": "ref-pohlighellman1978-04-p0001",
+     "quote": "Subgroup discrete logarithms produce the discrete logarithm."
+    },
+    {
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
    ],
    "sources": [
-    "ref-biehlmeyermueller2000-01-p0001",
-    "ref-faultattacks-ecdsa-02-p0001"
+    "ref-ecdlp-generic-01-p0001",
+    "ref-pohlighellman1978-03-p0001",
+    "ref-pohlighellman1978-04-p0001",
+    "ref-pohlighellman1978-05-p0001"
    ],
-   "consensus": 0.9071,
-   "conflict": false,
-   "lead_status": "testable",
-   "falsification_test": "Vary Invalid-curve attacks and signature fault separately and together. The hypothesis fails if the joint change in private key recovery equals the sum of the separate changes."
+   "panel": {
+    "consensus": 0.881,
+    "conflict": true
+   }
   },
   {
-   "entry": "Fault injection",
-   "relation": "jointly_drive",
+   "entry": "Magic state distillation",
+   "length": 4,
    "steps": [
-    "Fault injection enables private key recovery.",
-    "Invalid-curve attacks enable private key recovery."
+    "Magic state distillation increases quantum error correction",
+    "Quantum error correction increases fault-tolerant quantum computer",
+    "fault-tolerant quantum computer increases Shor's algorithm",
+    "Shor's algorithm increases private key recovery"
+   ],
+   "citations": [
+    {
+     "document_id": "ref-roetteler2017-resources-06-p0001",
+     "quote": "Magic state distillation enables quantum error correction."
+    },
+    {
+     "document_id": "ref-roetteler2017-resources-07-p0001",
+     "quote": "Quantum error correction enables a fault-tolerant quantum computer."
+    },
+    {
+     "document_id": "ref-shor1997-03-p0001",
+     "quote": "A fault-tolerant quantum computer enables Shor's algorithm."
+    },
+    {
+     "document_id": "ref-shor1997-02-p0001",
+     "quote": "Shor's algorithm enables private key recovery."
+    }
    ],
    "sources": [
-    "ref-biehlmeyermueller2000-01-p0001",
-    "ref-faultattacks-ecdsa-01-p0001"
+    "ref-roetteler2017-resources-06-p0001",
+    "ref-roetteler2017-resources-07-p0001",
+    "ref-shor1997-02-p0001",
+    "ref-shor1997-03-p0001"
    ],
-   "consensus": 0.881,
-   "conflict": true,
-   "lead_status": "testable",
-   "falsification_test": "Vary Fault injection and Invalid-curve attacks separately and together. The hypothesis fails if the joint change in private key recovery equals the sum of the separate changes."
+   "panel": {
+    "consensus": 0.881,
+    "conflict": true
+   }
   },
   {
-   "entry": "Weak random number generators",
-   "relation": "increases",
+   "entry": "Side-channel attacks",
+   "length": 3,
    "steps": [
-    "Weak random number generators enable nonce reuse.",
-    "Nonce reuse enables private key recovery."
+    "Side-channel attacks increases nonce leakage",
+    "Nonce leakage causes hidden number problem",
+    "hidden number problem increases private key recovery"
+   ],
+   "citations": [
+    {
+     "document_id": "ref-benger2014-flush-reload-01-p0001",
+     "quote": "Side-channel attacks enable nonce leakage."
+    },
+    {
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    },
+    {
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
    ],
    "sources": [
-    "ref-nguyenshparlinski2003-nonce-01-p0001",
-    "ref-rfc6979-01-p0001"
-   ],
-   "consensus": 0.881,
-   "conflict": true,
-   "lead_status": "testable",
-   "falsification_test": "Compare settings where Weak random number generators differs while other inputs are matched. The hypothesis fails if private key recovery does not rise with Weak random number generators, or if fixing nonce reuse removes no part of the effect."
-  },
-  {
-   "entry": "Biased nonces",
-   "relation": "increases",
-   "steps": [
-    "Biased nonces produce the hidden number problem.",
-    "The hidden number problem enables private key recovery."
-   ],
-   "sources": [
-    "ref-bonehvenkatesan1996-hnp-01-p0001",
+    "ref-benger2014-flush-reload-01-p0001",
+    "ref-benger2014-flush-reload-04-p0001",
     "ref-bonehvenkatesan1996-hnp-02-p0001"
    ],
-   "consensus": 0.881,
-   "conflict": true,
-   "lead_status": "testable",
-   "falsification_test": "Compare settings where Biased nonces differs while other inputs are matched. The hypothesis fails if private key recovery does not rise with Biased nonces, or if fixing hidden number problem removes no part of the effect."
+   "panel": {
+    "consensus": 0.881,
+    "conflict": true
+   }
   },
   {
-   "entry": "Partial nonce leakage",
-   "relation": "increases",
+   "entry": "Side-channel attacks",
+   "length": 3,
    "steps": [
-    "Partial nonce leakage produces the hidden number problem.",
-    "The hidden number problem enables private key recovery."
+    "Side-channel attacks causes partial nonce leakage",
+    "Partial nonce leakage causes hidden number problem",
+    "hidden number problem increases private key recovery"
+   ],
+   "citations": [
+    {
+     "document_id": "ref-benger2014-flush-reload-05-p0001",
+     "quote": "Side-channel attacks produce partial nonce leakage."
+    },
+    {
+     "document_id": "ref-nguyenshparlinski2003-nonce-04-p0001",
+     "quote": "Partial nonce leakage produces the hidden number problem."
+    },
+    {
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
    ],
    "sources": [
+    "ref-benger2014-flush-reload-05-p0001",
     "ref-bonehvenkatesan1996-hnp-02-p0001",
     "ref-nguyenshparlinski2003-nonce-04-p0001"
    ],
-   "consensus": 0.881,
-   "conflict": true,
-   "lead_status": "needs_review",
-   "falsification_test": "Compare settings where Partial nonce leakage differs while other inputs are matched. The hypothesis fails if private key recovery does not rise with Partial nonce leakage, or if fixing hidden number problem removes no part of the effect."
+   "panel": {
+    "consensus": 0.881,
+    "conflict": true
+   }
   },
   {
-   "entry": "Deterministic nonces",
-   "relation": "decreases",
+   "entry": "Cache-timing leakage",
+   "length": 3,
    "steps": [
-    "Deterministic nonces reduce nonce reuse.",
-    "Nonce reuse enables private key recovery."
+    "Cache-timing leakage increases nonce leakage",
+    "Nonce leakage causes hidden number problem",
+    "hidden number problem increases private key recovery"
+   ],
+   "citations": [
+    {
+     "document_id": "ref-benger2014-flush-reload-03-p0001",
+     "quote": "Cache-timing leakage enables nonce leakage."
+    },
+    {
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    },
+    {
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
    ],
    "sources": [
-    "ref-nguyenshparlinski2003-nonce-01-p0001",
-    "ref-rfc6979-02-p0001"
+    "ref-benger2014-flush-reload-03-p0001",
+    "ref-benger2014-flush-reload-04-p0001",
+    "ref-bonehvenkatesan1996-hnp-02-p0001"
    ],
-   "consensus": 0.881,
-   "conflict": true,
-   "lead_status": "testable",
-   "falsification_test": "Compare settings where Deterministic nonces differs while other inputs are matched. The hypothesis fails if private key recovery does not fall with Deterministic nonces, or if fixing nonce reuse removes no part of the effect."
+   "panel": {
+    "consensus": 0.881,
+    "conflict": true
+   }
   },
   {
-   "entry": "point multiplication",
-   "relation": "constrains",
+   "entry": "Cache-timing leakage",
+   "length": 3,
    "steps": [
-    "Shor's algorithm requires point multiplication.",
-    "Shor's algorithm enables private key recovery."
+    "Cache-timing leakage causes partial nonce leakage",
+    "Partial nonce leakage causes hidden number problem",
+    "hidden number problem increases private key recovery"
+   ],
+   "citations": [
+    {
+     "document_id": "ref-benger2014-flush-reload-06-p0001",
+     "quote": "Cache-timing leakage produces partial nonce leakage."
+    },
+    {
+     "document_id": "ref-nguyenshparlinski2003-nonce-04-p0001",
+     "quote": "Partial nonce leakage produces the hidden number problem."
+    },
+    {
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
    ],
    "sources": [
-    "ref-prooszalka2003-01-p0001",
-    "ref-shor1997-02-p0001"
+    "ref-benger2014-flush-reload-06-p0001",
+    "ref-bonehvenkatesan1996-hnp-02-p0001",
+    "ref-nguyenshparlinski2003-nonce-04-p0001"
    ],
-   "consensus": 0.881,
-   "conflict": true,
-   "lead_status": "testable",
-   "falsification_test": "Compare settings where point multiplication differs while other inputs are matched. The hypothesis fails if private key recovery does not stay bounded with point multiplication, or if fixing Shor's algorithm removes no part of the effect."
+   "panel": {
+    "consensus": 0.881,
+    "conflict": true
+   }
+  },
+  {
+   "entry": "hardware fault",
+   "length": 3,
+   "steps": [
+    "hardware fault causes nonce leakage",
+    "Nonce leakage causes hidden number problem",
+    "hidden number problem increases private key recovery"
+   ],
+   "citations": [
+    {
+     "document_id": "ref-faultattacks-ecdsa-03-p0001",
+     "quote": "A hardware fault produces nonce leakage."
+    },
+    {
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    },
+    {
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "sources": [
+    "ref-benger2014-flush-reload-04-p0001",
+    "ref-bonehvenkatesan1996-hnp-02-p0001",
+    "ref-faultattacks-ecdsa-03-p0001"
+   ],
+   "panel": {
+    "consensus": 0.9167,
+    "conflict": true
+   }
+  },
+  {
+   "entry": "LadderLeak",
+   "length": 3,
+   "steps": [
+    "LadderLeak increases nonce leakage",
+    "Nonce leakage causes hidden number problem",
+    "hidden number problem increases private key recovery"
+   ],
+   "citations": [
+    {
+     "document_id": "ref-ladderleak2020-01-p0001",
+     "quote": "LadderLeak enables nonce leakage."
+    },
+    {
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    },
+    {
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "sources": [
+    "ref-benger2014-flush-reload-04-p0001",
+    "ref-bonehvenkatesan1996-hnp-02-p0001",
+    "ref-ladderleak2020-01-p0001"
+   ],
+   "panel": {
+    "consensus": 0.881,
+    "conflict": true
+   }
+  },
+  {
+   "entry": "LadderLeak",
+   "length": 3,
+   "steps": [
+    "LadderLeak causes partial nonce leakage",
+    "Partial nonce leakage causes hidden number problem",
+    "hidden number problem increases private key recovery"
+   ],
+   "citations": [
+    {
+     "document_id": "ref-ladderleak2020-02-p0001",
+     "quote": "LadderLeak produces partial nonce leakage."
+    },
+    {
+     "document_id": "ref-nguyenshparlinski2003-nonce-04-p0001",
+     "quote": "Partial nonce leakage produces the hidden number problem."
+    },
+    {
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "sources": [
+    "ref-bonehvenkatesan1996-hnp-02-p0001",
+    "ref-ladderleak2020-02-p0001",
+    "ref-nguyenshparlinski2003-nonce-04-p0001"
+   ],
+   "panel": {
+    "consensus": 0.881,
+    "conflict": true
+   }
+  },
+  {
+   "entry": "Minerva",
+   "length": 3,
+   "steps": [
+    "Minerva causes partial nonce leakage",
+    "Partial nonce leakage causes hidden number problem",
+    "hidden number problem increases private key recovery"
+   ],
+   "citations": [
+    {
+     "document_id": "ref-minerva2020-02-p0001",
+     "quote": "Minerva produces partial nonce leakage."
+    },
+    {
+     "document_id": "ref-nguyenshparlinski2003-nonce-04-p0001",
+     "quote": "Partial nonce leakage produces the hidden number problem."
+    },
+    {
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "sources": [
+    "ref-bonehvenkatesan1996-hnp-02-p0001",
+    "ref-minerva2020-02-p0001",
+    "ref-nguyenshparlinski2003-nonce-04-p0001"
+   ],
+   "panel": {
+    "consensus": 0.881,
+    "conflict": true
+   }
+  },
+  {
+   "entry": "Lattice reduction",
+   "length": 3,
+   "steps": [
+    "Lattice reduction causes short lattice vector",
+    "short lattice vector causes secret nonce",
+    "secret nonce causes private key recovery"
+   ],
+   "citations": [
+    {
+     "document_id": "ref-nguyenshparlinski2003-nonce-07-p0001",
+     "quote": "Lattice reduction produces a short lattice vector."
+    },
+    {
+     "document_id": "ref-nguyenshparlinski2003-nonce-08-p0001",
+     "quote": "A short lattice vector produces the secret nonce."
+    },
+    {
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    }
+   ],
+   "sources": [
+    "ref-nguyenshparlinski2003-nonce-07-p0001",
+    "ref-nguyenshparlinski2003-nonce-08-p0001",
+    "ref-nguyenshparlinski2003-nonce-09-p0001"
+   ],
+   "panel": {
+    "consensus": 0.881,
+    "conflict": true
+   }
+  },
+  {
+   "entry": "Pollard rho",
+   "length": 3,
+   "steps": [
+    "Pollard rho causes collision",
+    "collision causes discrete logarithm",
+    "discrete logarithm causes private key recovery"
+   ],
+   "citations": [
+    {
+     "document_id": "ref-pollard1978-rho-03-p0001",
+     "quote": "Pollard rho produces a collision."
+    },
+    {
+     "document_id": "ref-pollard1978-rho-04-p0001",
+     "quote": "A collision produces the discrete logarithm."
+    },
+    {
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "sources": [
+    "ref-ecdlp-generic-01-p0001",
+    "ref-pollard1978-rho-03-p0001",
+    "ref-pollard1978-rho-04-p0001"
+   ],
+   "panel": {
+    "consensus": 0.881,
+    "conflict": true
+   }
   }
  ],
  "nonce_reuse_verification": {
@@ -132,25 +417,25 @@
   },
   "checks": [
    {
-    "label": "signature 1 residue s1*k - h1 - r*d",
+    "label": "signature 1 residue s1*k - h1 - r*d (must be 0 mod 23)",
     "expression": "(16*5 - 3 - 11*7)",
     "status": "computed",
     "answer": "0"
    },
    {
-    "label": "signature 1 residue divided by n (integer => divisible)",
+    "label": "...divided by n (integer => divisible)",
     "expression": "(16*5 - 3 - 11*7) / 23",
     "status": "computed",
     "answer": "0"
    },
    {
-    "label": "signature 2 residue s2*k - h2 - r*d",
+    "label": "signature 2 residue s2*k - h2 - r*d (must be divisible by 23)",
     "expression": "(8*5 - 9 - 11*7)",
     "status": "computed",
     "answer": "-46"
    },
    {
-    "label": "signature 2 residue divided by n (integer => divisible)",
+    "label": "...divided by n (integer => divisible)",
     "expression": "(8*5 - 9 - 11*7) / 23",
     "status": "computed",
     "answer": "-2"
