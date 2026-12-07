@@ -354,11 +354,11 @@ You can also send JSON in the message: `{"patient_message": ..., "records": {...
 | `shortage` | Frontier found fewer than 10 hypotheses; the list is not padded | As above; expect fewer |
 | `research_question` | Relevant sources but no testable proposal; a research question is returned | Present it as a question |
 | `nammade` | A passage-comparison scan | Diagnostic only |
-| `insufficient_evidence` | The sources do not settle it | Say so; ingest more material if appropriate |
+| `insufficient_evidence` | The available facts or sources do not settle the question | Check `policy_clarification` on a reviewed policy response |
 | `unsupported` | Outside what the route can answer (for example strict mode on an open question) | Rephrase as an explicit question, or use another route |
 | `conflicting`, `contradicted` | The sources disagree, or explicitly contradict the requested relation | Show both sides; do not pick one |
 | `needs_clarification` | The request is ambiguous; `reply.text` is the question to ask | Ask the user, then repeat with the same `session_id` |
-| `partial` | A budget or snapshot limit stopped the work; results may be incomplete | Use with care; check `incomplete` and `stop_reason` |
+| `partial` | Some reviewed policy claims were verified, or a budget or snapshot limit stopped the work | Preserve verified claims and citations. Check `policy_clarification`, `incomplete`, and `stop_reason` when present |
 | `unavailable` | The database could not be read; `error.kind` is `storage_unavailable` | Fix the database (run `cpu-llm-doctor`) and retry; never treat as an empty result |
 | `blocked` | The guard or access policy refused the request | Do not retry the same request |
 | `conversation` | A built-in social reply ("Who are you?") | No evidence involved |
@@ -367,6 +367,31 @@ You can also send JSON in the message: `{"patient_message": ..., "records": {...
 There is no single "verified" flag. For a production integration, read the layers in order: transport errors,
 delivery holds, the producing node, then evidence. The [consumer guide](docs/library-consumer-guide.md#result-routing-for-an-agent)
 gives a helper that collects them.
+
+### Follow-up questions for reviewed policies
+
+With reviewed claim plans, staged policy recovery returns the supported part of an answer with citations.
+If the result is `partial` or `insufficient_evidence` and a missing case fact can change the policy outcome,
+CPU-LLM adds one focused question to `reply.text` and returns its claim ID and fact key in
+`policy_clarification`. If the case needs another approved rule, the receipt identifies a policy evidence gap.
+
+```python
+result = app.ask(question, recovery={"staged": True, "reviewed_plans": plans})
+step = result.get("policy_clarification", {})
+if step.get("status") == "ask_case_fact":
+    print(result["reply"]["text"])
+    # Once the user confirms the fact, pass their Boolean answer.
+    answers = {step["claim_id"]: {step["fact"]: confirmed_value}}
+    result = app.resume_policy_gap(question, plans, answers)
+```
+
+Here `plans` are the reviewed claim plans for the request, and `confirmed_value` is the user's
+confirmed `True` or `False`. The caller carries forward prior confirmations and reuses the
+original question, plans, caller scope, and snapshot on later turns. For example, the engine can
+explain that direct handover of deputyship account management is prohibited, then ask whether
+the court appointed a replacement. After an affirmative reply it can ask whether the replacement
+applied to manage the account. Each step uses the approved rule and the facts the user confirmed.
+[Verified partial policy recovery spec](docs/verified-partial-policy-recovery-spec.md)
 
 ## Using CPU-LLM from an AI agent
 
