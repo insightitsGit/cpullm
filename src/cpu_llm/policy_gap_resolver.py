@@ -13,7 +13,8 @@ def decisive_fact_witnesses(policy, fact):
     for pair in by_world.values():
         if False not in pair or True not in pair:
             continue
-        if {pair[False]["decision"], pair[True]["decision"]} == {"allow", "deny"}:
+        decisions = {pair[False]["decision"], pair[True]["decision"]}
+        if len(decisions) == 2 and decisions <= {"allow", "deny", "insufficient"}:
             return [{"assignment": pair[value]["assignment"], "decision": pair[value]["decision"],
                      "governing_rules": pair[value]["governing_rules"]} for value in (False, True)]
     return []

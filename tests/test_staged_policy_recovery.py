@@ -5,6 +5,25 @@ from cpu_llm.evidence_recovery import validate_recovery
 from cpu_llm.staged_policy_recovery import run_staged_recovery
 
 
+def test_existing_partial_keeps_verified_answer_and_asks_for_applicability():
+    proof = {"document_id": "court", "quote": "You cannot hand over management."}
+    initial = {
+        "guard_decision": "allow", "answer_status": "partial", "answer_evidence": [proof],
+        "reply": {"text": proof["quote"]},
+        "policy_gaps": [{"kind": "case_fact", "claim_id": "appointment", "unknown_facts": ["appointed"],
+                         "branch_witnesses": {"appointed": [{"decision": "insufficient"}, {"decision": "allow"}]}}],
+    }
+    dispatch = Mock()
+    result = run_staged_recovery(SimpleNamespace(), dispatch, "Can my brother take over?", {}, initial,
+                                 validate_recovery({"staged": True, "reviewed_plans": [{
+                                     "id": "appointment", "fact_questions": {"appointed": "Has the court appointed your brother?"},
+                                 }]}))
+    assert result["answer_status"] == "partial"
+    assert result["answer_evidence"] == [proof]
+    assert result["reply"]["text"] == proof["quote"] + "\nHas the court appointed your brother?"
+    dispatch.assert_not_called()
+
+
 def test_chorus_recovery_feeds_first_pass_evidence_into_second_pass(monkeypatch):
     import cpu_llm.staged_policy_recovery as module
 

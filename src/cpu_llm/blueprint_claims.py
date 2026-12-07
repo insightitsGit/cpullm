@@ -87,7 +87,7 @@ def resolve_blueprint_claims(app, question, plans, *, caller=None, as_of=None, b
                 task.pop("grounding", None)
                 task.update(status="insufficient_evidence", text="The expanded request did not retrieve the governing evidence.",
                             answer_evidence=[])
-        if task["answer_evidence"]:
+        if task["status"] == "derived_inference" and task["answer_evidence"]:
             scope = ", ".join(task["assumptions"])
             quotes = " ".join(f'“{proof["quote"]}”' for proof in task["answer_evidence"])
             line = f"{task['id']}: {task['text']} {quotes}"
@@ -103,12 +103,16 @@ def resolve_blueprint_claims(app, question, plans, *, caller=None, as_of=None, b
         result = {**baseline, "reviewed_claims": tasks, "claim_matches": decisions, "policy_gaps": gaps,
                   "policy_clarification": next_step}
         if questions:
-            result["reply"] = {**baseline["reply"], "text": "\n".join([baseline["reply"]["text"], *questions])}
+            text = "\n".join([baseline["reply"]["text"], *questions])
+            result["reply"] = {**baseline["reply"], "text": text, "body": text}
         return result
-    text = "\n".join([*lines, *unresolved, *questions, baseline["reply"]["text"]])
-    evidence = [proof for task in tasks for proof in task["answer_evidence"]]
+    reviewed_complete = not unresolved and len(tasks) == len(plans)
+    remainder = [] if confirmed and reviewed_complete else [baseline["reply"]["text"]]
+    text = "\n".join([*lines, *unresolved, *remainder, *questions])
+    evidence = [proof for task in tasks if task["status"] == "derived_inference" for proof in task["answer_evidence"]]
     return {**baseline, "answer_status": "partial", "status": "partial",
-            "reviewed_claims": tasks, "claim_matches": decisions, "policy_gaps": gaps,
+            "reviewed_claims": tasks, "reviewed_claims_complete": reviewed_complete,
+            "claim_matches": decisions, "policy_gaps": gaps,
             "policy_clarification": next_step, "answer_evidence": evidence,
             "reply": {"text": text, "body": text, "answer_status": "partial",
                       "answer_evidence": evidence}}

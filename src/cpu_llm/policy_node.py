@@ -203,7 +203,7 @@ def evaluate_policy(clauses, ancestors, scenario):
                          "governing_rules": survivors, "decision": decision})
     outcomes = {branch["decision"] for branch in branches}
     decisive = []
-    if outcomes == {"allow", "deny"}:
+    if len(outcomes) > 1 and "conflict" not in outcomes:
         decisions = {tuple(branch["assignment"].values()): branch["decision"] for branch in branches}
         decisive = [atom for i, atom in enumerate(unknown)
                     if any(decision != decisions[world[:i] + (not world[i],) + world[i + 1:]]
@@ -309,7 +309,7 @@ def execute_policy(app, message, *, caller=None, as_of=None, strict=False, recov
     outcome = result["decision"]
     if outcome in {"clarify", "insufficient"}:
         add_suggestions(result["facts"])
-    if outcome == "clarify":
+    if outcome == "clarify" or outcome == "insufficient" and result["decisive_unknowns"]:
         text = "The decision depends on: " + ", ".join(result["decisive_unknowns"]) + "."
         return response("needs_clarification", text, details, evidence)
     if outcome == "conflict":

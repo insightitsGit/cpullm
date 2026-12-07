@@ -7,11 +7,16 @@ def policy_clarification(gaps, plans=()):
         if gap["kind"] != "case_fact":
             continue
         custom = by_id.get(gap["claim_id"], {}).get("fact_questions", {})
-        for fact in gap["unknown_facts"]:
+        if not isinstance(custom, dict):
+            custom = {}
+        facts = gap["unknown_facts"]
+        ordered_facts = dict.fromkeys([*(fact for fact in custom if fact in facts), *facts])
+        for fact in ordered_facts:
             witnesses = (gap.get("branch_witnesses") or {}).get(fact, [])
-            if len(witnesses) != 2 or {branch["decision"] for branch in witnesses} != {"allow", "deny"}:
+            decisions = {branch["decision"] for branch in witnesses}
+            if len(witnesses) != 2 or len(decisions) != 2 or not decisions <= {"allow", "deny", "insufficient"}:
                 continue
-            question = custom.get(fact) if isinstance(custom, dict) else None
+            question = custom.get(fact)
             if (not isinstance(question, str) or not 1 <= len(question) <= 240
                     or not question.isprintable() or not question.endswith("?")):
                 question = f"Can you confirm whether this is true: {fact}?"

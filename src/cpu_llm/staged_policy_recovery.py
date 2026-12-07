@@ -24,10 +24,29 @@ def run_staged_recovery(app, dispatch, question, options, initial, config, *, in
     def passage_ids(result):
         return [row["document_id"] for row in result.get("passages") or [] if "document_id" in row]
 
+    def add_clarification(result):
+        gaps = prioritize_recovery(result.get("policy_gaps", []), config["action_statistics"])
+        step = policy_clarification(gaps, config.get("reviewed_plans") or [])
+        updated = {**result, "policy_clarification": step}
+        if step["status"] == "ask_case_fact":
+            reply = result.get("reply") or {}
+            body = reply.get("text") or ""
+            old_question = (result.get("policy_clarification") or {}).get("question")
+            if old_question:
+                body = body.removesuffix("\n" + old_question)
+            text = "\n".join(filter(None, [body, step["question"]]))
+            updated["reply"] = {**reply, "text": text, "body": text}
+        return updated, step
+
     stages = [{"stage": "normal_answer", "status": initial.get("answer_status") or initial.get("status"),
                "elapsed_ms": initial_ms, "chunk_ids": passage_ids(initial),
                "audit_passed": initial.get("audit_passed"),
                "reply": (initial.get("reply") or {}).get("text")}]
+    if initial.get("answer_status") == "partial" and initial.get("guard_decision") == "allow":
+        result, step = add_clarification(initial)
+        stages.append({"stage": "clarify", **step})
+        return {**result, "staged_recovery": {"stages": stages, "expanded_between_passes": False,
+                                             "stop_reason": step["status"]}}
     if not unresolved(initial):
         return {**initial, "staged_recovery": {"stages": stages, "expanded_between_passes": False,
                                               "stop_reason": "normal_answer_did_not_enter_recovery"}}
@@ -146,15 +165,7 @@ def run_staged_recovery(app, dispatch, question, options, initial, config, *, in
         result = state["result"]
         if result.get("answer_status") not in {"partial", "insufficient_evidence"}:
             return {"clarification_step": {"status": "skipped", "reason": "request_resolved"}}
-        gaps = prioritize_recovery(result.get("policy_gaps", []), config["action_statistics"])
-        step = policy_clarification(gaps, config.get("reviewed_plans") or [])
-        result = {**result, "policy_clarification": step}
-        if step["status"] == "ask_case_fact":
-            reply = result.get("reply") or {}
-            old_question = (state["result"].get("policy_clarification") or {}).get("question")
-            body = (reply.get("text") or "").removesuffix("\n" + old_question) if old_question else reply.get("text")
-            text = "\n".join(filter(None, [body, step["question"]]))
-            result["reply"] = {**reply, "text": text, "body": text}
+        result, step = add_clarification(result)
         return {"result": result, "clarification_step": step}
 
     def traced(name, execute):

@@ -61,6 +61,10 @@ def test_any_list_does_not_become_an_unconditional_rule():
                     "- has paper receipt")
     absent = app.ask(request("not has email receipt", "not has paper receipt"))
     assert absent["answer_status"] == "insufficient_evidence"
+    unknown = app.ask(request("not has email receipt"))
+    assert unknown["answer_status"] == "needs_clarification"
+    assert unknown["policy"]["decisive_unknowns"] == ["has paper receipt"]
+    assert {branch["decision"] for branch in unknown["policy"]["branches"]} == {"allow", "insufficient"}
     present = app.ask(request("has paper receipt"))
     assert present["policy"]["decision"] == "allow"
 

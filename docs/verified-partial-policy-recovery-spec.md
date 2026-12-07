@@ -1,5 +1,11 @@
 # Verified partial policy recovery
 
+Policy recovery appends one focused follow-up after a partial or insufficient
+answer when a reviewed rule shows that changing an unknown case fact changes
+the decision or determines whether the rule can settle the case. A reviewed
+claim plan can provide the question wording. Recovery preserves verified content
+and citations. A missing approved rule remains a policy evidence gap.
+
 Status — Implemented for caller-supplied reviewed claim plans. Automatic claim-plan coverage and source expansion remain open.
 
 ## Request lifecycle

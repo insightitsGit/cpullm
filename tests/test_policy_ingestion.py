@@ -219,6 +219,8 @@ def test_gap_resolver_can_resume_a_requested_fact(tmp_path):
               "approval_sha256": draft["approval_sha256"], "rule_ids": ["allow-notice", "deny-no-notice"]}]
 
     result = app.answer_reviewed_blueprint(question, plans)
+    assert result["answer_status"] == "insufficient_evidence"
+    assert result["reply"]["body"] == result["reply"]["text"]
     assert result["policy_gaps"][0]["unknown_facts"] == ["refusal notice received"]
     witnesses = result["policy_gaps"][0]["branch_witnesses"]["refusal notice received"]
     assert [(r["assignment"]["refusal notice received"], r["decision"]) for r in witnesses] == [
@@ -230,6 +232,8 @@ def test_gap_resolver_can_resume_a_requested_fact(tmp_path):
         app.resume_policy_gap(question, plans, {"appeal": {"unrelated fact": True}})
     resumed = app.resume_policy_gap(question, plans, {"appeal": {"refusal notice received": False}})
     assert resumed["policy_gaps"] == []
+    assert resumed["reviewed_claims_complete"]
+    assert baseline["reply"]["text"] not in resumed["reply"]["text"]
     assert resumed["reviewed_claims"][0]["confirmed_facts"] == {"refusal notice received": False}
     assert resumed["reviewed_claims"][0]["policy"]["decision"] == "deny"
 
