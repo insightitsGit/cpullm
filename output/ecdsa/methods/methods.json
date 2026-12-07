@@ -1,0 +1,161 @@
+{
+ "schema": "ecdsa-methods-v1",
+ "goal": "private key recovery",
+ "namespace": "ecdsafacts",
+ "claim_status": "UNVERIFIED_HYPOTHESIS",
+ "promotion": "blocked",
+ "index_write": false,
+ "methods": [
+  {
+   "entry": "Invalid-curve attacks",
+   "relation": "jointly_drive",
+   "steps": [
+    "Invalid-curve attacks enable private key recovery.",
+    "A signature fault enables private key recovery."
+   ],
+   "sources": [
+    "ref-biehlmeyermueller2000-01-p0001",
+    "ref-faultattacks-ecdsa-02-p0001"
+   ],
+   "consensus": 0.9071,
+   "conflict": false,
+   "lead_status": "testable",
+   "falsification_test": "Vary Invalid-curve attacks and signature fault separately and together. The hypothesis fails if the joint change in private key recovery equals the sum of the separate changes."
+  },
+  {
+   "entry": "Fault injection",
+   "relation": "jointly_drive",
+   "steps": [
+    "Fault injection enables private key recovery.",
+    "Invalid-curve attacks enable private key recovery."
+   ],
+   "sources": [
+    "ref-biehlmeyermueller2000-01-p0001",
+    "ref-faultattacks-ecdsa-01-p0001"
+   ],
+   "consensus": 0.881,
+   "conflict": true,
+   "lead_status": "testable",
+   "falsification_test": "Vary Fault injection and Invalid-curve attacks separately and together. The hypothesis fails if the joint change in private key recovery equals the sum of the separate changes."
+  },
+  {
+   "entry": "Weak random number generators",
+   "relation": "increases",
+   "steps": [
+    "Weak random number generators enable nonce reuse.",
+    "Nonce reuse enables private key recovery."
+   ],
+   "sources": [
+    "ref-nguyenshparlinski2003-nonce-01-p0001",
+    "ref-rfc6979-01-p0001"
+   ],
+   "consensus": 0.881,
+   "conflict": true,
+   "lead_status": "testable",
+   "falsification_test": "Compare settings where Weak random number generators differs while other inputs are matched. The hypothesis fails if private key recovery does not rise with Weak random number generators, or if fixing nonce reuse removes no part of the effect."
+  },
+  {
+   "entry": "Biased nonces",
+   "relation": "increases",
+   "steps": [
+    "Biased nonces produce the hidden number problem.",
+    "The hidden number problem enables private key recovery."
+   ],
+   "sources": [
+    "ref-bonehvenkatesan1996-hnp-01-p0001",
+    "ref-bonehvenkatesan1996-hnp-02-p0001"
+   ],
+   "consensus": 0.881,
+   "conflict": true,
+   "lead_status": "testable",
+   "falsification_test": "Compare settings where Biased nonces differs while other inputs are matched. The hypothesis fails if private key recovery does not rise with Biased nonces, or if fixing hidden number problem removes no part of the effect."
+  },
+  {
+   "entry": "Partial nonce leakage",
+   "relation": "increases",
+   "steps": [
+    "Partial nonce leakage produces the hidden number problem.",
+    "The hidden number problem enables private key recovery."
+   ],
+   "sources": [
+    "ref-bonehvenkatesan1996-hnp-02-p0001",
+    "ref-nguyenshparlinski2003-nonce-04-p0001"
+   ],
+   "consensus": 0.881,
+   "conflict": true,
+   "lead_status": "needs_review",
+   "falsification_test": "Compare settings where Partial nonce leakage differs while other inputs are matched. The hypothesis fails if private key recovery does not rise with Partial nonce leakage, or if fixing hidden number problem removes no part of the effect."
+  },
+  {
+   "entry": "Deterministic nonces",
+   "relation": "decreases",
+   "steps": [
+    "Deterministic nonces reduce nonce reuse.",
+    "Nonce reuse enables private key recovery."
+   ],
+   "sources": [
+    "ref-nguyenshparlinski2003-nonce-01-p0001",
+    "ref-rfc6979-02-p0001"
+   ],
+   "consensus": 0.881,
+   "conflict": true,
+   "lead_status": "testable",
+   "falsification_test": "Compare settings where Deterministic nonces differs while other inputs are matched. The hypothesis fails if private key recovery does not fall with Deterministic nonces, or if fixing nonce reuse removes no part of the effect."
+  },
+  {
+   "entry": "point multiplication",
+   "relation": "constrains",
+   "steps": [
+    "Shor's algorithm requires point multiplication.",
+    "Shor's algorithm enables private key recovery."
+   ],
+   "sources": [
+    "ref-prooszalka2003-01-p0001",
+    "ref-shor1997-02-p0001"
+   ],
+   "consensus": 0.881,
+   "conflict": true,
+   "lead_status": "testable",
+   "falsification_test": "Compare settings where point multiplication differs while other inputs are matched. The hypothesis fails if private key recovery does not stay bounded with point multiplication, or if fixing Shor's algorithm removes no part of the effect."
+  }
+ ],
+ "nonce_reuse_verification": {
+  "instance": {
+   "n": 23,
+   "d": 7,
+   "k": 5,
+   "r": 11,
+   "h1": 3,
+   "h2": 9,
+   "s1": 16,
+   "s2": 8
+  },
+  "checks": [
+   {
+    "label": "signature 1 residue s1*k - h1 - r*d",
+    "expression": "(16*5 - 3 - 11*7)",
+    "status": "computed",
+    "answer": "0"
+   },
+   {
+    "label": "signature 1 residue divided by n (integer => divisible)",
+    "expression": "(16*5 - 3 - 11*7) / 23",
+    "status": "computed",
+    "answer": "0"
+   },
+   {
+    "label": "signature 2 residue s2*k - h2 - r*d",
+    "expression": "(8*5 - 9 - 11*7)",
+    "status": "computed",
+    "answer": "-46"
+   },
+   {
+    "label": "signature 2 residue divided by n (integer => divisible)",
+    "expression": "(8*5 - 9 - 11*7) / 23",
+    "status": "computed",
+    "answer": "-2"
+   }
+  ],
+  "verified": true
+ }
+}
