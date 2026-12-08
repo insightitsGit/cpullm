@@ -217,6 +217,42 @@ claim a general proof system: such a result is labelled with the cases and repre
    - The Math node verifies the 10 trigonometric statements and does not take the sums, divisibility claims, or explanations.
 5. **Decision:** wire it into `ask` as `Derive: <problem>` and `derive=`. The pilot supports that. Merging to `main` needs the owner's approval. The four incomplete true statements (sum of squares, a general product, difference of squares, a short power) stay open as follow-ups.
 
+## 9. Orchestration and the LLM proposer (milestone 5)
+
+Derive is a capability of the Meta-Orchestrator.
+
+- **Engines.**
+  - `symbolic.derive` is CPU only.
+  - `symbolic.llm_derive` (priority 19, external, behind the external-intelligence flag) wraps
+    `cpu_llm.derive_assist.assist`.
+- **Order of work.**
+  1. `derive()` runs on the problem as written.
+  2. If that does not settle it, a provider with the `math_reformulator` role receives a structured task, with
+     purpose `derive_reformulation`. The task holds the problem, Derive's status and reason, the grammar, the
+     strategies, the known concept names, and in round 2 the previous failures with their reasons. It never holds
+     knowledge-base text or tenant documents.
+  3. Each proposal is checked by `derive()`. A strategy hint narrows the first attempt only.
+- **Trust rules.**
+  - The model's role labels and equivalence claims are recorded, never trusted.
+  - A problem is `derived` only when Derive derives the problem itself.
+  - A known open problem stays `open_problem`.
+  - A worded problem whose formal restatement derives gives `lemmas_derived`.
+- **Claims.**
+  - Derived statements become `derived` claims with a proof id, scoped `formal_statement` so the sentence conflict
+    heuristics skip them.
+  - Proposals that were not derived become `external_unverified`.
+  - Refuted proposals are reported and counted (`false_proposals_caught`), never claimed.
+- **Knowledge-base coverage.** `kb_coverage` compares the concepts the model named with the knowledge base.
+
+The open-problem test (Collatz, Goldbach) found four gaps, now closed with curated, labelled entries and
+search families:
+- no even or odd definitions;
+- no factoring for a^n − b^n;
+- divisibility claims were limited to one variable;
+- the modulus was capped at 12.
+
+Induction is defined, but the search does not build induction proofs yet.
+
 ## References
 
 - G. Pólya, *How to Solve It*, Princeton University Press, 1945.

@@ -1,0 +1,541 @@
+{
+ "message": "Deepen idea 2",
+ "tenant_id": "ecdlp",
+ "status": "deepened",
+ "answer_status": "deepened",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "arxiv-https-arxiv-org-abs-math-0603727-p0001",
+   "quote": "We show that the classical Pollard rho algorithm for discrete logarithms produces a collision in expected time O(sqrt(n)(log n)^3).",
+   "start": 45,
+   "end": 176,
+   "chunk_sha256": "b715a5c87b6dc4260a1591f08c9c5fbe961985d8a46b7628df59b1d2d4f81fd7",
+   "relation": "causes",
+   "subject": "Pollard rho algorithm for discrete logarithms",
+   "object": "collision",
+   "hedged": false,
+   "endpoint_match": "similar"
+  }
+ ],
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "deepened",
+  "complete": true
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "deepen_snapshot",
+   "deepen_links",
+   "deepen_evidence",
+   "deepen_plan"
+  ]
+ },
+ "deepen": {
+  "schema": "deepen-v1",
+  "triggered": true,
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "pattern": "chain",
+  "terms": {
+   "a": "Schoof's algorithm",
+   "b": "efficient algorithm",
+   "c": "collision"
+  },
+  "path_nodes": [
+   "Schoof's algorithm",
+   "efficient algorithm",
+   "collision"
+  ],
+  "links": [
+   {
+    "source": "Schoof's algorithm",
+    "target": "efficient algorithm",
+    "expected_relation": "is_a",
+    "status": "weak",
+    "support": [],
+    "counter": [],
+    "co_mentions": [
+     {
+      "document_id": "wikipedia-elliptic-curve-primality-p0019",
+      "quote": "However, the original algorithm by Schoof is not efficient enough to provide the number of points in short time.",
+      "start": 269,
+      "end": 381,
+      "chunk_sha256": "93467a95489c3c2941758a1dd1534c75cb74396bae794ef4701985a80d5c0fbe"
+     },
+     {
+      "document_id": "wikipedia-schoof-elkies-atkin-algorithm-p0002",
+      "quote": "Atkin showed how to combine information obtained from the Atkin primes with the information obtained from Elkies primes to produce an efficient algorithm, which came to be known as the Schoof\u2013Elkies\u2013Atkin algorithm.",
+      "start": 364,
+      "end": 579,
+      "chunk_sha256": "9f87393ebf629919e0816854e9cb7e340a9d32f7262af7c4146cdf2660f67711"
+     },
+     {
+      "document_id": "wikipedia-schoof-elkies-atkin-algorithm-p0004",
+      "quote": "The resulting algorithm is probabilistic (of Las Vegas type), and its expected running time is, heuristically, O~(log4q), making it more efficient in practice than Schoof's algorithm.",
+      "start": 440,
+      "end": 623,
+      "chunk_sha256": "163b54f28d75d73e8766bfc2536e4ace5f88629017a4931468845562cc193809"
+     }
+    ],
+    "support_count": 0,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [],
+    "exact_observed_relations": [],
+    "coverage": {
+     "source_documents": 7,
+     "target_documents": 46,
+     "short_source_share": 0.65,
+     "gap": true
+    }
+   },
+   {
+    "source": "efficient algorithm",
+    "target": "collision",
+    "expected_relation": "causes",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "arxiv-https-arxiv-org-abs-math-0603727-p0001",
+      "quote": "We show that the classical Pollard rho algorithm for discrete logarithms produces a collision in expected time O(sqrt(n)(log n)^3).",
+      "start": 45,
+      "end": 176,
+      "chunk_sha256": "b715a5c87b6dc4260a1591f08c9c5fbe961985d8a46b7628df59b1d2d4f81fd7",
+      "relation": "causes",
+      "subject": "Pollard rho algorithm for discrete logarithms",
+      "object": "collision",
+      "hedged": false,
+      "endpoint_match": "similar"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "causes"
+    ],
+    "exact_observed_relations": [
+     "causes"
+    ]
+   }
+  ],
+  "expected_relation": "causes",
+  "direction_check": {
+   "requested": "causes",
+   "status": "unresolved",
+   "observed": []
+  },
+  "verdict": "partly_supported",
+  "lead_status": "coverage_gap",
+  "predictions": [],
+  "setups": [
+   {
+    "document_id": "2101-02781-p0001",
+    "quote": "The algorithm and the attack are guaranteed to work in some important special cases and are shown to be efficient in our numerical experiments.",
+    "start": 656,
+    "end": 799,
+    "chunk_sha256": "27e28f34a8885c8867ca803d4cf88fdce2567aa5470f44a73498f3a48f9e9f08",
+    "measures": [
+     "efficient algorithm"
+    ]
+   },
+   {
+    "document_id": "2510-23212-p0001",
+    "quote": "These results establish new benchmarks for efficient quantum arithmetic and provide concrete guidance toward the experimental realization of Shor's elliptic curve algorithm.",
+    "start": 1628,
+    "end": 1801,
+    "chunk_sha256": "3dc6d610046dadde575c84981f320a5cb835a51a7b1cbc0e378e54a82f01f5b7",
+    "measures": [
+     "efficient algorithm"
+    ]
+   }
+  ],
+  "confounders": [
+   {
+    "term": "proof",
+    "relation": "undermines",
+    "citation": {
+     "document_id": "2605-25291-p0001",
+     "quote": "In characteristic zero we prove the main monodromy theorem: every non-linear quotient is Morse and has full symmetric geometric monodromy, $G_{h_d}=S_{\\mathrm{deg}(h_d)}$; the proof rules out branch-value collisions via a cyclotomic cross-ratio equation.",
+     "start": 1085,
+     "end": 1339,
+     "chunk_sha256": "94183b792cd7102e6abba0d8624089aa838449e8484b6c30ad86442256e585bf",
+     "relation": "undermines",
+     "subject": "proof",
+     "object": "branch-value collisions",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   }
+  ],
+  "composition": {
+   "status": "insufficient_evidence",
+   "bridges": [
+    {
+     "link": 1,
+     "requested": "efficient algorithm",
+     "source_term": "Pollard rho algorithm for discrete logarithms",
+     "citation": {
+      "document_id": "arxiv-https-arxiv-org-abs-math-0603727-p0001",
+      "quote": "We show that the classical Pollard rho algorithm for discrete logarithms produces a collision in expected time O(sqrt(n)(log n)^3).",
+      "start": 45,
+      "end": 176,
+      "chunk_sha256": "b715a5c87b6dc4260a1591f08c9c5fbe961985d8a46b7628df59b1d2d4f81fd7",
+      "relation": "causes",
+      "subject": "Pollard rho algorithm for discrete logarithms",
+      "object": "collision",
+      "hedged": false,
+      "endpoint_match": "similar"
+     },
+     "status": "requires_review",
+     "kind": "meaning",
+     "reason": "Different terms joined by similarity; similarity is not identity."
+    }
+   ],
+   "qualifications": [],
+   "source_contexts": [],
+   "scope_differences": [],
+   "context_coverage": "not_recorded",
+   "interaction": {
+    "status": "not_applicable",
+    "reason": "Individual effects do not establish a joint interaction."
+   },
+   "assumptions": [
+    "Source terms denote compatible quantities and settings.",
+    "Composed source relationships are not causal identification."
+   ],
+   "scientific_validity": "not_established"
+  },
+  "novelty_review": {
+   "requested": false,
+   "kb_status": "not_requested",
+   "matches": [],
+   "external_status": "not_requested",
+   "external_matches": [],
+   "prior_art_status": "not_checked",
+   "scientific_novelty": "not_established"
+  },
+  "research_actions": [
+   {
+    "id": "add_sources",
+    "kind": "coverage",
+    "terms": [
+     "Schoof's algorithm",
+     "efficient algorithm"
+    ],
+    "instruction": "Add full-text sources that discuss Schoof's algorithm, efficient algorithm; the snapshot barely covers them, so the verdict reflects coverage, not evidence against the hypothesis."
+   },
+   {
+    "id": "bridge_review",
+    "kind": "semantic",
+    "instruction": "Resolve the listed endpoint meanings and source-setting differences."
+   },
+   {
+    "id": "42798225b8e18650",
+    "kind": "variable",
+    "term": "Schoof's algorithm",
+    "requirement": "intervention levels",
+    "instruction": "Supply intervention levels for Schoof's algorithm."
+   },
+   {
+    "id": "f339be3c802a5c1b",
+    "kind": "variable",
+    "term": "Schoof's algorithm",
+    "requirement": "feasible intervention or justified observational design",
+    "instruction": "Supply feasible intervention or justified observational design for Schoof's algorithm."
+   },
+   {
+    "id": "1676d963faac8191",
+    "kind": "variable",
+    "term": "collision",
+    "requirement": "measurement procedure",
+    "instruction": "Supply measurement procedure for collision."
+   },
+   {
+    "id": "e4c5a9940dc76860",
+    "kind": "variable",
+    "term": "collision",
+    "requirement": "unit or explicit categorical scale",
+    "instruction": "Supply unit or explicit categorical scale for collision."
+   },
+   {
+    "id": "528fa4f4834a28a2",
+    "kind": "variable",
+    "term": "collision",
+    "requirement": "a measurable outcome (this term is not a metric)",
+    "instruction": "Supply a measurable outcome (this term is not a metric) for collision."
+   },
+   {
+    "id": "4f5a2a238c2a4baa",
+    "kind": "variable",
+    "term": "efficient algorithm",
+    "requirement": "measurement procedure",
+    "instruction": "Supply measurement procedure for efficient algorithm."
+   },
+   {
+    "id": "8a4cae9e0f558175",
+    "kind": "variable",
+    "term": "efficient algorithm",
+    "requirement": "unit or explicit categorical scale",
+    "instruction": "Supply unit or explicit categorical scale for efficient algorithm."
+   },
+   {
+    "id": "ed73fcf363a41e96",
+    "kind": "protocol",
+    "requirement": "replicates",
+    "instruction": "Supply replicates."
+   },
+   {
+    "id": "152d768f932c8895",
+    "kind": "protocol",
+    "requirement": "acceptance_criterion",
+    "instruction": "Supply acceptance_criterion."
+   },
+   {
+    "id": "575285a148363b8f",
+    "kind": "composition",
+    "requirement": "Resolve semantic, scope or evidence concerns.",
+    "instruction": "Supply Resolve semantic, scope or evidence concerns."
+   },
+   {
+    "id": "novelty_review",
+    "kind": "novelty",
+    "instruction": "Compare this exact proposal with current literature; inspect overlap candidates and document coverage."
+   },
+   {
+    "id": "execute_reviewed_plan",
+    "kind": "execution",
+    "instruction": "After resolving requirements, execute the reviewed protocol and supply measurements; this node has not run an experiment."
+   }
+  ],
+  "test_plan": {
+   "design": "mediation",
+   "manipulate": [
+    "Schoof's algorithm"
+   ],
+   "measure": [
+    "collision"
+   ],
+   "mediator": "efficient algorithm",
+   "controls": [
+    "proof"
+   ],
+   "steps": [
+    "Vary Schoof's algorithm across matched settings and measure collision.",
+    "Review candidate controls (proof) for timing, feasibility and causal role before adjustment.",
+    "Repeat with efficient algorithm held fixed or blocked to test whether it carries the effect."
+   ],
+   "fails_if": "collision does not change when Schoof's algorithm varies with the controls fixed, or holding efficient algorithm fixed leaves the effect unchanged.",
+   "variable_types": {
+    "a": "unknown",
+    "b": "unknown",
+    "c": "unknown"
+   },
+   "design_reason": "The exposure can be manipulated directly.",
+   "variables": [
+    {
+     "term": "Schoof's algorithm",
+     "role": "intervention",
+     "definition": {},
+     "missing": [
+      "intervention levels",
+      "feasible intervention or justified observational design"
+     ],
+     "source_hints": [],
+     "provenance": "not_defined"
+    },
+    {
+     "term": "collision",
+     "role": "outcome",
+     "definition": {},
+     "missing": [
+      "measurement procedure",
+      "unit or explicit categorical scale",
+      "a measurable outcome (this term is not a metric)"
+     ],
+     "source_hints": [
+      {
+       "document_id": "2606-07390-p0001",
+       "quote": "This gives closed formulae for the image size, total variation distance from uniform, collision probability, power sums, entropy measures and basic batch statistics.",
+       "start": 475,
+       "end": 640,
+       "chunk_sha256": "aed5ea8301fd3e7c4904ec8eab05fe2bc6f5751060fffa6f2312951a9c4086bd",
+       "qualification": "measurement_hint_not_validated_definition"
+      }
+     ],
+     "provenance": "not_defined"
+    },
+    {
+     "term": "efficient algorithm",
+     "role": "mediator",
+     "definition": {},
+     "missing": [
+      "measurement procedure",
+      "unit or explicit categorical scale"
+     ],
+     "source_hints": [],
+     "provenance": "not_defined"
+    }
+   ],
+   "protocol": {},
+   "missing_requirements": [
+    {
+     "kind": "variable",
+     "term": "Schoof's algorithm",
+     "requirement": "intervention levels"
+    },
+    {
+     "kind": "variable",
+     "term": "Schoof's algorithm",
+     "requirement": "feasible intervention or justified observational design"
+    },
+    {
+     "kind": "variable",
+     "term": "collision",
+     "requirement": "measurement procedure"
+    },
+    {
+     "kind": "variable",
+     "term": "collision",
+     "requirement": "unit or explicit categorical scale"
+    },
+    {
+     "kind": "variable",
+     "term": "collision",
+     "requirement": "a measurable outcome (this term is not a metric)"
+    },
+    {
+     "kind": "variable",
+     "term": "efficient algorithm",
+     "requirement": "measurement procedure"
+    },
+    {
+     "kind": "variable",
+     "term": "efficient algorithm",
+     "requirement": "unit or explicit categorical scale"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "replicates"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "acceptance_criterion"
+    },
+    {
+     "kind": "composition",
+     "requirement": "Resolve semantic, scope or evidence concerns."
+    }
+   ],
+   "readiness": "needs_input",
+   "executed": false,
+   "control_policy": "Candidate controls require causal review; do not adjust automatically.",
+   "statistical_validity": "not_established",
+   "mediators": [
+    "efficient algorithm"
+   ],
+   "suggested_procedures": {
+    "collision": [
+     {
+      "document_id": "2606-07390-p0001",
+      "quote": "This gives closed formulae for the image size, total variation distance from uniform, collision probability, power sums, entropy measures and basic batch statistics.",
+      "source": "measurement_hint",
+      "qualification": "suggested_not_validated"
+     }
+    ],
+    "efficient algorithm": [
+     {
+      "document_id": "2101-02781-p0001",
+      "quote": "The algorithm and the attack are guaranteed to work in some important special cases and are shown to be efficient in our numerical experiments.",
+      "source": "existing_setup",
+      "qualification": "suggested_not_validated"
+     },
+     {
+      "document_id": "2510-23212-p0001",
+      "quote": "These results establish new benchmarks for efficient quantum arithmetic and provide concrete guidance toward the experimental realization of Shor's elliptic curve algorithm.",
+      "source": "existing_setup",
+      "qualification": "suggested_not_validated"
+     }
+    ]
+   }
+  },
+  "relation_edges": 701,
+  "bridge_check": "encoder",
+  "encoded_terms": 801,
+  "graph_reused": false,
+  "incomplete": false,
+  "stop_reason": null,
+  "budget_used": {
+   "rounds": 0,
+   "candidates": 0,
+   "edges": 714,
+   "bytes": 326820,
+   "seconds": 11.296
+  },
+  "snapshot": {
+   "as_of": 1796366324,
+   "chunk_count": 2652,
+   "fingerprint": "8d777865b8e552d2fef2ba091957d348fe74ed375b7c2239f37dbbc18eec29d4"
+  },
+  "progress": {
+   "status": "initial_review",
+   "focus": null,
+   "new_source_evidence": null,
+   "requirements_resolved": false,
+   "reviewed_action_count": 0
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Deepen idea 2",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "arxiv-https-arxiv-org-abs-math-0603727-p0001",
+    "excerpt": "We show that the classical Pollard rho algorithm for discrete logarithms produces a collision in expected time O(sqrt(n)(log n)^3).",
+    "role": "answer",
+    "start": 45,
+    "end": 176,
+    "chunk_sha256": "b715a5c87b6dc4260a1591f08c9c5fbe961985d8a46b7628df59b1d2d4f81fd7"
+   }
+  ],
+  "calculations": []
+ }
+}

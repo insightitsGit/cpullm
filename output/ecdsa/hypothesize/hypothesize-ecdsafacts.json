@@ -1,0 +1,791 @@
+{
+ "schema": "hypothesize-v1",
+ "topic": "private key recovery",
+ "namespace": "ecdsafacts",
+ "claim_status": "UNVERIFIED_HYPOTHESIS",
+ "promotion": "blocked",
+ "index_write": false,
+ "generators": {
+  "conceptual_frontier": {
+   "status": "completed",
+   "stop_reason": "rotation_complete",
+   "target_concept": "private key recovery",
+   "returned": 1
+  },
+  "frontier": {
+   "status": "shortage",
+   "returned": 7,
+   "shortage": {
+    "returned": 7,
+    "target_min": 10,
+    "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+   }
+  }
+ },
+ "claims": [
+  {
+   "subject": "Invalid curve attacks",
+   "relation": "jointly_drive",
+   "object": "private key recovery",
+   "text": "Invalid curve attacks and signature fault may jointly drive private key recovery, and their effects may compound.",
+   "premises": [
+    {
+     "document_id": "ref-biehlmeyermueller2000-01-p0001",
+     "quote": "Invalid-curve attacks enable private key recovery.",
+     "subject": "Invalid curve attacks",
+     "relation": "jointly_drive",
+     "object": "private key recovery",
+     "start": 0,
+     "end": 50
+    },
+    {
+     "document_id": "ref-faultattacks-ecdsa-02-p0001",
+     "quote": "A signature fault enables private key recovery.",
+     "subject": "Invalid curve attacks",
+     "relation": "jointly_drive",
+     "object": "private key recovery",
+     "start": 0,
+     "end": 47
+    }
+   ],
+   "counterevidence": [],
+   "lead_status": "testable",
+   "falsification_test": "Vary Invalid curve attacks and signature fault separately and together. The hypothesis fails if the joint change in private key recovery equals the sum of the separate changes.",
+   "novelty": 0.668,
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 4,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 0.6,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 2
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no parallel single-link chain to map against"
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 1.0,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "Fault injection and Invalid curve attacks may jointly drive private key recovery, and their effects may compound."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "needs a single driver to intervene on"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 1.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 2
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 3
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 0.5,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 2
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.9071,
+    "by_family": {
+     "logic": {
+      "mean": 1.0,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.8667,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.8333,
+      "n": 3
+     }
+    },
+    "applied": 14,
+    "support": {
+     "high": [
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "deductive",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic"
+     ],
+     "low": [],
+     "spread": 0.5
+    },
+    "conflict": false,
+    "rationale": "supported by argumentation, case_based, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; the applicable modes agree; by family: logic 1.00, uncertainty 0.87, structural 0.83.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "routes": [
+    "frontier"
+   ],
+   "evaluation": {
+    "consensus": 0.9071,
+    "conflict": false,
+    "applied": 14,
+    "coverage": 1.0,
+    "by_family": {
+     "logic": {
+      "mean": 1.0,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.8667,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.8333,
+      "n": 3
+     }
+    },
+    "high": [
+     "argumentation",
+     "case_based",
+     "causal",
+     "compositional",
+     "deductive",
+     "evidential",
+     "fuzzy",
+     "modal",
+     "nonmonotonic",
+     "possibilistic",
+     "probabilistic"
+    ],
+    "low": [],
+    "rationale": "supported by argumentation, case_based, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; the applicable modes agree; by family: logic 1.00, uncertainty 0.87, structural 0.83."
+   },
+   "math": {
+    "status": "not_applicable"
+   },
+   "score": 4.7071
+  },
+  {
+   "subject": "Fault injection",
+   "relation": "jointly_drive",
+   "object": "private key recovery",
+   "text": "Fault injection and Invalid curve attacks may jointly drive private key recovery, and their effects may compound.",
+   "premises": [
+    {
+     "document_id": "ref-faultattacks-ecdsa-01-p0001",
+     "quote": "Fault injection enables private key recovery.",
+     "subject": "Fault injection",
+     "relation": "jointly_drive",
+     "object": "private key recovery",
+     "start": 0,
+     "end": 45
+    },
+    {
+     "document_id": "ref-biehlmeyermueller2000-01-p0001",
+     "quote": "Invalid-curve attacks enable private key recovery.",
+     "subject": "Fault injection",
+     "relation": "jointly_drive",
+     "object": "private key recovery",
+     "start": 0,
+     "end": 50
+    }
+   ],
+   "counterevidence": [],
+   "lead_status": "testable",
+   "falsification_test": "Vary Fault injection and Invalid curve attacks separately and together. The hypothesis fails if the joint change in private key recovery equals the sum of the separate changes.",
+   "novelty": 0.668,
+   "reasoning": null,
+   "routes": [
+    "frontier"
+   ],
+   "evaluation": {
+    "consensus": 0.881,
+    "conflict": true,
+    "applied": 14,
+    "coverage": 1.0,
+    "by_family": {
+     "logic": {
+      "mean": 1.0,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.9167,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.6111,
+      "n": 3
+     }
+    },
+    "high": [
+     "abductive",
+     "argumentation",
+     "causal",
+     "compositional",
+     "deductive",
+     "evidential",
+     "fuzzy",
+     "modal",
+     "nonmonotonic",
+     "possibilistic",
+     "probabilistic"
+    ],
+    "low": [
+     "counterfactual"
+    ],
+    "rationale": "supported by abductive, argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.92, structural 0.61."
+   },
+   "math": {
+    "status": "not_applicable"
+   },
+   "score": 4.681
+  },
+  {
+   "subject": "Biased nonces",
+   "relation": "increases",
+   "object": "private key recovery",
+   "text": "Biased nonces may increase private key recovery through hidden number problem.",
+   "premises": [
+    {
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem.",
+     "subject": "Biased nonces",
+     "relation": "increases",
+     "object": "private key recovery",
+     "start": 0,
+     "end": 48
+    },
+    {
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery.",
+     "subject": "Biased nonces",
+     "relation": "increases",
+     "object": "private key recovery",
+     "start": 0,
+     "end": 55
+    }
+   ],
+   "counterevidence": [],
+   "lead_status": "testable",
+   "falsification_test": "Compare settings where Biased nonces differs while other inputs are matched. The hypothesis fails if private key recovery does not rise with Biased nonces, or if fixing hidden number problem removes no part of the effect.",
+   "novelty": 0.572,
+   "reasoning": null,
+   "routes": [
+    "frontier"
+   ],
+   "evaluation": {
+    "consensus": 0.881,
+    "conflict": true,
+    "applied": 14,
+    "coverage": 1.0,
+    "by_family": {
+     "logic": {
+      "mean": 1.0,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.9167,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.6111,
+      "n": 3
+     }
+    },
+    "high": [
+     "abductive",
+     "argumentation",
+     "causal",
+     "compositional",
+     "deductive",
+     "evidential",
+     "fuzzy",
+     "modal",
+     "nonmonotonic",
+     "possibilistic",
+     "probabilistic"
+    ],
+    "low": [
+     "counterfactual"
+    ],
+    "rationale": "supported by abductive, argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.92, structural 0.61."
+   },
+   "math": {
+    "status": "not_applicable"
+   },
+   "score": 4.681
+  },
+  {
+   "subject": "Partial nonce leakage",
+   "relation": "increases",
+   "object": "private key recovery",
+   "text": "Partial nonce leakage may increase private key recovery through hidden number problem.",
+   "premises": [
+    {
+     "document_id": "ref-nguyenshparlinski2003-nonce-04-p0001",
+     "quote": "Partial nonce leakage produces the hidden number problem.",
+     "subject": "Partial nonce leakage",
+     "relation": "increases",
+     "object": "private key recovery",
+     "start": 0,
+     "end": 57
+    },
+    {
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery.",
+     "subject": "Partial nonce leakage",
+     "relation": "increases",
+     "object": "private key recovery",
+     "start": 0,
+     "end": 55
+    }
+   ],
+   "counterevidence": [],
+   "lead_status": "needs_review",
+   "falsification_test": "Compare settings where Partial nonce leakage differs while other inputs are matched. The hypothesis fails if private key recovery does not rise with Partial nonce leakage, or if fixing hidden number problem removes no part of the effect.",
+   "novelty": 0.55,
+   "reasoning": null,
+   "routes": [
+    "frontier"
+   ],
+   "evaluation": {
+    "consensus": 0.881,
+    "conflict": true,
+    "applied": 14,
+    "coverage": 1.0,
+    "by_family": {
+     "logic": {
+      "mean": 1.0,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.9167,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.6111,
+      "n": 3
+     }
+    },
+    "high": [
+     "abductive",
+     "argumentation",
+     "causal",
+     "compositional",
+     "deductive",
+     "evidential",
+     "fuzzy",
+     "modal",
+     "nonmonotonic",
+     "possibilistic",
+     "probabilistic"
+    ],
+    "low": [
+     "counterfactual"
+    ],
+    "rationale": "supported by abductive, argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.92, structural 0.61."
+   },
+   "math": {
+    "status": "not_applicable"
+   },
+   "score": 4.681
+  },
+  {
+   "subject": "point multiplication",
+   "relation": "constrains",
+   "object": "private key recovery",
+   "text": "point multiplication may constrain private key recovery through Shor algorithm.",
+   "premises": [
+    {
+     "document_id": "ref-prooszalka2003-01-p0001",
+     "quote": "Shor's algorithm requires point multiplication.",
+     "subject": "point multiplication",
+     "relation": "constrains",
+     "object": "private key recovery",
+     "start": 0,
+     "end": 47
+    },
+    {
+     "document_id": "ref-shor1997-02-p0001",
+     "quote": "Shor's algorithm enables private key recovery.",
+     "subject": "point multiplication",
+     "relation": "constrains",
+     "object": "private key recovery",
+     "start": 0,
+     "end": 46
+    }
+   ],
+   "counterevidence": [],
+   "lead_status": "testable",
+   "falsification_test": "Compare settings where point multiplication differs while other inputs are matched. The hypothesis fails if private key recovery does not stay bounded with point multiplication, or if fixing Shor algorithm removes no part of the effect.",
+   "novelty": 0.6,
+   "reasoning": null,
+   "routes": [
+    "frontier"
+   ],
+   "evaluation": {
+    "consensus": 0.881,
+    "conflict": true,
+    "applied": 14,
+    "coverage": 1.0,
+    "by_family": {
+     "logic": {
+      "mean": 1.0,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.9167,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.6111,
+      "n": 3
+     }
+    },
+    "high": [
+     "abductive",
+     "argumentation",
+     "causal",
+     "compositional",
+     "deductive",
+     "evidential",
+     "fuzzy",
+     "modal",
+     "nonmonotonic",
+     "possibilistic",
+     "probabilistic"
+    ],
+    "low": [
+     "counterfactual"
+    ],
+    "rationale": "supported by abductive, argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.92, structural 0.61."
+   },
+   "math": {
+    "status": "not_applicable"
+   },
+   "score": 4.681
+  },
+  {
+   "subject": "solvable linear system",
+   "relation": "common_driver",
+   "object": "Nonce reuse",
+   "text": "solvable linear system and private key recovery may move together because both depend on Nonce reuse.",
+   "premises": [
+    {
+     "document_id": "ref-nguyenshparlinski2003-nonce-02-p0001",
+     "quote": "Nonce reuse produces a solvable linear system.",
+     "subject": "solvable linear system",
+     "relation": "common_driver",
+     "object": "Nonce reuse",
+     "start": 0,
+     "end": 46
+    },
+    {
+     "document_id": "ref-nguyenshparlinski2003-nonce-01-p0001",
+     "quote": "Nonce reuse enables private key recovery.",
+     "subject": "solvable linear system",
+     "relation": "common_driver",
+     "object": "Nonce reuse",
+     "start": 0,
+     "end": 41
+    }
+   ],
+   "counterevidence": [],
+   "lead_status": "needs_review",
+   "falsification_test": "Track solvable linear system and private key recovery across periods where Nonce reuse changes and where it does not. The hypothesis fails if they co-vary just as strongly when Nonce reuse is held fixed.",
+   "novelty": 0.573,
+   "reasoning": null,
+   "routes": [
+    "frontier"
+   ],
+   "evaluation": {
+    "consensus": 0.7381,
+    "conflict": true,
+    "applied": 14,
+    "coverage": 1.0,
+    "by_family": {
+     "logic": {
+      "mean": 0.92,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.7167,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.4778,
+      "n": 3
+     }
+    },
+    "high": [
+     "abductive",
+     "argumentation",
+     "deductive",
+     "modal",
+     "nonmonotonic",
+     "probabilistic"
+    ],
+    "low": [
+     "counterfactual"
+    ],
+    "rationale": "supported by abductive, argumentation, deductive, modal, nonmonotonic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.92, uncertainty 0.72, structural 0.48."
+   },
+   "math": {
+    "status": "not_applicable"
+   },
+   "score": 4.5381
+  },
+  {
+   "subject": "private key recovery",
+   "relation": "common_ground",
+   "object": "Shor algorithm",
+   "text": "private key recovery and post-quantum security may both follow from Shor algorithm: establishing Shor algorithm would settle both, but neither settles the other.",
+   "premises": [
+    {
+     "document_id": "ref-shor1997-02-p0001",
+     "quote": "Shor's algorithm enables private key recovery.",
+     "subject": "private key recovery",
+     "relation": "common_ground",
+     "object": "Shor algorithm",
+     "start": 0,
+     "end": 46
+    },
+    {
+     "document_id": "ref-nist-pqc-03-p0001",
+     "quote": "Shor's algorithm undermines post-quantum security.",
+     "subject": "private key recovery",
+     "relation": "common_ground",
+     "object": "Shor algorithm",
+     "start": 0,
+     "end": 50
+    }
+   ],
+   "counterevidence": [],
+   "lead_status": "needs_semantic_resolution",
+   "falsification_test": "Find a position that keeps private key recovery and rejects post-quantum security, or the reverse, without giving up Shor algorithm. The hypothesis fails if such a position is coherent.",
+   "novelty": 0.65,
+   "reasoning": null,
+   "routes": [
+    "frontier"
+   ],
+   "evaluation": {
+    "consensus": 0.7381,
+    "conflict": true,
+    "applied": 14,
+    "coverage": 1.0,
+    "by_family": {
+     "logic": {
+      "mean": 0.92,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.7167,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.4778,
+      "n": 3
+     }
+    },
+    "high": [
+     "abductive",
+     "argumentation",
+     "deductive",
+     "modal",
+     "nonmonotonic",
+     "probabilistic"
+    ],
+    "low": [
+     "counterfactual"
+    ],
+    "rationale": "supported by abductive, argumentation, deductive, modal, nonmonotonic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.92, uncertainty 0.72, structural 0.48."
+   },
+   "math": {
+    "status": "not_applicable"
+   },
+   "score": 4.5381
+  },
+  {
+   "subject": "private key recovery",
+   "relation": "supports",
+   "object": "ECDSA security",
+   "text": "Could the relation 'supports' connect 'private key recovery' to 'ECDSA security'?",
+   "premises": [
+    {
+     "document_id": "ref-jmv2001-ecdsa-05-p0001",
+     "quote": "The elliptic curve discrete logarithm problem supports ECDSA security.",
+     "subject": "private key recovery",
+     "relation": "supports",
+     "object": "ECDSA security",
+     "start": 0,
+     "end": 70
+    },
+    {
+     "document_id": "ref-jmv2001-ecdsa-06-p0001",
+     "quote": "The secret nonce supports ECDSA security.",
+     "subject": "private key recovery",
+     "relation": "supports",
+     "object": "ECDSA security",
+     "start": 0,
+     "end": 41
+    }
+   ],
+   "counterevidence": [],
+   "lead_status": null,
+   "falsification_test": null,
+   "novelty": null,
+   "reasoning": null,
+   "routes": [
+    "conceptual_frontier"
+   ],
+   "evaluation": {
+    "consensus": 0.881,
+    "conflict": true,
+    "applied": 14,
+    "coverage": 1.0,
+    "by_family": {
+     "logic": {
+      "mean": 1.0,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.9167,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.6111,
+      "n": 3
+     }
+    },
+    "high": [
+     "abductive",
+     "argumentation",
+     "causal",
+     "compositional",
+     "deductive",
+     "evidential",
+     "fuzzy",
+     "modal",
+     "nonmonotonic",
+     "possibilistic",
+     "probabilistic"
+    ],
+    "low": [
+     "counterfactual"
+    ],
+    "rationale": "supported by abductive, argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.92, structural 0.61."
+   },
+   "math": {
+    "status": "not_applicable"
+   },
+   "score": 3.681
+  }
+ ],
+ "total_claims": 8
+}

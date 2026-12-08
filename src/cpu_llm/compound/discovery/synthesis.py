@@ -30,9 +30,9 @@ from cpu_llm.compound.schemas import EpistemicStatus, EvidenceRef, Provenance, d
 SYNTHESIS_SCHEMA = "discovery-synthesis-v1"
 WEIGHTS = dict(evidence=0.25, coherence=0.20, novelty=0.20, specificity=0.15, falsifiability=0.15, diversity=0.05)
 DEFAULTS = dict(max_generations=3, population=30, max_new=60, max_seconds=120.0, per_mechanism=3, deepen_top=3,
-                plateau=2, external_calls=6, min_improvement=0.01)
+                plateau=2, external_calls=6, min_improvement=0.01, reasoning_top=5)
 CEILINGS = dict(max_generations=6, population=60, max_new=120, max_seconds=600.0, per_mechanism=10, deepen_top=10,
-                plateau=4, external_calls=12)
+                plateau=4, external_calls=12, reasoning_top=20)
 
 
 def validate_options(option: Any) -> dict[str, Any]:
@@ -248,13 +248,25 @@ class Evaluation:
     score: float = 0.0
     coverage: float = 0.0
     deepen: dict[str, Any] | None = None
+    reasoning: dict[str, Any] | None = None
     evaluator: str = SYNTHESIS_SCHEMA
 
     def public(self) -> dict[str, Any]:
         return dict(self.candidate.public(), gate=self.gate, gate_reasons=list(self.reasons), novelty=self.novelty,
                     scores=dict(self.scores), score=round(self.score, 4), score_coverage=round(self.coverage, 3),
                     score_note="Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
-                    deepen=self.deepen, evaluator=self.evaluator)
+                    deepen=self.deepen, reasoning=self.reasoning, evaluator=self.evaluator)
+
+
+MAX_TERM_WORDS = 12
+
+
+def objective_terms_of(topic: str) -> set[str]:
+    """The topic's distinctive terms: kind words ("conjecture", "function") only when nothing else names it."""
+    from cpu_llm.frontier import KIND_TEXT
+    terms = set(content_terms(topic))
+    named = terms - set(content_terms(KIND_TEXT))
+    return named or terms
 
 
 def gate(candidate: Candidate, *, index: RelationIndex, verifier: ClaimVerifier, seen: set[str],
@@ -263,6 +275,8 @@ def gate(candidate: Candidate, *, index: RelationIndex, verifier: ClaimVerifier,
     if not candidate.object or not all(candidate.subjects) or not candidate.text:
         return "rejected", ["malformed"]
     from cpu_llm.frontier import weak_term_reason
+    if any(len(t.split()) > MAX_TERM_WORDS or ";" in t for t in (*candidate.subjects, candidate.object)):
+        return "rejected", ["a term is a sentence fragment, not a term"]
     weak = next(((t, weak_term_reason(t)) for t in (*candidate.subjects, candidate.object) if weak_term_reason(t)), None)
     if weak and candidate.operator != "seed":
         return "rejected", [f"weak term {weak[0]!r} ({weak[1]})"]
@@ -282,7 +296,8 @@ def gate(candidate: Candidate, *, index: RelationIndex, verifier: ClaimVerifier,
     if verdict.claim.status is EpistemicStatus.CONFLICTING_EVIDENCE:
         reasons.append("sources conflict on the direct claim")
     terms = {t for term in candidate.terms for t in content_terms(term)}
-    if objective_terms and not (terms & objective_terms) and candidate.operator not in ("seed",):
+    if objective_terms and not (terms & objective_terms):
+        # Seeds too: a Frontier that drifted off the topic must not set the population (they are kept, quarantined).
         return "quarantined", ["outside the objective's terms"]
     if "unresolved" in candidate.added:
         return "quarantined", ["unresolved head-noun bridge"]
@@ -384,7 +399,7 @@ def run_synthesis(topic: str, rows: list[dict], *, options: Mapping[str, Any] | 
     verifier = ClaimVerifier(snapshot)
     index = RelationIndex.build(rows)
     deepen = deepen if deepen is not None else default_deepen(rows, index)
-    objective_terms = set(content_terms(topic))
+    objective_terms = objective_terms_of(topic)
     producers: dict[str, dict[str, Any]] = {}
     pool: list[Candidate] = list(seeds or [])
     if seeds is None:
@@ -494,6 +509,25 @@ def run_synthesis(topic: str, rows: list[dict], *, options: Mapping[str, Any] | 
     for ev in population:
         score(ev, sizes)
     population = sorted(population, key=lambda e: (-e.score, e.candidate.candidate_id))
+    # Advisory: run the eighteen conceptual-reasoning nodes over the leading survivors. This reads the chain with
+    # every applicable mode; it never changes the score, gate, or novelty above, and writes nothing.
+    reasoned = 0
+    reasoning_top = int(opts.get("reasoning_top", 0))
+    if reasoning_top:
+        from cpu_llm.compound.discovery.reasoning_panel import reasoning_panel
+        encode = None
+        pipeline = getattr(getattr(app, "index", None), "pipeline", None)
+        if pipeline is not None:
+            from cpu_llm.reasoning_recovery import dense_encoder
+            encode = dense_encoder(pipeline)
+        peers = [e.candidate for e in population]
+        for ev in population[:reasoning_top]:
+            if cancel is not None and cancel.cancelled:
+                break
+            c = ev.candidate
+            opposing = index.opposing(c.subjects[0], c.predicate, c.object) if len(c.subjects) == 1 and not c.via else []
+            ev.reasoning = reasoning_panel(c, index, encode=encode, peers=peers, opposing=opposing)
+            reasoned += 1
     by_producer = Counter(e.candidate.producer for e in population)
     seed_ids = {c.candidate_id for c in pool}
     new_ids = [e.candidate.candidate_id for e in population if e.candidate.candidate_id not in seed_ids]
@@ -507,10 +541,16 @@ def run_synthesis(topic: str, rows: list[dict], *, options: Mapping[str, Any] | 
                   rejected_reasons=dict(Counter(r for item in rejected for r in item["reasons"]).most_common()),
                   quarantined=[dict(candidate_id=e.candidate.candidate_id, reasons=e.reasons, text=e.candidate.text)
                                for e in quarantined][:20],
-                  deepened=checked, weights=WEIGHTS, options={k: v for k, v in opts.items()},
+                  deepened=checked, reasoned=reasoned, weights=WEIGHTS, options={k: v for k, v in opts.items()},
                   novelty_scope="inspected corpus only (lexical); not worldwide novelty; external prior art not assessed",
                   stop_reason=stop_reason, incomplete=stop_reason in ("deadline", "cancelled"),
                   elapsed_seconds=round(clock() - started, 3))
+    remaining = opts["max_seconds"] - (clock() - started)
+    if remaining > 0 and not (cancel is not None and cancel.cancelled):
+        from cpu_llm.conceptual_frontier import snapshot_advisory
+        pipeline = getattr(getattr(app, "index", None), "pipeline", None)
+        result["conceptual_frontier"] = snapshot_advisory(topic, rows, pipeline, max_seconds=min(3, remaining))
+        result["elapsed_seconds"] = round(clock() - started, 3)
     result["report"] = report(result)
     return result
 
@@ -530,4 +570,8 @@ def report(result: Mapping[str, Any], limit: int = 10) -> str:
             lines.append(f"   Disproof test: {h['falsification_test']}")
         if h.get("deepen"):
             lines.append(f"   Deepen: {h['deepen'].get('lead_status')}.")
+        if h.get("reasoning"):
+            r = h["reasoning"]
+            lines.append(f"   Reasoning nodes: consensus {r.get('consensus')} across {r.get('applied')} applicable "
+                         f"modes ({r.get('not_applicable')} n/a); advisory, not a probability.")
     return "\n".join(lines)

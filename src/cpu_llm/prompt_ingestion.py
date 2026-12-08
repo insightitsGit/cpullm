@@ -222,13 +222,18 @@ class PromptInterpreter:
         result['queries'] = fields['queries'] if fields and fields['status'] == 'expanded' else [query]
         contract = request_contract(query)
         intent = route_prompt(query)
+        dictionary = intent.get('dictionary', {})
+        variants = list(dictionary.get('variants') or [])[:1]
+        is_hint = dictionary.get('status') == 'retrieval_hint'
         constraints = [dict(text=m[0], start=m.start(), end=m.end()) for m in
                        re.finditer(r"\b(?:not|never|without|except|unless|if|only|every|all|some|average|must|may|might)\b|\d+(?:\.\d+)?(?:\s+\w+)?", text, re.I)]
         result.update(schema=SCHEMA, request=contract.as_dict() if contract else None,
                       original_input=original_input, output_format=layout['format'], output_media=layout['output_media'],
                       channels=intent.get('channels', {}),
                       search_plan=dict(primary_query=query,
-                          equivalent_queries=list(intent.get('dictionary', {}).get('variants') or [])[:1],
+                          equivalent_queries=[] if is_hint else variants,
+                          action_hints=variants if is_hint else [],
+                          phrase_masks=dictionary.get('phrase_masks', []),
                           max_equivalent_queries=1, max_attribute_repairs=3),
                       constraints=constraints[:MAX_ANNOTATIONS],
                       omitted_constraints=max(0, len(constraints)-MAX_ANNOTATIONS),

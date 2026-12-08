@@ -1,0 +1,1612 @@
+{
+  "protocol": "reviewed passages, named fact vocabulary and reviewed case facts",
+  "citation_mode": "numbered_spans",
+  "model": "Qwen3-4B Q4_K_M",
+  "cases": [
+    {
+      "id": "dev-70",
+      "source": "approved-policy-3",
+      "topic": "benchmark dev-70",
+      "expected": "yes",
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"violent offence\", \"value\": true}], []], \"evidence\": [\"2\"]}]}",
+      "review": "structural_validation_failed",
+      "error": "Invalid rule condition group."
+    },
+    {
+      "id": "dev-132",
+      "source": "approved-policy-17",
+      "topic": "benchmark dev-132",
+      "expected": "no",
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"previously owned\", \"value\": true}], [{\"fact\": \"previously owned\", \"value\": false}]], \"evidence\": [\"1\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-17",
+        "topic": "benchmark dev-132",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796337293,
+        "source_sha256": "0c6331667b50baafdf9a4e715bc1e3d1e52175b59b87822f642700310d44d8fd",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "previously owned",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "previously owned",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-17-p0001",
+                "start": 279,
+                "end": 396,
+                "quote": "the item doesn’t qualify for AIA (for example, cars, gifts or things you owned before you used them in your business)"
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "e910c13139deb2c984e5d4c4f7c3154cbfc70c794ea2787b3fa104c14c0e7be1"
+      },
+      "review": "decision_table_disagreement",
+      "scenario": "previously owned = true"
+    },
+    {
+      "id": "dev-224",
+      "source": "approved-policy-8",
+      "topic": "benchmark dev-224",
+      "expected": "conditional",
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"meets binding rules\", \"value\": true}], [{\"fact\": \"meets binding rules\", \"value\": false}]], \"evidence\": [\"1\", \"2\"]}, {\"id\": \"r2\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"meets binding rules\", \"value\": true}]], \"evidence\": [\"1\", \"2\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-8",
+        "topic": "benchmark dev-224",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796337294,
+        "source_sha256": "ee1d78ed414521055ace6f9380a34e8d4796fed7817f6ca75db0fc3d09bd5118",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 0,
+                "end": 160,
+                "quote": "As the ‘operator’ of a septic tank or small sewage treatment plant you must check you meet the general binding rules. You must apply for a permit if you do not."
+              },
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 213,
+                "end": 254,
+                "quote": "you own the property that uses the system"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 0,
+                "end": 160,
+                "quote": "As the ‘operator’ of a septic tank or small sewage treatment plant you must check you meet the general binding rules. You must apply for a permit if you do not."
+              },
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 213,
+                "end": 254,
+                "quote": "you own the property that uses the system"
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "8fa358d7c767d300585f767598ff0b5a0640a1633caf7b143e27d25e5535ed71"
+      },
+      "review": "decision_table_disagreement",
+      "scenario": ""
+    },
+    {
+      "id": "dev-118",
+      "source": "approved-policy-14",
+      "topic": "benchmark dev-118",
+      "expected": "insufficient",
+      "review": "reference_did_not_supply_executable_rule"
+    },
+    {
+      "id": "dev-136",
+      "source": "approved-policy-5",
+      "topic": "benchmark dev-136",
+      "expected": "yes",
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"registered before reference date\", \"value\": false}], [{\"fact\": \"registered before reference date\", \"value\": false}]], \"evidence\": [\"2\"]}, {\"id\": \"r2\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"registered before reference date\", \"value\": true}], [{\"fact\": \"registered before reference date\", \"value\": true}]], \"evidence\": [\"1\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-5",
+        "topic": "benchmark dev-136",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796337296,
+        "source_sha256": "eceee5b64254c894e1a6ea40b83cc5d911d3f5fd554adc197d00b4fe77967401",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "registered before reference date",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "registered before reference date",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-5-p0005",
+                "start": 572,
+                "end": 678,
+                "quote": "You must file 2 tax returns - one for the period you were dormant and one for the period you were trading."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "registered before reference date",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "registered before reference date",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-5-p0005",
+                "start": 494,
+                "end": 571,
+                "quote": "You didn’t register for Corporation Tax before your accounting reference date"
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "1153a785978fb4cb9c22809c965ed40084bcbd67eead6486013db47250fce15e"
+      },
+      "review": "decision_table_disagreement",
+      "scenario": "registered before reference date = false"
+    },
+    {
+      "id": "dev-78",
+      "source": "approved-policy-12",
+      "topic": "benchmark dev-78",
+      "expected": "no",
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"opted for early retirement\", \"value\": true}], [{\"fact\": \"opted for early retirement\", \"value\": true}]], \"evidence\": [\"2\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-12",
+        "topic": "benchmark dev-78",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796337298,
+        "source_sha256": "b4d0bba211b40bc406b369db17c630eca7bd761f2705c00e9b11777673eeaff1",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "opted for early retirement",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "opted for early retirement",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-12-p0015",
+                "start": 0,
+                "end": 112,
+                "quote": "have been dismissed, laid off or put on short-time working - those who opted for early retirement do not qualify"
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "1e8ee1d8d0fd59d8259b57706c80ce2fba4ea3c1207a72cd085833a9a9423e98"
+      },
+      "review": "decision_table_disagreement",
+      "scenario": "opted for early retirement = true"
+    },
+    {
+      "id": "dev-50",
+      "source": "approved-policy-10",
+      "topic": "benchmark dev-50",
+      "expected": "conditional",
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"claims payments\", \"value\": true}, {\"fact\": \"farms land\", \"value\": true}, {\"fact\": \"qualifying land\", \"value\": true}], [{\"fact\": \"claims payments\", \"value\": true}, {\"fact\": \"farms land\", \"value\": true}, {\"fact\": \"qualifying land\", \"value\": true}]], \"evidence\": [\"1\", \"2\", \"3\"]}, {\"id\": \"r2\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"claims payments\", \"value\": false}, {\"fact\": \"farms land\", \"value\": false}, {\"fact\": \"qualifying land\", \"value\": false}], [{\"fact\": \"claims payments\", \"value\": false}, {\"fact\": \"farms land\", \"value\": false}, {\"fact\": \"qualifying land\", \"value\": false}]], \"evidence\": [\"1\", \"2\", \"3\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-10",
+        "topic": "benchmark dev-50",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796337299,
+        "source_sha256": "162f5f5e9131dde1470b3d7ecd32b10908d0274e8dbd0c740901415454c68f78",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "claims payments",
+                  "value": true
+                },
+                {
+                  "fact": "farms land",
+                  "value": true
+                },
+                {
+                  "fact": "qualifying land",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "claims payments",
+                  "value": true
+                },
+                {
+                  "fact": "farms land",
+                  "value": true
+                },
+                {
+                  "fact": "qualifying land",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-10-p0001",
+                "start": 473,
+                "end": 564,
+                "quote": "You only need to register land that you want to claim payments on. This includes land that:"
+              },
+              {
+                "document_id": "approved-policy-10-p0001",
+                "start": 565,
+                "end": 573,
+                "quote": "you farm"
+              },
+              {
+                "document_id": "approved-policy-10-p0001",
+                "start": 574,
+                "end": 662,
+                "quote": "qualifies for land-based payment schemes, for example because it has environmental value"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "claims payments",
+                  "value": false
+                },
+                {
+                  "fact": "farms land",
+                  "value": false
+                },
+                {
+                  "fact": "qualifying land",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "claims payments",
+                  "value": false
+                },
+                {
+                  "fact": "farms land",
+                  "value": false
+                },
+                {
+                  "fact": "qualifying land",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-10-p0001",
+                "start": 473,
+                "end": 564,
+                "quote": "You only need to register land that you want to claim payments on. This includes land that:"
+              },
+              {
+                "document_id": "approved-policy-10-p0001",
+                "start": 565,
+                "end": 573,
+                "quote": "you farm"
+              },
+              {
+                "document_id": "approved-policy-10-p0001",
+                "start": 574,
+                "end": 662,
+                "quote": "qualifies for land-based payment schemes, for example because it has environmental value"
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "0a8699fe8675a4d33aa0eaeb81e8fea33ff35157904cba585bc43adf0038558b"
+      },
+      "review": "decision_table_disagreement",
+      "scenario": ""
+    },
+    {
+      "id": "dev-163",
+      "source": "approved-policy-9",
+      "topic": "benchmark dev-163",
+      "expected": "yes",
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"refused application\", \"value\": true}], [{\"fact\": \"refused application\", \"value\": true}]], \"evidence\": [\"1\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-9",
+        "topic": "benchmark dev-163",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796337302,
+        "source_sha256": "91955d3bc40378d49b93b87333dee0d70bb36e9596647a0c6dfe5da8c23e7c8c",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "refused application",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "refused application",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-9-p0006",
+                "start": 59,
+                "end": 150,
+                "quote": "You can appeal in writing to HMRC within 30 days of their decision if you think it’s wrong."
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "de0fa8e85a53ddaa64f1e2cae424bdccc6ad739019197581cc7ef254f195e88d"
+      },
+      "review": "decision_table_disagreement",
+      "scenario": "refused application = true"
+    },
+    {
+      "id": "dev-4",
+      "source": "approved-policy-15",
+      "topic": "benchmark dev-4",
+      "expected": "no",
+      "review": "reference_did_not_supply_executable_rule"
+    },
+    {
+      "id": "dev-95",
+      "source": "approved-policy-11",
+      "topic": "benchmark dev-95",
+      "expected": "conditional",
+      "review": "numeric_rule_outside_boolean_profile"
+    },
+    {
+      "id": "dev-28",
+      "source": "approved-policy-2",
+      "topic": "benchmark dev-28",
+      "expected": "yes",
+      "review": "reference_did_not_supply_executable_rule"
+    },
+    {
+      "id": "dev-119",
+      "source": "approved-policy-14",
+      "topic": "benchmark dev-119",
+      "expected": "no",
+      "review": "reference_did_not_supply_executable_rule"
+    },
+    {
+      "id": "dev-162",
+      "source": "approved-policy-9",
+      "topic": "benchmark dev-162",
+      "expected": "conditional",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"amateur\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"eligible sport\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"location\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"open and affordable\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"constitution\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"fit management\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        \"1\",\n        \"2\",\n        \"3\",\n        \"4\",\n        \"5\",\n        \"6\",\n        \"10\"\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"compliant finances\",\n            \"value\": false\n          }\n        ]\n      ],\n      \"evidence\": [\n        \"8\"\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"participation threshold\",\n            \"value\": false\n          }\n        ]\n      ],\n      \"evidence\": [\n        \"1\"\n      ]\n    },\n    {\n      \"id\": \"r4\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"participation threshold\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        \"1\"\n      ]\n    },\n    {\n      \"id\": \"r5\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"location\",\n            \"value\": false\n          }\n        ]\n      ],\n      \"evidence\": [\n        \"5\"\n      ]\n    },\n    {\n      \"id\": \"r6\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"location\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        \"5\"\n      ]\n    },\n    {\n      \"id\": \"r7\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"location\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        \"5\"\n      ]\n    },\n    {\n      \"id\": \"r8\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"location\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        \"5\"\n      ]\n    }\n  ]\n}",
+      "review": "structural_validation_failed",
+      "error": "A condition must name one Boolean fact."
+    },
+    {
+      "id": "dev-33",
+      "source": "approved-policy-10",
+      "topic": "benchmark dev-33",
+      "expected": "yes",
+      "review": "reference_did_not_supply_executable_rule"
+    },
+    {
+      "id": "dev-104",
+      "source": "approved-policy-7",
+      "topic": "benchmark dev-104",
+      "expected": "no",
+      "review": "numeric_rule_outside_boolean_profile"
+    },
+    {
+      "id": "dev-113",
+      "source": "approved-policy-8",
+      "topic": "benchmark dev-113",
+      "expected": "conditional",
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"meets binding rules\", \"value\": false}], [{\"fact\": \"daily over two cubic metres\", \"value\": true}], [{\"fact\": \"deep discharge\", \"value\": true}], [{\"fact\": \"protection zone\", \"value\": true}]], \"evidence\": [\"1\", \"3\", \"4\", \"5\", \"6\", \"7\"]}, {\"id\": \"r2\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"meets binding rules\", \"value\": true}], [{\"fact\": \"daily over two cubic metres\", \"value\": false}], [{\"fact\": \"deep discharge\", \"value\": false}], [{\"fact\": \"protection zone\", \"value\": false}]], \"evidence\": [\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-8",
+        "topic": "benchmark dev-113",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796337313,
+        "source_sha256": "ee1d78ed414521055ace6f9380a34e8d4796fed7817f6ca75db0fc3d09bd5118",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "daily over two cubic metres",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "deep discharge",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "protection zone",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 0,
+                "end": 160,
+                "quote": "As the ‘operator’ of a septic tank or small sewage treatment plant you must check you meet the general binding rules. You must apply for a permit if you do not."
+              },
+              {
+                "document_id": "approved-policy-8-p0003",
+                "start": 685,
+                "end": 742,
+                "quote": "You must apply for a permit if you release (‘discharge’):"
+              },
+              {
+                "document_id": "approved-policy-8-p0003",
+                "start": 743,
+                "end": 786,
+                "quote": "to a well, borehole or other deep structure"
+              },
+              {
+                "document_id": "approved-policy-8-p0003",
+                "start": 787,
+                "end": 834,
+                "quote": "more than 2 cubic metres (2,000 litres) per day"
+              },
+              {
+                "document_id": "approved-policy-8-p0004",
+                "start": 0,
+                "end": 46,
+                "quote": "in a groundwater source protection zone (SPZ1)"
+              },
+              {
+                "document_id": "approved-policy-8-p0006",
+                "start": 269,
+                "end": 335,
+                "quote": "You’ll need a permit if you do not meet the general binding rules."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "daily over two cubic metres",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "deep discharge",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "protection zone",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 0,
+                "end": 160,
+                "quote": "As the ‘operator’ of a septic tank or small sewage treatment plant you must check you meet the general binding rules. You must apply for a permit if you do not."
+              },
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 213,
+                "end": 254,
+                "quote": "you own the property that uses the system"
+              },
+              {
+                "document_id": "approved-policy-8-p0003",
+                "start": 685,
+                "end": 742,
+                "quote": "You must apply for a permit if you release (‘discharge’):"
+              },
+              {
+                "document_id": "approved-policy-8-p0003",
+                "start": 743,
+                "end": 786,
+                "quote": "to a well, borehole or other deep structure"
+              },
+              {
+                "document_id": "approved-policy-8-p0003",
+                "start": 787,
+                "end": 834,
+                "quote": "more than 2 cubic metres (2,000 litres) per day"
+              },
+              {
+                "document_id": "approved-policy-8-p0004",
+                "start": 0,
+                "end": 46,
+                "quote": "in a groundwater source protection zone (SPZ1)"
+              },
+              {
+                "document_id": "approved-policy-8-p0006",
+                "start": 269,
+                "end": 335,
+                "quote": "You’ll need a permit if you do not meet the general binding rules."
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "77b771f41cb37ef7ddacaf6bc2b3393598eede601469d95ade6c829ab65584a6"
+      },
+      "review": "decision_table_disagreement",
+      "scenario": ""
+    },
+    {
+      "id": "dev-204",
+      "source": "approved-policy-16",
+      "topic": "benchmark dev-204",
+      "expected": "yes",
+      "review": "numeric_rule_outside_boolean_profile"
+    },
+    {
+      "id": "dev-17",
+      "source": "approved-policy-13",
+      "topic": "benchmark dev-17",
+      "expected": "no",
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"fostering for adoption\", \"value\": true}], [{\"fact\": \"fostering for adoption\", \"value\": true}]], \"evidence\": [\"1\", \"2\"]}, {\"id\": \"r2\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"fostering for adoption\", \"value\": true}], [{\"fact\": \"fostering for adoption\", \"value\": true}]], \"evidence\": [\"2\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-13",
+        "topic": "benchmark dev-17",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796337315,
+        "source_sha256": "74ad1ac70a1da9423884977d8c1bf2d834f76eb661475d5bca2ae55007f4ae29",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "fostering for adoption",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "fostering for adoption",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-13-p0001",
+                "start": 413,
+                "end": 492,
+                "quote": "You do not have a statutory right to time off work to care for foster children."
+              },
+              {
+                "document_id": "approved-policy-13-p0001",
+                "start": 493,
+                "end": 614,
+                "quote": "If you’re fostering for adoption you’ll be entitled to adoption pay and leave from when the child comes to live with you."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "fostering for adoption",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "fostering for adoption",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-13-p0001",
+                "start": 493,
+                "end": 614,
+                "quote": "If you’re fostering for adoption you’ll be entitled to adoption pay and leave from when the child comes to live with you."
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "8f2ab8921f2a64a0e89932c8bb341ebd9aa3924299b172c1e631dd11b6f21abe"
+      },
+      "review": "decision_table_disagreement",
+      "scenario": "fostering for adoption = false"
+    },
+    {
+      "id": "dev-205",
+      "source": "approved-policy-16",
+      "topic": "benchmark dev-205",
+      "expected": "conditional",
+      "completion": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"exception confirmed\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        \"1\",\n        \"3\"\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"exception confirmed\",\n            \"value\": false\n          }\n        ]\n      ],\n      \"evidence\": [\n        \"2\"\n      ]\n    }\n  ]\n}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-16",
+        "topic": "benchmark dev-205",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796337316,
+        "source_sha256": "0988c74abd3257e753bbe454dce31de3abd65a974b6df27b1f0feaf8911a611a",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "exception confirmed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-16-p0007",
+                "start": 664,
+                "end": 770,
+                "quote": "You can apply for a registration ‘exception’ if your taxable turnover goes over the threshold temporarily."
+              },
+              {
+                "document_id": "approved-policy-16-p0008",
+                "start": 158,
+                "end": 266,
+                "quote": "HMRC will consider your exception and write confirming if you get one. If not, they’ll register you for VAT."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "exception confirmed",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-16-p0008",
+                "start": 0,
+                "end": 157,
+                "quote": "Write to HMRC with evidence showing why you believe your VAT taxable turnover will not go over the deregistration threshold of £83,000 in the next 12 months."
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "e44573c7159ab1f962864825497d2f65aac5d300dbcf2e4dc714930edcb5f852"
+      },
+      "review": "passed_reference_checks",
+      "scenario": "",
+      "reviewed_draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-16",
+        "topic": "benchmark dev-205",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796337368,
+        "source_sha256": "0988c74abd3257e753bbe454dce31de3abd65a974b6df27b1f0feaf8911a611a",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "exception confirmed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-16-p0007",
+                "start": 664,
+                "end": 770,
+                "quote": "You can apply for a registration ‘exception’ if your taxable turnover goes over the threshold temporarily."
+              },
+              {
+                "document_id": "approved-policy-16-p0008",
+                "start": 158,
+                "end": 266,
+                "quote": "HMRC will consider your exception and write confirming if you get one. If not, they’ll register you for VAT."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "exception confirmed",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-16-p0008",
+                "start": 0,
+                "end": 157,
+                "quote": "Write to HMRC with evidence showing why you believe your VAT taxable turnover will not go over the deregistration threshold of £83,000 in the next 12 months."
+              },
+              {
+                "document_id": "approved-policy-16-p0008",
+                "start": 158,
+                "end": 266,
+                "quote": "HMRC will consider your exception and write confirming if you get one. If not, they’ll register you for VAT."
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "c317726e395925b2f92c9da7e300748e318330f9b3d2c87c4d610118304b6485"
+      },
+      "semantic_review": "Bind the denial to the clause stating what happens when the exception is not confirmed.",
+      "publication": {
+        "status": "published",
+        "approval_sha256": "c317726e395925b2f92c9da7e300748e318330f9b3d2c87c4d610118304b6485",
+        "source": "approved-policy-16",
+        "topic": "benchmark dev-205",
+        "rule_chunk_ids": [
+          "approved-policy-c317726e395925b2f92c9da7e300748e318330f9b3d2c87c4d610118304b6485-p0001",
+          "approved-policy-c317726e395925b2f92c9da7e300748e318330f9b3d2c87c4d610118304b6485-p0002"
+        ]
+      },
+      "runtime": {
+        "message": "Approved policy: benchmark dev-205\nSource: approved-policy-16\nEffective on: 2026-07-01\nScenario:\n",
+        "tenant_id": "native_policy_5c463e50bc",
+        "status": "needs_clarification",
+        "answer_status": "needs_clarification",
+        "answer": null,
+        "needs_clarification": true,
+        "reply": {
+          "text": "The decision depends on: exception confirmed.",
+          "answer_status": "needs_clarification"
+        },
+        "answer_evidence": [
+          {
+            "document_id": "approved-policy-16-p0007",
+            "quote": "You can apply for a registration ‘exception’ if your taxable turnover goes over the threshold temporarily.",
+            "start": 664,
+            "end": 770,
+            "chunk_sha256": "469156205e9f9b780da0759ebd10b88435225a4fed3763913f5659a41ba07e01"
+          },
+          {
+            "document_id": "approved-policy-16-p0008",
+            "quote": "HMRC will consider your exception and write confirming if you get one. If not, they’ll register you for VAT.",
+            "start": 158,
+            "end": 266,
+            "chunk_sha256": "83622790f98438132abdc56f4671d6397a1f05a81e97971009857a3a183f8de9"
+          },
+          {
+            "document_id": "approved-policy-16-p0008",
+            "quote": "Write to HMRC with evidence showing why you believe your VAT taxable turnover will not go over the deregistration threshold of £83,000 in the next 12 months.",
+            "start": 0,
+            "end": 157,
+            "chunk_sha256": "83622790f98438132abdc56f4671d6397a1f05a81e97971009857a3a183f8de9"
+          }
+        ],
+        "policy": {
+          "schema": "policy-decision-v1",
+          "stage": "policy_rule",
+          "source": "approved-policy-16-p",
+          "as_of": 1796337382,
+          "publication": {
+            "approval_sha256": "c317726e395925b2f92c9da7e300748e318330f9b3d2c87c4d610118304b6485",
+            "effective_on": "2026-07-01",
+            "effective_from": "2026-07-01",
+            "effective_until": null,
+            "supersedes": null,
+            "rule_chunk_ids": [
+              "approved-policy-c317726e395925b2f92c9da7e300748e318330f9b3d2c87c4d610118304b6485-p0001",
+              "approved-policy-c317726e395925b2f92c9da7e300748e318330f9b3d2c87c4d610118304b6485-p0002"
+            ]
+          },
+          "decision": "clarify",
+          "facts": {},
+          "decisive_unknowns": [
+            "exception confirmed"
+          ],
+          "branches": [
+            {
+              "assignment": {
+                "exception confirmed": false
+              },
+              "active_rules": [
+                "r2"
+              ],
+              "governing_rules": [
+                "r2"
+              ],
+              "decision": "deny"
+            },
+            {
+              "assignment": {
+                "exception confirmed": true
+              },
+              "active_rules": [
+                "r1"
+              ],
+              "governing_rules": [
+                "r1"
+              ],
+              "decision": "allow"
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1",
+              "allowed": true,
+              "overrides": null,
+              "conditions": [
+                [
+                  [
+                    "exception confirmed",
+                    true
+                  ]
+                ]
+              ],
+              "evidence": [
+                {
+                  "document_id": "approved-policy-16-p0007",
+                  "quote": "You can apply for a registration ‘exception’ if your taxable turnover goes over the threshold temporarily.",
+                  "start": 664,
+                  "end": 770,
+                  "chunk_sha256": "469156205e9f9b780da0759ebd10b88435225a4fed3763913f5659a41ba07e01"
+                },
+                {
+                  "document_id": "approved-policy-16-p0008",
+                  "quote": "HMRC will consider your exception and write confirming if you get one. If not, they’ll register you for VAT.",
+                  "start": 158,
+                  "end": 266,
+                  "chunk_sha256": "83622790f98438132abdc56f4671d6397a1f05a81e97971009857a3a183f8de9"
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "allowed": false,
+              "overrides": null,
+              "conditions": [
+                [
+                  [
+                    "exception confirmed",
+                    false
+                  ]
+                ]
+              ],
+              "evidence": [
+                {
+                  "document_id": "approved-policy-16-p0008",
+                  "quote": "Write to HMRC with evidence showing why you believe your VAT taxable turnover will not go over the deregistration threshold of £83,000 in the next 12 months.",
+                  "start": 0,
+                  "end": 157,
+                  "chunk_sha256": "83622790f98438132abdc56f4671d6397a1f05a81e97971009857a3a183f8de9"
+                },
+                {
+                  "document_id": "approved-policy-16-p0008",
+                  "quote": "HMRC will consider your exception and write confirming if you get one. If not, they’ll register you for VAT.",
+                  "start": 158,
+                  "end": 266,
+                  "chunk_sha256": "83622790f98438132abdc56f4671d6397a1f05a81e97971009857a3a183f8de9"
+                }
+              ]
+            }
+          ]
+        },
+        "evidence_panel": {
+          "schema": "evidence-panel-v1",
+          "sources": [
+            {
+              "document_id": "approved-policy-16-p0007",
+              "excerpt": "You can apply for a registration ‘exception’ if your taxable turnover goes over the threshold temporarily.",
+              "role": "answer",
+              "start": 664,
+              "end": 770,
+              "chunk_sha256": "469156205e9f9b780da0759ebd10b88435225a4fed3763913f5659a41ba07e01"
+            },
+            {
+              "document_id": "approved-policy-16-p0008",
+              "excerpt": "HMRC will consider your exception and write confirming if you get one. If not, they’ll register you for VAT.",
+              "role": "answer",
+              "start": 158,
+              "end": 266,
+              "chunk_sha256": "83622790f98438132abdc56f4671d6397a1f05a81e97971009857a3a183f8de9"
+            },
+            {
+              "document_id": "approved-policy-16-p0008",
+              "excerpt": "Write to HMRC with evidence showing why you believe your VAT taxable turnover will not go over the deregistration threshold of £83,000 in the next 12 months.",
+              "role": "answer",
+              "start": 0,
+              "end": 157,
+              "chunk_sha256": "83622790f98438132abdc56f4671d6397a1f05a81e97971009857a3a183f8de9"
+            }
+          ],
+          "calculations": []
+        }
+      },
+      "runtime_label": "conditional"
+    },
+    {
+      "id": "dev-71",
+      "source": "approved-policy-3",
+      "topic": "benchmark dev-71",
+      "expected": "yes",
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"remained registered\", \"value\": true}, {\"fact\": \"suspended\", \"value\": true}], [{\"fact\": \"suspended\", \"value\": true}, {\"fact\": \"remained registered\", \"value\": true}]], \"evidence\": [\"1\", \"3\"]}, {\"id\": \"r2\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"suspended\", \"value\": true}, {\"fact\": \"remained registered\", \"value\": true}], [{\"fact\": \"suspended\", \"value\": true}, {\"fact\": \"remained registered\", \"value\": true}]], \"evidence\": [\"2\", \"3\"]}, {\"id\": \"r3\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"suspended\", \"value\": true}, {\"fact\": \"remained registered\", \"value\": true}], [{\"fact\": \"suspended\", \"value\": true}, {\"fact\": \"remained registered\", \"value\": true}]], \"evidence\": [\"1\", \"3\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-3",
+        "topic": "benchmark dev-71",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796337318,
+        "source_sha256": "51c042157f2e4bf5ecabe540c10ae5a4357e8ebc7678888d28baf08553eab7aa",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "remained registered",
+                  "value": true
+                },
+                {
+                  "fact": "suspended",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "suspended",
+                  "value": true
+                },
+                {
+                  "fact": "remained registered",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 0,
+                "end": 139,
+                "quote": "You can get compensation if your approved driving instructor (ADI) registration was suspended, but you were not taken off the ADI register."
+              },
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 457,
+                "end": 548,
+                "quote": "You can claim compensation for income and non-income losses as a result of being suspended."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "suspended",
+                  "value": true
+                },
+                {
+                  "fact": "remained registered",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "suspended",
+                  "value": true
+                },
+                {
+                  "fact": "remained registered",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 167,
+                "end": 234,
+                "quote": "you win an appeal against the decision to take you off the register"
+              },
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 457,
+                "end": 548,
+                "quote": "You can claim compensation for income and non-income losses as a result of being suspended."
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "suspended",
+                  "value": true
+                },
+                {
+                  "fact": "remained registered",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "suspended",
+                  "value": true
+                },
+                {
+                  "fact": "remained registered",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 0,
+                "end": 139,
+                "quote": "You can get compensation if your approved driving instructor (ADI) registration was suspended, but you were not taken off the ADI register."
+              },
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 457,
+                "end": 548,
+                "quote": "You can claim compensation for income and non-income losses as a result of being suspended."
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "c61af7292a218fa636924a352389e331429f05aad1a95051b9f03231d838dcd4"
+      },
+      "review": "decision_table_disagreement",
+      "scenario": "remained registered = true\nsuspended = true"
+    },
+    {
+      "id": "dev-216",
+      "source": "approved-policy-6",
+      "topic": "benchmark dev-216",
+      "expected": "no",
+      "review": "reference_did_not_supply_executable_rule"
+    },
+    {
+      "id": "dev-168",
+      "source": "approved-policy-1",
+      "topic": "benchmark dev-168",
+      "expected": "yes",
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"alevel result\", \"value\": true}], [{\"fact\": \"alevel result\", \"value\": true}]], \"evidence\": [\"1\", \"2\"]}, {\"id\": \"r2\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"alevel result\", \"value\": false}], [{\"fact\": \"alevel result\", \"value\": false}]], \"evidence\": [\"2\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-1",
+        "topic": "benchmark dev-168",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796337321,
+        "source_sha256": "ae5529ec6096ed258b38321a7c7eb189ef999f31778c21f084aeec545600ef8d",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "alevel result",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "alevel result",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-1-p0002",
+                "start": 130,
+                "end": 195,
+                "quote": "You can challenge the result of a GCSE, AS level or A level exam."
+              },
+              {
+                "document_id": "approved-policy-1-p0002",
+                "start": 307,
+                "end": 521,
+                "quote": "You can ask your school or college to get an exam result looked at again (known as ‘requesting a review’). You cannot request a review yourself unless you’re a private candidate, for example you were home schooled."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "alevel result",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "alevel result",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-1-p0002",
+                "start": 307,
+                "end": 521,
+                "quote": "You can ask your school or college to get an exam result looked at again (known as ‘requesting a review’). You cannot request a review yourself unless you’re a private candidate, for example you were home schooled."
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "a9cfecd55790f152151babb3671966c7b7b6b5ca60210b9e184f735f06ae3d45"
+      },
+      "review": "passed_reference_checks",
+      "scenario": "alevel result = true",
+      "reviewed_draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-1",
+        "topic": "benchmark dev-168",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796337368,
+        "source_sha256": "ae5529ec6096ed258b38321a7c7eb189ef999f31778c21f084aeec545600ef8d",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "alevel result",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "alevel result",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-1-p0002",
+                "start": 130,
+                "end": 195,
+                "quote": "You can challenge the result of a GCSE, AS level or A level exam."
+              },
+              {
+                "document_id": "approved-policy-1-p0002",
+                "start": 307,
+                "end": 521,
+                "quote": "You can ask your school or college to get an exam result looked at again (known as ‘requesting a review’). You cannot request a review yourself unless you’re a private candidate, for example you were home schooled."
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "0a8cdf2ce95292fdcbe6a4fae71cc995a9a2287aedbd6e95672b1ffa098703a3"
+      },
+      "semantic_review": "Remove the unsupported negative inference for exams outside this A-level case.",
+      "publication": {
+        "status": "published",
+        "approval_sha256": "0a8cdf2ce95292fdcbe6a4fae71cc995a9a2287aedbd6e95672b1ffa098703a3",
+        "source": "approved-policy-1",
+        "topic": "benchmark dev-168",
+        "rule_chunk_ids": [
+          "approved-policy-0a8cdf2ce95292fdcbe6a4fae71cc995a9a2287aedbd6e95672b1ffa098703a3-p0001"
+        ]
+      },
+      "runtime": {
+        "message": "Approved policy: benchmark dev-168\nSource: approved-policy-1\nEffective on: 2026-07-01\nScenario:\nalevel result = true",
+        "tenant_id": "native_policy_5c463e50bc",
+        "status": "derived_inference",
+        "answer_status": "derived_inference",
+        "answer": "The policy allows this.",
+        "needs_clarification": false,
+        "reply": {
+          "text": "The policy allows this.",
+          "answer_status": "derived_inference"
+        },
+        "answer_evidence": [
+          {
+            "document_id": "approved-policy-1-p0002",
+            "quote": "You can challenge the result of a GCSE, AS level or A level exam.",
+            "start": 130,
+            "end": 195,
+            "chunk_sha256": "b3a4fc9e72c46dd02ab9b648a600b295a441a091257b90a91424b56dd446292d"
+          },
+          {
+            "document_id": "approved-policy-1-p0002",
+            "quote": "You can ask your school or college to get an exam result looked at again (known as ‘requesting a review’). You cannot request a review yourself unless you’re a private candidate, for example you were home schooled.",
+            "start": 307,
+            "end": 521,
+            "chunk_sha256": "b3a4fc9e72c46dd02ab9b648a600b295a441a091257b90a91424b56dd446292d"
+          }
+        ],
+        "policy": {
+          "schema": "policy-decision-v1",
+          "stage": "policy_rule",
+          "source": "approved-policy-1-p",
+          "as_of": 1796337382,
+          "publication": {
+            "approval_sha256": "0a8cdf2ce95292fdcbe6a4fae71cc995a9a2287aedbd6e95672b1ffa098703a3",
+            "effective_on": "2026-07-01",
+            "effective_from": "2026-07-01",
+            "effective_until": null,
+            "supersedes": null,
+            "rule_chunk_ids": [
+              "approved-policy-0a8cdf2ce95292fdcbe6a4fae71cc995a9a2287aedbd6e95672b1ffa098703a3-p0001"
+            ]
+          },
+          "decision": "allow",
+          "facts": {
+            "alevel result": true
+          },
+          "decisive_unknowns": [],
+          "branches": [
+            {
+              "assignment": {},
+              "active_rules": [
+                "r1"
+              ],
+              "governing_rules": [
+                "r1"
+              ],
+              "decision": "allow"
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1",
+              "allowed": true,
+              "overrides": null,
+              "conditions": [
+                [
+                  [
+                    "alevel result",
+                    true
+                  ]
+                ],
+                [
+                  [
+                    "alevel result",
+                    true
+                  ]
+                ]
+              ],
+              "evidence": [
+                {
+                  "document_id": "approved-policy-1-p0002",
+                  "quote": "You can challenge the result of a GCSE, AS level or A level exam.",
+                  "start": 130,
+                  "end": 195,
+                  "chunk_sha256": "b3a4fc9e72c46dd02ab9b648a600b295a441a091257b90a91424b56dd446292d"
+                },
+                {
+                  "document_id": "approved-policy-1-p0002",
+                  "quote": "You can ask your school or college to get an exam result looked at again (known as ‘requesting a review’). You cannot request a review yourself unless you’re a private candidate, for example you were home schooled.",
+                  "start": 307,
+                  "end": 521,
+                  "chunk_sha256": "b3a4fc9e72c46dd02ab9b648a600b295a441a091257b90a91424b56dd446292d"
+                }
+              ]
+            }
+          ]
+        },
+        "evidence_panel": {
+          "schema": "evidence-panel-v1",
+          "sources": [
+            {
+              "document_id": "approved-policy-1-p0002",
+              "excerpt": "You can challenge the result of a GCSE, AS level or A level exam.",
+              "role": "answer",
+              "start": 130,
+              "end": 195,
+              "chunk_sha256": "b3a4fc9e72c46dd02ab9b648a600b295a441a091257b90a91424b56dd446292d"
+            },
+            {
+              "document_id": "approved-policy-1-p0002",
+              "excerpt": "You can ask your school or college to get an exam result looked at again (known as ‘requesting a review’). You cannot request a review yourself unless you’re a private candidate, for example you were home schooled.",
+              "role": "answer",
+              "start": 307,
+              "end": 521,
+              "chunk_sha256": "b3a4fc9e72c46dd02ab9b648a600b295a441a091257b90a91424b56dd446292d"
+            }
+          ],
+          "calculations": []
+        }
+      },
+      "runtime_label": "yes"
+    },
+    {
+      "id": "dev-131",
+      "source": "approved-policy-17",
+      "topic": "benchmark dev-131",
+      "expected": "no",
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"item is integral feature\", \"value\": true}], [{\"fact\": \"item is integral feature\", \"value\": false}]], \"evidence\": [\"1\", \"2\", \"3\", \"4\"]}, {\"id\": \"r2\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"item is integral feature\", \"value\": false}]], \"evidence\": [\"1\", \"2\", \"3\", \"4\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-17",
+        "topic": "benchmark dev-131",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796337322,
+        "source_sha256": "0c6331667b50baafdf9a4e715bc1e3d1e52175b59b87822f642700310d44d8fd",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "item is integral feature",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "item is integral feature",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-17-p0003",
+                "start": 156,
+                "end": 196,
+                "quote": "You have to claim a lower rate of 6% on:"
+              },
+              {
+                "document_id": "approved-policy-17-p0003",
+                "start": 197,
+                "end": 267,
+                "quote": "parts of a building considered integral - known as ‘integral features’"
+              },
+              {
+                "document_id": "approved-policy-17-p0003",
+                "start": 647,
+                "end": 669,
+                "quote": "Integral features are:"
+              },
+              {
+                "document_id": "approved-policy-17-p0003",
+                "start": 670,
+                "end": 707,
+                "quote": "lifts, escalators and moving walkways"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "item is integral feature",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-17-p0003",
+                "start": 156,
+                "end": 196,
+                "quote": "You have to claim a lower rate of 6% on:"
+              },
+              {
+                "document_id": "approved-policy-17-p0003",
+                "start": 197,
+                "end": 267,
+                "quote": "parts of a building considered integral - known as ‘integral features’"
+              },
+              {
+                "document_id": "approved-policy-17-p0003",
+                "start": 647,
+                "end": 669,
+                "quote": "Integral features are:"
+              },
+              {
+                "document_id": "approved-policy-17-p0003",
+                "start": 670,
+                "end": 707,
+                "quote": "lifts, escalators and moving walkways"
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "e2ed7cfbabe66cc7d1fd8274e3e94dc15e81bc14a4ac56ca6dfd6936b5494c4d"
+      },
+      "review": "decision_table_disagreement",
+      "scenario": "item is integral feature = true"
+    },
+    {
+      "id": "dev-86",
+      "source": "approved-policy-4",
+      "topic": "benchmark dev-86",
+      "expected": "yes",
+      "review": "reference_did_not_supply_executable_rule"
+    }
+  ]
+}

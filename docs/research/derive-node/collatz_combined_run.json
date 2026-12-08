@@ -1,0 +1,305 @@
+{
+ "problem": "Prove the Collatz conjecture: every positive integer reaches 1 under n -> n/2 or 3n + 1",
+ "status": "open_problem",
+ "open_problem": "collatz",
+ "rounds": [
+  {
+   "round": 1,
+   "response": "ok",
+   "accepted": 3,
+   "rejected": 0,
+   "derived": 0,
+   "probed": 3
+  },
+  {
+   "round": 2,
+   "response": "ok",
+   "accepted": 8,
+   "rejected": 0,
+   "derived": 6,
+   "probed": 0
+  },
+  {
+   "round": 3,
+   "response": "ok",
+   "accepted": 7,
+   "rejected": 0,
+   "derived": 6,
+   "probed": 1
+  }
+ ],
+ "proposer": [
+  {
+   "round": 1,
+   "proposals": 3,
+   "note": "measure first",
+   "failures_seen": []
+  },
+  {
+   "round": 2,
+   "proposals": 8,
+   "note": "classes ['4*k + 1', '16*k + 3']",
+   "failures_seen": []
+  },
+  {
+   "round": 3,
+   "proposals": 7,
+   "note": "classes ['4*k + 1', '16*k + 3', '32*k + 11']",
+   "failures_seen": [
+    "Show (3*(16*k + 7) + 1)/2 is even",
+    "Every positive integer reaches 1"
+   ]
+  }
+ ],
+ "proposals": [
+  {
+   "round": 1,
+   "statement": "probe collatz on [1, 200000]",
+   "status": "computed",
+   "checked_by": "math_node",
+   "reason": "collatz: 200000/200000 hold for n in [1, 200000] (complete); hardest {'n': 156159, 'steps': 382, 'peak': 41163712}",
+   "counterexample": null,
+   "rules": []
+  },
+  {
+   "round": 1,
+   "statement": "probe collatz_descent mod 2**16",
+   "status": "computed",
+   "checked_by": "math_node",
+   "reason": "collatz_descent mod 2**16: 63422 of 65536 classes descend; 2114 remain (3.2257%), first [27, 31, 47, 63, 71, 91, 103, 111, 155, 159]; every n above 24 in a descending class drops below itself; r = 1: T(n) = (3**1*n + 1)/2**2 for n > 1; r = 3: T(n) = (3**2*n + 5)/2**4 for n > 0; r = 7: T(n) = (3**4*n + 73)/2**7 for n > 1; r = 11: T(n) = (3**3*n + 23)/2**5 for n > 4; r = 23: T(n) = (3**3*n + 19)/2**5 for n > 3",
+   "counterexample": null,
+   "rules": []
+  },
+  {
+   "round": 1,
+   "statement": "probe collatz_descent mod 2**20",
+   "status": "computed",
+   "checked_by": "math_node",
+   "reason": "collatz_descent mod 2**20: 1021248 of 1048576 classes descend; 27328 remain (2.6062%), first [27, 31, 47, 63, 71, 91, 103, 111, 155, 159]; every n above 24 in a descending class drops below itself",
+   "counterexample": null,
+   "rules": []
+  },
+  {
+   "round": 2,
+   "statement": "Show 3*(4*k + 1) + 1 is divisible by 4",
+   "status": "derived",
+   "checked_by": "derive",
+   "reason": null,
+   "counterexample": null,
+   "rules": [
+    "openstax-1e-0143"
+   ]
+  },
+  {
+   "round": 2,
+   "statement": "Show (3*(4*k + 1) + 1)/4 = 3*k + 1",
+   "status": "derived",
+   "checked_by": "derive",
+   "reason": null,
+   "counterexample": null,
+   "rules": []
+  },
+  {
+   "round": 2,
+   "statement": "Show 3*(16*k + 3) + 1 is even",
+   "status": "derived",
+   "checked_by": "derive",
+   "reason": null,
+   "counterexample": null,
+   "rules": [
+    "curated-even-integer"
+   ]
+  },
+  {
+   "round": 2,
+   "statement": "Show (3*(16*k + 3) + 1)/2 is odd",
+   "status": "derived",
+   "checked_by": "derive",
+   "reason": null,
+   "counterexample": null,
+   "rules": [
+    "curated-odd-integer"
+   ]
+  },
+  {
+   "round": 2,
+   "statement": "Show 3*(3*(16*k + 3) + 1)/2 + 1 is divisible by 8",
+   "status": "derived",
+   "checked_by": "derive",
+   "reason": null,
+   "counterexample": null,
+   "rules": [
+    "openstax-1e-0143"
+   ]
+  },
+  {
+   "round": 2,
+   "statement": "Show (3*(3*(16*k + 3) + 1)/2 + 1)/8 = 9*k + 2",
+   "status": "derived",
+   "checked_by": "derive",
+   "reason": null,
+   "counterexample": null,
+   "rules": []
+  },
+  {
+   "round": 2,
+   "statement": "Show (3*(16*k + 7) + 1)/2 is even",
+   "status": "refuted",
+   "checked_by": "math_node",
+   "reason": "Math node counterexample at k = 1: 35 is not divisible by 2.",
+   "counterexample": {
+    "point": {
+     "k": 1
+    },
+    "detail": "35 is not divisible by 2"
+   },
+   "rules": []
+  },
+  {
+   "round": 2,
+   "statement": "Every positive integer reaches 1",
+   "status": "needs_clarification",
+   "checked_by": "derive",
+   "reason": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Show <r> is a quadratic residue mod <m>\", or \"Explain <E>\".",
+   "counterexample": null,
+   "rules": []
+  },
+  {
+   "round": 3,
+   "statement": "Show 3*(32*k + 11) + 1 is even",
+   "status": "derived",
+   "checked_by": "derive",
+   "reason": null,
+   "counterexample": null,
+   "rules": [
+    "curated-even-integer"
+   ]
+  },
+  {
+   "round": 3,
+   "statement": "Show (3*(32*k + 11) + 1)/2 is odd",
+   "status": "derived",
+   "checked_by": "derive",
+   "reason": null,
+   "counterexample": null,
+   "rules": [
+    "curated-odd-integer"
+   ]
+  },
+  {
+   "round": 3,
+   "statement": "Show 3*(3*(32*k + 11) + 1)/2 + 1 is divisible by 4",
+   "status": "derived",
+   "checked_by": "derive",
+   "reason": null,
+   "counterexample": null,
+   "rules": [
+    "openstax-1e-0143"
+   ]
+  },
+  {
+   "round": 3,
+   "statement": "Show (3*(3*(32*k + 11) + 1)/2 + 1)/4 is odd",
+   "status": "derived",
+   "checked_by": "derive",
+   "reason": null,
+   "counterexample": null,
+   "rules": [
+    "curated-odd-integer"
+   ]
+  },
+  {
+   "round": 3,
+   "statement": "Show 3*(3*(3*(32*k + 11) + 1)/2 + 1)/4 + 1 is divisible by 4",
+   "status": "derived",
+   "checked_by": "derive",
+   "reason": null,
+   "counterexample": null,
+   "rules": [
+    "openstax-1e-0143"
+   ]
+  },
+  {
+   "round": 3,
+   "statement": "Show (3*(3*(3*(32*k + 11) + 1)/2 + 1)/4 + 1)/4 = 27*k + 10",
+   "status": "derived",
+   "checked_by": "derive",
+   "reason": null,
+   "counterexample": null,
+   "rules": []
+  },
+  {
+   "round": 3,
+   "statement": "probe collatz on [1, 24]",
+   "status": "computed",
+   "checked_by": "math_node",
+   "reason": "collatz: 24/24 hold for n in [1, 24] (complete); hardest {'n': 18, 'steps': 20, 'peak': 52}",
+   "counterexample": null,
+   "rules": []
+  }
+ ],
+ "classes": [
+  {
+   "residue": 1,
+   "modulus": 4,
+   "start": "4*k + 1",
+   "result": "3*k + 1",
+   "statements": [
+    "Show 3*(4*k + 1) + 1 is divisible by 4",
+    "Show (3*(4*k + 1) + 1)/4 = 3*k + 1"
+   ],
+   "drop": "k",
+   "derived": true
+  },
+  {
+   "residue": 3,
+   "modulus": 16,
+   "start": "16*k + 3",
+   "result": "9*k + 2",
+   "statements": [
+    "Show 3*(16*k + 3) + 1 is even",
+    "Show (3*(16*k + 3) + 1)/2 is odd",
+    "Show 3*(3*(16*k + 3) + 1)/2 + 1 is divisible by 8",
+    "Show (3*(3*(16*k + 3) + 1)/2 + 1)/8 = 9*k + 2"
+   ],
+   "drop": "7*k + 1",
+   "derived": true
+  },
+  {
+   "residue": 11,
+   "modulus": 32,
+   "start": "32*k + 11",
+   "result": "27*k + 10",
+   "statements": [
+    "Show 3*(32*k + 11) + 1 is even",
+    "Show (3*(32*k + 11) + 1)/2 is odd",
+    "Show 3*(3*(32*k + 11) + 1)/2 + 1 is divisible by 4",
+    "Show (3*(3*(32*k + 11) + 1)/2 + 1)/4 is odd",
+    "Show 3*(3*(3*(32*k + 11) + 1)/2 + 1)/4 + 1 is divisible by 4",
+    "Show (3*(3*(3*(32*k + 11) + 1)/2 + 1)/4 + 1)/4 = 27*k + 10"
+   ],
+   "drop": "5*k + 1",
+   "derived": true
+  }
+ ],
+ "kb_coverage": {
+  "missing": [
+   "stopping time",
+   "parity vector",
+   "strong induction"
+  ],
+  "present": [],
+  "rules_used": [
+   "curated-even-integer",
+   "curated-odd-integer",
+   "openstax-1e-0143"
+  ],
+  "curated_rules_used": [
+   "curated-even-integer",
+   "curated-odd-integer"
+  ]
+ },
+ "caught_by_math_node": 1,
+ "false_proposals_caught": 1,
+ "seconds": 3.5
+}

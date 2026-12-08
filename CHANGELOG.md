@@ -3,10 +3,154 @@
 Release notes for each version are in [docs/releases](docs/releases). This file summarizes what each release added,
 so the README can describe the current version only.
 
-## Unreleased (Frontier/Deepen v2)
+## 1.17.0
+
+- Reviewed policy recovery preserves cited partial answers and asks for one case fact
+  when it can change an incomplete decision. Structured confirmations can resume evaluation.
+- Frontier and Discovery Synthesis return advisory Conceptual Frontier results from scoped evidence.
+  Frontier includes the 18-node reasoning panel on its top hypothesis.
+- The policy case study records all 24 frozen questions, model evaluations, and follow-up traces.
+  [Release notes](docs/releases/1.17.0.md)
+
+### Research and orchestration changes
 
 Specified in [docs/frontier-deepen-v2-spec.md](docs/frontier-deepen-v2-spec.md), from the quantum computing audit.
 
+- **Derive in the Meta-Orchestrator, with an optional LLM proposer.** A new `derive` intent covers "Show …", "Prove
+  …" about integers or primes, named conjectures, and `derive: <statement>`.
+  - `symbolic.derive` (CPU) and `symbolic.llm_derive` are registered capabilities.
+  - In `symbolic.llm_derive`, an external model with the new `math_reformulator` role proposes lemmas in the
+    Derive grammar, and `derive()` checks each one (`cpu_llm.derive_assist`). Only derived statements are claimed,
+    as themselves, and known open problems stay `open_problem`.
+  - The next round receives the failures and Derive's reasons.
+  - Strict mode and deny-by-default disclosure make no call.
+  - Claim-ledger value-conflict heuristics now skip formal statements, which read "divisible by 3" and "divisible
+    by 4" as conflicting.
+- **Math + Derive + LLM in one loop (`cpu_llm.math_probe`, `derive_assist` v2).**
+  - The model may now also propose bounded computations (`probe`): Collatz, Goldbach, Erdős–Straus solutions,
+    primes between squares, and the primes left outside listed residue classes or Erdős–Straus forms. Probes are
+    allow-listed and clamped (no caller code); results go back to the model as observations and are published
+    only as `computed_verified` for their range, never as proof.
+  - Every grammar statement is first screened by the Math node at small positive integers; a statement that
+    fails is refuted with the point and never reaches Derive (`caught_by_math_node`).
+  - Up to three rounds; `proposal_seconds` lets a research run give Derive more time per proposal.
+  - `collatz_descent` probe: the residue classes mod 2**k whose shared parity steps bring n below itself (counts
+    match OEIS A076227). Collatz run: Derive derived the step chains for 4k + 1, 16k + 3 and 32k + 11; the
+    conjecture stays open. Fixed: the integer screen read "is odd" as "is divisible by 2".
+- **Semantic reframing (`cpu_llm.term_relations`, `cpu_llm.semantic_reframe`).**
+  - Ingest writes typed term relations (word cooccurrence; math: equivalent, conjugate, implies, special case,
+    inverse, predicts, is-a, KB identities) into `term_relations.json` in the tenant cache, one row per source
+    chunk. `tools/build_term_relations.py` builds the base table from the Derive KB, a math relations primer and
+    WikiText-2.
+  - Deduction by twelve fixed rules (including contrapositive and substitution of equivalents) with replayable
+    proofs; frames of a problem (reformulations, necessary and sufficient conditions, refutation routes,
+    generalizations); NPMI association from the word layer; Math-node checks per frame and Derive bridge
+    identities; abduction from observations to tested hypotheses; induction with held-out error.
+  - Derive assist sends open problems' frames (public base table only) to the model.
+  - More math sources: `tools/build_math_corpus_relations.py` ingests Wikipedia mathematics (CC BY-SA 4.0),
+    ProofWiki (CC BY-SA 3.0) and arXiv abstracts (`tools/research/semantic/fetch_arxiv.py`, CC0) into a local
+    corpus table with per-chunk provenance. New ProofWiki rows: `uses`, `in_category`,
+    `has_equivalent_definitions`. New sentence patterns: also known as, reformulated as, generalizes, follows
+    from, is stronger than. `combined_table`; a focused neighbourhood for deduction; `related_results`;
+    `strongest` words. `tools/research/semantic/run.py` takes corpus tables.
+  - Fixed before the corpus run:
+    - substitution only replaces a whole noun phrase, never part of a longer name;
+    - alias clauses keep only the named term;
+    - generic subjects ("an elementary conjecture") are dropped;
+    - an unbalanced parenthesis is cut off a phrase;
+    - the Goldbach and sumset checks apply only to frames that say "even", "divisible by 2" or "2n". Before
+      this, a frame that had lost "even" passed its check.
+  - Riemann hypothesis:
+    - a primer section of its standard equivalents and implications;
+    - finite checks of Robin's, Lagarias's and Schoenfeld's criteria;
+    - zeros on the critical line, from a numpy Riemann–Siegel Z(t) against mpmath's N(T) (optional);
+    - GUE spacing abduction, and new induction laws `sqrt_log` and `sqrt_over_log`.
+  - Fixed for it:
+    - a name word shared by many concepts ("Riemann") no longer makes related maps;
+    - phrases left as fragments when formulas were stripped are dropped;
+    - the alias head is cut only for clauses;
+    - `problem_term` strips "prove" and similar verbs.
+  - Erdős–Straus, Collatz and Goldbach, second pass:
+    - equivalents and checks: Erdős–Straus for all primes, p ≡ 1 (mod 24) and Mordell's squares mod 840;
+      Syracuse; ternary Goldbach;
+    - `es_solution_count` (OEIS A192787) and `es_counts` for the Elsholtz–Tao exponent;
+      `collatz_stopping_slope`; `goldbach_lower_edge` by FFT;
+    - laws `log2` and `log3`;
+    - `run.py` runs problems one at a time (`--only=`).
+  - Fixed:
+    - accents and dashes fold in keys and word terms;
+    - subjects that are clauses ("… concerns the representation …") are rejected;
+    - abduction keeps one prediction per hypothesis.
+  - Wider knowledge base and proposals:
+    - `SCIENCE_TERMS` (physics, computation, biology, information) let outside-field relations in;
+    - `--wikipedia` (wikimedia/wikipedia parquet) and `--arxiv-cross` inputs to the corpus builder;
+    - `fetch_arxiv.py --cross-field` (60 topics) backs off on HTTP 429;
+    - `select_arxiv_cross.py` selects cross-field abstracts from the bulk CC0 metadata without API requests;
+    - `cpu_llm.semantic_proposals`: analogy (rare shared words, names excluded, symmetric score, outside fields
+      preferred) and association-gap proposals with status `proposed`, cited and checked, never written to the
+      table; `reframe(..., proposals=True)`; up to three proposals in the derive-assist summary.
+  - `cpu_llm.analogy_tests`: computable tests for proposals, attached by `semantic_proposals.attach_tests`:
+    - `ihara_graph_rh`, with a random regular generator using edge swaps;
+    - `symmetry_class` (GOE vs GUE);
+    - `collatz_first_passage` (stopping-time variance);
+    - `collatz_transducer`.
+- **Bug fixes.** A Derive-only request no longer also calls the generic hybrid producer
+  (`hybrid.status = "handled_by_node"`); "Explain 3*4 = 12" and other operator-only Explain requests route to
+  Derive.
+- **Derive knowledge-base audit (`audit_kb`) and a correctness fix.**
+  - Every entry is re-checked instead of trusting its stored check. No stored value was wrong, but
+    (a**m)**n = a**(m*n) and (a*b)**m = a**m*b**m were stored without their conditions (a, b > 0). Derive
+    published "Show sqrt(a**2) = a" as `derived_approximate`.
+  - These rules now carry their conditions and are not used for rewriting.
+  - The step checker and counterexample search sample negative values, so both statements are refuted.
+  - 30 table-caption concept names are now terms, 79 formula-only entries are labelled, and one duplicate is
+    marked.
+  - New curated entries: unit fraction, Egyptian fraction, quadratic residue, the multiples lemma, and Mordell's
+    obstruction (cited, not re-proved). New Derive form: "Show r is (not) a quadratic residue mod m".
+  - Frozen M4 benchmark, rerun in this container:
+    - "Show 7**n - 1 is divisible by 6" (frozen as `not_derivable` before the factoring rule) now derives by
+      factoring with the assumption n >= 1. The frozen label scores it `wrong_published`; the label was not
+      edited after seeing results.
+    - The sec/csc identity times out at seconds=10 here before and after this change (31 states, 11-13 s); it
+      took 8.8 s on the machine that froze the benchmark.
+- **Erdős–Straus, round 2.** 57 more families for moduli 4q, 8q and 24q (q <= 97), all derived by Derive, cover
+  18,057 of the 20,513 hard-class primes below 10^7. Mordell's obstruction means no finite list covers them all.
+  The proposer shape found families almost only for q = 3 (mod 4).
+- **Erdős–Straus run.**
+  - Derive derived 8 residue-class identity families, proposed by Claude acting as the model. They leave exactly
+    Mordell's six classes mod 840 open.
+  - A false proposal was refuted, and the conjecture stays `open_problem`.
+  - New pieces: the open-problem entry `erdos_straus`, a regression test, the scripts in
+    `tools/research/erdos_straus/`, and the report `docs/research/derive-node/ERDOS-STRAUS-RUN.md`.
+  - "Unit fractions" and "Egyptian fractions" now route proof requests to Derive.
+- **Long-standing test failures fixed.**
+  - A document request with a research plan read the source snapshot twice: once for the document and once for
+    the attached Nammade diagnostic scan. With no `as_of` given, the two reads could see different data. The scan
+    now reuses the document's snapshot (filtered to the caller's scope, and within the scan's own size limits).
+  - The fresh request-pipeline corpus test expected contract `v2-fresh`; the generator has produced `v3-fresh`
+    since it was added. The test now expects `v3-fresh`.
+- **Derive knowledge base and coverage.**
+  - Curated (labelled, never quoted) definitions: even integer, odd integer, the division algorithm, mathematical
+    induction, and the difference-of-powers factoring.
+  - Divisibility now tries three methods in order:
+    - a direct factor;
+    - the factoring rule for a^n − b^n (with the assumption n ≥ 1 stated), new family `factoring`;
+    - residues over all variables (up to 64 cases; modulus up to 30, was 12).
+  - "Show 7**n - 1 is divisible by 6" was `incomplete` and is now derived by factoring. The residue-only family
+    still leaves it incomplete.
+
+- **Two-anchor families folded.** With n causes and m remedies of X, Frontier produced n(n-1)/2 entries "A and B
+  may jointly drive X" and n x m entries "the increase in X from A may be offset by B" (28, then 35, of 50 entries
+  on the forgetting corpus). Each relation and hub now keeps its best two two-anchor entries; the others are listed
+  under the first one's `similar_pairs`, and `folded_pairs` counts them. Nothing is dropped from the receipt.
+- **Dependency parser path checked on full text.** With spaCy `en_core_web_lg` (the optional `prompt_nlp` extra),
+  the share of extracted relations with a weak term fell from 43% to 37.5% (forgetting) and 35% to 32%
+  (hallucination) on the cleaned full-text corpora, at the same Frontier time. Hyphenated words stay whole
+  ("high-quality", not "high - quality"), and title-case headings ("Probing and Mitigating Hallucinations in
+  Speech") are not terms. `en_core_web_sm` misparses phrases such as "memory bandwidth"; prefer the large model.
+- **Named methods anchor.** "Replay method" and "adapter-based tuning methods" name a mechanism and are now usable
+  terms; "better methods", "proposed method" and a bare "method" are still rejected. "8B" in a model name is no
+  longer read as a footnote marker.
 - **Ingest about 2x faster on a large knowledge base.** Chunks are encoded in length order (a batch is padded to
   its longest text; the same 32-chunk batch took 3.7 s or 10.3 s depending on the mix), and the word adjacency
   used to sign each chunk is built once per document instead of once per chunk. On the 5,684-chunk hallucination

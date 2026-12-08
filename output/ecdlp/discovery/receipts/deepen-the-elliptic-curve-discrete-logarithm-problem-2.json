@@ -1,0 +1,473 @@
+{
+ "message": "Deepen idea 2",
+ "tenant_id": "ecdlp",
+ "status": "deepened",
+ "answer_status": "deepened",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "2002-07923-p0001",
+   "quote": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+   "start": 1304,
+   "end": 1604,
+   "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3",
+   "relation": "constrains",
+   "subject": "computational complexity of a trapdoor discrete",
+   "object": "security of the trilinear maps",
+   "hedged": false,
+   "endpoint_match": "exact"
+  },
+  {
+   "document_id": "1806-05709-p0001",
+   "quote": "In this paper we show that the security of the SIDH proposal relies on the hardness of the SIG path-finding problem introduced in [CGL06].",
+   "start": 833,
+   "end": 971,
+   "chunk_sha256": "889afbca2b0ce99b00a81912195a45d55b9111fa2be727f6427b1818a7c181e1",
+   "relation": "constrains",
+   "subject": "hardness of the SIG path-finding problem",
+   "object": "security of the SIDH proposal",
+   "hedged": false,
+   "endpoint_match": "similar"
+  }
+ ],
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "deepened",
+  "complete": true
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "deepen_snapshot",
+   "deepen_links",
+   "deepen_evidence",
+   "deepen_plan"
+  ]
+ },
+ "deepen": {
+  "schema": "deepen-v1",
+  "triggered": true,
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "pattern": "convergent",
+  "terms": {
+   "a": "computational complexity of a trapdoor discrete",
+   "b": "hardness of the SIG path-finding problem",
+   "c": "security of the trilinear maps"
+  },
+  "path_nodes": null,
+  "links": [
+   {
+    "source": "computational complexity of a trapdoor discrete",
+    "target": "security of the trilinear maps",
+    "expected_relation": "constrains",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "2002-07923-p0001",
+      "quote": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+      "start": 1304,
+      "end": 1604,
+      "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3",
+      "relation": "constrains",
+      "subject": "computational complexity of a trapdoor discrete",
+      "object": "security of the trilinear maps",
+      "hedged": false,
+      "endpoint_match": "exact"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [
+     {
+      "document_id": "1908-06891-p0001",
+      "quote": "The security of these candidate cryptographic trilinear maps raises several interesting questions, including the computational complexity of a trapdoor discrete logarithm problem.",
+      "start": 385,
+      "end": 564,
+      "chunk_sha256": "a812ab09694ed387e2c3335d14eca63e3dede8032767b48c5354859065f89a90"
+     },
+     {
+      "document_id": "2002-07923-p0001",
+      "quote": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+      "start": 1304,
+      "end": 1604,
+      "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3"
+     }
+    ],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "constrains"
+    ],
+    "exact_observed_relations": [
+     "constrains"
+    ]
+   },
+   {
+    "source": "hardness of the SIG path-finding problem",
+    "target": "security of the trilinear maps",
+    "expected_relation": "constrains",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "1806-05709-p0001",
+      "quote": "In this paper we show that the security of the SIDH proposal relies on the hardness of the SIG path-finding problem introduced in [CGL06].",
+      "start": 833,
+      "end": 971,
+      "chunk_sha256": "889afbca2b0ce99b00a81912195a45d55b9111fa2be727f6427b1818a7c181e1",
+      "relation": "constrains",
+      "subject": "hardness of the SIG path-finding problem",
+      "object": "security of the SIDH proposal",
+      "hedged": false,
+      "endpoint_match": "similar"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "constrains"
+    ],
+    "exact_observed_relations": [
+     "constrains"
+    ]
+   }
+  ],
+  "expected_relation": "co_constrain",
+  "direction_check": {
+   "requested": "co_constrain",
+   "status": "unspecified",
+   "observed": []
+  },
+  "verdict": "all_links_supported",
+  "lead_status": "needs_semantic_resolution",
+  "predictions": [],
+  "setups": [],
+  "confounders": [
+   {
+    "term": "ability",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "wikipedia-elliptic-curve-cryptography-p0014",
+     "quote": "The security of elliptic curve cryptography depends on the ability to compute point multiplication efficiently and the apparent inability to reverse it for properly chosen curves and key sizes.",
+     "start": 642,
+     "end": 835,
+     "chunk_sha256": "9061ee37b3d016c841a749d485103d358aae0faa869d01d6793e9f43920d5bdb",
+     "relation": "constrains",
+     "subject": "ability",
+     "object": "security of elliptic curve cryptography",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "classical attacks",
+    "relation": "undermines",
+    "citation": {
+     "document_id": "wikipedia-elliptic-curve-cryptography-p0036",
+     "quote": "However, new classical attacks undermined the security of this protocol.",
+     "start": 140,
+     "end": 212,
+     "chunk_sha256": "dec5d20dc32d369129fe5ffb9a76517208e40ad6be2ce5ba205d7dadd97e1b72",
+     "relation": "undermines",
+     "subject": "classical attacks",
+     "object": "security of this protocol",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "DDH assumption",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "wikipedia-decisional-diffie-hellman-assumption-p0008",
+     "quote": "When using a cryptographic protocol whose security depends on the DDH assumption, it is important that the protocol is implemented using groups where DDH is believed to hold:",
+     "start": 0,
+     "end": 174,
+     "chunk_sha256": "c666f7965635a9246ce2cc3a84377452f6775492e8aaefa69d2c31e5782b42f3",
+     "relation": "constrains",
+     "subject": "DDH assumption",
+     "object": "using a cryptographic protocol whose security",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "Discrete Logarithm Problem",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2003-08634-p0001",
+     "quote": "The proposed cryptography comes with a large keyspace and its security relies on the Discrete Logarithm Problem(DLP).",
+     "start": 508,
+     "end": 625,
+     "chunk_sha256": "5183e7d19f688191392d7b67e9e62c9df4a9a45ccb2a18a7ddba820e300f422b",
+     "relation": "constrains",
+     "subject": "Discrete Logarithm Problem",
+     "object": "security",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "hardness assumptions of the underlying digital",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2601-17785-p0001",
+     "quote": "The long-term security of public blockchains strictly depends on the hardness assumptions of the underlying digital signature schemes.",
+     "start": 83,
+     "end": 217,
+     "chunk_sha256": "1677f053b650e83db7137a75c5cda14ed0d8e1a0b52665ee5a989729d6957a6d",
+     "relation": "constrains",
+     "subject": "hardness assumptions of the underlying digital",
+     "object": "long-term security of public blockchains",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "interactive assumption called the LRSW assumption",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2202-09808-p0001",
+     "quote": "However, the security of this signature scheme relies on the interactive assumption called the LRSW assumption.",
+     "start": 304,
+     "end": 415,
+     "chunk_sha256": "182fbed23add576592702ff8b84f713c937dc03439ee2fab92fd168b569e8d7b",
+     "relation": "constrains",
+     "subject": "interactive assumption called the LRSW assumption",
+     "object": "security of this signature scheme",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   }
+  ],
+  "composition": {
+   "status": "requires_review",
+   "bridges": [
+    {
+     "link": 1,
+     "requested": "security of the trilinear maps",
+     "source_term": "security of the SIDH proposal",
+     "citation": {
+      "document_id": "1806-05709-p0001",
+      "quote": "In this paper we show that the security of the SIDH proposal relies on the hardness of the SIG path-finding problem introduced in [CGL06].",
+      "start": 833,
+      "end": 971,
+      "chunk_sha256": "889afbca2b0ce99b00a81912195a45d55b9111fa2be727f6427b1818a7c181e1",
+      "relation": "constrains",
+      "subject": "hardness of the SIG path-finding problem",
+      "object": "security of the SIDH proposal",
+      "hedged": false,
+      "endpoint_match": "similar"
+     },
+     "status": "requires_review",
+     "kind": "meaning",
+     "reason": "Different terms joined by similarity; similarity is not identity."
+    }
+   ],
+   "qualifications": [],
+   "source_contexts": [],
+   "scope_differences": [],
+   "context_coverage": "not_recorded",
+   "interaction": {
+    "status": "untested",
+    "reason": "Individual effects do not establish a joint interaction."
+   },
+   "assumptions": [
+    "Source terms denote compatible quantities and settings.",
+    "Composed source relationships are not causal identification."
+   ],
+   "scientific_validity": "not_established"
+  },
+  "novelty_review": {
+   "requested": false,
+   "kb_status": "not_requested",
+   "matches": [],
+   "external_status": "not_requested",
+   "external_matches": [],
+   "prior_art_status": "not_checked",
+   "scientific_novelty": "not_established"
+  },
+  "research_actions": [
+   {
+    "id": "bridge_review",
+    "kind": "semantic",
+    "instruction": "Resolve the listed endpoint meanings and source-setting differences."
+   },
+   {
+    "id": "ed73fcf363a41e96",
+    "kind": "protocol",
+    "requirement": "replicates",
+    "instruction": "Supply replicates."
+   },
+   {
+    "id": "152d768f932c8895",
+    "kind": "protocol",
+    "requirement": "acceptance_criterion",
+    "instruction": "Supply acceptance_criterion."
+   },
+   {
+    "id": "575285a148363b8f",
+    "kind": "composition",
+    "requirement": "Resolve semantic, scope or evidence concerns.",
+    "instruction": "Supply Resolve semantic, scope or evidence concerns."
+   },
+   {
+    "id": "novelty_review",
+    "kind": "novelty",
+    "instruction": "Compare this exact proposal with current literature; inspect overlap candidates and document coverage."
+   },
+   {
+    "id": "execute_reviewed_plan",
+    "kind": "execution",
+    "instruction": "After resolving requirements, execute the reviewed protocol and supply measurements; this node has not run an experiment."
+   }
+  ],
+  "test_plan": {
+   "design": "resolve_first",
+   "blocked_design": "2x2 factorial",
+   "manipulate": [],
+   "measure": [],
+   "mediator": null,
+   "controls": [
+    "ability",
+    "classical attacks",
+    "DDH assumption",
+    "Discrete Logarithm Problem",
+    "hardness assumptions of the underlying digital",
+    "interactive assumption called the LRSW assumption"
+   ],
+   "steps": [
+    "Confirm whether \"security of the SIDH proposal\" [1806-05709-p0001] denotes the same quantity as \"security of the trilinear maps\".",
+    "If the meanings differ, restate the hypothesis in the sources' own terms and run Deepen again."
+   ],
+   "fails_if": null,
+   "reason": "meaning differences between linked sources",
+   "variables": [],
+   "protocol": {},
+   "missing_requirements": [
+    {
+     "kind": "protocol",
+     "requirement": "replicates"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "acceptance_criterion"
+    },
+    {
+     "kind": "composition",
+     "requirement": "Resolve semantic, scope or evidence concerns."
+    }
+   ],
+   "readiness": "needs_input",
+   "executed": false,
+   "control_policy": "Candidate controls require causal review; do not adjust automatically.",
+   "statistical_validity": "not_established",
+   "interaction_test": {
+    "contrast": "Y11 - Y10 - Y01 + Y00",
+    "assumptions": "Additive outcome scale, matched conditions and defined interventions.",
+    "interpretation": "A zero interaction contrast challenges compounding, not the individual effects."
+   },
+   "suggested_procedures": {}
+  },
+  "relation_edges": 701,
+  "bridge_check": "encoder",
+  "encoded_terms": 801,
+  "graph_reused": false,
+  "incomplete": false,
+  "stop_reason": null,
+  "budget_used": {
+   "rounds": 0,
+   "candidates": 0,
+   "edges": 714,
+   "bytes": 326820,
+   "seconds": 11.812
+  },
+  "snapshot": {
+   "as_of": 1796366187,
+   "chunk_count": 2652,
+   "fingerprint": "8d777865b8e552d2fef2ba091957d348fe74ed375b7c2239f37dbbc18eec29d4"
+  },
+  "progress": {
+   "status": "initial_review",
+   "focus": null,
+   "new_source_evidence": null,
+   "requirements_resolved": false,
+   "reviewed_action_count": 0
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Deepen idea 2",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "2002-07923-p0001",
+    "excerpt": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+    "role": "answer",
+    "start": 1304,
+    "end": 1604,
+    "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3"
+   },
+   {
+    "document_id": "1806-05709-p0001",
+    "excerpt": "In this paper we show that the security of the SIDH proposal relies on the hardness of the SIG path-finding problem introduced in [CGL06].",
+    "role": "answer",
+    "start": 833,
+    "end": 971,
+    "chunk_sha256": "889afbca2b0ce99b00a81912195a45d55b9111fa2be727f6427b1818a7c181e1"
+   }
+  ],
+  "calculations": []
+ }
+}

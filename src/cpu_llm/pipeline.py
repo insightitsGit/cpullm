@@ -197,6 +197,8 @@ class Appliance:
         strict_evidence: bool = False,
         small_talk: bool = True,
         external_llm_fallback: ExternalLLMFallback | None = None,
+        query_rewriter: Any = None,
+        policy_assistant: Any = None,
         literature_reviewer: Any = None,
         prismlexicon: bool = False,
         state_dir: str | Path | None = None,
@@ -210,6 +212,12 @@ class Appliance:
             raise ValueError('small_talk must be a boolean')
         self.small_talk = small_talk
         self.external_llm_fallback = external_llm_fallback
+        if query_rewriter is not None and not callable(query_rewriter):
+            raise ValueError("query_rewriter must be a callable or None")
+        self.query_rewriter = query_rewriter
+        if policy_assistant is not None and not callable(policy_assistant):
+            raise ValueError("policy_assistant must be a callable or None")
+        self.policy_assistant = policy_assistant
         if literature_reviewer is not None and not callable(literature_reviewer):
             raise ValueError('literature_reviewer must be a callable or None')
         self.literature_reviewer = literature_reviewer
@@ -271,6 +279,7 @@ class Appliance:
         self.word_tags_path = cache / "word_tags.json"
         self.word_tags = load_word_index(self.word_tags_path)
         self.relations_path = cache / "word_relations.json"
+        self.term_relations_path = cache / "term_relations.json"
         from cpu_llm.knowledge_graph import KnowledgeGraph
         self.knowledge_graph = KnowledgeGraph(
             cache / "knowledge_graph.db",
@@ -390,6 +399,7 @@ class Appliance:
         bound = propositions or {}
         stored: list[tuple[str, np.ndarray]] = []
         edges = _passage_edges(self, chunks)
+        _term_relations(self, chunks)
         if getattr(self, "knowledge_graph", None) is not None:
             self.knowledge_graph.replace(chunks)
         indexer = _taxonomy_indexer(self)
@@ -439,6 +449,7 @@ class Appliance:
         ops: list[DeltaOp] = []
         indexer = _taxonomy_indexer(self)
         edges = _passage_edges(self, chunks)
+        _term_relations(self, chunks)
         signed_rows: list[np.ndarray] = []
         for (document_id, chunk_text), vector in zip(chunks, vectors):
             tensor = np.asarray(vector, dtype=np.float32).reshape(-1)
@@ -501,6 +512,10 @@ class Appliance:
             finally:
                 self._defer_consolidation = False
                 self.resonance.sleep()
+                if getattr(self, "term_relations_path", None) is not None:
+                    from cpu_llm.term_relations import flush_table
+
+                    flush_table(self.term_relations_path)
 
         documents = open_source(source)
         registry = getattr(self, "source_slug_path", None)
@@ -709,6 +724,283 @@ class Appliance:
 
         return scan_leptogenesis(hypothesis, axes=axes, limits=limits)
 
+    def draft_policy(self, source, topic, extractor, *, effective_from, effective_until=None, links=None, caller=None):
+        """Extract a reviewable draft from one authorized source without publishing it."""
+        from cpu_llm.policy_ingestion import draft_policy
+
+        return draft_policy(self, source, topic, extractor, effective_from=effective_from,
+                            effective_until=effective_until, links=links, caller=caller)
+
+    def check_policy_draft(self, draft, witnesses, *, caller=None):
+        """Evaluate reviewer-supplied cases against the draft before publication."""
+        from cpu_llm.policy_ingestion import check_policy_draft
+
+        return check_policy_draft(self, draft, witnesses, caller=caller)
+
+    def publish_policy(self, draft, *, approval_sha256, supersedes=None, witnesses=None, caller=None):
+        """Commit the reviewed draft and index its individual rules."""
+        from cpu_llm.policy_ingestion import publish_policy
+
+        return publish_policy(self, draft, approval_sha256=approval_sha256, supersedes=supersedes,
+                              witnesses=witnesses, caller=caller)
+
+    def retrieve_policy_rules(self, source, topic, effective_on, query, *,
+                              top_k=5, budget=10, as_of=None, caller=None, relations=None):
+        """Retrieve approved rules and expand their cited links in scope."""
+        from cpu_llm.policy_ingestion import retrieve_policy_rules
+
+        return retrieve_policy_rules(self, source, topic, effective_on, query, top_k=top_k,
+                                     budget=budget, as_of=as_of, caller=caller, relations=relations)
+
+    @lexical_delivery
+    def evaluate_policy_claims(self, claims, *, caller=None, as_of=None):
+        """Return per-claim verified decisions for explicitly reviewed policy requests."""
+        from cpu_llm.policy_claims import evaluate_claims
+
+        return evaluate_claims(self, claims, caller=caller, as_of=as_of)
+
+    def answer_reviewed_blueprint(self, question, plans, *, caller=None, as_of=None):
+        """Match an unresolved question to caller-configured reviewed claim plans."""
+        from cpu_llm.blueprint_claims import resolve_blueprint_claims
+
+        return resolve_blueprint_claims(self, question, plans, caller=caller, as_of=as_of)
+
+    def resume_policy_gap(self, question, plans, answers, *, caller=None, as_of=None):
+        """Recheck reviewed policy claims with explicitly confirmed missing facts."""
+        from cpu_llm.blueprint_claims import resolve_blueprint_claims
+
+        return resolve_blueprint_claims(self, question, plans, caller=caller, as_of=as_of,
+                                        gap_answers=answers)
+
+    def prepare_expanded_policy_prompt(self, question, *, plans=None, caller=None, as_of=None):
+        """Assemble a reasoning prompt from a scoped retrieval or reviewed-claim run."""
+        from cpu_llm.expanded_policy_prompt import assemble_expanded_policy_prompt
+
+        if plans is None:
+            result = self.ask(question, caller=caller, as_of=as_of, recovery={"recursive": True, "trace": True})
+        else:
+            result = self.answer_reviewed_blueprint(question, plans, caller=caller, as_of=as_of)
+        backend = getattr(getattr(self, "references", None), "backend", None)
+        return assemble_expanded_policy_prompt(question, result, reference_backend=backend)
+
+    async def deliberate_policy_prompt(self, question, *, plans=None, caller=None, as_of=None):
+        """Run an offline Cognition review over the expanded policy prompt."""
+        from cpu_llm.policy_deliberation import deliberate_expanded_policy
+
+        prepared = self.prepare_expanded_policy_prompt(question, plans=plans, caller=caller, as_of=as_of)
+        return await deliberate_expanded_policy(prepared)
+
+    async def suggest_policy_fallback(self, question, complete=None, *, cognition=False, plans=None,
+                                      caller=None, as_of=None, action_statistics=None, typed_rule_links=True):
+        """Request an unverified model interpretation when scoped policy evidence is insufficient."""
+        from time import perf_counter
+        from cpu_llm.expanded_policy_fallback import suggest_expanded_policy_answer
+        from cpu_llm.expanded_policy_prompt import assemble_expanded_policy_prompt
+
+        started = perf_counter()
+        result = self.ask(question, caller=caller, as_of=as_of,
+                          recovery={"staged": True, "reviewed_plans": plans,
+                                    "action_statistics": action_statistics, "typed_rule_links": typed_rule_links})
+        stages = list((result.get("staged_recovery") or {}).get("stages") or [])
+        if not stages:
+            stages.append({"stage": "normal_answer", "status": result.get("answer_status") or result.get("status"),
+                           "elapsed_ms": round((perf_counter() - started) * 1000, 2),
+                           "reply": (result.get("reply") or {}).get("text"),
+                           "stop_reason": "returned_before_recovery"})
+        if plans is not None and not any(stage["stage"] == "reviewed_logic" for stage in stages):
+            from cpu_llm.blueprint_claims import resolve_blueprint_claims
+
+            started = perf_counter()
+            result = resolve_blueprint_claims(self, question, plans, caller=caller, as_of=as_of,
+                                             baseline=result)
+            stages.append({"stage": "reviewed_claims", "status": result.get("answer_status"),
+                           "elapsed_ms": round((perf_counter() - started) * 1000, 2),
+                           "matches": result.get("claim_matches", []),
+                           "outcomes": [{"id": row["id"], "status": row["status"]}
+                                        for row in result.get("reviewed_claims", [])]})
+        started = perf_counter()
+        prepared = assemble_expanded_policy_prompt(question, result)
+        stages.append({"stage": "final_expand", "status": prepared["payload"]["status"],
+                       "elapsed_ms": round((perf_counter() - started) * 1000, 2),
+                       "chunk_ids": [row["chunk_id"] for row in prepared["payload"]["retrieved_passages"]]})
+        started = perf_counter()
+        fallback = await suggest_expanded_policy_answer(prepared, complete, cognition=cognition)
+        stages.append({"stage": "llm_fallback", "status": fallback["status"], "cognition": cognition,
+                       "elapsed_ms": round((perf_counter() - started) * 1000, 2),
+                       "proposed_decision": (fallback.get("proposal") or {}).get("decision"),
+                       "reason": fallback.get("reason"),
+                       "error_type": fallback.get("error_type")})
+        from cpu_llm.policy_vector_retry import retrieve_policy_shift, select_policy_shift
+
+        shift = select_policy_shift(prepared["payload"])
+        if shift is not None and all(self.guard.check(text).decision == "allow"
+                                     for text in (question, shift.target, shift.subtract)):
+            from cpu_llm.request_planner import dispatch_request
+
+            started = perf_counter()
+            context = _caller_for(self, caller)
+            existing = {row["chunk_id"] for row in prepared["payload"]["retrieved_passages"]}
+            retry_passages = keep_allowed(retrieve_policy_shift(
+                self.index, question, shift, allowed=None if context is None else context.allowed_sources,
+                as_of=as_of,
+            ), None if context is None else context.allowed_sources)
+            new_ids = [row["document_id"] for row in retry_passages if row["document_id"] not in existing]
+            candidate = dispatch_request(self, question, None, {
+                "caller": caller, "as_of": as_of, "_retrieval_hint": shift,
+            }) if new_ids else {}
+            passed = (candidate.get("answer_status") == "answered" and candidate.get("audit_passed") is True
+                      and bool(candidate.get("answer_evidence")) and not candidate.get("access_error"))
+            candidate_status = candidate.get("answer_status") or candidate.get("status")
+            stages.append({"stage": "vector_retry", "status": "searched" if new_ids else "no_new_evidence",
+                           "target_claim": shift.claim_id, "target_query": shift.target,
+                           "retrieved_chunk_ids": [row["document_id"] for row in retry_passages],
+                           "evaluation_status": candidate_status,
+                           "reply": (candidate.get("reply") or {}).get("text"),
+                           "new_chunk_ids": new_ids,
+                           "verified_answer": passed,
+                           "elapsed_ms": round((perf_counter() - started) * 1000, 2)})
+            if passed:
+                result = candidate
+            elif plans is not None and new_ids:
+                from cpu_llm.blueprint_claims import resolve_blueprint_claims
+
+                combined = {**result, "passages": [*(result.get("passages") or []), *retry_passages]}
+                expanded = assemble_expanded_policy_prompt(question, combined)
+                adjudicated = resolve_blueprint_claims(
+                    self, question, plans, caller=caller, as_of=as_of,
+                    baseline={**combined, "answer_status": "insufficient_evidence"}, expanded=expanded,
+                )
+                prior_claims = {row["id"] for row in result.get("reviewed_claims", []) if row.get("answer_evidence")}
+                verified_claims = {row["id"] for row in adjudicated.get("reviewed_claims", [])
+                                   if row.get("answer_evidence")}
+                if prior_claims < verified_claims:
+                    result = adjudicated
+            prepared = assemble_expanded_policy_prompt(question, result)
+        else:
+            stages.append({"stage": "vector_retry", "status": "skipped",
+                           "reason": "no_eligible_shift" if shift is None else "guard"})
+        return {"prepared": prepared, "fallback": fallback, "stages": stages}
+
+    def reasoning_nodes(self):
+        """List the conceptual-reasoning nodes (name, mathematical equivalent, supported modes)."""
+        from cpu_llm.reasoning import describe
+        return describe()
+
+    def conceptual_frontier(self, topic, *, caller=None, as_of=None, limits=None, strict_evidence=False):
+        """Generate advisory hypotheses from a bounded scoped retrieval snapshot."""
+        from time import time
+        from psycopg import Error as PostgresError
+        from cpu_llm.conceptual_frontier import conceptual_target, run_pilot
+        from cpu_llm.frontier import FrontierLimits
+        from cpu_llm.reasoning_recovery import dense_encoder
+        from cpu_llm.strict_evidence import requested
+
+        if not isinstance(topic, str) or not topic.strip() or len(topic) > 1000:
+            raise ValueError("conceptual frontier requires a topic of up to 1000 characters")
+        strict, query = requested(topic, strict_evidence)
+        empty = {"schema": "conceptual-frontier-v1", "topic": topic, "claim_status": "UNVERIFIED_HYPOTHESIS",
+                 "promotion": "blocked", "index_write": False, "candidates": [], "rotations": []}
+        if self.guard.check(topic).decision != "allow":
+            return {**empty, "status": "policy_blocked", "stop_reason": "guard"}
+        if strict or getattr(self, "strict_evidence", False):
+            return {**empty, "status": "policy_blocked", "stop_reason": "strict_evidence"}
+        target = conceptual_target(query)
+        if target is None:
+            return {**empty, "status": "insufficient_evidence", "stop_reason": "no_target_concept"}
+        context = _caller_for(self, caller)
+        allowed = None if context is None else context.allowed_sources
+        if allowed is not None and not allowed:
+            return {**empty, "status": "insufficient_evidence", "stop_reason": "empty_scope"}
+        pipeline = getattr(self.index, "pipeline", None)
+        if pipeline is None:
+            return {**empty, "status": "unavailable", "stop_reason": "no_encoder"}
+        limits = limits or FrontierLimits(max_candidates=1000, max_edges=256, max_results=20,
+                                          min_results=1, max_seconds=10)
+        snapshot = int(time()) if as_of is None else as_of
+        try:
+            hits = (self.index.search(query, top_k=24, as_of=snapshot) if allowed is None else
+                    self.index.search_allowed(query, allowed, top_k=24, as_of=snapshot))
+        except (PostgresError, RuntimeError, OSError):
+            return {**empty, "status": "unavailable", "stop_reason": "retrieval_failed"}
+        rows = keep_allowed(hits, allowed)
+        result = run_pilot(target, rows, dense_encoder(pipeline), limits=limits)
+        return {**result, "topic": topic, "target_concept": target, "snapshot": snapshot,
+                "retrieved_chunk_ids": [row["document_id"] for row in rows]}
+
+    def reason(self, node, *, mode="decide", **payload):
+        """Call one conceptual-reasoning node by name. Advisory: it never changes a deterministic answer and
+        writes nothing to the index. ``mode='decide'`` returns the node's graded verdict; ``mode='embed'``
+        returns its representation. Both carry ``claim_status='UNVERIFIED_HYPOTHESIS'``."""
+        from cpu_llm.reasoning import get
+        from cpu_llm.reasoning.base import ReasoningResult
+        engine = get(node)
+        if mode == "embed":
+            out = engine.embed(**payload)
+            if isinstance(out, ReasoningResult):
+                return out.public()
+            if hasattr(out, "tolist"):
+                out = out.tolist()
+            return dict(schema=f"reasoning.{node}.embed", node=node, mode="embed",
+                        claim_status="UNVERIFIED_HYPOTHESIS", promotion="blocked", index_write=False,
+                        representation=out)
+        if mode != "decide":
+            raise ValueError("mode must be 'decide' or 'embed'")
+        return engine.decide(**payload).public()
+
+    def reasoning_recovery(self, topic, *, rows=None, as_of=None, nodes=None, theta=None):
+        """Advisory multi-node conceptual recovery for a topic the deterministic engines could not resolve.
+
+        Used for invention seeds and when Frontier returns ``insufficient_evidence`` (it found nothing on the
+        topic). It reaches for conceptually related evidence with the reasoning nodes and returns graded,
+        source-cited ``UNVERIFIED_HYPOTHESIS`` leads. It never changes a deterministic answer and writes nothing
+        to the index. With no encoder it reports a skip, so CPU-only callers keep working.
+        """
+        from cpu_llm.reasoning_recovery import dense_encoder, reasoning_recovery
+        pipeline = getattr(getattr(self, "index", None), "pipeline", None)
+        if pipeline is None:
+            return dict(schema="reasoning-recovery-v1", topic=topic, status="skipped", reason="no_encoder",
+                        claim_status="UNVERIFIED_HYPOTHESIS", promotion="blocked", index_write=False, leads=[])
+        if rows is None:
+            rows, _ = self.index.strict_source_rows(None, as_of=as_of)
+        extra = {}
+        if nodes is not None:
+            extra["nodes"] = nodes
+        if theta is not None:
+            extra["theta"] = theta
+        return reasoning_recovery(topic, rows, dense_encoder(pipeline), **extra)
+
+    def reason_about(self, subject, relation, object, *, via=(), premises=(), context=False, as_of=None):
+        """Reason about one claim with every applicable conceptual node (auto-routed).
+
+        One call: the router selects the faithful modes, builds their payloads, runs them, and returns readings
+        grouped by family (logic / uncertainty / structural) with disagreements flagged and a short rationale.
+        ``premises`` are source citations backing the claim's links; ``context=True`` pulls the authorized snapshot
+        so competing/opposing evidence is considered (slower on a large KB). Advisory: nothing is written or
+        promoted; the result is ``UNVERIFIED_HYPOTHESIS``.
+        """
+        from cpu_llm.compound.discovery.reasoning_panel import reason_about
+        pipeline = getattr(getattr(self, "index", None), "pipeline", None)
+        encode = None
+        rows = None
+        if pipeline is not None:
+            from cpu_llm.reasoning_recovery import dense_encoder
+            encode = dense_encoder(pipeline)
+            if context:
+                rows, _ = self.index.strict_source_rows(None, as_of=as_of)
+        return reason_about(subject, relation, object, via=via, premises=premises, rows=rows, encode=encode)
+
+    def hypothesize(self, topic, *, max_claims=12):
+        """Bring every generator, the eighteen reasoning nodes, and the math checker to one topic (one KB).
+
+        Composes existing routes only: screened Frontier and conceptual_frontier generate premise-backed
+        relation claims; the eighteen-node panel evaluates each; the engine's own math detector checks any
+        quantitative sub-claim; claims are ranked so grounded, cross-corroborated, testable candidates lead.
+        Advisory: every claim is an UNVERIFIED_HYPOTHESIS, nothing is promoted or indexed. Returns a ranked
+        receipt; see ``cpu_llm.hypothesize`` for the cross-KB runner.
+        """
+        from cpu_llm.hypothesize import hypothesize_one
+        return hypothesize_one(self, topic, namespace=getattr(self, "namespace", None), max_claims=max_claims)
+
     @lexical_delivery
     def ask(
         self,
@@ -746,6 +1038,7 @@ class Appliance:
         compute: bool | dict | None = None,
         orchestration: bool | dict | None = None,
         hybrid: dict | None = None,
+        recovery: dict | None = None,
     ) -> dict[str, Any]:
         """Separate explicit compound requests; each task uses the full pipeline."""
         from cpu_llm.request_planner import dispatch_request
@@ -754,6 +1047,20 @@ class Appliance:
         raw_message = message
         enabled, content = requested(message, strict_evidence)
         enabled = enabled or getattr(self, 'strict_evidence', False)
+        if recovery is not None:
+            from cpu_llm.evidence_recovery import validate_recovery
+
+            recovery = validate_recovery(recovery)
+        if re.match(r"^\s*(?:approved )?policy:", content, re.IGNORECASE):
+            if (any((discover, imagine, deep, math, finance, invent, nammade))
+                    or any(value is not None for value in (propositions, payment, authority, objective,
+                        hypothesis, causal_graph, cycle_search, inference, hybrid))
+                    or any(value not in (None, False) for value in (compute, frontier, deepen, orchestration))):
+                raise ValueError("Submit policy decisions and other specialist requests separately.")
+            from cpu_llm.policy_node import execute_policy
+
+            return execute_policy(self, content, caller=caller, as_of=as_of, strict=enabled,
+                                  recovery=recovery)
         if orchestration is not None or hybrid is not None:
             # Opt-in Meta-Intelligence Orchestrator (Design 01). The default path below is unchanged.
             from cpu_llm.compound.orchestrator import run_orchestrated, validate_orchestration
@@ -1042,14 +1349,19 @@ class Appliance:
             if not enabled and style is not None:
                 from cpu_llm.stylistic.contracts import validate_profile
                 validate_profile(style)
+            document_snapshot = []
             result = execute_document(self, raw_message, document_plan, caller=caller, as_of=as_of,
-                                      strict=enabled, style=style, cycle_options=cycle_search)
+                                      strict=enabled, style=style, cycle_options=cycle_search,
+                                      snapshot_sink=document_snapshot)
             from cpu_llm.response_policy import classify_response_request
             result['response_plan'] = classify_response_request(content if prefix is None else message)
             result['response_plan']['document'] = document_plan
             if not enabled and result.get('research_plan'):
+                # The diagnostic scan reads the document's own snapshot: one read, one point in time.
+                from cpu_llm.nammade.execute import reusable_snapshot
                 attach_research_scan(self, result, raw_message, document_plan.get('topic'),
-                                     caller=caller, as_of=as_of, kappa=stiffness)
+                                     caller=caller, as_of=as_of, kappa=stiffness,
+                                     snapshot=reusable_snapshot(document_snapshot, caller=_caller_for(self, caller)))
             if result.get('document'):
                 result['document']['retrieval'] = dict(strategy='bounded_authorized_time_valid_snapshot',
                     deep_search_requested=deep or document_plan.get('deep_requested',False), graph_expansion=False,
@@ -1069,11 +1381,35 @@ class Appliance:
             raise ValueError("realization must be deterministic, evidence_neural, or model01")
         if (payment is None) != (authority is None):
             raise ValueError("a payment turn needs both a proposal and an authority snapshot")
-        result = dispatch_request(self, message, propositions, dict(
+        options = dict(
             discover=discover, imagine=imagine, deep=deep, math=math, finance=finance,
             payment=payment, authority=authority, objective=objective, hypothesis=hypothesis,
             causal_graph=causal_graph, realization=realization, account=account, grade=grade,
-            child_safety=child_safety, session_id=session_id, caller=caller, as_of=as_of))
+            child_safety=child_safety, session_id=session_id, caller=caller, as_of=as_of)
+        from time import perf_counter
+
+        started = perf_counter()
+        result = dispatch_request(self, message, propositions, options)
+        if recovery is not None and not specialist and session_id is None and not any(
+                value is not None for value in (propositions, payment, authority, objective, hypothesis, causal_graph)):
+            if recovery["staged"]:
+                from cpu_llm.staged_policy_recovery import run_staged_recovery
+
+                result = run_staged_recovery(self, dispatch_request, message, options, result, recovery,
+                                             initial_ms=round((perf_counter() - started) * 1000, 2))
+            elif recovery["recursive"]:
+                from cpu_llm.recursive_retrieval import run_recursive_retrieval
+
+                result = run_recursive_retrieval(self, dispatch_request, message, options, result, recovery)
+            else:
+                from cpu_llm.evidence_recovery import recover_retrieval
+
+                result = recover_retrieval(self, dispatch_request, message, propositions, options, result, recovery)
+        elif recovery is None and not specialist and getattr(self, "query_rewriter", None) is not None:
+            from cpu_llm.query_rewrite import retry_retrieval
+
+            if self.guard.check(raw_message).decision == "allow":
+                result = retry_retrieval(self, dispatch_request, message, propositions, options, result)
         from cpu_llm.inference import augment_retrieved_inference
         inference_context = _caller_for(self, caller)
         result = augment_retrieved_inference(result, content, as_of=as_of,
@@ -1088,7 +1424,7 @@ class Appliance:
             result['original_message'] = raw_message
         remember_invention(self, key, result)
         fallback = getattr(self, 'external_llm_fallback', None)
-        if (fallback is not None and fallback.enabled and not specialist and session_id is None
+        if (recovery is None and fallback is not None and fallback.enabled and not specialist and session_id is None
                 and not any((discover, imagine, deep, math, finance))
                 and self.guard.check(raw_message).decision == 'allow'):
             result = fallback.apply(raw_message, result)
@@ -1117,6 +1453,8 @@ class Appliance:
         caller: Any | None = None,
         as_of: int | None = None,
         _response_budget: int | None = None,
+        _retrieval_hint: Any = None,
+        _retained_hits: list | None = None,
     ) -> dict[str, Any]:
         if realization not in {"deterministic", "evidence_neural", "model01"}:
             raise ValueError("realization must be deterministic, evidence_neural, or model01")
@@ -1272,6 +1610,8 @@ class Appliance:
                 "response_plan": response_plan,
                 "allowed_sources": None if context is None else context.allowed_sources,
                 "as_of": as_of,
+                "retrieval_hint": _retrieval_hint,
+                "retained_hits": _retained_hits,
             }
             if effective is None and _open_sense_question(chosen, as_of=as_of, allowed=checker.check(message).decision == 'allow'):
                 sense_outcome = _sense_clarification(self, message, session_key)
@@ -2929,6 +3269,16 @@ def _passage_edges(appliance: Appliance, chunks: list[tuple[str, str]]):
     return merge_passage_edges(appliance.relations_path, chunks, appliance.word_tags)
 
 
+def _term_relations(appliance: Appliance, chunks: list[tuple[str, str]]) -> int:
+    """Typed term relations of ``chunks``, appended to the tenant's relation table with each chunk id."""
+    path = getattr(appliance, "term_relations_path", None)
+    if path is None:
+        return 0
+    from cpu_llm.term_relations import merge_chunks
+
+    return merge_chunks(path, chunks, save=not getattr(appliance, "_defer_consolidation", False))
+
+
 def _signed_row(db, document_id: str, text: str, tensor: np.ndarray, edges):
     from cpu_llm.relations import apply_relation_signature, hands_for_text
     from cpu_llm.word_taxonomy import write_stamped_tensor
@@ -3187,10 +3537,14 @@ def _retrieve(appliance: Appliance):
             hits = appliance.index.search_allowed(
                 message, set(allowed), top_k=retrieval_budget, query_tensor=z_query, as_of=as_of
             )
-        # Preserve the original prompt/tensor; encode at most one equivalent
-        # expression through the same VectorPrism pipeline for extra recall.
+        # Keep original ranking inputs. A dictionary variant and, on a
+        # dedicated retry, one rewrite can add scoped candidates.
         seen = {str(hit['document_id']) for hit in hits}
-        for variant in intent.get('dictionary', {}).get('variants', [])[:1]:
+        variants = intent.get('dictionary', {}).get('variants', [])[:1]
+        hint = turn.get("retrieval_hint")
+        if isinstance(hint, str) and hint != message and hint not in variants:
+            variants = [*variants, hint]
+        for variant in variants:
             variant_tensor = appliance.index.encode_query(variant)
             if allowed is None:
                 extra = appliance.index.search(variant, top_k=5, query_tensor=variant_tensor, as_of=as_of)
@@ -3200,6 +3554,32 @@ def _retrieve(appliance: Appliance):
                 if str(hit['document_id']) not in seen:
                     hits.append(hit)
                     seen.add(str(hit['document_id']))
+        if isinstance(hint, tuple):
+            fused = {}
+            scores = {}
+            for phrase in hint:
+                if allowed is None:
+                    ranked = appliance.index.search(phrase, top_k=5, as_of=as_of)
+                else:
+                    ranked = appliance.index.search_allowed(phrase, set(allowed), top_k=5, as_of=as_of)
+                for rank, hit in enumerate(ranked, 1):
+                    key = str(hit['document_id'])
+                    if key not in seen:
+                        fused.setdefault(key, hit)
+                        scores[key] = scores.get(key, 0) + 1 / (60 + rank)
+            for key in sorted(scores, key=scores.get, reverse=True)[:retrieval_budget]:
+                hits.append(fused[key])
+        from cpu_llm.policy_vector_retry import PolicyVectorShift, shifted_tensor
+
+        if isinstance(hint, PolicyVectorShift):
+            tensor = shifted_tensor(appliance.index, z_query, hint)
+            if tensor is not None:
+                if allowed is None:
+                    extra = appliance.index.search(hint.target, top_k=5, query_tensor=tensor, as_of=as_of)
+                else:
+                    extra = appliance.index.search_allowed(
+                        hint.target, set(allowed), top_k=5, query_tensor=tensor, as_of=as_of)
+                hits.extend(hit for hit in extra if str(hit["document_id"]) not in seen)
         hits = keep_allowed(hits, allowed)
         # These legacy lookup helpers read current rows without a validity
         # predicate. Historical turns must use only time-filtered searches.
@@ -3215,6 +3595,14 @@ def _retrieve(appliance: Appliance):
         hits, attribute_search = retrieve_missing_attribute(
             appliance.index, message, hits, intent, allowed=allowed, as_of=as_of)
         hits = rank_channel_hits(hits, intent)
+        if (retained := turn.get("retained_hits")) is not None:
+            # This list belongs to one recursive request. Reapply source scope
+            # before using any hit from a previous round.
+            prior = keep_allowed(retained, allowed)
+            by_id = {hit["document_id"]: hit for hit in prior}
+            by_id.update((hit["document_id"], hit) for hit in hits)
+            hits = list(by_id.values())[:15]
+            retained[:] = hits[:10]
         from cpu_llm.corrections import conflict_among
 
         conflict = conflict_among(appliance.memory, hits)

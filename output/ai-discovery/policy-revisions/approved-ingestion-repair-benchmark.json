@@ -1,0 +1,2081 @@
+{
+  "cases": [
+    {
+      "id": "dev-70",
+      "initial_status": "structural_validation_failed",
+      "expected": "yes",
+      "counterexamples": [
+        {
+          "facts": {
+            "violent offence": false
+          },
+          "expected": "deny",
+          "previous": "invalid"
+        },
+        {
+          "facts": {
+            "violent offence": true
+          },
+          "expected": "allow",
+          "previous": "invalid"
+        }
+      ],
+      "mismatch_counts": [
+        {
+          "previous": "invalid",
+          "expected": "allow",
+          "count": 1
+        },
+        {
+          "previous": "invalid",
+          "expected": "deny",
+          "count": 1
+        }
+      ],
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"violent offence\", \"value\": false}], [{\"fact\": \"violent offence\", \"value\": true}]], \"evidence\": [\"2\"]}, {\"id\": \"r2\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"violent offence\", \"value\": true}]], \"evidence\": [\"2\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-3",
+        "topic": "benchmark dev-70",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796345964,
+        "source_sha256": "51c042157f2e4bf5ecabe540c10ae5a4357e8ebc7678888d28baf08553eab7aa",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "violent offence",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "violent offence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-3-p0001",
+                "start": 797,
+                "end": 847,
+                "quote": "have been convicted of a sexual or violent offence"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "violent offence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-3-p0001",
+                "start": 797,
+                "end": 847,
+                "quote": "have been convicted of a sexual or violent offence"
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "9a052e37473344a5a08bb3aaae2e72b78d6c504100d3b2bb88ca0a0a58a5cd49"
+      },
+      "repair_status": "decision_table_disagreement"
+    },
+    {
+      "id": "dev-132",
+      "initial_status": "decision_table_disagreement",
+      "expected": "no",
+      "counterexamples": [
+        {
+          "facts": {
+            "previously owned": false
+          },
+          "expected": "allow",
+          "previous": "deny"
+        }
+      ],
+      "mismatch_counts": [
+        {
+          "previous": "deny",
+          "expected": "allow",
+          "count": 1
+        }
+      ],
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"previously owned\", \"value\": false}]], \"evidence\": [\"1\"]}, {\"id\": \"r2\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"previously owned\", \"value\": true}]], \"evidence\": [\"1\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-17",
+        "topic": "benchmark dev-132",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796345966,
+        "source_sha256": "0c6331667b50baafdf9a4e715bc1e3d1e52175b59b87822f642700310d44d8fd",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "previously owned",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-17-p0001",
+                "start": 279,
+                "end": 396,
+                "quote": "the item doesn’t qualify for AIA (for example, cars, gifts or things you owned before you used them in your business)"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "previously owned",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-17-p0001",
+                "start": 279,
+                "end": 396,
+                "quote": "the item doesn’t qualify for AIA (for example, cars, gifts or things you owned before you used them in your business)"
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "219508faae897e73b2867cd6a3698f0c7355af22b16d52eea3eb5462b760bda9"
+      },
+      "repair_status": "passed_reference_checks",
+      "witness_review": {
+        "approval_sha256": "219508faae897e73b2867cd6a3698f0c7355af22b16d52eea3eb5462b760bda9",
+        "passed": true,
+        "witnesses": [
+          {
+            "scenario": "previously owned = false",
+            "expected": "allow",
+            "actual": "allow",
+            "decisive_unknowns": []
+          },
+          {
+            "scenario": "previously owned = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": []
+          }
+        ]
+      },
+      "semantic_review": "Removed the affirmative branch. An exclusion does not establish eligibility outside it.",
+      "reviewed_draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-17",
+        "topic": "benchmark dev-132 reviewed exclusion",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796346056,
+        "source_sha256": "0c6331667b50baafdf9a4e715bc1e3d1e52175b59b87822f642700310d44d8fd",
+        "rules": [
+          {
+            "id": "r2",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "previously owned",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-17-p0001",
+                "start": 279,
+                "end": 396,
+                "quote": "the item doesn’t qualify for AIA (for example, cars, gifts or things you owned before you used them in your business)"
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "2b095fe479d9805fdb0da49afd0be9804f9247b7390fc7c4585e330f25e9b429"
+      },
+      "publication": {
+        "status": "published",
+        "approval_sha256": "2b095fe479d9805fdb0da49afd0be9804f9247b7390fc7c4585e330f25e9b429",
+        "source": "approved-policy-17",
+        "topic": "benchmark dev-132 reviewed exclusion",
+        "rule_chunk_ids": [
+          "approved-policy-2b095fe479d9805fdb0da49afd0be9804f9247b7390fc7c4585e330f25e9b429-p0001"
+        ],
+        "witness_review": {
+          "passed": true,
+          "witnesses": [
+            {
+              "scenario": "previously owned = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": []
+            },
+            {
+              "scenario": "previously owned = false",
+              "expected": "insufficient",
+              "actual": "insufficient",
+              "decisive_unknowns": []
+            },
+            {
+              "scenario": "",
+              "expected": "insufficient",
+              "actual": "insufficient",
+              "decisive_unknowns": []
+            }
+          ]
+        }
+      },
+      "runtime_witnesses": [
+        {
+          "message": "Approved policy: benchmark dev-132 reviewed exclusion\nSource: approved-policy-17\nEffective on: 2026-07-01\nScenario:\npreviously owned = true",
+          "tenant_id": "native_policy_5c463e50bc",
+          "status": "derived_inference",
+          "answer_status": "derived_inference",
+          "answer": "The policy denies this.",
+          "needs_clarification": false,
+          "reply": {
+            "text": "The policy denies this.",
+            "answer_status": "derived_inference"
+          },
+          "answer_evidence": [
+            {
+              "document_id": "approved-policy-17-p0001",
+              "quote": "the item doesn’t qualify for AIA (for example, cars, gifts or things you owned before you used them in your business)",
+              "start": 279,
+              "end": 396,
+              "chunk_sha256": "195d331fd917d15e6eaa6656d316c7486fa79623063568b65675ca77b7dc2d05"
+            }
+          ],
+          "policy": {
+            "schema": "policy-decision-v1",
+            "stage": "policy_rule",
+            "source": "approved-policy-17-p",
+            "as_of": 1796346057,
+            "publication": {
+              "approval_sha256": "2b095fe479d9805fdb0da49afd0be9804f9247b7390fc7c4585e330f25e9b429",
+              "effective_on": "2026-07-01",
+              "effective_from": "2026-07-01",
+              "effective_until": null,
+              "supersedes": null,
+              "rule_chunk_ids": [
+                "approved-policy-2b095fe479d9805fdb0da49afd0be9804f9247b7390fc7c4585e330f25e9b429-p0001"
+              ]
+            },
+            "decision": "deny",
+            "facts": {
+              "previously owned": true
+            },
+            "decisive_unknowns": [],
+            "branches": [
+              {
+                "assignment": {},
+                "active_rules": [
+                  "r2"
+                ],
+                "governing_rules": [
+                  "r2"
+                ],
+                "decision": "deny"
+              }
+            ],
+            "rules": [
+              {
+                "id": "r2",
+                "allowed": false,
+                "overrides": null,
+                "conditions": [
+                  [
+                    [
+                      "previously owned",
+                      true
+                    ]
+                  ]
+                ],
+                "evidence": [
+                  {
+                    "document_id": "approved-policy-17-p0001",
+                    "quote": "the item doesn’t qualify for AIA (for example, cars, gifts or things you owned before you used them in your business)",
+                    "start": 279,
+                    "end": 396,
+                    "chunk_sha256": "195d331fd917d15e6eaa6656d316c7486fa79623063568b65675ca77b7dc2d05"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "message": "Approved policy: benchmark dev-132 reviewed exclusion\nSource: approved-policy-17\nEffective on: 2026-07-01\nScenario:\npreviously owned = false",
+          "tenant_id": "native_policy_5c463e50bc",
+          "status": "insufficient_evidence",
+          "answer_status": "insufficient_evidence",
+          "answer": null,
+          "needs_clarification": false,
+          "reply": {
+            "text": "The policy leaves at least one possible case undecided.",
+            "answer_status": "insufficient_evidence"
+          },
+          "answer_evidence": [
+            {
+              "document_id": "approved-policy-17-p0001",
+              "quote": "the item doesn’t qualify for AIA (for example, cars, gifts or things you owned before you used them in your business)",
+              "start": 279,
+              "end": 396,
+              "chunk_sha256": "195d331fd917d15e6eaa6656d316c7486fa79623063568b65675ca77b7dc2d05"
+            }
+          ],
+          "policy": {
+            "schema": "policy-decision-v1",
+            "stage": "policy_rule",
+            "source": "approved-policy-17-p",
+            "as_of": 1796346057,
+            "publication": {
+              "approval_sha256": "2b095fe479d9805fdb0da49afd0be9804f9247b7390fc7c4585e330f25e9b429",
+              "effective_on": "2026-07-01",
+              "effective_from": "2026-07-01",
+              "effective_until": null,
+              "supersedes": null,
+              "rule_chunk_ids": [
+                "approved-policy-2b095fe479d9805fdb0da49afd0be9804f9247b7390fc7c4585e330f25e9b429-p0001"
+              ]
+            },
+            "decision": "insufficient",
+            "facts": {
+              "previously owned": false
+            },
+            "decisive_unknowns": [],
+            "branches": [
+              {
+                "assignment": {},
+                "active_rules": [],
+                "governing_rules": [],
+                "decision": "insufficient"
+              }
+            ],
+            "rules": [
+              {
+                "id": "r2",
+                "allowed": false,
+                "overrides": null,
+                "conditions": [
+                  [
+                    [
+                      "previously owned",
+                      true
+                    ]
+                  ]
+                ],
+                "evidence": [
+                  {
+                    "document_id": "approved-policy-17-p0001",
+                    "quote": "the item doesn’t qualify for AIA (for example, cars, gifts or things you owned before you used them in your business)",
+                    "start": 279,
+                    "end": 396,
+                    "chunk_sha256": "195d331fd917d15e6eaa6656d316c7486fa79623063568b65675ca77b7dc2d05"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "message": "Approved policy: benchmark dev-132 reviewed exclusion\nSource: approved-policy-17\nEffective on: 2026-07-01\nScenario:\n",
+          "tenant_id": "native_policy_5c463e50bc",
+          "status": "insufficient_evidence",
+          "answer_status": "insufficient_evidence",
+          "answer": null,
+          "needs_clarification": false,
+          "reply": {
+            "text": "The policy leaves at least one possible case undecided.",
+            "answer_status": "insufficient_evidence"
+          },
+          "answer_evidence": [
+            {
+              "document_id": "approved-policy-17-p0001",
+              "quote": "the item doesn’t qualify for AIA (for example, cars, gifts or things you owned before you used them in your business)",
+              "start": 279,
+              "end": 396,
+              "chunk_sha256": "195d331fd917d15e6eaa6656d316c7486fa79623063568b65675ca77b7dc2d05"
+            }
+          ],
+          "policy": {
+            "schema": "policy-decision-v1",
+            "stage": "policy_rule",
+            "source": "approved-policy-17-p",
+            "as_of": 1796346057,
+            "publication": {
+              "approval_sha256": "2b095fe479d9805fdb0da49afd0be9804f9247b7390fc7c4585e330f25e9b429",
+              "effective_on": "2026-07-01",
+              "effective_from": "2026-07-01",
+              "effective_until": null,
+              "supersedes": null,
+              "rule_chunk_ids": [
+                "approved-policy-2b095fe479d9805fdb0da49afd0be9804f9247b7390fc7c4585e330f25e9b429-p0001"
+              ]
+            },
+            "decision": "insufficient",
+            "facts": {},
+            "decisive_unknowns": [],
+            "branches": [
+              {
+                "assignment": {
+                  "previously owned": false
+                },
+                "active_rules": [],
+                "governing_rules": [],
+                "decision": "insufficient"
+              },
+              {
+                "assignment": {
+                  "previously owned": true
+                },
+                "active_rules": [
+                  "r2"
+                ],
+                "governing_rules": [
+                  "r2"
+                ],
+                "decision": "deny"
+              }
+            ],
+            "rules": [
+              {
+                "id": "r2",
+                "allowed": false,
+                "overrides": null,
+                "conditions": [
+                  [
+                    [
+                      "previously owned",
+                      true
+                    ]
+                  ]
+                ],
+                "evidence": [
+                  {
+                    "document_id": "approved-policy-17-p0001",
+                    "quote": "the item doesn’t qualify for AIA (for example, cars, gifts or things you owned before you used them in your business)",
+                    "start": 279,
+                    "end": 396,
+                    "chunk_sha256": "195d331fd917d15e6eaa6656d316c7486fa79623063568b65675ca77b7dc2d05"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-224",
+      "initial_status": "decision_table_disagreement",
+      "expected": "conditional",
+      "counterexamples": [
+        {
+          "facts": {
+            "meets binding rules": false
+          },
+          "expected": "allow",
+          "previous": "deny"
+        },
+        {
+          "facts": {
+            "meets binding rules": true
+          },
+          "expected": "deny",
+          "previous": "conflict"
+        }
+      ],
+      "mismatch_counts": [
+        {
+          "previous": "conflict",
+          "expected": "deny",
+          "count": 1
+        },
+        {
+          "previous": "deny",
+          "expected": "allow",
+          "count": 1
+        }
+      ],
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"meets binding rules\", \"value\": false}], [{\"fact\": \"meets binding rules\", \"value\": true}]], \"evidence\": [\"1\", \"2\"]}, {\"id\": \"r2\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"meets binding rules\", \"value\": true}]], \"evidence\": [\"1\", \"2\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-8",
+        "topic": "benchmark dev-224",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796345967,
+        "source_sha256": "ee1d78ed414521055ace6f9380a34e8d4796fed7817f6ca75db0fc3d09bd5118",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 0,
+                "end": 160,
+                "quote": "As the ‘operator’ of a septic tank or small sewage treatment plant you must check you meet the general binding rules. You must apply for a permit if you do not."
+              },
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 213,
+                "end": 254,
+                "quote": "you own the property that uses the system"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 0,
+                "end": 160,
+                "quote": "As the ‘operator’ of a septic tank or small sewage treatment plant you must check you meet the general binding rules. You must apply for a permit if you do not."
+              },
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 213,
+                "end": 254,
+                "quote": "you own the property that uses the system"
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "c2be9a16808c369eb67b48c5401252ac94470d441dd9264107e63b0cee14c19a"
+      },
+      "repair_status": "decision_table_disagreement"
+    },
+    {
+      "id": "dev-118",
+      "initial_status": "reference_did_not_supply_executable_rule",
+      "expected": "insufficient"
+    },
+    {
+      "id": "dev-136",
+      "initial_status": "decision_table_disagreement",
+      "expected": "yes",
+      "counterexamples": [
+        {
+          "facts": {
+            "registered before reference date": false
+          },
+          "expected": "allow",
+          "previous": "deny"
+        },
+        {
+          "facts": {
+            "registered before reference date": true
+          },
+          "expected": "deny",
+          "previous": "allow"
+        }
+      ],
+      "mismatch_counts": [
+        {
+          "previous": "allow",
+          "expected": "deny",
+          "count": 1
+        },
+        {
+          "previous": "deny",
+          "expected": "allow",
+          "count": 1
+        }
+      ],
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"registered before reference date\", \"value\": false}], [{\"fact\": \"registered before reference date\", \"value\": true}]], \"evidence\": [\"2\"]}, {\"id\": \"r2\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"registered before reference date\", \"value\": true}], [{\"fact\": \"registered before reference date\", \"value\": false}]], \"evidence\": [\"2\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-5",
+        "topic": "benchmark dev-136",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796345968,
+        "source_sha256": "eceee5b64254c894e1a6ea40b83cc5d911d3f5fd554adc197d00b4fe77967401",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "registered before reference date",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "registered before reference date",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-5-p0005",
+                "start": 572,
+                "end": 678,
+                "quote": "You must file 2 tax returns - one for the period you were dormant and one for the period you were trading."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "registered before reference date",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "registered before reference date",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-5-p0005",
+                "start": 572,
+                "end": 678,
+                "quote": "You must file 2 tax returns - one for the period you were dormant and one for the period you were trading."
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "43481971be92b0691e52ce5c3042136ba9728232e082eb97ee10580e184ac1f4"
+      },
+      "repair_status": "decision_table_disagreement"
+    },
+    {
+      "id": "dev-78",
+      "initial_status": "decision_table_disagreement",
+      "expected": "no",
+      "counterexamples": [
+        {
+          "facts": {
+            "opted for early retirement": false
+          },
+          "expected": "allow",
+          "previous": "insufficient"
+        }
+      ],
+      "mismatch_counts": [
+        {
+          "previous": "insufficient",
+          "expected": "allow",
+          "count": 1
+        }
+      ],
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"opted for early retirement\", \"value\": true}], [{\"fact\": \"opted for early retirement\", \"value\": false}]], \"evidence\": [\"2\"]}, {\"id\": \"r2\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"opted for early retirement\", \"value\": false}]], \"evidence\": [\"1\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-12",
+        "topic": "benchmark dev-78",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796345969,
+        "source_sha256": "b4d0bba211b40bc406b369db17c630eca7bd761f2705c00e9b11777673eeaff1",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "opted for early retirement",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "opted for early retirement",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-12-p0015",
+                "start": 0,
+                "end": 112,
+                "quote": "have been dismissed, laid off or put on short-time working - those who opted for early retirement do not qualify"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "opted for early retirement",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-12-p0014",
+                "start": 680,
+                "end": 715,
+                "quote": "To be eligible, an individual must:"
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "ac4f1a40e3fdc9b74e2893e53c7b38a87eaaa19090b8d40fec751008f7f4c69e"
+      },
+      "repair_status": "decision_table_disagreement"
+    },
+    {
+      "id": "dev-50",
+      "initial_status": "decision_table_disagreement",
+      "expected": "conditional",
+      "counterexamples": [
+        {
+          "facts": {
+            "claims payments": false,
+            "farms land": false,
+            "qualifying land": true
+          },
+          "expected": "deny",
+          "previous": "insufficient"
+        },
+        {
+          "facts": {
+            "claims payments": false,
+            "farms land": true,
+            "qualifying land": false
+          },
+          "expected": "deny",
+          "previous": "insufficient"
+        },
+        {
+          "facts": {
+            "claims payments": true,
+            "farms land": false,
+            "qualifying land": true
+          },
+          "expected": "allow",
+          "previous": "insufficient"
+        },
+        {
+          "facts": {
+            "claims payments": true,
+            "farms land": true,
+            "qualifying land": false
+          },
+          "expected": "allow",
+          "previous": "insufficient"
+        }
+      ],
+      "mismatch_counts": [
+        {
+          "previous": "insufficient",
+          "expected": "allow",
+          "count": 2
+        },
+        {
+          "previous": "insufficient",
+          "expected": "deny",
+          "count": 4
+        }
+      ],
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"claims payments\", \"value\": false}, {\"fact\": \"farms land\", \"value\": false}, {\"fact\": \"qualifying land\", \"value\": true}], [{\"fact\": \"claims payments\", \"value\": false}, {\"fact\": \"farms land\", \"value\": true}, {\"fact\": \"qualifying land\", \"value\": false}]],\"evidence\": [\"1\", \"2\", \"3\"]}, {\"id\": \"r2\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"claims payments\", \"value\": true}, {\"fact\": \"farms land\", \"value\": false}, {\"fact\": \"qualifying land\", \"value\": true}], [{\"fact\": \"claims payments\", \"value\": true}, {\"fact\": \"farms land\", \"value\": true}, {\"fact\": \"qualifying land\", \"value\": false}]],\"evidence\": [\"1\", \"2\", \"3\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-10",
+        "topic": "benchmark dev-50",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796345971,
+        "source_sha256": "162f5f5e9131dde1470b3d7ecd32b10908d0274e8dbd0c740901415454c68f78",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "claims payments",
+                  "value": false
+                },
+                {
+                  "fact": "farms land",
+                  "value": false
+                },
+                {
+                  "fact": "qualifying land",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "claims payments",
+                  "value": false
+                },
+                {
+                  "fact": "farms land",
+                  "value": true
+                },
+                {
+                  "fact": "qualifying land",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-10-p0001",
+                "start": 473,
+                "end": 564,
+                "quote": "You only need to register land that you want to claim payments on. This includes land that:"
+              },
+              {
+                "document_id": "approved-policy-10-p0001",
+                "start": 565,
+                "end": 573,
+                "quote": "you farm"
+              },
+              {
+                "document_id": "approved-policy-10-p0001",
+                "start": 574,
+                "end": 662,
+                "quote": "qualifies for land-based payment schemes, for example because it has environmental value"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "claims payments",
+                  "value": true
+                },
+                {
+                  "fact": "farms land",
+                  "value": false
+                },
+                {
+                  "fact": "qualifying land",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "claims payments",
+                  "value": true
+                },
+                {
+                  "fact": "farms land",
+                  "value": true
+                },
+                {
+                  "fact": "qualifying land",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-10-p0001",
+                "start": 473,
+                "end": 564,
+                "quote": "You only need to register land that you want to claim payments on. This includes land that:"
+              },
+              {
+                "document_id": "approved-policy-10-p0001",
+                "start": 565,
+                "end": 573,
+                "quote": "you farm"
+              },
+              {
+                "document_id": "approved-policy-10-p0001",
+                "start": 574,
+                "end": 662,
+                "quote": "qualifies for land-based payment schemes, for example because it has environmental value"
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "c4961699386590cdb13d196bd8fae857e3627d38f6396a8dd43b3dc2fb6543f7"
+      },
+      "repair_status": "decision_table_disagreement"
+    },
+    {
+      "id": "dev-163",
+      "initial_status": "decision_table_disagreement",
+      "expected": "yes",
+      "counterexamples": [
+        {
+          "facts": {
+            "refused application": false
+          },
+          "expected": "deny",
+          "previous": "insufficient"
+        }
+      ],
+      "mismatch_counts": [
+        {
+          "previous": "insufficient",
+          "expected": "deny",
+          "count": 1
+        }
+      ],
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"refused application\", \"value\": false}], [{\"fact\": \"refused application\", \"value\": true}]], \"evidence\": [\"1\"]}, {\"id\": \"r2\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"refused application\", \"value\": true}], [{\"fact\": \"refused application\", \"value\": false}]], \"evidence\": [\"1\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-9",
+        "topic": "benchmark dev-163",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796345973,
+        "source_sha256": "91955d3bc40378d49b93b87333dee0d70bb36e9596647a0c6dfe5da8c23e7c8c",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "refused application",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "refused application",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-9-p0006",
+                "start": 59,
+                "end": 150,
+                "quote": "You can appeal in writing to HMRC within 30 days of their decision if you think it’s wrong."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "refused application",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "refused application",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-9-p0006",
+                "start": 59,
+                "end": 150,
+                "quote": "You can appeal in writing to HMRC within 30 days of their decision if you think it’s wrong."
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "6106bd07b04345db6600bac2df4c2a1087ef87aeb7804b590de662c76455e1ba"
+      },
+      "repair_status": "decision_table_disagreement"
+    },
+    {
+      "id": "dev-4",
+      "initial_status": "reference_did_not_supply_executable_rule",
+      "expected": "no"
+    },
+    {
+      "id": "dev-95",
+      "initial_status": "numeric_rule_outside_boolean_profile",
+      "expected": "conditional"
+    },
+    {
+      "id": "dev-28",
+      "initial_status": "reference_did_not_supply_executable_rule",
+      "expected": "yes"
+    },
+    {
+      "id": "dev-119",
+      "initial_status": "reference_did_not_supply_executable_rule",
+      "expected": "no"
+    },
+    {
+      "id": "dev-162",
+      "initial_status": "structural_validation_failed",
+      "expected": "conditional",
+      "counterexamples": [
+        {
+          "facts": {
+            "amateur": false,
+            "compliant finances": false,
+            "constitution": false,
+            "eligible sport": false,
+            "fit management": false,
+            "location": false,
+            "open and affordable": false,
+            "participation threshold": false
+          },
+          "expected": "deny",
+          "previous": "invalid"
+        },
+        {
+          "facts": {
+            "amateur": false,
+            "compliant finances": false,
+            "constitution": false,
+            "eligible sport": false,
+            "fit management": false,
+            "location": false,
+            "open and affordable": false,
+            "participation threshold": true
+          },
+          "expected": "deny",
+          "previous": "invalid"
+        },
+        {
+          "facts": {
+            "amateur": true,
+            "compliant finances": true,
+            "constitution": true,
+            "eligible sport": true,
+            "fit management": true,
+            "location": true,
+            "open and affordable": true,
+            "participation threshold": true
+          },
+          "expected": "allow",
+          "previous": "invalid"
+        }
+      ],
+      "mismatch_counts": [
+        {
+          "previous": "invalid",
+          "expected": "allow",
+          "count": 1
+        },
+        {
+          "previous": "invalid",
+          "expected": "deny",
+          "count": 255
+        }
+      ],
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"amateur\", \"value\": false}, {\"fact\": \"compliant finances\", \"value\": false}, {\"fact\": \"constitution\", \"value\": false}, {\"fact\": \"eligible sport\", \"value\": false}, {\"fact\": \"fit management\", \"value\": false}, {\"fact\": \"location\", \"value\": false}, {\"fact\": \"open and affordable\", \"value\": false}, {\"fact\": \"participation threshold\", \"value\": false}], [{\"fact\": \"amateur\", \"value\": false}, {\"fact\": \"compliant finances\", \"value\": false}, {\"fact\": \"constitution\", \"value\": false}, {\"fact\": \"eligible sport\", \"value\": false}, {\"fact\": \"fit management\", \"value\": false}, {\"fact\": \"location\", \"value\": false}, {\"fact\": \"open and affordable\", \"value\": false}, {\"fact\": \"participation threshold\", \"value\": true}]], \"evidence\": [\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\"]}, {\"id\": \"r2\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"amateur\", \"value\": true}, {\"fact\": \"compliant finances\", \"value\": true}, {\"fact\": \"constitution\", \"value\": true}, {\"fact\": \"eligible sport\", \"value\": true}, {\"fact\": \"fit management\", \"value\": true}, {\"fact\": \"location\", \"value\": true}, {\"fact\": \"open and affordable\", \"value\": true}, {\"fact\": \"participation threshold\", \"value\": true}], [{\"fact\": \"amateur\", \"value\": true}, {\"fact\": \"compliant finances\", \"value\": true}, {\"fact\": \"constitution\", \"value\": true}, {\"fact\": \"eligible sport\", \"value\": true}, {\"fact\": \"fit management\", \"value\": true}, {\"fact\": \"location\", \"value\": true}, {\"fact\": \"open and affordable\", \"value\": true}, {\"fact\": \"participation threshold\", \"value\": true}]], \"evidence\": [\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\"]}]}",
+      "repair_status": "structural_validation_failed",
+      "error": "A condition must name one Boolean fact."
+    },
+    {
+      "id": "dev-33",
+      "initial_status": "reference_did_not_supply_executable_rule",
+      "expected": "yes"
+    },
+    {
+      "id": "dev-104",
+      "initial_status": "numeric_rule_outside_boolean_profile",
+      "expected": "no"
+    },
+    {
+      "id": "dev-113",
+      "initial_status": "decision_table_disagreement",
+      "expected": "conditional",
+      "counterexamples": [
+        {
+          "facts": {
+            "daily over two cubic metres": false,
+            "deep discharge": false,
+            "meets binding rules": false,
+            "protection zone": false
+          },
+          "expected": "allow",
+          "previous": "conflict"
+        },
+        {
+          "facts": {
+            "daily over two cubic metres": false,
+            "deep discharge": false,
+            "meets binding rules": false,
+            "protection zone": true
+          },
+          "expected": "allow",
+          "previous": "conflict"
+        },
+        {
+          "facts": {
+            "daily over two cubic metres": false,
+            "deep discharge": false,
+            "meets binding rules": true,
+            "protection zone": false
+          },
+          "expected": "deny",
+          "previous": "allow"
+        }
+      ],
+      "mismatch_counts": [
+        {
+          "previous": "allow",
+          "expected": "deny",
+          "count": 1
+        },
+        {
+          "previous": "conflict",
+          "expected": "allow",
+          "count": 14
+        },
+        {
+          "previous": "deny",
+          "expected": "allow",
+          "count": 1
+        }
+      ],
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"meets binding rules\", \"value\": false}, {\"fact\": \"protection zone\", \"value\": true}], [{\"fact\": \"meets binding rules\", \"value\": true}, {\"fact\": \"protection zone\", \"value\": false}]], \"evidence\": [\"1\", \"7\"]}, {\"id\": \"r2\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"daily over two cubic metres\", \"value\": false}, {\"fact\": \"deep discharge\", \"value\": false}], [{\"fact\": \"daily over two cubic metres\", \"value\": false}, {\"fact\": \"deep discharge\", \"value\": false}]], \"evidence\": [\"3\", \"4\", \"5\"]}, {\"id\": \"r3\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"meets binding rules\", \"value\": true}, {\"fact\": \"protection zone\", \"value\": false}]], \"evidence\": [\"1\", \"7\"]}, {\"id\": \"r4\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"meets binding rules\", \"value\": false}, {\"fact\": \"protection zone\", \"value\": true}], [{\"fact\": \"meets binding rules\", \"value\": true}, {\"fact\": \"protection zone\", \"value\": false}]], \"evidence\": [\"1\", \"7\"]}, {\"id\": \"r5\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"daily over two cubic metres\", \"value\": false}, {\"fact\": \"deep discharge\", \"value\": false}], [{\"fact\": \"daily over two cubic metres\", \"value\": false}, {\"fact\": \"deep discharge\", \"value\": false}]], \"evidence\": [\"3\", \"4\", \"5\"]}, {\"id\": \"r6\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"meets binding rules\", \"value\": false}, {\"fact\": \"protection zone\", \"value\": true}], [{\"fact\": \"meets binding rules\", \"value\": true}, {\"fact\": \"protection zone\", \"value\": false}]], \"evidence\": [\"1\", \"7\"]}, {\"id\": \"r7\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"meets binding rules\", \"value\": true}, {\"fact\": \"protection zone\", \"value\": false}]], \"evidence\": [\"1\", \"7\"]}, {\"id\": \"r8\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"meets binding rules\", \"value\": false}, {\"fact\": \"protection zone\", \"value\": true}], [{\"fact\": \"meets binding rules\", \"value\": true}, {\"fact\": \"protection zone\", \"value\": false}]], \"evidence\": [\"1\", \"7\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-8",
+        "topic": "benchmark dev-113",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796345980,
+        "source_sha256": "ee1d78ed414521055ace6f9380a34e8d4796fed7817f6ca75db0fc3d09bd5118",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": false
+                },
+                {
+                  "fact": "protection zone",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": true
+                },
+                {
+                  "fact": "protection zone",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 0,
+                "end": 160,
+                "quote": "As the ‘operator’ of a septic tank or small sewage treatment plant you must check you meet the general binding rules. You must apply for a permit if you do not."
+              },
+              {
+                "document_id": "approved-policy-8-p0006",
+                "start": 269,
+                "end": 335,
+                "quote": "You’ll need a permit if you do not meet the general binding rules."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "daily over two cubic metres",
+                  "value": false
+                },
+                {
+                  "fact": "deep discharge",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "daily over two cubic metres",
+                  "value": false
+                },
+                {
+                  "fact": "deep discharge",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-8-p0003",
+                "start": 685,
+                "end": 742,
+                "quote": "You must apply for a permit if you release (‘discharge’):"
+              },
+              {
+                "document_id": "approved-policy-8-p0003",
+                "start": 743,
+                "end": 786,
+                "quote": "to a well, borehole or other deep structure"
+              },
+              {
+                "document_id": "approved-policy-8-p0003",
+                "start": 787,
+                "end": 834,
+                "quote": "more than 2 cubic metres (2,000 litres) per day"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": true
+                },
+                {
+                  "fact": "protection zone",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 0,
+                "end": 160,
+                "quote": "As the ‘operator’ of a septic tank or small sewage treatment plant you must check you meet the general binding rules. You must apply for a permit if you do not."
+              },
+              {
+                "document_id": "approved-policy-8-p0006",
+                "start": 269,
+                "end": 335,
+                "quote": "You’ll need a permit if you do not meet the general binding rules."
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": false
+                },
+                {
+                  "fact": "protection zone",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": true
+                },
+                {
+                  "fact": "protection zone",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 0,
+                "end": 160,
+                "quote": "As the ‘operator’ of a septic tank or small sewage treatment plant you must check you meet the general binding rules. You must apply for a permit if you do not."
+              },
+              {
+                "document_id": "approved-policy-8-p0006",
+                "start": 269,
+                "end": 335,
+                "quote": "You’ll need a permit if you do not meet the general binding rules."
+              }
+            ]
+          },
+          {
+            "id": "r5",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "daily over two cubic metres",
+                  "value": false
+                },
+                {
+                  "fact": "deep discharge",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "daily over two cubic metres",
+                  "value": false
+                },
+                {
+                  "fact": "deep discharge",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-8-p0003",
+                "start": 685,
+                "end": 742,
+                "quote": "You must apply for a permit if you release (‘discharge’):"
+              },
+              {
+                "document_id": "approved-policy-8-p0003",
+                "start": 743,
+                "end": 786,
+                "quote": "to a well, borehole or other deep structure"
+              },
+              {
+                "document_id": "approved-policy-8-p0003",
+                "start": 787,
+                "end": 834,
+                "quote": "more than 2 cubic metres (2,000 litres) per day"
+              }
+            ]
+          },
+          {
+            "id": "r6",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": false
+                },
+                {
+                  "fact": "protection zone",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": true
+                },
+                {
+                  "fact": "protection zone",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 0,
+                "end": 160,
+                "quote": "As the ‘operator’ of a septic tank or small sewage treatment plant you must check you meet the general binding rules. You must apply for a permit if you do not."
+              },
+              {
+                "document_id": "approved-policy-8-p0006",
+                "start": 269,
+                "end": 335,
+                "quote": "You’ll need a permit if you do not meet the general binding rules."
+              }
+            ]
+          },
+          {
+            "id": "r7",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": true
+                },
+                {
+                  "fact": "protection zone",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 0,
+                "end": 160,
+                "quote": "As the ‘operator’ of a septic tank or small sewage treatment plant you must check you meet the general binding rules. You must apply for a permit if you do not."
+              },
+              {
+                "document_id": "approved-policy-8-p0006",
+                "start": 269,
+                "end": 335,
+                "quote": "You’ll need a permit if you do not meet the general binding rules."
+              }
+            ]
+          },
+          {
+            "id": "r8",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": false
+                },
+                {
+                  "fact": "protection zone",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "meets binding rules",
+                  "value": true
+                },
+                {
+                  "fact": "protection zone",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-8-p0002",
+                "start": 0,
+                "end": 160,
+                "quote": "As the ‘operator’ of a septic tank or small sewage treatment plant you must check you meet the general binding rules. You must apply for a permit if you do not."
+              },
+              {
+                "document_id": "approved-policy-8-p0006",
+                "start": 269,
+                "end": 335,
+                "quote": "You’ll need a permit if you do not meet the general binding rules."
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "4e461841be1dbaf66e2a2f692d26f664f45d15a3fd64b7c7045d75beae09985a"
+      },
+      "repair_status": "decision_table_disagreement"
+    },
+    {
+      "id": "dev-204",
+      "initial_status": "numeric_rule_outside_boolean_profile",
+      "expected": "yes"
+    },
+    {
+      "id": "dev-17",
+      "initial_status": "decision_table_disagreement",
+      "expected": "no",
+      "counterexamples": [
+        {
+          "facts": {
+            "fostering for adoption": false
+          },
+          "expected": "deny",
+          "previous": "insufficient"
+        },
+        {
+          "facts": {
+            "fostering for adoption": true
+          },
+          "expected": "allow",
+          "previous": "conflict"
+        }
+      ],
+      "mismatch_counts": [
+        {
+          "previous": "conflict",
+          "expected": "allow",
+          "count": 1
+        },
+        {
+          "previous": "insufficient",
+          "expected": "deny",
+          "count": 1
+        }
+      ],
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"fostering for adoption\", \"value\": false}], [{\"fact\": \"fostering for adoption\", \"value\": true}]], \"evidence\": [\"1\"]}, {\"id\": \"r2\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"fostering for adoption\", \"value\": true}]], \"evidence\": [\"2\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-13",
+        "topic": "benchmark dev-17",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796345987,
+        "source_sha256": "74ad1ac70a1da9423884977d8c1bf2d834f76eb661475d5bca2ae55007f4ae29",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "fostering for adoption",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "fostering for adoption",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-13-p0001",
+                "start": 413,
+                "end": 492,
+                "quote": "You do not have a statutory right to time off work to care for foster children."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "fostering for adoption",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-13-p0001",
+                "start": 493,
+                "end": 614,
+                "quote": "If you’re fostering for adoption you’ll be entitled to adoption pay and leave from when the child comes to live with you."
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "02c43c2265feae6ba8446d97fd0b290c0ce0f6c081bd01f0b8b4fe78889f2044"
+      },
+      "repair_status": "decision_table_disagreement"
+    },
+    {
+      "id": "dev-205",
+      "initial_status": "passed_reference_checks",
+      "expected": "conditional"
+    },
+    {
+      "id": "dev-71",
+      "initial_status": "decision_table_disagreement",
+      "expected": "yes",
+      "counterexamples": [
+        {
+          "facts": {
+            "remained registered": false,
+            "suspended": false
+          },
+          "expected": "deny",
+          "previous": "insufficient"
+        },
+        {
+          "facts": {
+            "remained registered": false,
+            "suspended": true
+          },
+          "expected": "deny",
+          "previous": "insufficient"
+        },
+        {
+          "facts": {
+            "remained registered": true,
+            "suspended": true
+          },
+          "expected": "allow",
+          "previous": "conflict"
+        }
+      ],
+      "mismatch_counts": [
+        {
+          "previous": "conflict",
+          "expected": "allow",
+          "count": 1
+        },
+        {
+          "previous": "insufficient",
+          "expected": "deny",
+          "count": 3
+        }
+      ],
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"suspended\", \"value\": true}], [{\"fact\": \"remained registered\", \"value\": true}]], \"evidence\": [\"1\", \"3\"]}, {\"id\": \"r2\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"suspended\", \"value\": true}], [{\"fact\": \"remained registered\", \"value\": false}]], \"evidence\": [\"1\", \"3\"]}, {\"id\": \"r3\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"suspended\", \"value\": true}], [{\"fact\": \"remained registered\", \"value\": false}]], \"evidence\": [\"2\", \"3\"]}, {\"id\": \"r4\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"suspended\", \"value\": false}], [{\"fact\": \"remained registered\", \"value\": false}]], \"evidence\": [\"1\", \"3\"]}, {\"id\": \"r5\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"suspended\", \"value\": true}], [{\"fact\": \"remained registered\", \"value\": true}]], \"evidence\": [\"1\", \"3\"]}, {\"id\": \"r6\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"suspended\", \"value\": true}], [{\"fact\": \"remained registered\", \"value\": false}]], \"evidence\": [\"1\", \"3\"]}, {\"id\": \"r7\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"suspended\", \"value\": true}], [{\"fact\": \"remained registered\", \"value\": false}]], \"evidence\": [\"2\", \"3\"]}, {\"id\": \"r8\", \"outcome\": \"deny\", \"overrides\": null, \"conditions\": [[{\"fact\": \"suspended\", \"value\": false}], [{\"fact\": \"remained registered\", \"value\": false}]], \"evidence\": [\"1\", \"3\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-3",
+        "topic": "benchmark dev-71",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796345989,
+        "source_sha256": "51c042157f2e4bf5ecabe540c10ae5a4357e8ebc7678888d28baf08553eab7aa",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "suspended",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "remained registered",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 0,
+                "end": 139,
+                "quote": "You can get compensation if your approved driving instructor (ADI) registration was suspended, but you were not taken off the ADI register."
+              },
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 457,
+                "end": 548,
+                "quote": "You can claim compensation for income and non-income losses as a result of being suspended."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "suspended",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "remained registered",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 0,
+                "end": 139,
+                "quote": "You can get compensation if your approved driving instructor (ADI) registration was suspended, but you were not taken off the ADI register."
+              },
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 457,
+                "end": 548,
+                "quote": "You can claim compensation for income and non-income losses as a result of being suspended."
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "suspended",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "remained registered",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 167,
+                "end": 234,
+                "quote": "you win an appeal against the decision to take you off the register"
+              },
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 457,
+                "end": 548,
+                "quote": "You can claim compensation for income and non-income losses as a result of being suspended."
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "suspended",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "remained registered",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 0,
+                "end": 139,
+                "quote": "You can get compensation if your approved driving instructor (ADI) registration was suspended, but you were not taken off the ADI register."
+              },
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 457,
+                "end": 548,
+                "quote": "You can claim compensation for income and non-income losses as a result of being suspended."
+              }
+            ]
+          },
+          {
+            "id": "r5",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "suspended",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "remained registered",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 0,
+                "end": 139,
+                "quote": "You can get compensation if your approved driving instructor (ADI) registration was suspended, but you were not taken off the ADI register."
+              },
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 457,
+                "end": 548,
+                "quote": "You can claim compensation for income and non-income losses as a result of being suspended."
+              }
+            ]
+          },
+          {
+            "id": "r6",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "suspended",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "remained registered",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 0,
+                "end": 139,
+                "quote": "You can get compensation if your approved driving instructor (ADI) registration was suspended, but you were not taken off the ADI register."
+              },
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 457,
+                "end": 548,
+                "quote": "You can claim compensation for income and non-income losses as a result of being suspended."
+              }
+            ]
+          },
+          {
+            "id": "r7",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "suspended",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "fact": "remained registered",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 167,
+                "end": 234,
+                "quote": "you win an appeal against the decision to take you off the register"
+              },
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 457,
+                "end": 548,
+                "quote": "You can claim compensation for income and non-income losses as a result of being suspended."
+              }
+            ]
+          },
+          {
+            "id": "r8",
+            "outcome": "deny",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "suspended",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "remained registered",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 0,
+                "end": 139,
+                "quote": "You can get compensation if your approved driving instructor (ADI) registration was suspended, but you were not taken off the ADI register."
+              },
+              {
+                "document_id": "approved-policy-3-p0003",
+                "start": 457,
+                "end": 548,
+                "quote": "You can claim compensation for income and non-income losses as a result of being suspended."
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "96bb2a126a5db1607da6c891576e2d18e7d139a5fd6e6f220c6dceb4371835d1"
+      },
+      "repair_status": "decision_table_disagreement"
+    },
+    {
+      "id": "dev-216",
+      "initial_status": "reference_did_not_supply_executable_rule",
+      "expected": "no"
+    },
+    {
+      "id": "dev-168",
+      "initial_status": "passed_reference_checks",
+      "expected": "yes"
+    },
+    {
+      "id": "dev-131",
+      "initial_status": "decision_table_disagreement",
+      "expected": "no",
+      "counterexamples": [
+        {
+          "facts": {
+            "item is integral feature": false
+          },
+          "expected": "allow",
+          "previous": "conflict"
+        }
+      ],
+      "mismatch_counts": [
+        {
+          "previous": "conflict",
+          "expected": "allow",
+          "count": 1
+        }
+      ],
+      "completion": "{\"rules\": [{\"id\": \"r1\", \"outcome\": \"allow\", \"overrides\": null, \"conditions\": [[{\"fact\": \"item is integral feature\", \"value\": false}], [{\"fact\": \"item is integral feature\", \"value\": false}]], \"evidence\": [\"1\", \"2\", \"3\", \"4\"]}]}",
+      "draft": {
+        "schema": "policy-draft-v1",
+        "tenant": "native_policy_5c463e50bc",
+        "source": "approved-policy-17",
+        "topic": "benchmark dev-131",
+        "effective_from": "2026-07-01",
+        "effective_until": null,
+        "source_snapshot": 1796345994,
+        "source_sha256": "0c6331667b50baafdf9a4e715bc1e3d1e52175b59b87822f642700310d44d8fd",
+        "rules": [
+          {
+            "id": "r1",
+            "outcome": "allow",
+            "overrides": null,
+            "conditions": [
+              [
+                {
+                  "fact": "item is integral feature",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "fact": "item is integral feature",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": [
+              {
+                "document_id": "approved-policy-17-p0003",
+                "start": 156,
+                "end": 196,
+                "quote": "You have to claim a lower rate of 6% on:"
+              },
+              {
+                "document_id": "approved-policy-17-p0003",
+                "start": 197,
+                "end": 267,
+                "quote": "parts of a building considered integral - known as ‘integral features’"
+              },
+              {
+                "document_id": "approved-policy-17-p0003",
+                "start": 647,
+                "end": 669,
+                "quote": "Integral features are:"
+              },
+              {
+                "document_id": "approved-policy-17-p0003",
+                "start": 670,
+                "end": 707,
+                "quote": "lifts, escalators and moving walkways"
+              }
+            ]
+          }
+        ],
+        "approval_sha256": "7305e19baa00a69fdc79f146877d68a45cbd70296e784f1e8277236b920f7691"
+      },
+      "repair_status": "decision_table_disagreement"
+    },
+    {
+      "id": "dev-86",
+      "initial_status": "reference_did_not_supply_executable_rule",
+      "expected": "yes"
+    }
+  ],
+  "model": "Qwen3-4B Q4_K_M",
+  "protocol": "reference-guided diagnostic repair"
+}

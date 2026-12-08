@@ -1,0 +1,368 @@
+{
+ "message": "Deepen idea 2",
+ "tenant_id": "ecdlp",
+ "status": "deepened",
+ "answer_status": "deepened",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "wikipedia-counting-points-on-elliptic-curves-p0020",
+   "quote": "Its computational complexity is dominated by the cost of computing the modular polynomials \u03a8\u2113(X,Y), but as these do not depend on E, they may be computed once and reused.",
+   "start": 201,
+   "end": 371,
+   "chunk_sha256": "581974bf807c85eda9287423e3d21e09aeea66f5f16049ae5a1a9c5381317871",
+   "relation": "constrains",
+   "subject": "cost of computing the modular polynomials",
+   "object": "computational complexity",
+   "hedged": true,
+   "endpoint_match": "exact"
+  },
+  {
+   "document_id": "arxiv-https-arxiv-org-abs-cs-0602037-p0001",
+   "quote": "It is shown that the complexity of solving the underlying problem for the proposed system is dominated by the complexity of solving a fixed number of discrete logarithm problems in the group of an elliptic curve.",
+   "start": 191,
+   "end": 403,
+   "chunk_sha256": "7e4c5b0ddd86e176e62f5dfab977daa85d8d905eb9f1852f08350ccf2745b721",
+   "relation": "constrains",
+   "subject": "complexity of solving a fixed number",
+   "object": "underlying problem for the proposed system",
+   "hedged": false,
+   "endpoint_match": "similar"
+  }
+ ],
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "deepened",
+  "complete": true
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "deepen_snapshot",
+   "deepen_links",
+   "deepen_evidence",
+   "deepen_plan"
+  ]
+ },
+ "deepen": {
+  "schema": "deepen-v1",
+  "triggered": true,
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "pattern": "chain",
+  "terms": {
+   "a": "cost of computing the modular polynomials",
+   "b": "computational complexity",
+   "c": "underlying problem for the proposed system"
+  },
+  "path_nodes": [
+   "cost of computing the modular polynomials",
+   "computational complexity",
+   "underlying problem for the proposed system"
+  ],
+  "links": [
+   {
+    "source": "cost of computing the modular polynomials",
+    "target": "computational complexity",
+    "expected_relation": "constrains",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "wikipedia-counting-points-on-elliptic-curves-p0020",
+      "quote": "Its computational complexity is dominated by the cost of computing the modular polynomials \u03a8\u2113(X,Y), but as these do not depend on E, they may be computed once and reused.",
+      "start": 201,
+      "end": 371,
+      "chunk_sha256": "581974bf807c85eda9287423e3d21e09aeea66f5f16049ae5a1a9c5381317871",
+      "relation": "constrains",
+      "subject": "cost of computing the modular polynomials",
+      "object": "computational complexity",
+      "hedged": true,
+      "endpoint_match": "exact"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [
+     {
+      "document_id": "wikipedia-counting-points-on-elliptic-curves-p0020",
+      "quote": "Its computational complexity is dominated by the cost of computing the modular polynomials \u03a8\u2113(X,Y), but as these do not depend on E, they may be computed once and reused.",
+      "start": 201,
+      "end": 371,
+      "chunk_sha256": "581974bf807c85eda9287423e3d21e09aeea66f5f16049ae5a1a9c5381317871"
+     }
+    ],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "constrains"
+    ],
+    "exact_observed_relations": [
+     "constrains"
+    ]
+   },
+   {
+    "source": "computational complexity",
+    "target": "underlying problem for the proposed system",
+    "expected_relation": "constrains",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "arxiv-https-arxiv-org-abs-cs-0602037-p0001",
+      "quote": "It is shown that the complexity of solving the underlying problem for the proposed system is dominated by the complexity of solving a fixed number of discrete logarithm problems in the group of an elliptic curve.",
+      "start": 191,
+      "end": 403,
+      "chunk_sha256": "7e4c5b0ddd86e176e62f5dfab977daa85d8d905eb9f1852f08350ccf2745b721",
+      "relation": "constrains",
+      "subject": "complexity of solving a fixed number",
+      "object": "underlying problem for the proposed system",
+      "hedged": false,
+      "endpoint_match": "similar"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "constrains"
+    ],
+    "exact_observed_relations": [
+     "constrains"
+    ]
+   }
+  ],
+  "expected_relation": "constrains",
+  "direction_check": {
+   "requested": "constrains",
+   "status": "consistent",
+   "observed": [
+    "constrains"
+   ],
+   "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+  },
+  "verdict": "all_links_supported",
+  "lead_status": "needs_semantic_resolution",
+  "predictions": [],
+  "setups": [],
+  "confounders": [],
+  "composition": {
+   "status": "requires_review",
+   "bridges": [
+    {
+     "link": 1,
+     "requested": "computational complexity",
+     "source_term": "complexity of solving a fixed number",
+     "citation": {
+      "document_id": "arxiv-https-arxiv-org-abs-cs-0602037-p0001",
+      "quote": "It is shown that the complexity of solving the underlying problem for the proposed system is dominated by the complexity of solving a fixed number of discrete logarithm problems in the group of an elliptic curve.",
+      "start": 191,
+      "end": 403,
+      "chunk_sha256": "7e4c5b0ddd86e176e62f5dfab977daa85d8d905eb9f1852f08350ccf2745b721",
+      "relation": "constrains",
+      "subject": "complexity of solving a fixed number",
+      "object": "underlying problem for the proposed system",
+      "hedged": false,
+      "endpoint_match": "similar"
+     },
+     "status": "requires_review",
+     "kind": "meaning",
+     "reason": "Different terms joined by similarity; similarity is not identity."
+    }
+   ],
+   "qualifications": [
+    {
+     "link": 0,
+     "citation": {
+      "document_id": "wikipedia-counting-points-on-elliptic-curves-p0020",
+      "quote": "Its computational complexity is dominated by the cost of computing the modular polynomials \u03a8\u2113(X,Y), but as these do not depend on E, they may be computed once and reused.",
+      "start": 201,
+      "end": 371,
+      "chunk_sha256": "581974bf807c85eda9287423e3d21e09aeea66f5f16049ae5a1a9c5381317871",
+      "relation": "constrains",
+      "subject": "cost of computing the modular polynomials",
+      "object": "computational complexity",
+      "hedged": true,
+      "endpoint_match": "exact"
+     },
+     "instruction": "Retain this full qualified statement; do not treat it as universal."
+    }
+   ],
+   "source_contexts": [],
+   "scope_differences": [],
+   "context_coverage": "not_recorded",
+   "interaction": {
+    "status": "not_applicable",
+    "reason": "Individual effects do not establish a joint interaction."
+   },
+   "assumptions": [
+    "Source terms denote compatible quantities and settings.",
+    "Composed source relationships are not causal identification."
+   ],
+   "scientific_validity": "not_established"
+  },
+  "novelty_review": {
+   "requested": false,
+   "kb_status": "not_requested",
+   "matches": [],
+   "external_status": "not_requested",
+   "external_matches": [],
+   "prior_art_status": "not_checked",
+   "scientific_novelty": "not_established"
+  },
+  "research_actions": [
+   {
+    "id": "bridge_review",
+    "kind": "semantic",
+    "instruction": "Resolve the listed endpoint meanings and source-setting differences."
+   },
+   {
+    "id": "qualification_review",
+    "kind": "scope",
+    "instruction": "Restrict the proposal to the cited conditions and quantifiers."
+   },
+   {
+    "id": "ed73fcf363a41e96",
+    "kind": "protocol",
+    "requirement": "replicates",
+    "instruction": "Supply replicates."
+   },
+   {
+    "id": "152d768f932c8895",
+    "kind": "protocol",
+    "requirement": "acceptance_criterion",
+    "instruction": "Supply acceptance_criterion."
+   },
+   {
+    "id": "575285a148363b8f",
+    "kind": "composition",
+    "requirement": "Resolve semantic, scope or evidence concerns.",
+    "instruction": "Supply Resolve semantic, scope or evidence concerns."
+   },
+   {
+    "id": "novelty_review",
+    "kind": "novelty",
+    "instruction": "Compare this exact proposal with current literature; inspect overlap candidates and document coverage."
+   },
+   {
+    "id": "execute_reviewed_plan",
+    "kind": "execution",
+    "instruction": "After resolving requirements, execute the reviewed protocol and supply measurements; this node has not run an experiment."
+   }
+  ],
+  "test_plan": {
+   "design": "resolve_first",
+   "blocked_design": "mediation",
+   "manipulate": [],
+   "measure": [],
+   "mediator": null,
+   "controls": [],
+   "steps": [
+    "Confirm whether \"complexity of solving a fixed number\" [arxiv-https-arxiv-org-abs-cs-0602037-p0001] denotes the same quantity as \"computational complexity\".",
+    "If the meanings differ, restate the hypothesis in the sources' own terms and run Deepen again."
+   ],
+   "fails_if": null,
+   "reason": "meaning differences between linked sources",
+   "variables": [],
+   "protocol": {},
+   "missing_requirements": [
+    {
+     "kind": "protocol",
+     "requirement": "replicates"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "acceptance_criterion"
+    },
+    {
+     "kind": "composition",
+     "requirement": "Resolve semantic, scope or evidence concerns."
+    }
+   ],
+   "readiness": "needs_input",
+   "executed": false,
+   "control_policy": "Candidate controls require causal review; do not adjust automatically.",
+   "statistical_validity": "not_established",
+   "suggested_procedures": {}
+  },
+  "relation_edges": 701,
+  "bridge_check": "encoder",
+  "encoded_terms": 801,
+  "graph_reused": false,
+  "incomplete": false,
+  "stop_reason": null,
+  "budget_used": {
+   "rounds": 0,
+   "candidates": 0,
+   "edges": 714,
+   "bytes": 326820,
+   "seconds": 11.078
+  },
+  "snapshot": {
+   "as_of": 1796366233,
+   "chunk_count": 2652,
+   "fingerprint": "8d777865b8e552d2fef2ba091957d348fe74ed375b7c2239f37dbbc18eec29d4"
+  },
+  "progress": {
+   "status": "initial_review",
+   "focus": null,
+   "new_source_evidence": null,
+   "requirements_resolved": false,
+   "reviewed_action_count": 0
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Deepen idea 2",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "wikipedia-counting-points-on-elliptic-curves-p0020",
+    "excerpt": "Its computational complexity is dominated by the cost of computing the modular polynomials \u03a8\u2113(X,Y), but as these do not depend on E, they may be computed once and reused.",
+    "role": "answer",
+    "start": 201,
+    "end": 371,
+    "chunk_sha256": "581974bf807c85eda9287423e3d21e09aeea66f5f16049ae5a1a9c5381317871"
+   },
+   {
+    "document_id": "arxiv-https-arxiv-org-abs-cs-0602037-p0001",
+    "excerpt": "It is shown that the complexity of solving the underlying problem for the proposed system is dominated by the complexity of solving a fixed number of discrete logarithm problems in the group of an elliptic curve.",
+    "role": "answer",
+    "start": 191,
+    "end": 403,
+    "chunk_sha256": "7e4c5b0ddd86e176e62f5dfab977daa85d8d905eb9f1852f08350ccf2745b721"
+   }
+  ],
+  "calculations": []
+ }
+}

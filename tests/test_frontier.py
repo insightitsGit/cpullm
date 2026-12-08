@@ -433,8 +433,17 @@ def test_hub_terms_are_spread_but_never_cause_a_shortage():
     assert len(set(hubs)) >= 2
 
 
-def test_encoder_rejects_head_noun_bridges_that_mean_different_things():
+def test_a_shared_head_alone_does_not_join_a_chain():
+    # "training capacity" and "grid capacity" share only the head noun: not the same thing, encoder or not.
     rows = rows_of('Chip supply limits training capacity.', 'Grid capacity drives data center growth.')
+    plain = run_frontier('capacity', rows)
+    assert plain['bridge_check'] == 'head_noun' and plain['candidates_passed']['abductive'] == 0
+    assert plain['candidates_rejected'].get('abductive:unrelated_bridge', 0) >= 1
+
+
+def test_encoder_rejects_head_noun_bridges_that_mean_different_things():
+    # These share a modifier too ("memory"), so only the encoder can tell them apart.
+    rows = rows_of('Chip supply limits memory training capacity.', 'Memory grid capacity drives data center growth.')
     plain = run_frontier('capacity', rows)
     assert plain['bridge_check'] == 'head_noun' and plain['candidates_passed']['abductive'] >= 1
     import numpy as np
@@ -525,6 +534,8 @@ def test_appliance_runs_check_on_leading_entries_by_default():
     app = appliance(wide_corpus())
     receipt = app.ask('Frontier: accelerator capacity.')['frontier']
     assert receipt['deepened'] == 5 and all('check' in h for h in receipt['hypotheses'][:5])
+    assert len(receipt['hypotheses'][0]['reasoning']['nodes']) == 18
+    assert receipt['conceptual_frontier']['promotion'] == 'blocked'
     assert 'check' not in receipt['hypotheses'][5]
     off = appliance(wide_corpus()).ask('accelerator capacity', frontier=dict(deepen_top=0))['frontier']
     assert off['deepened'] == 0
@@ -665,3 +676,39 @@ def test_full_text_live_run_errors_are_rejected():
         assert weak_term_reason(fragment), fragment
     for term in ('retrieval latency for long documents', 'cause of hallucination', 'reward model hallucinations'):
         assert weak_term_reason(term) is None, term
+
+
+def test_named_methods_anchor_and_convergent_pairs_fold():
+    from cpu_llm.frontier import _fold_pairs, weak_term_reason
+    for term in ('Replay method', 'Adapter based tuning methods', 'LLaMA3 8B Instruct model',
+                 'regularization-based approach'):
+        assert weak_term_reason(term) is None, term
+    for term in ('better methods', 'proposed method', 'method', 'aforementioned works', '1Department of CS'):
+        assert weak_term_reason(term), term
+    pairs = [dict(id=f'p{i}', pattern='convergent', relation='jointly_drive', hub='x', anchors=[f'a{i}', f'b{i}', 'x'], text=f't{i}')
+             for i in range(5)]
+    other = dict(id='o', pattern='chain', relation='increases', hub='x', anchors=['c', 'd', 'x'], text='o')
+    kept, folded = _fold_pairs(pairs[:3] + [other] + pairs[3:])
+    assert [h['id'] for h in kept] == ['p0', 'p1', 'o'] and folded == 3
+    assert [p['id'] for p in kept[0]['similar_pairs']] == ['p2', 'p3', 'p4']
+
+
+def test_titles_are_not_terms_and_every_two_anchor_family_folds():
+    from cpu_llm.frontier import _fold_pairs, weak_term_reason
+    assert weak_term_reason('Probing and Mitigating Hallucinations in Speech')
+    assert weak_term_reason('Learning rate warmup') is None
+    offsets = [dict(id=f'o{i}', pattern='convergent', relation='offset', hub='x', anchors=[f'a{i}', 'r', 'x'],
+                    text=f't{i}') for i in range(4)]
+    chain = dict(id='c', pattern='chain', relation='increases', hub='x', anchors=['a', 'x'], text='c')
+    kept, folded = _fold_pairs(offsets + [chain])
+    assert [h['id'] for h in kept] == ['o0', 'o1', 'c'] and folded == 2
+
+
+def test_dependency_phrases_keep_hyphenated_words_whole():
+    nlp = _spacy_model()
+    if nlp is None:
+        pytest.skip('no spaCy English model installed')
+    from cpu_llm.frontier import parsed_relations
+    [(subject, kind, obj, _, _)] = list(parsed_relations(
+        nlp('Finetuning models on high-quality data reduces multi-head attention errors.')))
+    assert 'high-quality' in subject and obj == 'multi-head attention errors' and kind == 'decreases'

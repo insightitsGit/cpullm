@@ -39,6 +39,73 @@ def test_antonyms_are_labeled_without_becoming_synonyms():
     assert result['terms'] == [dict(word='allowed', relation='antonym', target='forbidden', sense='permission')]
 
 
+def test_phrasal_verb_mask_preserves_exact_offsets_and_original_meaning():
+    question = 'Can I opt \t out of VAT?'
+    result = interpret_prompt(question)
+    mask, = result['phrase_masks']
+    assert mask['id'] == 'opt-out-of'
+    assert question[mask['start']:mask['end']] == mask['text'] == 'opt \t out of'
+    assert result['canonical'] == question
+    assert result['variants'] == ['Can I opt \t out of VAT by cancelling my VAT registration?']
+    assert result['applied']['relation'] == 'retrieval_hint'
+
+
+@pytest.mark.parametrize('question', [
+    'Can I opt out of VAT before I register?',
+    'I am about to register. Can I opt out of VAT?',
+    'Can I opt out of VAT if I am not registered?',
+    'Can I opt out of the email list?',
+    'Can I opt out of VAT registration?',
+])
+def test_phrase_mask_does_not_bypass_action_scope_or_guard(question):
+    result = interpret_prompt(question)
+    assert result['phrase_masks']
+    assert not result['variants']
+
+
+def test_multiple_phrasal_verbs_are_masked_without_guessing_expansions():
+    question = 'Can I hand over my role when I step down from the board?'
+    result = interpret_prompt(question)
+    assert [mask['id'] for mask in result['phrase_masks']] == ['hand-over', 'step-down-from']
+    assert not result['variants']
+
+
+def test_scientific_masks_distinguish_association_and_tentative_evidence():
+    question = 'What is associated with higher voltage and consistent with the observations?'
+    result = interpret_prompt(question)
+    assert [(mask['id'], mask['kind']) for mask in result['phrase_masks']] == [
+        ('associated-with', 'association'), ('consistent-with', 'evidence')
+    ]
+    assert result['canonical'] == question
+    assert not result['variants']
+
+
+def test_scientific_masks_keep_negation_and_qualifiers_inside_the_span():
+    text = "The data cannot rule out heating. The difference was not statistically significant."
+    result = interpret_prompt(text)
+    assert [mask['text'] for mask in result['phrase_masks']] == [
+        'cannot rule out', 'not statistically significant'
+    ]
+    for mask in result['phrase_masks']:
+        assert text[mask['start']:mask['end']] == mask['text']
+    assert result['status'] == 'guarded' and not result['variants']
+
+
+def test_scientific_masks_keep_direction_bounds_and_controls_distinct():
+    text = "Power is inversely proportional to resistance, with voltage held constant and at least two tests."
+    result = interpret_prompt(text)
+    assert [(mask['text'], mask['kind']) for mask in result['phrase_masks']] == [
+        ('inversely proportional to', 'dependency'), ('held constant', 'control'), ('at least', 'bound')
+    ]
+    assert result['canonical'] == text
+
+
+def test_clear_scientific_causal_question_can_add_equivalent_vocabulary():
+    result = interpret_prompt("What gives rise to eddy currents?")
+    assert result['variants'] == ["What causes eddy currents?"]
+    assert result['phrase_masks'][0]['kind'] == 'causal'
+
+
 def test_missing_fact_is_still_missing_after_dictionary_expansion():
     result = generate('Where would I encounter the coastal moth?', [('a', 'The coastal moth is blue.')])
     assert result['status'] == 'missing' and not result['verified']

@@ -1,0 +1,763 @@
+{
+ "message": "Research Pollard rho and parallel collision search for the elliptic curve discrete logarithm",
+ "tenant_id": "ecdlp",
+ "answer_status": "research_question",
+ "status": "research_question",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [],
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "research_question",
+  "complete": false
+ },
+ "invention": {
+  "triggered": true,
+  "potentially_nondeterministic": true,
+  "proposals": [],
+  "complete": true,
+  "novelty_scope": "recognized relationships and endpoint mentions in the authorized snapshot",
+  "taxonomy": [],
+  "as_of": 1796366336,
+  "relationships": [],
+  "research_context": [
+   {
+    "document_id": "0712-0220-p0001",
+    "quote": "A Birthday Paradox for Markov chains with an optimal bound for collision in the Pollard Rho algorithm for discrete logarithm.",
+    "start": 0,
+    "end": 125,
+    "chunk_sha256": "e33a3284b3b78199af5d0673478841e8d1fff643a7990b31f6433cf8fafc6777",
+    "qualification": "source_excerpt"
+   },
+   {
+    "document_id": "0808-0469-p0001",
+    "quote": "Non-degeneracy of Pollard Rho Collisions.",
+    "start": 0,
+    "end": 41,
+    "chunk_sha256": "14254d4f7c562d7ad4cce58f24f163e19b116280fe7c8c4a190d476e933cb102",
+    "qualification": "source_excerpt"
+   },
+   {
+    "document_id": "0812-0789-p0001",
+    "quote": "This leads to the first sharp analysis of a non-trivial Birthday attack, proving that Pollard's Kangaroo method solves the discrete logarithm problem $g^x=h$ on a cyclic group in expected time $(2+o(1))\\sqrt{b-a}$ for an average $x\\in_{uar}[a,b]$.",
+    "start": 193,
+    "end": 440,
+    "chunk_sha256": "530bef31b336226888b0d134fd14916c79eacf16a3205855be63eaaec521ce91",
+    "qualification": "source_excerpt"
+   },
+   {
+    "document_id": "1101-0564-p0001",
+    "quote": "We describe a space-efficient algorithm for solving a generalization of the subset sum problem in a finite group G, using a Pollard-rho approach.",
+    "start": 83,
+    "end": 228,
+    "chunk_sha256": "648e0dd5d6596ac30979d4bec1eccedbacdd8aa1706e6d796c6886c77fcb25f2",
+    "qualification": "source_excerpt"
+   }
+  ]
+ },
+ "routing": {
+  "post_stages": [
+   "taxonomy_invention",
+   "research_hypotheses",
+   "nammade_equilibrium",
+   "abductive_bridge",
+   "inference"
+  ]
+ },
+ "research_options": [
+  {
+   "document_id": "1505-02532-p0001",
+   "prediction": "Finally, we discuss that the degree of regularity (or last fall degree) of Weil descent systems coming from summation polynomials to solve the elliptic curve discrete logarithm problem might depend on $n$, since such systems without field equations are not zero-dimensional.",
+   "span_hash": "4a4691b7a42873ef143c1ede8b82dd16a60d87654790ffd3fbeeed5690a411af",
+   "qualification": "hypothesis",
+   "test": "Define a measurable outcome for this prediction and compare it with an independent observation and a baseline under the same conditions."
+  },
+  {
+   "document_id": "2501-13733-p0001",
+   "prediction": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+   "span_hash": "a172bc7e7b27a9c1045b458dd7cd1d1e5da63e41adcb1ecafb6cbdbb9ed3d65b",
+   "qualification": "hypothesis",
+   "test": "Define a measurable outcome for this prediction and compare it with an independent observation and a baseline under the same conditions."
+  },
+  {
+   "document_id": "wikipedia-elliptic-curve-cryptography-p0014",
+   "prediction": "For elliptic-curve protocols, a central hardness assumption is the elliptic curve discrete logarithm problem (ECDLP): given a public base point P and another point Q=kP, it should be infeasible to recover k.",
+   "span_hash": "e130ad6fd00d84f52f6eeab6fc01326d11eb782490ac0031b061d25cff366d5d",
+   "qualification": "hypothesis",
+   "test": "Define a measurable outcome for this prediction and compare it with an independent observation and a baseline under the same conditions."
+  }
+ ],
+ "abductive_bridge": {
+  "status": "NO_GAP",
+  "candidate": null,
+  "abstention_reason": "The diagnostic comparisons do not show incompatible bounds.",
+  "contradiction_source_ids": []
+ },
+ "research_workspace": {
+  "schema": "research-workspace-v1",
+  "requested_model": "unspecified",
+  "conflict_status": "NO_GAP",
+  "cards": [
+   {
+    "id": "hypothesis-1",
+    "method": "hypothesis",
+    "origin": "hypothesis",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "prediction": "Finally, we discuss that the degree of regularity (or last fall degree) of Weil descent systems coming from summation polynomials to solve the elliptic curve discrete logarithm problem might depend on $n$, since such systems without field equations are not zero-dimensional.",
+    "test": "Define a measurable outcome for this prediction and compare it with an independent observation and a baseline under the same conditions.",
+    "premises": [],
+    "provenance": null,
+    "relation_to_request": "source_context",
+    "status": "reference_only",
+    "missing_inputs": [
+     "trusted predictor",
+     "parameter grid",
+     "sourced observable limits"
+    ]
+   },
+   {
+    "id": "hypothesis-2",
+    "method": "hypothesis",
+    "origin": "hypothesis",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "prediction": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+    "test": "Define a measurable outcome for this prediction and compare it with an independent observation and a baseline under the same conditions.",
+    "premises": [],
+    "provenance": null,
+    "relation_to_request": "source_context",
+    "status": "reference_only",
+    "missing_inputs": [
+     "trusted predictor",
+     "parameter grid",
+     "sourced observable limits"
+    ]
+   },
+   {
+    "id": "hypothesis-3",
+    "method": "hypothesis",
+    "origin": "hypothesis",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "prediction": "For elliptic-curve protocols, a central hardness assumption is the elliptic curve discrete logarithm problem (ECDLP): given a public base point P and another point Q=kP, it should be infeasible to recover k.",
+    "test": "Define a measurable outcome for this prediction and compare it with an independent observation and a baseline under the same conditions.",
+    "premises": [],
+    "provenance": null,
+    "relation_to_request": "source_context",
+    "status": "reference_only",
+    "missing_inputs": [
+     "trusted predictor",
+     "parameter grid",
+     "sourced observable limits"
+    ]
+   }
+  ],
+  "preferred_view": "technical"
+ },
+ "research_methods": {
+  "innovation": {
+   "outcome": "research_question"
+  },
+  "hypothesis_generation": {
+   "option_count": 3
+  },
+  "nammade": {
+   "outcome": "nammade"
+  },
+  "abductive_bridge": {
+   "status": "NO_GAP",
+   "promotion": "blocked"
+  },
+  "inference": {
+   "outcome": "no_applicable_rule",
+   "proof_count": 0
+  }
+ },
+ "nammade": {
+  "triggered": true,
+  "node": "nammade_equilibrium",
+  "kappa": 1.0,
+  "query_channel": {
+   "a": 0.0,
+   "b": 0.0,
+   "c": 0.0,
+   "d": -1.0
+  },
+  "evaluations": [
+   {
+    "source_id": "0808-0469-p0001",
+    "span_text": "Non-degeneracy of Pollard Rho Collisions. The Pollard Rho algorithm is a widely used algorithm for solving discrete logarithms on general cyclic groups, including elliptic curves. Recently the first nontrivial runtime estimates were provided for it, culminating in a sharp O(sqrt(n)) bound for the collision time on a cyclic group of order n. In this paper we show that for n satisfying a mild arithmetic condition, the collisions guaranteed by these results are nondegenerate with high probability: that is, the Pollard Rho algorithm successfully finds the discrete logarithm.",
+    "span_hash": "14254d4f7c562d7ad4cce58f24f163e19b116280fe7c8c4a190d476e933cb102",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "2609-05625-p0001",
+    "span_text": "Computing 256-bit elliptic curve discrete logarithms in 26 days on a fault-tolerant trapped-ion quantum computer with 20,000 qubits. One of the strengths of our recently proposed Walking Cat Architecture for a trapped-ion quantum computer is that it is straightforward to extend and optimize for a specific application. As a proof-of-concept, here we present such optimizations for solving the $256$-bit elliptic curve discrete logarithm problem (ECDLP) on $\\mathtt{secp256k1}$, which is the elliptic curve used by blockchain technologies such as Bitcoin, using Shor's algorithm. We optimize the circuits from Schrottenloher's recent work and arrive at a logical quantum circuit for solving the ECDLP using about $1450$ qubits and $40\\cdot 10^6$ Toffoli gates, with a rigorous lower bound on the logical-level success probability that holds with confidence at least $1-2^{-128}$. Using our compilation toolchain with manual optimization of the logical layout and integrated routing, we produce estimates for the logical measurement depth and the required number of physical qubits by compiling all components to measurement schedules that obey the architectural constraints. A key ingredient is a fast CCZ magic-state factory and a depth-one CCZ state injection, reducing the execution time of CCZ gates by a factor of $31$. We increase the logical-measurement parallelism using non-overlapping cat-based measurements in parallel, and we leverage the recently proposed logical CliNR protocol to speed up Clifford operations. To reduce the qubit overhead, we introduce a more efficient loss correction protocol, design a layout that allows us to recycle the CliNR ancilla qubits, and provision reusable cat-state resources according to the circuit's peak measurement parallelism. All results and optimizations combined, we conclude that a trapped-ion quantum computer based on our architecture can solve the ECDLP on $\\mathtt{secp256k1}$ in approximately 25.7 days using 19,397 physical qubits with an estimated success probability of $63\\%$.",
+    "span_hash": "6361dba592cf3e692659bb312b911249d2dbb03d21fd65ece08cd7b19a68bfe2",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "hypothesis",
+    "displacement_norm": 0.0,
+    "volumetric_residual": 0.0,
+    "cycle_phase_ratio": 0.0,
+    "candidate_density": -1.0,
+    "is_polarity_bridge": false
+   },
+   {
+    "source_id": "arxiv-https-arxiv-org-abs-cs-0602037-p0001",
+    "span_text": "Cryptanalysis of the CFVZ cryptosystem. The paper analyzes a new public key cryptosystem whose security is based on a matrix version of the discrete logarithm problem over an elliptic curve. It is shown that the complexity of solving the underlying problem for the proposed system is dominated by the complexity of solving a fixed number of discrete logarithm problems in the group of an elliptic curve. Using an adapted Pollard rho algorithm it is shown that this problem is essentially as hard as solving one discrete logarithm problem in the group of an elliptic curve.",
+    "span_hash": "7e4c5b0ddd86e176e62f5dfab977daa85d8d905eb9f1852f08350ccf2745b721",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "hypothesis",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": -1.0,
+    "is_polarity_bridge": false
+   },
+   {
+    "source_id": "wikipedia-discrete-logarithm-records-p0028",
+    "span_text": "In July 2009, Joppe W. Bos, Marcelo E. Kaihara, Thorsten Kleinjung, Arjen K. Lenstra and Peter L. Montgomery announced that they had carried out a discrete logarithm computation on an elliptic curve (known as secp112r1) modulo a 112-bit prime. The computation was done on a cluster of over 200 PlayStation 3 game consoles over about 6 months. They used the common parallelized version of Pollard rho method.",
+    "span_hash": "d19dda70ee0b3c384485f6bcddffa84219989c4b783ced7fd1b3a3a55551bbb0",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "wikipedia-discrete-logarithm-records-p0030",
+    "span_text": "On 2 December 2016, Daniel J. Bernstein, Susanne Engels, Tanja Lange, Ruben Niederhagen, Christof Paar, Peter Schwabe, and Ralf Zimmermann announced the solution of a generic 117.35-bit elliptic curve discrete logarithm problem on a binary curve, using an optimized FPGA implementation of a parallel version of Pollard's rho method. The attack ran for about six months on 64 to 576 FPGAs in parallel.",
+    "span_hash": "111a8a919e6487b4bdc9a25010bf8f2dc133e573b51f8e4715460df55c58074c",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "wikipedia-discrete-logarithm-records-p0032",
+    "span_text": "On 16 June 2020, Aleksander Zieniewicz (zielar) and Jean Luc Pons (JeanLucPons) announced the solution of a 114-bit interval elliptic curve discrete logarithm problem on the secp256k1 curve by solving a 114-bit private key in Bitcoin Puzzle Transactions Challenge. To set a new record, they used their own software based on the Pollard Kangaroo on 256x NVIDIA Tesla V100 GPU processor and it took them 13 days. Two weeks earlier - They used the same number of graphics cards to solve a 109-bit interval ECDLP in just 3 days.",
+    "span_hash": "907934dadc32240d0e099c6024fd1b772992b50e96875c3ca91f7a4e95e0e333",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "0710-1093-p0001",
+    "span_text": "On the Design and Optimization of a Quantum Polynomial-Time Attack on Elliptic Curve Cryptography. We consider a quantum polynomial-time algorithm which solves the discrete logarithm problem for points on elliptic curves over $GF(2^m)$. We improve over earlier algorithms by constructing an efficient circuit for multiplying elements of binary finite fields and by representing elliptic curve points using a technique based on projective coordinates. The depth of our proposed implementation, executable in the Linear Nearest Neighbor (LNN) architecture, is $O(m^2)$, which is an improvement over the previous bound of $O(m^3)$ derived assuming no architectural restrictions.",
+    "span_hash": "3a8621e4778271dd1e1f032f105bdf2c838a207f6bd594e9b1a0a931caf75ca3",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "hypothesis",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": -1.0,
+    "is_polarity_bridge": false
+   },
+   {
+    "source_id": "0710-2363-p0001",
+    "span_text": "Global duality, signature calculus and the discrete logarithm problem. We study the discrete logarithm problem for the multiplicative group and for elliptic curves over a finite field by using a lifting of the corresponding object to an algebraic number field and global duality. We introduce the \\textit{signature} of a Dirichlet character (in the multiplicative group case) or principal homogeneous space (in the elliptic curve case), which is a measure of the ramification at certain places. We then develop \\textit{signature calculus}, which generalizes and refines the index calculus method. Finally, we show the random polynomial time equivalence for these two cases between the problem of computing signatures and the discrete logarithm problem.",
+    "span_hash": "64d84e6bb6d5fe36867fd3a23f7499910e715ae6b15503fbb05582d3d28490a7",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 0.0,
+    "volumetric_residual": 0.0,
+    "cycle_phase_ratio": 0.0,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "0712-0220-p0001",
+    "span_text": "A Birthday Paradox for Markov chains with an optimal bound for collision in the Pollard Rho algorithm for discrete logarithm. We show a Birthday Paradox for self-intersections of Markov chains with uniform stationary distribution. As an application, we analyze Pollard's Rho algorithm for finding the discrete logarithm in a cyclic group $G$ and find that if the partition in the algorithm is given by a random oracle, then with high probability a collision occurs in $\u0398(\\sqrt{|G|})$ steps. Moreover, for the parallelized distinguished points algorithm on $J$ processors we find that $\u0398(\\sqrt{|G|}/J)$ steps suffices. These are the first proofs of the correct order bounds which do not assume that every step of the algorithm produces an i.i.d. sample from $G$.",
+    "span_hash": "e33a3284b3b78199af5d0673478841e8d1fff643a7990b31f6433cf8fafc6777",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 1.4142135381698608,
+    "volumetric_residual": 13.261900901794434,
+    "cycle_phase_ratio": 2.894404888153076,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "0803-0728-p0001",
+    "span_text": "The elliptic curve discrete logarithm problem and equivalent hard problems for elliptic divisibility sequences. We define three hard problems in the theory of elliptic divisibility sequences (EDS Association, EDS Residue and EDS Discrete Log), each of which is solvable in sub-exponential time if and only if the elliptic curve discrete logarithm problem is solvable in sub-exponential time. We also relate the problem of EDS Association to the Tate pairing and the MOV, Frey-R\u00fcck and Shipsey EDS attacks on the elliptic curve discrete logarithm problem in the cases where these apply.",
+    "span_hash": "146cb78d26411dc8bed008de150c14d965db13b99f20d56632cdcf102d0c7541",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 0.0,
+    "volumetric_residual": 0.0,
+    "cycle_phase_ratio": 0.0,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "0811-0647-p0001",
+    "span_text": "Expander graphs based on GRH with an application to elliptic curve cryptography. We present a construction of expander graphs obtained from Cayley graphs of narrow ray class groups, whose eigenvalue bounds follow from the Generalized Riemann Hypothesis. Our result implies that the Cayley graph of (Z/qZ)* with respect to small prime generators is an expander. As another application, we show that the graph of small prime degree isogenies between ordinary elliptic curves achieves non-negligible eigenvalue separation, and explain the relationship between the expansion properties of these graphs and the security of the elliptic curve discrete logarithm problem.",
+    "span_hash": "bef258feee9147f29921c31fa4048e92184bffb9a57269037b7950c5e906d7d7",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "hypothesis",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": -1.0,
+    "is_polarity_bridge": false
+   },
+   {
+    "source_id": "0907-1755-p0001",
+    "span_text": "The SAT solving method as applied to cryptographic analysis of asymmetric ciphers. The one of the most interesting problem of discrete mathematics is the SAT (satisfiability) problem. Good way in SAT solver developing is to transform the SAT problem to the problem of continuous search of global minimums of the functional associated with the CNF. This article proves the special construction of the functional and offers to solve the system of non-linear algebraic equation that determines functional stationary points via modified method of consecutive approximation. The article describes parallel versions of the method. Also gives the schema of using the method to important problems of cryptographic analysis of asymmetric ciphers, including determining concrete bits of multipliers (in binary form) in large factorization problems and concrete bits of exponent of discrete logarithm problem.",
+    "span_hash": "4efef8463d7e2d26110161d23264a714c8ffdef48d4e0af7b6454662a68c0da6",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 1.1180340051651,
+    "volumetric_residual": 6.972046852111816,
+    "cycle_phase_ratio": 2.2882280349731445,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "0907-4764-p0001",
+    "span_text": "The monodromy pairing and discrete logarithm on the Jacobian of finite graphs. Every graph has a canonical finite abelian group attached to it. This group has appeared in the literature under a variety of names including the sandpile group, critical group, Jacobian group, and Picard group. The construction of this group closely mirrors the construction of the Jacobian variety of an algebraic curve. Motivated by this analogy, it was recently suggested by Norman Biggs that the critical group of a finite graph is a good candidate for doing discrete logarithm based cryptography. In this paper, we study a bilinear pairing on this group and show how to compute it. Then we use this pairing to find the discrete logarithm efficiently, thus showing that the associated cryptographic schemes are not secure. Our approach resembles the MOV attack on elliptic curves.",
+    "span_hash": "2b78d904866432ba6a659932a890fd9456e4db935320ca8e0fc0bc99daa52cba",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "0910-5370-p0001",
+    "span_text": "Isogenies of Elliptic Curves: A Computational Approach. Isogenies, the mappings of elliptic curves, have become a useful tool in cryptology. These mathematical objects have been proposed for use in computing pairings, constructing hash functions and random number generators, and analyzing the reducibility of the elliptic curve discrete logarithm problem. With such diverse uses, understanding these objects is important for anyone interested in the field of elliptic curve cryptography. This paper, targeted at an audience with a knowledge of the basic theory of elliptic curves, provides an introduction to the necessary theoretical background for understanding what isogenies are and their basic properties. This theoretical background is used to explain some of the basic computational tasks associated with isogenies. Herein, algorithms for computing isogenies are collected and presented with proofs of correctness and complexity analyses. As opposed to the complex analytic approach provided in most texts on the subject, the proofs in this paper are primarily algebraic in nature. This provides alternate explanations that some with a more concrete or computational bias may find more clear.",
+    "span_hash": "c7b1959f1802e15074cc91061895cf81d9a073a704097d88c0e2b241d6f5675d",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "hypothesis",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": -1.0,
+    "is_polarity_bridge": false
+   },
+   {
+    "source_id": "1105-6331-p0001",
+    "span_text": "Improved Algorithm for the Isogeny Problem for Ordinary Elliptic Curves. A low storage algorithm for constructing isogenies between ordinary elliptic curves was proposed by Galbraith, Hess and Smart (GHS). We give an improvement of this algorithm by modifying the pseudorandom walk so that lower-degree isogenies are used more frequently. This is motivated by the fact that high degree isogenies are slower to compute than low degree ones. We analyse the running time of the parallel collision search algorithm when the partitioning is uneven. We also give experimental results. We conclude that our algorithm is around 14 times faster than the GHS algorithm when constructing horizontal isogenies between random isogenous elliptic curves over a 160-bit prime field. The results apply to generic adding walks and the more general group action inverse problem; a speed-up is obtained whenever the cost of computing edges in the graph varies significantly.",
+    "span_hash": "b89cbecc059fa0310aacb5a833137a75a2d87c8aaa9a7199d40b24c6634c425f",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "hypothesis",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": -1.0,
+    "is_polarity_bridge": false
+   },
+   {
+    "source_id": "1107-3631-p0001",
+    "span_text": "A Review on Elliptic Curve Cryptography for Embedded Systems. Importance of Elliptic Curves in Cryptography was independently proposed by Neal Koblitz and Victor Miller in 1985.Since then, Elliptic curve cryptography or ECC has evolved as a vast field for public key cryptography (PKC) systems. In PKC system, we use separate keys to encode and decode the data. Since one of the keys is distributed publicly in PKC systems, the strength of security depends on large key size. The mathematical problems of prime factorization and discrete logarithm are previously used in PKC systems. ECC has proved to provide same level of security with relatively small key sizes. The research in the field of ECC is mostly focused on its implementation on application specific systems. Such systems have restricted resources like storage, processing speed and domain specific CPU architecture.",
+    "span_hash": "3d5fa6e17a6224539cf6d8b970afc2f1ff2455d52c0570f524a6e14bb8c9b912",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "hypothesis",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": -1.0,
+    "is_polarity_bridge": false
+   },
+   {
+    "source_id": "1108-4076-p0001",
+    "span_text": "Weakness in a Mutual Authentication Scheme for Session Initiation Protocol using Elliptic Curve Cryptography. The session initiation protocol (SIP) is a powerful signaling protocol that controls communication on the Internet, establishing, maintaining, and terminating the sessions. The services that are enabled by SIP are equally applicable in the world of mobile and ubiquitous computing. In 2009, Tsai proposed an authenticated key agreement scheme as an enhancement to SIP. Very recently, Arshad et al. demonstrated that Tsai's scheme was vulnerable to offline password guessing attack and stolen-verifier attack. They also pointed that Tsai's scheme did not provide known-key secrecy and perfect forward secrecy. In order to overcome the weaknesses, Arshad et al. also proposed an improved mutual authentication scheme based on elliptic curve discrete logarithm problem for SIP and claimed that their scheme can withstand various attacks. In this paper, we do a cryptanalysis of Arshad et al.'s scheme and show that Arshad et al.'s scheme is vulnerable to the password guessing attack.",
+    "span_hash": "68c1dc292f0230f5b927387dac3e77eacb1df3bc4f3eae79f68ff49a9f31c52e",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "hypothesis",
+    "displacement_norm": 1.4142135381698608,
+    "volumetric_residual": 13.261900901794434,
+    "cycle_phase_ratio": 2.894404888153076,
+    "candidate_density": -1.0,
+    "is_polarity_bridge": false
+   },
+   {
+    "source_id": "1109-6416-p0001",
+    "span_text": "The ElGamal cryptosystem over circulant matrices. In this paper we study extensively the discrete logarithm problem in the group of non-singular circulant matrices. The emphasis of this study was to find the exact parameters for the group of circulant matrices for a secure implementation. We tabulate these parameters. We also compare the discrete logarithm problem in the group of circulant matrices with the discrete logarithm problem in finite fields and with the discrete logarithm problem in the group of rational points of an elliptic curve.",
+    "span_hash": "be69fb081f91159e0778b9914c321b2da204510b885b67e9c8a8be4b9e3528fb",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "1212-5086-p0001",
+    "span_text": "Practical, scalable alternative session encryption using one-time pads. When I was smaller, a five megabyte fixed disk cost $5,000, a 300 bps modem cost hundreds of dollars, and communication links were intercepted by attaching devices to the target subscriber's local loop. From then to now there have been three great implosions: the cost of storage, the cost of bandwidth, and the cost of surveillance. The wake of the first two implosions sheared away most obstacles to using one-time pads to encrypt data in flight, and the final imposition -- I mean implosion -- now makes consideration of one-time pads a practical necessity. So far as assurance of confidentiality is concerned, today's block ciphers and public key cryptosystems flunk the exam. I don't know how to recover an AES key or compute the discrete logarithm of an elliptic curve element, but there exists no proof that another cannot. Moreover, encrypted communications can be recorded and stored for later attack by algorithms and devices yet to be discovered. Equally concerning is that when a significant \"break\" is discovered for solving either puzzle, the safety of an entire planet's communication and data dissolves like instant pudding. The world is unready to ingest so much pudding. We need balance in our cryptographic diet, and we need that balance now. In this paper, I discredit many myths concerning one-time pads, discuss practical steps to address perceived shortcomings, and shatter the notion that secure generation, distribution, and use of mammoth cryptographic keys cannot be practiced in every home, church, school, and business. I also discuss my own implementations, their capabilities and track record, and where they should lead.",
+    "span_hash": "d1611cb27c9e9de7f50e6bceed42676cf79350886cd6dc63362d7800104fc80a",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 0.0,
+    "volumetric_residual": 0.0,
+    "cycle_phase_ratio": 0.0,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "1304-2094-p0001",
+    "span_text": "A GOST-like Blind Signature Scheme Based on Elliptic Curve Discrete Logarithm Problem. In this paper, we propose a blind signature scheme and three practical educed schemes based on elliptic curve discrete logarithm problem. The proposed schemes impart the GOST signature structure and utilize the inherent advantage of elliptic curve cryptosystems in terms of smaller key size and lower computational overhead to its counterpart public key cryptosystems such as RSA and ElGamal. The proposed schemes are proved to be secure and have less time complexity in comparison with the existing schemes.",
+    "span_hash": "7ebf8872f6a2612436c3aed10fdca183ef17306cfc8e8397f8b542cebdc59d62",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "hypothesis",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": -1.0,
+    "is_polarity_bridge": false
+   },
+   {
+    "source_id": "1401-6988-p0001",
+    "span_text": "Criptografia com Curvas El\u00edpticas. This paper presents an overview of the use of elliptic curves in cryptography. The security of this cryptosystem is based on the discrete logarithm problem, which appears to be much harder compared to the discrete logarithm problem in other cryptosystems. An overview of common cryptosystems is given, such as Diffie-Hellman and RSA, and an elliptic curve cryptography scheme is discussed. -------- Este trabalho apresenta o uso das curvas el\u00edpticas em criptografia. Sua seguran\u00e7a est\u00e1 baseada no problema do logaritmo discreto. Este problema aparentemente \u00e9 significativamente mais dif\u00edcil de resolver, comparado com o problema do logaritmo discreto usado por outros sistemas de criptografia. \u00c9 dada uma vis\u00e3o geral de sistemas de criptografia comuns, como Diffie-Hellman e RSA, e discute-se um esquema de criptografia usando curvas el\u00edpticas.",
+    "span_hash": "2351a5f30354792d8a659bc329b38fa5d269df29fd4398a9257be8ca6d08f756",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "1405-1059-p0001",
+    "span_text": "Index Calculus in the Trace Zero Variety. We discuss how to apply Gaudry's index calculus algorithm for abelian varieties to solve the discrete logarithm problem in the trace zero variety of an elliptic curve. We treat in particular the practically relevant cases of field extensions of degree 3 or 5. Our theoretical analysis is compared to other algorithms present in the literature, and is complemented by results from a prototype implementation.",
+    "span_hash": "142f2694b91ae9500ffb5b0d5853ff42dab284c51f1be560f47c416681df0e5e",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "1503-08001-p0001",
+    "span_text": "Notes on summation polynomials. In these short notes, we will show the following. Let F_q be a finite field and let E/\\F_q be an elliptic curve. Let S_r be the rth summation/Semaev polynomial for E. Under an assumption, we show that it is NP-complete to check if S_r evaluates to zero on some input. Unconditionally, we prove a similar result for summation polynomials over singular curves. This suggests limitations in the usage of summation polynomials in for example algorithms to solve the elliptic curve discrete logarithm problem. Assume that q is a power of 2. We show that the Weil descent to F_2 of S_3 for ordinary curves in general has first fall degree 2, which is much lower than expected. The reason is the existence of a group morphism to F_2 which gives a linear polynomial after Weil descent. We want to raise awareness of its existence and raise doubt on certain Groebner basis heuristics which claim that the first fall degree is close to the degree of regularity. Furthermore, this morphism can be used to speed up the relation generation to solve the elliptic curve discrete logarithm problem.",
+    "span_hash": "4f4217380b35dfe3ce7113d969a90775d6ffc79bb0f9e5edb79070f8440ab214",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "1504-01175-p0001",
+    "span_text": "New algorithm for the discrete logarithm problem on elliptic curves. A new algorithms for computing discrete logarithms on elliptic curves defined over finite fields is suggested. It is based on a new method to find zeroes of summation polynomials. In binary elliptic curves one is to solve a cubic system of Boolean equations. Under a first fall degree assumption the regularity degree of the system is at most $4$. Extensive experimental data which supports the assumption is provided. An heuristic analysis suggests a new asymptotical complexity bound $2^{c\\sqrt{n\\ln n}}, c\\approx 1.69$ for computing discrete logarithms on an elliptic curve over a field of size $2^n$. For several binary elliptic curves recommended by FIPS the new method performs better than Pollard's.",
+    "span_hash": "8c2e7f00d71331c28977726181add0ea1ebe5a59fb1ba524b2a6dee20615e578",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "measured",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": 4.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "1505-02532-p0001",
+    "span_text": "On the last fall degree of zero-dimensional Weil descent systems. In this article we will discuss a new, mostly theoretical, method for solving (zero-dimensional) polynomial systems, which lies in between Gr\u00f6bner basis computations and the heuristic first fall degree assumption and is not based on any heuristic. This method relies on the new concept of last fall degree. Let $k$ be a finite field of cardinality $q^n$ and let $k'$ be its subfield of cardinality $q$. Let $\\mathcal{F} \\subset k[X_0,\\ldots,X_{m-1}]$ be a finite subset generating a zero-dimensional ideal. We give an upper bound of the last fall degree of the Weil descent system of $\\mathcal{F}$, which depends on $q$, $m$, the last fall degree of $\\mathcal{F}$, the degree of $\\mathcal{F}$ and the number of solutions of $\\mathcal{F}$, but not on $n$. This shows that such Weil descent systems can be solved efficiently if $n$ grows. In particular, we apply these results for multi-HFE and essentially show that multi-HFE is insecure. Finally, we discuss that the degree of regularity (or last fall degree) of Weil descent systems coming from summation polynomials to solve the elliptic curve discrete logarithm problem might depend on $n$, since such systems without field equations are not zero-dimensional.",
+    "span_hash": "ca32e4a8f741b8a5621b7734079d2b1a06d7a3fc4b8672b810d39f8c206bfb8a",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "hypothesis",
+    "displacement_norm": 1.4142135381698608,
+    "volumetric_residual": 13.261900901794434,
+    "cycle_phase_ratio": 2.894404888153076,
+    "candidate_density": -1.0,
+    "is_polarity_bridge": false
+   },
+   {
+    "source_id": "1607-05901-p0001",
+    "span_text": "New Collisions to Improve Pollard's Rho Method of Solving the Discrete Logarithm Problem on Elliptic Curves. It is true that different approaches have been utilised to accelerate the computation of discrete logarithm problem on elliptic curves with Pollard's Rho method. However, trapping in cycles fruitless will be obtained by using the random walks with Pollard's Rho. An efficient alternative approach that is based on new collisions which are reliant on the values ai , bi to solve this problem is proposed. This may requires less iterations than Pollard's Rho original in reaching collision. Thus, the performance of Pollard's Rho method is more efficiently because the improved method not only reduces the number of mathematical operations but these collisions can also applied on previous improvements which reported in the literature.",
+    "span_hash": "1bf6d98bf2990ea4ee9c3c56f866d312463fbfc2777d88075da23d07beb00e0f",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "hypothesis",
+    "displacement_norm": 1.5,
+    "volumetric_residual": 15.637166976928711,
+    "cycle_phase_ratio": 3.0699801445007324,
+    "candidate_density": -1.0,
+    "is_polarity_bridge": false
+   },
+   {
+    "source_id": "1701-07172-p0001",
+    "span_text": "A Probabilistic Baby-Step Giant-Step Algorithm. In this paper, a new algorithm to solve the discrete logarithm problem is presented which is similar to the usual baby-step giant-step algorithm. Our algorithm exploits the order of the discrete logarithm in the multiplicative group of a finite field. Using randomization with parallelized collision search, our algorithm indicates some weakness in NIST curves over prime fields which are considered to be the most conservative and safest curves among all NIST curves.",
+    "span_hash": "f8cf7d1dbe402a62405f10eba98c30b4353dcdeb89dc8c9bdd0e285d7e8a3383",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 0.0,
+    "volumetric_residual": 0.0,
+    "cycle_phase_ratio": 0.0,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "1703-07544-p0001",
+    "span_text": "A Las Vegas algorithm to solve the elliptic curve discrete logarithm problem. In this paper, we describe a new Las Vegas algorithm to solve the elliptic curve discrete logarithm problem. The algorithm depends on a property of the group of rational points of an elliptic curve and is thus not a generic algorithm. The algorithm that we describe has some similarities with the most powerful index-calculus algorithm for the discrete logarithm problem over a finite field.",
+    "span_hash": "e7691f920ee981ef77cbc623ba6e62599841e71e40ade1a42d772723df9c2904",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 1.4142135381698608,
+    "volumetric_residual": 13.261900901794434,
+    "cycle_phase_ratio": 2.894404888153076,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "1902-02332-p0001",
+    "span_text": "Benchmarking the quantum cryptanalysis of symmetric, public-key and hash-based cryptographic schemes. Quantum algorithms can break factoring and discrete logarithm based cryptography and weaken symmetric cryptography and hash functions. In order to estimate the real-world impact of these attacks, apart from tracking the development of fault-tolerant quantum computers it is important to have an estimate of the resources needed to implement these quantum attacks. For attacking symmetric cryptography and hash functions, generic quantum attacks are substantially less powerful than they are for today's public-key cryptography. So security will degrade gradually as quantum computing resources increase. At present, there is a substantial resource overhead due to the cost of fault-tolerant quantum error correction. We provide estimates of this overhead using state-of-the-art methods in quantum fault-tolerance. We use state-of-the-art optimized circuits, though further improvements in their implementation would also reduce the resources needed to implement these attacks. To bound the potential impact of further circuit optimizations we provide cost estimates assuming trivial-cost implementations of these functions. These figures indicate the effective bit-strength of the various symmetric schemes and hash functions based on what we know today (and with various assumptions on the quantum hardware), and frame the various potential improvements that should continue to be tracked. As an example, we also look at the implications for Bitcoin's proof-of-work system. For many of the currently used asymmetric (public-key) cryptographic schemes based on RSA and elliptic curve discrete logarithms, we again provide cost estimates based on the latest advances in cryptanalysis, circuit compilation and quantum fault-tolerance theory. These allow, for example, a direct comparison of the quantum vulnerability of RSA and elliptic curve cryptography for a fixed classical bit strength.",
+    "span_hash": "53fe849d5be715b921a5346606078f7c0db05bd2d934be1bd13a074ca7757b17",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 1.1180340051651,
+    "volumetric_residual": 6.972046852111816,
+    "cycle_phase_ratio": 2.2882280349731445,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "1903-02142-p0001",
+    "span_text": "ARIS: Authentication for Real-Time IoT Systems. Efficient authentication is vital for IoT applications with stringent minimum-delay requirements (e.g., energy delivery systems). This requirement becomes even more crucial when the IoT devices are battery-powered, like small aerial drones, and the efficiency of authentication directly translates to more operation time. Although some fast authentication techniques have been proposed, some of them might not fully meet the needs of the emerging delay-aware IoT. In this paper, we propose a new signature scheme called ARIS that pushes the limits of the existing digital signatures, wherein commodity hardware can verify 83,333 signatures per second. ARIS also enables the fastest signature generation along with the lowest energy consumption and end-to-end delay among its counterparts. These significant computational advantages come with a larger storage requirement, which is a highly favorable trade-off for some critical delay-aware applications. These desirable features are achieved by harnessing message encoding with cover-free families and special elliptic curve based one-way function. We prove the security of ARIS under the hardness of the elliptic curve discrete logarithm problem in the random oracle model. We provide an open-sourced implementation of ARIS on commodity hardware and 8-bit AVR microcontroller for public testing and verification.",
+    "span_hash": "5924fc8523adc8bc37bed1e0eca1320e114db5cf697349d416859fb3644dd17e",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "hypothesis",
+    "displacement_norm": 1.4142135381698608,
+    "volumetric_residual": 13.261900901794434,
+    "cycle_phase_ratio": 2.894404888153076,
+    "candidate_density": -1.0,
+    "is_polarity_bridge": false
+   },
+   {
+    "source_id": "1906-05594-p0001",
+    "span_text": "On the first fall degree of summation polynomials. We improve on the first fall degree bound of polynomial systems that arise from a Weil descent along Semaev's summation polynomials relevant to the solution of the Elliptic Curve Discrete Logarithm Problem via Gr\u00f6bner basis algorithms.",
+    "span_hash": "9791a50f86a715e7ed3c526b7617f7a349a294929d7f12ad22fc854b633811a5",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "source statement",
+    "displacement_norm": 0.0,
+    "volumetric_residual": 0.0,
+    "cycle_phase_ratio": 0.0,
+    "candidate_density": 1.0,
+    "is_polarity_bridge": true
+   },
+   {
+    "source_id": "1907-02689-p0001",
+    "span_text": "Algorithmic aspects of elliptic bases in finite field discrete logarithm algorithms. Elliptic bases, introduced by Couveignes and Lercier in 2009, give an elegant way of representing finite field extensions. A natural question which seems to have been considered independently by several groups is to use this representation as a starting point for small characteristic finite field discrete logarithm algorithms. This idea has been recently proposed by two groups working on it, in order to achieve provable quasi-polynomial time for discrete logarithms in small characteristic finite fields. In this paper, we don't try to achieve a provable algorithm but, instead, investigate the practicality of heuristic algorithms based on elliptic bases. Our key idea, is to use a different model of the elliptic curve used for the elliptic basis that allows for a relatively simple adaptation of the techniques used with former Frobenius representation algorithms. We haven't performed any record computation with this new method but our experiments with the field F 3 1345 indicate that switching to elliptic representations might be possible with performances comparable to the current best practical methods.",
+    "span_hash": "d50d25d9827e783c70f707d2452012330b5f02fa8a90f0f17f021edddc202c0e",
+    "regime": "DYNAMIC_CYCLE",
+    "claim": "hypothesis",
+    "displacement_norm": 1.0,
+    "volumetric_residual": 5.188790321350098,
+    "cycle_phase_ratio": 2.0466532707214355,
+    "candidate_density": -1.0,
+    "is_polarity_bridge": false
+   }
+  ],
+  "has_static_equilibrium": false,
+  "polarity_bridges_found": 19,
+  "frontier_status": "RESOURCE_CAPPED",
+  "word_relations": [
+   {
+    "left": "algebraic",
+    "right": "curve",
+    "kind": "contradicts",
+    "a": 0.0,
+    "b": -1.0,
+    "c": 0.0,
+    "d": 1.0,
+    "document_id": "0907-4764-p0001",
+    "span_hash": "2b78d904866432ba6a659932a890fd9456e4db935320ca8e0fc0bc99daa52cba",
+    "polarity_bridge": true
+   },
+   {
+    "left": "algebraic",
+    "right": "discrete",
+    "kind": "contradicts",
+    "a": 0.0,
+    "b": -1.0,
+    "c": 0.0,
+    "d": 1.0,
+    "document_id": "0907-4764-p0001",
+    "span_hash": "2b78d904866432ba6a659932a890fd9456e4db935320ca8e0fc0bc99daa52cba",
+    "polarity_bridge": true
+   },
+   {
+    "left": "algebraic",
+    "right": "elliptic",
+    "kind": "contradicts",
+    "a": 0.0,
+    "b": -1.0,
+    "c": 0.0,
+    "d": 1.0,
+    "document_id": "0907-4764-p0001",
+    "span_hash": "2b78d904866432ba6a659932a890fd9456e4db935320ca8e0fc0bc99daa52cba",
+    "polarity_bridge": true
+   },
+   {
+    "left": "algebraic",
+    "right": "logarithm",
+    "kind": "contradicts",
+    "a": 0.0,
+    "b": -1.0,
+    "c": 0.0,
+    "d": 1.0,
+    "document_id": "0907-4764-p0001",
+    "span_hash": "2b78d904866432ba6a659932a890fd9456e4db935320ca8e0fc0bc99daa52cba",
+    "polarity_bridge": true
+   },
+   {
+    "left": "algorithm",
+    "right": "collision",
+    "kind": "contradicts",
+    "a": 0.0,
+    "b": -1.0,
+    "c": 1.0,
+    "d": 1.0,
+    "document_id": "0712-0220-p0001",
+    "span_hash": "e33a3284b3b78199af5d0673478841e8d1fff643a7990b31f6433cf8fafc6777",
+    "polarity_bridge": true
+   },
+   {
+    "left": "algorithm",
+    "right": "curve",
+    "kind": "contradicts",
+    "a": 0.0,
+    "b": -1.0,
+    "c": -1.0,
+    "d": 1.0,
+    "document_id": "1703-07544-p0001",
+    "span_hash": "e7691f920ee981ef77cbc623ba6e62599841e71e40ade1a42d772723df9c2904",
+    "polarity_bridge": true
+   },
+   {
+    "left": "algorithm",
+    "right": "discrete",
+    "kind": "contradicts",
+    "a": 0.0,
+    "b": -1.0,
+    "c": 1.0,
+    "d": 1.0,
+    "document_id": "0712-0220-p0001",
+    "span_hash": "e33a3284b3b78199af5d0673478841e8d1fff643a7990b31f6433cf8fafc6777",
+    "polarity_bridge": true
+   },
+   {
+    "left": "algorithm",
+    "right": "discrete",
+    "kind": "contradicts",
+    "a": 0.0,
+    "b": -1.0,
+    "c": -1.0,
+    "d": 1.0,
+    "document_id": "1703-07544-p0001",
+    "span_hash": "e7691f920ee981ef77cbc623ba6e62599841e71e40ade1a42d772723df9c2904",
+    "polarity_bridge": true
+   },
+   {
+    "left": "algorithm",
+    "right": "elliptic",
+    "kind": "contradicts",
+    "a": 0.0,
+    "b": -1.0,
+    "c": -1.0,
+    "d": 1.0,
+    "document_id": "1703-07544-p0001",
+    "span_hash": "e7691f920ee981ef77cbc623ba6e62599841e71e40ade1a42d772723df9c2904",
+    "polarity_bridge": true
+   },
+   {
+    "left": "algorithm",
+    "right": "logarithm",
+    "kind": "contradicts",
+    "a": 0.0,
+    "b": -1.0,
+    "c": 1.0,
+    "d": 1.0,
+    "document_id": "0712-0220-p0001",
+    "span_hash": "e33a3284b3b78199af5d0673478841e8d1fff643a7990b31f6433cf8fafc6777",
+    "polarity_bridge": true
+   },
+   {
+    "left": "algorithm",
+    "right": "logarithm",
+    "kind": "contradicts",
+    "a": 0.0,
+    "b": -1.0,
+    "c": -1.0,
+    "d": 1.0,
+    "document_id": "1703-07544-p0001",
+    "span_hash": "e7691f920ee981ef77cbc623ba6e62599841e71e40ade1a42d772723df9c2904",
+    "polarity_bridge": true
+   },
+   {
+    "left": "algorithm",
+    "right": "pollard",
+    "kind": "contradicts",
+    "a": 0.0,
+    "b": -1.0,
+    "c": 1.0,
+    "d": 1.0,
+    "document_id": "0712-0220-p0001",
+    "span_hash": "e33a3284b3b78199af5d0673478841e8d1fff643a7990b31f6433cf8fafc6777",
+    "polarity_bridge": true
+   }
+  ],
+  "relation_scope": "Lexical co-occurrence and span polarity only",
+  "diagnostics": "Nammade equilibrium scan. Channel labels compare the query with stored spans. They do not verify a physical law.\nQuery channel: a=0 b=0 c=0 d=-1 kappa=1\nFrontier status: RESOURCE_CAPPED\nStatic equilibrium: no\nPolarity bridges: 19\n[0808-0469-p0001] DYNAMIC_CYCLE claim=source statement residual=5.18879 distance=1 density=1 polarity bridge\n\u201cNon-degeneracy of Pollard Rho Collisions. The Pollard Rho algorithm is a widely used algorithm for solving discrete logarithms on general cyclic groups, including elliptic curves. Recently the first nontrivial runtime estimates were provided for it, culminating in a sharp O(sqrt(n)) bound for the collision time on a cyclic group of order n. In this paper we show that for n satisfying a mild arithmetic condition, the collisions guaranteed by these results are nondegenerate with high probability: that is, the Pollard Rho algorithm successfully finds the discrete logarithm.\u201d\n[2609-05625-p0001] DYNAMIC_CYCLE claim=hypothesis residual=0 distance=0 density=-1 no polarity bridge\n\u201cComputing 256-bit elliptic curve discrete logarithms in 26 days on a fault-tolerant trapped-ion quantum computer with 20,000 qubits. One of the strengths of our recently proposed Walking Cat Architecture for a trapped-ion quantum computer is that it is straightforward to extend and optimize for a specific application. As a proof-of-concept, here we present such optimizations for solving the $256$-bit elliptic curve discrete logarithm problem (ECDLP) on $\\mathtt{secp256k1}$, which is the elliptic curve used by blockchain technologies such as Bitcoin, using Shor's algorithm. We optimize the circuits from Schrottenloher's recent work and arrive at a logical quantum circuit for solving the ECDLP using about $1450$ qubits and $40\\cdot 10^6$ Toffoli gates, with a rigorous lower bound on the logical-level success probability that holds with confidence at least $1-2^{-128}$. Using our compilation toolchain with manual optimization of the logical layout and integrated routing, we produce estimates for the logical measurement depth and the required number of physical qubits by compiling all components to measurement schedules that obey the architectural constraints. A key ingredient is a fast CCZ magic-state factory and a depth-one CCZ state injection, reducing the execution time of CCZ gates by a factor of $31$. We increase the logical-measurement parallelism using non-overlapping cat-based measurements in parallel, and we leverage the recently proposed logical CliNR protocol to speed up Clifford operations. To reduce the qubit overhead, we introduce a more efficient loss correction protocol, design a layout that allows us to recycle the CliNR ancilla qubits, and provision reusable cat-state resources according to the circuit's peak measurement parallelism. All results and optimizations combined, we conclude that a trapped-ion quantum computer based on our architecture can solve the ECDLP on $\\mathtt{secp256k1}$ in approximately 25.7 days using 19,397 physical qubits with an estimated success probability of $63\\%$.\u201d\n[arxiv-https-arxiv-org-abs-cs-0602037-p0001] DYNAMIC_CYCLE claim=hypothesis residual=5.18879 distance=1 density=-1 no polarity bridge\n\u201cCryptanalysis of the CFVZ cryptosystem. The paper analyzes a new public key cryptosystem whose security is based on a matrix version of the discrete logarithm problem over an elliptic curve. It is shown that the complexity of solving the underlying problem for the proposed system is dominated by the complexity of solving a fixed number of discrete logarithm problems in the group of an elliptic curve. Using an adapted Pollard rho algorithm it is shown that this problem is essentially as hard as solving one discrete logarithm problem in the group of an elliptic curve.\u201d\n[wikipedia-discrete-logarithm-records-p0028] DYNAMIC_CYCLE claim=source statement residual=5.18879 distance=1 density=1 polarity bridge\n\u201cIn July 2009, Joppe W. Bos, Marcelo E. Kaihara, Thorsten Kleinjung, Arjen K. Lenstra and Peter L. Montgomery announced that they had carried out a discrete logarithm computation on an elliptic curve (known as secp112r1) modulo a 112-bit prime. The computation was done on a cluster of over 200 PlayStation 3 game consoles over about 6 months. They used the common parallelized version of Pollard rho method.\u201d\n[wikipedia-discrete-logarithm-records-p0030] DYNAMIC_CYCLE claim=source statement residual=5.18879 distance=1 density=1 polarity bridge\n\u201cOn 2 December 2016, Daniel J. Bernstein, Susanne Engels, Tanja Lange, Ruben Niederhagen, Christof Paar, Peter Schwabe, and Ralf Zimmermann announced the solution of a generic 117.35-bit elliptic curve discrete logarithm problem on a binary curve, using an optimized FPGA implementation of a parallel version of Pollard's rho method. The attack ran for about six months on 64 to 576 FPGAs in parallel.\u201d\n[wikipedia-discrete-logarithm-records-p0032] DYNAMIC_CYCLE claim=source statement residual=5.18879 distance=1 density=1 polarity bridge\n\u201cOn 16 June 2020, Aleksander Zieniewicz (zielar) and Jean Luc Pons (JeanLucPons) announced the solution of a 114-bit interval elliptic curve discrete logarithm problem on the secp256k1 curve by solving a 114-bit private key in Bitcoin Puzzle Transactions Challenge. To set a new record, they used their own software based on the Pollard Kangaroo on 256x NVIDIA Tesla V100 GPU processor and it took them 13 days. Two weeks earlier - They used the same number of graphics cards to solve a 109-bit interval ECDLP in just 3 days.\u201d\n[0710-1093-p0001] DYNAMIC_CYCLE claim=hypothesis residual=5.18879 distance=1 density=-1 no polarity bridge\n\u201cOn the Design and Optimization of a Quantum Polynomial-Time Attack on Elliptic Curve Cryptography. We consider a quantum polynomial-time algorithm which solves the discrete logarithm problem for points on elliptic curves over $GF(2^m)$. We improve over earlier algorithms by constructing an efficient circuit for multiplying elements of binary finite fields and by representing elliptic curve points using a technique based on projective coordinates. The depth of our proposed implementation, executable in the Linear Nearest Neighbor (LNN) architecture, is $O(m^2)$, which is an improvement over the previous bound of $O(m^3)$ derived assuming no architectural restrictions.\u201d\n[0710-2363-p0001] DYNAMIC_CYCLE claim=source statement residual=0 distance=0 density=1 polarity bridge\n\u201cGlobal duality, signature calculus and the discrete logarithm problem. We study the discrete logarithm problem for the multiplicative group and for elliptic curves over a finite field by using a lifting of the corresponding object to an algebraic number field and global duality. We introduce the \\textit{signature} of a Dirichlet character (in the multiplicative group case) or principal homogeneous space (in the elliptic curve case), which is a measure of the ramification at certain places. We then develop \\textit{signature calculus}, which generalizes and refines the index calculus method. Finally, we show the random polynomial time equivalence for these two cases between the problem of computing signatures and the discrete logarithm problem.\u201d\n[0712-0220-p0001] DYNAMIC_CYCLE claim=source statement residual=13.2619 distance=1.41421 density=1 polarity bridge\n\u201cA Birthday Paradox for Markov chains with an optimal bound for collision in the Pollard Rho algorithm for discrete logarithm. We show a Birthday Paradox for self-intersections of Markov chains with uniform stationary distribution. As an application, we analyze Pollard's Rho algorithm for finding the discrete logarithm in a cyclic group $G$ and find that if the partition in the algorithm is given by a random oracle, then with high probability a collision occurs in $\u0398(\\sqrt{|G|})$ steps. Moreover, for the parallelized distinguished points algorithm on $J$ processors we find that $\u0398(\\sqrt{|G|}/J)$ steps suffices. These are the first proofs of the correct order bounds which do not assume that every step of the algorithm produces an i.i.d. sample from $G$.\u201d\n[0803-0728-p0001] DYNAMIC_CYCLE claim=source statement residual=0 distance=0 density=1 polarity bridge\n\u201cThe elliptic curve discrete logarithm problem and equivalent hard problems for elliptic divisibility sequences. We define three hard problems in the theory of elliptic divisibility sequences (EDS Association, EDS Residue and EDS Discrete Log), each of which is solvable in sub-exponential time if and only if the elliptic curve discrete logarithm problem is solvable in sub-exponential time. We also relate the problem of EDS Association to the Tate pairing and the MOV, Frey-R\u00fcck and Shipsey EDS attacks on the elliptic curve discrete logarithm problem in the cases where these apply.\u201d\n[0811-0647-p0001] DYNAMIC_CYCLE claim=hypothesis residual=5.18879 distance=1 density=-1 no polarity bridge\n\u201cExpander graphs based on GRH with an application to elliptic curve cryptography. We present a construction of expander graphs obtained from Cayley graphs of narrow ray class groups, whose eigenvalue bounds follow from the Generalized Riemann Hypothesis. Our result implies that the Cayley graph of (Z/qZ)* with respect to small prime generators is an expander. As another application, we show that the graph of small prime degree isogenies between ordinary elliptic curves achieves non-negligible eigenvalue separation, and explain the relationship between the expansion properties of these graphs and the security of the elliptic curve discrete logarithm problem.\u201d\n[0907-1755-p0001] DYNAMIC_CYCLE claim=source statement residual=6.97205 distance=1.11803 density=1 polarity bridge\n\u201cThe SAT solving method as applied to cryptographic analysis of asymmetric ciphers. The one of the most interesting problem of discrete mathematics is the SAT (satisfiability) problem. Good way in SAT solver developing is to transform the SAT problem to the problem of continuous search of global minimums of the functional associated with the CNF. This article proves the special construction of the functional and offers to solve the system of non-linear algebraic equation that determines functional stationary points via modified method of consecutive approximation. The article describes parallel versions of the method. Also gives the schema of using the method to important problems of cryptographic analysis of asymmetric ciphers, including determining concrete bits of multipliers (in binary form) in large factorization problems and concrete bits of exponent of discrete logarithm problem.\u201d\n[0907-4764-p0001] DYNAMIC_CYCLE claim=source statement residual=5.18879 distance=1 density=1 polarity bridge\n\u201cThe monodromy pairing and discrete logarithm on the Jacobian of finite graphs. Every graph has a canonical finite abelian group attached to it. This group has appeared in the literature under a variety of names including the sandpile group, critical group, Jacobian group, and Picard group. The construction of this group closely mirrors the construction of the Jacobian variety of an algebraic curve. Motivated by this analogy, it was recently suggested by Norman Biggs that the critical group of a finite graph is a good candidate for doing discrete logarithm based cryptography. In this paper, we study a bilinear pairing on this group and show how to compute it. Then we use this pairing to find the discrete logarithm efficiently, thus showing that the associated cryptographic schemes are not secure. Our approach resembles the MOV attack on elliptic curves.\u201d\n[0910-5370-p0001] DYNAMIC_CYCLE claim=hypothesis residual=5.18879 distance=1 density=-1 no polarity bridge\n\u201cIsogenies of Elliptic Curves: A Computational Approach. Isogenies, the mappings of elliptic curves, have become a useful tool in cryptology. These mathematical objects have been proposed for use in computing pairings, constructing hash functions and random number generators, and analyzing the reducibility of the elliptic curve discrete logarithm problem. With such diverse uses, understanding these objects is important for anyone interested in the field of elliptic curve cryptography. This paper, targeted at an audience with a knowledge of the basic theory of elliptic curves, provides an introduction to the necessary theoretical background for understanding what isogenies are and their basic properties. This theoretical background is used to explain some of the basic computational tasks associated with isogenies. Herein, algorithms for computing isogenies are collected and presented with proofs of correctness and complexity analyses. As opposed to the complex analytic approach provided in most texts on the subject, the proofs in this paper are primarily algebraic in nature. This provides alternate explanations that some with a more concrete or computational bias may find more clear.\u201d\n[1105-6331-p0001] DYNAMIC_CYCLE claim=hypothesis residual=5.18879 distance=1 density=-1 no polarity bridge\n\u201cImproved Algorithm for the Isogeny Problem for Ordinary Elliptic Curves. A low storage algorithm for constructing isogenies between ordinary elliptic curves was proposed by Galbraith, Hess and Smart (GHS). We give an improvement of this algorithm by modifying the pseudorandom walk so that lower-degree isogenies are used more frequently. This is motivated by the fact that high degree isogenies are slower to compute than low degree ones. We analyse the running time of the parallel collision search algorithm when the partitioning is uneven. We also give experimental results. We conclude that our algorithm is around 14 times faster than the GHS algorithm when constructing horizontal isogenies between random isogenous elliptic curves over a 160-bit prime field. The results apply to generic adding walks and the more general group action inverse problem; a speed-up is obtained whenever the cost of computing edges in the graph varies significantly.\u201d\n[1107-3631-p0001] DYNAMIC_CYCLE claim=hypothesis residual=5.18879 distance=1 density=-1 no polarity bridge\n\u201cA Review on Elliptic Curve Cryptography for Embedded Systems. Importance of Elliptic Curves in Cryptography was independently proposed by Neal Koblitz and Victor Miller in 1985.Since then, Elliptic curve cryptography or ECC has evolved as a vast field for public key cryptography (PKC) systems. In PKC system, we use separate keys to encode and decode the data. Since one of the keys is distributed publicly in PKC systems, the strength of security depends on large key size. The mathematical problems of prime factorization and discrete logarithm are previously used in PKC systems. ECC has proved to provide same level of security with relatively small key sizes. The research in the field of ECC is mostly focused on its implementation on application specific systems. Such systems have restricted resources like storage, processing speed and domain specific CPU architecture.\u201d\n[1108-4076-p0001] DYNAMIC_CYCLE claim=hypothesis residual=13.2619 distance=1.41421 density=-1 no polarity bridge\n\u201cWeakness in a Mutual Authentication Scheme for Session Initiation Protocol using Elliptic Curve Cryptography. The session initiation protocol (SIP) is a powerful signaling protocol that controls communication on the Internet, establishing, maintaining, and terminating the sessions. The services that are enabled by SIP are equally applicable in the world of mobile and ubiquitous computing. In 2009, Tsai proposed an authenticated key agreement scheme as an enhancement to SIP. Very recently, Arshad et al. demonstrated that Tsai's scheme was vulnerable to offline password guessing attack and stolen-verifier attack. They also pointed that Tsai's scheme did not provide known-key secrecy and perfect forward secrecy. In order to overcome the weaknesses, Arshad et al. also proposed an improved mutual authentication scheme based on elliptic curve discrete logarithm problem for SIP and claimed that their scheme can withstand various attacks. In this paper, we do a cryptanalysis of Arshad et al.'s scheme and show that Arshad et al.'s scheme is vulnerable to the password guessing attack.\u201d\n[1109-6416-p0001] DYNAMIC_CYCLE claim=source statement residual=5.18879 distance=1 density=1 polarity bridge\n\u201cThe ElGamal cryptosystem over circulant matrices. In this paper we study extensively the discrete logarithm problem in the group of non-singular circulant matrices. The emphasis of this study was to find the exact parameters for the group of circulant matrices for a secure implementation. We tabulate these parameters. We also compare the discrete logarithm problem in the group of circulant matrices with the discrete logarithm problem in finite fields and with the discrete logarithm problem in the group of rational points of an elliptic curve.\u201d\n[1212-5086-p0001] DYNAMIC_CYCLE claim=source statement residual=0 distance=0 density=1 polarity bridge\n\u201cPractical, scalable alternative session encryption using one-time pads. When I was smaller, a five megabyte fixed disk cost $5,000, a 300 bps modem cost hundreds of dollars, and communication links were intercepted by attaching devices to the target subscriber's local loop. From then to now there have been three great implosions: the cost of storage, the cost of bandwidth, and the cost of surveillance. The wake of the first two implosions sheared away most obstacles to using one-time pads to encrypt data in flight, and the final imposition -- I mean implosion -- now makes consideration of one-time pads a practical necessity. So far as assurance of confidentiality is concerned, today's block ciphers and public key cryptosystems flunk the exam. I don't know how to recover an AES key or compute the discrete logarithm of an elliptic curve element, but there exists no proof that another cannot. Moreover, encrypted communications can be recorded and stored for later attack by algorithms and devices yet to be discovered. Equally concerning is that when a significant \"break\" is discovered for solving either puzzle, the safety of an entire planet's communication and data dissolves like instant pudding. The world is unready to ingest so much pudding. We need balance in our cryptographic diet, and we need that balance now. In this paper, I discredit many myths concerning one-time pads, discuss practical steps to address perceived shortcomings, and shatter the notion that secure generation, distribution, and use of mammoth cryptographic keys cannot be practiced in every home, church, school, and business. I also discuss my own implementations, their capabilities and track record, and where they should lead.\u201d\n[1304-2094-p0001] DYNAMIC_CYCLE claim=hypothesis residual=5.18879 distance=1 density=-1 no polarity bridge\n\u201cA GOST-like Blind Signature Scheme Based on Elliptic Curve Discrete Logarithm Problem. In this paper, we propose a blind signature scheme and three practical educed schemes based on elliptic curve discrete logarithm problem. The proposed schemes impart the GOST signature structure and utilize the inherent advantage of elliptic curve cryptosystems in terms of smaller key size and lower computational overhead to its counterpart public key cryptosystems such as RSA and ElGamal. The proposed schemes are proved to be secure and have less time complexity in comparison with the existing schemes.\u201d\n[1401-6988-p0001] DYNAMIC_CYCLE claim=source statement residual=5.18879 distance=1 density=1 polarity bridge\n\u201cCriptografia com Curvas El\u00edpticas. This paper presents an overview of the use of elliptic curves in cryptography. The security of this cryptosystem is based on the discrete logarithm problem, which appears to be much harder compared to the discrete logarithm problem in other cryptosystems. An overview of common cryptosystems is given, such as Diffie-Hellman and RSA, and an elliptic curve cryptography scheme is discussed. -------- Este trabalho apresenta o uso das curvas el\u00edpticas em criptografia. Sua seguran\u00e7a est\u00e1 baseada no problema do logaritmo discreto. Este problema aparentemente \u00e9 significativamente mais dif\u00edcil de resolver, comparado com o problema do logaritmo discreto usado por outros sistemas de criptografia. \u00c9 dada uma vis\u00e3o geral de sistemas de criptografia comuns, como Diffie-Hellman e RSA, e discute-se um esquema de criptografia usando curvas el\u00edpticas.\u201d\n[1405-1059-p0001] DYNAMIC_CYCLE claim=source statement residual=5.18879 distance=1 density=1 polarity bridge\n\u201cIndex Calculus in the Trace Zero Variety. We discuss how to apply Gaudry's index calculus algorithm for abelian varieties to solve the discrete logarithm problem in the trace zero variety of an elliptic curve. We treat in particular the practically relevant cases of field extensions of degree 3 or 5. Our theoretical analysis is compared to other algorithms present in the literature, and is complemented by results from a prototype implementation.\u201d\n[1503-08001-p0001] DYNAMIC_CYCLE claim=source statement residual=5.18879 distance=1 density=1 polarity bridge\n\u201cNotes on summation polynomials. In these short notes, we will show the following. Let F_q be a finite field and let E/\\F_q be an elliptic curve. Let S_r be the rth summation/Semaev polynomial for E. Under an assumption, we show that it is NP-complete to check if S_r evaluates to zero on some input. Unconditionally, we prove a similar result for summation polynomials over singular curves. This suggests limitations in the usage of summation polynomials in for example algorithms to solve the elliptic curve discrete logarithm problem. Assume that q is a power of 2. We show that the Weil descent to F_2 of S_3 for ordinary curves in general has first fall degree 2, which is much lower than expected. The reason is the existence of a group morphism to F_2 which gives a linear polynomial after Weil descent. We want to raise awareness of its existence and raise doubt on certain Groebner basis heuristics which claim that the first fall degree is close to the degree of regularity. Furthermore, this morphism can be used to speed up the relation generation to solve the elliptic curve discrete logarithm problem.\u201d\n[1504-01175-p0001] DYNAMIC_CYCLE claim=measured residual=5.18879 distance=1 density=4 polarity bridge\n\u201cNew algorithm for the discrete logarithm problem on elliptic curves. A new algorithms for computing discrete logarithms on elliptic curves defined over finite fields is suggested. It is based on a new method to find zeroes of summation polynomials. In binary elliptic curves one is to solve a cubic system of Boolean equations. Under a first fall degree assumption the regularity degree of the system is at most $4$. Extensive experimental data which supports the assumption is provided. An heuristic analysis suggests a new asymptotical complexity bound $2^{c\\sqrt{n\\ln n}}, c\\approx 1.69$ for computing discrete logarithms on an elliptic curve over a field of size $2^n$. For several binary elliptic curves recommended by FIPS the new method performs better than Pollard's.\u201d\n[1505-02532-p0001] DYNAMIC_CYCLE claim=hypothesis residual=13.2619 distance=1.41421 density=-1 no polarity bridge\n\u201cOn the last fall degree of zero-dimensional Weil descent systems. In this article we will discuss a new, mostly theoretical, method for solving (zero-dimensional) polynomial systems, which lies in between Gr\u00f6bner basis computations and the heuristic first fall degree assumption and is not based on any heuristic. This method relies on the new concept of last fall degree. Let $k$ be a finite field of cardinality $q^n$ and let $k'$ be its subfield of cardinality $q$. Let $\\mathcal{F} \\subset k[X_0,\\ldots,X_{m-1}]$ be a finite subset generating a zero-dimensional ideal. We give an upper bound of the last fall degree of the Weil descent system of $\\mathcal{F}$, which depends on $q$, $m$, the last fall degree of $\\mathcal{F}$, the degree of $\\mathcal{F}$ and the number of solutions of $\\mathcal{F}$, but not on $n$. This shows that such Weil descent systems can be solved efficiently if $n$ grows. In particular, we apply these results for multi-HFE and essentially show that multi-HFE is insecure. Finally, we discuss that the degree of regularity (or last fall degree) of Weil descent systems coming from summation polynomials to solve the elliptic curve discrete logarithm problem might depend on $n$, since such systems without field equations are not zero-dimensional.\u201d\n[1607-05901-p0001] DYNAMIC_CYCLE claim=hypothesis residual=15.6372 distance=1.5 density=-1 no polarity bridge\n\u201cNew Collisions to Improve Pollard's Rho Method of Solving the Discrete Logarithm Problem on Elliptic Curves. It is true that different approaches have been utilised to accelerate the computation of discrete logarithm problem on elliptic curves with Pollard's Rho method. However, trapping in cycles fruitless will be obtained by using the random walks with Pollard's Rho. An efficient alternative approach that is based on new collisions which are reliant on the values ai , bi to solve this problem is proposed. This may requires less iterations than Pollard's Rho original in reaching collision. Thus, the performance of Pollard's Rho method is more efficiently because the improved method not only reduces the number of mathematical operations but these collisions can also applied on previous improvements which reported in the literature.\u201d\n[1701-07172-p0001] DYNAMIC_CYCLE claim=source statement residual=0 distance=0 density=1 polarity bridge\n\u201cA Probabilistic Baby-Step Giant-Step Algorithm. In this paper, a new algorithm to solve the discrete logarithm problem is presented which is similar to the usual baby-step giant-step algorithm. Our algorithm exploits the order of the discrete logarithm in the multiplicative group of a finite field. Using randomization with parallelized collision search, our algorithm indicates some weakness in NIST curves over prime fields which are considered to be the most conservative and safest curves among all NIST curves.\u201d\n[1703-07544-p0001] DYNAMIC_CYCLE claim=source statement residual=13.2619 distance=1.41421 density=1 polarity bridge\n\u201cA Las Vegas algorithm to solve the elliptic curve discrete logarithm problem. In this paper, we describe a new Las Vegas algorithm to solve the elliptic curve discrete logarithm problem. The algorithm depends on a property of the group of rational points of an elliptic curve and is thus not a generic algorithm. The algorithm that we describe has some similarities with the most powerful index-calculus algorithm for the discrete logarithm problem over a finite field.\u201d\n[1902-02332-p0001] DYNAMIC_CYCLE claim=source statement residual=6.97205 distance=1.11803 density=1 polarity bridge\n\u201cBenchmarking the quantum cryptanalysis of symmetric, public-key and hash-based cryptographic schemes. Quantum algorithms can break factoring and discrete logarithm based cryptography and weaken symmetric cryptography and hash functions. In order to estimate the real-world impact of these attacks, apart from tracking the development of fault-tolerant quantum computers it is important to have an estimate of the resources needed to implement these quantum attacks. For attacking symmetric cryptography and hash functions, generic quantum attacks are substantially less powerful than they are for today's public-key cryptography. So security will degrade gradually as quantum computing resources increase. At present, there is a substantial resource overhead due to the cost of fault-tolerant quantum error correction. We provide estimates of this overhead using state-of-the-art methods in quantum fault-tolerance. We use state-of-the-art optimized circuits, though further improvements in their implementation would also reduce the resources needed to implement these attacks. To bound the potential impact of further circuit optimizations we provide cost estimates assuming trivial-cost implementations of these functions. These figures indicate the effective bit-strength of the various symmetric schemes and hash functions based on what we know today (and with various assumptions on the quantum hardware), and frame the various potential improvements that should continue to be tracked. As an example, we also look at the implications for Bitcoin's proof-of-work system. For many of the currently used asymmetric (public-key) cryptographic schemes based on RSA and elliptic curve discrete logarithms, we again provide cost estimates based on the latest advances in cryptanalysis, circuit compilation and quantum fault-tolerance theory. These allow, for example, a direct comparison of the quantum vulnerability of RSA and elliptic curve cryptography for a fixed classical bit strength.\u201d\n[1903-02142-p0001] DYNAMIC_CYCLE claim=hypothesis residual=13.2619 distance=1.41421 density=-1 no polarity bridge\n\u201cARIS: Authentication for Real-Time IoT Systems. Efficient authentication is vital for IoT applications with stringent minimum-delay requirements (e.g., energy delivery systems). This requirement becomes even more crucial when the IoT devices are battery-powered, like small aerial drones, and the efficiency of authentication directly translates to more operation time. Although some fast authentication techniques have been proposed, some of them might not fully meet the needs of the emerging delay-aware IoT. In this paper, we propose a new signature scheme called ARIS that pushes the limits of the existing digital signatures, wherein commodity hardware can verify 83,333 signatures per second. ARIS also enables the fastest signature generation along with the lowest energy consumption and end-to-end delay among its counterparts. These significant computational advantages come with a larger storage requirement, which is a highly favorable trade-off for some critical delay-aware applications. These desirable features are achieved by harnessing message encoding with cover-free families and special elliptic curve based one-way function. We prove the security of ARIS under the hardness of the elliptic curve discrete logarithm problem in the random oracle model. We provide an open-sourced implementation of ARIS on commodity hardware and 8-bit AVR microcontroller for public testing and verification.\u201d\n[1906-05594-p0001] DYNAMIC_CYCLE claim=source statement residual=0 distance=0 density=1 polarity bridge\n\u201cOn the first fall degree of summation polynomials. We improve on the first fall degree bound of polynomial systems that arise from a Weil descent along Semaev's summation polynomials relevant to the solution of the Elliptic Curve Discrete Logarithm Problem via Gr\u00f6bner basis algorithms.\u201d\n[1907-02689-p0001] DYNAMIC_CYCLE claim=hypothesis residual=5.18879 distance=1 density=-1 no polarity bridge\n\u201cAlgorithmic aspects of elliptic bases in finite field discrete logarithm algorithms. Elliptic bases, introduced by Couveignes and Lercier in 2009, give an elegant way of representing finite field extensions. A natural question which seems to have been considered independently by several groups is to use this representation as a starting point for small characteristic finite field discrete logarithm algorithms. This idea has been recently proposed by two groups working on it, in order to achieve provable quasi-polynomial time for discrete logarithms in small characteristic finite fields. In this paper, we don't try to achieve a provable algorithm but, instead, investigate the practicality of heuristic algorithms based on elliptic bases. Our key idea, is to use a different model of the elliptic curve used for the elliptic basis that allows for a relatively simple adaptation of the techniques used with former Frobenius representation algorithms. We haven't performed any record computation with this new method but our experiments with the field F 3 1345 indicate that switching to elliptic representations might be possible with performances comparable to the current best practical methods.\u201d\nWord relations from the Nammade channel:\nalgebraic contradicts curve a=0 b=-1 c=0 d=1 polarity bridge\nalgebraic contradicts discrete a=0 b=-1 c=0 d=1 polarity bridge\nalgebraic contradicts elliptic a=0 b=-1 c=0 d=1 polarity bridge\nalgebraic contradicts logarithm a=0 b=-1 c=0 d=1 polarity bridge\nalgorithm contradicts collision a=0 b=-1 c=1 d=1 polarity bridge\nalgorithm contradicts curve a=0 b=-1 c=-1 d=1 polarity bridge\nalgorithm contradicts discrete a=0 b=-1 c=1 d=1 polarity bridge\nalgorithm contradicts discrete a=0 b=-1 c=-1 d=1 polarity bridge\nalgorithm contradicts elliptic a=0 b=-1 c=-1 d=1 polarity bridge\nalgorithm contradicts logarithm a=0 b=-1 c=1 d=1 polarity bridge\nalgorithm contradicts logarithm a=0 b=-1 c=-1 d=1 polarity bridge\nalgorithm contradicts pollard a=0 b=-1 c=1 d=1 polarity bridge",
+  "skipped_spans": 0,
+  "stored": false,
+  "as_of": 1796366336,
+  "mode": "research_diagnostics",
+  "outcome": "nammade"
+ },
+ "research_inference": {
+  "triggered": true,
+  "mode": "deductive",
+  "receipts": [],
+  "complete": true,
+  "outcome": "no_applicable_rule",
+  "hypothesis_promotion": false
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Research Pollard rho and parallel collision search for the elliptic curve discrete logarithm",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ }
+}

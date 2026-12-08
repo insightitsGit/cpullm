@@ -153,9 +153,38 @@ def test_a_symbolic_product_is_not_called_too_long_to_unfold(kb, rules):
 
 
 def test_an_exponential_is_not_proved_by_residues(kb, rules):
-    receipt = derive('Show 7**n - 1 is divisible by 6', kb=kb, rules=rules)
+    receipt = derive('Show 7**n - 1 is divisible by 6', kb=kb, rules=rules, reframe={'residues'})
     assert receipt['status'] == 'incomplete'
     assert receipt['steps'] == []
+
+
+def test_a_difference_of_powers_is_proved_by_the_curated_factoring_rule(kb, rules):
+    for problem, modulus in (('Show 7**n - 1 is divisible by 6', 6), ('Show 4**k - 1 is divisible by 3', 3),
+                             ('Show 5**n - 2**n is divisible by 3', 3)):
+        receipt = derive(problem, kb=kb, rules=rules)
+        assert receipt['status'] == 'derived', receipt
+        assert receipt['representation'] == 'factoring'
+        assert receipt['steps'][0]['rule_id'] == 'curated-difference-of-powers'
+        assert receipt['steps'][0]['source']['origin'] == 'curated'
+        assert receipt['reframing']['origin'] == 'curated'
+        assert any('>= 1' in a for a in receipt['assumptions'])
+    # A wrong modulus is refuted at a small exponent, not "derived".
+    assert derive('Show 4**k - 1 is divisible by 5', kb=kb, rules=rules)['status'] == 'refuted'
+
+
+def test_parity_with_two_variables_and_larger_moduli(kb, rules):
+    both_odd = derive('Show (2*a + 1) + (2*b + 1) is even', kb=kb, rules=rules)
+    assert both_odd['status'] == 'derived'
+    assert both_odd['representation'] == 'direct'
+    assert both_odd['steps'][0]['rule_id'] == 'curated-even-integer'
+    square = derive('Show (6*k + 5)**2 - 1 is divisible by 24', kb=kb, rules=rules)
+    assert square['status'] == 'derived', square
+    assert len(square['steps']) == 25
+    product = derive('Show a*b*(a + b) is even', kb=kb, rules=rules)
+    assert product['status'] == 'derived'
+    assert product['representation'] == 'residues' and len(product['steps']) == 5
+    assert derive('Show a + b is even', kb=kb, rules=rules)['status'] == 'refuted'
+    assert derive('Show a*b*c*d is divisible by 3', kb=kb, rules=rules)['status'] in ('refuted', 'incomplete')
 
 
 def test_a_reframe_set_keeps_only_the_named_families(kb, rules):

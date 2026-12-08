@@ -31,9 +31,11 @@ MAX_STATES = 3000
 MAX_DEPTH = 10
 DEFAULT_SECONDS = 15.0
 MAX_UNFOLD = 12          # copies in an explanation; a longer product is never expanded into a sum
-MAX_MODULUS = 12         # residues checked in one divisibility argument
+MAX_MODULUS = 30         # residues checked in one divisibility argument
+MAX_CASES = 64           # residue combinations checked across all variables of one claim
 REFRAME_FAMILIES = frozenset({
     'exponential', 'residues', 'pairing', 'telescoping', 'geometric', 'repeated_addition', 'distributivity',
+    'factoring',
 })
 _FUNCTIONS = ('sin', 'cos', 'tan', 'cot', 'sec', 'csc')
 _CONCEPT_OF = {'sin': 'sine function', 'cos': 'cosine function', 'tan': 'quotient identities',
@@ -115,6 +117,8 @@ def load_rules(kb=None):
     kb = kb or load_kb()
     rules, seen = [], set()
     for entry in kb['entries']:
+        if entry.get('conditions') or entry.get('duplicate_of'):
+            continue                        # holds only under conditions Derive's symbols do not carry
         if entry['kind'] == 'identity':
             role = 'identity'
         elif entry['kind'] == 'definition_formula' and entry.get('symbols'):
@@ -247,8 +251,11 @@ def check_equal(a, b):
     rng = random.Random(11)
     free = sorted((a - b).free_symbols, key=lambda s: s.name)
     try:
-        for _ in range(6):
-            point = {s: sp.Rational(rng.randint(3, 14), 10) for s in free}
+        # Both signs and values above 1: sampling only (0.3, 1.4) passed sqrt(a**2) = a. Complex values are
+        # compared as complex numbers (principal branch), so a branch mismatch is a difference.
+        for index in range(8):
+            sign = (-1, 1)[index % 2] if len(free) == 1 else rng.choice((-1, 1))
+            point = {s: sp.Rational(sign * rng.randint(3, 29), 10) for s in free}
             va, vb = sp.N(a.subs(point), 30), sp.N(b.subs(point), 30)
             if not (va.is_finite and vb.is_finite) or abs(va - vb) > 1e-25 * max(1, abs(va)):
                 return None
@@ -261,8 +268,8 @@ def counterexample(a, b):
     import sympy as sp
     rng = random.Random(5)
     free = sorted((a - b).free_symbols, key=lambda s: s.name)
-    for _ in range(12):
-        point = {s: sp.Rational(rng.randint(1, 30), 10) for s in free}
+    for _ in range(24):
+        point = {s: sp.Rational(rng.choice((-1, 1)) * rng.randint(1, 30), 10) for s in free}
         try:
             va, vb = sp.N(a.subs(point), 20), sp.N(b.subs(point), 20)
         except Exception:
@@ -336,9 +343,13 @@ _DIVISIBLE = re.compile(r'^\s*(?:please\s+)?(?:show|prove|verify)(?:\s+that)?\s+
 _SUM = re.compile(r'^\s*(?:please\s+)?(?:show|prove|verify|simplify|reduce)(?:\s+that)?\s+(?:the\s+)?sum(?:\s+of)?\s+'
                   r'(?P<body>.+?)\s+for\s+(?P<var>[A-Za-z])\s+from\s+(?P<lower>.+?)\s+to\s+(?P<upper>.+?)'
                   r'(?:\s*=\s*(?P<rhs>.+?))?\s*[.!?]*\s*$', re.I)
+_RESIDUE = re.compile(r'^\s*(?:please\s+)?(?:show|prove|verify)(?:\s+that)?\s+(?P<r>-?\d+)\s+is\s+(?P<neg>not\s+)?'
+                      r'a\s+quadratic\s+(?P<kind>residue|non-?residue)\s+(?:mod|modulo)\s+(?P<m>\d+)\s*[.!?]*\s*$', re.I)
+MAX_RESIDUE_MODULUS = 100_000
 _EXPLAIN = re.compile(r'^\s*(?:please\s+)?explain(?:\s+why)?\s+(?P<body>.+?)(?:\s*=\s*(?P<rhs>.+?))?\s*[.!?]*\s*$', re.I)
 _CLARIFY = ('Write "Simplify <expression>", "Show <A> = <B>", "Show <E> is divisible by <m>", '
-            '"Show sum of <E> for <k> from <a> to <b> = <R>", or "Explain <E>".')
+            '"Show sum of <E> for <k> from <a> to <b> = <R>", "Show <r> is a quadratic residue mod <m>", '
+            'or "Explain <E>".')
 
 
 def concepts_for(expr, kb):
@@ -401,6 +412,14 @@ def _parse_problem(problem):
     import sympy as sp
     from cpu_llm.math_node import MathInputError, parse
     text = problem.strip()
+    residue = _RESIDUE.match(text)
+    if residue:
+        modulus = int(residue['m'])
+        if not 2 <= modulus <= MAX_RESIDUE_MODULUS:
+            return dict(error=f'The modulus must be from 2 to {MAX_RESIDUE_MODULUS}.')
+        wanted = (residue['kind'].lower() == 'residue') != bool(residue['neg'])
+        return dict(kind='quadratic_residue', start=None, value=int(residue['r']), modulus=modulus, residue=wanted,
+                    goal=dict(kind='quadratic_residue', value=int(residue['r']), modulus=modulus, residue=wanted))
     try:
         divisible, summation, explain = _DIVISIBLE.match(text), _SUM.match(text), _EXPLAIN.match(text)
         if divisible:
@@ -466,8 +485,11 @@ def _candidates(parsed):
         if expr.has(sp.sin) or expr.has(sp.cos):
             return [dict(name='exponential', origin='curated',
                          detail='sine and cosine written as exp(I*x)')]
+    elif kind == 'quadratic_residue':
+        return [dict(name='residues', origin='curated', detail='squares modulo m')]
     elif kind == 'divisible':
-        return [dict(name='residues', origin='curated', detail='case split over residues')]
+        return [dict(name='residues', origin='curated', detail='case split over residues'),
+                dict(name='factoring', origin='curated', detail='a**n - b**n has the factor a - b')]
     elif kind == 'sum':
         return [dict(name='series', origin='openstax',
                      detail='pairing, a geometric formula, or telescoping by partial fractions')]
@@ -594,7 +616,7 @@ def _fresh_symbol(preferred, used):
     return sp.Symbol('k_case', integer=True)
 
 
-def _integer_quotient(expr, modulus, symbol):
+def _integer_quotient(expr, modulus, symbols):
     """The quotient of an exact division, when it is a polynomial with integer coefficients.
 
     An exponential such as ``7**(6*k)`` is not a polynomial in the case variable. That is incomplete,
@@ -602,54 +624,169 @@ def _integer_quotient(expr, modulus, symbol):
     """
     import sympy as sp
     from sympy.polys.polyerrors import PolynomialError
+    symbols = [symbols] if isinstance(symbols, sp.Symbol) else list(symbols)
     try:
         quotient, remainder = sp.div(sp.expand(expr), modulus, domain='QQ')
         if sp.expand(remainder) != 0:
             return None
-        polynomial = sp.Poly(sp.together(sp.expand(quotient)), symbol)
-    except (PolynomialError, TypeError, ValueError):
+        quotient = sp.expand(quotient)
+        if symbols:
+            coefficients = sp.Poly(sp.together(quotient), *symbols).coeffs()
+        else:
+            coefficients = [quotient]
+    except (PolynomialError, TypeError, ValueError, sp.GeneratorsNeeded):
         return None
-    if any(not coefficient.is_integer for coefficient in polynomial.coeffs()):
+    if any(not coefficient.is_integer for coefficient in coefficients):
         return None
-    return sp.expand(quotient)
+    return quotient
 
 
-def _integer_witness(expr, symbol, modulus, odd):
-    for value in list(range(0, 36)) + [-1, -2, -3, -4]:
-        got = expr.subs(symbol, value)
+def _integer_witness(expr, symbols, modulus, odd):
+    """A point where the claim fails, as ({name: value}, number), or None. Exponents stay non-negative."""
+    import sympy as sp
+    symbols = [symbols] if isinstance(symbols, sp.Symbol) else list(symbols)
+    if not symbols:
+        return None
+    values = list(range(0, 36)) + [-1, -2, -3, -4]
+    if len(symbols) > 1:
+        values = list(range(0, 8)) + [-1, -2]
+    exponent = any(isinstance(node, sp.Pow) and node.exp.free_symbols for node in sp.preorder_traversal(expr))
+    for point in itertools.product(values, repeat=len(symbols)):
+        if exponent and any(value < 0 for value in point):
+            continue
+        got = expr.subs(dict(zip(symbols, point)))
         if not getattr(got, 'is_Integer', False):
             continue
         number = int(got)
         if (number % 2 == 0) if odd else (number % modulus != 0):
-            return value, number
+            return {symbol.name: str(value) for symbol, value in zip(symbols, point)}, number
     return None
 
 
-def _residue_coverage(modulus):
+def _residue_coverage(modulus, variables=1):
     if modulus == 2:
         listed = '0 and 1'
     else:
         parts = [str(residue) for residue in range(modulus)]
         listed = ', '.join(parts[:-1]) + ' and ' + parts[-1]
+    if variables > 1:
+        return (f'every combination of the residues {listed} modulo {modulus} for each of the {variables} '
+                f'variables ({modulus ** variables} cases); every choice of integers falls in one of these cases')
     return (f'exactly the residues {listed} modulo {modulus}; every integer falls in one of these cases '
             'and no other cases were checked')
 
 
-def _divisibility_steps(expr, symbol, modulus, odd, kb):
+def _parity_entry(kb, odd, modulus):
+    if modulus != 2:
+        return None
+    return _curated(kb, 'curated-odd-integer' if odd else 'curated-even-integer')
+
+
+def _direct_steps(expr, symbols, modulus, odd, kb):
+    """One step when expr (minus 1 for odd) is already m times an integer polynomial: no case split."""
+    import sympy as sp
+    divided = expr - 1 if odd else expr
+    quotient = _integer_quotient(divided, modulus, symbols)
+    if quotient is None:
+        return None
+    factor = sp.Mul(modulus, quotient, evaluate=False)
+    shown = sp.Add(factor, 1, evaluate=False) if odd else factor
+    entry = _parity_entry(kb, odd, modulus) or _concept(kb, 'divisibility')
+    if entry is None:
+        return None
+    if entry.get('origin') == 'curated':
+        step = _eq_step(expr, shown, kind='direct', rule=entry['note'], rule_id=entry['id'], direction='forward',
+                        source=_source_view(entry['source']), residue=None)
+    else:
+        step = _eq_step(expr, shown, kind='direct', rule=entry['description'], rule_id=entry['id'],
+                        direction='forward', source=_source_view(entry['source']), residue=None)
+    return None if step is None else [step]
+
+
+def _power_difference(expr):
+    """(a, b, n) when expr is a**n - b**n with integers a != b and a symbolic exponent n, else None."""
+    import sympy as sp
+    terms = sp.Add.make_args(sp.expand(expr, power_base=False, power_exp=False, mul=True, multinomial=False))
+    if len(terms) != 2:
+        return None
+    powers, rest = [], []
+    for term in terms:
+        coefficient, core = term.as_coeff_Mul()
+        if isinstance(core, sp.Pow) and core.base.is_Integer and core.exp.free_symbols and coefficient in (1, -1):
+            powers.append((coefficient, core.base, core.exp))
+        elif term.is_Integer and term in (1, -1):
+            rest.append(term)
+        else:
+            return None
+    if len(powers) == 2 and powers[0][2] == powers[1][2] and powers[0][0] == -powers[1][0]:
+        plus = powers[0] if powers[0][0] == 1 else powers[1]
+        minus = powers[1] if plus is powers[0] else powers[0]
+        return plus[1], minus[1], plus[2]
+    if len(powers) == 1 and rest == [-1] and powers[0][0] == 1:
+        return powers[0][1], sp.Integer(1), powers[0][2]
+    return None
+
+
+def _power_difference_steps(expr, modulus, odd, kb):
+    """a**n - b**n = (a - b)*(...) with m | (a - b): divisible for every integer n >= 1 (n = 0 gives 0)."""
+    import sympy as sp
+    if odd:
+        return None
+    found = _power_difference(expr)
+    entry = _curated(kb, 'curated-difference-of-powers')
+    if found is None or entry is None:
+        return None
+    a, b, n = found
+    if (a - b) % modulus != 0 or a == b:
+        return None
+    j = _fresh_symbol('j', expr.free_symbols | n.free_symbols)
+    total = sp.Sum(a ** j * b ** (n - 1 - j), (j, 0, n - 1))
+    shown = sp.Mul(a - b, total, evaluate=False)
+    if len(n.free_symbols) != 1:
+        return None
+    try:   # the factoring is checked symbolically (closed form of the finite geometric sum), not only at points
+        if sp.simplify((a - b) * total.doit() - expr) != 0:
+            return None
+    except Exception:
+        return None
+    for value in range(1, 25):   # and, independently, at exponents 1..24 in exact integers
+        exponent = n.subs({s: value for s in n.free_symbols})
+        if not exponent.is_Integer or exponent < 1:
+            continue
+        left = expr.subs({s: value for s in n.free_symbols})
+        right = (a - b) * sum(a ** i * b ** (int(exponent) - 1 - i) for i in range(int(exponent)))
+        if sp.Integer(left) != sp.Integer(right):
+            return None
+    (symbol,) = n.free_symbols
+    quotient_note = f'{a - b} = {modulus}*{(a - b) // modulus}'
+    steps = [dict(kind='factor', before=str(expr), after=str(shown), check='exact', rule=entry['note'],
+                  rule_id=entry['id'], direction='forward', source=_source_view(entry['source']), residue=None,
+                  checked_exponents='symbolic, and exactly at 1 to 24'),
+             dict(kind='divides', before=str(a - b), after=quotient_note, check='exact',
+                  rule='a - b is a multiple of the modulus, so the product is a multiple of the modulus.',
+                  rule_id=entry['id'], direction='forward', source=_source_view(entry['source']), residue=None)]
+    assumption = f'{n} >= 1 and {symbol} is an integer (at {n} = 0 the expression is 0, also a multiple)'
+    return steps, [assumption]
+
+
+def _divisibility_steps(expr, symbols, modulus, odd, kb, families=REFRAME_FAMILIES):
     """('derived'|'refuted'|'incomplete', payload). A published split has one checked case per residue."""
     import sympy as sp
-    witness = None if symbol is None else _integer_witness(expr, symbol, modulus, odd)
-    if symbol is None and getattr(expr, 'is_Integer', False):
+    if isinstance(symbols, sp.Symbol):
+        symbols = [symbols]
+    symbols = list(symbols or [])
+    witness = _integer_witness(expr, symbols, modulus, odd) if symbols else None
+    if not symbols and getattr(expr, 'is_Integer', False):
         number = int(expr)
         if (number % 2 == 0) if odd else (number % modulus != 0):
-            witness = (None, number)
+            witness = ({}, number)
     if witness is not None:
         return 'refuted', witness
     entry = _concept(kb, 'divisibility')
     curated = _curated(kb, 'curated-residues')
     if entry is None or curated is None:
         return 'incomplete', None
-    if symbol is None:
+    if not symbols:
         if not getattr(expr, 'is_Integer', False):
             return 'incomplete', None
         number = int(expr)
@@ -659,27 +796,51 @@ def _divisibility_steps(expr, symbol, modulus, odd, kb):
                         direction='forward', source=_source_view(entry['source']), residue=None)
         if step is None:
             return 'incomplete', None
-        return 'derived', [step]
-    case_symbol = _fresh_symbol('k', expr.free_symbols)
-    if any(sp.simplify(sp.Mod(modulus * case_symbol + residue, modulus) - residue) != 0 for residue in range(modulus)):
+        return 'derived', dict(steps=[step], representation='integer', coverage=f'the integer {expr}')
+    direct = _direct_steps(expr, symbols, modulus, odd, kb) if 'residues' in families else None
+    if direct:
+        return 'derived', dict(steps=direct, representation='direct',
+                               coverage='every integer value of ' + ', '.join(s.name for s in symbols),
+                               detail='the expression is already the modulus times an integer polynomial')
+    factored = _power_difference_steps(expr, modulus, odd, kb) if 'factoring' in families else None
+    if factored:
+        steps, assumptions = factored
+        return 'derived', dict(steps=steps, representation='factoring', assumptions=assumptions,
+                               coverage='every exponent covered by the assumption; the factoring identity is the '
+                                        'curated rule, also checked for exponents 1 to 24',
+                               detail='a**n - b**n = (a - b)*(...), and the modulus divides a - b')
+    if 'residues' not in families:
         return 'incomplete', None
-    steps = [dict(kind='representation', before=str(expr), after=f'{symbol} = {modulus}*{case_symbol} + r',
+    if modulus ** len(symbols) > MAX_CASES:
+        return 'incomplete', dict(reason=f'{modulus ** len(symbols)} residue cases exceed the limit of {MAX_CASES}.')
+    used = set(expr.free_symbols)
+    case_symbols = []
+    for symbol in symbols:
+        fresh = _fresh_symbol('k' if not case_symbols else 't', used)
+        used.add(fresh)
+        case_symbols.append(fresh)
+    after = ', '.join(f'{s} = {modulus}*{c} + r{i + 1 if len(symbols) > 1 else ""}'
+                      for i, (s, c) in enumerate(zip(symbols, case_symbols)))
+    steps = [dict(kind='representation', before=str(expr), after=after,
                   check='exact', rule=curated['note'], rule_id=curated['id'], direction='reframe',
                   source=_source_view(curated['source']), residue=None)]
-    for residue in range(modulus):
-        substituted = sp.expand(expr.subs(symbol, modulus * case_symbol + residue))
+    for residues in itertools.product(range(modulus), repeat=len(symbols)):
+        substitution = {s: modulus * c + r for s, c, r in zip(symbols, case_symbols, residues)}
+        substituted = sp.expand(expr.subs(substitution))
         divided = substituted - 1 if odd else substituted
-        quotient = _integer_quotient(divided, modulus, case_symbol)
+        quotient = _integer_quotient(divided, modulus, case_symbols)
         if quotient is None:
             return 'incomplete', None
         factor = sp.Mul(modulus, quotient, evaluate=False)
         shown = sp.Add(factor, 1, evaluate=False) if odd else factor
         step = _eq_step(substituted, shown, kind='case', rule=entry['description'], rule_id=entry['id'],
-                        direction='forward', source=_source_view(entry['source']), residue=residue)
+                        direction='forward', source=_source_view(entry['source']),
+                        residue=residues[0] if len(symbols) == 1 else list(residues))
         if step is None:
             return 'incomplete', None
         steps.append(step)
-    return 'derived', steps
+    return 'derived', dict(steps=steps, representation='residues', coverage=_residue_coverage(modulus, len(symbols)),
+                           detail='n = m*k + r, with each residue checked by polynomial division')
 
 
 def _assumption_text(condition):
@@ -969,30 +1130,31 @@ def _solve_explain(parsed, kb, families):
                        'from the distributive property.')
 
 
-def _solve_divisible(parsed, kb):
-    import sympy as sp
+def _solve_divisible(parsed, kb, families=REFRAME_FAMILIES):
     expr, modulus, odd = parsed['start'], parsed['modulus'], parsed.get('parity') == 'odd'
     symbols = sorted(expr.free_symbols, key=lambda symbol: symbol.name)
-    if len(symbols) > 1:
-        return dict(status='needs_clarification', steps=[],
-                    reason='Name one integer variable in a divisibility claim.')
-    symbol = symbols[0] if symbols else None
-    status, payload = _divisibility_steps(expr, symbol, modulus, odd, kb)
+    status, payload = _divisibility_steps(expr, symbols, modulus, odd, kb, families)
     if status == 'refuted':
-        at_value, number = payload
-        where = {} if at_value is None or symbol is None else {symbol.name: str(at_value)}
+        where, number = payload
         return dict(status='refuted', steps=[],
                     counterexample=dict(at=where, lhs=str(number), rhs=('odd' if odd else f'multiple of {modulus}')),
                     reason='The expression fails the claim at the integer shown.')
     if status != 'derived':
         return dict(status='incomplete', steps=[],
-                    reason='The residue cases were not all exact integer multiples, and no counterexample was found.')
+                    reason=(payload or {}).get('reason') or
+                    'No direct factor, factoring rule or residue split gave exact integer multiples, and no '
+                    'counterexample was found.')
     names = ['divisibility', 'multiple of a number']
-    return dict(status='derived', steps=payload, result=str(expr), concepts=names,
-                representation='residues', coverage=_residue_coverage(modulus) if symbol is not None else
-                f'the integer {expr}',
-                reframing=dict(name='residues', origin='curated', made_derivation_possible=True,
-                               detail='n = m*k + r, with each residue checked by polynomial division'))
+    if parsed.get('parity'):
+        names.append('even integer' if not odd else 'odd integer')
+    representation = payload['representation']
+    origin = 'openstax' if representation in ('integer',) else 'curated'
+    return dict(status='derived', steps=payload['steps'], result=str(expr), concepts=names,
+                representation=representation, coverage=payload['coverage'],
+                assumptions=payload.get('assumptions') or [],
+                reframing=dict(name=representation, origin=origin,
+                               made_derivation_possible=representation not in ('integer', 'direct'),
+                               detail=payload.get('detail') or ''))
 
 
 def _solve_sum(parsed, kb, families):
@@ -1097,12 +1259,51 @@ def _solve_exponential(parsed, kb):
                                rule_id='curated-euler-sin'))
 
 
+def _solve_quadratic_residue(parsed, kb):
+    """A witness x with x**2 = r (mod m), or every residue x = 0..m-1 checked when there is none."""
+    value, modulus, wanted = parsed['value'], parsed['modulus'], parsed['residue']
+    entry = _curated(kb, 'curated-quadratic-residue')
+    if entry is None:
+        return dict(status='incomplete', steps=[], reason='The knowledge base has no definition of a quadratic residue.')
+    target = value % modulus
+    witness = next((x for x in range(modulus) if x * x % modulus == target), None)
+    source = _source_view(entry['source'])
+    if witness is not None:
+        quotient = (witness * witness - value) // modulus
+        step = dict(kind='witness', before=f'{witness}**2', after=f'{value} + {modulus}*{quotient}', check='exact',
+                    rule=entry['note'], rule_id=entry['id'], direction='forward', source=source, residue=None)
+        if witness * witness != value + modulus * quotient:
+            return dict(status='incomplete', steps=[], reason='The witness failed its check.')
+        if not wanted:
+            return dict(status='refuted', steps=[], counterexample=dict(at={'x': str(witness)}, lhs=f'{witness}**2',
+                        rhs=f'{value} (mod {modulus})'), reason='A square is congruent to the value, so it is a residue.')
+        return dict(status='derived', steps=[step], result=str(value), concepts=['quadratic residue'],
+                    representation='residues', coverage=f'one witness, x = {witness}',
+                    reframing=dict(name='residues', origin='curated', made_derivation_possible=True,
+                                   detail='a square congruent to the value'))
+    if wanted:
+        return dict(status='refuted', steps=[], counterexample=dict(at={'x': f'0..{modulus - 1}'}, lhs='x**2',
+                    rhs=f'never {target} (mod {modulus})'), reason='No square is congruent to the value.')
+    squares = sorted({x * x % modulus for x in range(modulus)})
+    step = dict(kind='exhaustive', before=f'x**2 (mod {modulus}) for x = 0..{modulus - 1}',
+                after=f'{len(squares)} distinct squares; {target} is not among them', check='exact',
+                rule=entry['note'], rule_id=entry['id'], direction='forward', source=source, residue=None)
+    return dict(status='derived', steps=[step], result=str(value), concepts=['quadratic residue'],
+                representation='residues', coverage=_residue_coverage(modulus),
+                reframing=dict(name='residues', origin='curated', made_derivation_possible=True,
+                               detail='every residue checked'))
+
+
 def _solve_parsed(parsed, kb, families):
     kind = parsed['kind']
     if kind in ('show', 'simplify'):
         return _solve_exponential(parsed, kb) if 'exponential' in families else None
+    if kind == 'quadratic_residue':
+        return _solve_quadratic_residue(parsed, kb) if 'residues' in families else None
     if kind == 'divisible':
-        return _solve_divisible(parsed, kb) if 'residues' in families else None
+        if not families & {'residues', 'factoring'}:
+            return None
+        return _solve_divisible(parsed, kb, families)
     if kind == 'sum':
         return _solve_sum(parsed, kb, families)
     if kind == 'explain':

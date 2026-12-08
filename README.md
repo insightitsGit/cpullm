@@ -9,13 +9,20 @@ checks.**
 [![Code license Apache 2.0](https://img.shields.io/badge/Code-Apache_2.0-green)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue)](pyproject.toml)
 
-**Latest release:** [1.16.0](https://pypi.org/project/cpu-llm/1.16.0/), which strengthens Deepen's research review. 1.15.0 added the
+**Prepared release:** [1.17.0](docs/releases/1.17.0.md) adds targeted follow-up questions for reviewed policies and
+advisory Conceptual Frontier reasoning. The [policy case study](docs/articles/how-can-ai-apply-policy-without-guessing.md)
+includes the 24 frozen cases, model comparisons, and executed follow-up traces. See the
+[PDF](docs/articles/how-can-an-llm-apply-the-right-policy-after-the-rules-change.pdf) and
+[scored model replies](docs/articles/policy-workflow-model-evaluations.json).
+
+**Earlier versions:** [1.16.0 source notes](docs/releases/1.16.0.md) describe Deepen's research review.
+[1.15.0 on PyPI](https://pypi.org/project/cpu-llm/1.15.0/) added the
 [Frontier](#frontier-ranked-hypotheses-across-a-knowledge-base) and
 [Deepen](#deepen-examine-one-hypothesis) hypothesis nodes. See the [changelog](CHANGELOG.md).
 Author **Amin Parva, Independent Engineer**. Code under Apache 2.0; free for individuals and teams.
 [Enterprise enquiries](https://www.insightits.com/research-tools/cpu-llm).
 
-**New on main (not yet released on PyPI):**
+**Highlights in the 1.17.0 source:**
 
 - **[Compound intelligence](#compound-intelligence-opt-in) (opt-in):** a
   [Meta-Orchestrator](#the-meta-orchestrator) that plans and budgets multi-node work, optional
@@ -80,9 +87,9 @@ Python 3.11 or later. About 3 GB of RAM for a running appliance.
 **1. Install.**
 
 ```shell
-python -m pip install "cpu-llm==1.16.0"
+python -m pip install cpu-llm
 # Optional, recommended for Frontier and Deepen: a dependency parser.
-python -m pip install "cpu-llm[prompt_nlp]==1.16.0"
+python -m pip install "cpu-llm[prompt_nlp]"
 python -m spacy download en_core_web_lg      # or en_core_web_sm
 ```
 
@@ -322,7 +329,6 @@ You can also send JSON in the message: `{"patient_message": ..., "records": {...
 
 - Comparative benchmarks against real LLMs.
 - OAuth/OIDC credentials.
-- A Derive adapter.
 - Clinician validation of the healthcare prototype.
 - Write adapters for approved actions.
 
@@ -355,11 +361,11 @@ You can also send JSON in the message: `{"patient_message": ..., "records": {...
 | `shortage` | Frontier found fewer than 10 hypotheses; the list is not padded | As above; expect fewer |
 | `research_question` | Relevant sources but no testable proposal; a research question is returned | Present it as a question |
 | `nammade` | A passage-comparison scan | Diagnostic only |
-| `insufficient_evidence` | The sources do not settle it | Say so; ingest more material if appropriate |
+| `insufficient_evidence` | The available facts or sources do not settle the question | Check `policy_clarification` on a reviewed policy response |
 | `unsupported` | Outside what the route can answer (for example strict mode on an open question) | Rephrase as an explicit question, or use another route |
 | `conflicting`, `contradicted` | The sources disagree, or explicitly contradict the requested relation | Show both sides; do not pick one |
 | `needs_clarification` | The request is ambiguous; `reply.text` is the question to ask | Ask the user, then repeat with the same `session_id` |
-| `partial` | A budget or snapshot limit stopped the work; results may be incomplete | Use with care; check `incomplete` and `stop_reason` |
+| `partial` | Some reviewed policy claims were verified, or a budget or snapshot limit stopped the work | Preserve verified claims and citations. Check `policy_clarification`, `incomplete`, and `stop_reason` when present |
 | `unavailable` | The database could not be read; `error.kind` is `storage_unavailable` | Fix the database (run `cpu-llm-doctor`) and retry; never treat as an empty result |
 | `blocked` | The guard or access policy refused the request | Do not retry the same request |
 | `conversation` | A built-in social reply ("Who are you?") | No evidence involved |
@@ -368,6 +374,31 @@ You can also send JSON in the message: `{"patient_message": ..., "records": {...
 There is no single "verified" flag. For a production integration, read the layers in order: transport errors,
 delivery holds, the producing node, then evidence. The [consumer guide](docs/library-consumer-guide.md#result-routing-for-an-agent)
 gives a helper that collects them.
+
+### Follow-up questions for reviewed policies
+
+With reviewed claim plans, staged policy recovery returns the supported part of an answer with citations.
+If the result is `partial` or `insufficient_evidence` and a missing case fact can change the policy outcome,
+CPU-LLM adds one focused question to `reply.text` and returns its claim ID and fact key in
+`policy_clarification`. If the case needs another approved rule, the receipt identifies a policy evidence gap.
+
+```python
+result = app.ask(question, recovery={"staged": True, "reviewed_plans": plans})
+step = result.get("policy_clarification", {})
+if step.get("status") == "ask_case_fact":
+    print(result["reply"]["text"])
+    # Once the user confirms the fact, pass their Boolean answer.
+    answers = {step["claim_id"]: {step["fact"]: confirmed_value}}
+    result = app.resume_policy_gap(question, plans, answers)
+```
+
+Here `plans` are the reviewed claim plans for the request, and `confirmed_value` is the user's
+confirmed `True` or `False`. The caller carries forward prior confirmations and reuses the
+original question, plans, caller scope, and snapshot on later turns. For example, the engine can
+explain that direct handover of deputyship account management is prohibited, then ask whether
+the court appointed a replacement. After an affirmative reply it can ask whether the replacement
+applied to manage the account. Each step uses the approved rule and the facts the user confirmed.
+[Verified partial policy recovery spec](docs/verified-partial-policy-recovery-spec.md)
 
 ## Using CPU-LLM from an AI agent
 
@@ -512,7 +543,8 @@ The Derive node answers *why* a mathematical statement holds. It goes back to th
 when the problem as written gets stuck, looks at it through another representation. Every step cites the definition
 or relation it uses, and every step is checked.
 
-It is **not wired into `ask` yet**; that is the next milestone. Call it from Python:
+Call it from Python, or through the [Meta-Orchestrator](#the-meta-orchestrator): with `orchestration=...`,
+"Show …", "Prove …" about integers or primes, a named conjecture, or `derive: <statement>` is planned onto Derive.
 
 ```python
 from cpu_llm.derive_node import derive, format_derivation
@@ -525,11 +557,14 @@ print(format_derivation(receipt))
 
 - **Sources.** Definitions and identities come from OpenStax first editions (*Algebra and Trigonometry*,
   *Precalculus* and *Prealgebra*, CC BY 4.0): 155 entries in `src/cpu_llm/data/derive_kb_openstax_1e.json`, each
-  with its section and exact sentence. Two representations that the books do not state (Euler's formulas) are
-  labelled `curated` and are never cited as textbook quotations.
+  with its section and exact sentence. Statements the books do not state are labelled `curated` and are never cited
+  as textbook quotations: Euler's formulas, residues, the definitions of even and odd integers, the division
+  algorithm, mathematical induction, and the factoring a^n − b^n = (a − b)(a^(n−1) + … + b^(n−1)).
 - **Reframing:**
   - exponential form for trigonometry;
-  - residues mod n for divisibility (a case split covering every integer);
+  - residues mod m for divisibility and parity (a case split covering every integer; up to m = 30, and up to 64
+    combined cases over several variables, so "Show (2*a + 1) + (2*b + 1) is even" works);
+  - factoring for differences of powers ("Show 4**k - 1 is divisible by 3", with the assumption k ≥ 1 stated);
   - pairing, telescoping and the geometric formula for sums;
   - repeated addition and distributivity for the meaning of arithmetic. "Explain 3*2 = 6" gives 3 + 3, citing
     "Multiplication is a way to represent repeated addition."
@@ -549,7 +584,97 @@ print(format_derivation(receipt))
 
   24 of the derivations exist only through reframing.
 - **Open:** sums of squares; symbolic products in explanations (a(b + c), (a + b)(a − b)); powers as repeated
-  multiplication. [Design](docs/derive-node-design.md).
+  multiplication; induction proofs (the definition is in the knowledge base; the search does not build them yet).
+  [Design](docs/derive-node-design.md).
+
+#### LLM-assisted Derive (`symbolic.llm_derive`, experimental)
+
+When Derive cannot settle a problem (a conjecture, or a statement in words), an external model can propose lemmas,
+special cases, necessary conditions and formal restatements in the Derive grammar. **The model proposes; Derive
+decides.**
+
+- **Checked one by one.** Each proposal is run through `derive()`, and is labelled derived, false
+  (counterexample), not derived, or not in the grammar.
+- **The problem is never promoted.** A derived lemma is published only as itself. A known open problem (Collatz,
+  Goldbach, twin primes, Riemann, …) keeps the status `open_problem`. A derived restatement of a worded problem
+  gives `lemmas_derived`, not `derived`, because the translation is not checked.
+- **Further rounds on failure.** If proposals fail, the next round sends the failures with Derive's reasons so the
+  model can rewrite them. There are at most three rounds of at most eight proposals.
+- **Math node in the loop.** The model may also propose bounded computations (Collatz, Goldbach, Erdős–Straus
+  solutions, coverage of residue classes or forms). They return as observations and are published only as
+  computed for their range. Every statement is first screened at small integers, and one that fails never
+  reaches Derive.
+- **Knowledge-base gaps.** `kb_coverage` lists the definitions the model said a proof needs that the knowledge base
+  lacks.
+- **Deny-by-default.** It needs `hybrid=...`, the operator's external-intelligence flag, tenant disclosure, and a
+  provider with the `math_reformulator` role. Only the problem and Derive's own findings are sent: no knowledge-base
+  text and no tenant documents.
+- **CPU fallback.** In strict mode, or without permission, no call is made and the CPU engine `symbolic.derive`
+  answers.
+
+```python
+reply = app.ask("Prove the Collatz conjecture", orchestration={"mode": "adaptive"},
+                hybrid={"mode": "cpu_judge", "providers": ["my-llm"]})
+reply["derive"]["status"]          # open_problem
+reply["derive"]["proposals"]       # each with status, label, assumptions, rules used
+reply["derive"]["kb_coverage"]     # e.g. {"missing": ["stopping time"], ...}
+```
+
+**Test** (Claude acting as the model, 16 proposals across two rounds; `tests/test_derive_assist.py`):
+
+| | Collatz | Goldbach |
+|---|---|---|
+| Problem | `open_problem` | `open_problem` |
+| Derived lemmas | 6 | 5 |
+| False proposals caught | 2 | 2 |
+| Not in the grammar | 1 | 0 |
+
+Derived lemmas include 3(2k+1)+1 is even, 4^k − 1 is divisible by 3, (6k+5)² − 1 is divisible by 24, and the sum of
+two odd integers is even. No false statement was labelled derived.
+
+**Erdős–Straus** (4/n = 1/x + 1/y + 1/z, open since 1948). Derive derived 8 identity families proposed by Claude.
+Together they cover every residue class mod 840 except Mordell's six (1, 121, 169, 289, 361, 529). A false guess
+for the class 1 mod 840 was refuted, and the conjecture stays `open_problem`.
+[Run report](docs/research/derive-node/ERDOS-STRAUS-RUN.md). Before the knowledge-base additions, 4^k − 1, the
+two-variable parity and the modulus-24 lemmas were not derived. In the combined loop the Math node measured what the class families leave (2,456 hard-class
+primes below 10^7), and Derive derived two known parametric identities (Type I and Type II) that the model
+proposed. Together they leave 0 of 20,513. This is a finite check, not a proof, and the conjecture stays open.
+
+**Collatz** in the same loop. The Math node computed which classes mod 2^20 descend: all but 27,328, matching OEIS
+A076227. Derive derived the full step chains for n = 4k + 1, 16k + 3 and 32k + 11, which reach 3k + 1, 9k + 2 and
+27k + 10. One false parity step was caught at k = 1. This is the "almost all n" stopping-time argument, not the
+conjecture, which stays `open_problem`. [Run report](docs/research/derive-node/COLLATZ-RUN.md).
+
+**Semantic reframing** (`cpu_llm.term_relations`, `cpu_llm.semantic_reframe`, experimental). Ingest writes typed
+term relations (word, math, logic) into a per-tenant table, with the chunk each came from. Fixed rules deduce
+restatements (equivalence, contrapositive, substitution of equivalent terms), and every step replays to its
+sources. Abduction matches Math-node observations to "X predicts Y" relations and tests the prediction. Induction
+fits laws to computed series and judges them on held-out points. For Goldbach, deduction found the
+symmetric-prime-pair and binary-digit restatements, and the Math node and Derive checked them. Abduction turned
+growing counts into the Hardy-Littlewood hypothesis (3% from the data), which then let induction fit n/log²n
+within 1.7% on held-out points. Collatz frames and the random-walk drift (0.01%) were checked the same way. The
+problems stay open: every restatement is as hard as the original. Open problems receive these frames in the
+derive-assist task, built from the public base table only. A second round read 189,576 rows from Wikipedia
+mathematics, ProofWiki and arXiv abstracts (`tools/build_math_corpus_relations.py`; the table is rebuilt locally,
+not committed). It added aliases, a parity-cycle necessary condition and an undecidability route for Collatz,
+and ProofWiki neighbours for Goldbach. Neither problem moved. On the Riemann hypothesis the frames are its
+arithmetic equivalents (Robin, Lagarias, Schoenfeld), each checked on a range, and the zeros up to height 1000,
+all on the critical line. Abduction matched the zero spacings to random-matrix (GUE) statistics within 6% at
+height 10⁶; Poisson is six times off. RH stays open. The same treatment, problem by problem, for Erdős–Straus (Mordell's
+mod-840 reduction checked to 2·10⁶; the Elsholtz–Tao log³ growth not yet visible below 3·10⁴, where log² fits),
+Collatz (random-walk stopping-time slope within 2.3%) and Goldbach (ternary form checked; the comet's lower edge
+follows n/log²n within 0.9%). None of the four moved. The knowledge base then took in all fields of Wikipedia (one shard, 156,000
+articles) and 22,694 physics, computation and biology abstracts, and `cpu_llm.semantic_proposals` proposes
+relations no source states, by cross-field analogy and association gaps, every one marked `proposed` and never
+written back. Among them: Riemann zeta and the Ihara zeta of a graph, spectral zeta functions, reflection
+positivity; Collatz and martingale stopping times and automata. These are known connections, found without being
+told. `cpu_llm.analogy_tests` then tests the strongest proposals:
+  - Ihara: graph-RH ⇔ Ramanujan held on 64 graphs, with no exceptions;
+  - zeta-zero spacings match GUE (0.173), not GOE (0.285), so a Hilbert–Pólya operator could not be
+    time-reversal invariant;
+  - Collatz stopping-time variance follows the random-walk first-passage law (97 against 101 at large N);
+  - a 3-state transducer computes the Collatz step.
+[Run report](docs/research/derive-node/SEMANTIC-REFRAME-RUN.md).
 
 ### Research, invention and comparison
 
@@ -890,8 +1015,8 @@ predate this release (`test_cycle_composition` ×2 and `test_request_pipeline_be
 PostgreSQL 16 with pgvector 0.8. The installed wheel was checked in a clean environment.
 [1.16.0 build validation](docs/releases/1.16.0-build-validation.md) · [Testing results](docs/testing-results.md).
 
-The compound-intelligence work, which is not yet in a PyPI release, reports **1,674 passed, 63 skipped and the
-same 3 pre-existing failures** (after the Frontier fixes, speed-ups and knowledge-base validation). That run used
+The compound-intelligence work, which is not yet in a PyPI release, reports **1,743 passed, 62 skipped, 3 xfailed and no
+failures** (the three long-standing failures were fixed; see the CHANGELOG). That run used
 the AI Doctor Engine installed, PostgreSQL 16 with pgvector 0.8 and the cached encoder.
 [Implementation Status](docs/designs/hybrid-intelligence/CPU-LLM_Implementation_Status.md).
 

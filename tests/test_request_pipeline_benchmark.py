@@ -90,7 +90,7 @@ def test_fresh_corpus_keeps_the_counts_and_drops_known_names():
     assert manifest["splits"] == {"development": 120, "holdout": 60}
     assert manifest["distractors"] == 300
     assert manifest["factual_paragraphs"] >= 120
-    assert manifest["contract"] == "request-pipeline-gold-v2-fresh"
+    assert manifest["contract"] == "request-pipeline-gold-v3-fresh"
     assert manifest["development_seed"] == 271029
     assert manifest["holdout_seed"] == 271030
     for name in BANNED:

@@ -14,7 +14,7 @@ Status of each requirement lives in the traceability matrix below and in
 | Concurrent changes | None: the target branch differs from `main` only by the seven design documents |
 | Runtime | Python 3.13, PostgreSQL 16 + pgvector 0.8.0 (built from source; the distro package is 0.6), cached `all-mpnet-base-v2` |
 | Baseline tests | **1505 passed, 3 failed, 57 skipped, 3 xfailed** in 93 s (`pytest -q`, database available) |
-| Pre-existing failures | `test_cycle_composition.py` x2 (mock expects one snapshot read, code reads twice); `test_request_pipeline_benchmark.py` (expects fixture id `...gold-v2-fresh`, file says `v3`). Not caused by this work; left untouched |
+| Pre-existing failures | `test_cycle_composition.py` x2 (mock expects one snapshot read, code reads twice); `test_request_pipeline_benchmark.py` (expects fixture id `...gold-v2-fresh`, file says `v3`). Not caused by this work; left untouched at the time. Resolved 2026-12-03: a document's diagnostic Nammade scan now reuses the document's snapshot, and the test expects the generator's `v3-fresh` contract |
 | `cpu-llm-doctor` | all required checks pass; warnings: relative state dir, no spaCy model (Frontier/Deepen use the regex reader) |
 
 ## 2. Architecture inventory

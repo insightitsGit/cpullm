@@ -7,13 +7,16 @@ editing README.md:
 """
 from pathlib import Path
 import re
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'https://github.com/insightitsGit/cpullm/blob/main/'
 
 
 def pypi_readme(text):
-    return re.sub(r'\]\((?!https?://|#|mailto:)([^)\s]+)\)', lambda m: '](' + BASE + m[1] + ')', text)
+    with (ROOT / "pyproject.toml").open("rb") as config:
+        version = tomllib.load(config)["project"]["version"]
+    base = f"https://github.com/insightitsGit/cpullm/blob/v{version}/"
+    return re.sub(r'\]\((?!https?://|#|mailto:)([^)\s]+)\)', lambda m: '](' + base + m[1] + ')', text)
 
 
 def main():

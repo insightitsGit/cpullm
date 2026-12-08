@@ -331,6 +331,10 @@ def usable_term(term):
         return False
     if any(t in _MODAL for t in tokens):
         return False                                  # "Replay method can reduce forgetting": a clause
+    raw = _tokens(term)
+    words = [t for t in raw if t.casefold() not in _TRAILING_BAD | _DET]
+    if len(words) >= 3 and raw[0].endswith('ing') and all(t[:1].isupper() for t in words):
+        return False                                  # "Probing and Mitigating Hallucinations in Speech": a title
     if any(t[:1].isupper() and t[1:].islower() and t.endswith('s') and _CUE.fullmatch(t)
            for t in _tokens(term)[1:]):
         return False                                  # "Conditional Finetuning Reduces Forgetting": a title clause
@@ -499,6 +503,18 @@ def parser_name():
     return _PARSER_NAME if parser() is not None else 'regex'
 
 
+def _glued(tokens):
+    """Token texts, with pieces written without a space between them rejoined ("high-quality", not "high - quality")."""
+    words = []
+    for index, token in enumerate(tokens):
+        joined = index and tokens[index - 1].i == token.i - 1 and not tokens[index - 1].whitespace_
+        if joined and words:
+            words[-1] += token.text
+        else:
+            words.append(token.text)
+    return words
+
+
 def _phrase(token):
     """A noun phrase around ``token``: its modifiers and at most one ``of``/``for`` complement.
 
@@ -514,7 +530,7 @@ def _phrase(token):
                 left.append(child)
                 gather(child)
     gather(token)
-    phrase = [t.text for t in sorted([*left, token], key=lambda t: t.i)]
+    phrase = _glued(sorted([*left, token], key=lambda t: t.i))
     for child in token.rights:
         if child.dep_ == 'prep' and child.lower_ in {'of', 'for'}:
             objects = [c for c in child.children if c.dep_ == 'pobj']
@@ -591,7 +607,7 @@ def parsed_relations(doc):
                     kind, objects = 'alias_of', _prep_objects(attribute, {'to', 'with'})
         if kind is None or not objects:
             continue
-        subjects = ([_clean_term([t.text for t in clause.subtree][:_MAX_TERM_WORDS], keep='head')]
+        subjects = ([_clean_term(_glued(list(clause.subtree))[:_MAX_TERM_WORDS], keep='head')]
                     if clause is not None else [_phrase(t) for t in _conjoined(subject)])
         for a_phrase in subjects:
             for right in (o for obj in objects for o in _conjoined(obj)):
@@ -776,17 +792,32 @@ def build_graph(rows, budget):
     return graph
 
 
+# Words that say what kind of thing a topic is, not which one: "Collatz conjecture", "Ihara zeta function",
+# "stopping time of the Collatz map". When a topic also has a distinctive word, these do not scope: with
+# "conjecture" in the focus every "X implies Y conjecture" sentence counts as on topic.
+KIND_TEXT = '''conjecture hypothesis theorem lemma problem question theory function map mapping time equation
+    inequality formula series sequence method model number numbers law principle criterion constant'''
+KIND_WORDS = frozenset(_stem(w) for w in KIND_TEXT.split())
+
+
+def distinctive(stems):
+    """The stems that name which thing a topic is about; all of them if every stem is a kind word."""
+    named = [s for s in stems if s not in KIND_WORDS]
+    return named or list(stems)
+
+
 def topic_focus(topic, graph):
     """Topic stems that discriminate within this snapshot.
 
     A stem that appears in more than half of the chunks is background for this
     corpus (for example ``AI`` in an AI-only namespace) and does not scope.
+    Kind words ("conjecture", "function") do not scope when the topic has a distinctive word.
     """
     stems = list(dict.fromkeys(_content(_tokens(topic))))
     present = [s for s in stems if graph.document_frequency.get(s)]
     background = {s for s in present if graph.chunk_count and graph.document_frequency[s] > graph.chunk_count / 2}
     focus = [s for s in present if s not in background]
-    return stems, present, focus or present
+    return stems, distinctive(present), distinctive(focus or present)
 
 
 def scope_edges(graph, focus):
@@ -863,6 +894,42 @@ def related(left, right):
     if head in _GENERIC_HEAD and not (set(left.split()) & set(right.split())) - {head} - _stop():
         return None
     return 0.8
+
+
+def same_thing(left, right):
+    """Whether two terms that share a head noun can stand for the same thing in a chain.
+
+    A shared head alone is not enough ("Goldbach weak conjecture" is not "Parity conjecture", "distribution of
+    path" is not "distribution of largest eigenvalue"): the terms must also share a modifier, or one must be the
+    other with modifiers added ("forgetting", "catastrophic forgetting").
+    """
+    if left == right:
+        return True
+    head = term_head(left)
+    left_words, right_words = set(left.split()) - _stop(), set(right.split()) - _stop()
+    if (left_words & right_words) - {head}:
+        return True
+    # "forgetting" is the general case of "catastrophic forgetting"; a bare generic noun ("estimates", "rule")
+    # is not the general case of anything in particular.
+    shorter = left if len(left_words) <= len(right_words) else right
+    return (left_words <= right_words or right_words <= left_words) and not empty_term(shorter)
+
+
+# Qualifiers that make a statement stronger or weaker than the plain one: GRH implies RH, not the reverse;
+# the strong Goldbach conjecture implies the weak one.
+_STRONGER = frozenset('generalized generalised extended grand strong stronger uniform effective explicit'.split())
+_WEAKER = frozenset('weak weaker partial local'.split())
+
+
+def strength_gap(have, need):
+    """Why holding ``have`` does not give ``need`` (a stronger qualifier in ``need``), or None."""
+    have_words, need_words = set(have.split()), set(need.split())
+    added, dropped = need_words - have_words, have_words - need_words
+    if added & _STRONGER:
+        return f'needs the stronger {sorted(added & _STRONGER)[0]} form'
+    if dropped & _WEAKER:
+        return f'holds only the {sorted(dropped & _WEAKER)[0]} form'
+    return None
 
 
 def generate(edges, limits):
@@ -964,6 +1031,16 @@ def _bridge(left, right, similar):
     return None if score is None or score < BRIDGE_SIMILARITY else round(min(score, 0.95), 3)
 
 
+def _join(left, right, similar):
+    """A Frontier join: a bridge (``_bridge``) between terms that can stand for the same thing."""
+    if empty_term(left.surface) or empty_term(right.surface):
+        return None          # "our estimates" in one paper and "our estimate" in another are not one thing
+    base = _bridge(left, right, similar)
+    if base is None or base == 1.0:
+        return base
+    return base if same_thing(left.key, right.key) else None
+
+
 def abductive_check(candidate, similar=None):
     """The candidate must form a coherent explanatory relation between its anchors.
 
@@ -976,10 +1053,13 @@ def abductive_check(candidate, similar=None):
     if candidate.pattern == 'chain':
         kind, certainty, via = edges[0].kind, 1.0, []
         for previous, edge in zip(edges, edges[1:]):
-            bridge = _bridge(_Term(previous.object_key, previous.object), _Term(edge.subject_key, edge.subject),
+            bridge = _join(_Term(previous.object_key, previous.object), _Term(edge.subject_key, edge.subject),
                              similar)
             if bridge is None:
                 return None, 'unrelated_bridge'
+            if bridge < 1.0 and previous.kind in _LOGICAL and edge.kind in _LOGICAL \
+                    and strength_gap(previous.object_key, edge.subject_key):
+                return None, 'strength_order'      # "A implies RH" and "GRH implies C" do not give "A implies C"
             certainty *= bridge
             via.append(previous.object if bridge == 1.0 else f'{previous.object} (read as {edge.subject})')
             step = compose(kind, edge.kind)
@@ -998,17 +1078,22 @@ def abductive_check(candidate, similar=None):
     first, second = edges
     if first.kind not in _CAUSAL or second.kind not in _CAUSAL:
         return None, 'no_explanatory_relation'
-    shared = (_bridge(_Term(first.object_key, first.object), _Term(second.object_key, second.object), similar)
+    shared = (_join(_Term(first.object_key, first.object), _Term(second.object_key, second.object), similar)
               if candidate.pattern == 'convergent' else
-              _bridge(_Term(first.subject_key, first.subject), _Term(second.subject_key, second.subject), similar))
+              _join(_Term(first.subject_key, first.subject), _Term(second.subject_key, second.subject), similar))
     if shared is None:
         return None, 'unrelated_bridge'
     if candidate.pattern == 'convergent':
         signs = {_sign(first.kind), _sign(second.kind)}
-        if {first.kind, second.kind} <= _LOGICAL:
-            relation = {frozenset({'supports'}): 'jointly_support', frozenset({'undermines'}): 'jointly_undermine'}.get(
-                frozenset({first.kind, second.kind}), 'contested')
-            return dict(relation=relation, certainty=0.85 * shared, anchors=(first.subject, second.subject, first.object),
+        if {first.kind, second.kind} & _LOGICAL:
+            # One logical premise is enough to make this about what follows, not about a joint mechanism.
+            signs = frozenset(_sign(kind) for kind in (first.kind, second.kind))
+            if None in signs:
+                return None, 'incoherent_composition'     # "constrains" and "supports" do not combine
+            relation = {frozenset({1}): 'jointly_support', frozenset({-1}): 'jointly_undermine'}.get(
+                signs, 'contested')
+            # Two sources each giving a sufficient condition is a weak claim: two routes, not a joint mechanism.
+            return dict(relation=relation, certainty=0.6 * shared, anchors=(first.subject, second.subject, first.object),
                         keys=(first.subject_key, second.subject_key, first.object_key), via=[],
                         same_quantity=shared < 1.0), None
         if first.kind == second.kind == 'decreases':
@@ -1026,8 +1111,10 @@ def abductive_check(candidate, similar=None):
         return dict(relation=relation, certainty=certainty * shared, anchors=(first.subject, second.subject, first.object),
                     keys=(first.subject_key, second.subject_key, first.object_key), via=[],
                     same_quantity=shared < 1.0), None
-    relation = 'common_ground' if {first.kind, second.kind} <= _LOGICAL else 'common_driver'
-    return dict(relation=relation, certainty=0.8 * shared, anchors=(first.object, second.object, first.subject),
+    # Logical: C implies A and C implies B does not make A and B equivalent; they are separate consequences.
+    logical = bool({first.kind, second.kind} & _LOGICAL)
+    relation = 'common_ground' if logical else 'common_driver'
+    return dict(relation=relation, certainty=(0.5 if logical else 0.8) * shared, anchors=(first.object, second.object, first.subject),
                 keys=(first.object_key, second.object_key, first.subject_key), via=[],
                 same_quantity=shared < 1.0), None
 
@@ -1143,6 +1230,10 @@ _BARE_GENERIC = frozenset('''model method approach system framework technique wo
 _BARE_ADJECTIVE = frozenset('''regulatory associated facilitated similar various different important significant
     relevant available possible effective efficient large small high low new recent current technical economic
     environmental computational sufficient necessary critical key global local general specific overall'''.split())
+# Generic heads that name a specific thing once a content modifier says which one.
+_NAMED_HEAD = frozenset('method approach technique'.split())
+_DEICTIC = frozenset('''aforementioned proposed existing previous prior above following such same other our their
+    standard conventional traditional typical'''.split())
 _ED_NOUN = frozenset('speed need seed feed bed shed embed'.split())
 _CONJUNCTION_START = frozenset('because since although though while whereas unless whether'.split())
 _QUANTIFIER_START = frozenset('none no all some each one any most few several'.split())
@@ -1217,8 +1308,8 @@ def _malformed(term):
         return True                                   # a count or a time span, not a quantity
     if any(len(t) == 1 and t not in {'a', 'k', 'x'} for t in lowered[1:]):
         return True                                   # text extraction broke a word ("speci c")
-    if any(re.match(r'^\d+[a-z]', t) for t in lowered):
-        return True                                   # a footnote marker glued to a word
+    if any(re.match(r'^\d+[a-z]{3,}', t) for t in lowered):
+        return True                                   # a footnote marker glued to a word ("1department"; not "8b")
     if len(lowered) == 1 and (lowered[0] in _COMPARATIVE | _BARE_ADJECTIVE
                               or lowered[0].endswith('ed') and lowered[0] not in _ED_NOUN):
         return True                                   # a bare adjective or participle names no quantity
@@ -1237,7 +1328,37 @@ def _malformed(term):
         return True                                   # "model from an arbitrary dataset": the head names nothing
     if content[-1] in _PROBLEM_HEAD and all(w in _EVALUATIVE | _BARE_ADJECTIVE for w in content[:-1]):
         return True
-    return term_head(term_key(term)) in _VAGUE
+    head = term_head(term_key(term))
+    if head in _NAMED_HEAD:
+        # "Replay method", "adapter-based tuning methods": a method named by its mechanism is a real term;
+        # "better methods", "aforementioned works" are not.
+        before_head = content[:content.index(head)] if head in content else content[:-1]
+        return not any(w not in _VAGUE | _EVALUATIVE | _BARE_ADJECTIVE | _BARE_GENERIC | _DEICTIC
+                       for w in before_head)
+    return head in _VAGUE
+
+
+# Heads that name nothing in particular unless a modifier says which one: "proof", "strong bounds",
+# "numerical evidence", "standard conjectures", "a weaker assumption", "unsolved problems".
+_EMPTY_MATH_HEAD = frozenset(_stem(w) for w in '''proof proposition conjecture hypothesis theorem evidence
+    assumption bound estimate rule data step series correctness representability connection construction
+    division infinity past rate gain theory function care distance problem error'''.split())
+_EMPTY_MODIFIER = frozenset('''quite sharp sharper numerical unsolved stronger weaker certain suitable famous
+    classical previous'''.split()) | _EVALUATIVE | _BARE_ADJECTIVE | _DEICTIC | _COMPARATIVE
+
+
+def empty_term(term):
+    """True for a term whose head is a generic mathematical noun with no modifier that says which one."""
+    content = _content(_tokens(term))
+    head = term_head(term_key(term))
+    if not content or _stem(head) not in _EMPTY_MATH_HEAD:
+        return False
+    key = term_key(term).split()
+    cut = next((i for i, t in enumerate(key) if t in _HEAD_CUT and i), len(key))
+    if any(w not in _stop() for w in key[cut + 1:]):
+        return False                                  # "proof of the Riemann hypothesis" says which proof
+    words = [w for w in key[:cut] if w not in _stop()]
+    return all(w in _EMPTY_MODIFIER or _stem(w) in _EMPTY_MATH_HEAD for w in words)
 
 
 def weak_term_reason(term):
@@ -1247,6 +1368,8 @@ def weak_term_reason(term):
         return reason
     if not usable_term(term):
         return 'not_a_noun_phrase'
+    if empty_term(term):
+        return 'generic_term'
     return 'malformed' if _malformed(term) else None
 
 
@@ -1265,6 +1388,8 @@ def pre_thinker_check(candidate, reading, graph):
         return None, 'artefact'
     if any(_malformed(term) for term in terms):
         return None, 'malformed'
+    if any(empty_term(term) for term in reading['anchors']):
+        return None, 'generic_term'          # "proof", "strong bounds", "numerical evidence" name nothing
     keys = reading['keys']
     if candidate.pattern == 'chain':
         path = [candidate.edges[0].subject_key] + [edge.object_key for edge in candidate.edges]
@@ -1352,14 +1477,16 @@ def hypothesis_text(candidate, reading):
     if reading['relation'] == 'jointly_affect':
         return f'{a} and {b} may interact in their effect on {hub}.'
     if reading['relation'] == 'jointly_support':
-        return f'{a} and {b} may jointly support {hub}, each covering what the other leaves open.'
+        return (f'{a} and {b} may be separate routes to {hub}: if either is refuted, the other may still '
+                f'establish {hub}.')
     if reading['relation'] == 'jointly_undermine':
-        return f'{a} and {b} may jointly undermine {hub}, so answering one objection may leave the other standing.'
+        return f'{a} and {b} may be separate objections to {hub}: answering one may leave the other standing.'
     if reading['relation'] == 'contested':
         up, down = (a, b) if _sign(edges[0].kind) == 1 else (b, a)
         return f'The support that {up} gives {hub} may be cancelled by {down}.'
     if reading['relation'] == 'common_ground':
-        return f'{a} and {b} may stand or fall together because both rest on {hub}.'
+        return (f'{a} and {b} may both follow from {hub}: establishing {hub} would settle both, but neither '
+                f'settles the other.')
     return f'{a} and {b} may move together because both depend on {hub}.'
 
 
@@ -1607,6 +1734,7 @@ def run_frontier(topic, rows, *, limits=None, clock=time.monotonic, encode=None,
             supporting_paths=len(entry['paths']), rule_verdict=reading.get('rule_verdict'),
             hub=reading.get('hub') or reading['keys'][-1]))
     hypotheses.sort(key=rank_key)
+    hypotheses, receipt['folded_pairs'] = _fold_pairs(hypotheses)
     # Diversity: up to HUB_CAP entries per bridge or hub term first, then the rest in rank order, so one
     # well-connected term cannot fill the list while alternatives exist. Nothing is dropped for lack of them.
     limit = min(limits.max_results, HARD_CAP)
@@ -1633,6 +1761,35 @@ def run_frontier(topic, rows, *, limits=None, clock=time.monotonic, encode=None,
                    relation_edges=len(graph.edges), scoped_edges=len(edges), budget_used=_used(budget),
                    incomplete=incomplete, stop_reason=stop_reason, shortage=shortage)
     return receipt
+
+
+PAIR_KEEP = 2    # two-anchor entries kept per (relation, hub); the others are listed under the first kept one
+
+
+def _fold_pairs(hypotheses):
+    """Fold two-anchor entries on one hub ("A and B may jointly drive X", "X from A may be offset by B") into the
+    best PAIR_KEEP per relation and hub.
+
+    With n causes and m remedies of X there are n(n-1)/2 "jointly drive" and n x m "offset" entries; each family
+    carries one idea about X. The folded entries stay in the receipt under ``similar_pairs`` of the first kept
+    entry (id, anchors, text), so nothing is lost. Returns (hypotheses, folded count).
+    """
+    kept, folded, first = [], 0, {}
+    counts = Counter()
+    for item in hypotheses:
+        if item['pattern'] == 'chain':
+            kept.append(item)
+            continue
+        group = (item['relation'], item['hub'])
+        counts[group] += 1
+        if counts[group] <= PAIR_KEEP:
+            kept.append(item)
+            first.setdefault(group, item)
+        else:
+            first[group].setdefault('similar_pairs', []).append(
+                dict(id=item['id'], anchors=item['anchors'], text=item['text']))
+            folded += 1
+    return kept, folded
 
 
 def _diversify(items):
@@ -1827,6 +1984,21 @@ def execute_frontier(app, message, topic, *, options=None, caller=None, as_of=No
                            encode=getattr(pipeline, 'encode_texts', None), screen=options.get('screen'),
                            axiom_sources=options.get('axiom_sources') or tuple(getattr(app, 'axiom_sources', ()) or ()))
     receipt['snapshot'] = dict(as_of=when, chunk_count=len(rows))
+    from cpu_llm.conceptual_frontier import snapshot_advisory
+    receipt['conceptual_frontier'] = snapshot_advisory(topic, rows, pipeline)
+    if receipt['hypotheses']:
+        from cpu_llm.compound.discovery.candidates import from_frontier
+        from cpu_llm.compound.discovery.reasoning_panel import reasoning_panel
+        from cpu_llm.compound.discovery.synthesis import RelationIndex
+        from cpu_llm.reasoning_recovery import dense_encoder
+
+        encoder = dense_encoder(pipeline) if callable(getattr(pipeline, 'encode_texts', None)) else None
+        lead, *peers = [from_frontier(item) for item in receipt['hypotheses'][:5]]
+        index = RelationIndex.build(rows[:24])
+        opposing = index.opposing(lead.subjects[0], lead.predicate, lead.object) if (
+            len(lead.subjects) == 1 and not lead.via) else []
+        receipt['hypotheses'][0]['reasoning'] = reasoning_panel(
+            lead, index, encode=encoder, peers=peers, opposing=opposing)
     # The engine is only as good as the stored text: flag hypotheses whose cited chunks are damaged or noisy.
     from cpu_llm.kb_validation import citation_warnings
     receipt['source_quality'] = citation_warnings(receipt['hypotheses'], rows)

@@ -76,6 +76,11 @@ class Conflict:
         return dict(left=self.left, right=self.right, kind=self.kind, detail=self.detail)
 
 
+# Formal mathematical statements (Derive) are checked by Derive itself; the sentence heuristics below would read
+# "divisible by 3" and "divisible by 4" as a value conflict between two independently checked lemmas.
+FORMAL_SCOPE = "formal_statement"
+
+
 @dataclass
 class ClaimLedger:
     claims: dict[str, Claim] = field(default_factory=dict)
@@ -118,14 +123,15 @@ class ClaimLedger:
                 tuple(sorted(e.evidence_id for e in claim.evidence)))
 
     def _detect(self, new: Claim) -> None:
-        if new.status not in PUBLISHABLE_FACT_STATUSES:
+        if new.status not in PUBLISHABLE_FACT_STATUSES or new.scope == FORMAL_SCOPE:
             return
         mine = structure(new)
         if mine is None:
             return
         for other_id in self.order:
             other = self.claims[other_id]
-            if other.claim_id == new.claim_id or other.status not in PUBLISHABLE_FACT_STATUSES:
+            if other.claim_id == new.claim_id or other.status not in PUBLISHABLE_FACT_STATUSES \
+                    or other.scope == FORMAL_SCOPE:
                 continue
             theirs = structure(other)
             if theirs is None or theirs.predicate != mine.predicate:

@@ -176,9 +176,12 @@ def follow_up_policy(ready: list[TaskEnvelope], receipts: dict[str, NodeReceipt]
                     typed_input=dict(query=f"Deepen: {item['text']}", hypothesis=item, intent="deepen"),
                     parent_id=task.task_id, priority=manifest.priority, origin="follow_up",
                     policy_ref=task.policy_ref))
-        # 3. Research: a Frontier shortage is diagnosed and repaired by the Adaptive Discovery Bridge.
+        # 3. Research: a Frontier shortage, or a result that drifted off the topic, is diagnosed and repaired by the
+        #    Adaptive Discovery Bridge.
+        drifted = bool((receipt.typed_output.get("topic_match") or {}).get("drift_warning"))
         if task.capability_id == "discovery.frontier" and ctx.mode == "research" \
-                and receipt.answer_status in ("shortage", "insufficient_evidence") and run.registry.has("discovery.bridge"):
+                and (receipt.answer_status in ("shortage", "insufficient_evidence") or drifted) \
+                and run.registry.has("discovery.bridge"):
             policy = run.services.policies.get(ctx.tenant_id)
             manifest = run.registry.get("discovery.bridge").manifest
             if run.registry.authorize(manifest, policy=policy, flags=run.services.flags, strict=ctx.strict,

@@ -110,6 +110,23 @@ can reduce their coverage; it does not provide a historical snapshot of all stor
 Historical initial retrieval also skips current-only article, tag, and fact-graph
 expansion. Dictionary queries and attribute retries retain `as_of` and source scope.
 
+An application can opt into a retrieval-only retry by passing a callable
+`query_rewriter(system_prompt, question)` to `Appliance`. The callable returns
+JSON text such as `{"query": "requirements for sending gifts from the UK abroad"}`
+or `{"query": null}`. It receives the original question text, which may contain
+private user information. Use a provider the application has authorized for
+that data. No provider is called when the option is unset.
+
+For an ordinary single-turn `insufficient_evidence` result, the engine checks
+one proposed query and retries with that query used solely to add evidence
+candidates. It keeps the original question, caller scope, and requested
+snapshot. A retry can replace the result only with an audited answer that has
+source citations. Strict evidence, specialist routes, compound requests,
+blocked requests and conversational sessions bypass the retry. The existing
+external answer fallback remains a separate opt-in feature.
+
+In a diagnostic replay on seven policy retrieval misses, four local Qwen prompts were compared at the same source and chunk budget. Paraphrase, action and scope, decisive-clause, and append-only vocabulary prompts all retained 17 of 19 reviewed evidence spans and recovered zero additional decisions. The append-only prompt yielded five usable variants, compared with two or three for the full rewrites. It preserved outbound direction in the overseas-gift example, but the authorized source still concerned inbound shipments. The deterministic VAT phrase entry remained the verified way to recover that case in the earlier replay.
+
 The same question need not produce identical results across installations: model discovery, indexed data, typo vocabulary, optional modes, checkpoints, local state, and runtime versions matter. Creative selection can vary even on one installation.
 
 ## Delivery judgment
