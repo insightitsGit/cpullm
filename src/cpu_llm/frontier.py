@@ -554,6 +554,13 @@ def parsed_relations(doc):
     text = doc.text
     if text.rstrip().endswith('?') or len(text) > 1000:
         return
+    # A parenthetical contrast can make the parser misread the subject as a verb.
+    without_contrast = re.sub(r',\s*rather than\s+[^,]+,', '', text, flags=re.I)
+    if without_contrast != text:
+        contrast_relations = list(lexical_relations(without_contrast))
+        if contrast_relations:
+            yield from contrast_relations
+            return
     hedged = bool(_HEDGE.search(text))
     for token in doc:
         if token.pos_ not in {'VERB', 'AUX'}:
