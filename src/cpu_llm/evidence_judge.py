@@ -555,6 +555,13 @@ def finalize_turn(result: dict[str, Any], gate: Any | None) -> dict[str, Any]:
     An earlier audit does not survive a replaced sentence. Shine does not run
     a second search and cannot restore a sentence the judgment rejected.
     """
+    incoming_reply = _reply_of(result)
+    result["answer_diagnostics"] = {
+        "incoming_status": result.get("answer_status") or incoming_reply.get("answer_status"),
+        "retrieved_rows": len(_rows(result)),
+        "incoming_citations": len(result.get("answer_evidence") or incoming_reply.get("answer_evidence") or []),
+        "incoming_audit_passed": result.get("audit_passed"),
+    }
     if result.get("judgment") and result.get("needs_clarification"):
         result["answer"] = None
         result["audit_passed"] = False
@@ -564,7 +571,7 @@ def finalize_turn(result: dict[str, Any], gate: Any | None) -> dict[str, Any]:
         # call with abstention cleared would replace that sentence.
         result["judgment"] = _blank(outcome="insufficient_evidence", reasons=["empty_retrieval"], verification="abstention")
         result["shine_final"] = {"role": "final_deliverable", "applied": False, "reason": "abstention"}
-        if result.get("deep") is True and not result.get("answer_status"):
+        if not result.get("answer_status"):
             result["answer_status"] = "insufficient_evidence"
             result.setdefault("reply", {})["answer_status"] = "insufficient_evidence"
         return result
@@ -581,12 +588,12 @@ def finalize_turn(result: dict[str, Any], gate: Any | None) -> dict[str, Any]:
         result = _withhold(result, judgment, "selector_rejected")
     else:
         result = _enforce_licensed(result, judgment)
-    if result.get("deep") is True and not result.get("answer_status"):
+    if not result.get("answer_status"):
         status = judgment["outcome"]
         uncited = (status in {"answered", "evidence_quote"} and not judgment.get("evidence")
                    and judgment.get("verification") != "specialist_contract")
         if status == "insufficient_evidence" or uncited:
-            result = _withhold(result, judgment, "deep_reply_without_licensed_evidence")
+            result = _withhold(result, judgment, "reply_without_licensed_evidence")
         else:
             result["answer_status"] = status
             result.setdefault("reply", {})["answer_status"] = status

@@ -1,0 +1,706 @@
+{
+ "message": "Deepen idea 2",
+ "tenant_id": "ecdlp_full",
+ "status": "deepened",
+ "answer_status": "deepened",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "1911-11287-p0001",
+   "quote": "In the considered architecture, the curves are pseudorandomly determined by block creators, chosen to be cryptographically secure and changed every epoch.",
+   "start": 240,
+   "end": 394,
+   "chunk_sha256": "961093f41f4d00541e3a811afe287ae5116a7dd299e8e63c876e7519a331d8ef",
+   "relation": "constrains",
+   "subject": "block creators",
+   "object": "curves",
+   "hedged": false,
+   "endpoint_match": "exact"
+  },
+  {
+   "document_id": "1605-02328-p0001",
+   "quote": "Pairing-based cryptographic schemes require so-called pairing-friendly elliptic curves, which have special properties.",
+   "start": 82,
+   "end": 200,
+   "chunk_sha256": "9a4b16e3f789b466a2b6a42f43465331f64f70a958d08798f81d53a3f5574669",
+   "relation": "constrains",
+   "subject": "called pairing friendly elliptic curves",
+   "object": "Pairing based cryptographic schemes",
+   "hedged": false,
+   "endpoint_match": "contained"
+  }
+ ],
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "deepened",
+  "complete": true
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "deepen_snapshot",
+   "deepen_links",
+   "deepen_evidence",
+   "deepen_plan"
+  ]
+ },
+ "deepen": {
+  "schema": "deepen-v1",
+  "triggered": true,
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "pattern": "chain",
+  "terms": {
+   "a": "block creators",
+   "b": "curves",
+   "c": "Pairing based cryptographic schemes"
+  },
+  "path_nodes": [
+   "block creators",
+   "curves",
+   "Pairing based cryptographic schemes"
+  ],
+  "links": [
+   {
+    "source": "block creators",
+    "target": "curves",
+    "expected_relation": "constrains",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "1911-11287-p0001",
+      "quote": "In the considered architecture, the curves are pseudorandomly determined by block creators, chosen to be cryptographically secure and changed every epoch.",
+      "start": 240,
+      "end": 394,
+      "chunk_sha256": "961093f41f4d00541e3a811afe287ae5116a7dd299e8e63c876e7519a331d8ef",
+      "relation": "constrains",
+      "subject": "block creators",
+      "object": "curves",
+      "hedged": false,
+      "endpoint_match": "exact"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [
+     {
+      "document_id": "1911-11287-p0001",
+      "quote": "In the considered architecture, the curves are pseudorandomly determined by block creators, chosen to be cryptographically secure and changed every epoch.",
+      "start": 240,
+      "end": 394,
+      "chunk_sha256": "961093f41f4d00541e3a811afe287ae5116a7dd299e8e63c876e7519a331d8ef"
+     }
+    ],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "constrains"
+    ],
+    "exact_observed_relations": [
+     "constrains"
+    ]
+   },
+   {
+    "source": "curves",
+    "target": "Pairing based cryptographic schemes",
+    "expected_relation": "constrains",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "1605-02328-p0001",
+      "quote": "Pairing-based cryptographic schemes require so-called pairing-friendly elliptic curves, which have special properties.",
+      "start": 82,
+      "end": 200,
+      "chunk_sha256": "9a4b16e3f789b466a2b6a42f43465331f64f70a958d08798f81d53a3f5574669",
+      "relation": "constrains",
+      "subject": "called pairing friendly elliptic curves",
+      "object": "Pairing based cryptographic schemes",
+      "hedged": false,
+      "endpoint_match": "contained"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "constrains"
+    ],
+    "exact_observed_relations": [
+     "constrains"
+    ]
+   }
+  ],
+  "expected_relation": "constrains",
+  "direction_check": {
+   "requested": "constrains",
+   "status": "consistent",
+   "observed": [
+    "constrains"
+   ],
+   "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+  },
+  "verdict": "all_links_supported",
+  "lead_status": "needs_review",
+  "predictions": [],
+  "setups": [
+   {
+    "document_id": "0811-3434-p0001",
+    "quote": "We construct Weil numbers corresponding to genus-2 curves with $p$-rank 1 over the finite field $\\F_{p^2}$ of $p^2$ elements.",
+    "start": 55,
+    "end": 180,
+    "chunk_sha256": "4e21cec22479dbf71b436264c6ade498812294666a9258c7788b08c195c33f0a",
+    "measures": [
+     "curves"
+    ]
+   },
+   {
+    "document_id": "1706-06752-p0001",
+    "quote": "The estimates are derived from a simulation of a Toffoli gate network for controlled elliptic curve point addition, implemented within the framework of the quantum computing software tool suite LIQ$Ui|\\rangle$.",
+    "start": 210,
+    "end": 420,
+    "chunk_sha256": "9bef98c68cb18c9f62bce9955a6bac07981d4197e14b584157a4a91737f947fb",
+    "measures": [
+     "curves"
+    ]
+   },
+   {
+    "document_id": "1706-06752-p0001",
+    "quote": "We are able to classically simulate the Toffoli networks corresponding to the controlled elliptic curve point addition as the core piece of Shor's algorithm for the NIST standard curves P-192, P-224, P-256, P-384 and P-521.",
+    "start": 885,
+    "end": 1108,
+    "chunk_sha256": "9bef98c68cb18c9f62bce9955a6bac07981d4197e14b584157a4a91737f947fb",
+    "measures": [
+     "curves"
+    ]
+   },
+   {
+    "document_id": "1803-02067-p0001",
+    "quote": "We construct a new cycle of length 4 consisting of MNT curves, and characterize all the possibilities for cycles consisting of MNT curves.",
+    "start": 477,
+    "end": 615,
+    "chunk_sha256": "3b7811e1bfd66f8c9d08359d165d6f3d4811747b2f8d204279d7b55085947227",
+    "measures": [
+     "curves"
+    ]
+   },
+   {
+    "document_id": "2005-14681-p0001",
+    "quote": "Second, we construct SIDH variants designed to be weak against our attacks; this includes backdoor choices of starting curve, as well as backdoor choices of base-field prime.",
+    "start": 1317,
+    "end": 1491,
+    "chunk_sha256": "ef5f95b99a88083e297f9c324636cc162e54559603030c1c2f51404f8df0ce19",
+    "measures": [
+     "curves"
+    ]
+   },
+   {
+    "document_id": "2105-01533-p0001",
+    "quote": "To benchmark our implementation, we run quantum algorithms for factoring, computing integer and elliptic curve discrete logarithms, and for chemistry.",
+    "start": 644,
+    "end": 794,
+    "chunk_sha256": "32a7b11b6e9666c98dd4ac2a7c8c3f11fdf5edbc616a3edaafd7dc9ed6c47f2f",
+    "measures": [
+     "curves"
+    ]
+   }
+  ],
+  "confounders": [
+   {
+    "term": "assumptions",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2502-17202-p0001",
+     "quote": "These schemes rely on assumptions on their computational complexity, which quantum computers can easily bypass.",
+     "start": 200,
+     "end": 311,
+     "chunk_sha256": "a615513aee27adff61b1fdaae7809b183f02156b7af84a4bee81a3cf2b8a56cb",
+     "relation": "constrains",
+     "subject": "assumptions",
+     "object": "schemes",
+     "hedged": true
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "classical assumptions",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2407-13318-p0001",
+     "quote": "However, most existing schemes rely on classical assumptions that are likely to be broken by quantum adversaries.",
+     "start": 389,
+     "end": 502,
+     "chunk_sha256": "a4069b37cd688db6d1d09b7306f25ee6f243e1eae7a8d8c8417a62d30021b819",
+     "relation": "constrains",
+     "subject": "classical assumptions",
+     "object": "existing schemes",
+     "hedged": true
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "hardness",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2011-01032-p0001",
+     "quote": "The security of multivariate cryptosystems and digital signature schemes relies on the hardness of solving a system of polynomial equations over a finite field.",
+     "start": 62,
+     "end": 222,
+     "chunk_sha256": "0bb37e29b44e4f19c64683a332f7e22a2eee006613a38fa22499e949f2dbee83",
+     "relation": "constrains",
+     "subject": "hardness",
+     "object": "digital signature schemes",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "hardness of DDH problem",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "wikipedia-computational-diffie-hellman-assumption-p0006",
+     "quote": "Many cryptographic schemes that are constructed from the CDH problem rely in fact on the hardness of the DDH problem.",
+     "start": 0,
+     "end": 117,
+     "chunk_sha256": "56e3ec6ffa653ec1c8f36852602a0a4940da30c97f7d318fc1d5287b15fe0d34",
+     "relation": "constrains",
+     "subject": "hardness of DDH problem",
+     "object": "cryptographic schemes",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "numerous finite field multiplications",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2006-14317-p0001",
+     "quote": "However, the SIKE scheme requires numerous finite field multiplications for its isogeny computation, and hence suffers from slow encryption and decryption process.",
+     "start": 239,
+     "end": 402,
+     "chunk_sha256": "6027eb3f7ad457654fd9b76cfde92181a1f8954e8ae22acc9f53b833c4a73ad6",
+     "relation": "constrains",
+     "subject": "numerous finite field multiplications",
+     "object": "SIKE scheme",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "sensors",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "1509-06813-p0001",
+     "quote": "Some schemes employ elliptic curve cryptography for better security but require sensors with strict resource constraints to perform computationally expensive scalar-point multiplications; despite the increased computational requirements, these schemes do not provide user anonymity.",
+     "start": 825,
+     "end": 1107,
+     "chunk_sha256": "1fcb5f90c4dd23cd354f2562ffc5290c7aad91decf615e42a94cc9bff00c7cef",
+     "relation": "constrains",
+     "subject": "sensors",
+     "object": "schemes",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   }
+  ],
+  "composition": {
+   "status": "requires_review",
+   "bridges": [
+    {
+     "link": 1,
+     "requested": "curves",
+     "source_term": "called pairing friendly elliptic curves",
+     "citation": {
+      "document_id": "1605-02328-p0001",
+      "quote": "Pairing-based cryptographic schemes require so-called pairing-friendly elliptic curves, which have special properties.",
+      "start": 82,
+      "end": 200,
+      "chunk_sha256": "9a4b16e3f789b466a2b6a42f43465331f64f70a958d08798f81d53a3f5574669",
+      "relation": "constrains",
+      "subject": "called pairing friendly elliptic curves",
+      "object": "Pairing based cryptographic schemes",
+      "hedged": false,
+      "endpoint_match": "contained"
+     },
+     "status": "requires_review",
+     "kind": "modifier",
+     "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+    }
+   ],
+   "qualifications": [],
+   "source_contexts": [],
+   "scope_differences": [],
+   "context_coverage": "not_recorded",
+   "interaction": {
+    "status": "not_applicable",
+    "reason": "Individual effects do not establish a joint interaction."
+   },
+   "assumptions": [
+    "Source terms denote compatible quantities and settings.",
+    "Composed source relationships are not causal identification."
+   ],
+   "scientific_validity": "not_established"
+  },
+  "novelty_review": {
+   "requested": false,
+   "kb_status": "not_requested",
+   "matches": [],
+   "external_status": "not_requested",
+   "external_matches": [],
+   "prior_art_status": "not_checked",
+   "scientific_novelty": "not_established"
+  },
+  "research_actions": [
+   {
+    "id": "bridge_review",
+    "kind": "semantic",
+    "instruction": "Resolve the listed endpoint meanings and source-setting differences."
+   },
+   {
+    "id": "6c0ae71cb98cc186",
+    "kind": "variable",
+    "term": "block creators",
+    "requirement": "intervention levels",
+    "instruction": "Supply intervention levels for block creators."
+   },
+   {
+    "id": "5533f11201719c94",
+    "kind": "variable",
+    "term": "block creators",
+    "requirement": "feasible intervention or justified observational design",
+    "instruction": "Supply feasible intervention or justified observational design for block creators."
+   },
+   {
+    "id": "44ea6b5398c60c73",
+    "kind": "variable",
+    "term": "Pairing based cryptographic schemes",
+    "requirement": "measurement procedure",
+    "instruction": "Supply measurement procedure for Pairing based cryptographic schemes."
+   },
+   {
+    "id": "c44ae4176e1fefba",
+    "kind": "variable",
+    "term": "Pairing based cryptographic schemes",
+    "requirement": "unit or explicit categorical scale",
+    "instruction": "Supply unit or explicit categorical scale for Pairing based cryptographic schemes."
+   },
+   {
+    "id": "fd98234c91bfb0c4",
+    "kind": "variable",
+    "term": "Pairing based cryptographic schemes",
+    "requirement": "a measurable outcome (this term is not a metric)",
+    "instruction": "Supply a measurable outcome (this term is not a metric) for Pairing based cryptographic schemes."
+   },
+   {
+    "id": "2a28cdcba014942c",
+    "kind": "variable",
+    "term": "curves",
+    "requirement": "measurement procedure",
+    "instruction": "Supply measurement procedure for curves."
+   },
+   {
+    "id": "337200179243e081",
+    "kind": "variable",
+    "term": "curves",
+    "requirement": "unit or explicit categorical scale",
+    "instruction": "Supply unit or explicit categorical scale for curves."
+   },
+   {
+    "id": "ed73fcf363a41e96",
+    "kind": "protocol",
+    "requirement": "replicates",
+    "instruction": "Supply replicates."
+   },
+   {
+    "id": "152d768f932c8895",
+    "kind": "protocol",
+    "requirement": "acceptance_criterion",
+    "instruction": "Supply acceptance_criterion."
+   },
+   {
+    "id": "575285a148363b8f",
+    "kind": "composition",
+    "requirement": "Resolve semantic, scope or evidence concerns.",
+    "instruction": "Supply Resolve semantic, scope or evidence concerns."
+   },
+   {
+    "id": "novelty_review",
+    "kind": "novelty",
+    "instruction": "Compare this exact proposal with current literature; inspect overlap candidates and document coverage."
+   },
+   {
+    "id": "execute_reviewed_plan",
+    "kind": "execution",
+    "instruction": "After resolving requirements, execute the reviewed protocol and supply measurements; this node has not run an experiment."
+   }
+  ],
+  "test_plan": {
+   "design": "mediation",
+   "manipulate": [
+    "block creators"
+   ],
+   "measure": [
+    "Pairing based cryptographic schemes"
+   ],
+   "mediator": "curves",
+   "controls": [
+    "assumptions",
+    "classical assumptions",
+    "hardness",
+    "hardness of DDH problem",
+    "numerous finite field multiplications",
+    "sensors"
+   ],
+   "steps": [
+    "Vary block creators across matched settings and measure Pairing based cryptographic schemes.",
+    "Review candidate controls (assumptions, classical assumptions, hardness, hardness of DDH problem, numerous finite field multiplications, sensors) for timing, feasibility and causal role before adjustment.",
+    "Repeat with curves held fixed or blocked to test whether it carries the effect."
+   ],
+   "fails_if": "Pairing based cryptographic schemes does not change when block creators varies with the controls fixed, or holding curves fixed leaves the effect unchanged.",
+   "variable_types": {
+    "a": "unknown",
+    "b": "unknown",
+    "c": "intervention"
+   },
+   "design_reason": "The exposure can be manipulated directly.",
+   "variables": [
+    {
+     "term": "block creators",
+     "role": "intervention",
+     "definition": {},
+     "missing": [
+      "intervention levels",
+      "feasible intervention or justified observational design"
+     ],
+     "source_hints": [],
+     "provenance": "not_defined"
+    },
+    {
+     "term": "Pairing based cryptographic schemes",
+     "role": "outcome",
+     "definition": {},
+     "missing": [
+      "measurement procedure",
+      "unit or explicit categorical scale",
+      "a measurable outcome (this term is not a metric)"
+     ],
+     "source_hints": [],
+     "provenance": "not_defined"
+    },
+    {
+     "term": "curves",
+     "role": "mediator",
+     "definition": {},
+     "missing": [
+      "measurement procedure",
+      "unit or explicit categorical scale"
+     ],
+     "source_hints": [
+      {
+       "document_id": "0710-2363-p0001",
+       "quote": "We introduce the \\textit{signature} of a Dirichlet character (in the multiplicative group case) or principal homogeneous space (in the elliptic curve case), which is a measure of the ramification at certain places.",
+       "start": 280,
+       "end": 494,
+       "chunk_sha256": "64d84e6bb6d5fe36867fd3a23f7499910e715ae6b15503fbb05582d3d28490a7",
+       "qualification": "measurement_hint_not_validated_definition"
+      },
+      {
+       "document_id": "1211-0215-p0001",
+       "quote": "Five years ago, Lane Hughston showed that some of the symmetric informationally complete positive operator valued measures (SICs) in dimension 3 coincide with the Hesse configuration (a structure well known to algebraic geometers, which arises from the torsion points of a certain elliptic curve).",
+       "start": 47,
+       "end": 344,
+       "chunk_sha256": "442ca5682b86aa9430fc8dc9f03bd8f812f0cf9528f2d9660c082f30cb4f891c",
+       "qualification": "measurement_hint_not_validated_definition"
+      },
+      {
+       "document_id": "2307-09610-p0001",
+       "quote": "The use of pairing on elliptic curves has emerged as a vibrant field of research that provides enhanced security measures for the next generation of cryptographic systems.",
+       "start": 314,
+       "end": 485,
+       "chunk_sha256": "dad2c2eab5cb40c27d6c3cca1377a8b1ca2862b8ea17805db5a5756f5fc93d54",
+       "qualification": "measurement_hint_not_validated_definition"
+      }
+     ],
+     "provenance": "not_defined"
+    }
+   ],
+   "protocol": {},
+   "missing_requirements": [
+    {
+     "kind": "variable",
+     "term": "block creators",
+     "requirement": "intervention levels"
+    },
+    {
+     "kind": "variable",
+     "term": "block creators",
+     "requirement": "feasible intervention or justified observational design"
+    },
+    {
+     "kind": "variable",
+     "term": "Pairing based cryptographic schemes",
+     "requirement": "measurement procedure"
+    },
+    {
+     "kind": "variable",
+     "term": "Pairing based cryptographic schemes",
+     "requirement": "unit or explicit categorical scale"
+    },
+    {
+     "kind": "variable",
+     "term": "Pairing based cryptographic schemes",
+     "requirement": "a measurable outcome (this term is not a metric)"
+    },
+    {
+     "kind": "variable",
+     "term": "curves",
+     "requirement": "measurement procedure"
+    },
+    {
+     "kind": "variable",
+     "term": "curves",
+     "requirement": "unit or explicit categorical scale"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "replicates"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "acceptance_criterion"
+    },
+    {
+     "kind": "composition",
+     "requirement": "Resolve semantic, scope or evidence concerns."
+    }
+   ],
+   "readiness": "needs_input",
+   "executed": false,
+   "control_policy": "Candidate controls require causal review; do not adjust automatically.",
+   "statistical_validity": "not_established",
+   "mediators": [
+    "curves"
+   ],
+   "suggested_procedures": {
+    "curves": [
+     {
+      "document_id": "0811-3434-p0001",
+      "quote": "We construct Weil numbers corresponding to genus-2 curves with $p$-rank 1 over the finite field $\\F_{p^2}$ of $p^2$ elements.",
+      "source": "existing_setup",
+      "qualification": "suggested_not_validated"
+     },
+     {
+      "document_id": "1706-06752-p0001",
+      "quote": "The estimates are derived from a simulation of a Toffoli gate network for controlled elliptic curve point addition, implemented within the framework of the quantum computing software tool suite LIQ$Ui|\\rangle$.",
+      "source": "existing_setup",
+      "qualification": "suggested_not_validated"
+     },
+     {
+      "document_id": "1706-06752-p0001",
+      "quote": "We are able to classically simulate the Toffoli networks corresponding to the controlled elliptic curve point addition as the core piece of Shor's algorithm for the NIST standard curves P-192, P-224, P-256, P-384 and P-521.",
+      "source": "existing_setup",
+      "qualification": "suggested_not_validated"
+     }
+    ]
+   }
+  },
+  "relation_edges": 686,
+  "bridge_check": "encoder",
+  "encoded_terms": 714,
+  "graph_reused": false,
+  "incomplete": false,
+  "stop_reason": null,
+  "budget_used": {
+   "rounds": 0,
+   "candidates": 0,
+   "edges": 700,
+   "bytes": 330224,
+   "seconds": 1.907
+  },
+  "snapshot": {
+   "as_of": 1796704505,
+   "chunk_count": 3038,
+   "fingerprint": "fddbc68dd11d9d96dce3433777098c971fbd8255e60621d0059834a756a13637"
+  },
+  "progress": {
+   "status": "initial_review",
+   "focus": null,
+   "new_source_evidence": null,
+   "requirements_resolved": false,
+   "reviewed_action_count": 0
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Deepen idea 2",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "1911-11287-p0001",
+    "excerpt": "In the considered architecture, the curves are pseudorandomly determined by block creators, chosen to be cryptographically secure and changed every epoch.",
+    "role": "answer",
+    "start": 240,
+    "end": 394,
+    "chunk_sha256": "961093f41f4d00541e3a811afe287ae5116a7dd299e8e63c876e7519a331d8ef"
+   },
+   {
+    "document_id": "1605-02328-p0001",
+    "excerpt": "Pairing-based cryptographic schemes require so-called pairing-friendly elliptic curves, which have special properties.",
+    "role": "answer",
+    "start": 82,
+    "end": 200,
+    "chunk_sha256": "9a4b16e3f789b466a2b6a42f43465331f64f70a958d08798f81d53a3f5574669"
+   }
+  ],
+  "calculations": []
+ }
+}
