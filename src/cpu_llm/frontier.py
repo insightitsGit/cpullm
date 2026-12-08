@@ -685,6 +685,8 @@ class RelationGraph:
         skey, okey = term_key(subject), term_key(obj)
         if not skey or not okey:
             return
+        if okey in _NON_QUANTITY or skey in _TOXIC_ENTITY or okey in _TOXIC_ENTITY:
+            return                              # mis-extracted non-quantity object, or off-topic entity
         proof = _proof(row, sentence, chunk_hash)
         if proof is None:
             return
@@ -932,6 +934,41 @@ def strength_gap(have, need):
     return None
 
 
+# --- Tier-2 hub disambiguation. A bare polysemous noun used as a chain hub ("protocols" in cryptography
+# vs networking, "security" / "curves" / "count" across unrelated papers) is not a reliable identity: an
+# exact string match joins two different referents. Joining on such a hub demands shared source context.
+_POLYSEMOUS_HUB = frozenset('protocol protocols security curve curves count counts complexity implementation '
+                            'implementations attack attacks ability scheme schemes system systems problem '
+                            'problems structure structures operation operations method methods approach '
+                            'approaches application applications cost costs bound bounds performance model '
+                            'models framework frameworks technique techniques'.split())
+
+# Objects that are not real quantities: "X is of interest" / "has attracted interest" mis-extracts as
+# "X causes interest", which then recombines everywhere. Such an object makes the edge unusable.
+_NON_QUANTITY = frozenset('interest interests attention importance popularity relevance concern focus '
+                          'prominence note significance'.split())
+
+# Specific off-topic entities that recombine noisily. "block creators" is blockchain block production
+# (doc about pseudorandom on-chain curves), not cryptanalysis; it glues onto every "curves" edge.
+_TOXIC_ENTITY = frozenset({'block creators', 'block creator'})
+
+
+def _hub_context_ok(left_edge, right_edge, hub_key):
+    """Whether two edges joined on a polysemous hub plausibly share a referent: they cite a common source
+    document, or their proof sentences share two *meaningful* content words beyond the hub (generic nouns
+    such as "security"/"system" do not count, so an incidental co-occurrence is not treated as a referent).
+    Disable with ``FRONTIER_HUB_GUARD=0``."""
+    import os
+    if os.environ.get('FRONTIER_HUB_GUARD', '1') == '0':
+        return True
+    if set(left_edge.documents()) & set(right_edge.documents()):
+        return True
+    generic = set(hub_key.split()) | _stop() | _POLYSEMOUS_HUB | _GENERIC_HEAD
+    left_terms = set().union(set(), *(set(_content(_tokens(p['quote']))) for p in left_edge.proofs))
+    right_terms = set().union(set(), *(set(_content(_tokens(p['quote']))) for p in right_edge.proofs))
+    return len((left_terms & right_terms) - generic) >= 2
+
+
 def generate(edges, limits):
     """Yield every relation combination that contains a topic-anchored edge.
 
@@ -1057,6 +1094,9 @@ def abductive_check(candidate, similar=None):
                              similar)
             if bridge is None:
                 return None, 'unrelated_bridge'
+            if bridge is not None and term_head(previous.object_key) in _POLYSEMOUS_HUB \
+                    and not _hub_context_ok(previous, edge, previous.object_key):
+                return None, 'polysemous_hub'
             if bridge < 1.0 and previous.kind in _LOGICAL and edge.kind in _LOGICAL \
                     and strength_gap(previous.object_key, edge.subject_key):
                 return None, 'strength_order'      # "A implies RH" and "GRH implies C" do not give "A implies C"
@@ -1083,6 +1123,10 @@ def abductive_check(candidate, similar=None):
               _join(_Term(first.subject_key, first.subject), _Term(second.subject_key, second.subject), similar))
     if shared is None:
         return None, 'unrelated_bridge'
+    hub_key = first.object_key if candidate.pattern == 'convergent' else first.subject_key
+    if shared is not None and term_head(hub_key) in _POLYSEMOUS_HUB \
+            and not _hub_context_ok(first, second, hub_key):
+        return None, 'polysemous_hub'
     if candidate.pattern == 'convergent':
         signs = {_sign(first.kind), _sign(second.kind)}
         if {first.kind, second.kind} & _LOGICAL:

@@ -1,0 +1,1075 @@
+{
+ "message": "Frontier: index calculus and summation polynomials for the elliptic curve discrete logarithm.",
+ "tenant_id": "ecdlp_full",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "wikipedia-counting-points-on-elliptic-curves-p0020",
+   "quote": "Its computational complexity is dominated by the cost of computing the modular polynomials \u03a8\u2113(X,Y), but as these do not depend on E, they may be computed once and reused.",
+   "start": 201,
+   "end": 371,
+   "chunk_sha256": "581974bf807c85eda9287423e3d21e09aeea66f5f16049ae5a1a9c5381317871",
+   "relation": "constrains",
+   "subject": "cost",
+   "object": "computational complexity",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "2002-07923-p0001",
+   "quote": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+   "start": 1304,
+   "end": 1604,
+   "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3",
+   "relation": "constrains",
+   "subject": "computational complexity of trapdoor discrete logarithm",
+   "object": "security of trilinear maps",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "2501-13733-p0001",
+   "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+   "start": 392,
+   "end": 568,
+   "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+   "relation": "constrains",
+   "subject": "elliptic curve discrete logarithm problem",
+   "object": "protocols",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "1103-4093-p0001",
+   "quote": "Most common public key cryptosystems and public key exchange protocols presently in use, such as the RSA algorithm, Diffie-Hellman, and elliptic curve methods are number theory based and hence depend on the structure of abelian groups.",
+   "start": 76,
+   "end": 311,
+   "chunk_sha256": "15533713ae4200f6e9ef7fb38b264e2a9295a35b296ae2237103d3861dba723e",
+   "relation": "constrains",
+   "subject": "structure of abelian groups",
+   "object": "public key exchange protocols",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "arxiv-https-arxiv-org-abs-math-0603727-p0001",
+   "quote": "We show that the classical Pollard rho algorithm for discrete logarithms produces a collision in expected time O(sqrt(n)(log n)^3).",
+   "start": 45,
+   "end": 176,
+   "chunk_sha256": "b715a5c87b6dc4260a1591f08c9c5fbe961985d8a46b7628df59b1d2d4f81fd7",
+   "relation": "causes",
+   "subject": "classical Pollard rho algorithm for discrete",
+   "object": "collision",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "1607-05901-p0001",
+   "quote": "New Collisions to Improve Pollard's Rho Method of Solving the Discrete Logarithm Problem on Elliptic Curves.",
+   "start": 0,
+   "end": 108,
+   "chunk_sha256": "1bf6d98bf2990ea4ee9c3c56f866d312463fbfc2777d88075da23d07beb00e0f",
+   "relation": "increases",
+   "subject": "Collisions",
+   "object": "Pollard Rho Method",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "2307-02879-p0001",
+   "quote": "The first family of algorithms relies on the correspondence between Drinfeld modules and Anderson motives, reducing the computation to linear algebra over a polynomial ring.",
+   "start": 495,
+   "end": 668,
+   "chunk_sha256": "3438efaabab1476b41870406e75a80d335e302e65b99d24a558aa2498868aae8",
+   "relation": "constrains",
+   "subject": "correspondence",
+   "object": "first family of algorithms",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "wikipedia-index-calculus-algorithm-p0002",
+   "quote": "Dedicated to the discrete logarithm in (\u2124/q\u2124)\u2217 where q is a prime, index calculus leads to a family of algorithms adapted to finite fields and to some families of elliptic curves.",
+   "start": 0,
+   "end": 179,
+   "chunk_sha256": "2e7af27315c44eeea28d91463559504f78693624eab310d2e8232214ec82bfd6",
+   "relation": "causes",
+   "subject": "index calculus",
+   "object": "family of algorithms",
+   "hedged": false,
+   "origin": "dependency_parse"
+  }
+ ],
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "index calculus and summation polynomials for the elliptic curve discrete logarithm",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 60.0,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 50,
+   "min_results": 10
+  },
+  "topic_terms": [
+   "index",
+   "calculus",
+   "summation",
+   "polynomial",
+   "elliptic",
+   "curve",
+   "discrete",
+   "logarithm"
+  ],
+  "focus_terms": [
+   "index",
+   "calculus",
+   "summation",
+   "polynomial",
+   "elliptic",
+   "curve",
+   "discrete",
+   "logarithm"
+  ],
+  "chunk_count": 3038,
+  "candidate_search_complete": true,
+  "deepened": 4,
+  "leading_check": {
+   "requested": 4,
+   "checked": 4,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_sm",
+  "bridge_check": "encoder",
+  "encoded_terms": 142,
+  "folded_pairs": 0,
+  "hub_deferred": 0,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 7,
+   "dropped_ids": [
+    "45a545827893",
+    "27b6edac0d38",
+    "46519bb3d548",
+    "8e0aedffbac5",
+    "2150de95fedb",
+    "9fd9a40482d4",
+    "a01feffe7cbb"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "calculus",
+    "curve",
+    "discrete",
+    "elliptic",
+    "index",
+    "logarithm",
+    "polynomial",
+    "summation"
+   ],
+   "matched_chunks": 1484,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "3992e385f74a",
+    "text": "cost may constrain security of trilinear maps through computational complexity (read as computational complexity of trapdoor discrete logarithm).",
+    "pattern": "chain",
+    "relation": "constrains",
+    "anchors": [
+     "cost",
+     "security of trilinear maps"
+    ],
+    "via": [
+     "computational complexity (read as computational complexity of trapdoor discrete logarithm)"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "wikipedia-counting-points-on-elliptic-curves-p0020",
+     "2002-07923-p0001"
+    ],
+    "citations": [
+     {
+      "document_id": "wikipedia-counting-points-on-elliptic-curves-p0020",
+      "quote": "Its computational complexity is dominated by the cost of computing the modular polynomials \u03a8\u2113(X,Y), but as these do not depend on E, they may be computed once and reused.",
+      "start": 201,
+      "end": 371,
+      "chunk_sha256": "581974bf807c85eda9287423e3d21e09aeea66f5f16049ae5a1a9c5381317871",
+      "relation": "constrains",
+      "subject": "cost",
+      "object": "computational complexity",
+      "hedged": true,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "2002-07923-p0001",
+      "quote": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+      "start": 1304,
+      "end": 1604,
+      "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3",
+      "relation": "constrains",
+      "subject": "computational complexity of trapdoor discrete logarithm",
+      "object": "security of trilinear maps",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.606,
+     "novelty": 0.517
+    },
+    "falsification_test": "Compare settings where cost differs while other inputs are matched. The hypothesis fails if security of trilinear maps does not stay bounded with cost, or if fixing computational complexity (read as computational complexity of trapdoor discrete logarithm) removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": "INSUFFICIENT_SUPPORT",
+    "hub": "computational complexity",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_review",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "constrains",
+      "status": "consistent",
+      "observed": [
+       "constrains"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "computational complexity",
+        "source_term": "computational complexity of trapdoor discrete logarithm",
+        "citation": {
+         "document_id": "2002-07923-p0001",
+         "quote": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+         "start": 1304,
+         "end": 1604,
+         "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3",
+         "relation": "constrains",
+         "subject": "computational complexity of trapdoor discrete logarithm",
+         "object": "security of trilinear maps",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "wikipedia-counting-points-on-elliptic-curves-p0020",
+         "quote": "Its computational complexity is dominated by the cost of computing the modular polynomials \u03a8\u2113(X,Y), but as these do not depend on E, they may be computed once and reused.",
+         "start": 201,
+         "end": 371,
+         "chunk_sha256": "581974bf807c85eda9287423e3d21e09aeea66f5f16049ae5a1a9c5381317871",
+         "relation": "constrains",
+         "subject": "cost",
+         "object": "computational complexity",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "mediation",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "cost",
+       "target": "computational complexity",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "computational complexity",
+       "target": "security of trilinear maps",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 1.0,
+     "chain_strength": 1.0,
+     "not_applicable": 2,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "applied",
+       "value": 0.4826,
+       "label": "best relation-parallel chain in the population",
+       "detail": {
+        "like": "classical Pollard rho algorithm for discrete may increase Pollard Rho Method through collision."
+       }
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "applied",
+       "value": 0.761,
+       "label": "nearest prior candidate by outcome",
+       "detail": {
+        "like": "correspondence and index calculus may interact in their effect on first family of algorithms."
+       }
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 1.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "normalised twin-network response"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 0.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 1.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 1.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.6,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 2
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 3
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 0.5,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 2
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.7923,
+     "by_family": {
+      "logic": {
+       "mean": 0.8,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.9333,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.6154,
+       "n": 5
+      }
+     },
+     "applied": 16,
+     "support": {
+      "high": [
+       "abductive",
+       "argumentation",
+       "case_based",
+       "causal",
+       "compositional",
+       "evidential",
+       "fuzzy",
+       "modal",
+       "nonmonotonic",
+       "possibilistic",
+       "probabilistic"
+      ],
+      "low": [
+       "counterfactual",
+       "deductive"
+      ],
+      "spread": 1.0
+     },
+     "conflict": true,
+     "rationale": "supported by abductive, argumentation, case_based, causal, compositional, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual, deductive; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.80, uncertainty 0.93, structural 0.62.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    }
+   },
+   {
+    "id": "b1aa6a88c833",
+    "text": "elliptic curve discrete logarithm problem and structure of abelian groups may jointly constrain protocols, so relieving one may shift the bottleneck to the other.",
+    "pattern": "convergent",
+    "relation": "co_constrain",
+    "anchors": [
+     "elliptic curve discrete logarithm problem",
+     "structure of abelian groups",
+     "protocols"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "2501-13733-p0001",
+     "1103-4093-p0001"
+    ],
+    "citations": [
+     {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "relation": "constrains",
+      "subject": "elliptic curve discrete logarithm problem",
+      "object": "protocols",
+      "hedged": true,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "1103-4093-p0001",
+      "quote": "Most common public key cryptosystems and public key exchange protocols presently in use, such as the RSA algorithm, Diffie-Hellman, and elliptic curve methods are number theory based and hence depend on the structure of abelian groups.",
+      "start": 76,
+      "end": 311,
+      "chunk_sha256": "15533713ae4200f6e9ef7fb38b264e2a9295a35b296ae2237103d3861dba723e",
+      "relation": "constrains",
+      "subject": "structure of abelian groups",
+      "object": "public key exchange protocols",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.534,
+     "novelty": 0.6
+    },
+    "falsification_test": "Relieve elliptic curve discrete logarithm problem alone while measuring protocols. The hypothesis fails if protocols keeps improving without structure of abelian groups becoming the binding limit, or if relieving structure of abelian groups alone has no effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "protocol",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_review",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "co_constrain",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "protocols",
+        "source_term": "public key exchange protocols",
+        "citation": {
+         "document_id": "1103-4093-p0001",
+         "quote": "Most common public key cryptosystems and public key exchange protocols presently in use, such as the RSA algorithm, Diffie-Hellman, and elliptic curve methods are number theory based and hence depend on the structure of abelian groups.",
+         "start": 76,
+         "end": 311,
+         "chunk_sha256": "15533713ae4200f6e9ef7fb38b264e2a9295a35b296ae2237103d3861dba723e",
+         "relation": "constrains",
+         "subject": "structure of abelian groups",
+         "object": "public key exchange protocols",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "2501-13733-p0001",
+         "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+         "start": 392,
+         "end": 568,
+         "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+         "relation": "constrains",
+         "subject": "elliptic curve discrete logarithm problem",
+         "object": "protocols",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "untested",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "2x2 factorial",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "elliptic curve discrete logarithm problem",
+       "target": "protocols",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "structure of abelian groups",
+       "target": "protocols",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   },
+   {
+    "id": "ec66777b94f4",
+    "text": "classical Pollard rho algorithm for discrete may increase Pollard Rho Method through collision.",
+    "pattern": "chain",
+    "relation": "increases",
+    "anchors": [
+     "classical Pollard rho algorithm for discrete",
+     "Pollard Rho Method"
+    ],
+    "via": [
+     "collision"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "arxiv-https-arxiv-org-abs-math-0603727-p0001",
+     "1607-05901-p0001"
+    ],
+    "citations": [
+     {
+      "document_id": "arxiv-https-arxiv-org-abs-math-0603727-p0001",
+      "quote": "We show that the classical Pollard rho algorithm for discrete logarithms produces a collision in expected time O(sqrt(n)(log n)^3).",
+      "start": 45,
+      "end": 176,
+      "chunk_sha256": "b715a5c87b6dc4260a1591f08c9c5fbe961985d8a46b7628df59b1d2d4f81fd7",
+      "relation": "causes",
+      "subject": "classical Pollard rho algorithm for discrete",
+      "object": "collision",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "1607-05901-p0001",
+      "quote": "New Collisions to Improve Pollard's Rho Method of Solving the Discrete Logarithm Problem on Elliptic Curves.",
+      "start": 0,
+      "end": 108,
+      "chunk_sha256": "1bf6d98bf2990ea4ee9c3c56f866d312463fbfc2777d88075da23d07beb00e0f",
+      "relation": "increases",
+      "subject": "Collisions",
+      "object": "Pollard Rho Method",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.58,
+     "novelty": 0.517
+    },
+    "falsification_test": "Compare settings where classical Pollard rho algorithm for discrete differs while other inputs are matched. The hypothesis fails if Pollard Rho Method does not rise with classical Pollard rho algorithm for discrete, or if fixing collision removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "collision",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "testable",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "increases",
+      "status": "consistent",
+      "observed": [
+       "increases"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "conditional",
+      "bridges": [],
+      "qualifications": [],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "mediation",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "classical Pollard rho algorithm for discrete",
+       "target": "collision",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "collision",
+       "target": "Pollard Rho Method",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2cc677a52eb",
+    "text": "correspondence and index calculus may interact in their effect on first family of algorithms.",
+    "pattern": "convergent",
+    "relation": "jointly_affect",
+    "anchors": [
+     "correspondence",
+     "index calculus",
+     "first family of algorithms"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "2307-02879-p0001",
+     "wikipedia-index-calculus-algorithm-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "2307-02879-p0001",
+      "quote": "The first family of algorithms relies on the correspondence between Drinfeld modules and Anderson motives, reducing the computation to linear algebra over a polynomial ring.",
+      "start": 495,
+      "end": 668,
+      "chunk_sha256": "3438efaabab1476b41870406e75a80d335e302e65b99d24a558aa2498868aae8",
+      "relation": "constrains",
+      "subject": "correspondence",
+      "object": "first family of algorithms",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "wikipedia-index-calculus-algorithm-p0002",
+      "quote": "Dedicated to the discrete logarithm in (\u2124/q\u2124)\u2217 where q is a prime, index calculus leads to a family of algorithms adapted to finite fields and to some families of elliptic curves.",
+      "start": 0,
+      "end": 179,
+      "chunk_sha256": "2e7af27315c44eeea28d91463559504f78693624eab310d2e8232214ec82bfd6",
+      "relation": "causes",
+      "subject": "index calculus",
+      "object": "family of algorithms",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.555,
+     "novelty": 0.55
+    },
+    "falsification_test": "Vary correspondence and index calculus separately and together. The hypothesis fails if the joint change in first family of algorithms equals the sum of the separate changes.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "first family of algorithm",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_review",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "jointly_affect",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "first family of algorithms",
+        "source_term": "family of algorithms",
+        "citation": {
+         "document_id": "wikipedia-index-calculus-algorithm-p0002",
+         "quote": "Dedicated to the discrete logarithm in (\u2124/q\u2124)\u2217 where q is a prime, index calculus leads to a family of algorithms adapted to finite fields and to some families of elliptic curves.",
+         "start": 0,
+         "end": 179,
+         "chunk_sha256": "2e7af27315c44eeea28d91463559504f78693624eab310d2e8232214ec82bfd6",
+         "relation": "causes",
+         "subject": "index calculus",
+         "object": "family of algorithms",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 1,
+        "citation": {
+         "document_id": "wikipedia-index-calculus-algorithm-p0002",
+         "quote": "Dedicated to the discrete logarithm in (\u2124/q\u2124)\u2217 where q is a prime, index calculus leads to a family of algorithms adapted to finite fields and to some families of elliptic curves.",
+         "start": 0,
+         "end": 179,
+         "chunk_sha256": "2e7af27315c44eeea28d91463559504f78693624eab310d2e8232214ec82bfd6",
+         "relation": "causes",
+         "subject": "index calculus",
+         "object": "family of algorithms",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "untested",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "2x2 factorial",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "correspondence",
+       "target": "first family of algorithms",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "index calculus",
+       "target": "first family of algorithms",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   }
+  ],
+  "survivors": 11,
+  "candidates_generated": 757,
+  "candidates_passed": {
+   "abductive": 335,
+   "deductive": 335,
+   "pre_thinker": 11
+  },
+  "candidates_rejected": {
+   "abductive:incoherent_composition": 3,
+   "abductive:no_explanatory_relation": 36,
+   "abductive:polysemous_hub": 121,
+   "abductive:unrelated_bridge": 262,
+   "pre_thinker:artefact": 30,
+   "pre_thinker:circular": 2,
+   "pre_thinker:generic_term": 2,
+   "pre_thinker:malformed": 270,
+   "pre_thinker:restates_source": 2,
+   "pre_thinker:single_source": 18
+  },
+  "relation_edges": 681,
+  "scoped_edges": 193,
+  "budget_used": {
+   "rounds": 3,
+   "candidates": 757,
+   "edges": 695,
+   "bytes": 338234,
+   "seconds": 4.797
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 4,
+   "target_min": 10,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1796707526,
+   "chunk_count": 3038
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "index calculus and summation polynomials for the elliptic curve discrete logarithm",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [],
+   "rotations": [],
+   "status": "insufficient_evidence",
+   "stop_reason": "no_structural_mapping",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 6,
+    "edges": 4,
+    "bytes": 1657
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 4,
+    "alignments_checked": 2,
+    "best_alignment": 0.5184865729502497,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 0
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 8,
+   "flagged_chunks": 0,
+   "flagged_hypotheses": 0,
+   "by_issue": {}
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: index calculus and summation polynomials for the elliptic curve discrete logarithm.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "wikipedia-counting-points-on-elliptic-curves-p0020",
+    "excerpt": "Its computational complexity is dominated by the cost of computing the modular polynomials \u03a8\u2113(X,Y), but as these do not depend on E, they may be computed once and reused.",
+    "role": "answer",
+    "start": 201,
+    "end": 371,
+    "chunk_sha256": "581974bf807c85eda9287423e3d21e09aeea66f5f16049ae5a1a9c5381317871"
+   },
+   {
+    "document_id": "2002-07923-p0001",
+    "excerpt": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+    "role": "answer",
+    "start": 1304,
+    "end": 1604,
+    "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3"
+   },
+   {
+    "document_id": "2501-13733-p0001",
+    "excerpt": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+    "role": "answer",
+    "start": 392,
+    "end": 568,
+    "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f"
+   },
+   {
+    "document_id": "1103-4093-p0001",
+    "excerpt": "Most common public key cryptosystems and public key exchange protocols presently in use, such as the RSA algorithm, Diffie-Hellman, and elliptic curve methods are number theory based and hence depend on the structure of abelian groups.",
+    "role": "answer",
+    "start": 76,
+    "end": 311,
+    "chunk_sha256": "15533713ae4200f6e9ef7fb38b264e2a9295a35b296ae2237103d3861dba723e"
+   },
+   {
+    "document_id": "arxiv-https-arxiv-org-abs-math-0603727-p0001",
+    "excerpt": "We show that the classical Pollard rho algorithm for discrete logarithms produces a collision in expected time O(sqrt(n)(log n)^3).",
+    "role": "answer",
+    "start": 45,
+    "end": 176,
+    "chunk_sha256": "b715a5c87b6dc4260a1591f08c9c5fbe961985d8a46b7628df59b1d2d4f81fd7"
+   },
+   {
+    "document_id": "1607-05901-p0001",
+    "excerpt": "New Collisions to Improve Pollard's Rho Method of Solving the Discrete Logarithm Problem on Elliptic Curves.",
+    "role": "answer",
+    "start": 0,
+    "end": 108,
+    "chunk_sha256": "1bf6d98bf2990ea4ee9c3c56f866d312463fbfc2777d88075da23d07beb00e0f"
+   },
+   {
+    "document_id": "2307-02879-p0001",
+    "excerpt": "The first family of algorithms relies on the correspondence between Drinfeld modules and Anderson motives, reducing the computation to linear algebra over a polynomial ring.",
+    "role": "answer",
+    "start": 495,
+    "end": 668,
+    "chunk_sha256": "3438efaabab1476b41870406e75a80d335e302e65b99d24a558aa2498868aae8"
+   },
+   {
+    "document_id": "wikipedia-index-calculus-algorithm-p0002",
+    "excerpt": "Dedicated to the discrete logarithm in (\u2124/q\u2124)\u2217 where q is a prime, index calculus leads to a family of algorithms adapted to finite fields and to some families of elliptic curves.",
+    "role": "answer",
+    "start": 0,
+    "end": 179,
+    "chunk_sha256": "2e7af27315c44eeea28d91463559504f78693624eab310d2e8232214ec82bfd6"
+   }
+  ],
+  "calculations": []
+ }
+}
