@@ -1,0 +1,79 @@
+{
+ "schema": "ecdsa-dual-node-verification-v1",
+ "namespace": "ecdsamath",
+ "claim_status": "deterministic-check",
+ "nodes_used": [
+  "math",
+  "derive"
+ ],
+ "all_matched": true,
+ "probes": [
+  {
+   "node": "math",
+   "label": "field prime p == 2^256 - 2^32 - 977",
+   "request": "Calculate 2**256 - 2**32 - 977",
+   "expected": "115792089237316195423570985008687907853269984665640564039457584007908834671663",
+   "status": "computed",
+   "answer": "115792089237316195423570985008687907853269984665640564039457584007908834671663",
+   "method": "recomputed with exact fractions independently of the solver",
+   "matches": true
+  },
+  {
+   "node": "math",
+   "label": "reuse residual sig1  s1*k - h1 - r*d == 0 (toy n=23)",
+   "request": "Calculate (16*5 - 3 - 11*7)",
+   "expected": "0",
+   "status": "computed",
+   "answer": "0",
+   "method": "recomputed with exact fractions independently of the solver",
+   "matches": true
+  },
+  {
+   "node": "math",
+   "label": "reuse residual sig2  s2*k - h2 - r*d == -46 (toy n=23)",
+   "request": "Calculate (8*5 - 9 - 11*7)",
+   "expected": "-46",
+   "status": "computed",
+   "answer": "-46",
+   "method": "recomputed with exact fractions independently of the solver",
+   "matches": true
+  },
+  {
+   "node": "math",
+   "label": "reuse residual sig2 / n integer => divisible",
+   "request": "Calculate (8*5 - 9 - 11*7) / 23",
+   "expected": "-2",
+   "status": "computed",
+   "answer": "-2",
+   "method": "recomputed with exact fractions independently of the solver",
+   "matches": true
+  },
+  {
+   "node": "derive",
+   "label": "private-key term cancels on subtraction (reuse crux)",
+   "statement": "Show (a + r*d) - (b + r*d) = a - b",
+   "expected_status": "derived",
+   "status": "derived",
+   "matches": true,
+   "reason": "None"
+  },
+  {
+   "node": "derive",
+   "label": "regrouping the signing residue is an identity",
+   "statement": "Show (s*k - h) - r*d = s*k - h - r*d",
+   "expected_status": "derived",
+   "status": "derived",
+   "matches": true,
+   "reason": "None"
+  },
+  {
+   "node": "derive",
+   "label": "conditional r*d = s*k - h is NOT a free identity (correctly refused)",
+   "statement": "Show r*d = s*k - h",
+   "expected_status": "refuted",
+   "status": "refuted",
+   "matches": true,
+   "reason": "The two sides differ at the point shown, so the statement is not an identity."
+  }
+ ]
+}
