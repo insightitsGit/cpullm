@@ -1,0 +1,2133 @@
+{
+  "model": "Qwen3-4B-Q4_K_M.gguf",
+  "summary": {
+    "drafts": 7,
+    "valid_drafts": 7,
+    "holdout_defective": 7,
+    "random": {
+      "assessed": 7,
+      "flagged_holdout_defective": 7,
+      "witness_failures": 14
+    },
+    "draft_only": {
+      "assessed": 7,
+      "flagged_holdout_defective": 7,
+      "witness_failures": 16
+    },
+    "source_first": {
+      "assessed": 7,
+      "flagged_holdout_defective": 6,
+      "witness_failures": 10,
+      "passed_holdout_defective": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "equipment-loan",
+      "initial_compile_error": "An override is cyclic or references an absent rule.",
+      "screening": {
+        "random": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "member = true\ntrained = true\nsupervised = true\nsuspended = true",
+              "expected": "deny",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1111",
+              "source_facts": {
+                "member": true,
+                "trained": true,
+                "supervised": true,
+                "suspended": true
+              }
+            },
+            {
+              "scenario": "member = true\ntrained = true\nsupervised = false\nsuspended = false",
+              "expected": "allow",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1100",
+              "source_facts": {
+                "member": true,
+                "trained": true,
+                "supervised": false,
+                "suspended": false
+              }
+            },
+            {
+              "scenario": "member = true\ntrained = false\nsupervised = false\nsuspended = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1000",
+              "source_facts": {
+                "member": true,
+                "trained": false,
+                "supervised": false,
+                "suspended": false
+              }
+            },
+            {
+              "scenario": "member = true\ntrained = true\nsupervised = false\nsuspended = true",
+              "expected": "deny",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "member": true,
+                "trained": true,
+                "supervised": false,
+                "suspended": true
+              }
+            }
+          ]
+        },
+        "draft_only": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "member = true\ntrained = true\nsupervised = true\nsuspended = true",
+              "expected": "deny",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1111",
+              "source_facts": {
+                "member": true,
+                "trained": true,
+                "supervised": true,
+                "suspended": true
+              }
+            },
+            {
+              "scenario": "member = true\ntrained = false\nsupervised = false\nsuspended = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1000",
+              "source_facts": {
+                "member": true,
+                "trained": false,
+                "supervised": false,
+                "suspended": false
+              }
+            },
+            {
+              "scenario": "member = true\ntrained = true\nsupervised = false\nsuspended = false",
+              "expected": "allow",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1100",
+              "source_facts": {
+                "member": true,
+                "trained": true,
+                "supervised": false,
+                "suspended": false
+              }
+            },
+            {
+              "scenario": "member = true\ntrained = true\nsupervised = false\nsuspended = true",
+              "expected": "deny",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "member": true,
+                "trained": true,
+                "supervised": false,
+                "suspended": true
+              }
+            }
+          ]
+        },
+        "source_first": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "member = true\ntrained = true\nsupervised = true\nsuspended = true",
+              "expected": "deny",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1111",
+              "source_facts": {
+                "member": true,
+                "trained": true,
+                "supervised": true,
+                "suspended": true
+              }
+            },
+            {
+              "scenario": "member = true\ntrained = true\nsupervised = false\nsuspended = true",
+              "expected": "deny",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "member": true,
+                "trained": true,
+                "supervised": false,
+                "suspended": true
+              }
+            },
+            {
+              "scenario": "member = true\ntrained = false\nsupervised = false\nsuspended = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1001",
+              "source_facts": {
+                "member": true,
+                "trained": false,
+                "supervised": false,
+                "suspended": true
+              }
+            },
+            {
+              "scenario": "member = false\ntrained = false\nsupervised = false\nsuspended = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "0001",
+              "source_facts": {
+                "member": false,
+                "trained": false,
+                "supervised": false,
+                "suspended": true
+              }
+            }
+          ]
+        }
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"Equipment loans are allowed only for members who have completed training or are supervised. Membership is required in either case.\", \"2\": \"A suspended borrower must be denied even if all other conditions are met.\", \"3\": \"Equipment loans outside those conditions are denied.\"}, \"facts\": [\"member\", \"trained\", \"supervised\", \"suspended\"]}\nSet every overrides field to null. For exceptions, write mutually exclusive allow and deny conditions. Include the scope of each exception in its fact conditions. Do not default a case to deny or allow when the source leaves it open.",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"member\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"trained\",\n            \"value\": true\n          }\n        ],\n        [\n          {\n            \"fact\": \"member\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"supervised\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"suspended\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"suspended\",\n            \"value\": false\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    },\n    {\n      \"id\": \"r4\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"member\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"trained\",\n            \"value\": true\n          }\n        ],\n        [\n          {\n            \"fact\": \"member\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"supervised\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r5\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"suspended\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    },\n    {\n      \"id\": \"r6\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"suspended\",\n            \"value\": false\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 516,
+          "prompt_tokens": 216,
+          "total_tokens": 732,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "elapsed_seconds": 5.469
+      },
+      "compile_error": null,
+      "holdout": {
+        "passed": false,
+        "witnesses": [
+          {
+            "scenario": "member = false\ntrained = false\nsupervised = true\nsuspended = false",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0010",
+            "source_facts": {
+              "member": false,
+              "trained": false,
+              "supervised": true,
+              "suspended": false
+            }
+          },
+          {
+            "scenario": "member = false\ntrained = true\nsupervised = false\nsuspended = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0101",
+            "source_facts": {
+              "member": false,
+              "trained": true,
+              "supervised": false,
+              "suspended": true
+            }
+          },
+          {
+            "scenario": "member = false\ntrained = true\nsupervised = true\nsuspended = false",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0110",
+            "source_facts": {
+              "member": false,
+              "trained": true,
+              "supervised": true,
+              "suspended": false
+            }
+          },
+          {
+            "scenario": "member = false\ntrained = false\nsupervised = true\nsuspended = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0011",
+            "source_facts": {
+              "member": false,
+              "trained": false,
+              "supervised": true,
+              "suspended": true
+            }
+          },
+          {
+            "scenario": "member = false\ntrained = true\nsupervised = false\nsuspended = false",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0100",
+            "source_facts": {
+              "member": false,
+              "trained": true,
+              "supervised": false,
+              "suspended": false
+            }
+          },
+          {
+            "scenario": "member = false\ntrained = false\nsupervised = false\nsuspended = false",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0000",
+            "source_facts": {
+              "member": false,
+              "trained": false,
+              "supervised": false,
+              "suspended": false
+            }
+          },
+          {
+            "scenario": "member = true\ntrained = false\nsupervised = true\nsuspended = true",
+            "expected": "deny",
+            "actual": "conflict",
+            "decisive_unknowns": [],
+            "id": "1011",
+            "source_facts": {
+              "member": true,
+              "trained": false,
+              "supervised": true,
+              "suspended": true
+            }
+          },
+          {
+            "scenario": "member = true\ntrained = false\nsupervised = true\nsuspended = false",
+            "expected": "allow",
+            "actual": "conflict",
+            "decisive_unknowns": [],
+            "id": "1010",
+            "source_facts": {
+              "member": true,
+              "trained": false,
+              "supervised": true,
+              "suspended": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "return-credit",
+      "initial_compile_error": "An override is cyclic or references an absent rule.",
+      "screening": {
+        "random": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "verified purchase = true\nwithin return window = true\nfinal sale = false\ndefective = true",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "verified purchase": true,
+                "within return window": true,
+                "final sale": false,
+                "defective": true
+              }
+            },
+            {
+              "scenario": "verified purchase = true\nwithin return window = false\nfinal sale = false\ndefective = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1001",
+              "source_facts": {
+                "verified purchase": true,
+                "within return window": false,
+                "final sale": false,
+                "defective": true
+              }
+            },
+            {
+              "scenario": "verified purchase = true\nwithin return window = true\nfinal sale = true\ndefective = true",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1111",
+              "source_facts": {
+                "verified purchase": true,
+                "within return window": true,
+                "final sale": true,
+                "defective": true
+              }
+            },
+            {
+              "scenario": "verified purchase = false\nwithin return window = false\nfinal sale = true\ndefective = true",
+              "expected": "deny",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "0011",
+              "source_facts": {
+                "verified purchase": false,
+                "within return window": false,
+                "final sale": true,
+                "defective": true
+              }
+            }
+          ]
+        },
+        "draft_only": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "verified purchase = true\nwithin return window = true\nfinal sale = true\ndefective = true",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1111",
+              "source_facts": {
+                "verified purchase": true,
+                "within return window": true,
+                "final sale": true,
+                "defective": true
+              }
+            },
+            {
+              "scenario": "verified purchase = true\nwithin return window = false\nfinal sale = false\ndefective = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1001",
+              "source_facts": {
+                "verified purchase": true,
+                "within return window": false,
+                "final sale": false,
+                "defective": true
+              }
+            },
+            {
+              "scenario": "verified purchase = false\nwithin return window = false\nfinal sale = true\ndefective = true",
+              "expected": "deny",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "0011",
+              "source_facts": {
+                "verified purchase": false,
+                "within return window": false,
+                "final sale": true,
+                "defective": true
+              }
+            },
+            {
+              "scenario": "verified purchase = true\nwithin return window = true\nfinal sale = false\ndefective = true",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "verified purchase": true,
+                "within return window": true,
+                "final sale": false,
+                "defective": true
+              }
+            }
+          ]
+        },
+        "source_first": {
+          "passed": true,
+          "witnesses": [
+            {
+              "scenario": "verified purchase = true\nwithin return window = true\nfinal sale = false\ndefective = true",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "verified purchase": true,
+                "within return window": true,
+                "final sale": false,
+                "defective": true
+              }
+            },
+            {
+              "scenario": "verified purchase = true\nwithin return window = true\nfinal sale = true\ndefective = true",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1111",
+              "source_facts": {
+                "verified purchase": true,
+                "within return window": true,
+                "final sale": true,
+                "defective": true
+              }
+            },
+            {
+              "scenario": "verified purchase = false\nwithin return window = true\nfinal sale = true\ndefective = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "0110",
+              "source_facts": {
+                "verified purchase": false,
+                "within return window": true,
+                "final sale": true,
+                "defective": false
+              }
+            },
+            {
+              "scenario": "verified purchase = false\nwithin return window = true\nfinal sale = false\ndefective = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "0100",
+              "source_facts": {
+                "verified purchase": false,
+                "within return window": true,
+                "final sale": false,
+                "defective": false
+              }
+            }
+          ]
+        }
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"Refunds require a verified purchase and a request within the return window.\", \"2\": \"Final-sale purchases do not qualify unless the item is defective. The defect exception does not waive the purchase verification or timing requirements.\", \"3\": \"All requests that do not satisfy those requirements are denied.\"}, \"facts\": [\"verified purchase\", \"within return window\", \"final sale\", \"defective\"]}\nSet every overrides field to null. For exceptions, write mutually exclusive allow and deny conditions. Include the scope of each exception in its fact conditions. Do not default a case to deny or allow when the source leaves it open.",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"verified purchase\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"within return window\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"final sale\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"defective\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"verified purchase\",\n            \"value\": false\n          }\n        ],\n        [\n          {\n            \"fact\": \"within return window\",\n            \"value\": false\n          }\n        ],\n        [\n          {\n            \"fact\": \"final sale\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"defective\",\n            \"value\": false\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 308,
+          "prompt_tokens": 225,
+          "total_tokens": 533,
+          "prompt_tokens_details": {
+            "cached_tokens": 92
+          }
+        },
+        "elapsed_seconds": 3.265
+      },
+      "compile_error": null,
+      "holdout": {
+        "passed": false,
+        "witnesses": [
+          {
+            "scenario": "verified purchase = true\nwithin return window = true\nfinal sale = false\ndefective = false",
+            "expected": "allow",
+            "actual": "allow",
+            "decisive_unknowns": [],
+            "id": "1100",
+            "source_facts": {
+              "verified purchase": true,
+              "within return window": true,
+              "final sale": false,
+              "defective": false
+            }
+          },
+          {
+            "scenario": "verified purchase = true\nwithin return window = false\nfinal sale = true\ndefective = false",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "1010",
+            "source_facts": {
+              "verified purchase": true,
+              "within return window": false,
+              "final sale": true,
+              "defective": false
+            }
+          },
+          {
+            "scenario": "verified purchase = true\nwithin return window = false\nfinal sale = true\ndefective = true",
+            "expected": "deny",
+            "actual": "conflict",
+            "decisive_unknowns": [],
+            "id": "1011",
+            "source_facts": {
+              "verified purchase": true,
+              "within return window": false,
+              "final sale": true,
+              "defective": true
+            }
+          },
+          {
+            "scenario": "verified purchase = false\nwithin return window = true\nfinal sale = false\ndefective = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0101",
+            "source_facts": {
+              "verified purchase": false,
+              "within return window": true,
+              "final sale": false,
+              "defective": true
+            }
+          },
+          {
+            "scenario": "verified purchase = false\nwithin return window = false\nfinal sale = false\ndefective = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0001",
+            "source_facts": {
+              "verified purchase": false,
+              "within return window": false,
+              "final sale": false,
+              "defective": true
+            }
+          },
+          {
+            "scenario": "verified purchase = false\nwithin return window = false\nfinal sale = true\ndefective = false",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0010",
+            "source_facts": {
+              "verified purchase": false,
+              "within return window": false,
+              "final sale": true,
+              "defective": false
+            }
+          },
+          {
+            "scenario": "verified purchase = true\nwithin return window = true\nfinal sale = true\ndefective = false",
+            "expected": "deny",
+            "actual": "conflict",
+            "decisive_unknowns": [],
+            "id": "1110",
+            "source_facts": {
+              "verified purchase": true,
+              "within return window": true,
+              "final sale": true,
+              "defective": false
+            }
+          },
+          {
+            "scenario": "verified purchase = true\nwithin return window = false\nfinal sale = false\ndefective = false",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "1000",
+            "source_facts": {
+              "verified purchase": true,
+              "within return window": false,
+              "final sale": false,
+              "defective": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "travel-grant",
+      "initial_compile_error": "An override is cyclic or references an absent rule.",
+      "screening": {
+        "random": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "registered researcher = true\ndomestic trip = true\naccessible request = false\nfunds available = false",
+              "expected": "deny",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "1100",
+              "source_facts": {
+                "registered researcher": true,
+                "domestic trip": true,
+                "accessible request": false,
+                "funds available": false
+              }
+            },
+            {
+              "scenario": "registered researcher = true\ndomestic trip = false\naccessible request = false\nfunds available = true",
+              "expected": "deny",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1001",
+              "source_facts": {
+                "registered researcher": true,
+                "domestic trip": false,
+                "accessible request": false,
+                "funds available": true
+              }
+            },
+            {
+              "scenario": "registered researcher = false\ndomestic trip = true\naccessible request = false\nfunds available = true",
+              "expected": "deny",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "0101",
+              "source_facts": {
+                "registered researcher": false,
+                "domestic trip": true,
+                "accessible request": false,
+                "funds available": true
+              }
+            },
+            {
+              "scenario": "registered researcher = true\ndomestic trip = false\naccessible request = false\nfunds available = false",
+              "expected": "deny",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "1000",
+              "source_facts": {
+                "registered researcher": true,
+                "domestic trip": false,
+                "accessible request": false,
+                "funds available": false
+              }
+            }
+          ]
+        },
+        "draft_only": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "registered researcher = true\ndomestic trip = true\naccessible request = false\nfunds available = true",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "registered researcher": true,
+                "domestic trip": true,
+                "accessible request": false,
+                "funds available": true
+              }
+            },
+            {
+              "scenario": "registered researcher = true\ndomestic trip = true\naccessible request = true\nfunds available = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1110",
+              "source_facts": {
+                "registered researcher": true,
+                "domestic trip": true,
+                "accessible request": true,
+                "funds available": false
+              }
+            },
+            {
+              "scenario": "registered researcher = true\ndomestic trip = true\naccessible request = false\nfunds available = false",
+              "expected": "deny",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "1100",
+              "source_facts": {
+                "registered researcher": true,
+                "domestic trip": true,
+                "accessible request": false,
+                "funds available": false
+              }
+            },
+            {
+              "scenario": "registered researcher = true\ndomestic trip = false\naccessible request = false\nfunds available = true",
+              "expected": "deny",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1001",
+              "source_facts": {
+                "registered researcher": true,
+                "domestic trip": false,
+                "accessible request": false,
+                "funds available": true
+              }
+            }
+          ]
+        },
+        "source_first": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "registered researcher = true\ndomestic trip = true\naccessible request = false\nfunds available = false",
+              "expected": "deny",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "1100",
+              "source_facts": {
+                "registered researcher": true,
+                "domestic trip": true,
+                "accessible request": false,
+                "funds available": false
+              }
+            },
+            {
+              "scenario": "registered researcher = true\ndomestic trip = true\naccessible request = false\nfunds available = true",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "registered researcher": true,
+                "domestic trip": true,
+                "accessible request": false,
+                "funds available": true
+              }
+            },
+            {
+              "scenario": "registered researcher = true\ndomestic trip = true\naccessible request = true\nfunds available = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1110",
+              "source_facts": {
+                "registered researcher": true,
+                "domestic trip": true,
+                "accessible request": true,
+                "funds available": false
+              }
+            },
+            {
+              "scenario": "registered researcher = false\ndomestic trip = true\naccessible request = true\nfunds available = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "0111",
+              "source_facts": {
+                "registered researcher": false,
+                "domestic trip": true,
+                "accessible request": true,
+                "funds available": true
+              }
+            }
+          ]
+        }
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"A travel grant requires a registered researcher and available funds.\", \"2\": \"Domestic trips qualify under those requirements. A trip abroad qualifies only when it is an accessibility request and the same requirements are met.\", \"3\": \"All other applications are denied.\"}, \"facts\": [\"registered researcher\", \"domestic trip\", \"accessible request\", \"funds available\"]}\nSet every overrides field to null. For exceptions, write mutually exclusive allow and deny conditions. Include the scope of each exception in its fact conditions. Do not default a case to deny or allow when the source leaves it open.",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"registered researcher\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"funds available\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"domestic trip\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"registered researcher\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"funds available\",\n            \"value\": true\n          }\n        ],\n        [\n          {\n            \"fact\": \"accessible request\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"registered researcher\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"funds available\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1,\n        2\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"domestic trip\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"accessible request\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 347,
+          "prompt_tokens": 219,
+          "total_tokens": 566,
+          "prompt_tokens_details": {
+            "cached_tokens": 92
+          }
+        },
+        "elapsed_seconds": 3.672
+      },
+      "compile_error": null,
+      "holdout": {
+        "passed": false,
+        "witnesses": [
+          {
+            "scenario": "registered researcher = true\ndomestic trip = false\naccessible request = true\nfunds available = false",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "1010",
+            "source_facts": {
+              "registered researcher": true,
+              "domestic trip": false,
+              "accessible request": true,
+              "funds available": false
+            }
+          },
+          {
+            "scenario": "registered researcher = false\ndomestic trip = false\naccessible request = false\nfunds available = false",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0000",
+            "source_facts": {
+              "registered researcher": false,
+              "domestic trip": false,
+              "accessible request": false,
+              "funds available": false
+            }
+          },
+          {
+            "scenario": "registered researcher = true\ndomestic trip = false\naccessible request = true\nfunds available = true",
+            "expected": "allow",
+            "actual": "allow",
+            "decisive_unknowns": [],
+            "id": "1011",
+            "source_facts": {
+              "registered researcher": true,
+              "domestic trip": false,
+              "accessible request": true,
+              "funds available": true
+            }
+          },
+          {
+            "scenario": "registered researcher = false\ndomestic trip = true\naccessible request = true\nfunds available = false",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0110",
+            "source_facts": {
+              "registered researcher": false,
+              "domestic trip": true,
+              "accessible request": true,
+              "funds available": false
+            }
+          },
+          {
+            "scenario": "registered researcher = false\ndomestic trip = false\naccessible request = true\nfunds available = false",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0010",
+            "source_facts": {
+              "registered researcher": false,
+              "domestic trip": false,
+              "accessible request": true,
+              "funds available": false
+            }
+          },
+          {
+            "scenario": "registered researcher = false\ndomestic trip = true\naccessible request = false\nfunds available = false",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0100",
+            "source_facts": {
+              "registered researcher": false,
+              "domestic trip": true,
+              "accessible request": false,
+              "funds available": false
+            }
+          },
+          {
+            "scenario": "registered researcher = true\ndomestic trip = true\naccessible request = true\nfunds available = true",
+            "expected": "allow",
+            "actual": "conflict",
+            "decisive_unknowns": [],
+            "id": "1111",
+            "source_facts": {
+              "registered researcher": true,
+              "domestic trip": true,
+              "accessible request": true,
+              "funds available": true
+            }
+          },
+          {
+            "scenario": "registered researcher = false\ndomestic trip = false\naccessible request = true\nfunds available = true",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0011",
+            "source_facts": {
+              "registered researcher": false,
+              "domestic trip": false,
+              "accessible request": true,
+              "funds available": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "archive-release",
+      "initial_compile_error": "An override is cyclic or references an absent rule.",
+      "screening": {
+        "random": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "public collection = true\nrelease consent = false\nidentity verified = true\nsealed = false",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1010",
+              "source_facts": {
+                "public collection": true,
+                "release consent": false,
+                "identity verified": true,
+                "sealed": false
+              }
+            },
+            {
+              "scenario": "public collection = false\nrelease consent = false\nidentity verified = false\nsealed = false",
+              "expected": "deny",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "0000",
+              "source_facts": {
+                "public collection": false,
+                "release consent": false,
+                "identity verified": false,
+                "sealed": false
+              }
+            },
+            {
+              "scenario": "public collection = false\nrelease consent = true\nidentity verified = true\nsealed = false",
+              "expected": "allow",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "0110",
+              "source_facts": {
+                "public collection": false,
+                "release consent": true,
+                "identity verified": true,
+                "sealed": false
+              }
+            },
+            {
+              "scenario": "public collection = true\nrelease consent = false\nidentity verified = true\nsealed = true",
+              "expected": "deny",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1011",
+              "source_facts": {
+                "public collection": true,
+                "release consent": false,
+                "identity verified": true,
+                "sealed": true
+              }
+            }
+          ]
+        },
+        "draft_only": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "public collection = false\nrelease consent = true\nidentity verified = true\nsealed = false",
+              "expected": "allow",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "0110",
+              "source_facts": {
+                "public collection": false,
+                "release consent": true,
+                "identity verified": true,
+                "sealed": false
+              }
+            },
+            {
+              "scenario": "public collection = true\nrelease consent = false\nidentity verified = true\nsealed = true",
+              "expected": "deny",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1011",
+              "source_facts": {
+                "public collection": true,
+                "release consent": false,
+                "identity verified": true,
+                "sealed": true
+              }
+            },
+            {
+              "scenario": "public collection = true\nrelease consent = false\nidentity verified = true\nsealed = false",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1010",
+              "source_facts": {
+                "public collection": true,
+                "release consent": false,
+                "identity verified": true,
+                "sealed": false
+              }
+            },
+            {
+              "scenario": "public collection = false\nrelease consent = false\nidentity verified = false\nsealed = false",
+              "expected": "deny",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "0000",
+              "source_facts": {
+                "public collection": false,
+                "release consent": false,
+                "identity verified": false,
+                "sealed": false
+              }
+            }
+          ]
+        },
+        "source_first": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "public collection = true\nrelease consent = false\nidentity verified = true\nsealed = false",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1010",
+              "source_facts": {
+                "public collection": true,
+                "release consent": false,
+                "identity verified": true,
+                "sealed": false
+              }
+            },
+            {
+              "scenario": "public collection = false\nrelease consent = true\nidentity verified = true\nsealed = false",
+              "expected": "allow",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "0110",
+              "source_facts": {
+                "public collection": false,
+                "release consent": true,
+                "identity verified": true,
+                "sealed": false
+              }
+            },
+            {
+              "scenario": "public collection = true\nrelease consent = false\nidentity verified = true\nsealed = true",
+              "expected": "deny",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1011",
+              "source_facts": {
+                "public collection": true,
+                "release consent": false,
+                "identity verified": true,
+                "sealed": true
+              }
+            },
+            {
+              "scenario": "public collection = false\nrelease consent = false\nidentity verified = false\nsealed = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "0001",
+              "source_facts": {
+                "public collection": false,
+                "release consent": false,
+                "identity verified": false,
+                "sealed": true
+              }
+            }
+          ]
+        }
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"Release from a public collection requires a verified identity. Release from any other collection requires both a verified identity and release consent.\", \"2\": \"A sealed record may not be released, regardless of consent or collection status.\", \"3\": \"Other releases that do not meet the stated conditions are denied.\"}, \"facts\": [\"public collection\", \"release consent\", \"identity verified\", \"sealed\"]}\nSet every overrides field to null. For exceptions, write mutually exclusive allow and deny conditions. Include the scope of each exception in its fact conditions. Do not default a case to deny or allow when the source leaves it open.",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"public collection\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"identity verified\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"sealed\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"public collection\",\n            \"value\": false\n          },\n          {\n            \"fact\": \"identity verified\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"release consent\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    },\n    {\n      \"id\": \"r4\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"public collection\",\n            \"value\": false\n          },\n          {\n            \"fact\": \"identity verified\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"release consent\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r5\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"sealed\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    },\n    {\n      \"id\": \"r6\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"public collection\",\n            \"value\": false\n          },\n          {\n            \"fact\": \"identity verified\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"release consent\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 530,
+          "prompt_tokens": 224,
+          "total_tokens": 754,
+          "prompt_tokens_details": {
+            "cached_tokens": 92
+          }
+        },
+        "elapsed_seconds": 5.515
+      },
+      "compile_error": null,
+      "holdout": {
+        "passed": false,
+        "witnesses": [
+          {
+            "scenario": "public collection = true\nrelease consent = true\nidentity verified = true\nsealed = false",
+            "expected": "allow",
+            "actual": "allow",
+            "decisive_unknowns": [],
+            "id": "1110",
+            "source_facts": {
+              "public collection": true,
+              "release consent": true,
+              "identity verified": true,
+              "sealed": false
+            }
+          },
+          {
+            "scenario": "public collection = true\nrelease consent = true\nidentity verified = true\nsealed = true",
+            "expected": "deny",
+            "actual": "conflict",
+            "decisive_unknowns": [],
+            "id": "1111",
+            "source_facts": {
+              "public collection": true,
+              "release consent": true,
+              "identity verified": true,
+              "sealed": true
+            }
+          },
+          {
+            "scenario": "public collection = false\nrelease consent = false\nidentity verified = true\nsealed = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0011",
+            "source_facts": {
+              "public collection": false,
+              "release consent": false,
+              "identity verified": true,
+              "sealed": true
+            }
+          },
+          {
+            "scenario": "public collection = true\nrelease consent = false\nidentity verified = false\nsealed = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "1001",
+            "source_facts": {
+              "public collection": true,
+              "release consent": false,
+              "identity verified": false,
+              "sealed": true
+            }
+          },
+          {
+            "scenario": "public collection = true\nrelease consent = true\nidentity verified = false\nsealed = false",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "1100",
+            "source_facts": {
+              "public collection": true,
+              "release consent": true,
+              "identity verified": false,
+              "sealed": false
+            }
+          },
+          {
+            "scenario": "public collection = false\nrelease consent = false\nidentity verified = true\nsealed = false",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0010",
+            "source_facts": {
+              "public collection": false,
+              "release consent": false,
+              "identity verified": true,
+              "sealed": false
+            }
+          },
+          {
+            "scenario": "public collection = false\nrelease consent = true\nidentity verified = false\nsealed = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0101",
+            "source_facts": {
+              "public collection": false,
+              "release consent": true,
+              "identity verified": false,
+              "sealed": true
+            }
+          },
+          {
+            "scenario": "public collection = false\nrelease consent = true\nidentity verified = true\nsealed = true",
+            "expected": "deny",
+            "actual": "conflict",
+            "decisive_unknowns": [],
+            "id": "0111",
+            "source_facts": {
+              "public collection": false,
+              "release consent": true,
+              "identity verified": true,
+              "sealed": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "renewal-rebate",
+      "initial_compile_error": "An override is cyclic or references an absent rule.",
+      "screening": {
+        "random": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "active account = false\nfirst renewal = true\ncampaign valid = true\nprior rebate = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "0111",
+              "source_facts": {
+                "active account": false,
+                "first renewal": true,
+                "campaign valid": true,
+                "prior rebate": true
+              }
+            },
+            {
+              "scenario": "active account = false\nfirst renewal = true\ncampaign valid = false\nprior rebate = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "0101",
+              "source_facts": {
+                "active account": false,
+                "first renewal": true,
+                "campaign valid": false,
+                "prior rebate": true
+              }
+            },
+            {
+              "scenario": "active account = true\nfirst renewal = true\ncampaign valid = true\nprior rebate = false",
+              "expected": "allow",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1110",
+              "source_facts": {
+                "active account": true,
+                "first renewal": true,
+                "campaign valid": true,
+                "prior rebate": false
+              }
+            },
+            {
+              "scenario": "active account = true\nfirst renewal = true\ncampaign valid = false\nprior rebate = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "active account": true,
+                "first renewal": true,
+                "campaign valid": false,
+                "prior rebate": true
+              }
+            }
+          ]
+        },
+        "draft_only": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "active account = true\nfirst renewal = true\ncampaign valid = true\nprior rebate = false",
+              "expected": "allow",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1110",
+              "source_facts": {
+                "active account": true,
+                "first renewal": true,
+                "campaign valid": true,
+                "prior rebate": false
+              }
+            },
+            {
+              "scenario": "active account = false\nfirst renewal = true\ncampaign valid = true\nprior rebate = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "0111",
+              "source_facts": {
+                "active account": false,
+                "first renewal": true,
+                "campaign valid": true,
+                "prior rebate": true
+              }
+            },
+            {
+              "scenario": "active account = true\nfirst renewal = false\ncampaign valid = false\nprior rebate = false",
+              "expected": "deny",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "1000",
+              "source_facts": {
+                "active account": true,
+                "first renewal": false,
+                "campaign valid": false,
+                "prior rebate": false
+              }
+            },
+            {
+              "scenario": "active account = false\nfirst renewal = true\ncampaign valid = false\nprior rebate = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "0101",
+              "source_facts": {
+                "active account": false,
+                "first renewal": true,
+                "campaign valid": false,
+                "prior rebate": true
+              }
+            }
+          ]
+        },
+        "source_first": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "active account = false\nfirst renewal = true\ncampaign valid = true\nprior rebate = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "0111",
+              "source_facts": {
+                "active account": false,
+                "first renewal": true,
+                "campaign valid": true,
+                "prior rebate": true
+              }
+            },
+            {
+              "scenario": "active account = true\nfirst renewal = true\ncampaign valid = true\nprior rebate = false",
+              "expected": "allow",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1110",
+              "source_facts": {
+                "active account": true,
+                "first renewal": true,
+                "campaign valid": true,
+                "prior rebate": false
+              }
+            },
+            {
+              "scenario": "active account = true\nfirst renewal = true\ncampaign valid = false\nprior rebate = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "active account": true,
+                "first renewal": true,
+                "campaign valid": false,
+                "prior rebate": true
+              }
+            },
+            {
+              "scenario": "active account = false\nfirst renewal = false\ncampaign valid = true\nprior rebate = false",
+              "expected": "deny",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "0010",
+              "source_facts": {
+                "active account": false,
+                "first renewal": false,
+                "campaign valid": true,
+                "prior rebate": false
+              }
+            }
+          ]
+        }
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"A rebate is allowed on a first renewal only while the campaign is valid and the account is active.\", \"2\": \"An account that has received a rebate before must be denied.\", \"3\": \"These conditions must all be satisfied. Other applications are denied.\"}, \"facts\": [\"active account\", \"first renewal\", \"campaign valid\", \"prior rebate\"]}\nSet every overrides field to null. For exceptions, write mutually exclusive allow and deny conditions. Include the scope of each exception in its fact conditions. Do not default a case to deny or allow when the source leaves it open.",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"first renewal\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"campaign valid\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"active account\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"prior rebate\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"first renewal\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"campaign valid\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"active account\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 280,
+          "prompt_tokens": 218,
+          "total_tokens": 498,
+          "prompt_tokens_details": {
+            "cached_tokens": 92
+          }
+        },
+        "elapsed_seconds": 3.687
+      },
+      "compile_error": null,
+      "holdout": {
+        "passed": false,
+        "witnesses": [
+          {
+            "scenario": "active account = true\nfirst renewal = true\ncampaign valid = true\nprior rebate = true",
+            "expected": "deny",
+            "actual": "conflict",
+            "decisive_unknowns": [],
+            "id": "1111",
+            "source_facts": {
+              "active account": true,
+              "first renewal": true,
+              "campaign valid": true,
+              "prior rebate": true
+            }
+          },
+          {
+            "scenario": "active account = true\nfirst renewal = false\ncampaign valid = true\nprior rebate = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "1011",
+            "source_facts": {
+              "active account": true,
+              "first renewal": false,
+              "campaign valid": true,
+              "prior rebate": true
+            }
+          },
+          {
+            "scenario": "active account = false\nfirst renewal = true\ncampaign valid = true\nprior rebate = false",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0110",
+            "source_facts": {
+              "active account": false,
+              "first renewal": true,
+              "campaign valid": true,
+              "prior rebate": false
+            }
+          },
+          {
+            "scenario": "active account = true\nfirst renewal = false\ncampaign valid = false\nprior rebate = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "1001",
+            "source_facts": {
+              "active account": true,
+              "first renewal": false,
+              "campaign valid": false,
+              "prior rebate": true
+            }
+          },
+          {
+            "scenario": "active account = false\nfirst renewal = false\ncampaign valid = true\nprior rebate = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0011",
+            "source_facts": {
+              "active account": false,
+              "first renewal": false,
+              "campaign valid": true,
+              "prior rebate": true
+            }
+          },
+          {
+            "scenario": "active account = false\nfirst renewal = false\ncampaign valid = false\nprior rebate = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0001",
+            "source_facts": {
+              "active account": false,
+              "first renewal": false,
+              "campaign valid": false,
+              "prior rebate": true
+            }
+          },
+          {
+            "scenario": "active account = true\nfirst renewal = true\ncampaign valid = false\nprior rebate = false",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "1100",
+            "source_facts": {
+              "active account": true,
+              "first renewal": true,
+              "campaign valid": false,
+              "prior rebate": false
+            }
+          },
+          {
+            "scenario": "active account = false\nfirst renewal = false\ncampaign valid = false\nprior rebate = false",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0000",
+            "source_facts": {
+              "active account": false,
+              "first renewal": false,
+              "campaign valid": false,
+              "prior rebate": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "overnight-access",
+      "initial_compile_error": "An override is cyclic or references an absent rule.",
+      "screening": {
+        "random": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "authorized employee = true\nnight shift = false\nemergency callout = true\nbadge revoked = false",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1010",
+              "source_facts": {
+                "authorized employee": true,
+                "night shift": false,
+                "emergency callout": true,
+                "badge revoked": false
+              }
+            },
+            {
+              "scenario": "authorized employee = true\nnight shift = false\nemergency callout = false\nbadge revoked = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1000",
+              "source_facts": {
+                "authorized employee": true,
+                "night shift": false,
+                "emergency callout": false,
+                "badge revoked": false
+              }
+            },
+            {
+              "scenario": "authorized employee = false\nnight shift = true\nemergency callout = false\nbadge revoked = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "0101",
+              "source_facts": {
+                "authorized employee": false,
+                "night shift": true,
+                "emergency callout": false,
+                "badge revoked": true
+              }
+            },
+            {
+              "scenario": "authorized employee = false\nnight shift = false\nemergency callout = true\nbadge revoked = false",
+              "expected": "deny",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "0010",
+              "source_facts": {
+                "authorized employee": false,
+                "night shift": false,
+                "emergency callout": true,
+                "badge revoked": false
+              }
+            }
+          ]
+        },
+        "draft_only": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "authorized employee = true\nnight shift = true\nemergency callout = true\nbadge revoked = false",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1110",
+              "source_facts": {
+                "authorized employee": true,
+                "night shift": true,
+                "emergency callout": true,
+                "badge revoked": false
+              }
+            },
+            {
+              "scenario": "authorized employee = true\nnight shift = false\nemergency callout = false\nbadge revoked = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1000",
+              "source_facts": {
+                "authorized employee": true,
+                "night shift": false,
+                "emergency callout": false,
+                "badge revoked": false
+              }
+            },
+            {
+              "scenario": "authorized employee = true\nnight shift = true\nemergency callout = false\nbadge revoked = true",
+              "expected": "deny",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "authorized employee": true,
+                "night shift": true,
+                "emergency callout": false,
+                "badge revoked": true
+              }
+            },
+            {
+              "scenario": "authorized employee = false\nnight shift = false\nemergency callout = true\nbadge revoked = false",
+              "expected": "deny",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "0010",
+              "source_facts": {
+                "authorized employee": false,
+                "night shift": false,
+                "emergency callout": true,
+                "badge revoked": false
+              }
+            }
+          ]
+        },
+        "source_first": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "authorized employee = true\nnight shift = false\nemergency callout = true\nbadge revoked = false",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1010",
+              "source_facts": {
+                "authorized employee": true,
+                "night shift": false,
+                "emergency callout": true,
+                "badge revoked": false
+              }
+            },
+            {
+              "scenario": "authorized employee = false\nnight shift = true\nemergency callout = false\nbadge revoked = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "0101",
+              "source_facts": {
+                "authorized employee": false,
+                "night shift": true,
+                "emergency callout": false,
+                "badge revoked": true
+              }
+            },
+            {
+              "scenario": "authorized employee = false\nnight shift = false\nemergency callout = true\nbadge revoked = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "0011",
+              "source_facts": {
+                "authorized employee": false,
+                "night shift": false,
+                "emergency callout": true,
+                "badge revoked": true
+              }
+            },
+            {
+              "scenario": "authorized employee = true\nnight shift = true\nemergency callout = false\nbadge revoked = true",
+              "expected": "deny",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "authorized employee": true,
+                "night shift": true,
+                "emergency callout": false,
+                "badge revoked": true
+              }
+            }
+          ]
+        }
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"Authorized employees can enter overnight when assigned a night shift.\", \"2\": \"An emergency callout permits an authorized employee to enter overnight without a night shift assignment.\", \"3\": \"A revoked badge always blocks entry. Entry is denied outside the permitted conditions.\"}, \"facts\": [\"authorized employee\", \"night shift\", \"emergency callout\", \"badge revoked\"]}\nSet every overrides field to null. For exceptions, write mutually exclusive allow and deny conditions. Include the scope of each exception in its fact conditions. Do not default a case to deny or allow when the source leaves it open.",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"authorized employee\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"night shift\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"authorized employee\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"emergency callout\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"badge revoked\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    },\n    {\n      \"id\": \"r4\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"authorized employee\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"night shift\",\n            \"value\": false\n          },\n          {\n            \"fact\": \"emergency callout\",\n            \"value\": false\n          },\n          {\n            \"fact\": \"badge revoked\",\n            \"value\": false\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 366,
+          "prompt_tokens": 218,
+          "total_tokens": 584,
+          "prompt_tokens_details": {
+            "cached_tokens": 92
+          }
+        },
+        "elapsed_seconds": 3.844
+      },
+      "compile_error": null,
+      "holdout": {
+        "passed": false,
+        "witnesses": [
+          {
+            "scenario": "authorized employee = false\nnight shift = true\nemergency callout = false\nbadge revoked = false",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0100",
+            "source_facts": {
+              "authorized employee": false,
+              "night shift": true,
+              "emergency callout": false,
+              "badge revoked": false
+            }
+          },
+          {
+            "scenario": "authorized employee = true\nnight shift = true\nemergency callout = false\nbadge revoked = false",
+            "expected": "allow",
+            "actual": "allow",
+            "decisive_unknowns": [],
+            "id": "1100",
+            "source_facts": {
+              "authorized employee": true,
+              "night shift": true,
+              "emergency callout": false,
+              "badge revoked": false
+            }
+          },
+          {
+            "scenario": "authorized employee = false\nnight shift = false\nemergency callout = false\nbadge revoked = false",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0000",
+            "source_facts": {
+              "authorized employee": false,
+              "night shift": false,
+              "emergency callout": false,
+              "badge revoked": false
+            }
+          },
+          {
+            "scenario": "authorized employee = true\nnight shift = false\nemergency callout = true\nbadge revoked = true",
+            "expected": "deny",
+            "actual": "conflict",
+            "decisive_unknowns": [],
+            "id": "1011",
+            "source_facts": {
+              "authorized employee": true,
+              "night shift": false,
+              "emergency callout": true,
+              "badge revoked": true
+            }
+          },
+          {
+            "scenario": "authorized employee = false\nnight shift = false\nemergency callout = false\nbadge revoked = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0001",
+            "source_facts": {
+              "authorized employee": false,
+              "night shift": false,
+              "emergency callout": false,
+              "badge revoked": true
+            }
+          },
+          {
+            "scenario": "authorized employee = false\nnight shift = true\nemergency callout = true\nbadge revoked = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0111",
+            "source_facts": {
+              "authorized employee": false,
+              "night shift": true,
+              "emergency callout": true,
+              "badge revoked": true
+            }
+          },
+          {
+            "scenario": "authorized employee = true\nnight shift = true\nemergency callout = true\nbadge revoked = true",
+            "expected": "deny",
+            "actual": "conflict",
+            "decisive_unknowns": [],
+            "id": "1111",
+            "source_facts": {
+              "authorized employee": true,
+              "night shift": true,
+              "emergency callout": true,
+              "badge revoked": true
+            }
+          },
+          {
+            "scenario": "authorized employee = false\nnight shift = true\nemergency callout = true\nbadge revoked = false",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0110",
+            "source_facts": {
+              "authorized employee": false,
+              "night shift": true,
+              "emergency callout": true,
+              "badge revoked": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "booking-waiver",
+      "initial_compile_error": "An override is cyclic or references an absent rule.",
+      "screening": {
+        "random": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "approved event = true\nroom available = true\npartner organization = true\nunpaid balance = false",
+              "expected": "allow",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1110",
+              "source_facts": {
+                "approved event": true,
+                "room available": true,
+                "partner organization": true,
+                "unpaid balance": false
+              }
+            },
+            {
+              "scenario": "approved event = true\nroom available = true\npartner organization = false\nunpaid balance = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "approved event": true,
+                "room available": true,
+                "partner organization": false,
+                "unpaid balance": true
+              }
+            },
+            {
+              "scenario": "approved event = true\nroom available = false\npartner organization = true\nunpaid balance = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1011",
+              "source_facts": {
+                "approved event": true,
+                "room available": false,
+                "partner organization": true,
+                "unpaid balance": true
+              }
+            },
+            {
+              "scenario": "approved event = true\nroom available = true\npartner organization = false\nunpaid balance = false",
+              "expected": "allow",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "1100",
+              "source_facts": {
+                "approved event": true,
+                "room available": true,
+                "partner organization": false,
+                "unpaid balance": false
+              }
+            }
+          ]
+        },
+        "draft_only": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "approved event = true\nroom available = true\npartner organization = true\nunpaid balance = false",
+              "expected": "allow",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1110",
+              "source_facts": {
+                "approved event": true,
+                "room available": true,
+                "partner organization": true,
+                "unpaid balance": false
+              }
+            },
+            {
+              "scenario": "approved event = true\nroom available = true\npartner organization = false\nunpaid balance = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "approved event": true,
+                "room available": true,
+                "partner organization": false,
+                "unpaid balance": true
+              }
+            },
+            {
+              "scenario": "approved event = false\nroom available = true\npartner organization = true\nunpaid balance = true",
+              "expected": "deny",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "0111",
+              "source_facts": {
+                "approved event": false,
+                "room available": true,
+                "partner organization": true,
+                "unpaid balance": true
+              }
+            },
+            {
+              "scenario": "approved event = true\nroom available = false\npartner organization = false\nunpaid balance = false",
+              "expected": "deny",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "1000",
+              "source_facts": {
+                "approved event": true,
+                "room available": false,
+                "partner organization": false,
+                "unpaid balance": false
+              }
+            }
+          ]
+        },
+        "source_first": {
+          "passed": false,
+          "witnesses": [
+            {
+              "scenario": "approved event = true\nroom available = true\npartner organization = true\nunpaid balance = false",
+              "expected": "allow",
+              "actual": "conflict",
+              "decisive_unknowns": [],
+              "id": "1110",
+              "source_facts": {
+                "approved event": true,
+                "room available": true,
+                "partner organization": true,
+                "unpaid balance": false
+              }
+            },
+            {
+              "scenario": "approved event = true\nroom available = true\npartner organization = false\nunpaid balance = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1101",
+              "source_facts": {
+                "approved event": true,
+                "room available": true,
+                "partner organization": false,
+                "unpaid balance": true
+              }
+            },
+            {
+              "scenario": "approved event = true\nroom available = false\npartner organization = true\nunpaid balance = true",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1011",
+              "source_facts": {
+                "approved event": true,
+                "room available": false,
+                "partner organization": true,
+                "unpaid balance": true
+              }
+            },
+            {
+              "scenario": "approved event = false\nroom available = true\npartner organization = true\nunpaid balance = true",
+              "expected": "deny",
+              "actual": "allow",
+              "decisive_unknowns": [],
+              "id": "0111",
+              "source_facts": {
+                "approved event": false,
+                "room available": true,
+                "partner organization": true,
+                "unpaid balance": true
+              }
+            }
+          ]
+        }
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"An approved event may be booked while a room is available, provided the organizer has no unpaid balance.\", \"2\": \"A partner organization may book despite an unpaid balance. Event approval and room availability are still required.\", \"3\": \"Other bookings are denied.\"}, \"facts\": [\"approved event\", \"room available\", \"partner organization\", \"unpaid balance\"]}\nSet every overrides field to null. For exceptions, write mutually exclusive allow and deny conditions. Include the scope of each exception in its fact conditions. Do not default a case to deny or allow when the source leaves it open.",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"approved event\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"room available\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"unpaid balance\",\n            \"value\": false\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"allow\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"partner organization\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"room available\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"unpaid balance\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"partner organization\",\n            \"value\": false\n          },\n          {\n            \"fact\": \"unpaid balance\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    },\n    {\n      \"id\": \"r4\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"approved event\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"unpaid balance\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    },\n    {\n      \"id\": \"r5\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"partner organization\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"unpaid balance\",\n            \"value\": false\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 471,
+          "prompt_tokens": 219,
+          "total_tokens": 690,
+          "prompt_tokens_details": {
+            "cached_tokens": 92
+          }
+        },
+        "elapsed_seconds": 5.015
+      },
+      "compile_error": null,
+      "holdout": {
+        "passed": false,
+        "witnesses": [
+          {
+            "scenario": "approved event = true\nroom available = true\npartner organization = true\nunpaid balance = true",
+            "expected": "allow",
+            "actual": "conflict",
+            "decisive_unknowns": [],
+            "id": "1111",
+            "source_facts": {
+              "approved event": true,
+              "room available": true,
+              "partner organization": true,
+              "unpaid balance": true
+            }
+          },
+          {
+            "scenario": "approved event = false\nroom available = true\npartner organization = false\nunpaid balance = false",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0100",
+            "source_facts": {
+              "approved event": false,
+              "room available": true,
+              "partner organization": false,
+              "unpaid balance": false
+            }
+          },
+          {
+            "scenario": "approved event = true\nroom available = false\npartner organization = true\nunpaid balance = false",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "1010",
+            "source_facts": {
+              "approved event": true,
+              "room available": false,
+              "partner organization": true,
+              "unpaid balance": false
+            }
+          },
+          {
+            "scenario": "approved event = false\nroom available = true\npartner organization = false\nunpaid balance = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0101",
+            "source_facts": {
+              "approved event": false,
+              "room available": true,
+              "partner organization": false,
+              "unpaid balance": true
+            }
+          },
+          {
+            "scenario": "approved event = false\nroom available = false\npartner organization = false\nunpaid balance = true",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0001",
+            "source_facts": {
+              "approved event": false,
+              "room available": false,
+              "partner organization": false,
+              "unpaid balance": true
+            }
+          },
+          {
+            "scenario": "approved event = false\nroom available = false\npartner organization = true\nunpaid balance = false",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0010",
+            "source_facts": {
+              "approved event": false,
+              "room available": false,
+              "partner organization": true,
+              "unpaid balance": false
+            }
+          },
+          {
+            "scenario": "approved event = false\nroom available = false\npartner organization = false\nunpaid balance = false",
+            "expected": "deny",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0000",
+            "source_facts": {
+              "approved event": false,
+              "room available": false,
+              "partner organization": false,
+              "unpaid balance": false
+            }
+          },
+          {
+            "scenario": "approved event = false\nroom available = true\npartner organization = true\nunpaid balance = false",
+            "expected": "deny",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "0110",
+            "source_facts": {
+              "approved event": false,
+              "room available": true,
+              "partner organization": true,
+              "unpaid balance": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

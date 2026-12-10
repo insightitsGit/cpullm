@@ -28,6 +28,7 @@ and proposes cited hypotheses that are clearly labelled unverified.
 | Rule proof | `ask("Infer whether <A> is bigger than <C>.")` or `ask(q, inference={"subject":..., "relation":..., "object":...})` |
 | Arithmetic | `ask("Calculate 17 times 24")` |
 | Mathematics with a checked answer (equations, calculus, roots, primes, factoring, matrices) | `ask("Solve x^2 - 5x + 6 = 0")`, `ask("Math: <problem>")` or `compute=True` |
+| Checked proof with cited definitions (show an identity, divisibility, parity, a sum, a quadratic residue) | `ask("Show n^2 - n is even")`, `ask("Derive: <statement>")` or `derive=True` |
 | Untested connections across the whole knowledge base | `ask("Frontier: <topic>.", session_id=s)` |
 | Check one hypothesis with evidence and a test plan | `ask("Deepen idea 3", session_id=s)`, `ask("Check this hypothesis: <A> may constrain <C> through <B>.")`, or `deepen=<entry>` |
 | Literature synthesis on a topic | `ask("Research <topic>")` |

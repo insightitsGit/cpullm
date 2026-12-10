@@ -1036,6 +1036,7 @@ class Appliance:
         frontier: bool | dict | None = None,
         deepen: bool | dict | str | None = None,
         compute: bool | dict | None = None,
+        derive: bool | dict | None = None,
         orchestration: bool | dict | None = None,
         hybrid: dict | None = None,
         recovery: dict | None = None,
@@ -1055,7 +1056,7 @@ class Appliance:
             if (any((discover, imagine, deep, math, finance, invent, nammade))
                     or any(value is not None for value in (propositions, payment, authority, objective,
                         hypothesis, causal_graph, cycle_search, inference, hybrid))
-                    or any(value not in (None, False) for value in (compute, frontier, deepen, orchestration))):
+                    or any(value not in (None, False) for value in (compute, derive, frontier, deepen, orchestration))):
                 raise ValueError("Submit policy decisions and other specialist requests separately.")
             from cpu_llm.policy_node import execute_policy
 
@@ -1077,7 +1078,8 @@ class Appliance:
                     hybrid_options = None
             if options is not None:
                 supplied = dict(frontier=frontier, deepen=deepen, invent=invent, nammade=nammade,
-                                cycle_search=cycle_search, inference=inference, compute=compute, payment=payment,
+                                cycle_search=cycle_search, inference=inference, compute=compute, derive=derive,
+                                payment=payment,
                                 authority=authority, objective=objective, hypothesis=hypothesis,
                                 causal_graph=causal_graph, discover=discover, imagine=imagine, deep=deep,
                                 math=math, finance=finance)
@@ -1140,7 +1142,7 @@ class Appliance:
             if deepen_target is None:
                 return finish_deepen_response(clarification(self, raw_message, reason))
         if deepen_target is not None:
-            if compute not in (None, False):
+            if compute not in (None, False) or derive not in (None, False):
                 raise ValueError('Submit Deepen and other specialist requests separately.')
             if frontier not in (None, False) or any((invent, nammade, imagine, math, finance)) or cycle_search is not None \
                     or inference is not None or any(value is not None for value in (
@@ -1154,13 +1156,30 @@ class Appliance:
         # A different request supersedes Deepen's follow-up focus in this session.
         if hypothesis_key is not None and not enabled:
             forget_deepen(self, hypothesis_key)
+        from cpu_llm.derive_node import execute_derive, derive_seed, validate_derive_option
+        derive_options = validate_derive_option(derive)
+        derive_target = None
+        if derive_options is not None or (derive is None and compute in (None, False)
+                                          and frontier in (None, False) and not math):
+            derive_target = derive_seed(content, forced=derive_options is not None)
+        if derive_target is not None:
+            if frontier not in (None, False) or compute not in (None, False) \
+                    or any((invent, nammade, imagine, math, finance)) or cycle_search is not None \
+                    or inference is not None or any(value is not None for value in (
+                        payment, authority, objective, hypothesis, causal_graph)):
+                raise ValueError('Submit Derive and other specialist requests separately.')
+            from cpu_llm.output_rendering import render_response
+            return render_response(execute_derive(self, raw_message, derive_target[0], options=derive_options,
+                                                  strict=enabled))
         from cpu_llm.math_node import execute_math, math_seed, validate_compute_option
         compute_options = validate_compute_option(compute)
         math_target = None
-        if compute_options is not None or (compute is None and frontier in (None, False) and not math):
+        if compute_options is not None or (compute is None and derive in (None, False)
+                                           and frontier in (None, False) and not math):
             math_target = math_seed(content, forced=compute_options is not None)
         if math_target is not None:
-            if frontier not in (None, False) or any((invent, nammade, imagine, math, finance)) or cycle_search is not None \
+            if frontier not in (None, False) or derive not in (None, False) \
+                    or any((invent, nammade, imagine, math, finance)) or cycle_search is not None \
                     or inference is not None or any(value is not None for value in (
                         payment, authority, objective, hypothesis, causal_graph)):
                 raise ValueError('Submit Math and other specialist requests separately.')
@@ -1175,7 +1194,8 @@ class Appliance:
         if frontier_topic is not None:
             if frontier_options is not None and frontier_options['topic']:
                 frontier_topic = frontier_options['topic']
-            if any((invent, nammade, imagine, math, finance)) or cycle_search is not None or inference is not None or any(
+            if derive not in (None, False) or any((invent, nammade, imagine, math, finance)) or cycle_search is not None \
+                    or inference is not None or any(
                     value is not None for value in (payment, authority, objective, hypothesis, causal_graph)):
                 raise ValueError('Submit Frontier and other specialist requests separately.')
             from cpu_llm.output_rendering import extract_layout

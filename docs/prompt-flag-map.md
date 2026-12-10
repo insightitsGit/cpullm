@@ -114,6 +114,20 @@ simplify) whose expression parses, or `ask(..., compute=True | {"problem", "max_
 (an independent check). Statuses: `computed`, `computed_approximate`, `unverified`, `partial`, `needs_clarification`,
 `unsupported`. Plain square roots and arithmetic stay with the `math` graph node. Strict publishes only `computed`.
 
+## Derive node (1.17.0)
+
+`request.derive` is selected by `Derive: <problem>`, a recognized natural proof form (`Show`/`Prove`/`Verify
+<A> = <B>`, `Show <E> is even`/`odd`/`divisible by <m>`, `Show sum of <E> for <k> from <a> to <b> = <R>`,
+`Show <r> is a quadratic residue mod <m>`), or `ask(..., derive=True | {"problem", "max_seconds", "reframe"})`
+and `"derive"` on `/v1/ask`. The `Derive:` prefix forces the route; the text after it must still match the
+grammar. `Simplify <E>` stays with the Math node and `Explain <E>` is not claimed from a bare prompt. Derive is
+its own pre-graph route and is pure (no database): `derive_unfold` finds the cited definitions and rules,
+`derive_connect` runs bounded best-first rewriting and reframes into other representations, and `derive_check`
+checks every step and the result. Statuses: `computed` (exact check), `computed_approximate` (numeric check),
+`unsupported` (a false statement, with a counterexample, or a solver error), `partial` (budget stopped it),
+`needs_clarification`. Strict publishes only `computed`. The response carries a `derive` receipt; nothing is
+indexed.
+
 ## Frontier hypotheses (1.15.0)
 
 `request.frontier` is selected by `Frontier: <topic>.`, `ask(..., frontier=True)`

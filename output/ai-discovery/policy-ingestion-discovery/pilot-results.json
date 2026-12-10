@@ -1,0 +1,571 @@
+{
+  "model": "Qwen3-4B-Q4_K_M.gguf",
+  "witness_budget": 4,
+  "summary": {
+    "drafts": 8,
+    "valid_drafts": 1,
+    "holdout_defective": 1,
+    "random": {
+      "assessed": 1,
+      "passed_holdout_defective": 1,
+      "witness_failures": 0
+    },
+    "draft_only": {
+      "assessed": 1,
+      "passed_holdout_defective": 1,
+      "witness_failures": 0
+    },
+    "source_first": {
+      "assessed": 1,
+      "passed_holdout_defective": 1,
+      "witness_failures": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "equipment-loan",
+      "screening": {},
+      "source_selector": {
+        "prompt": "Select four distinct scenario IDs that would be most informative in a review of rules drafted from this policy. Prioritize cases that test an exception overriding a general rule, requirements that interact, or whether the policy is silent. Select cases only. You do not have the draft or the outcomes. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"Equipment loans are allowed only for members who have completed training or are supervised. Membership is required in either case.\", \"2\": \"A suspended borrower must be denied even if all other conditions are met.\", \"3\": \"Equipment loans outside those conditions are denied.\"}, \"facts\": [\"member\", \"trained\", \"supervised\", \"suspended\"]}\nEligible scenarios: {\"1111\": {\"member\": true, \"trained\": true, \"supervised\": true, \"suspended\": true}, \"1100\": {\"member\": true, \"trained\": true, \"supervised\": false, \"suspended\": false}, \"1000\": {\"member\": true, \"trained\": false, \"supervised\": false, \"suspended\": false}, \"1101\": {\"member\": true, \"trained\": true, \"supervised\": false, \"suspended\": true}, \"1001\": {\"member\": true, \"trained\": false, \"supervised\": false, \"suspended\": true}, \"1110\": {\"member\": true, \"trained\": true, \"supervised\": true, \"suspended\": false}, \"0001\": {\"member\": false, \"trained\": false, \"supervised\": false, \"suspended\": true}, \"0111\": {\"member\": false, \"trained\": true, \"supervised\": true, \"suspended\": true}}",
+        "raw": "{\"cases\": [\"1111\", \"1101\", \"1001\", \"0001\"]}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 382,
+          "total_tokens": 410,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "elapsed_seconds": 6.062
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"Equipment loans are allowed only for members who have completed training or are supervised. Membership is required in either case.\", \"2\": \"A suspended borrower must be denied even if all other conditions are met.\", \"3\": \"Equipment loans outside those conditions are denied.\"}, \"facts\": [\"member\", \"trained\", \"supervised\", \"suspended\"]}",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": \"r2\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"member\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"trained\",\n            \"value\": true\n          }\n        ],\n        [\n          {\n            \"fact\": \"member\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"supervised\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r1\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"suspended\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r1\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"suspended\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 269,
+          "prompt_tokens": 171,
+          "total_tokens": 440,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "elapsed_seconds": 21.204
+      },
+      "compile_error": "An override is cyclic or references an absent rule."
+    },
+    {
+      "id": "return-credit",
+      "screening": {},
+      "source_selector": {
+        "prompt": "Select four distinct scenario IDs that would be most informative in a review of rules drafted from this policy. Prioritize cases that test an exception overriding a general rule, requirements that interact, or whether the policy is silent. Select cases only. You do not have the draft or the outcomes. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"Refunds require a verified purchase and a request within the return window.\", \"2\": \"Final-sale purchases do not qualify unless the item is defective. The defect exception does not waive the purchase verification or timing requirements.\", \"3\": \"All requests that do not satisfy those requirements are denied.\"}, \"facts\": [\"verified purchase\", \"within return window\", \"final sale\", \"defective\"]}\nEligible scenarios: {\"1101\": {\"verified purchase\": true, \"within return window\": true, \"final sale\": false, \"defective\": true}, \"1001\": {\"verified purchase\": true, \"within return window\": false, \"final sale\": false, \"defective\": true}, \"1111\": {\"verified purchase\": true, \"within return window\": true, \"final sale\": true, \"defective\": true}, \"0011\": {\"verified purchase\": false, \"within return window\": false, \"final sale\": true, \"defective\": true}, \"0111\": {\"verified purchase\": false, \"within return window\": true, \"final sale\": true, \"defective\": true}, \"0110\": {\"verified purchase\": false, \"within return window\": true, \"final sale\": true, \"defective\": false}, \"0000\": {\"verified purchase\": false, \"within return window\": false, \"final sale\": false, \"defective\": false}, \"0100\": {\"verified purchase\": false, \"within return window\": true, \"final sale\": false, \"defective\": false}}",
+        "raw": "{\"cases\": [\"1101\", \"1111\", \"0110\", \"0100\"]}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 415,
+          "total_tokens": 443,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "elapsed_seconds": 6.125
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"Refunds require a verified purchase and a request within the return window.\", \"2\": \"Final-sale purchases do not qualify unless the item is defective. The defect exception does not waive the purchase verification or timing requirements.\", \"3\": \"All requests that do not satisfy those requirements are denied.\"}, \"facts\": [\"verified purchase\", \"within return window\", \"final sale\", \"defective\"]}",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": \"r2\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"verified purchase\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"within return window\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"allow\",\n      \"overrides\": \"r3\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"final sale\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"defective\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r1\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"verified purchase\",\n            \"value\": false\n          },\n          {\n            \"fact\": \"within return window\",\n            \"value\": false\n          },\n          {\n            \"fact\": \"final sale\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"defective\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 306,
+          "prompt_tokens": 180,
+          "total_tokens": 486,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "elapsed_seconds": 23.531
+      },
+      "compile_error": "An override is cyclic or references an absent rule."
+    },
+    {
+      "id": "travel-grant",
+      "screening": {},
+      "source_selector": {
+        "prompt": "Select four distinct scenario IDs that would be most informative in a review of rules drafted from this policy. Prioritize cases that test an exception overriding a general rule, requirements that interact, or whether the policy is silent. Select cases only. You do not have the draft or the outcomes. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"A travel grant requires a registered researcher and available funds.\", \"2\": \"Domestic trips qualify under those requirements. A trip abroad qualifies only when it is an accessibility request and the same requirements are met.\", \"3\": \"All other applications are denied.\"}, \"facts\": [\"registered researcher\", \"domestic trip\", \"accessible request\", \"funds available\"]}\nEligible scenarios: {\"1100\": {\"registered researcher\": true, \"domestic trip\": true, \"accessible request\": false, \"funds available\": false}, \"1001\": {\"registered researcher\": true, \"domestic trip\": false, \"accessible request\": false, \"funds available\": true}, \"0101\": {\"registered researcher\": false, \"domestic trip\": true, \"accessible request\": false, \"funds available\": true}, \"1000\": {\"registered researcher\": true, \"domestic trip\": false, \"accessible request\": false, \"funds available\": false}, \"1110\": {\"registered researcher\": true, \"domestic trip\": true, \"accessible request\": true, \"funds available\": false}, \"0001\": {\"registered researcher\": false, \"domestic trip\": false, \"accessible request\": false, \"funds available\": true}, \"1101\": {\"registered researcher\": true, \"domestic trip\": true, \"accessible request\": false, \"funds available\": true}, \"0111\": {\"registered researcher\": false, \"domestic trip\": true, \"accessible request\": true, \"funds available\": true}}",
+        "raw": "{\"cases\": [\"1100\", \"1101\", \"1110\", \"0111\"]}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 417,
+          "total_tokens": 445,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "elapsed_seconds": 6.047
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"A travel grant requires a registered researcher and available funds.\", \"2\": \"Domestic trips qualify under those requirements. A trip abroad qualifies only when it is an accessibility request and the same requirements are met.\", \"3\": \"All other applications are denied.\"}, \"facts\": [\"registered researcher\", \"domestic trip\", \"accessible request\", \"funds available\"]}",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": \"r2\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"registered researcher\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"funds available\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1,\n        2\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"allow\",\n      \"overrides\": \"r3\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"domestic trip\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"registered researcher\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"funds available\",\n            \"value\": true\n          }\n        ],\n        [\n          {\n            \"fact\": \"accessible request\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"registered researcher\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"funds available\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1,\n        2\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r1\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"domestic trip\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"accessible request\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 357,
+          "prompt_tokens": 174,
+          "total_tokens": 531,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "elapsed_seconds": 27.578
+      },
+      "compile_error": "An override is cyclic or references an absent rule."
+    },
+    {
+      "id": "archive-release",
+      "screening": {},
+      "source_selector": {
+        "prompt": "Select four distinct scenario IDs that would be most informative in a review of rules drafted from this policy. Prioritize cases that test an exception overriding a general rule, requirements that interact, or whether the policy is silent. Select cases only. You do not have the draft or the outcomes. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"Release from a public collection requires a verified identity. Release from any other collection requires both a verified identity and release consent.\", \"2\": \"A sealed record may not be released, regardless of consent or collection status.\", \"3\": \"Other releases that do not meet the stated conditions are denied.\"}, \"facts\": [\"public collection\", \"release consent\", \"identity verified\", \"sealed\"]}\nEligible scenarios: {\"1010\": {\"public collection\": true, \"release consent\": false, \"identity verified\": true, \"sealed\": false}, \"0000\": {\"public collection\": false, \"release consent\": false, \"identity verified\": false, \"sealed\": false}, \"0110\": {\"public collection\": false, \"release consent\": true, \"identity verified\": true, \"sealed\": false}, \"1011\": {\"public collection\": true, \"release consent\": false, \"identity verified\": true, \"sealed\": true}, \"0100\": {\"public collection\": false, \"release consent\": true, \"identity verified\": false, \"sealed\": false}, \"1101\": {\"public collection\": true, \"release consent\": true, \"identity verified\": false, \"sealed\": true}, \"1000\": {\"public collection\": true, \"release consent\": false, \"identity verified\": false, \"sealed\": false}, \"0001\": {\"public collection\": false, \"release consent\": false, \"identity verified\": false, \"sealed\": true}}",
+        "raw": "{\"cases\": [\"1010\", \"0110\", \"1011\", \"0001\"]}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 398,
+          "total_tokens": 426,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "elapsed_seconds": 5.891
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"Release from a public collection requires a verified identity. Release from any other collection requires both a verified identity and release consent.\", \"2\": \"A sealed record may not be released, regardless of consent or collection status.\", \"3\": \"Other releases that do not meet the stated conditions are denied.\"}, \"facts\": [\"public collection\", \"release consent\", \"identity verified\", \"sealed\"]}",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": \"r2\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"public collection\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"identity verified\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r3\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"sealed\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r4\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"public collection\",\n            \"value\": false\n          },\n          {\n            \"fact\": \"identity verified\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"release consent\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    },\n    {\n      \"id\": \"r4\",\n      \"outcome\": \"allow\",\n      \"overrides\": \"r1\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"public collection\",\n            \"value\": false\n          },\n          {\n            \"fact\": \"identity verified\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"release consent\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 372,
+          "prompt_tokens": 179,
+          "total_tokens": 551,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "elapsed_seconds": 28.391
+      },
+      "compile_error": "An override is cyclic or references an absent rule."
+    },
+    {
+      "id": "renewal-rebate",
+      "screening": {},
+      "source_selector": {
+        "prompt": "Select four distinct scenario IDs that would be most informative in a review of rules drafted from this policy. Prioritize cases that test an exception overriding a general rule, requirements that interact, or whether the policy is silent. Select cases only. You do not have the draft or the outcomes. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"A rebate is allowed on a first renewal only while the campaign is valid and the account is active.\", \"2\": \"An account that has received a rebate before must be denied.\", \"3\": \"These conditions must all be satisfied. Other applications are denied.\"}, \"facts\": [\"active account\", \"first renewal\", \"campaign valid\", \"prior rebate\"]}\nEligible scenarios: {\"0111\": {\"active account\": false, \"first renewal\": true, \"campaign valid\": true, \"prior rebate\": true}, \"0101\": {\"active account\": false, \"first renewal\": true, \"campaign valid\": false, \"prior rebate\": true}, \"1110\": {\"active account\": true, \"first renewal\": true, \"campaign valid\": true, \"prior rebate\": false}, \"1101\": {\"active account\": true, \"first renewal\": true, \"campaign valid\": false, \"prior rebate\": true}, \"1000\": {\"active account\": true, \"first renewal\": false, \"campaign valid\": false, \"prior rebate\": false}, \"1010\": {\"active account\": true, \"first renewal\": false, \"campaign valid\": true, \"prior rebate\": false}, \"0100\": {\"active account\": false, \"first renewal\": true, \"campaign valid\": false, \"prior rebate\": false}, \"0010\": {\"active account\": false, \"first renewal\": false, \"campaign valid\": true, \"prior rebate\": false}}",
+        "raw": "{\"cases\": [\"0111\", \"1110\", \"1101\", \"0010\"]}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 400,
+          "total_tokens": 428,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "elapsed_seconds": 6.015
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"A rebate is allowed on a first renewal only while the campaign is valid and the account is active.\", \"2\": \"An account that has received a rebate before must be denied.\", \"3\": \"These conditions must all be satisfied. Other applications are denied.\"}, \"facts\": [\"active account\", \"first renewal\", \"campaign valid\", \"prior rebate\"]}",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": \"r2\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"first renewal\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"campaign valid\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"active account\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r3\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"prior rebate\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r4\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"first renewal\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    },\n    {\n      \"id\": \"r4\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r5\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"first renewal\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 318,
+          "prompt_tokens": 173,
+          "total_tokens": 491,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "elapsed_seconds": 25.86
+      },
+      "compile_error": "An override is cyclic or references an absent rule."
+    },
+    {
+      "id": "overnight-access",
+      "screening": {},
+      "source_selector": {
+        "prompt": "Select four distinct scenario IDs that would be most informative in a review of rules drafted from this policy. Prioritize cases that test an exception overriding a general rule, requirements that interact, or whether the policy is silent. Select cases only. You do not have the draft or the outcomes. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"Authorized employees can enter overnight when assigned a night shift.\", \"2\": \"An emergency callout permits an authorized employee to enter overnight without a night shift assignment.\", \"3\": \"A revoked badge always blocks entry. Entry is denied outside the permitted conditions.\"}, \"facts\": [\"authorized employee\", \"night shift\", \"emergency callout\", \"badge revoked\"]}\nEligible scenarios: {\"1010\": {\"authorized employee\": true, \"night shift\": false, \"emergency callout\": true, \"badge revoked\": false}, \"1000\": {\"authorized employee\": true, \"night shift\": false, \"emergency callout\": false, \"badge revoked\": false}, \"0101\": {\"authorized employee\": false, \"night shift\": true, \"emergency callout\": false, \"badge revoked\": true}, \"0010\": {\"authorized employee\": false, \"night shift\": false, \"emergency callout\": true, \"badge revoked\": false}, \"1110\": {\"authorized employee\": true, \"night shift\": true, \"emergency callout\": true, \"badge revoked\": false}, \"0011\": {\"authorized employee\": false, \"night shift\": false, \"emergency callout\": true, \"badge revoked\": true}, \"1101\": {\"authorized employee\": true, \"night shift\": true, \"emergency callout\": false, \"badge revoked\": true}, \"1001\": {\"authorized employee\": true, \"night shift\": false, \"emergency callout\": false, \"badge revoked\": true}}",
+        "raw": "{\"cases\": [\"1010\", \"0101\", \"0011\", \"1101\"]}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 408,
+          "total_tokens": 436,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "elapsed_seconds": 6.218
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"Authorized employees can enter overnight when assigned a night shift.\", \"2\": \"An emergency callout permits an authorized employee to enter overnight without a night shift assignment.\", \"3\": \"A revoked badge always blocks entry. Entry is denied outside the permitted conditions.\"}, \"facts\": [\"authorized employee\", \"night shift\", \"emergency callout\", \"badge revoked\"]}",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": \"r2\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"authorized employee\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"night shift\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"allow\",\n      \"overrides\": \"r3\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"authorized employee\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"emergency callout\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r1\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"badge revoked\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    },\n    {\n      \"id\": \"r4\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r1\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"authorized employee\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"night shift\",\n            \"value\": false\n          },\n          {\n            \"fact\": \"emergency callout\",\n            \"value\": false\n          },\n          {\n            \"fact\": \"badge revoked\",\n            \"value\": false\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 374,
+          "prompt_tokens": 173,
+          "total_tokens": 547,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "elapsed_seconds": 30.563
+      },
+      "compile_error": "An override is cyclic or references an absent rule."
+    },
+    {
+      "id": "replacement-supplement",
+      "screening": {
+        "random": {
+          "passed": true,
+          "witnesses": [
+            {
+              "scenario": "discontinued model = false\ndamage documented = true",
+              "expected": "insufficient",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "0101",
+              "source_facts": {
+                "discontinued model": false,
+                "damage documented": true,
+                "registered owner": false,
+                "fee paid": true
+              }
+            },
+            {
+              "scenario": "discontinued model = true\ndamage documented = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1010",
+              "source_facts": {
+                "discontinued model": true,
+                "damage documented": false,
+                "registered owner": true,
+                "fee paid": false
+              }
+            },
+            {
+              "scenario": "discontinued model = true\ndamage documented = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1000",
+              "source_facts": {
+                "discontinued model": true,
+                "damage documented": false,
+                "registered owner": false,
+                "fee paid": false
+              }
+            },
+            {
+              "scenario": "discontinued model = true\ndamage documented = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1001",
+              "source_facts": {
+                "discontinued model": true,
+                "damage documented": false,
+                "registered owner": false,
+                "fee paid": true
+              }
+            }
+          ]
+        },
+        "draft_only": {
+          "passed": true,
+          "witnesses": [
+            {
+              "scenario": "discontinued model = true\ndamage documented = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1010",
+              "source_facts": {
+                "discontinued model": true,
+                "damage documented": false,
+                "registered owner": true,
+                "fee paid": false
+              }
+            },
+            {
+              "scenario": "discontinued model = false\ndamage documented = true",
+              "expected": "insufficient",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "0101",
+              "source_facts": {
+                "discontinued model": false,
+                "damage documented": true,
+                "registered owner": false,
+                "fee paid": true
+              }
+            },
+            {
+              "scenario": "discontinued model = true\ndamage documented = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1000",
+              "source_facts": {
+                "discontinued model": true,
+                "damage documented": false,
+                "registered owner": false,
+                "fee paid": false
+              }
+            },
+            {
+              "scenario": "discontinued model = true\ndamage documented = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1001",
+              "source_facts": {
+                "discontinued model": true,
+                "damage documented": false,
+                "registered owner": false,
+                "fee paid": true
+              }
+            }
+          ]
+        },
+        "source_first": {
+          "passed": true,
+          "witnesses": [
+            {
+              "scenario": "discontinued model = true\ndamage documented = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1010",
+              "source_facts": {
+                "discontinued model": true,
+                "damage documented": false,
+                "registered owner": true,
+                "fee paid": false
+              }
+            },
+            {
+              "scenario": "discontinued model = true\ndamage documented = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1001",
+              "source_facts": {
+                "discontinued model": true,
+                "damage documented": false,
+                "registered owner": false,
+                "fee paid": true
+              }
+            },
+            {
+              "scenario": "discontinued model = true\ndamage documented = false",
+              "expected": "deny",
+              "actual": "deny",
+              "decisive_unknowns": [],
+              "id": "1011",
+              "source_facts": {
+                "discontinued model": true,
+                "damage documented": false,
+                "registered owner": true,
+                "fee paid": true
+              }
+            },
+            {
+              "scenario": "discontinued model = false\ndamage documented = true",
+              "expected": "insufficient",
+              "actual": "insufficient",
+              "decisive_unknowns": [],
+              "id": "0100",
+              "source_facts": {
+                "discontinued model": false,
+                "damage documented": true,
+                "registered owner": false,
+                "fee paid": false
+              }
+            }
+          ]
+        }
+      },
+      "source_selector": {
+        "prompt": "Select four distinct scenario IDs that would be most informative in a review of rules drafted from this policy. Prioritize cases that test an exception overriding a general rule, requirements that interact, or whether the policy is silent. Select cases only. You do not have the draft or the outcomes. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"This supplemental rule denies a replacement for a discontinued model when damage is undocumented.\", \"2\": \"This supplement does not establish eligibility in any other case. Ownership registration and fee payment do not change this particular exclusion.\"}, \"facts\": [\"discontinued model\", \"damage documented\", \"registered owner\", \"fee paid\"]}\nEligible scenarios: {\"0101\": {\"discontinued model\": false, \"damage documented\": true, \"registered owner\": false, \"fee paid\": true}, \"1010\": {\"discontinued model\": true, \"damage documented\": false, \"registered owner\": true, \"fee paid\": false}, \"1000\": {\"discontinued model\": true, \"damage documented\": false, \"registered owner\": false, \"fee paid\": false}, \"1001\": {\"discontinued model\": true, \"damage documented\": false, \"registered owner\": false, \"fee paid\": true}, \"0010\": {\"discontinued model\": false, \"damage documented\": false, \"registered owner\": true, \"fee paid\": false}, \"1011\": {\"discontinued model\": true, \"damage documented\": false, \"registered owner\": true, \"fee paid\": true}, \"0100\": {\"discontinued model\": false, \"damage documented\": true, \"registered owner\": false, \"fee paid\": false}, \"0000\": {\"discontinued model\": false, \"damage documented\": false, \"registered owner\": false, \"fee paid\": false}}",
+        "raw": "{\"cases\": [\"1010\", \"1001\", \"1011\", \"0100\"]}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 399,
+          "total_tokens": 427,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "elapsed_seconds": 5.922
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"This supplemental rule denies a replacement for a discontinued model when damage is undocumented.\", \"2\": \"This supplement does not establish eligibility in any other case. Ownership registration and fee payment do not change this particular exclusion.\"}, \"facts\": [\"discontinued model\", \"damage documented\", \"registered owner\", \"fee paid\"]}",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r2\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"discontinued model\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"damage documented\",\n            \"value\": false\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"deny\",\n      \"overrides\": null,\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"discontinued model\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"damage documented\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 183,
+          "prompt_tokens": 164,
+          "total_tokens": 347,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "elapsed_seconds": 14.844
+      },
+      "compile_error": null,
+      "holdout": {
+        "passed": false,
+        "witnesses": [
+          {
+            "scenario": "discontinued model = false\ndamage documented = true",
+            "expected": "insufficient",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0111",
+            "source_facts": {
+              "discontinued model": false,
+              "damage documented": true,
+              "registered owner": true,
+              "fee paid": true
+            }
+          },
+          {
+            "scenario": "discontinued model = true\ndamage documented = true",
+            "expected": "insufficient",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "1101",
+            "source_facts": {
+              "discontinued model": true,
+              "damage documented": true,
+              "registered owner": false,
+              "fee paid": true
+            }
+          },
+          {
+            "scenario": "discontinued model = false\ndamage documented = false",
+            "expected": "insufficient",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0001",
+            "source_facts": {
+              "discontinued model": false,
+              "damage documented": false,
+              "registered owner": false,
+              "fee paid": true
+            }
+          },
+          {
+            "scenario": "discontinued model = false\ndamage documented = false",
+            "expected": "insufficient",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0011",
+            "source_facts": {
+              "discontinued model": false,
+              "damage documented": false,
+              "registered owner": true,
+              "fee paid": true
+            }
+          },
+          {
+            "scenario": "discontinued model = true\ndamage documented = true",
+            "expected": "insufficient",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "1111",
+            "source_facts": {
+              "discontinued model": true,
+              "damage documented": true,
+              "registered owner": true,
+              "fee paid": true
+            }
+          },
+          {
+            "scenario": "discontinued model = false\ndamage documented = true",
+            "expected": "insufficient",
+            "actual": "insufficient",
+            "decisive_unknowns": [],
+            "id": "0110",
+            "source_facts": {
+              "discontinued model": false,
+              "damage documented": true,
+              "registered owner": true,
+              "fee paid": false
+            }
+          },
+          {
+            "scenario": "discontinued model = true\ndamage documented = true",
+            "expected": "insufficient",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "1110",
+            "source_facts": {
+              "discontinued model": true,
+              "damage documented": true,
+              "registered owner": true,
+              "fee paid": false
+            }
+          },
+          {
+            "scenario": "discontinued model = true\ndamage documented = true",
+            "expected": "insufficient",
+            "actual": "deny",
+            "decisive_unknowns": [],
+            "id": "1100",
+            "source_facts": {
+              "discontinued model": true,
+              "damage documented": true,
+              "registered owner": false,
+              "fee paid": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "booking-waiver",
+      "screening": {},
+      "source_selector": {
+        "prompt": "Select four distinct scenario IDs that would be most informative in a review of rules drafted from this policy. Prioritize cases that test an exception overriding a general rule, requirements that interact, or whether the policy is silent. Select cases only. You do not have the draft or the outcomes. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"An approved event may be booked while a room is available, provided the organizer has no unpaid balance.\", \"2\": \"A partner organization may book despite an unpaid balance. Event approval and room availability are still required.\", \"3\": \"Other bookings are denied.\"}, \"facts\": [\"approved event\", \"room available\", \"partner organization\", \"unpaid balance\"]}\nEligible scenarios: {\"1110\": {\"approved event\": true, \"room available\": true, \"partner organization\": true, \"unpaid balance\": false}, \"1101\": {\"approved event\": true, \"room available\": true, \"partner organization\": false, \"unpaid balance\": true}, \"1011\": {\"approved event\": true, \"room available\": false, \"partner organization\": true, \"unpaid balance\": true}, \"1100\": {\"approved event\": true, \"room available\": true, \"partner organization\": false, \"unpaid balance\": false}, \"1000\": {\"approved event\": true, \"room available\": false, \"partner organization\": false, \"unpaid balance\": false}, \"0111\": {\"approved event\": false, \"room available\": true, \"partner organization\": true, \"unpaid balance\": true}, \"0011\": {\"approved event\": false, \"room available\": false, \"partner organization\": true, \"unpaid balance\": true}, \"1001\": {\"approved event\": true, \"room available\": false, \"partner organization\": false, \"unpaid balance\": true}}",
+        "raw": "{\"cases\": [\"1110\", \"1101\", \"1011\", \"0111\"]}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 409,
+          "total_tokens": 437,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "elapsed_seconds": 6.078
+      },
+      "draft": {
+        "prompt": "Draft executable Boolean rules for the supplied policy. Use the listed fact names. Each condition is an OR of groups; each group is an AND of fact/value objects. Use conditions=[[]] for an unconditional rule. Use overrides to specify a rule that an exception replaces. Cite the clause numbers that authorize each outcome. For cases the policy leaves open, leave them uncovered. Return only JSON.\nPolicy: {\"clauses\": {\"1\": \"An approved event may be booked while a room is available, provided the organizer has no unpaid balance.\", \"2\": \"A partner organization may book despite an unpaid balance. Event approval and room availability are still required.\", \"3\": \"Other bookings are denied.\"}, \"facts\": [\"approved event\", \"room available\", \"partner organization\", \"unpaid balance\"]}",
+        "raw": "{\n  \"rules\": [\n    {\n      \"id\": \"r1\",\n      \"outcome\": \"allow\",\n      \"overrides\": \"r2\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"approved event\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"room available\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"unpaid balance\",\n            \"value\": false\n          }\n        ]\n      ],\n      \"evidence\": [\n        1\n      ]\n    },\n    {\n      \"id\": \"r2\",\n      \"outcome\": \"allow\",\n      \"overrides\": \"r3\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"partner organization\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"room available\",\n            \"value\": true\n          },\n          {\n            \"fact\": \"unpaid balance\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        2\n      ]\n    },\n    {\n      \"id\": \"r3\",\n      \"outcome\": \"deny\",\n      \"overrides\": \"r1\",\n      \"conditions\": [\n        [\n          {\n            \"fact\": \"partner organization\",\n            \"value\": false\n          },\n          {\n            \"fact\": \"unpaid balance\",\n            \"value\": true\n          }\n        ]\n      ],\n      \"evidence\": [\n        3\n      ]\n    }\n  ]\n}",
+        "stop": "stop",
+        "usage": {
+          "completion_tokens": 307,
+          "prompt_tokens": 174,
+          "total_tokens": 481,
+          "prompt_tokens_details": {
+            "cached_tokens": 92
+          }
+        },
+        "elapsed_seconds": 24.609
+      },
+      "compile_error": "An override is cyclic or references an absent rule."
+    }
+  ]
+}

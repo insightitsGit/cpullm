@@ -34,7 +34,7 @@ for case in cases:
 
 ## Execute a fresh CPU-LLM replay
 
-The original live runner and its benchmark inputs are local research artifacts under `output/ai-discovery/policy-revisions/`. A clean clone contains the recorded replies and can run the audit above. To reproduce the same live workflow, first obtain the local artifact bundle and a copy of the frozen PostgreSQL/pgvector benchmark index. The local runner is `replay-policy-conceptual-frontier.py` and imports helpers from that directory, including `compare_retrieval_prompts.py`, `benchmark_weighted_links.py`, `evaluate_reviewed_policies.py`, and `run_conditionalqa.py`. It reads:
+The live runner and its benchmark inputs are under `output/ai-discovery/policy-revisions/`. The travel handoff branch includes the runner, helpers, and recorded replies. The audit above runs from a clean checkout. To reproduce the same live workflow, first obtain the archived inputs below and a copy of the frozen PostgreSQL/pgvector benchmark index. The runner is `replay-policy-conceptual-frontier.py` and imports helpers from that directory, including `compare_retrieval_prompts.py`, `benchmark_weighted_links.py`, `evaluate_reviewed_policies.py`, and `run_conditionalqa.py`. It reads:
 
 - `conditionalqa-dev.json` and `conditionalqa-documents.json` for the original questions, scenarios and archived policy text.
 - `policy-24-fresh-regression.json` for the selected IDs, expected labels, snapshot selectors and initial chunk IDs.

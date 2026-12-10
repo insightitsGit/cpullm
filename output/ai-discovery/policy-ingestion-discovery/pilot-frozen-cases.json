@@ -1,0 +1,1425 @@
+[
+  {
+    "id": "equipment-loan",
+    "facts": [
+      "member",
+      "trained",
+      "supervised",
+      "suspended"
+    ],
+    "clauses": [
+      "Equipment loans are allowed only for members who have completed training or are supervised. Membership is required in either case.",
+      "A suspended borrower must be denied even if all other conditions are met.",
+      "Equipment loans outside those conditions are denied."
+    ],
+    "review_pool": [
+      {
+        "id": "1111",
+        "facts": {
+          "member": true,
+          "trained": true,
+          "supervised": true,
+          "suspended": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1100",
+        "facts": {
+          "member": true,
+          "trained": true,
+          "supervised": false,
+          "suspended": false
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "1000",
+        "facts": {
+          "member": true,
+          "trained": false,
+          "supervised": false,
+          "suspended": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1101",
+        "facts": {
+          "member": true,
+          "trained": true,
+          "supervised": false,
+          "suspended": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1001",
+        "facts": {
+          "member": true,
+          "trained": false,
+          "supervised": false,
+          "suspended": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1110",
+        "facts": {
+          "member": true,
+          "trained": true,
+          "supervised": true,
+          "suspended": false
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "0001",
+        "facts": {
+          "member": false,
+          "trained": false,
+          "supervised": false,
+          "suspended": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0111",
+        "facts": {
+          "member": false,
+          "trained": true,
+          "supervised": true,
+          "suspended": true
+        },
+        "expected": "deny"
+      }
+    ],
+    "blind_holdout": [
+      {
+        "id": "0010",
+        "facts": {
+          "member": false,
+          "trained": false,
+          "supervised": true,
+          "suspended": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0101",
+        "facts": {
+          "member": false,
+          "trained": true,
+          "supervised": false,
+          "suspended": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0110",
+        "facts": {
+          "member": false,
+          "trained": true,
+          "supervised": true,
+          "suspended": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0011",
+        "facts": {
+          "member": false,
+          "trained": false,
+          "supervised": true,
+          "suspended": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0100",
+        "facts": {
+          "member": false,
+          "trained": true,
+          "supervised": false,
+          "suspended": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0000",
+        "facts": {
+          "member": false,
+          "trained": false,
+          "supervised": false,
+          "suspended": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1011",
+        "facts": {
+          "member": true,
+          "trained": false,
+          "supervised": true,
+          "suspended": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1010",
+        "facts": {
+          "member": true,
+          "trained": false,
+          "supervised": true,
+          "suspended": false
+        },
+        "expected": "allow"
+      }
+    ]
+  },
+  {
+    "id": "return-credit",
+    "facts": [
+      "verified purchase",
+      "within return window",
+      "final sale",
+      "defective"
+    ],
+    "clauses": [
+      "Refunds require a verified purchase and a request within the return window.",
+      "Final-sale purchases do not qualify unless the item is defective. The defect exception does not waive the purchase verification or timing requirements.",
+      "All requests that do not satisfy those requirements are denied."
+    ],
+    "review_pool": [
+      {
+        "id": "1101",
+        "facts": {
+          "verified purchase": true,
+          "within return window": true,
+          "final sale": false,
+          "defective": true
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "1001",
+        "facts": {
+          "verified purchase": true,
+          "within return window": false,
+          "final sale": false,
+          "defective": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1111",
+        "facts": {
+          "verified purchase": true,
+          "within return window": true,
+          "final sale": true,
+          "defective": true
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "0011",
+        "facts": {
+          "verified purchase": false,
+          "within return window": false,
+          "final sale": true,
+          "defective": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0111",
+        "facts": {
+          "verified purchase": false,
+          "within return window": true,
+          "final sale": true,
+          "defective": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0110",
+        "facts": {
+          "verified purchase": false,
+          "within return window": true,
+          "final sale": true,
+          "defective": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0000",
+        "facts": {
+          "verified purchase": false,
+          "within return window": false,
+          "final sale": false,
+          "defective": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0100",
+        "facts": {
+          "verified purchase": false,
+          "within return window": true,
+          "final sale": false,
+          "defective": false
+        },
+        "expected": "deny"
+      }
+    ],
+    "blind_holdout": [
+      {
+        "id": "1100",
+        "facts": {
+          "verified purchase": true,
+          "within return window": true,
+          "final sale": false,
+          "defective": false
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "1010",
+        "facts": {
+          "verified purchase": true,
+          "within return window": false,
+          "final sale": true,
+          "defective": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1011",
+        "facts": {
+          "verified purchase": true,
+          "within return window": false,
+          "final sale": true,
+          "defective": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0101",
+        "facts": {
+          "verified purchase": false,
+          "within return window": true,
+          "final sale": false,
+          "defective": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0001",
+        "facts": {
+          "verified purchase": false,
+          "within return window": false,
+          "final sale": false,
+          "defective": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0010",
+        "facts": {
+          "verified purchase": false,
+          "within return window": false,
+          "final sale": true,
+          "defective": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1110",
+        "facts": {
+          "verified purchase": true,
+          "within return window": true,
+          "final sale": true,
+          "defective": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1000",
+        "facts": {
+          "verified purchase": true,
+          "within return window": false,
+          "final sale": false,
+          "defective": false
+        },
+        "expected": "deny"
+      }
+    ]
+  },
+  {
+    "id": "travel-grant",
+    "facts": [
+      "registered researcher",
+      "domestic trip",
+      "accessible request",
+      "funds available"
+    ],
+    "clauses": [
+      "A travel grant requires a registered researcher and available funds.",
+      "Domestic trips qualify under those requirements. A trip abroad qualifies only when it is an accessibility request and the same requirements are met.",
+      "All other applications are denied."
+    ],
+    "review_pool": [
+      {
+        "id": "1100",
+        "facts": {
+          "registered researcher": true,
+          "domestic trip": true,
+          "accessible request": false,
+          "funds available": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1001",
+        "facts": {
+          "registered researcher": true,
+          "domestic trip": false,
+          "accessible request": false,
+          "funds available": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0101",
+        "facts": {
+          "registered researcher": false,
+          "domestic trip": true,
+          "accessible request": false,
+          "funds available": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1000",
+        "facts": {
+          "registered researcher": true,
+          "domestic trip": false,
+          "accessible request": false,
+          "funds available": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1110",
+        "facts": {
+          "registered researcher": true,
+          "domestic trip": true,
+          "accessible request": true,
+          "funds available": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0001",
+        "facts": {
+          "registered researcher": false,
+          "domestic trip": false,
+          "accessible request": false,
+          "funds available": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1101",
+        "facts": {
+          "registered researcher": true,
+          "domestic trip": true,
+          "accessible request": false,
+          "funds available": true
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "0111",
+        "facts": {
+          "registered researcher": false,
+          "domestic trip": true,
+          "accessible request": true,
+          "funds available": true
+        },
+        "expected": "deny"
+      }
+    ],
+    "blind_holdout": [
+      {
+        "id": "1010",
+        "facts": {
+          "registered researcher": true,
+          "domestic trip": false,
+          "accessible request": true,
+          "funds available": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0000",
+        "facts": {
+          "registered researcher": false,
+          "domestic trip": false,
+          "accessible request": false,
+          "funds available": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1011",
+        "facts": {
+          "registered researcher": true,
+          "domestic trip": false,
+          "accessible request": true,
+          "funds available": true
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "0110",
+        "facts": {
+          "registered researcher": false,
+          "domestic trip": true,
+          "accessible request": true,
+          "funds available": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0010",
+        "facts": {
+          "registered researcher": false,
+          "domestic trip": false,
+          "accessible request": true,
+          "funds available": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0100",
+        "facts": {
+          "registered researcher": false,
+          "domestic trip": true,
+          "accessible request": false,
+          "funds available": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1111",
+        "facts": {
+          "registered researcher": true,
+          "domestic trip": true,
+          "accessible request": true,
+          "funds available": true
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "0011",
+        "facts": {
+          "registered researcher": false,
+          "domestic trip": false,
+          "accessible request": true,
+          "funds available": true
+        },
+        "expected": "deny"
+      }
+    ]
+  },
+  {
+    "id": "archive-release",
+    "facts": [
+      "public collection",
+      "release consent",
+      "identity verified",
+      "sealed"
+    ],
+    "clauses": [
+      "Release from a public collection requires a verified identity. Release from any other collection requires both a verified identity and release consent.",
+      "A sealed record may not be released, regardless of consent or collection status.",
+      "Other releases that do not meet the stated conditions are denied."
+    ],
+    "review_pool": [
+      {
+        "id": "1010",
+        "facts": {
+          "public collection": true,
+          "release consent": false,
+          "identity verified": true,
+          "sealed": false
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "0000",
+        "facts": {
+          "public collection": false,
+          "release consent": false,
+          "identity verified": false,
+          "sealed": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0110",
+        "facts": {
+          "public collection": false,
+          "release consent": true,
+          "identity verified": true,
+          "sealed": false
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "1011",
+        "facts": {
+          "public collection": true,
+          "release consent": false,
+          "identity verified": true,
+          "sealed": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0100",
+        "facts": {
+          "public collection": false,
+          "release consent": true,
+          "identity verified": false,
+          "sealed": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1101",
+        "facts": {
+          "public collection": true,
+          "release consent": true,
+          "identity verified": false,
+          "sealed": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1000",
+        "facts": {
+          "public collection": true,
+          "release consent": false,
+          "identity verified": false,
+          "sealed": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0001",
+        "facts": {
+          "public collection": false,
+          "release consent": false,
+          "identity verified": false,
+          "sealed": true
+        },
+        "expected": "deny"
+      }
+    ],
+    "blind_holdout": [
+      {
+        "id": "1110",
+        "facts": {
+          "public collection": true,
+          "release consent": true,
+          "identity verified": true,
+          "sealed": false
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "1111",
+        "facts": {
+          "public collection": true,
+          "release consent": true,
+          "identity verified": true,
+          "sealed": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0011",
+        "facts": {
+          "public collection": false,
+          "release consent": false,
+          "identity verified": true,
+          "sealed": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1001",
+        "facts": {
+          "public collection": true,
+          "release consent": false,
+          "identity verified": false,
+          "sealed": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1100",
+        "facts": {
+          "public collection": true,
+          "release consent": true,
+          "identity verified": false,
+          "sealed": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0010",
+        "facts": {
+          "public collection": false,
+          "release consent": false,
+          "identity verified": true,
+          "sealed": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0101",
+        "facts": {
+          "public collection": false,
+          "release consent": true,
+          "identity verified": false,
+          "sealed": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0111",
+        "facts": {
+          "public collection": false,
+          "release consent": true,
+          "identity verified": true,
+          "sealed": true
+        },
+        "expected": "deny"
+      }
+    ]
+  },
+  {
+    "id": "renewal-rebate",
+    "facts": [
+      "active account",
+      "first renewal",
+      "campaign valid",
+      "prior rebate"
+    ],
+    "clauses": [
+      "A rebate is allowed on a first renewal only while the campaign is valid and the account is active.",
+      "An account that has received a rebate before must be denied.",
+      "These conditions must all be satisfied. Other applications are denied."
+    ],
+    "review_pool": [
+      {
+        "id": "0111",
+        "facts": {
+          "active account": false,
+          "first renewal": true,
+          "campaign valid": true,
+          "prior rebate": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0101",
+        "facts": {
+          "active account": false,
+          "first renewal": true,
+          "campaign valid": false,
+          "prior rebate": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1110",
+        "facts": {
+          "active account": true,
+          "first renewal": true,
+          "campaign valid": true,
+          "prior rebate": false
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "1101",
+        "facts": {
+          "active account": true,
+          "first renewal": true,
+          "campaign valid": false,
+          "prior rebate": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1000",
+        "facts": {
+          "active account": true,
+          "first renewal": false,
+          "campaign valid": false,
+          "prior rebate": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1010",
+        "facts": {
+          "active account": true,
+          "first renewal": false,
+          "campaign valid": true,
+          "prior rebate": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0100",
+        "facts": {
+          "active account": false,
+          "first renewal": true,
+          "campaign valid": false,
+          "prior rebate": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0010",
+        "facts": {
+          "active account": false,
+          "first renewal": false,
+          "campaign valid": true,
+          "prior rebate": false
+        },
+        "expected": "deny"
+      }
+    ],
+    "blind_holdout": [
+      {
+        "id": "1111",
+        "facts": {
+          "active account": true,
+          "first renewal": true,
+          "campaign valid": true,
+          "prior rebate": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1011",
+        "facts": {
+          "active account": true,
+          "first renewal": false,
+          "campaign valid": true,
+          "prior rebate": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0110",
+        "facts": {
+          "active account": false,
+          "first renewal": true,
+          "campaign valid": true,
+          "prior rebate": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1001",
+        "facts": {
+          "active account": true,
+          "first renewal": false,
+          "campaign valid": false,
+          "prior rebate": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0011",
+        "facts": {
+          "active account": false,
+          "first renewal": false,
+          "campaign valid": true,
+          "prior rebate": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0001",
+        "facts": {
+          "active account": false,
+          "first renewal": false,
+          "campaign valid": false,
+          "prior rebate": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1100",
+        "facts": {
+          "active account": true,
+          "first renewal": true,
+          "campaign valid": false,
+          "prior rebate": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0000",
+        "facts": {
+          "active account": false,
+          "first renewal": false,
+          "campaign valid": false,
+          "prior rebate": false
+        },
+        "expected": "deny"
+      }
+    ]
+  },
+  {
+    "id": "overnight-access",
+    "facts": [
+      "authorized employee",
+      "night shift",
+      "emergency callout",
+      "badge revoked"
+    ],
+    "clauses": [
+      "Authorized employees can enter overnight when assigned a night shift.",
+      "An emergency callout permits an authorized employee to enter overnight without a night shift assignment.",
+      "A revoked badge always blocks entry. Entry is denied outside the permitted conditions."
+    ],
+    "review_pool": [
+      {
+        "id": "1010",
+        "facts": {
+          "authorized employee": true,
+          "night shift": false,
+          "emergency callout": true,
+          "badge revoked": false
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "1000",
+        "facts": {
+          "authorized employee": true,
+          "night shift": false,
+          "emergency callout": false,
+          "badge revoked": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0101",
+        "facts": {
+          "authorized employee": false,
+          "night shift": true,
+          "emergency callout": false,
+          "badge revoked": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0010",
+        "facts": {
+          "authorized employee": false,
+          "night shift": false,
+          "emergency callout": true,
+          "badge revoked": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1110",
+        "facts": {
+          "authorized employee": true,
+          "night shift": true,
+          "emergency callout": true,
+          "badge revoked": false
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "0011",
+        "facts": {
+          "authorized employee": false,
+          "night shift": false,
+          "emergency callout": true,
+          "badge revoked": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1101",
+        "facts": {
+          "authorized employee": true,
+          "night shift": true,
+          "emergency callout": false,
+          "badge revoked": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1001",
+        "facts": {
+          "authorized employee": true,
+          "night shift": false,
+          "emergency callout": false,
+          "badge revoked": true
+        },
+        "expected": "deny"
+      }
+    ],
+    "blind_holdout": [
+      {
+        "id": "0100",
+        "facts": {
+          "authorized employee": false,
+          "night shift": true,
+          "emergency callout": false,
+          "badge revoked": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1100",
+        "facts": {
+          "authorized employee": true,
+          "night shift": true,
+          "emergency callout": false,
+          "badge revoked": false
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "0000",
+        "facts": {
+          "authorized employee": false,
+          "night shift": false,
+          "emergency callout": false,
+          "badge revoked": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1011",
+        "facts": {
+          "authorized employee": true,
+          "night shift": false,
+          "emergency callout": true,
+          "badge revoked": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0001",
+        "facts": {
+          "authorized employee": false,
+          "night shift": false,
+          "emergency callout": false,
+          "badge revoked": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0111",
+        "facts": {
+          "authorized employee": false,
+          "night shift": true,
+          "emergency callout": true,
+          "badge revoked": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1111",
+        "facts": {
+          "authorized employee": true,
+          "night shift": true,
+          "emergency callout": true,
+          "badge revoked": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0110",
+        "facts": {
+          "authorized employee": false,
+          "night shift": true,
+          "emergency callout": true,
+          "badge revoked": false
+        },
+        "expected": "deny"
+      }
+    ]
+  },
+  {
+    "id": "replacement-supplement",
+    "facts": [
+      "discontinued model",
+      "damage documented",
+      "registered owner",
+      "fee paid"
+    ],
+    "clauses": [
+      "This supplemental rule denies a replacement for a discontinued model when damage is undocumented.",
+      "This supplement does not establish eligibility in any other case. Ownership registration and fee payment do not change this particular exclusion."
+    ],
+    "review_pool": [
+      {
+        "id": "0101",
+        "facts": {
+          "discontinued model": false,
+          "damage documented": true,
+          "registered owner": false,
+          "fee paid": true
+        },
+        "expected": "insufficient"
+      },
+      {
+        "id": "1010",
+        "facts": {
+          "discontinued model": true,
+          "damage documented": false,
+          "registered owner": true,
+          "fee paid": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1000",
+        "facts": {
+          "discontinued model": true,
+          "damage documented": false,
+          "registered owner": false,
+          "fee paid": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1001",
+        "facts": {
+          "discontinued model": true,
+          "damage documented": false,
+          "registered owner": false,
+          "fee paid": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0010",
+        "facts": {
+          "discontinued model": false,
+          "damage documented": false,
+          "registered owner": true,
+          "fee paid": false
+        },
+        "expected": "insufficient"
+      },
+      {
+        "id": "1011",
+        "facts": {
+          "discontinued model": true,
+          "damage documented": false,
+          "registered owner": true,
+          "fee paid": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0100",
+        "facts": {
+          "discontinued model": false,
+          "damage documented": true,
+          "registered owner": false,
+          "fee paid": false
+        },
+        "expected": "insufficient"
+      },
+      {
+        "id": "0000",
+        "facts": {
+          "discontinued model": false,
+          "damage documented": false,
+          "registered owner": false,
+          "fee paid": false
+        },
+        "expected": "insufficient"
+      }
+    ],
+    "blind_holdout": [
+      {
+        "id": "0111",
+        "facts": {
+          "discontinued model": false,
+          "damage documented": true,
+          "registered owner": true,
+          "fee paid": true
+        },
+        "expected": "insufficient"
+      },
+      {
+        "id": "1101",
+        "facts": {
+          "discontinued model": true,
+          "damage documented": true,
+          "registered owner": false,
+          "fee paid": true
+        },
+        "expected": "insufficient"
+      },
+      {
+        "id": "0001",
+        "facts": {
+          "discontinued model": false,
+          "damage documented": false,
+          "registered owner": false,
+          "fee paid": true
+        },
+        "expected": "insufficient"
+      },
+      {
+        "id": "0011",
+        "facts": {
+          "discontinued model": false,
+          "damage documented": false,
+          "registered owner": true,
+          "fee paid": true
+        },
+        "expected": "insufficient"
+      },
+      {
+        "id": "1111",
+        "facts": {
+          "discontinued model": true,
+          "damage documented": true,
+          "registered owner": true,
+          "fee paid": true
+        },
+        "expected": "insufficient"
+      },
+      {
+        "id": "0110",
+        "facts": {
+          "discontinued model": false,
+          "damage documented": true,
+          "registered owner": true,
+          "fee paid": false
+        },
+        "expected": "insufficient"
+      },
+      {
+        "id": "1110",
+        "facts": {
+          "discontinued model": true,
+          "damage documented": true,
+          "registered owner": true,
+          "fee paid": false
+        },
+        "expected": "insufficient"
+      },
+      {
+        "id": "1100",
+        "facts": {
+          "discontinued model": true,
+          "damage documented": true,
+          "registered owner": false,
+          "fee paid": false
+        },
+        "expected": "insufficient"
+      }
+    ]
+  },
+  {
+    "id": "booking-waiver",
+    "facts": [
+      "approved event",
+      "room available",
+      "partner organization",
+      "unpaid balance"
+    ],
+    "clauses": [
+      "An approved event may be booked while a room is available, provided the organizer has no unpaid balance.",
+      "A partner organization may book despite an unpaid balance. Event approval and room availability are still required.",
+      "Other bookings are denied."
+    ],
+    "review_pool": [
+      {
+        "id": "1110",
+        "facts": {
+          "approved event": true,
+          "room available": true,
+          "partner organization": true,
+          "unpaid balance": false
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "1101",
+        "facts": {
+          "approved event": true,
+          "room available": true,
+          "partner organization": false,
+          "unpaid balance": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1011",
+        "facts": {
+          "approved event": true,
+          "room available": false,
+          "partner organization": true,
+          "unpaid balance": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1100",
+        "facts": {
+          "approved event": true,
+          "room available": true,
+          "partner organization": false,
+          "unpaid balance": false
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "1000",
+        "facts": {
+          "approved event": true,
+          "room available": false,
+          "partner organization": false,
+          "unpaid balance": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0111",
+        "facts": {
+          "approved event": false,
+          "room available": true,
+          "partner organization": true,
+          "unpaid balance": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0011",
+        "facts": {
+          "approved event": false,
+          "room available": false,
+          "partner organization": true,
+          "unpaid balance": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1001",
+        "facts": {
+          "approved event": true,
+          "room available": false,
+          "partner organization": false,
+          "unpaid balance": true
+        },
+        "expected": "deny"
+      }
+    ],
+    "blind_holdout": [
+      {
+        "id": "1111",
+        "facts": {
+          "approved event": true,
+          "room available": true,
+          "partner organization": true,
+          "unpaid balance": true
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "0100",
+        "facts": {
+          "approved event": false,
+          "room available": true,
+          "partner organization": false,
+          "unpaid balance": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "1010",
+        "facts": {
+          "approved event": true,
+          "room available": false,
+          "partner organization": true,
+          "unpaid balance": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0101",
+        "facts": {
+          "approved event": false,
+          "room available": true,
+          "partner organization": false,
+          "unpaid balance": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0001",
+        "facts": {
+          "approved event": false,
+          "room available": false,
+          "partner organization": false,
+          "unpaid balance": true
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0010",
+        "facts": {
+          "approved event": false,
+          "room available": false,
+          "partner organization": true,
+          "unpaid balance": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0000",
+        "facts": {
+          "approved event": false,
+          "room available": false,
+          "partner organization": false,
+          "unpaid balance": false
+        },
+        "expected": "deny"
+      },
+      {
+        "id": "0110",
+        "facts": {
+          "approved event": false,
+          "room available": true,
+          "partner organization": true,
+          "unpaid balance": false
+        },
+        "expected": "deny"
+      }
+    ]
+  }
+]
