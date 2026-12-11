@@ -128,13 +128,12 @@ def make_biased_instance(d, m, nonce_bits):
     return sigs
 
 
-def recover_from_bias(sigs, nonce_bits, Q, *, bkz_block=0):
-    """GUESS->TEST->VERIFY: recover d from biased-nonce signatures via the HNP lattice; check d*G == Q."""
+def _build_lattice(sigs, nonce_bits):
+    """Boneh-Venkatesan lattice, square (m+2)x(m+2), whole lattice scaled by N to stay integer."""
     m = len(sigs)
     B = 1 << nonce_bits
     t = [_inv(s["s"], N) * s["r"] % N for s in sigs]
     u = [_inv(s["s"], N) * s["h"] % N for s in sigs]
-    # Boneh-Venkatesan lattice, square (m+2)x(m+2), whole lattice scaled by N to stay integer.
     M = [[0] * (m + 2) for _ in range(m + 2)]
     for i in range(m):
         M[i][i] = N * N
@@ -144,20 +143,83 @@ def recover_from_bias(sigs, nonce_bits, Q, *, bkz_block=0):
     for i in range(m):
         M[m + 1][i] = N * u[i]
     M[m + 1][m + 1] = N * B
-    red, method = reduce_lattice(M, bkz_block=bkz_block)
+    return M
+
+
+def _extract(red, sigs, Q):
+    """Read nonce candidates off every reduced row/column, solve for d, return d if d*G == Q else None."""
+    m = len(sigs)
     r0, s0, h0 = sigs[0]["r"], sigs[0]["s"], sigs[0]["h"]
+    r0inv = _inv(r0, N)
     cands = set()
     for row in red:
         for col in range(m):
             base = row[col] // N
             for k0 in (base, base + 1, base - 1, -base, -base - 1, -base + 1):
-                cands.add((s0 * (k0 % N) - h0) * _inv(r0, N) % N)
+                cands.add((s0 * (k0 % N) - h0) * r0inv % N)
     for d in cands:
         if scalar_mul(d) == Q:
-            return dict(recovered_d=hex(d), curve_check=True, verified=True, reducer=method,
-                        signatures=m, nonce_bits=nonce_bits, leaked_msbs=256 - nonce_bits)
-    return dict(recovered_d=None, curve_check=False, verified=False, reducer=method,
+            return d
+    return None
+
+
+def _result(d, method, m, nonce_bits):
+    ok = d is not None
+    return dict(recovered_d=(hex(d) if ok else None), curve_check=ok, verified=ok, reducer=method,
                 signatures=m, nonce_bits=nonce_bits, leaked_msbs=256 - nonce_bits)
+
+
+def recover_from_bias(sigs, nonce_bits, Q, *, bkz_block=0):
+    """GUESS->TEST->VERIFY: recover d from biased-nonce signatures via the HNP lattice; check d*G == Q."""
+    M = _build_lattice(sigs, nonce_bits)
+    red, method = reduce_lattice(M, bkz_block=bkz_block)
+    return _result(_extract(red, sigs, Q), method, len(sigs), nonce_bits)
+
+
+def recover_progressive(sigs, nonce_bits, Q, *, blocks=(0, 20, 30, 40), deadline=None):
+    """Progressive reduction for the hard few-bit regime: LLL, then BKZ with increasing block sizes,
+    re-extracting the key after each stage so a success at a smaller block returns early. `blocks` is a
+    list of BKZ block sizes to try in order (0 means the initial LLL-only stage). `deadline` is an absolute
+    time.monotonic() value past which no further (more expensive) block is attempted. Without fpylll this
+    degrades to a single pure-Python LLL pass. Returns a result dict with an extra `stages` trail."""
+    import time as _time
+    m = len(sigs)
+    M = _build_lattice(sigs, nonce_bits)
+    stages = []
+    try:
+        from fpylll import IntegerMatrix, LLL, BKZ
+        have_fpylll = True
+    except Exception:
+        have_fpylll = False
+    if not have_fpylll:
+        red, method = reduce_lattice(M)
+        d = _extract(red, sigs, Q)
+        res = _result(d, method, m, nonce_bits)
+        res["stages"] = [dict(block=0, method=method, verified=d is not None)]
+        return res
+    A = IntegerMatrix.from_matrix([[int(x) for x in row] for row in M])
+    for blk in blocks:
+        if deadline is not None and _time.monotonic() >= deadline:
+            stages.append(dict(block=blk, method="skipped", verified=False, reason="deadline"))
+            break
+        t0 = _time.monotonic()
+        if blk and blk > 2:
+            BKZ.reduction(A, BKZ.Param(block_size=blk))
+            method = f"fpylll-BKZ(block={blk})"
+        else:
+            LLL.reduction(A)
+            method = "fpylll-LLL"
+        red = [[A[i, j] for j in range(A.ncols)] for i in range(A.nrows)]
+        d = _extract(red, sigs, Q)
+        stages.append(dict(block=blk, method=method, verified=d is not None,
+                           seconds=round(_time.monotonic() - t0, 2)))
+        if d is not None:
+            res = _result(d, method, m, nonce_bits)
+            res["stages"] = stages
+            return res
+    res = _result(None, (stages[-1]["method"] if stages else "none"), m, nonce_bits)
+    res["stages"] = stages
+    return res
 
 
 if __name__ == "__main__":
