@@ -21,7 +21,7 @@ def main():
         rows=[dict(document_id=f"{j}:{k}",chunk_text=s) for j,lines in enumerate(sentences) for k,s in enumerate(lines)]
         prepared=PreparedInference(rows)
         gold=set(r["supporting_facts"]["title"])
-        covered={titles[int(f.document_id.split(":")[0])] for f in prepared.facts}
+        covered={titles[int(f["document_id"].split(":")[0])] for f in prepared.facts}
         out.append(dict(id=i,graph_facts=sum(map(len,facts)),inference_facts=len(prepared.facts),support_documents_with_any_inference_fact=len(covered&gold),support_documents=len(gold),elapsed_ms=(time.perf_counter()-start)*1000))
     (root/"results/engine-coverage.json").write_text(json.dumps(out,indent=2))
     print("ENGINE_COVERAGE="+json.dumps(out))
