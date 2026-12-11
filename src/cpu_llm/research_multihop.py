@@ -37,7 +37,9 @@ def explore_inference(rows, request, *, scope=None, snapshot=None):
                 learned_channels_used=False)
 
 
-def explore_symbolic(rows, request, *, scope=None, snapshot=None):
+def explore_symbolic(rows, request, *, scope=None, snapshot=None,
+                     encode_texts=None, enabled_channels=None, thresholds=None,
+                     causal_matrix=None):
     """Use existing cycle graph edge construction for candidate discovery.
 
     Symbolic channels nominate original chunks only; inference independently
@@ -46,14 +48,31 @@ def explore_symbolic(rows, request, *, scope=None, snapshot=None):
     from cpu_llm.knowledge_graph import extract_facts
     from cpu_llm.cycle_exploration import edge_record, key
     prepared = PreparedInference(rows, scope=scope, snapshot=snapshot)
+    from cpu_llm.connection_channels import evaluate_connection
+    facts = [fact for row in prepared.rows for fact in
+             extract_facts(row['document_id'], row['chunk_text'])]
+    endpoints = sorted({v for f in facts for v in (f.subject, f.object)})
+    vectors = {}
+    if encode_texts is not None:
+        for start in range(0, len(endpoints), 64):
+            batch = endpoints[start:start+64]
+            encoded = list(encode_texts(batch))
+            if len(encoded) != len(batch):
+                raise ValueError('Endpoint encoder returned wrong vector count')
+            vectors.update(zip(batch, encoded))
+    evaluated = 0
     adjacency = defaultdict(list)
-    for row in prepared.rows:
-        for fact in extract_facts(row["document_id"], row["chunk_text"]):
+    for fact in facts:
             edge = edge_record(fact)
+            if encode_texts is not None:
+                edge['channels'] = evaluate_connection(fact, enabled_channels=enabled_channels,
+                    thresholds=thresholds, causal_matrix=causal_matrix,
+                    left_tensor=vectors[fact.subject], right_tensor=vectors[fact.object])
+                evaluated += sum(c['vector_match'] is not None for c in edge['channels']['channels'].values())
             channels = edge["channels"]
             if not channels["epistemic"]["source_supported"]:
                 continue
-            if not any(c["symbolic_supported"] for c in channels["channels"].values()):
+            if not any(c['symbolic_supported'] or c['vector_match'] is True for c in channels['channels'].values()):
                 continue
             adjacency[edge["source"]].append(edge)
             adjacency[edge["target"]].append(edge)
@@ -80,4 +99,4 @@ def explore_symbolic(rows, request, *, scope=None, snapshot=None):
                 snapshot_rows=len(prepared.rows), selected_rows=len(selected),
                 evidence_scope="lexical_connected_subset",
                 identity_resolution="exact_normalized_labels",
-                learned_channels_used=False)
+                learned_channels_used=bool(evaluated), calibrated_channel_evaluations=evaluated)
