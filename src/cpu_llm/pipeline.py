@@ -969,7 +969,8 @@ class Appliance:
             extra["theta"] = theta
         return reasoning_recovery(topic, rows, dense_encoder(pipeline), **extra)
 
-    def reason_about(self, subject, relation, object, *, via=(), premises=(), context=False, as_of=None):
+    def reason_about(self, subject, relation, object, *, via=(), premises=(), context=False, as_of=None,
+                     combine="aggregate", contested=False):
         """Reason about one claim with every applicable conceptual node (auto-routed).
 
         One call: the router selects the faithful modes, builds their payloads, runs them, and returns readings
@@ -987,7 +988,8 @@ class Appliance:
             encode = dense_encoder(pipeline)
             if context:
                 rows, _ = self.index.strict_source_rows(None, as_of=as_of)
-        return reason_about(subject, relation, object, via=via, premises=premises, rows=rows, encode=encode)
+        return reason_about(subject, relation, object, via=via, premises=premises, rows=rows, encode=encode,
+                            combine=combine, contested=contested)
 
     def hypothesize(self, topic, *, max_claims=12):
         """Bring every generator, the eighteen reasoning nodes, and the math checker to one topic (one KB).

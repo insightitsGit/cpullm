@@ -54,8 +54,9 @@ Given a knowledge base of ECDSA/ECDLP facts, the stack should:
 | 12b | `tools/research/ecdsa/toy_ec.py`, `weak_attacks.py`, `run_weak_attacks.py` | toy-curve attacks: Pollard rho, Pohlig–Hellman, invalid-curve |
 | 13 | `tools/research/ecdsa/guess_engine.py` | close-guess generator → scores via `grounded_verdict` → tests via HNP / reuse / DFA |
 | 14 | `tools/research/ecdsa/catalog.py` | gathers every guess into a documented table + the candidate roadmap |
-| 15 | `grounded_panel.grounded_verdict(...)` | **integration surface**: one call = grounded panel + gated dynamic logic → one verdict |
-| 16 | `tests/test_ecdsa_recovery.py` | regression tests (dynamic logic, secp256k1, HNP, DFA) — no Postgres/encoder needed |
+| 15 | `grounded_panel.grounded_verdict(...)` | research integration surface: one call = grounded panel + gated dynamic logic → one verdict |
+| 16 | `cpu_llm/reasoning/dynamic.py` | **core** gated combiner; `reason_about(..., combine="dynamic")` exposes it on the public API (opt-in, backward compatible) |
+| 17 | `tests/test_ecdsa_recovery.py`, `tests/test_dynamic_logic.py` | regression tests (dynamic logic, secp256k1, HNP, DFA, toy-curve attacks) — no Postgres/encoder needed |
 
 Receipts land under `output/ecdsa/` (`graph/`, `rotation/`, `methods_math/`). `output/ecdsamath/state/` is
 regenerable and git-ignored.
@@ -174,7 +175,8 @@ Also lists the five candidate attacks to build next.
 | HNP chain was only a `plan` stub | **fixed** — `hnp_lattice.py` runs the real LLL attack |
 | Pure-Python exact LLL is slow (dim ≳ 10) → demo leaks many bits over few signatures | **fixed** — `reduce_lattice` uses fpylll LLL+BKZ when installed; `hnp_fewbits.py` recovers down to a few leaked bits/nonce over dozens of signatures |
 | Fault-injection chain was not executable | **fixed** — `dfa.py` recovers the key from a correct+faulty signature pair (known or bounded nonce error) |
-| New modules had no regression tests | **fixed** — `tests/test_ecdsa_recovery.py` (12 tests, dependency-light) |
+| New modules had no regression tests | **fixed** — `tests/test_ecdsa_recovery.py` + `tests/test_dynamic_logic.py` (21 tests, dependency-light) |
+| Gated logic lived only in research drivers | **fixed** — moved to `cpu_llm.reasoning.dynamic`; public `reason_about(combine="dynamic")` returns a conflict-free verdict alongside the (unchanged) flat aggregate |
 | `depends_on` graph rule never fires | **by design** — this KB's extractor emits causal/structural kinds, not `requires` |
 | Verdicts are KB-structural, not feasibility judgements (Shor/Pollard "against" via opposing edges, not cost) | **documented** — feasibility is out of scope for the logic layer |
 | Some KB node labels are noisy (`transform`, `reuse`) | **minor** — extraction quality; does not affect verified mechanisms |

@@ -28,7 +28,8 @@ _INAPPLICABLE = {
 }
 
 
-def reason_about(subject, relation, object, *, via=(), premises=(), rows=None, encode=None, peers=()):
+def reason_about(subject, relation, object, *, via=(), premises=(), rows=None, encode=None, peers=(),
+                 combine="aggregate", contested=False):
     """Unified entry: reason about one claim with every applicable node, auto-building payloads.
 
     ``subject``/``relation``/``object`` (and optional ``via`` mediators) name the claim. ``premises`` are source
@@ -48,7 +49,16 @@ def reason_about(subject, relation, object, *, via=(), premises=(), rows=None, e
     index = RelationIndex.build(list(rows or []))
     opposing = index.opposing(cand.subjects[0], cand.predicate, cand.object) \
         if len(cand.subjects) == 1 and not cand.via else []
-    return reasoning_panel(cand, index, encode=encode, peers=peers, opposing=opposing)
+    result = reasoning_panel(cand, index, encode=encode, peers=peers, opposing=opposing)
+    if combine == "dynamic":
+        # opt-in: add a gated, conflict-free verdict alongside the flat aggregate (which is left untouched
+        # for backward compatibility). Chain is "present" when some link had supporting evidence.
+        from cpu_llm.reasoning.dynamic import combine_dynamic, readings_to_values
+        node_values = readings_to_values(result.get("nodes", []))
+        chain_present = (result.get("coverage") or 0.0) > 0.0
+        result = dict(result)
+        result["dynamic"] = combine_dynamic(node_values, chain_present=chain_present, contested=contested)
+    return result
 
 
 def _chain(candidate: Candidate):
