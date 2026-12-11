@@ -4,12 +4,12 @@ from cpu_llm.inference import PreparedInference, _new_step, _triple, _deduce_pre
 
 class GoalPrepared(PreparedInference):
     def closure(self, request):
-        if request.relation not in {"bigger_than","subclass_of","member_of"}:
+        if request.relation not in {"bigger_than","subclass_of","member_of","has","requires"}:
             return super().closure(request)
         facts=[f for f in self.facts if f["relation"] in _family(request.relation)]
         relation=request.relation
         # Mixed taxonomy rules require the complete existing closure.
-        if any(f["relation"] not in ({"member_of","subclass_of"} if relation=="member_of" else {relation}) for f in facts):
+        if any(f["relation"] not in ({"member_of","subclass_of","has","requires","every_member_has","every_member_requires"} if relation in {"member_of","has","requires"} else {relation}) for f in facts):
             return super().closure(request)
         rule="bigger_than.transitive.v1" if relation=="bigger_than" else "taxonomy.transitive.v1"
         steps,predicates={},{}
@@ -61,6 +61,23 @@ class GoalPrepared(PreparedInference):
             nonlocal operations,capped
             direct=predicates.get((a,rel,b,False))
             if direct: return direct
+            if rel in {"has","requires"}:
+                universal="every_member_has" if rel=="has" else "every_member_requires"
+                rule_id="membership.possession.v1" if rel=="has" else "membership.requirement.v1"
+                for (kind,cls),edges in sorted(list(adjacency.items())):
+                    if kind!=universal: continue
+                    for obj,last in edges:
+                        operations+=1
+                        if operations>request.max_operations:
+                            capped=True
+                            return None
+                        if obj!=b: continue
+                        first=prove(a,cls,"member_of")
+                        if first is None: continue
+                        depth=max(first["depth"],last["depth"])+1
+                        if depth<=request.max_hops:
+                            return add(_new_step((a,rel,b,False),rule_id,[first["id"],last["id"]],None,depth))
+                return None
             if rel=="member_of":
                 for cls,first in adjacency[("member_of",a)]:
                     operations+=1
@@ -99,7 +116,7 @@ class GoalPrepared(PreparedInference):
 def goal_deduce(rows, request, *, scope=None, snapshot=None):
     from cpu_llm.inference import digest
     receipt=GoalPrepared(rows,scope=scope,snapshot=snapshot).deduce(request)
-    receipt["strategy"]="goal-membership-v3"
+    receipt["strategy"]="goal-universal-v4"
     receipt.pop("audit_hash")
     receipt["audit_hash"]=digest(receipt)
     return receipt
@@ -107,7 +124,7 @@ def goal_deduce(rows, request, *, scope=None, snapshot=None):
 def verify_goal_receipt(receipt, rows):
     from cpu_llm.inference import InferenceRequest
     try:
-        if receipt.get("strategy")!="goal-membership-v3": return False
+        if receipt.get("strategy")!="goal-universal-v4": return False
         return goal_deduce(rows,InferenceRequest(**receipt["request"]),scope=receipt["scope"],snapshot=receipt["snapshot"])==receipt
     except (KeyError,TypeError,ValueError):
         return False
