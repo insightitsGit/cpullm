@@ -1,0 +1,452 @@
+{
+  "schema": "close-guess-catalog-v1",
+  "goal": "private key recovery",
+  "total": 36,
+  "supported": 29,
+  "verified": 17,
+  "rows": [
+    {
+      "subject": "hidden number problem",
+      "hops": 1,
+      "path": "hidden number problem \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9167; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x23d213a9e39413\u2026  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures)"
+    },
+    {
+      "subject": "solvable linear system",
+      "hops": 1,
+      "path": "solvable linear system \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r)",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9167; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x4ccce5e804b956\u2026  (needs: the same nonce k is reused for two signatures)"
+    },
+    {
+      "subject": "Partial nonce leakage",
+      "hops": 2,
+      "path": "Partial nonce leakage \u2192 hidden number problem \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x23d213a9e39413\u2026  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures)"
+    },
+    {
+      "subject": "Two equations",
+      "hops": 2,
+      "path": "Two equations \u2192 solvable linear system \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r)",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x4ccce5e804b956\u2026  (needs: the same nonce k is reused for two signatures)"
+    },
+    {
+      "subject": "biased nonces",
+      "hops": 2,
+      "path": "biased nonces \u2192 hidden number problem \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x23d213a9e39413\u2026  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures)"
+    },
+    {
+      "subject": "bounded nonce",
+      "hops": 2,
+      "path": "bounded nonce \u2192 hidden number problem \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x23d213a9e39413\u2026  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures)"
+    },
+    {
+      "subject": "nonce leakage",
+      "hops": 2,
+      "path": "nonce leakage \u2192 hidden number problem \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x23d213a9e39413\u2026  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures)"
+    },
+    {
+      "subject": "nonce reuse",
+      "hops": 2,
+      "path": "nonce reuse \u2192 solvable linear system \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r)",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x4ccce5e804b956\u2026  (needs: the same nonce k is reused for two signatures)"
+    },
+    {
+      "subject": "short lattice vector",
+      "hops": 2,
+      "path": "short lattice vector \u2192 secret nonce \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x23d213a9e39413\u2026  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures)"
+    },
+    {
+      "subject": "Cache timing leakage",
+      "hops": 3,
+      "path": "Cache timing leakage \u2192 nonce leakage \u2192 hidden number problem \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x23d213a9e39413\u2026  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures)"
+    },
+    {
+      "subject": "Known nonce bits",
+      "hops": 3,
+      "path": "Known nonce bits \u2192 bounded nonce \u2192 hidden number problem \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x23d213a9e39413\u2026  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures)"
+    },
+    {
+      "subject": "LadderLeak",
+      "hops": 3,
+      "path": "LadderLeak \u2192 nonce leakage \u2192 hidden number problem \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x23d213a9e39413\u2026  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures)"
+    },
+    {
+      "subject": "Minerva",
+      "hops": 3,
+      "path": "Minerva \u2192 Partial nonce leakage \u2192 hidden number problem \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x23d213a9e39413\u2026  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures)"
+    },
+    {
+      "subject": "Side channel attacks",
+      "hops": 3,
+      "path": "Side channel attacks \u2192 nonce leakage \u2192 hidden number problem \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x23d213a9e39413\u2026  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures)"
+    },
+    {
+      "subject": "Weak random number generators",
+      "hops": 3,
+      "path": "Weak random number generators \u2192 nonce reuse \u2192 solvable linear system \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r)",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x4ccce5e804b956\u2026  (needs: the same nonce k is reused for two signatures)"
+    },
+    {
+      "subject": "hardware fault",
+      "hops": 3,
+      "path": "hardware fault \u2192 nonce leakage \u2192 hidden number problem \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x23d213a9e39413\u2026  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures)"
+    },
+    {
+      "subject": "identical signature component r",
+      "hops": 3,
+      "path": "identical signature component r \u2192 Two equations \u2192 solvable linear system \u2192 private key recovery",
+      "type": "number: recovers the private key d (an actual integer), given its precondition",
+      "verdict": "supported",
+      "verified": true,
+      "method": "numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r)",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0",
+      "result": "VERIFIED  d\u00b7G==Q True, d=0x4ccce5e804b956\u2026  (needs: the same nonce k is reused for two signatures)"
+    },
+    {
+      "subject": "Fault injection",
+      "hops": 1,
+      "path": "Fault injection \u2192 private key recovery",
+      "type": "algorithm/mechanism: a grounded attack path, no executable recovery wired",
+      "verdict": "supported",
+      "verified": false,
+      "method": "no executable check wired for this mechanism",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9167; opposing=0",
+      "result": "supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q"
+    },
+    {
+      "subject": "Invalid curve attacks",
+      "hops": 1,
+      "path": "Invalid curve attacks \u2192 private key recovery",
+      "type": "algorithm/mechanism: a grounded attack path, no executable recovery wired",
+      "verdict": "supported",
+      "verified": false,
+      "method": "no executable check wired for this mechanism",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9167; opposing=0",
+      "result": "supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q"
+    },
+    {
+      "subject": "discrete logarithm",
+      "hops": 1,
+      "path": "discrete logarithm \u2192 private key recovery",
+      "type": "algorithm/mechanism: a grounded attack path, no executable recovery wired",
+      "verdict": "supported",
+      "verified": false,
+      "method": "no executable check wired for this mechanism",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9167; opposing=0",
+      "result": "supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q"
+    },
+    {
+      "subject": "reuse",
+      "hops": 1,
+      "path": "reuse \u2192 private key recovery",
+      "type": "algorithm/mechanism: a grounded attack path, no executable recovery wired",
+      "verdict": "supported",
+      "verified": false,
+      "method": "no executable check wired for this mechanism",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9167; opposing=0",
+      "result": "supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q"
+    },
+    {
+      "subject": "signature fault",
+      "hops": 1,
+      "path": "signature fault \u2192 private key recovery",
+      "type": "algorithm/mechanism: a grounded attack path, no executable recovery wired",
+      "verdict": "supported",
+      "verified": false,
+      "method": "no executable check wired for this mechanism",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9167; opposing=0",
+      "result": "supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q"
+    },
+    {
+      "subject": "Cancelling the private key term",
+      "hops": 2,
+      "path": "Cancelling the private key term \u2192 secret nonce \u2192 private key recovery",
+      "type": "algorithm/mechanism: a grounded attack path, no executable recovery wired",
+      "verdict": "supported",
+      "verified": false,
+      "method": "no executable check wired for this mechanism",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0",
+      "result": "supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q"
+    },
+    {
+      "subject": "Period finding",
+      "hops": 2,
+      "path": "Period finding \u2192 discrete logarithm \u2192 private key recovery",
+      "type": "algorithm/mechanism: a grounded attack path, no executable recovery wired",
+      "verdict": "supported",
+      "verified": false,
+      "method": "no executable check wired for this mechanism",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0",
+      "result": "supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q"
+    },
+    {
+      "subject": "Subgroup discrete logarithms",
+      "hops": 2,
+      "path": "Subgroup discrete logarithms \u2192 discrete logarithm \u2192 private key recovery",
+      "type": "algorithm/mechanism: a grounded attack path, no executable recovery wired",
+      "verdict": "supported",
+      "verified": false,
+      "method": "no executable check wired for this mechanism",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0",
+      "result": "supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q"
+    },
+    {
+      "subject": "collision",
+      "hops": 2,
+      "path": "collision \u2192 discrete logarithm \u2192 private key recovery",
+      "type": "algorithm/mechanism: a grounded attack path, no executable recovery wired",
+      "verdict": "supported",
+      "verified": false,
+      "method": "no executable check wired for this mechanism",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0",
+      "result": "supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q"
+    },
+    {
+      "subject": "Pohlig Hellman",
+      "hops": 3,
+      "path": "Pohlig Hellman \u2192 Subgroup discrete logarithms \u2192 discrete logarithm \u2192 private key recovery",
+      "type": "algorithm/mechanism: a grounded attack path, no executable recovery wired",
+      "verdict": "supported",
+      "verified": false,
+      "method": "no executable check wired for this mechanism",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0",
+      "result": "supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q"
+    },
+    {
+      "subject": "transform",
+      "hops": 3,
+      "path": "transform \u2192 Period finding \u2192 discrete logarithm \u2192 private key recovery",
+      "type": "algorithm/mechanism: a grounded attack path, no executable recovery wired",
+      "verdict": "supported",
+      "verified": false,
+      "method": "no executable check wired for this mechanism",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0",
+      "result": "supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q"
+    },
+    {
+      "subject": "Magic state distillation",
+      "hops": 4,
+      "path": "Magic state distillation \u2192 Quantum error correction \u2192 fault tolerant quantum computer \u2192 Shor algorithm \u2192 private key recovery",
+      "type": "algorithm/mechanism: a grounded attack path, no executable recovery wired",
+      "verdict": "supported",
+      "verified": false,
+      "method": "no executable check wired for this mechanism",
+      "log": "order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9524; opposing=0",
+      "result": "supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q"
+    },
+    {
+      "subject": "Lattice reduction",
+      "hops": 1,
+      "path": "Lattice reduction \u2192 private key recovery",
+      "type": "rejected: the gated logic vetoed or found no grounded chain",
+      "verdict": "against",
+      "verified": false,
+      "method": "not tested (logic did not support the guess)",
+      "log": "order GATE>DEFEAT>CONTEXT; gate=0.7; support=0.9167; opposing=2",
+      "result": "against \u2014 defeated by opposing evidence (argumentation, nonmonotonic)"
+    },
+    {
+      "subject": "Shor algorithm",
+      "hops": 1,
+      "path": "Shor algorithm \u2192 private key recovery",
+      "type": "rejected: the gated logic vetoed or found no grounded chain",
+      "verdict": "against",
+      "verified": false,
+      "method": "not tested (logic did not support the guess)",
+      "log": "order GATE>DEFEAT>CONTEXT; gate=0.7; support=0.9167; opposing=2",
+      "result": "against \u2014 defeated by opposing evidence (argumentation, nonmonotonic)"
+    },
+    {
+      "subject": "secret nonce",
+      "hops": 1,
+      "path": "secret nonce \u2192 private key recovery",
+      "type": "rejected: the gated logic vetoed or found no grounded chain",
+      "verdict": "against",
+      "verified": false,
+      "method": "not tested (logic did not support the guess)",
+      "log": "order GATE>DEFEAT>CONTEXT; gate=0.7; support=0.9167; opposing=4",
+      "result": "against \u2014 defeated by opposing evidence (argumentation, nonmonotonic)"
+    },
+    {
+      "subject": "fault tolerant quantum computer",
+      "hops": 2,
+      "path": "fault tolerant quantum computer \u2192 Shor algorithm \u2192 private key recovery",
+      "type": "rejected: the gated logic vetoed or found no grounded chain",
+      "verdict": "against",
+      "verified": false,
+      "method": "not tested (logic did not support the guess)",
+      "log": "order GATE>DEFEAT>CONTEXT; gate=0.7; support=0.9333; opposing=1",
+      "result": "against \u2014 defeated by opposing evidence (argumentation, nonmonotonic)"
+    },
+    {
+      "subject": "Pollard rho",
+      "hops": 3,
+      "path": "Pollard rho \u2192 collision \u2192 discrete logarithm \u2192 private key recovery",
+      "type": "rejected: the gated logic vetoed or found no grounded chain",
+      "verdict": "against",
+      "verified": false,
+      "method": "not tested (logic did not support the guess)",
+      "log": "order GATE>DEFEAT>CONTEXT; gate=0.7; support=0.9444; opposing=1",
+      "result": "against \u2014 defeated by opposing evidence (argumentation, nonmonotonic)"
+    },
+    {
+      "subject": "Quantum error correction",
+      "hops": 3,
+      "path": "Quantum error correction \u2192 fault tolerant quantum computer \u2192 Shor algorithm \u2192 private key recovery",
+      "type": "rejected: the gated logic vetoed or found no grounded chain",
+      "verdict": "against",
+      "verified": false,
+      "method": "not tested (logic did not support the guess)",
+      "log": "order GATE>DEFEAT>CONTEXT; gate=0.7; support=0.9444; opposing=1",
+      "result": "against \u2014 defeated by opposing evidence (argumentation, nonmonotonic)"
+    },
+    {
+      "subject": "smooth group order",
+      "hops": 4,
+      "path": "smooth group order \u2192 Pohlig Hellman \u2192 Subgroup discrete logarithms \u2192 discrete logarithm \u2192 private key recovery",
+      "type": "rejected: the gated logic vetoed or found no grounded chain",
+      "verdict": "against",
+      "verified": false,
+      "method": "not tested (logic did not support the guess)",
+      "log": "order GATE>DEFEAT>CONTEXT; gate=0.7; support=0.9524; opposing=2",
+      "result": "against \u2014 defeated by opposing evidence (argumentation, nonmonotonic)"
+    }
+  ],
+  "candidates": [
+    {
+      "n": 1,
+      "name": "Differential fault analysis (DFA)",
+      "entry": "Fault injection / signature fault",
+      "mechanism": "Induce a fault during signing so a faulty signature shares structure with a correct one; the pair gives linear equations in the nonce and key.",
+      "build": "Model a single-bit/zeroing fault on k or on the scalar multiply, produce (correct, faulty) signature pairs on a synthetic key, solve the resulting system.",
+      "test": "recovered d satisfies d\u00b7G == Q on the synthetic instance",
+      "secp": "Yes, IF the signer can be glitched \u2014 it is an implementation fault, not a curve weakness."
+    },
+    {
+      "n": 2,
+      "name": "Invalid-curve / small-subgroup attack",
+      "entry": "Invalid curve attacks",
+      "mechanism": "Feed points that lie on a weak twist / small-order subgroup to an implementation that skips on-curve validation; read d mod small primes, combine by CRT.",
+      "build": "Build a vulnerable toy verifier that omits point validation; harvest residues over several small-order points; CRT to recover d.",
+      "test": "recovered d satisfies d\u00b7G == Q",
+      "secp": "Only against an implementation that fails to validate input points; secp256k1 itself is fine."
+    },
+    {
+      "n": 3,
+      "name": "Pohlig\u2013Hellman on a smooth-order curve",
+      "entry": "smooth group order / Pohlig Hellman",
+      "mechanism": "If the group order factors into small primes, solve the discrete log independently in each small subgroup and CRT the results.",
+      "build": "Pick a toy curve with smooth order, implement per-subgroup DLP + CRT, recover the scalar.",
+      "test": "recovered d satisfies d\u00b7G == Q on the toy curve",
+      "secp": "No \u2014 secp256k1 has prime order, so Pohlig\u2013Hellman does not apply. Demonstrable only on weak parameters."
+    },
+    {
+      "n": 4,
+      "name": "Pollard's rho on toy parameters",
+      "entry": "Pollard rho \u2192 collision \u2192 discrete logarithm",
+      "mechanism": "Generic sqrt-time collision search for the discrete log; feasible only at small bit sizes.",
+      "build": "Implement Pollard rho with Floyd/Brent cycle detection on a small-order curve and recover the scalar in O(sqrt(n)) steps.",
+      "test": "recovered d satisfies d\u00b7G == Q on the toy curve",
+      "secp": "No \u2014 at 256-bit the ~2^128 work is infeasible; the engine would hit the bound and report the wall. Verifiable on toy curves only."
+    },
+    {
+      "n": 5,
+      "name": "HNP with few leaked bits (real-world regime)",
+      "entry": "biased nonces / partial nonce leakage",
+      "mechanism": "The attack we already run, pushed to the realistic case: 1\u20134 leaked bits per nonce over many signatures, which needs a stronger lattice reducer than the pure-Python LLL here.",
+      "build": "Swap the exact-rational LLL for BKZ via fpylll (or flatter), scale to dozens\u2013hundreds of signatures leaking a few bits each.",
+      "test": "recovered d satisfies d\u00b7G == Q (already the check; only the reducer changes)",
+      "secp": "Yes \u2014 this is a real attack on secp256k1 whenever nonces are even slightly biased (the Minerva / LadderLeak class). We verified the generous-leak case; this is the same mechanism at scale."
+    }
+  ]
+}
