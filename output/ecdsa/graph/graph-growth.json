@@ -1,0 +1,2961 @@
+{
+ "schema": "graph-growth-v1",
+ "claim_status": "UNVERIFIED_HYPOTHESIS",
+ "promotion": "blocked",
+ "index_write": false,
+ "seed": {
+  "fact_nodes": 60,
+  "base_edges": 58
+ },
+ "totals": {
+  "nodes": 171,
+  "inference_nodes": 111,
+  "reachable_pairs": 109,
+  "rounds": 4,
+  "stopped": "fixpoint"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "new": {
+    "leads_to": 34,
+    "co_route": 60,
+    "depends_on": 0
+   },
+   "total_new": 94,
+   "inference_nodes": 94,
+   "examples": [
+    "Side channel attacks  -leads_to->  hidden number problem",
+    "Cache timing leakage  -leads_to->  hidden number problem",
+    "nonce leakage  -leads_to->  private key recovery",
+    "biased nonces  -leads_to->  private key recovery"
+   ]
+  },
+  {
+   "round": 2,
+   "new": {
+    "leads_to": 15,
+    "co_route": 0,
+    "depends_on": 0
+   },
+   "total_new": 15,
+   "inference_nodes": 109,
+   "examples": [
+    "Side channel attacks  -leads_to->  private key recovery",
+    "Cache timing leakage  -leads_to->  private key recovery",
+    "hardware fault  -leads_to->  private key recovery",
+    "LadderLeak  -leads_to->  private key recovery"
+   ]
+  },
+  {
+   "round": 3,
+   "new": {
+    "leads_to": 2,
+    "co_route": 0,
+    "depends_on": 0
+   },
+   "total_new": 2,
+   "inference_nodes": 111,
+   "examples": [
+    "smooth group order  -leads_to->  private key recovery",
+    "Magic state distillation  -leads_to->  private key recovery"
+   ]
+  },
+  {
+   "round": 4,
+   "new": {
+    "leads_to": 0,
+    "co_route": 0,
+    "depends_on": 0
+   },
+   "total_new": 0,
+   "inference_nodes": 111,
+   "examples": []
+  }
+ ],
+ "inferences": [
+  {
+   "subject": "side channel attack",
+   "relation": "leads_to",
+   "object": "hidden number problem",
+   "label": "Side channel attacks  -leads_to->  hidden number problem",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Side channel attacks -increases-> nonce leakage",
+     "document_id": "ref-benger2014-flush-reload-01-p0001",
+     "quote": "Side-channel attacks enable nonce leakage."
+    },
+    {
+     "edge": "nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cache timing leakage",
+   "relation": "leads_to",
+   "object": "hidden number problem",
+   "label": "Cache timing leakage  -leads_to->  hidden number problem",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cache timing leakage -increases-> nonce leakage",
+     "document_id": "ref-benger2014-flush-reload-03-p0001",
+     "quote": "Cache-timing leakage enables nonce leakage."
+    },
+    {
+     "edge": "nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "nonce leakage",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "nonce leakage  -leads_to->  private key recovery",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "biased nonces  -leads_to->  private key recovery",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "hardware fault",
+   "relation": "leads_to",
+   "object": "hidden number problem",
+   "label": "hardware fault  -leads_to->  hidden number problem",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "hardware fault -causes-> nonce leakage",
+     "document_id": "ref-faultattacks-ecdsa-03-p0001",
+     "quote": "A hardware fault produces nonce leakage."
+    },
+    {
+     "edge": "nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "ladderleak",
+   "relation": "leads_to",
+   "object": "hidden number problem",
+   "label": "LadderLeak  -leads_to->  hidden number problem",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "LadderLeak -increases-> nonce leakage",
+     "document_id": "ref-ladderleak2020-01-p0001",
+     "quote": "LadderLeak enables nonce leakage."
+    },
+    {
+     "edge": "nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "known nonce bit",
+   "relation": "leads_to",
+   "object": "hidden number problem",
+   "label": "Known nonce bits  -leads_to->  hidden number problem",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Known nonce bits -causes-> bounded nonce",
+     "document_id": "ref-math-hnp-01-p0001",
+     "quote": "Known nonce bits produce a bounded nonce."
+    },
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "bounded nonce  -leads_to->  private key recovery",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "nonce reuse",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "nonce reuse  -leads_to->  private key recovery",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "nonce reuse -causes-> solvable linear system",
+     "document_id": "ref-nguyenshparlinski2003-nonce-02-p0001",
+     "quote": "Nonce reuse produces a solvable linear system."
+    },
+    {
+     "edge": "solvable linear system -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-03-p0001",
+     "quote": "A solvable linear system enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "identical signature component r",
+   "relation": "leads_to",
+   "object": "solvable linear system",
+   "label": "identical signature component r  -leads_to->  solvable linear system",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "identical signature component r -causes-> Two equations",
+     "document_id": "ref-math-reuse-02-p0001",
+     "quote": "An identical signature component r produces two equations."
+    },
+    {
+     "edge": "Two equations -causes-> solvable linear system",
+     "document_id": "ref-math-reuse-03-p0001",
+     "quote": "Two equations produce a solvable linear system."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "two equation",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "Two equations  -leads_to->  private key recovery",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Two equations -causes-> solvable linear system",
+     "document_id": "ref-math-reuse-03-p0001",
+     "quote": "Two equations produce a solvable linear system."
+    },
+    {
+     "edge": "solvable linear system -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-03-p0001",
+     "quote": "A solvable linear system enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "leads_to",
+   "object": "ecdsa security",
+   "label": "Cancelling the private key term  -leads_to->  ECDSA security",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -supports-> ECDSA security",
+     "document_id": "ref-jmv2001-ecdsa-06-p0001",
+     "quote": "The secret nonce supports ECDSA security."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "Cancelling the private key term  -leads_to->  private key recovery",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "ecdsa signing",
+   "relation": "leads_to",
+   "object": "lattice basis",
+   "label": "ECDSA signing  -leads_to->  lattice basis",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "ECDSA signing -causes-> signing equation",
+     "document_id": "ref-math-sign-06-p0001",
+     "quote": "ECDSA signing produces the signing equation."
+    },
+    {
+     "edge": "signing equation -causes-> lattice basis",
+     "document_id": "ref-math-hnp-04-p0001",
+     "quote": "The signing equation produces a lattice basis."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "ecdsa signing",
+   "relation": "leads_to",
+   "object": "linear relation",
+   "label": "ECDSA signing  -leads_to->  linear relation",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "ECDSA signing -causes-> signing equation",
+     "document_id": "ref-math-sign-06-p0001",
+     "quote": "ECDSA signing produces the signing equation."
+    },
+    {
+     "edge": "signing equation -causes-> linear relation",
+     "document_id": "ref-math-sign-10-p0001",
+     "quote": "The signing equation produces a linear relation."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "minerva",
+   "relation": "leads_to",
+   "object": "hidden number problem",
+   "label": "Minerva  -leads_to->  hidden number problem",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Minerva -causes-> Partial nonce leakage",
+     "document_id": "ref-minerva2020-02-p0001",
+     "quote": "Minerva produces partial nonce leakage."
+    },
+    {
+     "edge": "Partial nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-nguyenshparlinski2003-nonce-04-p0001",
+     "quote": "Partial nonce leakage produces the hidden number problem."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "partial nonce leakage",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "Partial nonce leakage  -leads_to->  private key recovery",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Partial nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-nguyenshparlinski2003-nonce-04-p0001",
+     "quote": "Partial nonce leakage produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "lattice reduction",
+   "relation": "leads_to",
+   "object": "secret nonce",
+   "label": "Lattice reduction  -leads_to->  secret nonce",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Lattice reduction -causes-> short lattice vector",
+     "document_id": "ref-nguyenshparlinski2003-nonce-07-p0001",
+     "quote": "Lattice reduction produces a short lattice vector."
+    },
+    {
+     "edge": "short lattice vector -causes-> secret nonce",
+     "document_id": "ref-nguyenshparlinski2003-nonce-08-p0001",
+     "quote": "A short lattice vector produces the secret nonce."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "short lattice vector",
+   "relation": "leads_to",
+   "object": "ecdsa security",
+   "label": "short lattice vector  -leads_to->  ECDSA security",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "short lattice vector -causes-> secret nonce",
+     "document_id": "ref-nguyenshparlinski2003-nonce-08-p0001",
+     "quote": "A short lattice vector produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -supports-> ECDSA security",
+     "document_id": "ref-jmv2001-ecdsa-06-p0001",
+     "quote": "The secret nonce supports ECDSA security."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "short lattice vector",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "short lattice vector  -leads_to->  private key recovery",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "short lattice vector -causes-> secret nonce",
+     "document_id": "ref-nguyenshparlinski2003-nonce-08-p0001",
+     "quote": "A short lattice vector produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "pohlig hellman",
+   "relation": "leads_to",
+   "object": "discrete logarithm",
+   "label": "Pohlig Hellman  -leads_to->  discrete logarithm",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Pohlig Hellman -causes-> Subgroup discrete logarithms",
+     "document_id": "ref-pohlighellman1978-03-p0001",
+     "quote": "Pohlig-Hellman produces subgroup discrete logarithms."
+    },
+    {
+     "edge": "Subgroup discrete logarithms -causes-> discrete logarithm",
+     "document_id": "ref-pohlighellman1978-04-p0001",
+     "quote": "Subgroup discrete logarithms produce the discrete logarithm."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "subgroup discrete logarithm",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "Subgroup discrete logarithms  -leads_to->  private key recovery",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Subgroup discrete logarithms -causes-> discrete logarithm",
+     "document_id": "ref-pohlighellman1978-04-p0001",
+     "quote": "Subgroup discrete logarithms produce the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "smooth group order",
+   "relation": "leads_to",
+   "object": "subgroup discrete logarithm",
+   "label": "smooth group order  -leads_to->  Subgroup discrete logarithms",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "smooth group order -increases-> Pohlig Hellman",
+     "document_id": "ref-pohlighellman1978-05-p0001",
+     "quote": "A smooth group order enables Pohlig-Hellman."
+    },
+    {
+     "edge": "Pohlig Hellman -causes-> Subgroup discrete logarithms",
+     "document_id": "ref-pohlighellman1978-03-p0001",
+     "quote": "Pohlig-Hellman produces subgroup discrete logarithms."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "pollard rho",
+   "relation": "leads_to",
+   "object": "discrete logarithm",
+   "label": "Pollard rho  -leads_to->  discrete logarithm",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Pollard rho -causes-> collision",
+     "document_id": "ref-pollard1978-rho-03-p0001",
+     "quote": "Pollard rho produces a collision."
+    },
+    {
+     "edge": "collision -causes-> discrete logarithm",
+     "document_id": "ref-pollard1978-rho-04-p0001",
+     "quote": "A collision produces the discrete logarithm."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "collision",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "collision  -leads_to->  private key recovery",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "collision -causes-> discrete logarithm",
+     "document_id": "ref-pollard1978-rho-04-p0001",
+     "quote": "A collision produces the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "weak random number generator",
+   "relation": "leads_to",
+   "object": "identical signature component",
+   "label": "Weak random number generators  -leads_to->  identical signature component",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Weak random number generators -increases-> nonce reuse",
+     "document_id": "ref-rfc6979-01-p0001",
+     "quote": "Weak random number generators enable nonce reuse."
+    },
+    {
+     "edge": "nonce reuse -causes-> identical signature component",
+     "document_id": "ref-math-reuse-01-p0001",
+     "quote": "Nonce reuse produces an identical signature component r."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "weak random number generator",
+   "relation": "leads_to",
+   "object": "r",
+   "label": "Weak random number generators  -leads_to->  r.",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Weak random number generators -increases-> nonce reuse",
+     "document_id": "ref-rfc6979-01-p0001",
+     "quote": "Weak random number generators enable nonce reuse."
+    },
+    {
+     "edge": "nonce reuse -causes-> r.",
+     "document_id": "ref-math-reuse-01-p0001",
+     "quote": "Nonce reuse produces an identical signature component r."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "weak random number generator",
+   "relation": "leads_to",
+   "object": "solvable linear system",
+   "label": "Weak random number generators  -leads_to->  solvable linear system",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Weak random number generators -increases-> nonce reuse",
+     "document_id": "ref-rfc6979-01-p0001",
+     "quote": "Weak random number generators enable nonce reuse."
+    },
+    {
+     "edge": "nonce reuse -causes-> solvable linear system",
+     "document_id": "ref-nguyenshparlinski2003-nonce-02-p0001",
+     "quote": "Nonce reuse produces a solvable linear system."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "weak random number generator",
+   "relation": "leads_to",
+   "object": "hidden number problem",
+   "label": "Weak random number generators  -leads_to->  hidden number problem",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Weak random number generators -causes-> biased nonces",
+     "document_id": "ref-rfc6979-05-p0001",
+     "quote": "Weak random number generators produce biased nonces."
+    },
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "magic state distillation",
+   "relation": "leads_to",
+   "object": "fault tolerant quantum computer",
+   "label": "Magic state distillation  -leads_to->  fault tolerant quantum computer",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Magic state distillation -increases-> Quantum error correction",
+     "document_id": "ref-roetteler2017-resources-06-p0001",
+     "quote": "Magic state distillation enables quantum error correction."
+    },
+    {
+     "edge": "Quantum error correction -increases-> fault tolerant quantum computer",
+     "document_id": "ref-roetteler2017-resources-07-p0001",
+     "quote": "Quantum error correction enables a fault-tolerant quantum computer."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "quantum error correction",
+   "relation": "leads_to",
+   "object": "shor algorithm",
+   "label": "Quantum error correction  -leads_to->  Shor algorithm",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Quantum error correction -increases-> fault tolerant quantum computer",
+     "document_id": "ref-roetteler2017-resources-07-p0001",
+     "quote": "Quantum error correction enables a fault-tolerant quantum computer."
+    },
+    {
+     "edge": "fault tolerant quantum computer -increases-> Shor algorithm",
+     "document_id": "ref-shor1997-03-p0001",
+     "quote": "A fault-tolerant quantum computer enables Shor's algorithm."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "fault tolerant quantum computer",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "fault tolerant quantum computer  -leads_to->  private key recovery",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "fault tolerant quantum computer -increases-> Shor algorithm",
+     "document_id": "ref-shor1997-03-p0001",
+     "quote": "A fault-tolerant quantum computer enables Shor's algorithm."
+    },
+    {
+     "edge": "Shor algorithm -increases-> private key recovery",
+     "document_id": "ref-shor1997-02-p0001",
+     "quote": "Shor's algorithm enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "transform",
+   "relation": "leads_to",
+   "object": "discrete logarithm",
+   "label": "transform  -leads_to->  discrete logarithm",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "transform -causes-> Period finding",
+     "document_id": "ref-shor1997-05-p0001",
+     "quote": "The quantum Fourier transform produces period finding."
+    },
+    {
+     "edge": "Period finding -causes-> discrete logarithm",
+     "document_id": "ref-shor1997-06-p0001",
+     "quote": "Period finding produces the discrete logarithm."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "period finding",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "Period finding  -leads_to->  private key recovery",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Period finding -causes-> discrete logarithm",
+     "document_id": "ref-shor1997-06-p0001",
+     "quote": "Period finding produces the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "bounded nonce",
+   "label": "biased nonces  -co_route_to[private key recovery]->  bounded nonce",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "cancelling private term",
+   "label": "biased nonces  -co_route_to[private key recovery]->  Cancelling the private key term",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "collision",
+   "label": "biased nonces  -co_route_to[private key recovery]->  collision",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "collision -causes-> discrete logarithm",
+     "document_id": "ref-pollard1978-rho-04-p0001",
+     "quote": "A collision produces the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "discrete logarithm",
+   "label": "biased nonces  -co_route_to[private key recovery]->  discrete logarithm",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "fault injection",
+   "label": "biased nonces  -co_route_to[private key recovery]->  Fault injection",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Fault injection -increases-> private key recovery",
+     "document_id": "ref-faultattacks-ecdsa-01-p0001",
+     "quote": "Fault injection enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "fault tolerant quantum computer",
+   "label": "biased nonces  -co_route_to[private key recovery]->  fault tolerant quantum computer",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "fault tolerant quantum computer -increases-> Shor algorithm",
+     "document_id": "ref-shor1997-03-p0001",
+     "quote": "A fault-tolerant quantum computer enables Shor's algorithm."
+    },
+    {
+     "edge": "Shor algorithm -increases-> private key recovery",
+     "document_id": "ref-shor1997-02-p0001",
+     "quote": "Shor's algorithm enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "invalid curve attack",
+   "label": "biased nonces  -co_route_to[private key recovery]->  Invalid curve attacks",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Invalid curve attacks -increases-> private key recovery",
+     "document_id": "ref-biehlmeyermueller2000-01-p0001",
+     "quote": "Invalid-curve attacks enable private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "lattice reduction",
+   "label": "biased nonces  -co_route_to[private key recovery]->  Lattice reduction",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Lattice reduction -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-05-p0001",
+     "quote": "Lattice reduction enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "nonce leakage",
+   "label": "biased nonces  -co_route_to[private key recovery]->  nonce leakage",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "nonce reuse",
+   "label": "biased nonces  -co_route_to[private key recovery]->  nonce reuse",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "nonce reuse -causes-> solvable linear system",
+     "document_id": "ref-nguyenshparlinski2003-nonce-02-p0001",
+     "quote": "Nonce reuse produces a solvable linear system."
+    },
+    {
+     "edge": "solvable linear system -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-03-p0001",
+     "quote": "A solvable linear system enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "partial nonce leakage",
+   "label": "biased nonces  -co_route_to[private key recovery]->  Partial nonce leakage",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Partial nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-nguyenshparlinski2003-nonce-04-p0001",
+     "quote": "Partial nonce leakage produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "period finding",
+   "label": "biased nonces  -co_route_to[private key recovery]->  Period finding",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Period finding -causes-> discrete logarithm",
+     "document_id": "ref-shor1997-06-p0001",
+     "quote": "Period finding produces the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "reuse",
+   "label": "biased nonces  -co_route_to[private key recovery]->  reuse",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "reuse -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-01-p0001",
+     "quote": "Nonce reuse enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "secret nonce",
+   "label": "biased nonces  -co_route_to[private key recovery]->  secret nonce",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "shor algorithm",
+   "label": "biased nonces  -co_route_to[private key recovery]->  Shor algorithm",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Shor algorithm -increases-> private key recovery",
+     "document_id": "ref-shor1997-02-p0001",
+     "quote": "Shor's algorithm enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "short lattice vector",
+   "label": "biased nonces  -co_route_to[private key recovery]->  short lattice vector",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "short lattice vector -causes-> secret nonce",
+     "document_id": "ref-nguyenshparlinski2003-nonce-08-p0001",
+     "quote": "A short lattice vector produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "signature fault",
+   "label": "biased nonces  -co_route_to[private key recovery]->  signature fault",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "signature fault -increases-> private key recovery",
+     "document_id": "ref-faultattacks-ecdsa-02-p0001",
+     "quote": "A signature fault enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "solvable linear system",
+   "label": "biased nonces  -co_route_to[private key recovery]->  solvable linear system",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "solvable linear system -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-03-p0001",
+     "quote": "A solvable linear system enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "subgroup discrete logarithm",
+   "label": "biased nonces  -co_route_to[private key recovery]->  Subgroup discrete logarithms",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Subgroup discrete logarithms -causes-> discrete logarithm",
+     "document_id": "ref-pohlighellman1978-04-p0001",
+     "quote": "Subgroup discrete logarithms produce the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "biased nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "two equation",
+   "label": "biased nonces  -co_route_to[private key recovery]->  Two equations",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "biased nonces -causes-> hidden number problem",
+     "document_id": "ref-bonehvenkatesan1996-hnp-01-p0001",
+     "quote": "Biased nonces produce the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Two equations -causes-> solvable linear system",
+     "document_id": "ref-math-reuse-03-p0001",
+     "quote": "Two equations produce a solvable linear system."
+    },
+    {
+     "edge": "solvable linear system -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-03-p0001",
+     "quote": "A solvable linear system enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "cancelling private term",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  Cancelling the private key term",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "collision",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  collision",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "collision -causes-> discrete logarithm",
+     "document_id": "ref-pollard1978-rho-04-p0001",
+     "quote": "A collision produces the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "discrete logarithm",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  discrete logarithm",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "fault injection",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  Fault injection",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Fault injection -increases-> private key recovery",
+     "document_id": "ref-faultattacks-ecdsa-01-p0001",
+     "quote": "Fault injection enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "fault tolerant quantum computer",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  fault tolerant quantum computer",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "fault tolerant quantum computer -increases-> Shor algorithm",
+     "document_id": "ref-shor1997-03-p0001",
+     "quote": "A fault-tolerant quantum computer enables Shor's algorithm."
+    },
+    {
+     "edge": "Shor algorithm -increases-> private key recovery",
+     "document_id": "ref-shor1997-02-p0001",
+     "quote": "Shor's algorithm enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "invalid curve attack",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  Invalid curve attacks",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Invalid curve attacks -increases-> private key recovery",
+     "document_id": "ref-biehlmeyermueller2000-01-p0001",
+     "quote": "Invalid-curve attacks enable private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "lattice reduction",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  Lattice reduction",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Lattice reduction -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-05-p0001",
+     "quote": "Lattice reduction enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "nonce leakage",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  nonce leakage",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "nonce reuse",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  nonce reuse",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "nonce reuse -causes-> solvable linear system",
+     "document_id": "ref-nguyenshparlinski2003-nonce-02-p0001",
+     "quote": "Nonce reuse produces a solvable linear system."
+    },
+    {
+     "edge": "solvable linear system -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-03-p0001",
+     "quote": "A solvable linear system enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "partial nonce leakage",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  Partial nonce leakage",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Partial nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-nguyenshparlinski2003-nonce-04-p0001",
+     "quote": "Partial nonce leakage produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "period finding",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  Period finding",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Period finding -causes-> discrete logarithm",
+     "document_id": "ref-shor1997-06-p0001",
+     "quote": "Period finding produces the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "reuse",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  reuse",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "reuse -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-01-p0001",
+     "quote": "Nonce reuse enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "secret nonce",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  secret nonce",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "shor algorithm",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  Shor algorithm",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Shor algorithm -increases-> private key recovery",
+     "document_id": "ref-shor1997-02-p0001",
+     "quote": "Shor's algorithm enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "short lattice vector",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  short lattice vector",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "short lattice vector -causes-> secret nonce",
+     "document_id": "ref-nguyenshparlinski2003-nonce-08-p0001",
+     "quote": "A short lattice vector produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "signature fault",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  signature fault",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "signature fault -increases-> private key recovery",
+     "document_id": "ref-faultattacks-ecdsa-02-p0001",
+     "quote": "A signature fault enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "solvable linear system",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  solvable linear system",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "solvable linear system -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-03-p0001",
+     "quote": "A solvable linear system enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "subgroup discrete logarithm",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  Subgroup discrete logarithms",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Subgroup discrete logarithms -causes-> discrete logarithm",
+     "document_id": "ref-pohlighellman1978-04-p0001",
+     "quote": "Subgroup discrete logarithms produce the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "bounded nonce",
+   "relation": "co_route_to[private key recovery]",
+   "object": "two equation",
+   "label": "bounded nonce  -co_route_to[private key recovery]->  Two equations",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    },
+    {
+     "edge": "Two equations -causes-> solvable linear system",
+     "document_id": "ref-math-reuse-03-p0001",
+     "quote": "Two equations produce a solvable linear system."
+    },
+    {
+     "edge": "solvable linear system -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-03-p0001",
+     "quote": "A solvable linear system enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "collision",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  collision",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "collision -causes-> discrete logarithm",
+     "document_id": "ref-pollard1978-rho-04-p0001",
+     "quote": "A collision produces the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "discrete logarithm",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  discrete logarithm",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "fault injection",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  Fault injection",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "Fault injection -increases-> private key recovery",
+     "document_id": "ref-faultattacks-ecdsa-01-p0001",
+     "quote": "Fault injection enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "fault tolerant quantum computer",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  fault tolerant quantum computer",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "fault tolerant quantum computer -increases-> Shor algorithm",
+     "document_id": "ref-shor1997-03-p0001",
+     "quote": "A fault-tolerant quantum computer enables Shor's algorithm."
+    },
+    {
+     "edge": "Shor algorithm -increases-> private key recovery",
+     "document_id": "ref-shor1997-02-p0001",
+     "quote": "Shor's algorithm enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "hidden number problem",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  hidden number problem",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "invalid curve attack",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  Invalid curve attacks",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "Invalid curve attacks -increases-> private key recovery",
+     "document_id": "ref-biehlmeyermueller2000-01-p0001",
+     "quote": "Invalid-curve attacks enable private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "lattice reduction",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  Lattice reduction",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "Lattice reduction -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-05-p0001",
+     "quote": "Lattice reduction enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "nonce leakage",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  nonce leakage",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "nonce reuse",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  nonce reuse",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "nonce reuse -causes-> solvable linear system",
+     "document_id": "ref-nguyenshparlinski2003-nonce-02-p0001",
+     "quote": "Nonce reuse produces a solvable linear system."
+    },
+    {
+     "edge": "solvable linear system -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-03-p0001",
+     "quote": "A solvable linear system enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "partial nonce leakage",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  Partial nonce leakage",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "Partial nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-nguyenshparlinski2003-nonce-04-p0001",
+     "quote": "Partial nonce leakage produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "period finding",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  Period finding",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "Period finding -causes-> discrete logarithm",
+     "document_id": "ref-shor1997-06-p0001",
+     "quote": "Period finding produces the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "reuse",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  reuse",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "reuse -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-01-p0001",
+     "quote": "Nonce reuse enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "shor algorithm",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  Shor algorithm",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "Shor algorithm -increases-> private key recovery",
+     "document_id": "ref-shor1997-02-p0001",
+     "quote": "Shor's algorithm enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "short lattice vector",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  short lattice vector",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "short lattice vector -causes-> secret nonce",
+     "document_id": "ref-nguyenshparlinski2003-nonce-08-p0001",
+     "quote": "A short lattice vector produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "signature fault",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  signature fault",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "signature fault -increases-> private key recovery",
+     "document_id": "ref-faultattacks-ecdsa-02-p0001",
+     "quote": "A signature fault enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "solvable linear system",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  solvable linear system",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "solvable linear system -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-03-p0001",
+     "quote": "A solvable linear system enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "subgroup discrete logarithm",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  Subgroup discrete logarithms",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "Subgroup discrete logarithms -causes-> discrete logarithm",
+     "document_id": "ref-pohlighellman1978-04-p0001",
+     "quote": "Subgroup discrete logarithms produce the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cancelling private term",
+   "relation": "co_route_to[private key recovery]",
+   "object": "two equation",
+   "label": "Cancelling the private key term  -co_route_to[private key recovery]->  Two equations",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "Cancelling the private key term -causes-> secret nonce",
+     "document_id": "ref-math-reuse-05-p0001",
+     "quote": "Cancelling the private key term produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -causes-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-09-p0001",
+     "quote": "The secret nonce produces private key recovery."
+    },
+    {
+     "edge": "Two equations -causes-> solvable linear system",
+     "document_id": "ref-math-reuse-03-p0001",
+     "quote": "Two equations produce a solvable linear system."
+    },
+    {
+     "edge": "solvable linear system -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-03-p0001",
+     "quote": "A solvable linear system enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "collision",
+   "relation": "co_route_to[private key recovery]",
+   "object": "fault injection",
+   "label": "collision  -co_route_to[private key recovery]->  Fault injection",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "collision -causes-> discrete logarithm",
+     "document_id": "ref-pollard1978-rho-04-p0001",
+     "quote": "A collision produces the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    },
+    {
+     "edge": "Fault injection -increases-> private key recovery",
+     "document_id": "ref-faultattacks-ecdsa-01-p0001",
+     "quote": "Fault injection enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "collision",
+   "relation": "co_route_to[private key recovery]",
+   "object": "fault tolerant quantum computer",
+   "label": "collision  -co_route_to[private key recovery]->  fault tolerant quantum computer",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "collision -causes-> discrete logarithm",
+     "document_id": "ref-pollard1978-rho-04-p0001",
+     "quote": "A collision produces the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    },
+    {
+     "edge": "fault tolerant quantum computer -increases-> Shor algorithm",
+     "document_id": "ref-shor1997-03-p0001",
+     "quote": "A fault-tolerant quantum computer enables Shor's algorithm."
+    },
+    {
+     "edge": "Shor algorithm -increases-> private key recovery",
+     "document_id": "ref-shor1997-02-p0001",
+     "quote": "Shor's algorithm enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "collision",
+   "relation": "co_route_to[private key recovery]",
+   "object": "hidden number problem",
+   "label": "collision  -co_route_to[private key recovery]->  hidden number problem",
+   "round": 1,
+   "provenance": [
+    {
+     "edge": "collision -causes-> discrete logarithm",
+     "document_id": "ref-pollard1978-rho-04-p0001",
+     "quote": "A collision produces the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": "alternative routes converging on 'private key recovery'",
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "side channel attack",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "Side channel attacks  -leads_to->  private key recovery",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "Side channel attacks -increases-> nonce leakage",
+     "document_id": "ref-benger2014-flush-reload-01-p0001",
+     "quote": "Side-channel attacks enable nonce leakage."
+    },
+    {
+     "edge": "nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "cache timing leakage",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "Cache timing leakage  -leads_to->  private key recovery",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "Cache timing leakage -increases-> nonce leakage",
+     "document_id": "ref-benger2014-flush-reload-03-p0001",
+     "quote": "Cache-timing leakage enables nonce leakage."
+    },
+    {
+     "edge": "nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "hardware fault",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "hardware fault  -leads_to->  private key recovery",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "hardware fault -causes-> nonce leakage",
+     "document_id": "ref-faultattacks-ecdsa-03-p0001",
+     "quote": "A hardware fault produces nonce leakage."
+    },
+    {
+     "edge": "nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "ladderleak",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "LadderLeak  -leads_to->  private key recovery",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "LadderLeak -increases-> nonce leakage",
+     "document_id": "ref-ladderleak2020-01-p0001",
+     "quote": "LadderLeak enables nonce leakage."
+    },
+    {
+     "edge": "nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-benger2014-flush-reload-04-p0001",
+     "quote": "Nonce leakage produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "known nonce bit",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "Known nonce bits  -leads_to->  private key recovery",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "Known nonce bits -causes-> bounded nonce",
+     "document_id": "ref-math-hnp-01-p0001",
+     "quote": "Known nonce bits produce a bounded nonce."
+    },
+    {
+     "edge": "bounded nonce -causes-> hidden number problem",
+     "document_id": "ref-math-hnp-02-p0001",
+     "quote": "A bounded nonce produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "identical signature component r",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "identical signature component r  -leads_to->  private key recovery",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "identical signature component r -causes-> Two equations",
+     "document_id": "ref-math-reuse-02-p0001",
+     "quote": "An identical signature component r produces two equations."
+    },
+    {
+     "edge": "Two equations -causes-> solvable linear system",
+     "document_id": "ref-math-reuse-03-p0001",
+     "quote": "Two equations produce a solvable linear system."
+    },
+    {
+     "edge": "solvable linear system -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-03-p0001",
+     "quote": "A solvable linear system enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "minerva",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "Minerva  -leads_to->  private key recovery",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "Minerva -causes-> Partial nonce leakage",
+     "document_id": "ref-minerva2020-02-p0001",
+     "quote": "Minerva produces partial nonce leakage."
+    },
+    {
+     "edge": "Partial nonce leakage -causes-> hidden number problem",
+     "document_id": "ref-nguyenshparlinski2003-nonce-04-p0001",
+     "quote": "Partial nonce leakage produces the hidden number problem."
+    },
+    {
+     "edge": "hidden number problem -increases-> private key recovery",
+     "document_id": "ref-bonehvenkatesan1996-hnp-02-p0001",
+     "quote": "The hidden number problem enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "lattice reduction",
+   "relation": "leads_to",
+   "object": "ecdsa security",
+   "label": "Lattice reduction  -leads_to->  ECDSA security",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "Lattice reduction -causes-> short lattice vector",
+     "document_id": "ref-nguyenshparlinski2003-nonce-07-p0001",
+     "quote": "Lattice reduction produces a short lattice vector."
+    },
+    {
+     "edge": "short lattice vector -causes-> secret nonce",
+     "document_id": "ref-nguyenshparlinski2003-nonce-08-p0001",
+     "quote": "A short lattice vector produces the secret nonce."
+    },
+    {
+     "edge": "secret nonce -supports-> ECDSA security",
+     "document_id": "ref-jmv2001-ecdsa-06-p0001",
+     "quote": "The secret nonce supports ECDSA security."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "pohlig hellman",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "Pohlig Hellman  -leads_to->  private key recovery",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "Pohlig Hellman -causes-> Subgroup discrete logarithms",
+     "document_id": "ref-pohlighellman1978-03-p0001",
+     "quote": "Pohlig-Hellman produces subgroup discrete logarithms."
+    },
+    {
+     "edge": "Subgroup discrete logarithms -causes-> discrete logarithm",
+     "document_id": "ref-pohlighellman1978-04-p0001",
+     "quote": "Subgroup discrete logarithms produce the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "smooth group order",
+   "relation": "leads_to",
+   "object": "discrete logarithm",
+   "label": "smooth group order  -leads_to->  discrete logarithm",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "smooth group order -increases-> Pohlig Hellman",
+     "document_id": "ref-pohlighellman1978-05-p0001",
+     "quote": "A smooth group order enables Pohlig-Hellman."
+    },
+    {
+     "edge": "Pohlig Hellman -causes-> Subgroup discrete logarithms",
+     "document_id": "ref-pohlighellman1978-03-p0001",
+     "quote": "Pohlig-Hellman produces subgroup discrete logarithms."
+    },
+    {
+     "edge": "Subgroup discrete logarithms -causes-> discrete logarithm",
+     "document_id": "ref-pohlighellman1978-04-p0001",
+     "quote": "Subgroup discrete logarithms produce the discrete logarithm."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "pollard rho",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "Pollard rho  -leads_to->  private key recovery",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "Pollard rho -causes-> collision",
+     "document_id": "ref-pollard1978-rho-03-p0001",
+     "quote": "Pollard rho produces a collision."
+    },
+    {
+     "edge": "collision -causes-> discrete logarithm",
+     "document_id": "ref-pollard1978-rho-04-p0001",
+     "quote": "A collision produces the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "weak random number generator",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "Weak random number generators  -leads_to->  private key recovery",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "Weak random number generators -increases-> nonce reuse",
+     "document_id": "ref-rfc6979-01-p0001",
+     "quote": "Weak random number generators enable nonce reuse."
+    },
+    {
+     "edge": "nonce reuse -causes-> solvable linear system",
+     "document_id": "ref-nguyenshparlinski2003-nonce-02-p0001",
+     "quote": "Nonce reuse produces a solvable linear system."
+    },
+    {
+     "edge": "solvable linear system -increases-> private key recovery",
+     "document_id": "ref-nguyenshparlinski2003-nonce-03-p0001",
+     "quote": "A solvable linear system enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "magic state distillation",
+   "relation": "leads_to",
+   "object": "shor algorithm",
+   "label": "Magic state distillation  -leads_to->  Shor algorithm",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "Magic state distillation -increases-> Quantum error correction",
+     "document_id": "ref-roetteler2017-resources-06-p0001",
+     "quote": "Magic state distillation enables quantum error correction."
+    },
+    {
+     "edge": "Quantum error correction -increases-> fault tolerant quantum computer",
+     "document_id": "ref-roetteler2017-resources-07-p0001",
+     "quote": "Quantum error correction enables a fault-tolerant quantum computer."
+    },
+    {
+     "edge": "fault tolerant quantum computer -increases-> Shor algorithm",
+     "document_id": "ref-shor1997-03-p0001",
+     "quote": "A fault-tolerant quantum computer enables Shor's algorithm."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "quantum error correction",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "Quantum error correction  -leads_to->  private key recovery",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "Quantum error correction -increases-> fault tolerant quantum computer",
+     "document_id": "ref-roetteler2017-resources-07-p0001",
+     "quote": "Quantum error correction enables a fault-tolerant quantum computer."
+    },
+    {
+     "edge": "fault tolerant quantum computer -increases-> Shor algorithm",
+     "document_id": "ref-shor1997-03-p0001",
+     "quote": "A fault-tolerant quantum computer enables Shor's algorithm."
+    },
+    {
+     "edge": "Shor algorithm -increases-> private key recovery",
+     "document_id": "ref-shor1997-02-p0001",
+     "quote": "Shor's algorithm enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "transform",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "transform  -leads_to->  private key recovery",
+   "round": 2,
+   "provenance": [
+    {
+     "edge": "transform -causes-> Period finding",
+     "document_id": "ref-shor1997-05-p0001",
+     "quote": "The quantum Fourier transform produces period finding."
+    },
+    {
+     "edge": "Period finding -causes-> discrete logarithm",
+     "document_id": "ref-shor1997-06-p0001",
+     "quote": "Period finding produces the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "smooth group order",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "smooth group order  -leads_to->  private key recovery",
+   "round": 3,
+   "provenance": [
+    {
+     "edge": "smooth group order -increases-> Pohlig Hellman",
+     "document_id": "ref-pohlighellman1978-05-p0001",
+     "quote": "A smooth group order enables Pohlig-Hellman."
+    },
+    {
+     "edge": "Pohlig Hellman -causes-> Subgroup discrete logarithms",
+     "document_id": "ref-pohlighellman1978-03-p0001",
+     "quote": "Pohlig-Hellman produces subgroup discrete logarithms."
+    },
+    {
+     "edge": "Subgroup discrete logarithms -causes-> discrete logarithm",
+     "document_id": "ref-pohlighellman1978-04-p0001",
+     "quote": "Subgroup discrete logarithms produce the discrete logarithm."
+    },
+    {
+     "edge": "discrete logarithm -causes-> private key recovery",
+     "document_id": "ref-ecdlp-generic-01-p0001",
+     "quote": "The discrete logarithm produces private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  },
+  {
+   "subject": "magic state distillation",
+   "relation": "leads_to",
+   "object": "private recovery",
+   "label": "Magic state distillation  -leads_to->  private key recovery",
+   "round": 3,
+   "provenance": [
+    {
+     "edge": "Magic state distillation -increases-> Quantum error correction",
+     "document_id": "ref-roetteler2017-resources-06-p0001",
+     "quote": "Magic state distillation enables quantum error correction."
+    },
+    {
+     "edge": "Quantum error correction -increases-> fault tolerant quantum computer",
+     "document_id": "ref-roetteler2017-resources-07-p0001",
+     "quote": "Quantum error correction enables a fault-tolerant quantum computer."
+    },
+    {
+     "edge": "fault tolerant quantum computer -increases-> Shor algorithm",
+     "document_id": "ref-shor1997-03-p0001",
+     "quote": "A fault-tolerant quantum computer enables Shor's algorithm."
+    },
+    {
+     "edge": "Shor algorithm -increases-> private key recovery",
+     "document_id": "ref-shor1997-02-p0001",
+     "quote": "Shor's algorithm enables private key recovery."
+    }
+   ],
+   "note": null,
+   "claim_status": "UNVERIFIED_HYPOTHESIS"
+  }
+ ],
+ "namespace": "ecdsamath",
+ "rows": 124
+}
