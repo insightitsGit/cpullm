@@ -1,0 +1,45 @@
+"""Opt-in node-facing reasoning context.
+
+Construct only from evidence already authorized by the application.
+This is a defense-in-depth boundary, not a replacement for authentication.
+"""
+from copy import deepcopy
+from cpu_llm.reasoning_tools import invoke, list_tools
+from cpu_llm.access import source_allowed
+
+class ReasoningContext:
+    def __init__(self, *, rows=(), facts=(), scope=None, allowed_tools=None, max_calls=16):
+        if type(max_calls) is not int or not 1 <= max_calls <= 64:
+            raise ValueError("Invalid reasoning call budget")
+        self._scope = None if scope is None else tuple(scope)
+        self._rows = tuple(deepcopy(r) for r in rows if source_allowed(r["document_id"], self._scope))
+        # Structured facts require provenance even when scope is unrestricted.
+        self._facts = tuple(deepcopy(f) for f in facts if source_allowed(f["document_id"], self._scope))
+        if len(self._rows)+len(self._facts)>10000:
+            raise ValueError("Evidence row budget exceeded")
+        self._allowed = frozenset(list_tools() if allowed_tools is None else allowed_tools)
+        if not self._allowed.issubset(list_tools()):
+            raise ValueError("Unknown reasoning tool")
+        self._remaining = max_calls
+
+    def available(self):
+        return tuple(sorted(self._allowed))
+
+    @property
+    def remaining(self):
+        return self._remaining
+
+    def call(self, name, **arguments):
+        if name not in self._allowed:
+            raise PermissionError("Reasoning tool not allowed")
+        if self._remaining <= 0:
+            raise RuntimeError("Reasoning call budget exhausted")
+        if {"rows","facts","scope","snapshot"}.intersection(arguments):
+            raise ValueError("Evidence overrides are prohibited")
+        self._remaining -= 1
+        if name == "logical":
+            arguments["rows"] = deepcopy(list(self._rows))
+            arguments["scope"] = self._scope
+        elif name != "constraints":
+            arguments["facts"] = deepcopy(list(self._facts))
+        return invoke(name, **arguments)
