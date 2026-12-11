@@ -2,13 +2,27 @@
 from collections import defaultdict, deque
 from cpu_llm.inference import PreparedInference, _family
 
+
+def _bounded_rows(rows):
+    result = []
+    chars = 0
+    for row in rows:
+        chars += len(row['chunk_text'])
+        if len(result) >= 10000 or chars > 8_000_000:
+            raise ValueError('Research snapshot exceeds resource limit')
+        result.append(row)
+    return result
+
+
 def explore_inference(rows, request, *, scope=None, snapshot=None):
     """Select the entire endpoint-connected component of supported predicates.
 
     Preserve negative facts and original chunks. Do not equate lexical labels
     with resolved identities. Results are scoped to the selected subset.
     """
-    prepared = PreparedInference(rows, scope=scope, snapshot=snapshot)
+    prepared = PreparedInference(_bounded_rows(rows), scope=scope, snapshot=snapshot)
+    if len(prepared.facts) > 50000:
+        raise ValueError('Research inference graph exceeds edge limit')
     family = _family(request.relation)
     adjacency = defaultdict(list)
     for fact in prepared.facts:
@@ -43,14 +57,16 @@ def explore_symbolic(rows, request, *, scope=None, snapshot=None,
     """Use existing cycle graph edge construction for candidate discovery.
 
     Symbolic channels nominate original chunks only; inference independently
-    extracts and verifies predicates. No vector scores or alias merges are assumed.
+    extracts and verifies predicates. Optional calibrated vector scores nominate evidence; aliases are not merged.
     """
     from cpu_llm.knowledge_graph import extract_facts
     from cpu_llm.cycle_exploration import edge_record, key
-    prepared = PreparedInference(rows, scope=scope, snapshot=snapshot)
+    prepared = PreparedInference(_bounded_rows(rows), scope=scope, snapshot=snapshot)
     from cpu_llm.connection_channels import evaluate_connection
     facts = [fact for row in prepared.rows for fact in
              extract_facts(row['document_id'], row['chunk_text'])]
+    if len(facts) > 50000:
+        raise ValueError('Research graph exceeds edge limit')
     endpoints = sorted({v for f in facts for v in (f.subject, f.object)})
     vectors = {}
     if encode_texts is not None:
@@ -63,19 +79,19 @@ def explore_symbolic(rows, request, *, scope=None, snapshot=None,
     evaluated = 0
     adjacency = defaultdict(list)
     for fact in facts:
-            edge = edge_record(fact)
-            if encode_texts is not None:
-                edge['channels'] = evaluate_connection(fact, enabled_channels=enabled_channels,
-                    thresholds=thresholds, causal_matrix=causal_matrix,
-                    left_tensor=vectors[fact.subject], right_tensor=vectors[fact.object])
-                evaluated += sum(c['vector_match'] is not None for c in edge['channels']['channels'].values())
-            channels = edge["channels"]
-            if not channels["epistemic"]["source_supported"]:
-                continue
-            if not any(c['symbolic_supported'] or c['vector_match'] is True for c in channels['channels'].values()):
-                continue
-            adjacency[edge["source"]].append(edge)
-            adjacency[edge["target"]].append(edge)
+        edge = edge_record(fact)
+        if encode_texts is not None:
+            edge['channels'] = evaluate_connection(fact, enabled_channels=enabled_channels,
+                thresholds=thresholds, causal_matrix=causal_matrix,
+                left_tensor=vectors[fact.subject], right_tensor=vectors[fact.object])
+            evaluated += sum(c['vector_match'] is not None for c in edge['channels']['channels'].values())
+        channels = edge["channels"]
+        if not channels["epistemic"]["source_supported"]:
+            continue
+        if not any(c['symbolic_supported'] or c['vector_match'] is True for c in channels['channels'].values()):
+            continue
+        adjacency[edge["source"]].append(edge)
+        adjacency[edge["target"]].append(edge)
     queue = deque([key(request.subject), key(request.object)])
     seen, candidates = set(), set()
     while queue:
