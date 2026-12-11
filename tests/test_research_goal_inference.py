@@ -58,3 +58,21 @@ def test_goal_adversarial():
         assert not verify_goal_receipt(receipt,source[:-1])
     source=rows(cases[0][0])
     assert goal_deduce(source,req,scope=["d-0"])["verdict"]=="INSUFFICIENT_SUPPORT"
+
+
+def test_goal_taxonomy():
+    from cpu_llm.research_goal_inference import goal_deduce, verify_goal_receipt
+    report=[]
+    for n in (5,20,50,100,200,256):
+        source=rows([f"Class{i} is a subclass of Class{i+1}." for i in range(n)])
+        req=InferenceRequest("Class0","subclass_of",f"Class{n}",max_hops=10)
+        start=time.perf_counter()
+        receipt=goal_deduce(source,req)
+        report.append(dict(edges=n,ms=(time.perf_counter()-start)*1000,states=receipt["visited_states"],verdict=receipt["verdict"]))
+        assert receipt["verdict"]=="ENTAILED_BY_RULES"
+        assert verify_goal_receipt(receipt,source)
+        if n==5: assert PreparedInference(source).deduce(req)["verdict"]==receipt["verdict"]
+    print("GOAL_TAXONOMY="+json.dumps(report))
+    source=rows(["Alpha is a subclass of Beta.","Beta is a subclass of Alpha."])
+    req=InferenceRequest("Alpha","subclass_of","Beta")
+    assert GoalPrepared(source).deduce(req)["verdict"]==PreparedInference(source).deduce(req)["verdict"]=="ENTAILED_BY_RULES"
