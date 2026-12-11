@@ -42,12 +42,14 @@ class RelationalMemory:
         with self.db:
             self.db.execute("DELETE FROM sources WHERE tenant=? AND id=?",(self.tenant,document_id))
             self._bump()
-    def query(self, request, *, scope=None, cache=False):
+    def query(self, request, *, scope=None, cache=False, strategy='exhaustive'):
+        if strategy not in {"exhaustive","goal"}: raise ValueError("unknown strategy")
+        from cpu_llm.research_goal_inference import goal_deduce, verify_goal_receipt
         self.db.execute("BEGIN")
         try:
             revision=self.db.execute("SELECT version FROM revisions WHERE tenant=?",(self.tenant,)).fetchone()
             version=revision[0] if revision else 0
-            cache_key=digest(dict(request=asdict(request),scope=sorted(scope) if scope is not None else None,revision=version,algorithm="exhaustive-v1"))
+            cache_key=digest(dict(request=asdict(request),scope=sorted(scope) if scope is not None else None,revision=version,algorithm=strategy+"-v1"))
             if cache:
                 hit=self.db.execute("SELECT payload FROM deduction_cache WHERE tenant=? AND key=?",(self.tenant,cache_key)).fetchone()
                 if hit:
@@ -81,9 +83,9 @@ class RelationalMemory:
                 chars+=len(text)
                 if chars>8000000 or len(rows)>=10000: raise ValueError("source budget exceeded")
                 rows.append(dict(document_id=identifier,chunk_text=text))
-            receipt=PreparedInference(rows,scope=scope,snapshot={"revision":version}).deduce(request)
+            receipt=(goal_deduce(rows,request,scope=scope,snapshot={"revision":version}) if strategy=="goal" else PreparedInference(rows,scope=scope,snapshot={"revision":version}).deduce(request))
             result=dict(result=receipt,selected_ids=sorted(ids),revision=version,examined_edges=examined,evidence_scope="persistent_connected_subset",cache_hit=False)
-            if cache and receipt["verdict"] in {"ENTAILED_BY_RULES","CONFLICT","CONTRADICTED_BY_RULES"} and verify_receipt(receipt,rows):
+            if cache and receipt["verdict"] in {"ENTAILED_BY_RULES","CONFLICT","CONTRADICTED_BY_RULES"} and (verify_goal_receipt(receipt,rows) if strategy=="goal" else verify_receipt(receipt,rows)):
                 self.db.execute("INSERT OR REPLACE INTO deduction_cache VALUES(?,?,?)",(self.tenant,cache_key,json.dumps(result)))
                 self.db.commit()
             return result
