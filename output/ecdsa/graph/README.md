@@ -89,6 +89,30 @@ endorsement makes the tension explicit, per edge.
 
 Because `endorse` takes any `adj/label/inferences`, this works on **any KB**, not just ECDSA.
 
+## Graph + the fallback ladder (graph_rotation.py)
+
+The bounded rotation controller is wired onto the grown graph: its `path_check` runs over the **grown
+closure** (base edges + derived `leads_to`), and the ladder is
+
+```
+18-node panel  ->  path_check(grown graph)  ->  derive  ->  math  ->  LLM reframe (re-verified)
+         (rotate on each wall; LLM is the fallback-of-the-fallback, bounded, never the authority)
+```
+
+Run over the grown graph, `settled_by = {path_check: 6, llm→path_check: 1}`:
+
+- 5 grounded mechanisms (`side-channel → recovery`, `Shor build-up → recovery`, …) — the panel walls on
+  conflict, **path_check settles them supported** from the grown closure.
+- the false claim `deterministic nonces → private key recovery` — **path_check settles it against** (not
+  reachable).
+- an under-specified question (`What most improves ECDSA nonce safety?`) — panel + math + derive all wall,
+  so the **LLM reframes** it into the graph claim `deterministic nonces → ECDSA security`, which
+  **path_check then verifies** → settled by `llm→path_check`, flagged LLM-assisted. The LLM never decides;
+  the graph does.
+
+So the graph is the substrate and the fallback ladder is how any claim is resolved against it, with the LLM
+only as the last, re-verified resort. Receipt: `graph-rotation.json`.
+
 ## What this is, and is not
 
 It **explicates what the KB already implies** — multi-hop mechanisms and convergences become explicit,
