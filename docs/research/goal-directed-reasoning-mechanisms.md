@@ -9,3 +9,6 @@ Freeze hypotheses and budgets, implement isolated branch, run original and new r
 Run 48726972062: 30 passed adversarial gate. Run 48728085174: 31 passed taxonomy, 256 edges/511 states/22.80ms. Run 48728757004: 32 passed membership, 256/511/25.11ms. Run 48729530286: 33 passed, 12 universal cases, 256/511/15.03ms possession and 14.92ms requirement. Archive f24802c. All synthetic, single timing observations. Persistent retrieval 26.75x at 9990 synthetic documents; cached 200-edge ordering 37x. No general long-context or dense RAG superiority claim.
 ## Next mechanism
 Physical part transitivity, inverse containment and location inheritance using existing registry only. Location itself is not assumed transitive. Test negative premises, reverse physical parts, inverse proofs, mixed paths and caps. Then randomized differential graphs and held-out natural language.
+
+## Differential graph gate
+120 deterministic seeded graphs across ordering, taxonomy and physical part relations, seven nodes, directed random edges and explicit negative targets. Compare exhaustive and goal verdicts; verify proofs and receipt replay and reversed input invariance. Archive every disagreement with source text. Diagnostic execution success is not semantic parity; investigate all disagreements before production. Physical scaling run 48731289446 pending at time of writing.
