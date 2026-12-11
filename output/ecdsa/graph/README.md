@@ -266,6 +266,25 @@ Verified on synthetic secp256k1 (`dfa.json`): with `e` known, instant exact reco
 ~1200 trials in ~7s). Real on secp256k1 **if** the signer can be fault-injected; it is an implementation
 fault, not a curve weakness, and does not break the ECDLP.
 
+### Weak-parameter attacks on toy curves (toy_ec.py, weak_attacks.py, run_weak_attacks.py)
+
+The remaining three catalog candidates, built and verified on **toy curves** (small primes, so they finish
+instantly). These do **not** threaten secp256k1 — each exists to illustrate the mechanism and the reason it
+is blocked on a real curve. Verified by `d·G == Q` on the toy curve (`weak-attacks.json`):
+
+```
+Pollard rho     : prime-order toy curve (order 977)          secret 701  -> recovered 701   verified
+Pohlig-Hellman  : smooth order, ord(G)=520 = 2^3·5·13         secret 222  -> recovered 222   verified
+Invalid-curve   : static-ECDH oracle, no point validation     secret 513  -> recovered 513   verified (via small-order primes 5,7,29)
+```
+
+- **Pollard's rho** — generic sqrt-time DLP (Floyd cycle detection). Blocked on secp256k1: ~2¹²⁸ work.
+- **Pohlig–Hellman** — per-subgroup DLP (BSGS) + CRT over the smooth factorisation. Inapplicable to
+  secp256k1: its order is prime, so there are no small subgroups.
+- **Invalid-curve** — a static-ECDH oracle that skips on-curve validation leaks `d mod small primes` via
+  small-order points on curves sharing the addition law; CRT recovers `d`. Blocked by validating that input
+  points lie on the real curve.
+
 Honest limits: `supported`/`against` here are **KB-structural** verdicts (a grounded, undefeated chain vs a
 chain whose entry node carries opposing/defensive edges) — not feasibility judgements, and because DEFEAT
 keys off edges on the entry node, the same mechanism can read differently depending on which node you enter

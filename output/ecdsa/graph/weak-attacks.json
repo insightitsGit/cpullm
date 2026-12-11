@@ -1,0 +1,46 @@
+{
+  "schema": "weak-attacks-v1",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "index_write": false,
+  "results": [
+    {
+      "attack": "Pollard rho",
+      "curve": "y^2=x^3+260x+812 mod 1019",
+      "order": 977,
+      "prime_order": true,
+      "secret": 701,
+      "recovered": 701,
+      "verified": true,
+      "secp256k1": "infeasible: ~2^128 work at 256-bit prime order"
+    },
+    {
+      "attack": "Pohlig-Hellman",
+      "curve": "y^2=x^3+412x+543 mod 1013",
+      "group_order": 1040,
+      "subgroup_order": 520,
+      "smooth_factors": {
+        "2": 3,
+        "5": 1,
+        "13": 1
+      },
+      "secret": 222,
+      "recovered": 222,
+      "verified": true,
+      "secp256k1": "inapplicable: secp256k1 has prime order (no small subgroups)"
+    },
+    {
+      "attack": "Invalid-curve",
+      "curve": "y^2=x^3+701x+b mod 1019",
+      "secret": 513,
+      "recovered": 513,
+      "verified": true,
+      "small_order_primes": [
+        5,
+        7,
+        29
+      ],
+      "crt_product": 1015,
+      "secp256k1": "blocked by validating that input points lie on the real curve"
+    }
+  ]
+}

@@ -95,10 +95,10 @@ def main():
             md.append(f"- **{r['subject']}** — {r['path']}")
     md.append("")
 
-    md.append("## The 5 candidate attacks — 2 now BUILT, 3 next\n")
-    md.append("Each is a *close* guess (graph-connected to recovery). Two have since been built and verified "
-              "(DFA, few-bit HNP); the other three remain to build, and need a vulnerable implementation or "
-              "weakened/toy parameters.\n")
+    md.append("## The 5 candidate attacks — all BUILT and verified\n")
+    md.append("Each is a *close* guess (graph-connected to recovery). All five are now implemented and recover "
+              "the key exactly on their target (synthetic secp256k1 for DFA / few-bit HNP; toy curves for the "
+              "other three, which are blocked on secp256k1 for the reasons noted).\n")
     for c in CANDIDATES:
         md.append(f"### {c['n']}. {c['name']}  ·  *{c['entry']}*  — **{c['status']}**")
         md.append(f"- **Mechanism:** {c['mechanism']}")
@@ -128,26 +128,27 @@ CANDIDATES = [
          test="recovered d satisfies d·G == Q on the synthetic instance",
          secp="Yes, IF the signer can be glitched — it is an implementation fault, not a curve weakness."),
     dict(n=2, name="Invalid-curve / small-subgroup attack", entry="Invalid curve attacks",
-         status="next",
-         mechanism="Feed points that lie on a weak twist / small-order subgroup to an implementation that "
-                   "skips on-curve validation; read d mod small primes, combine by CRT.",
-         build="Build a vulnerable toy verifier that omits point validation; harvest residues over several "
-               "small-order points; CRT to recover d.",
+         status="BUILT",
+         mechanism="Feed points on curves E(a, b') sharing the addition law to a static-ECDH oracle that "
+                   "skips on-curve validation; d mod small primes leaks via small-order points, CRT recovers d.",
+         build="tools/research/ecdsa/weak_attacks.py invalid_curve_attack — toy oracle, harvests small-order "
+               "points, CRT. Verified exact on a toy curve (receipt weak-attacks.json).",
          test="recovered d satisfies d·G == Q",
          secp="Only against an implementation that fails to validate input points; secp256k1 itself is fine."),
     dict(n=3, name="Pohlig–Hellman on a smooth-order curve", entry="smooth group order / Pohlig Hellman",
-         status="next",
+         status="BUILT",
          mechanism="If the group order factors into small primes, solve the discrete log independently in "
-                   "each small subgroup and CRT the results.",
-         build="Pick a toy curve with smooth order, implement per-subgroup DLP + CRT, recover the scalar.",
+                   "each small subgroup (BSGS) and CRT the results.",
+         build="tools/research/ecdsa/weak_attacks.py pohlig_hellman — per-prime-power subgroup DLP + CRT. "
+               "Verified exact on a smooth-order toy curve (receipt weak-attacks.json).",
          test="recovered d satisfies d·G == Q on the toy curve",
          secp="No — secp256k1 has prime order, so Pohlig–Hellman does not apply. Demonstrable only on weak "
               "parameters."),
     dict(n=4, name="Pollard's rho on toy parameters", entry="Pollard rho → collision → discrete logarithm",
-         status="next",
+         status="BUILT",
          mechanism="Generic sqrt-time collision search for the discrete log; feasible only at small bit sizes.",
-         build="Implement Pollard rho with Floyd/Brent cycle detection on a small-order curve and recover the "
-               "scalar in O(sqrt(n)) steps.",
+         build="tools/research/ecdsa/weak_attacks.py pollard_rho — Floyd cycle detection, 3-way iterating "
+               "map, on a prime-order toy curve. Verified exact (receipt weak-attacks.json).",
          test="recovered d satisfies d·G == Q on the toy curve",
          secp="No — at 256-bit the ~2^128 work is infeasible; the engine would hit the bound and report the "
               "wall. Verifiable on toy curves only."),

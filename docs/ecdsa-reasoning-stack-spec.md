@@ -51,6 +51,7 @@ Given a knowledge base of ECDSA/ECDLP facts, the stack should:
 | 10 | `tools/research/ecdsa/hnp_lattice.py` | self-contained HNP lattice attack (exact secp256k1 + exact-rational LLL; `reduce_lattice` uses fpylll LLL+BKZ when present) |
 | 11 | `tools/research/ecdsa/hnp_fewbits.py` | HNP in the realistic few-leaked-bit regime (fpylll BKZ) |
 | 12 | `tools/research/ecdsa/dfa.py` | differential fault analysis recovery (known / bounded nonce fault) |
+| 12b | `tools/research/ecdsa/toy_ec.py`, `weak_attacks.py`, `run_weak_attacks.py` | toy-curve attacks: Pollard rho, Pohlig–Hellman, invalid-curve |
 | 13 | `tools/research/ecdsa/guess_engine.py` | close-guess generator → scores via `grounded_verdict` → tests via HNP / reuse / DFA |
 | 14 | `tools/research/ecdsa/catalog.py` | gathers every guess into a documented table + the candidate roadmap |
 | 15 | `grounded_panel.grounded_verdict(...)` | **integration surface**: one call = grounded panel + gated dynamic logic → one verdict |
@@ -180,16 +181,17 @@ Also lists the five candidate attacks to build next.
 
 ## 9. Roadmap — candidate attacks to build next
 
-From `close-guesses.md` §"5 candidate attacks":
+From `close-guesses.md` §"5 candidate attacks" — **all five are now built and verified**:
 
-- **BUILT — HNP with few leaked bits** (`hnp_fewbits.py`, fpylll BKZ) — real secp256k1, Minerva/LadderLeak class.
-- **BUILT — Differential fault analysis** (`dfa.py`) — real secp256k1 *if* the signer can be glitched.
-- next — **Invalid-curve / small-subgroup** — only against implementations that skip point validation.
-- next — **Pohlig–Hellman** — toy/weak curves only (secp256k1 has prime order).
-- next — **Pollard's rho** — toy curves only (infeasible at 256-bit; engine reports the wall).
+- **HNP with few leaked bits** (`hnp_fewbits.py`, fpylll BKZ) — real secp256k1, Minerva/LadderLeak class.
+- **Differential fault analysis** (`dfa.py`) — real secp256k1 *if* the signer can be glitched.
+- **Invalid-curve / small-subgroup** (`weak_attacks.py`) — toy oracle that skips point validation.
+- **Pohlig–Hellman** (`weak_attacks.py`) — smooth-order toy curve (secp256k1 has prime order).
+- **Pollard's rho** (`weak_attacks.py`) — prime-order toy curve (infeasible at 256-bit).
 
-Each ships with its verification test (`d·G == Q`) so it slots into the guess engine the same way reuse and
-HNP did.
+Each verifies by `d·G == Q`. The last three run only on toy/weak parameters and are blocked on secp256k1 for
+the reasons noted; they illustrate the mechanism and the defence. Next steps are now about depth (push
+few-bit HNP to 1–2 bits; wire `grounded_verdict` into the core pipeline pending owner approval), not breadth.
 
 ### Optional dependency
 
@@ -207,6 +209,7 @@ python tools/research/ecdsa/guess_engine.py                       # 36 guesses, 
 python tools/research/ecdsa/hnp_lattice.py  output/ecdsa/graph/hnp-lattice.json   # generous-leak HNP
 python tools/research/ecdsa/dfa.py          output/ecdsa/graph/dfa.json           # fault analysis
 python tools/research/ecdsa/hnp_fewbits.py  output/ecdsa/graph/hnp-fewbits.json   # needs fpylll
+python tools/research/ecdsa/run_weak_attacks.py                   # Pollard rho, Pohlig-Hellman, invalid-curve
 python tools/research/ecdsa/catalog.py                            # close-guesses.md + .json
 
 # fast regression tests (no Postgres / encoder):

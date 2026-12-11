@@ -74,9 +74,9 @@ Verdicts: **supported** = grounded chain, no mitigated step; **contested** = gro
 - **Weak random number generators** — Weak random number generators → nonce reuse → solvable linear system → private key recovery
 - **hardware fault** — hardware fault → nonce leakage → hidden number problem → private key recovery
 
-## The 5 candidate attacks — 2 now BUILT, 3 next
+## The 5 candidate attacks — all BUILT and verified
 
-Each is a *close* guess (graph-connected to recovery). Two have since been built and verified (DFA, few-bit HNP); the other three remain to build, and need a vulnerable implementation or weakened/toy parameters.
+Each is a *close* guess (graph-connected to recovery). All five are now implemented and recover the key exactly on their target (synthetic secp256k1 for DFA / few-bit HNP; toy curves for the other three, which are blocked on secp256k1 for the reasons noted).
 
 ### 1. Differential fault analysis (DFA)  ·  *Fault injection / signature fault*  — **BUILT**
 - **Mechanism:** A correct signature with nonce k and a faulty one whose nonce is k+e for a known/bounded e give the key from one linear equation: d = (h2 − s2·s1⁻¹·h1 − s2·e)/(s2·s1⁻¹·r1 − r2).
@@ -84,21 +84,21 @@ Each is a *close* guess (graph-connected to recovery). Two have since been built
 - **Verification test:** recovered d satisfies d·G == Q on the synthetic instance
 - **Gives a number on secp256k1?** Yes, IF the signer can be glitched — it is an implementation fault, not a curve weakness.
 
-### 2. Invalid-curve / small-subgroup attack  ·  *Invalid curve attacks*  — **next**
-- **Mechanism:** Feed points that lie on a weak twist / small-order subgroup to an implementation that skips on-curve validation; read d mod small primes, combine by CRT.
-- **Execution method we would build:** Build a vulnerable toy verifier that omits point validation; harvest residues over several small-order points; CRT to recover d.
+### 2. Invalid-curve / small-subgroup attack  ·  *Invalid curve attacks*  — **BUILT**
+- **Mechanism:** Feed points on curves E(a, b') sharing the addition law to a static-ECDH oracle that skips on-curve validation; d mod small primes leaks via small-order points, CRT recovers d.
+- **Execution method:** tools/research/ecdsa/weak_attacks.py invalid_curve_attack — toy oracle, harvests small-order points, CRT. Verified exact on a toy curve (receipt weak-attacks.json).
 - **Verification test:** recovered d satisfies d·G == Q
 - **Gives a number on secp256k1?** Only against an implementation that fails to validate input points; secp256k1 itself is fine.
 
-### 3. Pohlig–Hellman on a smooth-order curve  ·  *smooth group order / Pohlig Hellman*  — **next**
-- **Mechanism:** If the group order factors into small primes, solve the discrete log independently in each small subgroup and CRT the results.
-- **Execution method we would build:** Pick a toy curve with smooth order, implement per-subgroup DLP + CRT, recover the scalar.
+### 3. Pohlig–Hellman on a smooth-order curve  ·  *smooth group order / Pohlig Hellman*  — **BUILT**
+- **Mechanism:** If the group order factors into small primes, solve the discrete log independently in each small subgroup (BSGS) and CRT the results.
+- **Execution method:** tools/research/ecdsa/weak_attacks.py pohlig_hellman — per-prime-power subgroup DLP + CRT. Verified exact on a smooth-order toy curve (receipt weak-attacks.json).
 - **Verification test:** recovered d satisfies d·G == Q on the toy curve
 - **Gives a number on secp256k1?** No — secp256k1 has prime order, so Pohlig–Hellman does not apply. Demonstrable only on weak parameters.
 
-### 4. Pollard's rho on toy parameters  ·  *Pollard rho → collision → discrete logarithm*  — **next**
+### 4. Pollard's rho on toy parameters  ·  *Pollard rho → collision → discrete logarithm*  — **BUILT**
 - **Mechanism:** Generic sqrt-time collision search for the discrete log; feasible only at small bit sizes.
-- **Execution method we would build:** Implement Pollard rho with Floyd/Brent cycle detection on a small-order curve and recover the scalar in O(sqrt(n)) steps.
+- **Execution method:** tools/research/ecdsa/weak_attacks.py pollard_rho — Floyd cycle detection, 3-way iterating map, on a prime-order toy curve. Verified exact (receipt weak-attacks.json).
 - **Verification test:** recovered d satisfies d·G == Q on the toy curve
 - **Gives a number on secp256k1?** No — at 256-bit the ~2^128 work is infeasible; the engine would hit the bound and report the wall. Verifiable on toy curves only.
 

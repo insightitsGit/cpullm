@@ -117,3 +117,53 @@ def test_dfa_wrong_error_does_not_verify():
     inst = DFA.make_fault_instance(d, 12345)
     res = DFA.recover_dfa(inst, Q, e=1)   # wrong e
     assert res["verified"] is False
+
+
+# ----------------------------- weak-parameter attacks (toy curves) -----------------------------
+import random  # noqa: E402
+import toy_ec  # noqa: E402
+import weak_attacks as W  # noqa: E402
+
+
+def _find(p, want, rng, tries=4000):
+    for _ in range(tries):
+        a, b = rng.randrange(p), rng.randrange(p)
+        if (4 * a * a * a + 27 * b * b) % p == 0:
+            continue
+        E = toy_ec.Curve(p, a, b)
+        o = E.order()
+        f = toy_ec.factorize(o)
+        if want(o, f):
+            G = E.random_point(rng)
+            if G is not None:
+                return E, o, f, G
+    raise AssertionError("no curve found")
+
+
+def test_pollard_rho_recovers_on_prime_order_curve():
+    rng = random.Random(7)
+    E, n, _, G = _find(1019, lambda o, f: len(f) == 1 and list(f.values())[0] == 1 and 500 <= o <= 4000, rng)
+    d = 1 + rng.randrange(n - 1)
+    Q = E.mul(d, G)
+    assert W.pollard_rho(E, G, Q, n, rng) == d
+
+
+def test_pohlig_hellman_recovers_on_smooth_curve():
+    rng = random.Random(9)
+    E, o, f, G = _find(1013, lambda o, f: max(f) <= 31 and len(f) >= 2 and o >= 200, rng)
+    ordG = E.point_order(G, o, f)
+    d = 1 + rng.randrange(ordG - 1)
+    Q = E.mul(d, G)
+    rec = W.pohlig_hellman(E, G, Q, ordG)
+    assert E.mul(rec, G) == Q
+
+
+def test_invalid_curve_recovers_key():
+    rng = random.Random(11)
+    E, o, f, G = _find(1019, lambda o, f: o >= 300, rng)
+    ordG = E.point_order(G, o, f)
+    d = 1 + rng.randrange(ordG - 1)
+    Q = E.mul(d, G)
+    res = W.invalid_curve_attack(1019, E.a, E, G, Q, d, rng)
+    assert res["verified"] is True
+    assert res["recovered"] == d
