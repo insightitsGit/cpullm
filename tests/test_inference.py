@@ -169,3 +169,19 @@ def test_shared_goal_execution_route():
     assert restricted["answer_status"]=="insufficient_evidence"
     assert "secret" not in str(restricted)
     assert execute_inference(app,"Infer Alpha",request,strict=True,reasoning_strategy="shared_goal")["answer_status"]=="unsupported"
+
+
+def test_shared_research_attachment():
+    from cpu_llm.inference import attach_inference
+    from cpu_llm.research_goal_inference import verify_goal_receipt
+    source=rows("The elephant is bigger than the donkey.", "The donkey is bigger than the cat.")
+    response=dict(reply=dict(text="Unverified hypothesis."),answer_status="hypotheses")
+    attach_inference(response,"elephant",source,snapshot=42,reasoning_strategy="shared_goal")
+    receipts=response["research_inference"]["receipts"]
+    assert receipts and all(verify_goal_receipt(r,source) for r in receipts)
+    assert receipts[0]["snapshot"]==42
+    assert response["answer_status"]=="hypotheses"
+    assert response["research_inference"]["hypothesis_promotion"] is False
+    restricted=dict(reply=dict(text="No evidence."))
+    attach_inference(restricted,"elephant",source,scope=[],reasoning_strategy="shared_goal")
+    assert restricted["research_inference"]["receipts"]==[]
