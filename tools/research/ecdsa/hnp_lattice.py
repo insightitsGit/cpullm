@@ -128,26 +128,33 @@ def make_biased_instance(d, m, nonce_bits):
     return sigs
 
 
-def _build_lattice(sigs, nonce_bits):
-    """Boneh-Venkatesan lattice, square (m+2)x(m+2), whole lattice scaled by N to stay integer."""
+def _build_lattice(sigs, nonce_bits, *, center=True):
+    """Boneh-Venkatesan lattice, square (m+2)x(m+2), whole lattice scaled by N to stay integer.
+
+    With center=True the nonce bound is recentered: since 0 <= k_i < B we write k_i = c + k_i' with
+    c = B/2 and |k_i'| <= B/2, which halves the target vector length (worth ~1 extra leaked bit). The
+    shift folds into u_i' = (u_i - c) mod N and the bound coordinate becomes c instead of B."""
     m = len(sigs)
     B = 1 << nonce_bits
+    c = B // 2 if center else 0
+    bound = (B // 2) if center else B
     t = [_inv(s["s"], N) * s["r"] % N for s in sigs]
-    u = [_inv(s["s"], N) * s["h"] % N for s in sigs]
+    u = [(_inv(s["s"], N) * s["h"] - c) % N for s in sigs]
     M = [[0] * (m + 2) for _ in range(m + 2)]
     for i in range(m):
         M[i][i] = N * N
     for i in range(m):
         M[m][i] = N * t[i]
-    M[m][m] = B
+    M[m][m] = bound
     for i in range(m):
         M[m + 1][i] = N * u[i]
-    M[m + 1][m + 1] = N * B
-    return M
+    M[m + 1][m + 1] = N * bound
+    return M, c
 
 
-def _extract(red, sigs, Q):
-    """Read nonce candidates off every reduced row/column, solve for d, return d if d*G == Q else None."""
+def _extract(red, sigs, Q, offset=0):
+    """Read nonce candidates off every reduced row/column, solve for d, return d if d*G == Q else None.
+    `offset` (= B/2 under recentering) maps a reduced coordinate k_i' back to the true nonce k_i."""
     m = len(sigs)
     r0, s0, h0 = sigs[0]["r"], sigs[0]["s"], sigs[0]["h"]
     r0inv = _inv(r0, N)
@@ -155,7 +162,10 @@ def _extract(red, sigs, Q):
     for row in red:
         for col in range(m):
             base = row[col] // N
-            for k0 in (base, base + 1, base - 1, -base, -base - 1, -base + 1):
+            # try both signs of the (possibly negated) short vector, +-1 rounding, and the center shift
+            for k0 in (base + offset, offset - base,
+                       base + offset + 1, base + offset - 1,
+                       offset - base + 1, offset - base - 1):
                 cands.add((s0 * (k0 % N) - h0) * r0inv % N)
     for d in cands:
         if scalar_mul(d) == Q:
@@ -169,14 +179,14 @@ def _result(d, method, m, nonce_bits):
                 signatures=m, nonce_bits=nonce_bits, leaked_msbs=256 - nonce_bits)
 
 
-def recover_from_bias(sigs, nonce_bits, Q, *, bkz_block=0):
+def recover_from_bias(sigs, nonce_bits, Q, *, bkz_block=0, center=True):
     """GUESS->TEST->VERIFY: recover d from biased-nonce signatures via the HNP lattice; check d*G == Q."""
-    M = _build_lattice(sigs, nonce_bits)
+    M, offset = _build_lattice(sigs, nonce_bits, center=center)
     red, method = reduce_lattice(M, bkz_block=bkz_block)
-    return _result(_extract(red, sigs, Q), method, len(sigs), nonce_bits)
+    return _result(_extract(red, sigs, Q, offset), method, len(sigs), nonce_bits)
 
 
-def recover_progressive(sigs, nonce_bits, Q, *, blocks=(0, 20, 30, 40), deadline=None):
+def recover_progressive(sigs, nonce_bits, Q, *, blocks=(0, 20, 30, 40), deadline=None, center=True):
     """Progressive reduction for the hard few-bit regime: LLL, then BKZ with increasing block sizes,
     re-extracting the key after each stage so a success at a smaller block returns early. `blocks` is a
     list of BKZ block sizes to try in order (0 means the initial LLL-only stage). `deadline` is an absolute
@@ -184,7 +194,7 @@ def recover_progressive(sigs, nonce_bits, Q, *, blocks=(0, 20, 30, 40), deadline
     degrades to a single pure-Python LLL pass. Returns a result dict with an extra `stages` trail."""
     import time as _time
     m = len(sigs)
-    M = _build_lattice(sigs, nonce_bits)
+    M, offset = _build_lattice(sigs, nonce_bits, center=center)
     stages = []
     try:
         from fpylll import IntegerMatrix, LLL, BKZ
@@ -193,7 +203,7 @@ def recover_progressive(sigs, nonce_bits, Q, *, blocks=(0, 20, 30, 40), deadline
         have_fpylll = False
     if not have_fpylll:
         red, method = reduce_lattice(M)
-        d = _extract(red, sigs, Q)
+        d = _extract(red, sigs, Q, offset)
         res = _result(d, method, m, nonce_bits)
         res["stages"] = [dict(block=0, method=method, verified=d is not None)]
         return res
@@ -210,7 +220,7 @@ def recover_progressive(sigs, nonce_bits, Q, *, blocks=(0, 20, 30, 40), deadline
             LLL.reduction(A)
             method = "fpylll-LLL"
         red = [[A[i, j] for j in range(A.ncols)] for i in range(A.nrows)]
-        d = _extract(red, sigs, Q)
+        d = _extract(red, sigs, Q, offset)
         stages.append(dict(block=blk, method=method, verified=d is not None,
                            seconds=round(_time.monotonic() - t0, 2)))
         if d is not None:

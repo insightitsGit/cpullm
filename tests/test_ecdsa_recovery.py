@@ -190,6 +190,16 @@ def test_bootstrap_loop_consumes_leaks_and_recovers_full_nonces():
     assert res["secret_bits_out"] > res["leaked_bits_consumed"]
 
 
+def test_recentering_recovers_biased_nonce():
+    """Recentering the nonce bound (default) halves the target vector; a generous leak still recovers."""
+    d = 1 + secrets.randbelow(H.N - 1)
+    Q = H.scalar_mul(d)
+    sigs = H.make_biased_instance(d, 5, 120)  # 136 MSBs known, small instance -> fast
+    res = H.recover_from_bias(sigs, 120, Q, center=True)
+    assert res["verified"] is True
+    assert int(res["recovered_d"], 16) == d
+
+
 def test_recover_full_nonces_matches_curve():
     d = 1 + secrets.randbelow(H.N - 1)
     sigs = H.make_biased_instance(d, 5, 240)

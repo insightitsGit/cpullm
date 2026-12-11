@@ -20,11 +20,14 @@ import hnp_lattice as H
 
 OUT = Path(__file__).resolve().parents[3] / "output" / "ecdsa" / "graph" / "hnp-floor.json"
 
-# (leaked_bits, signatures, single strong BKZ block, wall budget seconds) -- m kept just above 256/leak.
+# (leaked_bits, signatures, BKZ block schedule, wall budget seconds). Recentering (default) is worth ~1 bit,
+# so these effective leaks are ~one higher. m kept just above 256/leak to hold the dimension down.
 CASES = [
-    (4, 80, 30, 700),
-    (3, 110, 35, 1200),
-    (2, 150, 40, 2200),
+    (6, 50, (0, 20), 400),
+    (5, 66, (0, 20, 30), 800),
+    (4, 85, (0, 25, 35), 1600),
+    (3, 110, (0, 30, 40), 2800),
+    (2, 140, (0, 35, 45), 3600),
 ]
 
 
@@ -51,12 +54,12 @@ def main():
     print("HNP feasibility floor sweep (leak 4 -> 3 -> 2, verify d*G == Q)")
     print("=" * 84)
     floor = None
-    for leak, m, block, budget in CASES:
+    for leak, m, blocks, budget in CASES:
         nonce_bits = 256 - leak
-        print(f"\nleak={leak} bit(s): sigs={m} BKZ block={block} budget={budget}s")
+        print(f"\nleak={leak} bit(s): sigs={m} blocks={blocks} budget={budget}s (recentered)")
         sigs = H.make_biased_instance(d, m, nonce_bits)
         t0 = time.monotonic()
-        res = H.recover_progressive(sigs, nonce_bits, Q, blocks=(0, block), deadline=t0 + budget)
+        res = H.recover_progressive(sigs, nonce_bits, Q, blocks=blocks, deadline=t0 + budget)
         res["leaked_bits"] = leak
         res["wall_seconds"] = round(time.monotonic() - t0, 2)
         receipt["cases"].append(res)
