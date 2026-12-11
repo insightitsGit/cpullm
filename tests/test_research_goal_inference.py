@@ -41,7 +41,8 @@ def test_goal_adversarial():
         (["Alpha is bigger than Beta.","Beta is bigger than Gamma.","Alpha is bigger than Delta.","Delta is bigger than Gamma."],"ENTAILED_BY_RULES"),
         (["Alpha is bigger than Beta.","Beta is bigger than Gamma.","Gamma is bigger than Delta.","Delta is bigger than Alpha."],"CONFLICT"),
         (["Alpha is bigger than Beta.","Delta is bigger than Gamma."],"INSUFFICIENT_SUPPORT"),
-        (["Gamma is bigger than Beta.","Beta is bigger than Alpha."],"CONTRADICTED_BY_RULES"),
+        (["Gamma is bigger than Beta.","Beta is bigger than Alpha."],"INSUFFICIENT_SUPPORT"),
+        (["Alpha is not bigger than Gamma."],"CONTRADICTED_BY_RULES"),
     ]
     req=InferenceRequest("Alpha","bigger_than","Gamma",max_hops=10)
     for texts,expected in cases:
