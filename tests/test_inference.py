@@ -148,3 +148,24 @@ def test_result_replay_rejects_a_changed_conclusion_and_duplicate_versions():
     assert not verify_receipt(changed, source)
     with pytest.raises(ValueError, match="one active version"):
         deduce(source + source, request)
+
+
+def test_shared_goal_execution_route():
+    from cpu_llm.pipeline import Appliance
+    from cpu_llm.access import CallerContext
+    app=object.__new__(Appliance)
+    app.tenant_id="test"
+    app.guard=SimpleNamespace(check=lambda _: SimpleNamespace(decision="allow"))
+    source=[dict(document_id="public-p0001",chunk_text="Alpha is bigger than Beta."),
+            dict(document_id="secret-p0001",chunk_text="Beta is bigger than Gamma.")]
+    app.index=SimpleNamespace(strict_source_rows=lambda allowed,as_of=None:(source,as_of))
+    request=InferenceRequest("Alpha","bigger_than","Gamma")
+    result=execute_inference(app,"Infer Alpha",request,as_of=42,reasoning_strategy="shared_goal")
+    assert result["answer_status"]=="derived_inference"
+    assert result["inference"]["snapshot"]==42
+    assert len(result["answer_evidence"])==2
+    caller=CallerContext(tenant_id="test",caller_id="reader",request_id="request",allowed_sources=frozenset({"public-p"}))
+    restricted=execute_inference(app,"Infer Alpha",request,caller=caller,as_of=42,reasoning_strategy="shared_goal")
+    assert restricted["answer_status"]=="insufficient_evidence"
+    assert "secret" not in str(restricted)
+    assert execute_inference(app,"Infer Alpha",request,strict=True,reasoning_strategy="shared_goal")["answer_status"]=="unsupported"
