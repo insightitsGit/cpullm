@@ -22,3 +22,26 @@ def test_missing_link():
     rows = [row(0, "Alpha is bigger than Beta."), row(1, "Delta is bigger than Gamma.")]
     result = explore_inference(rows, InferenceRequest("Alpha", "bigger_than", "Gamma"))
     assert result["result"]["verdict"] == "INSUFFICIENT_SUPPORT"
+
+def test_proof_replay_and_order():
+    from cpu_llm.inference import verify_receipt
+    rows = [row(0, "Alpha is bigger than Beta."), row(1, "Beta is bigger than Gamma."),
+            row(2, "Delta is bigger than Epsilon.")]
+    request = InferenceRequest("Alpha", "bigger_than", "Gamma")
+    first = explore_inference(rows, request)
+    second = explore_inference(list(reversed(rows)), request)
+    assert first == second
+    assert verify_receipt(first["result"], rows[:2])
+
+def test_competing_paths():
+    rows = [row(0, "Alpha is bigger than Beta."), row(1, "Beta is bigger than Gamma."),
+            row(2, "Alpha is bigger than Delta."), row(3, "Delta is bigger than Gamma.")]
+    result = explore_inference(rows, InferenceRequest("Alpha", "bigger_than", "Gamma"))
+    assert result["selected_rows"] == 4
+    assert result["result"]["verdict"] == "ENTAILED_BY_RULES"
+
+def test_scope():
+    rows = [row(0, "Alpha is bigger than Beta."), row(1, "Beta is bigger than Gamma.")]
+    result = explore_inference(rows, InferenceRequest("Alpha", "bigger_than", "Gamma"), scope=["doc-0"])
+    assert result["selected_ids"] == ["doc-0"]
+    assert result["result"]["verdict"] == "INSUFFICIENT_SUPPORT"
