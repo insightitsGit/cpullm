@@ -1,0 +1,44 @@
+name: Research HotpotQA retrieval
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/long-context-multihop]
+    paths:
+      - 'output/ai-discovery/long-context-multihop/prepare_hotpot.py'
+      - '.github/workflows/research-hotpot.yml'
+permissions:
+  contents: read
+jobs:
+  lexical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pyarrow huggingface_hub
+      - name: Fetch public validation data and record revision
+        run: |
+          mkdir -p build/hotpot-return
+          python - <<'PY'
+          from huggingface_hub import HfApi,hf_hub_download
+          from pathlib import Path
+          import shutil
+          repo="hotpotqa/hotpot_qa"
+          revision=HfApi().dataset_info(repo).sha
+          files=HfApi().list_repo_files(repo,repo_type="dataset",revision=revision)
+          candidates=[f for f in files if f.startswith("distractor/") and "validation" in f and f.endswith(".parquet")]
+          if len(candidates)!=1: raise RuntimeError(str(candidates))
+          shutil.copyfile(hf_hub_download(repo,candidates[0],repo_type="dataset",revision=revision),"build/hotpot-return/data.parquet")
+          Path("build/hotpot-return/revision.txt").write_text(revision)
+          PY
+      - run: python output/ai-discovery/long-context-multihop/prepare_hotpot.py --data build/hotpot-return/data.parquet --out build/hotpot-return/results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hotpot-return
+          path: |
+            build/hotpot-return/results/
+            build/hotpot-return/revision.txt
