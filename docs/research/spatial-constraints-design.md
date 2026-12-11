@@ -22,3 +22,6 @@ Exact rational 2D infinite-line parallelism, perpendicularity and intersection v
 Predicate run 48738136559: 43 passed, archive a442c7c.
 ## Independent metric certificates and persistence
 Verifier checks source digest, signed path sum and connected-component consistency via repeated constraint relaxation rather than BFS replay. Only entailed metric receipts supported; other verdicts and geometry/transform independent verification remain open. SQLite spatial facts indexed by tenant/frame/axis/unit, revisioned atomic mutations, scope filtering, reopen support. Separate experimental store, not unified production memory or authorization boundary. Query scans selected axis partition, no connected-component SQL traversal or caching. Tests pending. Relaxation worst-case quadratic and rational growth need stronger caps.
+
+## Checkpoint
+Run 48738531707 (#53) completed successfully: 45 tests passed, archive b8131af. Independent entailed metric certificate tamper rejection and SQLite persistence/isolation/update tests passed. Freeze experimental spatial extension here; remaining independent checks, resource bounds and unified production integration deferred. Return to original objective using docs/research/long-context-return-plan.md.
