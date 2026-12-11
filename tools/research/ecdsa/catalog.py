@@ -95,15 +95,14 @@ def main():
             md.append(f"- **{r['subject']}** — {r['path']}")
     md.append("")
 
-    md.append("## The 5 candidate attacks we could build next\n")
-    md.append("Each is a *close* guess (graph-connected to recovery) that is **supported but not yet "
-              "executable** here. For each: what we'd implement, and the deterministic test that would mark "
-              "it VERIFIED. Honesty up front — only #5 yields a number on real secp256k1; #1–#4 need a "
-              "vulnerable implementation or weakened/toy parameters.\n")
+    md.append("## The 5 candidate attacks — 2 now BUILT, 3 next\n")
+    md.append("Each is a *close* guess (graph-connected to recovery). Two have since been built and verified "
+              "(DFA, few-bit HNP); the other three remain to build, and need a vulnerable implementation or "
+              "weakened/toy parameters.\n")
     for c in CANDIDATES:
-        md.append(f"### {c['n']}. {c['name']}  ·  *{c['entry']}*")
+        md.append(f"### {c['n']}. {c['name']}  ·  *{c['entry']}*  — **{c['status']}**")
         md.append(f"- **Mechanism:** {c['mechanism']}")
-        md.append(f"- **Execution method we'd build:** {c['build']}")
+        md.append(f"- **Execution method{'' if c['status']=='BUILT' else ' we would build'}:** {c['build']}")
         md.append(f"- **Verification test:** {c['test']}")
         md.append(f"- **Gives a number on secp256k1?** {c['secp']}")
         md.append("")
@@ -121,13 +120,15 @@ def main():
 
 CANDIDATES = [
     dict(n=1, name="Differential fault analysis (DFA)", entry="Fault injection / signature fault",
-         mechanism="Induce a fault during signing so a faulty signature shares structure with a correct one; "
-                   "the pair gives linear equations in the nonce and key.",
-         build="Model a single-bit/zeroing fault on k or on the scalar multiply, produce (correct, faulty) "
-               "signature pairs on a synthetic key, solve the resulting system.",
+         status="BUILT",
+         mechanism="A correct signature with nonce k and a faulty one whose nonce is k+e for a known/bounded "
+                   "e give the key from one linear equation: d = (h2 − s2·s1⁻¹·h1 − s2·e)/(s2·s1⁻¹·r1 − r2).",
+         build="tools/research/ecdsa/dfa.py — synthetic correct+faulty signatures; recovers d with e known, "
+               "or by searching a bounded e and checking each against the curve. Verified exact (receipt dfa.json).",
          test="recovered d satisfies d·G == Q on the synthetic instance",
          secp="Yes, IF the signer can be glitched — it is an implementation fault, not a curve weakness."),
     dict(n=2, name="Invalid-curve / small-subgroup attack", entry="Invalid curve attacks",
+         status="next",
          mechanism="Feed points that lie on a weak twist / small-order subgroup to an implementation that "
                    "skips on-curve validation; read d mod small primes, combine by CRT.",
          build="Build a vulnerable toy verifier that omits point validation; harvest residues over several "
@@ -135,6 +136,7 @@ CANDIDATES = [
          test="recovered d satisfies d·G == Q",
          secp="Only against an implementation that fails to validate input points; secp256k1 itself is fine."),
     dict(n=3, name="Pohlig–Hellman on a smooth-order curve", entry="smooth group order / Pohlig Hellman",
+         status="next",
          mechanism="If the group order factors into small primes, solve the discrete log independently in "
                    "each small subgroup and CRT the results.",
          build="Pick a toy curve with smooth order, implement per-subgroup DLP + CRT, recover the scalar.",
@@ -142,6 +144,7 @@ CANDIDATES = [
          secp="No — secp256k1 has prime order, so Pohlig–Hellman does not apply. Demonstrable only on weak "
               "parameters."),
     dict(n=4, name="Pollard's rho on toy parameters", entry="Pollard rho → collision → discrete logarithm",
+         status="next",
          mechanism="Generic sqrt-time collision search for the discrete log; feasible only at small bit sizes.",
          build="Implement Pollard rho with Floyd/Brent cycle detection on a small-order curve and recover the "
                "scalar in O(sqrt(n)) steps.",
@@ -149,13 +152,15 @@ CANDIDATES = [
          secp="No — at 256-bit the ~2^128 work is infeasible; the engine would hit the bound and report the "
               "wall. Verifiable on toy curves only."),
     dict(n=5, name="HNP with few leaked bits (real-world regime)", entry="biased nonces / partial nonce leakage",
-         mechanism="The attack we already run, pushed to the realistic case: 1–4 leaked bits per nonce over "
-                   "many signatures, which needs a stronger lattice reducer than the pure-Python LLL here.",
-         build="Swap the exact-rational LLL for BKZ via fpylll (or flatter), scale to dozens–hundreds of "
-               "signatures leaking a few bits each.",
-         test="recovered d satisfies d·G == Q (already the check; only the reducer changes)",
-         secp="Yes — this is a real attack on secp256k1 whenever nonces are even slightly biased (the Minerva "
-              "/ LadderLeak class). We verified the generous-leak case; this is the same mechanism at scale."),
+         status="BUILT",
+         mechanism="The HNP attack pushed to the realistic case: a few leaked bits per nonce over many "
+                   "signatures, which needs a stronger lattice reducer than the pure-Python LLL.",
+         build="tools/research/ecdsa/hnp_fewbits.py — hnp_lattice.reduce_lattice now uses fpylll LLL+BKZ when "
+               "installed (falling back to the exact LLL). Verified exact down to a few leaked MSBs per nonce "
+               "over dozens of signatures (receipt hnp-fewbits.json).",
+         test="recovered d satisfies d·G == Q (same check; only the reducer changes)",
+         secp="Yes — a real attack on secp256k1 whenever nonces are even slightly biased (the Minerva / "
+              "LadderLeak class)."),
 ]
 
 

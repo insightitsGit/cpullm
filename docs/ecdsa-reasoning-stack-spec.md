@@ -48,9 +48,13 @@ Given a knowledge base of ECDSA/ECDLP facts, the stack should:
 | 7 | `tools/research/rotation.py` | bounded rotation controller (math → derive → panel → path_check → LLM reframe) |
 | 8 | `tools/research/grounded_panel.py` | grounds the 18-node panel with the real supporting chain **and** opposing/contesting KB evidence |
 | 9 | `tools/research/dynamic_logic.py` | gated logical combination of the 18 node readings (no conflict flag) |
-| 10 | `tools/research/ecdsa/hnp_lattice.py` | self-contained HNP lattice attack (exact secp256k1 + exact-rational LLL) |
-| 11 | `tools/research/ecdsa/guess_engine.py` | close-guess generator → scores via (8)+(9) → tests via (10) + reuse recovery + math node |
-| 12 | `tools/research/ecdsa/catalog.py` | gathers every guess into a documented table + the candidate roadmap |
+| 10 | `tools/research/ecdsa/hnp_lattice.py` | self-contained HNP lattice attack (exact secp256k1 + exact-rational LLL; `reduce_lattice` uses fpylll LLL+BKZ when present) |
+| 11 | `tools/research/ecdsa/hnp_fewbits.py` | HNP in the realistic few-leaked-bit regime (fpylll BKZ) |
+| 12 | `tools/research/ecdsa/dfa.py` | differential fault analysis recovery (known / bounded nonce fault) |
+| 13 | `tools/research/ecdsa/guess_engine.py` | close-guess generator → scores via `grounded_verdict` → tests via HNP / reuse / DFA |
+| 14 | `tools/research/ecdsa/catalog.py` | gathers every guess into a documented table + the candidate roadmap |
+| 15 | `grounded_panel.grounded_verdict(...)` | **integration surface**: one call = grounded panel + gated dynamic logic → one verdict |
+| 16 | `tests/test_ecdsa_recovery.py` | regression tests (dynamic logic, secp256k1, HNP, DFA) — no Postgres/encoder needed |
 
 Receipts land under `output/ecdsa/` (`graph/`, `rotation/`, `methods_math/`). `output/ecdsamath/state/` is
 regenerable and git-ignored.
@@ -167,23 +171,32 @@ Also lists the five candidate attacks to build next.
 | Panel always reported `conflict`, deciding nothing | **fixed** — grounding + gated `dynamic_logic` |
 | Same mechanism read differently by entry node (Shor AGAINST, but SUPPORTED via Magic-state build-up) | **fixed** — chain-aware `contested` verdict; the build-up chain is now CONTESTED, consistent with Shor |
 | HNP chain was only a `plan` stub | **fixed** — `hnp_lattice.py` runs the real LLL attack |
-| Pure-Python exact LLL is slow (dim ≳ 10) → demo leaks many bits over few signatures | **open** — needs BKZ (fpylll/flatter) for the few-bit regime (candidate #5) |
+| Pure-Python exact LLL is slow (dim ≳ 10) → demo leaks many bits over few signatures | **fixed** — `reduce_lattice` uses fpylll LLL+BKZ when installed; `hnp_fewbits.py` recovers down to a few leaked bits/nonce over dozens of signatures |
+| Fault-injection chain was not executable | **fixed** — `dfa.py` recovers the key from a correct+faulty signature pair (known or bounded nonce error) |
+| New modules had no regression tests | **fixed** — `tests/test_ecdsa_recovery.py` (12 tests, dependency-light) |
 | `depends_on` graph rule never fires | **by design** — this KB's extractor emits causal/structural kinds, not `requires` |
 | Verdicts are KB-structural, not feasibility judgements (Shor/Pollard "against" via opposing edges, not cost) | **documented** — feasibility is out of scope for the logic layer |
 | Some KB node labels are noisy (`transform`, `reuse`) | **minor** — extraction quality; does not affect verified mechanisms |
 
 ## 9. Roadmap — candidate attacks to build next
 
-From `close-guesses.md` §"5 candidate attacks", in priority of real-secp256k1 impact:
+From `close-guesses.md` §"5 candidate attacks":
 
-1. **HNP with few leaked bits** (BKZ reducer) — real secp256k1, the Minerva/LadderLeak class at scale.
-2. **Differential fault analysis** — real secp256k1 *if* the signer can be glitched.
-3. **Invalid-curve / small-subgroup** — only against implementations that skip point validation.
-4. **Pohlig–Hellman** — toy/weak curves only (secp256k1 has prime order).
-5. **Pollard's rho** — toy curves only (infeasible at 256-bit; engine reports the wall).
+- **BUILT — HNP with few leaked bits** (`hnp_fewbits.py`, fpylll BKZ) — real secp256k1, Minerva/LadderLeak class.
+- **BUILT — Differential fault analysis** (`dfa.py`) — real secp256k1 *if* the signer can be glitched.
+- next — **Invalid-curve / small-subgroup** — only against implementations that skip point validation.
+- next — **Pohlig–Hellman** — toy/weak curves only (secp256k1 has prime order).
+- next — **Pollard's rho** — toy curves only (infeasible at 256-bit; engine reports the wall).
 
 Each ships with its verification test (`d·G == Q`) so it slots into the guess engine the same way reuse and
 HNP did.
+
+### Optional dependency
+
+`fpylll` (+ `cysignals`) accelerates the lattice reduction (LLL/BKZ) and is required only for the few-bit HNP
+regime (`hnp_fewbits.py`). Everything else — including `hnp_lattice.py` at generous leak — runs on the
+self-contained exact-rational LLL with no external dependency. `reduce_lattice` auto-detects fpylll and falls
+back cleanly.
 
 ## 10. Reproduce
 
@@ -191,6 +204,11 @@ HNP did.
 # (Postgres on :5433 with the ecdsamath state present)
 python tools/research/ecdsa/grow_graph.py   output/ecdsamath/state ecdsamath output/ecdsa/graph
 python tools/research/ecdsa/guess_engine.py                       # 36 guesses, 17 verified
-python tools/research/ecdsa/hnp_lattice.py  output/ecdsa/graph/hnp-lattice.json
+python tools/research/ecdsa/hnp_lattice.py  output/ecdsa/graph/hnp-lattice.json   # generous-leak HNP
+python tools/research/ecdsa/dfa.py          output/ecdsa/graph/dfa.json           # fault analysis
+python tools/research/ecdsa/hnp_fewbits.py  output/ecdsa/graph/hnp-fewbits.json   # needs fpylll
 python tools/research/ecdsa/catalog.py                            # close-guesses.md + .json
+
+# fast regression tests (no Postgres / encoder):
+python -m pytest tests/test_ecdsa_recovery.py -q
 ```

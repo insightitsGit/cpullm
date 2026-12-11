@@ -32,8 +32,7 @@ sys.path.insert(0, str(ROOT / "tools" / "research"))
 sys.path.insert(0, str(HERE.parent))
 
 import propose_methods as PM            # noqa: E402
-from grounded_panel import grounded_panel  # noqa: E402
-from dynamic_logic import combine_dynamic   # noqa: E402
+from grounded_panel import grounded_verdict  # noqa: E402
 import hnp_lattice as HNP                 # noqa: E402
 
 # ---- secp256k1 (exact integer arithmetic; used only to BUILD and TEST a synthetic instance) ----------
@@ -181,19 +180,17 @@ def main():
         guesses = []
         for sk, hops in cands:
             subject = label.get(sk, sk)
-            gp = grounded_panel(subject, "enables", goal, adj, counter_adj, label, rows, encode=encode)
-            combo = combine_dynamic(gp["node_values"], chain_present=(gp["path"] is not None),
-                                    contested=bool(gp.get("contested")))
+            gv = grounded_verdict(subject, "enables", goal, adj, counter_adj, label, rows, encode=encode)
             # test guesses the gated logic grounds -- supported OR contested (a mitigation exists, but the
             # attack still executes when its precondition holds). Only `against`/`inconclusive` are skipped.
-            if combo["verdict"] in ("supported", "contested"):
-                check = classify_and_test(subject, gp["path"], verifiers)
+            if gv["verdict"] in ("supported", "contested"):
+                check = classify_and_test(subject, gv["path"], verifiers)
             else:
                 check = dict(test="not tested (logic did not ground the guess)", verified=False)
-            guesses.append(dict(subject=subject, hops=hops, path=gp["path"],
-                                verdict=combo["verdict"], why=combo["why"],
-                                order=combo["order"], gate=combo["gate"], support=combo["support"],
-                                opposing=len(gp["opposing"]), contested=gp.get("contested", []),
+            guesses.append(dict(subject=subject, hops=hops, path=gv["path"],
+                                verdict=gv["verdict"], why=gv["why"],
+                                order=gv["order"], gate=gv["gate"], support=gv["support"],
+                                opposing=len(gv["opposing"]), contested=gv.get("contested", []),
                                 verification=check))
 
     guesses.sort(key=lambda g: (not g["verification"].get("verified"),

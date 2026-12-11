@@ -230,10 +230,41 @@ m=4  nonce<2^110  (leak 146 MSBs): verified=True  exact=True   <- the instance t
 m=5  nonce<2^120  (leak 136 MSBs): verified=True  exact=True
 ```
 
-(Receipt `hnp-lattice.json`.) The pure-Python exact LLL is the bottleneck, so the demo leaks generously and
-uses few signatures to keep the lattice small; a real attack trades that for many more signatures leaking far
-fewer bits — the mechanism is identical. It recovers a key only from biased/leaked nonces and **does not
-break the ECDLP**.
+(Receipt `hnp-lattice.json`.) The pure-Python exact LLL is the bottleneck, so this demo leaks generously and
+uses few signatures to keep the lattice small; the few-bit regime below trades that for many more signatures
+leaking far fewer bits — the mechanism is identical. It recovers a key only from biased/leaked nonces and
+**does not break the ECDLP**.
+
+### Few-leaked-bit HNP, the real-world regime (hnp_fewbits.py)
+
+`hnp_lattice.reduce_lattice` uses **fpylll** (LLL + BKZ) when it is installed, falling back to the exact
+LLL otherwise. With BKZ the attack scales toward the realistic case — a handful of leaked bits per nonce over
+many signatures, the Minerva / LadderLeak class. On synthetic secp256k1 (`hnp-fewbits.json`):
+
+```
+m=50  leak=8 MSB/nonce   BKZ(block=10): verified=True exact=True  (~31s)
+```
+
+i.e. recovering the key from only the top 8 bits of each nonce (248 bits unknown) over 50 signatures — far
+past the reach of the pure-Python LLL. Same verification (`d·G == Q`); only the reducer changed. Pushing to
+fewer bits (4–1) needs more signatures and a larger BKZ block; the driver (`hnp_fewbits.py`) runs those
+cases with per-case time caps so the sweep stays bounded on modest hardware. `fpylll` (+`cysignals`) is an
+**optional** accelerator (`pip install fpylll cysignals`); without it everything still runs on the exact LLL
+at generous leak.
+
+### Differential fault analysis (dfa.py)
+
+The fault-injection chain, made executable. A correct signature with nonce `k` and a faulty one whose nonce
+is `k + e` for a known/bounded `e` give the key from one linear equation:
+
+```
+d = (h2 − s2·s1⁻¹·h1 − s2·e) / (s2·s1⁻¹·r1 − r2)   (mod n)
+```
+
+Verified on synthetic secp256k1 (`dfa.json`): with `e` known, instant exact recovery; with only a bound on
+`e`, the engine searches the range and keeps the `d` that satisfies `d·G == Q` (e.g. true `e=197` found over
+~1200 trials in ~7s). Real on secp256k1 **if** the signer can be fault-injected; it is an implementation
+fault, not a curve weakness, and does not break the ECDLP.
 
 Honest limits: `supported`/`against` here are **KB-structural** verdicts (a grounded, undefeated chain vs a
 chain whose entry node carries opposing/defensive edges) — not feasibility judgements, and because DEFEAT

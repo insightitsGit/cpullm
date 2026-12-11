@@ -122,3 +122,23 @@ def grounded_panel(subject, relation, object, adj, counter_adj, label, rows, *, 
         panel_consensus=panel.get("consensus"), panel_conflict=panel.get("conflict"),
         coverage=panel.get("coverage"), node_values=vals,
     )
+
+
+def grounded_verdict(subject, relation, object, adj, counter_adj, label, rows, *, encode=None):
+    """One call that grounds the panel AND runs the gated dynamic-logic combination. This is the integration
+    surface: any caller (the guess engine, a rotation capability) gets a single conflict-free verdict
+    (supported / contested / against / inconclusive) with the supporting chain, the opposing/contesting
+    evidence, and the per-node readings. Advisory; UNVERIFIED_HYPOTHESIS."""
+    from dynamic_logic import combine_dynamic
+
+    gp = grounded_panel(subject, relation, object, adj, counter_adj, label, rows, encode=encode)
+    combo = combine_dynamic(gp["node_values"], chain_present=(gp["path"] is not None),
+                            contested=bool(gp.get("contested")))
+    return dict(
+        schema="grounded-verdict-v1", claim_status="UNVERIFIED_HYPOTHESIS",
+        subject=subject, relation=relation, object=object,
+        verdict=combo["verdict"], why=combo["why"], conflict=combo["conflict"],
+        order=combo["order"], gate=combo["gate"], support=combo["support"],
+        opposing=gp["opposing"], contested=gp.get("contested", []), path=gp["path"],
+        node_values=gp["node_values"], trace=combo["trace"],
+    )

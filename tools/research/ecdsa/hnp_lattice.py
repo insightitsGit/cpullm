@@ -100,6 +100,22 @@ def lll(basis, delta=F(99, 100)):
 
 
 # ---- synthetic biased-nonce instance + the attack ------------------------------------------------------
+def reduce_lattice(M, *, bkz_block=0):
+    """Reduce a basis. Uses fpylll (LLL, optionally BKZ) when available -- which scales to the few-leaked-bit
+    regime -- and falls back to the self-contained exact-rational LLL otherwise."""
+    try:
+        from fpylll import IntegerMatrix, LLL, BKZ
+    except Exception:
+        return lll(M), "pure-python-exact-LLL"
+    A = IntegerMatrix.from_matrix([[int(x) for x in row] for row in M])
+    LLL.reduction(A)
+    method = "fpylll-LLL"
+    if bkz_block and bkz_block > 2:
+        BKZ.reduction(A, BKZ.Param(block_size=bkz_block))
+        method = f"fpylll-BKZ(block={bkz_block})"
+    return [[A[i, j] for j in range(A.ncols)] for i in range(A.nrows)], method
+
+
 def make_biased_instance(d, m, nonce_bits):
     """m ECDSA signatures over distinct messages whose nonces are biased small (k_i < 2**nonce_bits)."""
     sigs = []
@@ -112,7 +128,7 @@ def make_biased_instance(d, m, nonce_bits):
     return sigs
 
 
-def recover_from_bias(sigs, nonce_bits, Q):
+def recover_from_bias(sigs, nonce_bits, Q, *, bkz_block=0):
     """GUESS->TEST->VERIFY: recover d from biased-nonce signatures via the HNP lattice; check d*G == Q."""
     m = len(sigs)
     B = 1 << nonce_bits
@@ -128,7 +144,7 @@ def recover_from_bias(sigs, nonce_bits, Q):
     for i in range(m):
         M[m + 1][i] = N * u[i]
     M[m + 1][m + 1] = N * B
-    red = lll(M)
+    red, method = reduce_lattice(M, bkz_block=bkz_block)
     r0, s0, h0 = sigs[0]["r"], sigs[0]["s"], sigs[0]["h"]
     cands = set()
     for row in red:
@@ -138,9 +154,9 @@ def recover_from_bias(sigs, nonce_bits, Q):
                 cands.add((s0 * (k0 % N) - h0) * _inv(r0, N) % N)
     for d in cands:
         if scalar_mul(d) == Q:
-            return dict(recovered_d=hex(d), curve_check=True, verified=True,
+            return dict(recovered_d=hex(d), curve_check=True, verified=True, reducer=method,
                         signatures=m, nonce_bits=nonce_bits, leaked_msbs=256 - nonce_bits)
-    return dict(recovered_d=None, curve_check=False, verified=False,
+    return dict(recovered_d=None, curve_check=False, verified=False, reducer=method,
                 signatures=m, nonce_bits=nonce_bits, leaked_msbs=256 - nonce_bits)
 
 

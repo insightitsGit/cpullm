@@ -17,23 +17,23 @@ Verdicts: **supported** = grounded chain, no mitigated step; **contested** = gro
 
 | # | guess (entry node) | hops | type | execution method | log (dynamic logic) | result |
 |---|---|---|---|---|---|---|
-| 1 | `hidden number problem` | 1 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9167; opposing=0 | VERIFIED  d·G==Q True, d=0xbb0662b13d1be9…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures) |
-| 2 | `solvable linear system` | 1 | number | numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r) | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9167; opposing=0 | VERIFIED  d·G==Q True, d=0xc42578c123823d…  (needs: the same nonce k is reused for two signatures) |
-| 3 | `Two equations` | 2 | number | numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r) | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0 | VERIFIED  d·G==Q True, d=0xc42578c123823d…  (needs: the same nonce k is reused for two signatures) |
-| 4 | `nonce reuse` | 2 | number | numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r) | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0 | VERIFIED  d·G==Q True, d=0xc42578c123823d…  (needs: the same nonce k is reused for two signatures) |
-| 5 | `short lattice vector` | 2 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0 | VERIFIED  d·G==Q True, d=0xbb0662b13d1be9…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures) |
-| 6 | `identical signature component r` | 3 | number | numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r) | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0xc42578c123823d…  (needs: the same nonce k is reused for two signatures) |
-| 7 | `Partial nonce leakage` | 2 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0 | VERIFIED  d·G==Q True, d=0xbb0662b13d1be9…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
-| 8 | `biased nonces` | 2 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0 | VERIFIED  d·G==Q True, d=0xbb0662b13d1be9…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
-| 9 | `bounded nonce` | 2 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0 | VERIFIED  d·G==Q True, d=0xbb0662b13d1be9…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
-| 10 | `nonce leakage` | 2 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0 | VERIFIED  d·G==Q True, d=0xbb0662b13d1be9…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
-| 11 | `Cache timing leakage` | 3 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0xbb0662b13d1be9…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
-| 12 | `Known nonce bits` | 3 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0xbb0662b13d1be9…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
-| 13 | `LadderLeak` | 3 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0xbb0662b13d1be9…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
-| 14 | `Minerva` | 3 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0xbb0662b13d1be9…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
-| 15 | `Side channel attacks` | 3 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0xbb0662b13d1be9…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
-| 16 | `Weak random number generators` | 3 | number | numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r) | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0xc42578c123823d…  (needs: the same nonce k is reused for two signatures; mitigation exists (nonce reuse)) |
-| 17 | `hardware fault` | 3 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0xbb0662b13d1be9…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
+| 1 | `hidden number problem` | 1 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9167; opposing=0 | VERIFIED  d·G==Q True, d=0x32898be039cc3f…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures) |
+| 2 | `solvable linear system` | 1 | number | numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r) | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9167; opposing=0 | VERIFIED  d·G==Q True, d=0xac66e69a3b834e…  (needs: the same nonce k is reused for two signatures) |
+| 3 | `Two equations` | 2 | number | numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r) | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0 | VERIFIED  d·G==Q True, d=0xac66e69a3b834e…  (needs: the same nonce k is reused for two signatures) |
+| 4 | `nonce reuse` | 2 | number | numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r) | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0 | VERIFIED  d·G==Q True, d=0xac66e69a3b834e…  (needs: the same nonce k is reused for two signatures) |
+| 5 | `short lattice vector` | 2 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0 | VERIFIED  d·G==Q True, d=0x32898be039cc3f…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures) |
+| 6 | `identical signature component r` | 3 | number | numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r) | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0xac66e69a3b834e…  (needs: the same nonce k is reused for two signatures) |
+| 7 | `Partial nonce leakage` | 2 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0 | VERIFIED  d·G==Q True, d=0x32898be039cc3f…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
+| 8 | `biased nonces` | 2 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0 | VERIFIED  d·G==Q True, d=0x32898be039cc3f…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
+| 9 | `bounded nonce` | 2 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0 | VERIFIED  d·G==Q True, d=0x32898be039cc3f…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
+| 10 | `nonce leakage` | 2 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9333; opposing=0 | VERIFIED  d·G==Q True, d=0x32898be039cc3f…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
+| 11 | `Cache timing leakage` | 3 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0x32898be039cc3f…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
+| 12 | `Known nonce bits` | 3 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0x32898be039cc3f…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
+| 13 | `LadderLeak` | 3 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0x32898be039cc3f…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
+| 14 | `Minerva` | 3 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0x32898be039cc3f…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
+| 15 | `Side channel attacks` | 3 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0x32898be039cc3f…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
+| 16 | `Weak random number generators` | 3 | number | numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r) | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0xac66e69a3b834e…  (needs: the same nonce k is reused for two signatures; mitigation exists (nonce reuse)) |
+| 17 | `hardware fault` | 3 | number | HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1 | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9444; opposing=0 | VERIFIED  d·G==Q True, d=0x32898be039cc3f…  (needs: nonces biased/leaked (146 MSBs known) over 4 signatures; mitigation exists (hidden number problem)) |
 | 18 | `Fault injection` | 1 | algorithm/mechanism | no executable check wired for this mechanism | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9167; opposing=0 | supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q |
 | 19 | `Invalid curve attacks` | 1 | algorithm/mechanism | no executable check wired for this mechanism | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9167; opposing=0 | supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q |
 | 20 | `discrete logarithm` | 1 | algorithm/mechanism | no executable check wired for this mechanism | order GATE>DEFEAT>SUPPORT>CONTEXT; gate=0.7; support=0.9167; opposing=0 | supported (not yet executable); route to the matching solver; verification = recovered d satisfies d*G == Q |
@@ -74,36 +74,36 @@ Verdicts: **supported** = grounded chain, no mitigated step; **contested** = gro
 - **Weak random number generators** — Weak random number generators → nonce reuse → solvable linear system → private key recovery
 - **hardware fault** — hardware fault → nonce leakage → hidden number problem → private key recovery
 
-## The 5 candidate attacks we could build next
+## The 5 candidate attacks — 2 now BUILT, 3 next
 
-Each is a *close* guess (graph-connected to recovery) that is **supported but not yet executable** here. For each: what we'd implement, and the deterministic test that would mark it VERIFIED. Honesty up front — only #5 yields a number on real secp256k1; #1–#4 need a vulnerable implementation or weakened/toy parameters.
+Each is a *close* guess (graph-connected to recovery). Two have since been built and verified (DFA, few-bit HNP); the other three remain to build, and need a vulnerable implementation or weakened/toy parameters.
 
-### 1. Differential fault analysis (DFA)  ·  *Fault injection / signature fault*
-- **Mechanism:** Induce a fault during signing so a faulty signature shares structure with a correct one; the pair gives linear equations in the nonce and key.
-- **Execution method we'd build:** Model a single-bit/zeroing fault on k or on the scalar multiply, produce (correct, faulty) signature pairs on a synthetic key, solve the resulting system.
+### 1. Differential fault analysis (DFA)  ·  *Fault injection / signature fault*  — **BUILT**
+- **Mechanism:** A correct signature with nonce k and a faulty one whose nonce is k+e for a known/bounded e give the key from one linear equation: d = (h2 − s2·s1⁻¹·h1 − s2·e)/(s2·s1⁻¹·r1 − r2).
+- **Execution method:** tools/research/ecdsa/dfa.py — synthetic correct+faulty signatures; recovers d with e known, or by searching a bounded e and checking each against the curve. Verified exact (receipt dfa.json).
 - **Verification test:** recovered d satisfies d·G == Q on the synthetic instance
 - **Gives a number on secp256k1?** Yes, IF the signer can be glitched — it is an implementation fault, not a curve weakness.
 
-### 2. Invalid-curve / small-subgroup attack  ·  *Invalid curve attacks*
+### 2. Invalid-curve / small-subgroup attack  ·  *Invalid curve attacks*  — **next**
 - **Mechanism:** Feed points that lie on a weak twist / small-order subgroup to an implementation that skips on-curve validation; read d mod small primes, combine by CRT.
-- **Execution method we'd build:** Build a vulnerable toy verifier that omits point validation; harvest residues over several small-order points; CRT to recover d.
+- **Execution method we would build:** Build a vulnerable toy verifier that omits point validation; harvest residues over several small-order points; CRT to recover d.
 - **Verification test:** recovered d satisfies d·G == Q
 - **Gives a number on secp256k1?** Only against an implementation that fails to validate input points; secp256k1 itself is fine.
 
-### 3. Pohlig–Hellman on a smooth-order curve  ·  *smooth group order / Pohlig Hellman*
+### 3. Pohlig–Hellman on a smooth-order curve  ·  *smooth group order / Pohlig Hellman*  — **next**
 - **Mechanism:** If the group order factors into small primes, solve the discrete log independently in each small subgroup and CRT the results.
-- **Execution method we'd build:** Pick a toy curve with smooth order, implement per-subgroup DLP + CRT, recover the scalar.
+- **Execution method we would build:** Pick a toy curve with smooth order, implement per-subgroup DLP + CRT, recover the scalar.
 - **Verification test:** recovered d satisfies d·G == Q on the toy curve
 - **Gives a number on secp256k1?** No — secp256k1 has prime order, so Pohlig–Hellman does not apply. Demonstrable only on weak parameters.
 
-### 4. Pollard's rho on toy parameters  ·  *Pollard rho → collision → discrete logarithm*
+### 4. Pollard's rho on toy parameters  ·  *Pollard rho → collision → discrete logarithm*  — **next**
 - **Mechanism:** Generic sqrt-time collision search for the discrete log; feasible only at small bit sizes.
-- **Execution method we'd build:** Implement Pollard rho with Floyd/Brent cycle detection on a small-order curve and recover the scalar in O(sqrt(n)) steps.
+- **Execution method we would build:** Implement Pollard rho with Floyd/Brent cycle detection on a small-order curve and recover the scalar in O(sqrt(n)) steps.
 - **Verification test:** recovered d satisfies d·G == Q on the toy curve
 - **Gives a number on secp256k1?** No — at 256-bit the ~2^128 work is infeasible; the engine would hit the bound and report the wall. Verifiable on toy curves only.
 
-### 5. HNP with few leaked bits (real-world regime)  ·  *biased nonces / partial nonce leakage*
-- **Mechanism:** The attack we already run, pushed to the realistic case: 1–4 leaked bits per nonce over many signatures, which needs a stronger lattice reducer than the pure-Python LLL here.
-- **Execution method we'd build:** Swap the exact-rational LLL for BKZ via fpylll (or flatter), scale to dozens–hundreds of signatures leaking a few bits each.
-- **Verification test:** recovered d satisfies d·G == Q (already the check; only the reducer changes)
-- **Gives a number on secp256k1?** Yes — this is a real attack on secp256k1 whenever nonces are even slightly biased (the Minerva / LadderLeak class). We verified the generous-leak case; this is the same mechanism at scale.
+### 5. HNP with few leaked bits (real-world regime)  ·  *biased nonces / partial nonce leakage*  — **BUILT**
+- **Mechanism:** The HNP attack pushed to the realistic case: a few leaked bits per nonce over many signatures, which needs a stronger lattice reducer than the pure-Python LLL.
+- **Execution method:** tools/research/ecdsa/hnp_fewbits.py — hnp_lattice.reduce_lattice now uses fpylll LLL+BKZ when installed (falling back to the exact LLL). Verified exact down to a few leaked MSBs per nonce over dozens of signatures (receipt hnp-fewbits.json).
+- **Verification test:** recovered d satisfies d·G == Q (same check; only the reducer changes)
+- **Gives a number on secp256k1?** Yes — a real attack on secp256k1 whenever nonces are even slightly biased (the Minerva / LadderLeak class).
