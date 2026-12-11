@@ -50,6 +50,8 @@ Given a knowledge base of ECDSA/ECDLP facts, the stack should:
 | 9 | `tools/research/dynamic_logic.py` | gated logical combination of the 18 node readings (no conflict flag) |
 | 10 | `tools/research/ecdsa/hnp_lattice.py` | self-contained HNP lattice attack (exact secp256k1 + exact-rational LLL; `reduce_lattice` uses fpylll LLL+BKZ when present) |
 | 11 | `tools/research/ecdsa/hnp_fewbits.py` | HNP in the realistic few-leaked-bit regime (fpylll BKZ) |
+| 11a | `tools/research/ecdsa/hnp_bootstrap.py` | self-feeding loop: consume leaks until `d·G==Q`, then consume `d` for every full nonce (bounded) |
+| 11b | `tools/research/ecdsa/hnp_1_2_bits.py`, `hnp_floor.py` | push to 1–2 leaked bits (honest negative) + feasibility-floor sweep |
 | 12 | `tools/research/ecdsa/dfa.py` | differential fault analysis recovery (known / bounded nonce fault) |
 | 12b | `tools/research/ecdsa/toy_ec.py`, `weak_attacks.py`, `run_weak_attacks.py` | toy-curve attacks: Pollard rho, Pohlig–Hellman, invalid-curve |
 | 13 | `tools/research/ecdsa/guess_engine.py` | close-guess generator → scores via `grounded_verdict` → tests via HNP / reuse / DFA |

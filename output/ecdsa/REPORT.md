@@ -34,6 +34,21 @@ Generated from the receipts in `output/ecdsa/graph/`. Every recovery is checked 
 - Pohlig-Hellman (toy): secret=222 → recovered=222, verified=True
 - Invalid-curve (toy): secret=513 → recovered=513, verified=True
 
+## Bootstrap loop — consume leaks, loop to get more
+
+A bounded loop grows the leaked-signature set until `d·G == Q`, then consumes `d` to reconstruct every full nonce (`k = s⁻¹(h + r·d)`, checked by `(k·G).x ≡ r`). A few leaked bits per signature become the key plus every complete nonce.
+
+| leak | cracked at | leaked bits in | secret bits out | amplification |
+|---|---|---|---|---|
+| 12 bit | 32 sigs | 384 | 8448 | 22.0× |
+| 8 bit | 48 sigs | 384 | 12544 | 32.7× |
+
+## Low-bit boundary (honest)
+
+- 2-bit, 160 sigs (dim 162): verified=False [fpylll-LLL:570.36s, fpylll-BKZ(block=20):735.68s, skipped:-s] — not claimed as success.
+- 1-bit, 330 sigs (dim 332): verified=False [fpylll-LLL:1098.25s, fpylll-BKZ(block=20):1494.47s, skipped:-s] — not claimed as success.
+- The balanced HNP lattice needs `n²`-scaled (512-bit) entries, so plain LLL dominates the budget at these dimensions; ≤1 bit is the domain of Bleichenbacher's FFT attack, not a lattice. See `docs/ecdsa-attack-methods-and-findings.md` §4.
+
 ## Engineering gaps resolved along the way
 
 - 18-node panel reported perpetual `conflict` and decided nothing → grounding + gated dynamic logic (conflict-free, discriminates 5/5 true-vs-false).

@@ -100,6 +100,37 @@ def main():
                       f"verified={c['verified']}")
     md.append("")
 
+    boot = load("hnp-bootstrap.json")
+    if boot:
+        md.append("## Bootstrap loop — consume leaks, loop to get more\n")
+        md.append("A bounded loop grows the leaked-signature set until `d·G == Q`, then consumes `d` to "
+                  "reconstruct every full nonce (`k = s⁻¹(h + r·d)`, checked by `(k·G).x ≡ r`). A few leaked "
+                  "bits per signature become the key plus every complete nonce.\n")
+        md.append("| leak | cracked at | leaked bits in | secret bits out | amplification |")
+        md.append("|---|---|---|---|---|")
+        for c in boot.get("cases", []):
+            if c.get("recovered"):
+                md.append(f"| {c['leaked_bits']} bit | {c['min_signatures']} sigs | "
+                          f"{c['leaked_bits_consumed']} | {c['secret_bits_out']} | {c['amplification']}× |")
+        md.append("")
+
+    low = load("hnp-1-2-bits.json")
+    floor = load("hnp-floor.json")
+    if low or floor:
+        md.append("## Low-bit boundary (honest)\n")
+        if floor and floor.get("verified_floor_bits") is not None:
+            md.append(f"- Feasibility-floor sweep: lowest leak recovered on this single core = "
+                      f"**{floor['verified_floor_bits']} bit(s)** (verified `d·G == Q`).")
+        if low:
+            for c in low.get("cases", []):
+                st = c.get("stages", [])
+                worst = ", ".join(f"{s['method']}:{s.get('seconds','-')}s" for s in st)
+                md.append(f"- {c['leaked_bits']}-bit, {c['signatures']} sigs (dim {c['nonce_bits'] and c['signatures']+2}): "
+                          f"verified={c['verified']} [{worst}] — not claimed as success.")
+        md.append("- The balanced HNP lattice needs `n²`-scaled (512-bit) entries, so plain LLL dominates the "
+                  "budget at these dimensions; ≤1 bit is the domain of Bleichenbacher's FFT attack, not a "
+                  "lattice. See `docs/ecdsa-attack-methods-and-findings.md` §4.\n")
+
     md.append("## Engineering gaps resolved along the way\n")
     for g_ in GAPS_RESOLVED:
         md.append(f"- {g_}")
