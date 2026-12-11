@@ -45,6 +45,14 @@ def main():
         questions_graph_gold=sum(a["graph_gold"]>0 for a in audit),
         questions_inference_gold=sum(a["inference_gold"]>0 for a in audit),
         support_sentences=sum(len(a["supporting_sentences"]) for a in audit))
+    # Fixed sample order, not selected by extractor success.
+    for a in audit[:12]:
+        gold_ids={s["document_id"] for s in a["supporting_sentences"]}
+        print("SOURCE_AUDIT="+json.dumps(dict(id=a["id"],question=a["question"],answer=a["answer"],
+            sentences=a["supporting_sentences"],
+            graph=[f for f in a["graph"] if f["document_id"] in gold_ids],
+            inference=[f for f in a["inference"] if f["source"]["document_id"] in gold_ids])))
+    print("DATASET_IDENTITY="+json.dumps(dict(sha256=manifest["dataset_sha256"],revision=(root/"revision.txt").read_text().strip(),ids=manifest["ids"])))
     print("RELATIONSHIP_AUDIT="+json.dumps(summary))
     print("ENGINE_COVERAGE="+json.dumps(out))
 if __name__=="__main__":main()
