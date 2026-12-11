@@ -149,8 +149,11 @@ def request_from(message, option=None):
     raise ValueError("Use Infer whether followed by a supported explicit relationship.")
 
 
-def attach_inference(response, query, rows, *, snapshot=None, scope=None):
+def attach_inference(response, query, rows, *, snapshot=None, scope=None, reasoning_strategy='exhaustive'):
     """Share bounded rule proofs with research without promoting hypotheses."""
+    if reasoning_strategy not in {'exhaustive', 'shared_goal'}:
+        raise ValueError('Unknown research reasoning strategy')
+    rows = list(rows)
     prepared = PreparedInference(rows, snapshot=snapshot, scope=scope)
     candidates = []
     capped = False
@@ -167,7 +170,21 @@ def attach_inference(response, query, rows, *, snapshot=None, scope=None):
                 continue
             candidates.append((subject, relation, obj))
     targets = sorted(set(candidates))
-    receipts = [prepared.deduce(InferenceRequest(*target)) for target in targets[:8]]
+    if reasoning_strategy == 'shared_goal':
+        from cpu_llm.reasoning_context import ReasoningContext
+        from cpu_llm.reasoning_router import route
+        from dataclasses import asdict
+        context = ReasoningContext(rows=rows, scope=scope, snapshot=snapshot,
+                                   allowed_tools=['logical'], max_calls=8)
+        receipts = []
+        for target in targets[:8]:
+            result = route(context, dict(kind='deduction', arguments=dict(request=asdict(InferenceRequest(*target)))))['result']
+            if result['replay_verified']:
+                receipts.append(result['receipt'])
+            else:
+                capped = True
+    else:
+        receipts = [prepared.deduce(InferenceRequest(*target)) for target in targets[:8]]
     response['research_inference'] = dict(triggered=True, mode='deductive', receipts=receipts,
         complete=not capped and len(targets) <= 8,
         outcome='partial' if capped or len(targets) > 8 else 'checked' if receipts else 'no_applicable_rule',
