@@ -86,3 +86,9 @@ After each change append commit SHA, changed files, test command, observed resul
 ### P0 audit update
 Source inspection confirmed extract_facts(document_id, text), Fact attributes, edge_record keys, key(label), evaluate_connection keyword arguments and nested channel receipt fields. Tensor evaluator expects shape (PSMTensorContract.TOTAL_DIM,) with finite non-header values; enabled heads and thresholds are explicit. Actual encoder output remains unverified.
 Commit e81a8a4: filter unauthorized rows before size accounting, preventing excluded chunks from triggering snapshot limits. Changed src/cpu_llm/research_multihop.py. No runtime tests executed. Next: verify original and new tests, add scope/resource regression tests, audit actual encoder output. P0 remains open until runtime validation.
+
+
+### P0 remote execution attempt
+Commit 9d304d5: added .github/workflows/research-multihop.yml, branch-only push trigger and manual dispatch, read-only permissions, Python 3.11, CPU torch and declared package dependencies, 25-minute timeout. Test command: python -m pytest -o addopts='' -q tests/test_inference.py tests/test_research_multihop.py.
+Initial Actions lookup for this push returned zero runs; execution is not confirmed. Check Actions before interpreting results. No test passes claimed.
+Correction to earlier pilot ledger: only the simplified transitive closure execution is independently evidenced in the chat tool record. Other reported graph/TF-IDF pilot numbers and file creation are unverified until artifacts are recovered or experiments reproduced; do not cite them as measured results.
