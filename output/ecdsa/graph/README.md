@@ -198,17 +198,42 @@ verifier:
 Run over the ecdsamath KB (receipt `guess-engine.json`):
 
 ```
-36 close guesses | 29 supported by the gated logic | 5 VERIFIED by a deterministic test
-VERIFIED (d*G==Q True, math-node residue check True):
-   solvable linear system · nonce reuse · Two equations · Weak random number generators · identical r
+36 close guesses | 29 supported by the gated logic | 17 VERIFIED by a deterministic recovery
+  reuse  (5): solvable linear system · nonce reuse · Two equations · Weak RNG · identical r
+  HNP   (12): hidden number problem · nonce leakage · biased nonces · bounded nonce · partial nonce
+              leakage · short lattice vector · side-channel attacks · cache-timing leakage · hardware
+              fault · LadderLeak · known nonce bits · Minerva
 ```
 
-The five verified guesses are **the same one mechanism** — nonce reuse — as the KB surfaces it under
-different node labels; the engine recovers the private key exactly on every synthetic instance. That is the
-only push-button recovery there is, and it is **conditional on a reused/leaked nonce**. The HNP / side-channel
-chains score `supported` but carry `plan` test stubs (collect the leak, build the lattice, reduce), not a
-verification, because this engine ships no lattice solver. The defended claims (`secret nonce`,
+The 17 verified guesses are **the two real recovery mechanisms**, each as the KB surfaces it under several
+node labels. Both recover the private key *exactly* on synthetic secp256k1 instances (every one checked by
+`d·G == Q`):
+
+- **nonce reuse** — recovered in closed form and cross-checked by the math node (residues cancel to 0).
+- **the HNP / biased-nonce chain** — recovered by a real **lattice attack** (see below), which is what turned
+  the side-channel / partial-leak / Minerva / LadderLeak labels from `plan` stubs into `VERIFIED`.
+
+Both are **conditional on a nonce defect** (reuse, or a bias/leak). The defended claims (`secret nonce`,
 `Lattice reduction` on its own, `Shor`, `Pollard rho`, `smooth group order`) are vetoed by the DEFEAT stage.
+
+### The HNP lattice attack, actually run (hnp_lattice.py)
+
+`tools/research/ecdsa/hnp_lattice.py` is a self-contained Boneh–Venkatesan / Nguyen–Shparlinski attack with
+its own exact-integer secp256k1 arithmetic and an exact-rational LLL (no external lattice library). For
+signatures with nonce `k_i`, `k_i = (u_i + t_i·d) mod n` with `t_i=s_i⁻¹r_i`, `u_i=s_i⁻¹h_i`; when the
+nonces are biased small the nonce vector is an unusually short vector of a lattice, LLL finds it, and `d`
+falls out of one signing equation. Verified against `d·G == Q` on synthetic instances:
+
+```
+m=3  nonce<2^100  (leak 156 MSBs): verified=True  exact=True
+m=4  nonce<2^110  (leak 146 MSBs): verified=True  exact=True   <- the instance the guess engine runs
+m=5  nonce<2^120  (leak 136 MSBs): verified=True  exact=True
+```
+
+(Receipt `hnp-lattice.json`.) The pure-Python exact LLL is the bottleneck, so the demo leaks generously and
+uses few signatures to keep the lattice small; a real attack trades that for many more signatures leaking far
+fewer bits — the mechanism is identical. It recovers a key only from biased/leaked nonces and **does not
+break the ECDLP**.
 
 Honest limits: `supported`/`against` here are **KB-structural** verdicts (a grounded, undefeated chain vs a
 chain whose entry node carries opposing/defensive edges) — not feasibility judgements, and because DEFEAT

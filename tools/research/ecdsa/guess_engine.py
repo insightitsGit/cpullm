@@ -34,6 +34,7 @@ sys.path.insert(0, str(HERE.parent))
 import propose_methods as PM            # noqa: E402
 from grounded_panel import grounded_panel  # noqa: E402
 from dynamic_logic import combine_dynamic   # noqa: E402
+import hnp_lattice as HNP                 # noqa: E402
 
 # ---- secp256k1 (exact integer arithmetic; used only to BUILD and TEST a synthetic instance) ----------
 P = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F
@@ -125,23 +126,37 @@ def close_candidates(goal_key, adj, label, radius=4):
     return sorted(((k, dist[k]) for k in dist if k != goal_key), key=lambda t: t[1])
 
 
-# the reuse mechanism surfaces under several KB labels; any path through these nodes is numerically testable
+# each mechanism surfaces under several KB labels; any path through these nodes is executable-testable
 REUSE_CHAIN = ("nonce reuse", "reused nonce", "identical", "two equations", "solvable linear system")
+HNP_CHAIN = ("hidden number problem", "biased nonce", "bounded nonce", "partial nonce",
+             "nonce leakage", "known nonce bits", "side channel", "cache timing", "ladderleak",
+             "minerva", "short lattice vector", "lattice reduction")
 
 
-def classify_and_test(subject, subject_key, goal, app, path=None):
+def build_verifiers(app):
+    """Run each real recovery ONCE on a synthetic instance; reuse the result across its KB labels."""
+    d1 = 1 + secrets.randbelow(N - 1)
+    reuse = recover_from_reuse(make_reuse_instance(d1), app)
+    reuse.update(test="numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r)",
+                 precondition="the same nonce k is reused for two signatures")
+    d2 = 1 + secrets.randbelow(N - 1)
+    Q2 = HNP.scalar_mul(d2)
+    sigs = HNP.make_biased_instance(d2, 4, 110)
+    hnp = HNP.recover_from_bias(sigs, 110, Q2)
+    hnp.update(test="HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+               precondition=f"nonces biased/leaked ({hnp['leaked_msbs']} MSBs known) over {hnp['signatures']} signatures",
+               math_node_check=None, math_method="exact-rational LLL + curve check d*G==Q")
+    return dict(reuse=reuse, hnp=hnp)
+
+
+def classify_and_test(subject, path, verifiers):
     hay = " | ".join([subject] + list(path or [])).lower()
     if any(m in hay for m in REUSE_CHAIN):
-        inst = make_reuse_instance(1 + secrets.randbelow(N - 1))
-        res = recover_from_reuse(inst, app)
-        return dict(test="numeric secp256k1 reused-nonce recovery",
-                    precondition="the same nonce k is used for two signatures",
-                    **res)
-    return dict(test="no executable numeric check in this engine",
-                precondition="requires a leaked/biased nonce or lattice data",
-                verified=False,
-                plan="collect the required leak (partial nonce bits / timing trace), build the HNP lattice, "
-                     "and reduce; verification = recovered d satisfies d*G == Q")
+        return dict(verifiers["reuse"])
+    if any(m in hay for m in HNP_CHAIN):
+        return dict(verifiers["hnp"])
+    return dict(test="no executable check wired for this mechanism", verified=False,
+                plan="route to the matching solver; verification = recovered d satisfies d*G == Q")
 
 
 def main():
@@ -161,6 +176,7 @@ def main():
         encode = getattr(getattr(app, "index", None), "encode", None)
         gk = key(goal)
 
+        verifiers = build_verifiers(app)
         cands = close_candidates(gk, adj, label, radius=4)
         guesses = []
         for sk, hops in cands:
@@ -169,7 +185,7 @@ def main():
             combo = combine_dynamic(gp["node_values"], chain_present=(gp["path"] is not None))
             # only test/verify guesses the gated logic actually supports -- that is what "close" buys us
             if combo["verdict"] == "supported":
-                check = classify_and_test(subject, sk, goal, app, path=gp["path"])
+                check = classify_and_test(subject, gp["path"], verifiers)
             else:
                 check = dict(test="not tested (logic did not support the guess)", verified=False)
             guesses.append(dict(subject=subject, hops=hops, path=gp["path"],
@@ -193,9 +209,13 @@ def main():
               f"gate={g['gate']} support={g['support']} opposing={g['opposing']}")
         vr = g["verification"]
         print(f"             test   : {vr['test']}")
-        if "recovered_d" in vr:
-            print(f"             VERIFY : d*G==Q {vr['curve_check']}  |  math-node residue check {vr['math_node_check']} "
-                  f"({vr.get('math_method')})  ->  VERIFIED={vr['verified']}")
+        if vr.get("verified"):
+            extra = (f"math-node residue check {vr['math_node_check']}" if vr.get("math_node_check") is not None
+                     else f"{vr.get('signatures')} sigs, {vr.get('leaked_msbs')} MSBs leaked")
+            print(f"             VERIFY : d*G==Q {vr['curve_check']}  |  {extra}  "
+                  f"({vr.get('math_method')})  ->  recovered d={vr.get('recovered_d')[:14]}...  VERIFIED=True")
+            if vr.get("precondition"):
+                print(f"             needs  : {vr['precondition']}")
         elif vr.get("plan"):
             print(f"             plan   : {vr['plan']}")
         print()

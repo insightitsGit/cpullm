@@ -5,7 +5,7 @@
   "goal": "private key recovery",
   "namespace": "ecdsamath",
   "supported": 29,
-  "verified": 5,
+  "verified": 17,
   "guesses": [
     {
       "subject": "Invalid curve attacks",
@@ -26,10 +26,9 @@
       "support": 0.9167,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
+        "test": "no executable check wired for this mechanism",
         "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
@@ -51,10 +50,16 @@
       "support": 0.9167,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
-        "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "curve_check": true,
+        "verified": true,
+        "signatures": 4,
+        "nonce_bits": 110,
+        "leaked_msbs": 146,
+        "test": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+        "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
+        "math_node_check": null,
+        "math_method": "exact-rational LLL + curve check d*G==Q"
       }
     },
     {
@@ -76,10 +81,9 @@
       "support": 0.9167,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
+        "test": "no executable check wired for this mechanism",
         "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
@@ -101,10 +105,9 @@
       "support": 0.9167,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
+        "test": "no executable check wired for this mechanism",
         "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
@@ -126,10 +129,9 @@
       "support": 0.9167,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
+        "test": "no executable check wired for this mechanism",
         "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
@@ -151,10 +153,9 @@
       "support": 0.9167,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
+        "test": "no executable check wired for this mechanism",
         "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
@@ -176,13 +177,13 @@
       "support": 0.9167,
       "opposing": 0,
       "verification": {
-        "test": "numeric secp256k1 reused-nonce recovery",
-        "precondition": "the same nonce k is used for two signatures",
-        "recovered_d": "0x7757361e0b99dbceb621e9918dfb475ca83ef84d803d50f4e3ac0f4331e936e9",
+        "recovered_d": "0x4ccce5e804b956e6a19ecd9c01ca2a23c698d23bc29f8bd14e916d9134e227e6",
         "curve_check": true,
         "math_node_check": true,
         "math_method": "recomputed with exact fractions independently of the solver",
-        "verified": true
+        "verified": true,
+        "test": "numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r)",
+        "precondition": "the same nonce k is reused for two signatures"
       }
     },
     {
@@ -205,10 +206,16 @@
       "support": 0.9333,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
-        "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "curve_check": true,
+        "verified": true,
+        "signatures": 4,
+        "nonce_bits": 110,
+        "leaked_msbs": 146,
+        "test": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+        "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
+        "math_node_check": null,
+        "math_method": "exact-rational LLL + curve check d*G==Q"
       }
     },
     {
@@ -231,10 +238,16 @@
       "support": 0.9333,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
-        "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "curve_check": true,
+        "verified": true,
+        "signatures": 4,
+        "nonce_bits": 110,
+        "leaked_msbs": 146,
+        "test": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+        "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
+        "math_node_check": null,
+        "math_method": "exact-rational LLL + curve check d*G==Q"
       }
     },
     {
@@ -257,10 +270,16 @@
       "support": 0.9333,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
-        "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "curve_check": true,
+        "verified": true,
+        "signatures": 4,
+        "nonce_bits": 110,
+        "leaked_msbs": 146,
+        "test": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+        "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
+        "math_node_check": null,
+        "math_method": "exact-rational LLL + curve check d*G==Q"
       }
     },
     {
@@ -283,10 +302,16 @@
       "support": 0.9333,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
-        "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "curve_check": true,
+        "verified": true,
+        "signatures": 4,
+        "nonce_bits": 110,
+        "leaked_msbs": 146,
+        "test": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+        "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
+        "math_node_check": null,
+        "math_method": "exact-rational LLL + curve check d*G==Q"
       }
     },
     {
@@ -309,10 +334,9 @@
       "support": 0.9333,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
+        "test": "no executable check wired for this mechanism",
         "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
@@ -335,10 +359,9 @@
       "support": 0.9333,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
+        "test": "no executable check wired for this mechanism",
         "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
@@ -361,10 +384,9 @@
       "support": 0.9333,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
+        "test": "no executable check wired for this mechanism",
         "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
@@ -387,10 +409,9 @@
       "support": 0.9333,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
+        "test": "no executable check wired for this mechanism",
         "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
@@ -413,10 +434,16 @@
       "support": 0.9333,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
-        "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "curve_check": true,
+        "verified": true,
+        "signatures": 4,
+        "nonce_bits": 110,
+        "leaked_msbs": 146,
+        "test": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+        "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
+        "math_node_check": null,
+        "math_method": "exact-rational LLL + curve check d*G==Q"
       }
     },
     {
@@ -439,13 +466,13 @@
       "support": 0.9333,
       "opposing": 0,
       "verification": {
-        "test": "numeric secp256k1 reused-nonce recovery",
-        "precondition": "the same nonce k is used for two signatures",
-        "recovered_d": "0xf5a480184a5c990e3c0a3e43950bb10989ff44cb3742b075f7bc1c7b234e69b3",
+        "recovered_d": "0x4ccce5e804b956e6a19ecd9c01ca2a23c698d23bc29f8bd14e916d9134e227e6",
         "curve_check": true,
         "math_node_check": true,
         "math_method": "recomputed with exact fractions independently of the solver",
-        "verified": true
+        "verified": true,
+        "test": "numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r)",
+        "precondition": "the same nonce k is reused for two signatures"
       }
     },
     {
@@ -468,13 +495,13 @@
       "support": 0.9333,
       "opposing": 0,
       "verification": {
-        "test": "numeric secp256k1 reused-nonce recovery",
-        "precondition": "the same nonce k is used for two signatures",
-        "recovered_d": "0xc3de88c29eb2c1fb53ee462e0882864c4fef16f3b6db78968a1bfeb78484fc0e",
+        "recovered_d": "0x4ccce5e804b956e6a19ecd9c01ca2a23c698d23bc29f8bd14e916d9134e227e6",
         "curve_check": true,
         "math_node_check": true,
         "math_method": "recomputed with exact fractions independently of the solver",
-        "verified": true
+        "verified": true,
+        "test": "numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r)",
+        "precondition": "the same nonce k is reused for two signatures"
       }
     },
     {
@@ -498,10 +525,16 @@
       "support": 0.9444,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
-        "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "curve_check": true,
+        "verified": true,
+        "signatures": 4,
+        "nonce_bits": 110,
+        "leaked_msbs": 146,
+        "test": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+        "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
+        "math_node_check": null,
+        "math_method": "exact-rational LLL + curve check d*G==Q"
       }
     },
     {
@@ -525,10 +558,16 @@
       "support": 0.9444,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
-        "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "curve_check": true,
+        "verified": true,
+        "signatures": 4,
+        "nonce_bits": 110,
+        "leaked_msbs": 146,
+        "test": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+        "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
+        "math_node_check": null,
+        "math_method": "exact-rational LLL + curve check d*G==Q"
       }
     },
     {
@@ -552,10 +591,16 @@
       "support": 0.9444,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
-        "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "curve_check": true,
+        "verified": true,
+        "signatures": 4,
+        "nonce_bits": 110,
+        "leaked_msbs": 146,
+        "test": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+        "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
+        "math_node_check": null,
+        "math_method": "exact-rational LLL + curve check d*G==Q"
       }
     },
     {
@@ -579,10 +624,16 @@
       "support": 0.9444,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
-        "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "curve_check": true,
+        "verified": true,
+        "signatures": 4,
+        "nonce_bits": 110,
+        "leaked_msbs": 146,
+        "test": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+        "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
+        "math_node_check": null,
+        "math_method": "exact-rational LLL + curve check d*G==Q"
       }
     },
     {
@@ -606,13 +657,13 @@
       "support": 0.9444,
       "opposing": 0,
       "verification": {
-        "test": "numeric secp256k1 reused-nonce recovery",
-        "precondition": "the same nonce k is used for two signatures",
-        "recovered_d": "0x544b0bdc3d4d6d89dde875fb60d27415e5df5b0bbdba4c1c606bb6c3b0db1639",
+        "recovered_d": "0x4ccce5e804b956e6a19ecd9c01ca2a23c698d23bc29f8bd14e916d9134e227e6",
         "curve_check": true,
         "math_node_check": true,
         "math_method": "recomputed with exact fractions independently of the solver",
-        "verified": true
+        "verified": true,
+        "test": "numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r)",
+        "precondition": "the same nonce k is reused for two signatures"
       }
     },
     {
@@ -636,10 +687,16 @@
       "support": 0.9444,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
-        "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "curve_check": true,
+        "verified": true,
+        "signatures": 4,
+        "nonce_bits": 110,
+        "leaked_msbs": 146,
+        "test": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+        "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
+        "math_node_check": null,
+        "math_method": "exact-rational LLL + curve check d*G==Q"
       }
     },
     {
@@ -663,10 +720,16 @@
       "support": 0.9444,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
-        "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "curve_check": true,
+        "verified": true,
+        "signatures": 4,
+        "nonce_bits": 110,
+        "leaked_msbs": 146,
+        "test": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+        "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
+        "math_node_check": null,
+        "math_method": "exact-rational LLL + curve check d*G==Q"
       }
     },
     {
@@ -690,10 +753,9 @@
       "support": 0.9444,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
+        "test": "no executable check wired for this mechanism",
         "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
@@ -717,10 +779,9 @@
       "support": 0.9444,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
+        "test": "no executable check wired for this mechanism",
         "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
@@ -744,13 +805,13 @@
       "support": 0.9444,
       "opposing": 0,
       "verification": {
-        "test": "numeric secp256k1 reused-nonce recovery",
-        "precondition": "the same nonce k is used for two signatures",
-        "recovered_d": "0xd1aa563ffe88309d7884e55cde552afb810681f01330b88938f6b2a3af8bbe9c",
+        "recovered_d": "0x4ccce5e804b956e6a19ecd9c01ca2a23c698d23bc29f8bd14e916d9134e227e6",
         "curve_check": true,
         "math_node_check": true,
         "math_method": "recomputed with exact fractions independently of the solver",
-        "verified": true
+        "verified": true,
+        "test": "numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r)",
+        "precondition": "the same nonce k is reused for two signatures"
       }
     },
     {
@@ -775,10 +836,9 @@
       "support": 0.9524,
       "opposing": 0,
       "verification": {
-        "test": "no executable numeric check in this engine",
-        "precondition": "requires a leaked/biased nonce or lattice data",
+        "test": "no executable check wired for this mechanism",
         "verified": false,
-        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
