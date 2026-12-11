@@ -72,3 +72,20 @@ class GoalPrepared(PreparedInference):
             if not negative: prove(b,a)
             else: prove(a,b)
         return steps,predicates,capped,len(facts)
+
+
+def goal_deduce(rows, request, *, scope=None, snapshot=None):
+    from cpu_llm.inference import digest
+    receipt=GoalPrepared(rows,scope=scope,snapshot=snapshot).deduce(request)
+    receipt["strategy"]="goal-ordering-v1"
+    receipt.pop("audit_hash")
+    receipt["audit_hash"]=digest(receipt)
+    return receipt
+
+def verify_goal_receipt(receipt, rows):
+    from cpu_llm.inference import InferenceRequest
+    try:
+        if receipt.get("strategy")!="goal-ordering-v1": return False
+        return goal_deduce(rows,InferenceRequest(**receipt["request"]),scope=receipt["scope"],snapshot=receipt["snapshot"])==receipt
+    except (KeyError,TypeError,ValueError):
+        return False
