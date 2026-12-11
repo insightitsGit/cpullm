@@ -148,10 +148,82 @@ def grow(adj, label, *, limits=None):
 
 
 def _prov(path, label):
-    """A readable, citation-preserving provenance trail for a derived edge."""
+    """A readable, citation-preserving provenance trail for a derived edge (keeps raw kind/src/dst)."""
     steps = []
     for e in path:
         steps.append(dict(edge=f"{label.get(e['src'], e['src'])} -{e['kind']}-> {label.get(e['dst'], e['dst'])}",
+                          src=e["src"], dst=e["dst"], kind=e["kind"],
                           document_id=(e.get("citation") or {}).get("document_id"),
                           quote=(e.get("citation") or {}).get("quote")))
     return steps
+
+
+# Each reasoning mode is a structural/evidential pattern an edge can satisfy; an edge endorsed by several
+# independent modes is mutually corroborated. KB-agnostic: operates on any adj/label/inference set.
+def endorse(adj, label, inferences, counter_adj=None, *, min_recur=3, min_twin_succ=2):
+    """Tag every edge (base + derived) with the reasoning KINDS that back it, so modes support each other."""
+    from collections import Counter, defaultdict
+    counter_adj = counter_adj or {}
+
+    indeg, succ, reachers = Counter(), {}, defaultdict(set)
+    for sk, edges in adj.items():
+        succ.setdefault(sk, set())
+        for e in edges:
+            succ[sk].add(e["to"])
+            indeg[e["to"]] += 1
+            reachers[e["to"]].add(sk)
+    for inf in inferences:
+        if inf["relation"] == "leads_to":
+            reachers[inf["object"]].add(inf["subject"])
+
+    # analogical: nodes sharing >= min_twin_succ forward successors are structural twins
+    twins, keys = defaultdict(set), [k for k in succ if succ[k]]
+    for i in range(len(keys)):
+        for j in range(i + 1, len(keys)):
+            if len(succ[keys[i]] & succ[keys[j]]) >= min_twin_succ:
+                twins[keys[i]].add(keys[j])
+                twins[keys[j]].add(keys[i])
+
+    undermined = set()
+    for sk, edges in counter_adj.items():
+        undermined.add(sk)
+        for e in edges:
+            undermined.add(e["to"])
+
+    def modes_for(subject, obj, steps):
+        kinds = [s.get("kind") for s in steps]
+        nodes = {n for s in steps for n in (s.get("src"), s.get("dst")) if n}
+        modes = ["deductive"]                                           # sound forward chain by construction
+        if kinds and all(k in ("causes", "increases") for k in kinds):
+            modes.append("causal")                                      # a cause/effect chain
+        if steps and all(s.get("document_id") for s in steps):
+            modes.append("evidential")                                  # every step cited
+        if len(reachers.get(obj, ())) >= min_recur:
+            modes.append("inductive")                                   # pattern generalises across subjects
+        if subject in twins:
+            modes.append("analogical")                                  # subject has a structural twin
+        if indeg.get(subject, 0) == 0:
+            modes.append("abductive")                                   # a root / primary explanation
+        if not (nodes & undermined):
+            modes.append("argumentation")                               # survives counter-evidence
+        return modes
+
+    items = []
+    for sk, edges in adj.items():
+        for e in edges:
+            step = [dict(src=sk, dst=e["to"], kind=e["kind"], document_id=e.get("doc"))]
+            m = modes_for(sk, e["to"], step)
+            items.append(dict(kind_of="base", subject=label.get(sk, sk), object=label.get(e["to"], e["to"]),
+                              relation=e["kind"], endorsed_by=m, strength=len(m)))
+    for inf in inferences:
+        m = modes_for(inf["subject"], inf["object"], inf.get("provenance") or [])
+        items.append(dict(kind_of="inference", subject=label.get(inf["subject"], inf["subject"]),
+                          object=label.get(inf["object"], inf["object"]), relation=inf["relation"],
+                          endorsed_by=m, strength=len(m)))
+
+    hist = Counter(m for it in items for m in it["endorsed_by"])
+    return dict(schema="edge-endorsement-v1", claim_status="UNVERIFIED_HYPOTHESIS",
+                mode_histogram=dict(hist), items=items,
+                multimodal=sum(1 for it in items if it["strength"] >= 3),
+                max_strength=max((it["strength"] for it in items), default=0),
+                contested=[it for it in items if "argumentation" not in it["endorsed_by"]][:50])

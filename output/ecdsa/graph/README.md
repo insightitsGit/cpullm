@@ -52,6 +52,43 @@ INFERRED: Side channel attacks -leads_to-> private key recovery   (round 2)
 - **No promotion**: every inference node is `UNVERIFIED_HYPOTHESIS`, `index_write=False`; provenance (with
   citations) survives every stage.
 
+## Multi-modal edge endorsement — each edge is backed by reasoning KINDS that support each other
+
+`graph_reason.endorse(adj, label, inferences, counter_adj)` (KB-agnostic) tags **every** edge, base or
+derived, with the reasoning modes that independently back it. An edge endorsed by several modes is mutually
+corroborated; the argumentation mode withholds support where a known defense undermines the chain.
+
+Each mode is a structural/evidential proxy (no reliance on the non-discriminative panel):
+
+| mode | an edge earns it when… |
+|---|---|
+| deductive | it is a sound forward chain (by construction) |
+| causal | every step is a cause/effect kind (`causes` / `increases`) |
+| evidential | every step carries a citation |
+| inductive | the target is reached by ≥3 distinct subjects (the pattern generalises) |
+| analogical | the subject has a structural twin (shares ≥2 successors with another node) |
+| abductive | the subject is a root — a primary explanation for the target |
+| argumentation | no node on the chain is undermined by a preventive edge (survives counter-evidence) |
+
+This run:
+
+```
+mode histogram : deductive 169, causal 163, evidential 169, inductive 100,
+                 abductive 88, argumentation 20, analogical 12
+edges >=3 modes : 169 / 169   (max strength 7)
+```
+
+Strongest, most-corroborated edges (strength 7 — all modes agree), e.g.
+`side-channel → nonce leakage`, `cache-timing → nonce leakage`, `LadderLeak → nonce leakage`.
+
+**50 edges are contested** — argumentation is withheld because the chain touches a node a defense
+undermines (e.g. `nonce leakage → hidden number problem`, `hidden number problem → private key recovery`
+are reachable, but the preventive side of the KB — deterministic nonces, constant-time, etc. — undermines
+those nodes). So the attack support and the defense counter-reasoning coexist on the same graph and the
+endorsement makes the tension explicit, per edge.
+
+Because `endorse` takes any `adj/label/inferences`, this works on **any KB**, not just ECDSA.
+
 ## What this is, and is not
 
 It **explicates what the KB already implies** — multi-hop mechanisms and convergences become explicit,

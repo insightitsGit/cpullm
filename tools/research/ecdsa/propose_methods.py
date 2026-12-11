@@ -62,6 +62,22 @@ def build_edges(rows):
     return adj, label
 
 
+def build_counter_edges(rows):
+    """The preventive side of the graph (undermines / decreases / constrains), for argumentation checks."""
+    budget = Budget(FrontierLimits(max_candidates=2000, max_edges=512, max_results=50, min_results=1,
+                                   max_seconds=15), clock=monotonic)
+    budget.counters = dict(rounds=0, candidates=0, edges=0, bytes=0)
+    graph = build_graph(rows, budget)
+    counter = {}
+    for e in graph.edges.values():
+        if not e.proofs or e.hedged or e.kind not in PREVENTIVE:
+            continue
+        doc, quote = _proof(e.proofs[0])
+        counter.setdefault(e.subject_key, []).append(dict(to=e.object_key, kind=e.kind, doc=doc, quote=quote,
+                                                           subject=e.subject, object=e.object))
+    return counter
+
+
 def find_paths(adj, goal_key):
     """All simple forward paths that END at goal_key, longest first."""
     paths = []

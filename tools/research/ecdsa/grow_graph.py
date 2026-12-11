@@ -29,9 +29,12 @@ def main():
     with Appliance(namespace=namespace, state_dir=state) as app:
         rows, _ = app.index.strict_source_rows(None)
         adj, label = PM.build_edges(rows)
+        counter = PM.build_counter_edges(rows)
     grown = G.grow(adj, label, limits=G.GrowthLimits(max_rounds=6, max_inferences=400))
     grown["namespace"] = namespace
     grown["rows"] = len(rows)
+    endorsed = G.endorse(adj, label, grown["inferences"], counter_adj=counter)
+    grown["endorsement"] = endorsed
     (out / "graph-growth.json").write_text(json.dumps(grown, indent=1, default=str), "utf-8")
 
     gk = term_key(GOAL)
@@ -61,8 +64,22 @@ def main():
     for i in depends[:10]:
         print(f"   {i['label']}")
     print(f"\nDERIVED alternative-route groupings (co_route): {len(co)}  (examples)")
-    for i in co[:8]:
+    for i in co[:6]:
         print(f"   {i['label']}  — {i['note']}")
+
+    e = grown["endorsement"]
+    print("\n" + "=" * 94)
+    print("MULTI-MODAL ENDORSEMENT — each edge backed by the reasoning KINDS that support it")
+    print(f"  reasoning-mode histogram: {e['mode_histogram']}")
+    print(f"  edges backed by >=3 modes: {e['multimodal']} / {len(e['items'])}   (max strength {e['max_strength']})")
+    print("  strongest corroborated edges (mutually supporting modes):")
+    for it in sorted(e["items"], key=lambda x: -x["strength"])[:8]:
+        print(f"    [{it['strength']}] {it['subject']} -{it['relation']}-> {it['object']}  "
+              f":: {', '.join(it['endorsed_by'])}")
+    if e["contested"]:
+        print(f"  contested by counter-evidence (argumentation withheld): {len(e['contested'])}  e.g.")
+        for it in e["contested"][:4]:
+            print(f"    - {it['subject']} -{it['relation']}-> {it['object']}  (chain touches an undermined node)")
     print("\nWROTE", out / "graph-growth.json")
 
 
