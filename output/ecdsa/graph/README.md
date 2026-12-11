@@ -113,6 +113,50 @@ Run over the grown graph, `settled_by = {path_check: 6, llm→path_check: 1}`:
 So the graph is the substrate and the fallback ladder is how any claim is resolved against it, with the LLM
 only as the last, re-verified resort. Receipt: `graph-rotation.json`.
 
+## Grounding the 18-node panel with opposing evidence (grounded_panel.py)
+
+The raw panel (`app.reason_about(subject, relation, object, premises=[one affirming premise])`) returns a
+**near-constant** reading for every relational claim — `consensus ≈ 0.881, conflict=True` whether the claim is
+true or false. It is judging the *form* "X enables Y", and its built-in `opposing()` only matches a direct
+same-endpoint opposite-sign edge, which multi-hop ECDSA claims never have. So the 18 nodes never
+discriminate, and the earlier ladder had to let `path_check` do all the deciding.
+
+`tools/research/grounded_panel.py` fixes that **without touching the engine**. For a claim `subject → object`
+it supplies the panel real evidence from the KB graph:
+
+- **supporting:** it reconstructs the actual forward chain `subject → … → object` (BFS over the KB edges) and
+  feeds it as a multi-link candidate with a per-hop, citation-backed premise, so the support family
+  (fuzzy/compositional/probabilistic/evidential/causal/deductive/…) sees true coverage;
+- **opposing:** it pulls the preventive edges out of the subject (`undermines/decreases/constrains`) and any
+  edge where the subject *supports a defense* of the goal, and passes that list straight into
+  `reasoning_panel(..., opposing=…)`, so the **argumentation** node (H defeated by any attacker) and the
+  **nonmonotonic** node (`defeated = bool(opposing)`) actually react.
+
+The verdict is then polarity-aware: a grounded chain with no opposition and a high support mean →
+`supported`; no mechanism path, or opposing edges present → `against`.
+
+Run over the ecdsamath KB (`ground_panel.py`, receipt `grounded-panel.json`):
+
+```
+claim                                           ungrounded        grounded   argumentation  opposing  path
+nonce reuse            → private key recovery    0.881 conflict    SUPPORTED      1.0           0       3-hop
+hidden number problem  → private key recovery    0.881 conflict    SUPPORTED      1.0           0       1-hop
+Side channel attacks   → private key recovery    0.881 conflict    SUPPORTED      1.0           0       3-hop
+deterministic nonces   → private key recovery    0.881 conflict    AGAINST        0.0           2       none
+a fresh random nonce   → private key recovery    0.881 conflict    AGAINST        1.0           0       none
+```
+
+**5/5 discriminated.** The ungrounded column is flat; grounded, the **argumentation node flips 1.0 ↔ 0.0**
+and the verdict separates the three real attack chains from the two false claims. Note the two *against*
+rows are rejected for different, honest reasons: `deterministic nonces` is actively defeated (two preventive
+edges, e.g. `deterministic nonces → decreases → nonce reuse`, argumentation 0.0), while `a fresh random
+nonce` has no opposing term in the KB and is rejected purely by **absence of any mechanism path** — the panel
+does not pretend to a counter-argument it was not given.
+
+This means the panel can now *contribute* a verdict to the fallback ladder instead of always walling on
+conflict. It is still advisory: `index_write=False`, every verdict an `UNVERIFIED_HYPOTHESIS`, and it does
+not get closer to breaking the ECDLP.
+
 ## What this is, and is not
 
 It **explicates what the KB already implies** — multi-hop mechanisms and convergences become explicit,
