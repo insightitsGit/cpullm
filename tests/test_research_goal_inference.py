@@ -91,3 +91,19 @@ def test_goal_membership():
         assert verify_goal_receipt(receipt,source)
         if n==5: assert PreparedInference(source).deduce(req)["verdict"]==receipt["verdict"]
     print("GOAL_MEMBERSHIP="+json.dumps(report))
+
+
+def test_goal_universal():
+    from cpu_llm.research_goal_inference import goal_deduce, verify_goal_receipt
+    report=[]
+    for rel in ("has","requires"):
+        for n in (5,20,50,100,200,254):
+            source=rows(["Alpha is a member of Class0."]+[f"Class{i} is a subclass of Class{i+1}." for i in range(n)]+[f"Every Class{n} {rel} Token."])
+            req=InferenceRequest("Alpha",rel,"Token",max_hops=10)
+            start=time.perf_counter()
+            receipt=goal_deduce(source,req)
+            report.append(dict(relation=rel,edges=n+2,ms=(time.perf_counter()-start)*1000,states=receipt["visited_states"],verdict=receipt["verdict"]))
+            assert receipt["verdict"]=="ENTAILED_BY_RULES"
+            assert verify_goal_receipt(receipt,source)
+            if n==5: assert PreparedInference(source).deduce(req)["verdict"]==receipt["verdict"]
+    print("GOAL_UNIVERSAL="+json.dumps(report))
