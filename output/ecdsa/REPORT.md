@@ -45,6 +45,7 @@ A bounded loop grows the leaked-signature set until `d·G == Q`, then consumes `
 
 ## Low-bit boundary (honest)
 
+- Feasibility-floor sweep: lowest leak recovered on this single core = **4 bit(s)** (verified `d·G == Q`).
 - 2-bit, 160 sigs (dim 162): verified=False [fpylll-LLL:570.36s, fpylll-BKZ(block=20):735.68s, skipped:-s] — not claimed as success.
 - 1-bit, 330 sigs (dim 332): verified=False [fpylll-LLL:1098.25s, fpylll-BKZ(block=20):1494.47s, skipped:-s] — not claimed as success.
 - The balanced HNP lattice needs `n²`-scaled (512-bit) entries, so plain LLL dominates the budget at these dimensions; ≤1 bit is the domain of Bleichenbacher's FFT attack, not a lattice. See `docs/ecdsa-attack-methods-and-findings.md` §4.
@@ -56,7 +57,7 @@ A bounded loop grows the leaked-signature set until `d·G == Q`, then consumes `
 - HNP chain was a `plan` stub → real LLL attack (and fpylll BKZ for the few-bit regime).
 - Fault-injection chain was not executable → DFA recovery.
 - Three roadmap candidates were unbuilt → Pollard rho, Pohlig–Hellman, invalid-curve all built on toy curves.
-- No regression tests for the new code → tests/test_ecdsa_recovery.py (15 tests, no DB/encoder needed).
+- No regression tests for the new code → tests/test_ecdsa_recovery.py (18 tests, no DB/encoder needed).
 - Panel + logic lived only in research drivers → `grounded_verdict` integration surface (+ public `reason_about(combine=...)`).
 
 ## How the reasoning stack judges these

@@ -4,7 +4,7 @@ The 1- and 2-bit attempts (hnp_1_2_bits.py) did not recover within a single-core
 HNP lattice needs N^2-scaled (512-bit) entries, so plain LLL already costs ~10-20 min at these dimensions
 and leaves little room for the strong BKZ the low-bit regime demands. Here we concentrate the budget on
 ONE strong BKZ block per case (after the mandatory LLL), use the smallest signature count that clears the
-information threshold (m ~ 256/leak + margin) to keep the dimension down, and sweep leak = 4 -> 3 -> 2 to
+information threshold (m ~ 256/leak + margin) to keep the dimension down, and sweep leak = 6 -> 2 to
 record the lowest leak this machine can actually recover, every success checked by d*G == Q.
 
 This maps a feasibility boundary; it does not break the ECDLP. For <=1 leaked bit the lattice stops being
@@ -51,7 +51,7 @@ def main():
         note="synthetic; success = d*G == Q; one strong BKZ block per case; recovers only from a nonce defect, not the ECDLP",
         cases=[],
     )
-    print("HNP feasibility floor sweep (leak 4 -> 3 -> 2, verify d*G == Q)")
+    print("HNP feasibility floor sweep (leak 6 -> 2, verify d*G == Q)")
     print("=" * 84)
     floor = None
     for leak, m, blocks, budget in CASES:

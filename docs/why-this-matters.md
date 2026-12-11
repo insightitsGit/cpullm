@@ -49,9 +49,11 @@ CPU core** — Minerva/LadderLeak territory — and the win came not from brute 
 lattice**: recentering the nonce bound bought ~1 free bit and dropped the floor from 8 → 6 → 5 → 4, each step
 cracked by a single modest BKZ tour in seconds after the initial LLL.
 
-And we were equally clear about the ceiling: **1–2 bits did not recover in a single-core budget**, and we
-recorded that as a negative result instead of burying it. Below ~2 bits the lattice is simply the wrong tool
-— that regime belongs to Bleichenbacher's FFT attack and multi-core sieving, which we name rather than fake.
+And we were equally clear about the ceiling: **3 bits did not land on one core** — its BKZ-40 tour ran ~5.5×
+past budget without returning, so we stopped it and logged it as an honest miss — and **1–2 bits did not
+recover either**. We recorded all of it as negative results instead of burying them. Below ~2 bits the
+lattice is simply the wrong tool — that regime belongs to Bleichenbacher's FFT attack and multi-core sieving,
+which we name rather than fake.
 
 **Value:** a credible, reproducible benchmark of the single-core feasibility frontier, with the dead ends
 documented. That honesty is what makes the numbers usable by someone else.

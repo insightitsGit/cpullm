@@ -76,6 +76,51 @@
       ],
       "leaked_bits": 4,
       "wall_seconds": 283.18
+    },
+    {
+      "recovered_d": null,
+      "curve_check": false,
+      "verified": false,
+      "reducer": "fpylll-BKZ(block=40)",
+      "signatures": 110,
+      "nonce_bits": 253,
+      "leaked_msbs": 3,
+      "stages": [
+        {
+          "block": 0,
+          "method": "fpylll-LLL",
+          "verified": false
+        },
+        {
+          "block": 30,
+          "method": "fpylll-BKZ(block=30)",
+          "verified": false
+        },
+        {
+          "block": 40,
+          "method": "fpylll-BKZ(block=40)",
+          "verified": false,
+          "note": "stopped: single BKZ-40 tour at dim 112 did not return; ran ~4.3h, 5.5x past the 2800s budget. The between-stage deadline cannot preempt a single BKZ call."
+        }
+      ],
+      "leaked_bits": 3,
+      "outcome": "honest miss: exceeded practical single-core budget",
+      "wall_seconds": 15600
+    },
+    {
+      "recovered_d": null,
+      "curve_check": false,
+      "verified": false,
+      "reducer": "fpylll-BKZ(block=45)",
+      "signatures": 140,
+      "nonce_bits": 254,
+      "leaked_msbs": 2,
+      "stages": [],
+      "leaked_bits": 2,
+      "outcome": "not attempted: queued behind the 3-bit case, which did not return within budget; the 1-/2-bit regime did not recover in hnp_1_2_bits.py either and belongs to Bleichenbacher's FFT attack, not the lattice",
+      "wall_seconds": 0
     }
-  ]
+  ],
+  "verified_floor_bits": 4,
+  "floor_note": "Verified floor on this single core is 4 leaked MSBs (6, 5, 4 all recovered and checked by d*G == Q). 3 bits did not return within a single BKZ-40 tour run ~5.5x past budget; 2 bits was not reached. Both are recorded as honest misses, not failures of the method -- a larger machine or BKZ preemption could push lower, and <=1 bit is Bleichenbacher-FFT territory, a different computation."
 }

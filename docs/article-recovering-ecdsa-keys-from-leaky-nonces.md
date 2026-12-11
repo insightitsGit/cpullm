@@ -27,6 +27,25 @@ real, more useful story.
 
 ---
 
+## Honesty & reproducibility statement
+
+We would rather underclaim than overclaim. Concretely:
+
+- **Every number in this article is a verified receipt, not a projection.** A recovery counts only when the
+  recovered scalar satisfies `d·G == Q` against the public key. Anything we could not verify is written as a
+  **negative result**, with the stage trail and wall-clock, not quietly dropped. The 3-bit and 2-bit rows
+  below are exactly such honest misses.
+- **All instances here are synthetic:** we generate a key, sign with deliberately biased nonces, and attack
+  those signatures. We are measuring *how a leaky signer loses its key*, on hardware we control — not scanning
+  the Bitcoin blockchain, and not attacking anyone's funds.
+- **Single CPU core, bounded budgets.** No GPU, no cluster. Receipts live in `output/ecdsa/graph/`; the exact
+  commands are in §6. Lattice reduction is randomized and timing varies by machine, so your wall-clock will
+  differ — but the verification (`d·G == Q`) is deterministic and will reproduce.
+- **No step "broke" cryptography.** Every real-curve recovery is conditional on a signer/implementation
+  defect. secp256k1's discrete log is untouched.
+
+---
+
 ## 1. The problem, in one picture
 
 An ECDSA signature is `(r, s)` with `r = (k·G).x mod n` and `s = k⁻¹(h + r·d) mod n`, where `d` is the
@@ -120,12 +139,20 @@ Every row below was checked against the public key (`d·G == Q`). Receipts in `o
 | 6 bit | 50 | LLL + BKZ-20 | 107 s | ✓ |
 | 5 bit | 66 | LLL + BKZ-20 | 165 s | ✓ |
 | 4 bit | 85 | LLL + BKZ-25 | 283 s | ✓ |
-| 3 bit | 110 | (sweep in progress) | — | — |
-| 2 bit | 140 | (sweep in progress) | — | — |
+| 3 bit | 110 | LLL + BKZ-40 | stopped ~4.3 h | ✗ — honest miss |
+| 2 bit | 140 | — | not reached | ✗ — not attempted |
 
-The striking pattern: once the lattice is well-tuned, the expensive part is the **initial LLL**, and then a
-*single* BKZ tour at a modest block (20–25) cracks it in **seconds**. The dimension (and LLL cost) climbs as
-the leak shrinks, which is why the budgets grow.
+**The verified floor on this single core is 4 leaked bits.** The striking pattern above it: once the lattice
+is well-tuned, the expensive part is the **initial LLL**, and then a *single* BKZ tour at a modest block
+(20–25) cracks it in **seconds**. The dimension (and LLL cost) climbs as the leak shrinks, which is why the
+budgets grow.
+
+**The 3-bit case is an honest miss, and worth being precise about.** At dim 112 its BKZ-40 tour did not
+return: it ran ~4.3 hours — about **5.5× past its 2800 s budget** — and we stopped it. Our deadline is
+checked only *between* reduction stages, so a single long BKZ call cannot be preempted mid-flight; that is a
+limitation of our harness, not evidence that 3 bits is unreachable. The 2-bit case was queued behind it and
+never started. We mark both ✗ rather than leave them open or imply they're coming. Separately, the earlier
+direct 1-/2-bit attempt (`hnp_1_2_bits.py`) also did not recover in budget — consistent with the next section.
 
 **Bootstrap amplification** (`hnp-bootstrap.json`): 12-bit → 22.0×, 8-bit → 32.7× (leaked bits in vs. key +
 all full nonces out).
@@ -134,9 +161,12 @@ all full nonces out).
 
 ## 4. How low can a single core go — and where it genuinely stops
 
-- **4 bits is squarely "serious practical attack" territory** and matches the real side-channel breaks.
-- The recentering sweep is attempting **3 and 2 bits** with the larger budget. If they verify, they verify
-  against the curve or we don't claim them.
+- **4 bits is squarely "serious practical attack" territory** and matches the real side-channel breaks — and
+  it is where our verified floor sits.
+- **3 bits did not land on one core in our budget.** The recentering that bought us the 8→4 drop is a lattice
+  improvement, not a speedup, and at dim 112 the single BKZ-40 tour outran a 2800 s wall by 5.5× without
+  returning. We neither claim it nor rule it out: a machine with more cores, a preemptible sieve, or simply a
+  longer leash could plausibly reach it. We just didn't, so we don't say we did.
 - **Below ~2 bits, the lattice is the wrong tool.** The research records at **1 bit and under** use
   **Bleichenbacher's FFT attack** (how LadderLeak reached <1 bit) — a large-memory, many-signature Fourier
   computation, not a lattice reduction — or lattice **sieving (G6K)** across many cores/GPUs. Neither is a

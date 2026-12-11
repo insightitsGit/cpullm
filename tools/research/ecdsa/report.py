@@ -169,7 +169,7 @@ GAPS_RESOLVED = [
     "HNP chain was a `plan` stub → real LLL attack (and fpylll BKZ for the few-bit regime).",
     "Fault-injection chain was not executable → DFA recovery.",
     "Three roadmap candidates were unbuilt → Pollard rho, Pohlig–Hellman, invalid-curve all built on toy curves.",
-    "No regression tests for the new code → tests/test_ecdsa_recovery.py (15 tests, no DB/encoder needed).",
+    "No regression tests for the new code → tests/test_ecdsa_recovery.py (18 tests, no DB/encoder needed).",
     "Panel + logic lived only in research drivers → `grounded_verdict` integration surface (+ public "
     "`reason_about(combine=...)`).",
 ]

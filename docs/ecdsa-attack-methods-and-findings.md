@@ -150,8 +150,25 @@ container, neither recovered within budget:
 **Why:** the *balanced* HNP lattice needs `n²`-scaled (512-bit) entries, so plain LLL alone costs 10–18 min
 at these dimensions and leaves no room for the strong BKZ the low-bit regime demands; block-20 is far too
 weak at dim 160–330. This is a compute boundary, not a claim that the method is wrong. **No case was
-reported as a success.** A feasibility sweep (`hnp_floor.py`, receipt `hnp-floor.json`) measures the lowest
-leak this machine can actually land; the demonstrated floor at time of writing is **8 leaked bits**.
+reported as a success.**
+
+#### Verified feasibility floor (`hnp-floor.json`, recentered)
+A dedicated sweep (`hnp_floor.py`) finds the lowest leak this single core can actually land, each success
+checked by `d·G == Q`. Recentering the nonce bound (§3.2) was the lever that dropped the floor from 8 bits to
+4:
+
+| leak | sigs | dim | reduction that cracked it | wall | verified |
+|---|---|---|---|---|---|
+| 6 bit | 50 | 52 | LLL + BKZ-20 | 107 s | ✓ |
+| 5 bit | 66 | 68 | LLL + BKZ-20 | 165 s | ✓ |
+| 4 bit | 85 | 87 | LLL + BKZ-25 | 283 s | ✓ |
+| 3 bit | 110 | 112 | LLL + BKZ-40 | stopped ~4.3 h | ✗ honest miss |
+| 2 bit | 140 | 142 | — | not reached | ✗ not attempted |
+
+**The verified floor is 4 leaked bits.** The 3-bit case is an honest miss: at dim 112 its single BKZ-40 tour
+did not return, running ~5.5× past its 2800 s budget before we stopped it. Our deadline is checked only
+*between* stages, so one long BKZ call can't be preempted — a harness limitation, not proof that 3 bits is
+out of reach. The 2-bit case queued behind it never started.
 
 ### 3.4 Engineering gaps resolved
 - Perpetual `conflict` in the flat 18-node panel → grounding + gated dynamic logic (conflict-free;
@@ -165,8 +182,10 @@ leak this machine can actually land; the demonstrated floor at time of writing i
 
 ## 4. On the compute budget — can we push lower?
 
-The budget cap in the drivers is **our own wall-clock setting**, not an environment wall; it can be raised,
-and a longer run is queued. But raw time is not the only lever, and 1–2 bit is not simply "wait longer":
+The budget cap in the drivers is **our own wall-clock setting**, not an environment wall; it can be raised.
+We did raise it — the 3-bit case was given 2800 s and we let its BKZ-40 tour run ~5.5× past that before
+stopping it, and it still did not return. So raw time is demonstrably not the only lever, and 3-bit and below
+is not simply "wait longer":
 
 - **More signatures (margin) matters more than more time.** Below ~4 bits the practical signature count must
   sit comfortably above the information threshold `m ≈ 256/ℓ`; too few and no amount of BKZ finds the vector.
@@ -180,10 +199,11 @@ and a longer run is queued. But raw time is not the only lever, and 1–2 bit is
   Fourier computation, not a lattice reduction. Reaching 1 bit "by increasing the budget" on this hardware is
   not realistic; it would need either a multi-core sieving cluster or a Bleichenbacher implementation.
 
-**Plan:** raise the budget and increase signature margin to push the verified lattice floor as low as this
-single core allows (targeting 4–6 bits), and report only cases that actually verify `d·G == Q`. A
+**Where this landed:** the verified lattice floor on this single core is **4 leaked bits** (§3.3), reached by
+recentering rather than by spending more time. Pushing to 3 bits would realistically need BKZ preemption (to
+use the budget instead of blocking on one tour), more cores, or a sieve — not a longer leash. A
 Bleichenbacher FFT demo on a reduced modulus is the right next build for the sub-1-bit regime — offered,
-not assumed.
+not assumed. We report only cases that actually verify `d·G == Q`.
 
 ---
 
