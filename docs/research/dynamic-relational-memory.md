@@ -13,3 +13,6 @@ Test incremental bridge insertion, replacement/deletion, tenant isolation, negat
 Run 48724868648: 25 tests passed. Median request-local versus persistent latency (ms): 110 rows 13.45/10.69; 1010 rows 36.34/10.72; 9990 rows 290.46/10.86 (26.75x). Five repetitions, ten required edges, disconnected synthetic distractors. Ingestion 102/987/8760 ms; storage 53248/253952/2183168 bytes. Archive memory-run-48724868648.json, commit d30a409.
 Run 48724993198: 26 tests passed including cache consistency. Cache timing not measured. Cache is trusted local storage, not a tamper-resistant proof store; whole-tenant invalidation, no dependency-level invalidation.
 Next: strategy-specific goal receipt replay, integrate goal strategy opt-in, benchmark cache latency and long chains. Goal workflow 48726048103 pending.
+
+## Integrated results
+Run 48726413754: 29 tests passed. Goal chains 10/20/25/50/100/200/256 all entailed, 19/39/49/99/199/399/511 states. At 256 edges 31.17ms. Integrated 20/50/100/200-edge uncached ms 1.76/4.16/9.38/23.65; cache creation 3.98/8.75/18.37/48.33; hits .131/.200/.343/.639. Single measurements per chain, synthetic ordering only, no general multi-hop claim. Archives 12a6105 and d0471b2. Next: adversarial branching and cycles, scope and receipt tampering, then held-out natural text. No physical chunk partitioning yet.
