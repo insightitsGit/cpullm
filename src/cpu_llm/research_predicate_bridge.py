@@ -19,6 +19,8 @@ def candidates(document_id, text):
     for relation, pattern in _RULES.items():
         match = pattern.fullmatch(body)
         if match:
+            if any(match[k].casefold() in {"he","she","it","they","we","i","you","this","that","these","those","someone","everyone"} for k in ("subject","object")):
+                continue
             return [dict(subject=match["subject"], relation=relation, object=match["object"],
                 source=dict(document_id=document_id, start=offset, end=offset+len(body),
                     text=body, sha256=hashlib.sha256(text.encode()).hexdigest()),
