@@ -76,3 +76,18 @@ def test_goal_taxonomy():
     source=rows(["Alpha is a subclass of Beta.","Beta is a subclass of Alpha."])
     req=InferenceRequest("Alpha","subclass_of","Beta")
     assert GoalPrepared(source).deduce(req)["verdict"]==PreparedInference(source).deduce(req)["verdict"]=="ENTAILED_BY_RULES"
+
+
+def test_goal_membership():
+    from cpu_llm.research_goal_inference import goal_deduce, verify_goal_receipt
+    report=[]
+    for n in (5,20,50,100,200,255):
+        source=rows(["Alpha is a member of Class0."]+[f"Class{i} is a subclass of Class{i+1}." for i in range(n)])
+        req=InferenceRequest("Alpha","member_of",f"Class{n}",max_hops=10)
+        start=time.perf_counter()
+        receipt=goal_deduce(source,req)
+        report.append(dict(edges=n+1,ms=(time.perf_counter()-start)*1000,states=receipt["visited_states"],verdict=receipt["verdict"]))
+        assert receipt["verdict"]=="ENTAILED_BY_RULES"
+        assert verify_goal_receipt(receipt,source)
+        if n==5: assert PreparedInference(source).deduce(req)["verdict"]==receipt["verdict"]
+    print("GOAL_MEMBERSHIP="+json.dumps(report))
