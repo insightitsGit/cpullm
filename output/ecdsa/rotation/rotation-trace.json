@@ -1,23 +1,24 @@
 {
- "schema": "ecdsa-rotation-demo-v1",
+ "schema": "ecdsa-rotation-demo-v2",
  "namespace": "ecdsamath",
  "rows": 124,
  "claim_status": "UNVERIFIED_HYPOTHESIS",
  "promotion": "blocked",
  "index_write": false,
  "limits": {
-  "max_steps": 8
+  "max_steps": 8,
+  "max_llm_assists": 1
  },
  "results": [
   {
-   "schema": "reasoning-rotation-v1",
+   "schema": "reasoning-rotation-v2",
    "claim_status": "UNVERIFIED_HYPOTHESIS",
    "promotion": "blocked",
    "index_write": false,
    "problem": {
     "kind": "arithmetic",
     "text": "2**256 - 2**32 - 977",
-    "note": "secp256k1 field prime -> math node should settle"
+    "note": "field prime -> math node settles"
    },
    "classify": {
     "candidates": [],
@@ -26,13 +27,16 @@
    },
    "limits": {
     "max_steps": 8,
+    "max_llm_assists": 1,
     "allow_reframe_retry": true
    },
+   "llm_assist": null,
    "verdict": {
     "settled": true,
     "settled_by": "math",
     "direction": null,
     "value": "115792089237316195423570985008687907853269984665640564039457584007908834671663",
+    "assisted_by_llm": false,
     "wall": null
    },
    "steps": 1,
@@ -46,20 +50,20 @@
      "value": "115792089237316195423570985008687907853269984665640564039457584007908834671663",
      "detail": "recomputed with exact fractions independently of the solver",
      "applied_nodes": [],
-     "elapsed_ms": 2058.42
+     "elapsed_ms": 1673.2
     }
    ],
-   "note": "secp256k1 field prime -> math node should settle"
+   "note": "field prime -> math node settles"
   },
   {
-   "schema": "reasoning-rotation-v1",
+   "schema": "reasoning-rotation-v2",
    "claim_status": "UNVERIFIED_HYPOTHESIS",
    "promotion": "blocked",
    "index_write": false,
    "problem": {
     "kind": "identity",
     "text": "Show (a + r*d) - (b + r*d) = a - b",
-    "note": "reuse crux: d cancels on subtraction -> derive node should settle (supported)"
+    "note": "reuse crux -> derive settles (supported)"
    },
    "classify": {
     "candidates": [],
@@ -68,13 +72,16 @@
    },
    "limits": {
     "max_steps": 8,
+    "max_llm_assists": 1,
     "allow_reframe_retry": true
    },
+   "llm_assist": null,
    "verdict": {
     "settled": true,
     "settled_by": "derive",
     "direction": "supported",
     "value": "identity holds",
+    "assisted_by_llm": false,
     "wall": null
    },
    "steps": 1,
@@ -88,20 +95,20 @@
      "value": "identity holds",
      "detail": "None",
      "applied_nodes": [],
-     "elapsed_ms": 252.21
+     "elapsed_ms": 128.36
     }
    ],
-   "note": "reuse crux: d cancels on subtraction -> derive node should settle (supported)"
+   "note": "reuse crux -> derive settles (supported)"
   },
   {
-   "schema": "reasoning-rotation-v1",
+   "schema": "reasoning-rotation-v2",
    "claim_status": "UNVERIFIED_HYPOTHESIS",
    "promotion": "blocked",
    "index_write": false,
    "problem": {
     "kind": "identity",
     "text": "Show r*d = s*k - h",
-    "note": "conditional, not a free identity -> derive should settle AGAINST (refuted)"
+    "note": "conditional -> derive settles AGAINST (refuted)"
    },
    "classify": {
     "candidates": [],
@@ -110,13 +117,16 @@
    },
    "limits": {
     "max_steps": 8,
+    "max_llm_assists": 1,
     "allow_reframe_retry": true
    },
+   "llm_assist": null,
    "verdict": {
     "settled": true,
     "settled_by": "derive",
     "direction": "against",
     "value": "identity refuted",
+    "assisted_by_llm": false,
     "wall": null
    },
    "steps": 1,
@@ -130,13 +140,13 @@
      "value": "identity refuted",
      "detail": "The two sides differ at the point shown, so the statement is not an identity.",
      "applied_nodes": [],
-     "elapsed_ms": 118.51
+     "elapsed_ms": 119.07
     }
    ],
-   "note": "conditional, not a free identity -> derive should settle AGAINST (refuted)"
+   "note": "conditional -> derive settles AGAINST (refuted)"
   },
   {
-   "schema": "reasoning-rotation-v1",
+   "schema": "reasoning-rotation-v2",
    "claim_status": "UNVERIFIED_HYPOTHESIS",
    "promotion": "blocked",
    "index_write": false,
@@ -145,7 +155,7 @@
     "subject": "nonce reuse",
     "relation": "enables",
     "object": "private key recovery",
-    "note": "attack claim -> reason panel should support"
+    "note": "panel walls (conflict) -> path_check settles supported (grounded path)"
    },
    "classify": {
     "candidates": [],
@@ -154,16 +164,19 @@
    },
    "limits": {
     "max_steps": 8,
+    "max_llm_assists": 1,
     "allow_reframe_retry": true
    },
+   "llm_assist": null,
    "verdict": {
-    "settled": false,
-    "settled_by": null,
-    "direction": null,
-    "value": null,
-    "wall": "every applicable capability hit a wall"
+    "settled": true,
+    "settled_by": "path_check",
+    "direction": "supported",
+    "value": "nonce reuse  ->  solvable linear system  ->  private key recovery",
+    "assisted_by_llm": false,
+    "wall": null
    },
-   "steps": 4,
+   "steps": 2,
    "trace": [
     {
      "index": 0,
@@ -174,46 +187,24 @@
      "value": "consensus=0.881",
      "detail": "supported by abductive, argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.92, structural 0.61.",
      "applied_nodes": 14,
-     "elapsed_ms": 21411.26
+     "elapsed_ms": 43.22
     },
     {
      "index": 1,
-     "capability": "derive",
-     "status": "needs_clarification",
-     "settled": false,
-     "direction": null,
-     "value": null,
-     "detail": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Show <r> is a quadratic resid",
+     "capability": "path_check",
+     "status": "answered",
+     "settled": true,
+     "direction": "supported",
+     "value": "nonce reuse  ->  solvable linear system  ->  private key recovery",
+     "detail": "grounded forward path in KB",
      "applied_nodes": [],
-     "elapsed_ms": 61.88
-    },
-    {
-     "index": 2,
-     "capability": "math",
-     "status": "needs_clarification",
-     "settled": false,
-     "direction": null,
-     "value": "None",
-     "detail": null,
-     "applied_nodes": [],
-     "elapsed_ms": 0.31
-    },
-    {
-     "index": 3,
-     "capability": "reason_panel+context",
-     "status": "inconclusive",
-     "settled": false,
-     "direction": null,
-     "value": "consensus=0.8485",
-     "detail": "supported by argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.84, structural 0.61.",
-     "applied_nodes": [],
-     "elapsed_ms": 309.73
+     "elapsed_ms": 0.06
     }
    ],
-   "note": "attack claim -> reason panel should support"
+   "note": "panel walls (conflict) -> path_check settles supported (grounded path)"
   },
   {
-   "schema": "reasoning-rotation-v1",
+   "schema": "reasoning-rotation-v2",
    "claim_status": "UNVERIFIED_HYPOTHESIS",
    "promotion": "blocked",
    "index_write": false,
@@ -222,7 +213,7 @@
     "subject": "deterministic nonces",
     "relation": "enables",
     "object": "private key recovery",
-    "note": "defense mis-cast as attack -> panel should NOT support (against/inconclusive/wall)"
+    "note": "FALSE claim: panel walls -> path_check settles AGAINST (no attack path from this subject)"
    },
    "classify": {
     "candidates": [],
@@ -231,16 +222,19 @@
    },
    "limits": {
     "max_steps": 8,
+    "max_llm_assists": 1,
     "allow_reframe_retry": true
    },
+   "llm_assist": null,
    "verdict": {
-    "settled": false,
-    "settled_by": null,
-    "direction": null,
-    "value": null,
-    "wall": "every applicable capability hit a wall"
+    "settled": true,
+    "settled_by": "path_check",
+    "direction": "against",
+    "value": "'private key recovery' not reachable from 'deterministic nonces'",
+    "assisted_by_llm": false,
+    "wall": null
    },
-   "steps": 4,
+   "steps": 2,
    "trace": [
     {
      "index": 0,
@@ -251,46 +245,24 @@
      "value": "consensus=0.881",
      "detail": "supported by abductive, argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.92, structural 0.61.",
      "applied_nodes": 14,
-     "elapsed_ms": 507.04
+     "elapsed_ms": 28.96
     },
     {
      "index": 1,
-     "capability": "derive",
-     "status": "needs_clarification",
-     "settled": false,
-     "direction": null,
-     "value": null,
-     "detail": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Show <r> is a quadratic resid",
+     "capability": "path_check",
+     "status": "answered",
+     "settled": true,
+     "direction": "against",
+     "value": "'private key recovery' not reachable from 'deterministic nonces'",
+     "detail": "no grounded mechanism path in KB (unsupported)",
      "applied_nodes": [],
-     "elapsed_ms": 72.79
-    },
-    {
-     "index": 2,
-     "capability": "math",
-     "status": "needs_clarification",
-     "settled": false,
-     "direction": null,
-     "value": "None",
-     "detail": null,
-     "applied_nodes": [],
-     "elapsed_ms": 0.28
-    },
-    {
-     "index": 3,
-     "capability": "reason_panel+context",
-     "status": "inconclusive",
-     "settled": false,
-     "direction": null,
-     "value": "consensus=0.8485",
-     "detail": "supported by argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.84, structural 0.61.",
-     "applied_nodes": [],
-     "elapsed_ms": 47.06
+     "elapsed_ms": 0.06
     }
    ],
-   "note": "defense mis-cast as attack -> panel should NOT support (against/inconclusive/wall)"
+   "note": "FALSE claim: panel walls -> path_check settles AGAINST (no attack path from this subject)"
   },
   {
-   "schema": "reasoning-rotation-v1",
+   "schema": "reasoning-rotation-v2",
    "claim_status": "UNVERIFIED_HYPOTHESIS",
    "promotion": "blocked",
    "index_write": false,
@@ -299,7 +271,7 @@
     "subject": "the hidden number problem",
     "relation": "enables",
     "object": "private key recovery",
-    "note": "HNP claim -> panel should support"
+    "note": "panel walls -> path_check settles supported"
    },
    "classify": {
     "candidates": [],
@@ -308,16 +280,19 @@
    },
    "limits": {
     "max_steps": 8,
+    "max_llm_assists": 1,
     "allow_reframe_retry": true
    },
+   "llm_assist": null,
    "verdict": {
-    "settled": false,
-    "settled_by": null,
-    "direction": null,
-    "value": null,
-    "wall": "every applicable capability hit a wall"
+    "settled": true,
+    "settled_by": "path_check",
+    "direction": "supported",
+    "value": "the hidden number problem  ->  private key recovery",
+    "assisted_by_llm": false,
+    "wall": null
    },
-   "steps": 4,
+   "steps": 2,
    "trace": [
     {
      "index": 0,
@@ -328,21 +303,75 @@
      "value": "consensus=0.881",
      "detail": "supported by abductive, argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.92, structural 0.61.",
      "applied_nodes": 14,
-     "elapsed_ms": 150.65
+     "elapsed_ms": 25.8
     },
     {
      "index": 1,
-     "capability": "derive",
-     "status": "needs_clarification",
+     "capability": "path_check",
+     "status": "answered",
+     "settled": true,
+     "direction": "supported",
+     "value": "the hidden number problem  ->  private key recovery",
+     "detail": "grounded forward path in KB",
+     "applied_nodes": [],
+     "elapsed_ms": 0.05
+    }
+   ],
+   "note": "panel walls -> path_check settles supported"
+  },
+  {
+   "schema": "reasoning-rotation-v2",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "problem": {
+    "kind": "question",
+    "text": "What single measure most improves ECDSA nonce safety?",
+    "note": "walls every deterministic node -> LLM reframes -> path_check verifies"
+   },
+   "classify": {
+    "candidates": [],
+    "primary": null,
+    "math_trigger": false
+   },
+   "limits": {
+    "max_steps": 8,
+    "max_llm_assists": 1,
+    "allow_reframe_retry": true
+   },
+   "llm_assist": {
+    "action": "reframe",
+    "rationale": "The question is under-specified for a calculator or an identity prover. The grounded, checkable form of 'what most improves nonce safety' is the claim that deterministic nonces (RFC 6979) support ECDSA security -- path_check can confirm that against the KB.",
+    "reframe": {
+     "kind": "claim",
+     "subject": "deterministic nonces",
+     "relation": "support",
+     "object": "ECDSA security"
+    }
+   },
+   "verdict": {
+    "settled": true,
+    "settled_by": "llm\u2192path_check",
+    "direction": "supported",
+    "value": "deterministic nonces  ->  ECDSA security",
+    "assisted_by_llm": true,
+    "wall": null
+   },
+   "steps": 6,
+   "trace": [
+    {
+     "index": 0,
+     "capability": "reason_panel",
+     "status": "not_applicable",
      "settled": false,
      "direction": null,
      "value": null,
-     "detail": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Show <r> is a quadratic resid",
+     "detail": "needs a (subject, relation, object) claim",
      "applied_nodes": [],
-     "elapsed_ms": 64.98
+     "elapsed_ms": 0.0
     },
     {
-     "index": 2,
+     "index": 1,
      "capability": "math",
      "status": "needs_clarification",
      "settled": false,
@@ -350,21 +379,54 @@
      "value": "None",
      "detail": null,
      "applied_nodes": [],
-     "elapsed_ms": 0.28
+     "elapsed_ms": 1664.99
+    },
+    {
+     "index": 2,
+     "capability": "derive",
+     "status": "needs_clarification",
+     "settled": false,
+     "direction": null,
+     "value": null,
+     "detail": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Show <r> is a quadratic resid",
+     "applied_nodes": [],
+     "elapsed_ms": 57.07
     },
     {
      "index": 3,
-     "capability": "reason_panel+context",
-     "status": "inconclusive",
+     "capability": "llm_assist",
+     "status": "reframe",
      "settled": false,
      "direction": null,
-     "value": "consensus=0.8485",
-     "detail": "supported by argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.84, structural 0.61.",
+     "value": "deterministic nonces -support-> ECDSA security",
+     "detail": "The question is under-specified for a calculator or an identity prover. The grounded, checkable form of 'what most improves nonce safety' is the claim that deterministic nonces (RFC 6979) support ECDS",
      "applied_nodes": [],
-     "elapsed_ms": 45.31
+     "elapsed_ms": null
+    },
+    {
+     "index": 4,
+     "capability": "\u21b3 reason_panel",
+     "status": "conflict",
+     "settled": false,
+     "direction": null,
+     "value": "consensus=0.2738",
+     "detail": "supported by abductive, argumentation, nonmonotonic; but weak on causal, compositional, counterfactual, deductive, evidential, fuzzy, inductive, modal, possibilistic, probabilistic; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.40, uncertainty 0.22, structural 0.17.",
+     "applied_nodes": 14,
+     "elapsed_ms": 29.94
+    },
+    {
+     "index": 5,
+     "capability": "\u21b3 path_check",
+     "status": "answered",
+     "settled": true,
+     "direction": "supported",
+     "value": "deterministic nonces  ->  ECDSA security",
+     "detail": "grounded forward path in KB",
+     "applied_nodes": [],
+     "elapsed_ms": 0.05
     }
    ],
-   "note": "HNP claim -> panel should support"
+   "note": "walls every deterministic node -> LLM reframes -> path_check verifies"
   }
  ]
 }

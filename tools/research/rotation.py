@@ -1,24 +1,21 @@
 """Bounded reasoning-rotation controller.
 
 Composes the engine's EXISTING capabilities into a fallback/rotation loop:
-  * meta-classifier  (cpu_llm.classifier.specialist_plan / math_trigger / inference_prompt) -- plans the order
+  * meta-classifier  (cpu_llm.classifier) -- plans the order
   * the 18 reasoning nodes  (app.reason_about -> logic / uncertainty / structural panel, incl. deductive & abductive)
+  * path_check  (cpu_llm.frontier.build_graph) -- is there a grounded forward path subject -> object in the KB?
   * math node  (app.ask(text, compute=True)) -- exact arithmetic / equation checking
   * derive node  (cpu_llm.derive_node.derive) -- symbolic identity proof / refutation
+  * llm_assist  (optional, last resort) -- an LLM contributor that REFRAMES a stuck sub-problem into a form a
+    deterministic node can settle. Its suggestion is always re-verified deterministically; it never produces
+    the final verdict (the LLM is a contributor, not the authority; deterministic controls are not overridden
+    by model responses).
 
-When one capability hits a WALL (cannot settle the sub-problem) the controller ROTATES to the next
-applicable capability. Rotation is HARD-BOUNDED by ``limits.max_steps`` (no unbounded recursion) and every
-step is logged to a trace for inspection and learning. Advisory only: nothing is promoted or indexed; every
-verdict is an UNVERIFIED_HYPOTHESIS.
+When one capability hits a WALL the controller ROTATES to the next. Rotation is HARD-BOUNDED
+(``limits.max_steps`` and ``limits.max_llm_assists``) so there is no unbounded recursion, and every step is
+logged. Advisory only: nothing is promoted or indexed; every verdict is an UNVERIFIED_HYPOTHESIS.
 
-This settles *sub-problems* with whichever node can, or reports honestly that none could. It does not and
-cannot break the ECDLP -- composing bounded tools never lowers that problem's complexity class.
-
-A problem is a dict:
-  {"kind": "arithmetic", "text": "2**256 - 2**32 - 977", "expect": "<optional str>"}
-  {"kind": "identity",   "text": "Show (a + r*d) - (b + r*d) = a - b"}
-  {"kind": "claim",      "subject": "...", "relation": "enables", "object": "...", "premises": [...]}
-  {"kind": "question",   "text": "..."}
+This settles *sub-problems* or reports honestly that none could. It does not and cannot break the ECDLP.
 """
 from __future__ import annotations
 
@@ -26,25 +23,28 @@ import time
 from dataclasses import dataclass, field, asdict
 
 
-SCHEMA = "reasoning-rotation-v1"
+SCHEMA = "reasoning-rotation-v2"
 
-# reason_about consensus thresholds (mirror cpu_llm.reasoning.aggregate)
 PANEL_HIGH = 0.70
 PANEL_LOW = 0.35
 
-# capability order per problem kind (first applicable, rotate on a wall)
+# deterministic capability order per kind; llm_assist is appended by run() as the final fallback.
 PLANS = {
     "arithmetic": ["math", "derive", "reason_panel"],
     "identity": ["derive", "math", "reason_panel"],
-    "claim": ["reason_panel", "derive", "math"],
+    "claim": ["reason_panel", "path_check", "derive", "math"],
     "question": ["reason_panel", "math", "derive"],
 }
+
+# LLM actions that produce a reframed problem to re-verify deterministically; "give_up" does not.
+_RESOLVE_ACTIONS = {"reframe", "counter_evidence", "decompose"}
 
 
 @dataclass
 class RotationLimits:
-    max_steps: int = 8            # hard ceiling on capability attempts (bounds rotation)
-    allow_reframe_retry: bool = True   # at most one reframe pass if nothing settled
+    max_steps: int = 8               # ceiling on deterministic capability attempts per problem
+    max_llm_assists: int = 1         # ceiling on LLM reframe rounds (fallback-of-the-fallback depth)
+    allow_reframe_retry: bool = True
 
 
 @dataclass
@@ -53,7 +53,7 @@ class Step:
     capability: str
     status: str
     settled: bool
-    direction: str | None = None      # supported | against | None
+    direction: str | None = None
     value: str | None = None
     detail: str | None = None
     applied_nodes: list = field(default_factory=list)
@@ -61,18 +61,14 @@ class Step:
 
 
 def _classify(message):
-    """Meta-classifier planning signal (logged; does not itself solve)."""
     from cpu_llm import classifier
     try:
         plan = classifier.specialist_plan(message)
-        math_hit = bool(classifier.math_trigger(message))
         return dict(candidates=plan.get("candidates"), primary=plan.get("primary_candidate"),
-                    math_trigger=math_hit)
+                    math_trigger=bool(classifier.math_trigger(message)))
     except Exception as exc:  # noqa: BLE001
         return dict(error=str(exc)[:160])
 
-
-# ---- capability adapters: each returns (status, settled, direction, value, detail, applied_nodes) ----
 
 _MATH_SETTLED = {"computed", "computed_approximate", "answered", "evidence_quote", "derived_inference"}
 
@@ -89,9 +85,7 @@ def _cap_math(app, problem):
 
 def _cap_derive(problem):
     from cpu_llm.derive_node import derive
-    text = problem.get("text") or ""
-    # derive proves identities; map a claim/arith into a show-form only when the caller gave one
-    r = derive(text)
+    r = derive(problem.get("text") or "")
     status = r.get("status")
     if status in ("derived", "derived_approximate"):
         return status, True, "supported", "identity holds", str(r.get("reason"))[:160], []
@@ -100,16 +94,19 @@ def _cap_derive(problem):
     return status, False, None, None, str(r.get("reason"))[:160], []
 
 
-def _cap_reason_panel(app, problem):
+def _cap_reason_panel(app, problem, *, context=False):
     s, rel, o = problem.get("subject"), problem.get("relation"), problem.get("object")
     if not (s and rel and o):
         return "not_applicable", False, None, None, "needs a (subject, relation, object) claim", []
-    ev = app.reason_about(s, rel, o, premises=problem.get("premises") or ())
-    consensus = ev.get("consensus")
-    conflict = bool(ev.get("conflict"))
-    applied = [n.get("node") for n in (ev.get("applied") or [])] if isinstance(ev.get("applied"), list) else \
-        (ev.get("applied") or [])
-    if consensus is None or not applied:
+    ev = app.reason_about(s, rel, o, premises=problem.get("premises") or (), context=context)
+    consensus, conflict = ev.get("consensus"), bool(ev.get("conflict"))
+    raw = ev.get("applied")
+    if isinstance(raw, list):
+        applied = [n.get("node") if isinstance(n, dict) else n for n in raw]
+    else:
+        applied = raw  # aggregate reports an int count
+    has_nodes = bool(applied)
+    if consensus is None or not has_nodes:
         return "no_applicable_nodes", False, None, None, ev.get("consensus_note"), applied
     if conflict:
         return "conflict", False, None, f"consensus={consensus}", ev.get("rationale"), applied
@@ -120,70 +117,146 @@ def _cap_reason_panel(app, problem):
     return "inconclusive", False, None, f"consensus={consensus}", ev.get("rationale"), applied
 
 
-def _run_capability(cap, app, problem):
+def _cap_path_check(context, problem):
+    """Grounded check: is object forward-reachable from subject in the KB relation graph?
+
+    Forward reachability (BFS over non-hedged forward edges), so a mid-chain subject still counts. A reachable
+    object settles the mechanism claim 'supported' with the grounded chain; an unreachable one settles it
+    'against' as unsupported-by-KB (no grounded mechanism), not as a proof of impossibility.
+    """
+    from collections import deque
+    graph = (context or {}).get("graph")
+    if graph is None:
+        return "no_graph", False, None, None, "no KB graph supplied", []
+    adj, term_key = graph["adj"], graph["term_key"]
+    s, o = problem.get("subject"), problem.get("object")
+    if not (s and o):
+        return "not_applicable", False, None, None, "needs subject and object", []
+    sk, ok = term_key(s), term_key(o)
+    seen, parent, dq, found = {sk}, {}, deque([sk]), (sk == ok)
+    while dq and not found:
+        cur = dq.popleft()
+        for e in adj.get(cur, []):
+            nk = e["to"]
+            if nk not in seen:
+                seen.add(nk)
+                parent[nk] = (cur, e)
+                if nk == ok:
+                    found = True
+                    break
+                dq.append(nk)
+    if found and ok in parent:
+        labels, node = [], ok
+        while node != sk:
+            cur, e = parent[node]
+            labels.append(e["object"])
+            node = cur
+        chain = "  ->  ".join([s] + list(reversed(labels)))
+        return "answered", True, "supported", chain, "grounded forward path in KB", []
+    if found:  # subject == object edge case
+        return "answered", True, "supported", s, "trivial", []
+    return "answered", True, "against", f"{o!r} not reachable from {s!r}", \
+        "no grounded mechanism path in KB (unsupported)", []
+
+
+def _run_capability(cap, app, problem, context):
     started = time.perf_counter()
     try:
         if cap == "math":
-            status, settled, direction, value, detail, nodes = _cap_math(app, problem)
+            r = _cap_math(app, problem)
         elif cap == "derive":
-            status, settled, direction, value, detail, nodes = _cap_derive(problem)
+            r = _cap_derive(problem)
         elif cap == "reason_panel":
-            status, settled, direction, value, detail, nodes = _cap_reason_panel(app, problem)
+            r = _cap_reason_panel(app, problem)
+        elif cap == "path_check":
+            r = _cap_path_check(context, problem)
         else:
-            status, settled, direction, value, detail, nodes = "unknown_capability", False, None, None, cap, []
+            r = ("unknown_capability", False, None, None, cap, [])
     except Exception as exc:  # noqa: BLE001
-        status, settled, direction, value, detail, nodes = "error", False, None, None, str(exc)[:200], []
-    elapsed = round((time.perf_counter() - started) * 1000, 2)
-    return status, settled, direction, value, detail, nodes, elapsed
+        r = ("error", False, None, None, str(exc)[:200], [])
+    status, settled, direction, value, detail, nodes = r
+    return status, settled, direction, value, detail, nodes, round((time.perf_counter() - started) * 1000, 2)
 
 
-def run(problem, app, *, limits=None):
-    """Rotate capabilities until one settles the problem or the bounded plan is exhausted."""
+def _assist_request(problem, trace):
+    """A structured, provenance-safe prompt for the LLM contributor. No credentials, no secrets."""
+    return dict(
+        problem={k: v for k, v in problem.items() if k != "premises"},
+        walls=[dict(capability=s.capability, status=s.status, detail=s.detail) for s in trace],
+        instruction=(
+            "Every deterministic node hit a wall on this sub-problem. As an advisory contributor (NOT the "
+            "authority), propose ONE reframing into a form a deterministic node can settle: an 'identity' "
+            "(text 'Show A = B') for the derive node, an 'arithmetic' (text expression) for the math node, or "
+            "a 'claim' (subject/relation/object) for path_check or the reason panel. Return "
+            "{action, reframe, rationale}. action in {reframe, counter_evidence, decompose, give_up}. Your "
+            "reframing WILL be re-verified deterministically and can never be the final verdict."),
+    )
+
+
+def run(problem, app, *, context=None, llm_fn=None, limits=None, _llm_budget=None):
+    """Rotate capabilities until one settles the problem or the bounded plan (and optional LLM) is exhausted."""
     limits = limits or RotationLimits()
+    if _llm_budget is None:
+        _llm_budget = limits.max_llm_assists
     kind = problem.get("kind", "question")
     plan = list(PLANS.get(kind, PLANS["question"]))
-    classify = _classify(problem.get("text") or problem.get("object") or "")
 
     trace, settled_step, idx = [], None, 0
     for cap in plan:
         if idx >= limits.max_steps:
             break
-        status, settled, direction, value, detail, nodes, ms = _run_capability(cap, app, problem)
-        step = Step(index=idx, capability=cap, status=status, settled=settled, direction=direction,
-                    value=value, detail=detail, applied_nodes=nodes, elapsed_ms=ms)
+        status, settled, direction, value, detail, nodes, ms = _run_capability(cap, app, problem, context)
+        step = Step(idx, cap, status, settled, direction, value, detail, nodes, ms)
         trace.append(step)
         idx += 1
         if settled:
             settled_step = step
             break
 
-    # bounded reframe retry: if a claim never settled, try its reason-panel once more with context
-    if settled_step is None and limits.allow_reframe_retry and kind == "claim" and idx < limits.max_steps:
-        s, rel, o = problem.get("subject"), problem.get("relation"), problem.get("object")
-        started = time.perf_counter()
+    assist = None
+    # Last resort: the LLM contributor reframes the stuck problem; the reframing is re-verified below.
+    if settled_step is None and llm_fn is not None and _llm_budget > 0:
+        req = _assist_request(problem, trace)
         try:
-            ev = app.reason_about(s, rel, o, premises=problem.get("premises") or (), context=True)
-            consensus = ev.get("consensus")
-            conflict = bool(ev.get("conflict"))
-            settled = consensus is not None and not conflict and (consensus >= PANEL_HIGH or consensus <= PANEL_LOW)
-            direction = ("supported" if (consensus or 0) >= PANEL_HIGH else "against") if settled else None
-            step = Step(index=idx, capability="reason_panel+context", status=("answered" if settled else "inconclusive"),
-                        settled=settled, direction=direction, value=f"consensus={consensus}",
-                        detail=ev.get("rationale"), elapsed_ms=round((time.perf_counter() - started) * 1000, 2))
-            trace.append(step)
-            if settled:
-                settled_step = step
-        except Exception:  # noqa: BLE001
-            pass
+            suggestion = llm_fn(req) or {}
+        except Exception as exc:  # noqa: BLE001
+            suggestion = {"action": "error", "rationale": str(exc)[:160]}
+        action = suggestion.get("action")
+        reframe = suggestion.get("reframe")
+        trace.append(Step(idx, "llm_assist", action or "none", False, None,
+                          (reframe or {}).get("text") or _triple(reframe), str(suggestion.get("rationale"))[:200]))
+        idx += 1
+        assist = dict(action=action, rationale=suggestion.get("rationale"), reframe=reframe)
+        if action in _RESOLVE_ACTIONS and reframe:
+            sub = run(reframe, app, context=context, llm_fn=llm_fn, limits=limits, _llm_budget=_llm_budget - 1)
+            for sd in sub["trace"]:
+                fields = {f: sd.get(f) for f in Step.__dataclass_fields__}
+                fields["index"] = len(trace)
+                fields["capability"] = "↳ " + str(fields.get("capability"))
+                trace.append(Step(**fields))
+            if sub["verdict"]["settled"]:
+                settled_step = Step(len(trace), "llm→" + str(sub["verdict"]["settled_by"]),
+                                    "answered", True, sub["verdict"]["direction"], sub["verdict"]["value"],
+                                    "reframed by LLM, verified deterministically")
 
     verdict = dict(
         settled=settled_step is not None,
         settled_by=settled_step.capability if settled_step else None,
         direction=settled_step.direction if settled_step else None,
         value=settled_step.value if settled_step else None,
-        wall="every applicable capability hit a wall" if settled_step is None else None,
+        assisted_by_llm=bool(assist and settled_step and settled_step.capability.startswith("llm→")),
+        wall=None if settled_step else "every applicable capability (and the LLM fallback) hit a wall",
     )
     return dict(schema=SCHEMA, claim_status="UNVERIFIED_HYPOTHESIS", promotion="blocked", index_write=False,
                 problem={k: v for k, v in problem.items() if k != "premises"},
-                classify=classify, limits=asdict(limits), verdict=verdict,
+                classify=_classify(problem.get("text") or problem.get("object") or ""),
+                limits=asdict(limits), llm_assist=assist, verdict=verdict,
                 steps=len(trace), trace=[asdict(s) for s in trace])
+
+
+def _triple(reframe):
+    if not reframe:
+        return None
+    if reframe.get("subject"):
+        return f"{reframe['subject']} -{reframe.get('relation')}-> {reframe.get('object')}"
+    return None
