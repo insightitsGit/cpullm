@@ -464,7 +464,7 @@ def augment_retrieved_inference(response, message, *, as_of=None, scope=None):
     return response
 
 
-def execute_inference(app, message, request, *, caller=None, as_of=None, strict=False):
+def execute_inference(app, message, request, *, caller=None, as_of=None, strict=False, reasoning_strategy='exhaustive'):
     from cpu_llm.invention import _snapshot
     from cpu_llm.pipeline import _caller_for
 
@@ -503,7 +503,24 @@ def execute_inference(app, message, request, *, caller=None, as_of=None, strict=
         elif request.mode == 'inductive':
             body += '\nStatistical note: this estimate depends on sampling and independence assumptions.'
         return finish(status, body)
-    receipt = deduce(rows, request, snapshot=when, scope=sorted(allowed) if allowed is not None else None)
+    if reasoning_strategy == "shared_goal":
+        from cpu_llm.reasoning_context import ReasoningContext
+        from cpu_llm.reasoning_router import route
+        from dataclasses import asdict
+        try:
+            reasoning = ReasoningContext(rows=rows, scope=sorted(allowed) if allowed is not None else None,
+                                         snapshot=when, allowed_tools=["logical"], max_calls=1)
+            execution = route(reasoning, dict(kind="deduction", arguments=dict(request=asdict(request))))
+            tool_result = execution["result"]
+            if not tool_result["replay_verified"]:
+                return finish("partial", "Shared reasoning receipt could not be verified.")
+            receipt = tool_result["receipt"]
+        except (ValueError, RuntimeError):
+            return finish("partial", "Shared reasoning could not complete within its supported contract.")
+    elif reasoning_strategy == "exhaustive":
+        receipt = deduce(rows, request, snapshot=when, scope=sorted(allowed) if allowed is not None else None)
+    else:
+        return finish("unsupported", "Unknown reasoning strategy.")
     result["inference"] = receipt
     result["judgment"] = dict(outcome=receipt["verdict"], verification="replayed_rule_proof")
     for step in receipt["proof"]:
