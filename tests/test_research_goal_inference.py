@@ -126,3 +126,32 @@ def test_goal_physical():
     req=InferenceRequest("Alpha","located_in","Gamma")
     assert goal_deduce(source,req)["verdict"]=="INSUFFICIENT_SUPPORT"
     print("GOAL_PHYSICAL="+json.dumps(report))
+
+
+def test_goal_differential_graphs():
+    import random
+    from cpu_llm.research_goal_inference import goal_deduce, verify_goal_receipt
+    from cpu_llm.inference import verify_proof
+    report=[]
+    for rel,phrase in (("bigger_than","is bigger than"),("subclass_of","is a subclass of"),("physical_part_of","is a physical part of")):
+        for seed in range(40):
+            rng=random.Random(seed)
+            names=[f"Node{i}" for i in range(7)]
+            texts=[]
+            for a in names:
+                for b in names:
+                    if a!=b and rng.random()<0.18:
+                        texts.append(f"{a} {phrase} {b}.")
+            if seed%3==0:
+                texts.append(f"Node0 {phrase.replace('is ','is not ',1)} Node6.")
+            source=rows(texts)
+            req=InferenceRequest("Node0",rel,"Node6",max_hops=10)
+            baseline=PreparedInference(source).deduce(req)
+            goal=goal_deduce(source,req)
+            assert verify_proof(goal["proof"],source,req)
+            assert verify_goal_receipt(goal,source)
+            assert goal==goal_deduce(list(reversed(source)),req)
+            report.append(dict(relation=rel,seed=seed,baseline=baseline["verdict"],goal=goal["verdict"],match=baseline["verdict"]==goal["verdict"],texts=texts))
+    print("GOAL_DIFFERENTIAL="+json.dumps(report))
+    # Diagnostic only: disagreements must be reviewed, not hidden by changing expectations.
+    assert len(report)==120
