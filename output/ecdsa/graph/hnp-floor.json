@@ -1,0 +1,31 @@
+{
+  "target": "secp256k1 biased-nonce HNP feasibility floor",
+  "note": "synthetic; success = d*G == Q; one strong BKZ block per case; recovers only from a nonce defect, not the ECDLP",
+  "cases": [
+    {
+      "recovered_d": null,
+      "curve_check": false,
+      "verified": false,
+      "reducer": "fpylll-BKZ(block=30)",
+      "signatures": 80,
+      "nonce_bits": 252,
+      "leaked_msbs": 4,
+      "stages": [
+        {
+          "block": 0,
+          "method": "fpylll-LLL",
+          "verified": false,
+          "seconds": 271.64
+        },
+        {
+          "block": 30,
+          "method": "fpylll-BKZ(block=30)",
+          "verified": false,
+          "seconds": 263.26
+        }
+      ],
+      "leaked_bits": 4,
+      "wall_seconds": 534.9
+    }
+  ]
+}
