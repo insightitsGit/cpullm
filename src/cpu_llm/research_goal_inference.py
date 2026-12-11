@@ -4,9 +4,14 @@ from cpu_llm.inference import PreparedInference, _new_step, _triple, _deduce_pre
 
 class GoalPrepared(PreparedInference):
     def closure(self, request):
-        if request.relation != "bigger_than":
+        if request.relation not in {"bigger_than","subclass_of"}:
             return super().closure(request)
         facts=[f for f in self.facts if f["relation"] in _family(request.relation)]
+        relation=request.relation
+        # Mixed taxonomy rules require the complete existing closure.
+        if any(f["relation"]!=relation for f in facts):
+            return super().closure(request)
+        rule={"bigger_than":"bigger_than.transitive.v1","subclass_of":"taxonomy.transitive.v1"}[relation]
         steps,predicates={},{}
         capped=len(facts)>request.max_predicates
         adjacency=defaultdict(list)
@@ -51,12 +56,12 @@ class GoalPrepared(PreparedInference):
             _,_,b,_=_triple(right)
             depth=max(left["depth"],right["depth"])+1
             if depth>request.max_hops: return None
-            return add(_new_step((a,"bigger_than",b,False),"bigger_than.transitive.v1",[left["id"],right["id"]],None,depth))
+            return add(_new_step((a,relation,b,False),rule,[left["id"],right["id"]],None,depth))
         def prove(a,b):
             chain=path(a,b)
             return build(chain) if chain else None
         target=prove(request.subject,request.object)
-        reverse=prove(request.object,request.subject)
+        reverse=prove(request.object,request.subject) if relation=="bigger_than" else None
         # Match existing selected-proof conflict policy, including negative
         # source predicates and reverse reachability of every proof premise.
         needed=set()
@@ -66,18 +71,18 @@ class GoalPrepared(PreparedInference):
             for p in step["inputs"]: collect(steps[p])
         collect(target)
         collect(reverse)
-        collect(predicates.get((request.subject,"bigger_than",request.object,True)))
+        collect(predicates.get((request.subject,relation,request.object,True)))
         for identifier in sorted(needed):
             a,_,b,negative=_triple(steps[identifier])
-            if not negative: prove(b,a)
-            else: prove(a,b)
+            if not negative and relation=="bigger_than": prove(b,a)
+            elif negative: prove(a,b)
         return steps,predicates,capped,len(facts)
 
 
 def goal_deduce(rows, request, *, scope=None, snapshot=None):
     from cpu_llm.inference import digest
     receipt=GoalPrepared(rows,scope=scope,snapshot=snapshot).deduce(request)
-    receipt["strategy"]="goal-ordering-v1"
+    receipt["strategy"]="goal-transitive-v2"
     receipt.pop("audit_hash")
     receipt["audit_hash"]=digest(receipt)
     return receipt
@@ -85,7 +90,7 @@ def goal_deduce(rows, request, *, scope=None, snapshot=None):
 def verify_goal_receipt(receipt, rows):
     from cpu_llm.inference import InferenceRequest
     try:
-        if receipt.get("strategy")!="goal-ordering-v1": return False
+        if receipt.get("strategy")!="goal-transitive-v2": return False
         return goal_deduce(rows,InferenceRequest(**receipt["request"]),scope=receipt["scope"],snapshot=receipt["snapshot"])==receipt
     except (KeyError,TypeError,ValueError):
         return False
