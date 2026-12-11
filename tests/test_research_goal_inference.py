@@ -32,3 +32,28 @@ def test_goal_conflicts():
     source=rows(["Alpha is bigger than Beta."])
     assert GoalPrepared(source).deduce(req)["verdict"]=="INSUFFICIENT_SUPPORT"
     assert GoalPrepared(rows(["Alpha is bigger than Beta.","Beta is bigger than Gamma."])).deduce(InferenceRequest("Alpha","bigger_than","Gamma",max_operations=1))["verdict"]=="BUDGET_EXHAUSTED"
+
+
+def test_goal_adversarial():
+    from cpu_llm.research_goal_inference import goal_deduce, verify_goal_receipt
+    import copy
+    cases=[
+        (["Alpha is bigger than Beta.","Beta is bigger than Gamma.","Alpha is bigger than Delta.","Delta is bigger than Gamma."],"ENTAILED_BY_RULES"),
+        (["Alpha is bigger than Beta.","Beta is bigger than Gamma.","Gamma is bigger than Delta.","Delta is bigger than Alpha."],"CONFLICT"),
+        (["Alpha is bigger than Beta.","Delta is bigger than Gamma."],"INSUFFICIENT_SUPPORT"),
+        (["Gamma is bigger than Beta.","Beta is bigger than Alpha."],"CONTRADICTED_BY_RULES"),
+    ]
+    req=InferenceRequest("Alpha","bigger_than","Gamma",max_hops=10)
+    for texts,expected in cases:
+        source=rows(texts)
+        receipt=goal_deduce(source,req)
+        assert receipt["verdict"]==expected
+        assert PreparedInference(source).deduce(req)["verdict"]==expected
+        assert verify_goal_receipt(receipt,source)
+        assert verify_goal_receipt(receipt,list(reversed(source)))
+        tampered=copy.deepcopy(receipt)
+        tampered["verdict"]="INVALID"
+        assert not verify_goal_receipt(tampered,source)
+        assert not verify_goal_receipt(receipt,source[:-1])
+    source=rows(cases[0][0])
+    assert goal_deduce(source,req,scope=["d-0"])["verdict"]=="INSUFFICIENT_SUPPORT"
