@@ -23,3 +23,61 @@ Exact lexical identity only; no alias merging or semantic parser expansion. The 
 Snapshot scanning is not indexed retrieval. Input size caps are not hard time/RSS caps.
 Subset proof receipts do not certify completeness over the original snapshot.
 No tests or real benchmark runs have been verified in the airplane chat environment.
+
+
+## Living implementation specification — 2026-12-10
+
+Parent: codex/travel-research-handoff. Research branch: research/long-context-multihop.
+Goal: determine whether existing CPU-LLM retrieval and reasoning mechanisms recover distant, low-query-similarity evidence and produce independently verified multi-hop conclusions. Do not equate retrieval success with reasoning success.
+
+### Work ledger
+| Step | State | Evidence |
+|---|---|---|
+| Inspect existing inference, graph, cycle and channel architecture | Source reviewed | Existing modules and design docs |
+| Temporary PostgreSQL installation | Blocked | No package/network access in chat runtime |
+| Standalone in-memory transitive closure pilot | Executed, simplified | 2–10 edges succeeded in selected cases; 20 edges and high distractor counts exposed depth/operation caps |
+| Standalone TF-IDF versus graph pilot | Executed, simplified | Six synthetic cases; top-8 baseline disadvantaged by evidence budget |
+| Equal-output-budget audit | Executed, simplified | Both methods recovered all evidence on four easy corpora, 20 order permutations each |
+| Connected distractor audit | Executed, simplified | TF-IDF complete recall 0/20 per configuration; graph 20/20; fixed synthetic corpora, not independent samples |
+| Research branch and in-memory inference adapter | Committed, untested | 80f2fd3 |
+| Initial regression tests and verdict corrections | Committed, untested | 8c1fe97, f631a20 |
+| Scope, competing paths and proof replay tests | Committed, untested | f5101fc |
+| Symbolic graph and channel adapter | Committed, untested | d1a1d02 |
+| Symbolic regression tests | Committed, untested | 0ce4d5a |
+| Endpoint encoder injection | Committed, untested | 9c599e4 |
+| Input and edge caps | Committed, untested | 91650ed |
+| Research protocol | Committed | 856c4b4 |
+
+Pilot scripts/results were created in the chat sandbox, not committed to this repository. Recover and archive them before claiming repository-level reproducibility. No actual CPU-LLM benchmark results have been produced by this research branch yet.
+
+### Architecture and invariants
+Authorized snapshot -> original inference and graph extraction -> symbolic/optional learned candidate discovery -> union of candidate source chunks -> original PreparedInference -> independently replayed proof.
+Storage is replaceable; inference rules are not replaced. Vector scores nominate, never establish facts. Preserve exact source spans, negative evidence, version metadata and authorization. Do not silently truncate or merge ambiguous identities. Subset receipts are not full-snapshot completeness guarantees.
+
+### Remaining work in execution order
+- [ ] P0 Audit adapter against exact upstream signatures and data structures (extract_facts, edge_record, key, evaluate_connection, tensor fields and channel receipt keys). Fix any mismatches before further claims.
+- [ ] P0 Run original inference tests and all nine new test functions; record actual counts, failures, environment and commit SHA.
+- [ ] P0 Verify scope isolation, deterministic ordering, negative evidence, independent receipt replay and cap behavior; add explicit resource-limit tests.
+- [ ] P0 Archive pilot scripts and JSON results with provenance; distinguish prototypes from actual engine.
+- [ ] P1 Refactor repeated snapshot preparation and closure calls; measure extraction, graph construction, selection and inference separately.
+- [ ] P1 Implement bounded open-path candidate ranking, preserving alternate paths and relevant contradictions; test connected distractors and cap exhaustion.
+- [ ] P1 Expand relation extraction conservatively with exact source-span support, negation, modality and temporal tests; do not conflate containment, location and physical part.
+- [ ] P1 Implement explicit alias evidence and ambiguity handling; no similarity-only identity merges.
+- [ ] P1 Connect real VectorPrism encoder and calibrated channel configuration; verify tensor contracts and batch behavior.
+- [ ] P1 Implement learned candidate ranking/expansion and ablations; current encoder injection alone does not establish a retrieval improvement.
+- [ ] P2 Recover archived real benchmark samples or obtain HotpotQA, MuSiQue and 2WikiMultiHopQA; record dataset versions and splits.
+- [ ] P2 Compare BM25, TF-IDF, iterative retrieval, dense RAG, VectorPrism, symbolic and learned variants, and oracle evidence at matched output budgets; report computational budgets separately.
+- [ ] P2 Measure complete evidence recall, answer accuracy, proof correctness, abstention/conflict, latency and memory; include unsupported questions in denominator.
+- [ ] P2 Run production PostgreSQL/pgvector integration and tenant-isolation checks when infrastructure is available.
+- [ ] P3 Review prior art, reproduce on held-out corpora, document negative results and write final report. No claim of solving long-context reasoning until evidence supports it.
+
+### Acceptance gates
+1. Runtime: original and new regression tests pass on recorded commit.
+2. Safety: no unauthorized source, unsupported inference or silent resource truncation; proofs replay.
+3. Retrieval: measured improvement over strong matched-budget baselines on held-out data, with uncertainty reported.
+4. Reasoning: answer and proof accuracy improve or limitations are explicitly quantified.
+5. Reproduction: scripts, inputs, configuration, results and environment archived.
+6. Production: separate review and explicit merge decision; this branch is experimental.
+
+### Update policy
+After each change append commit SHA, changed files, test command, observed results, blockers and next action. Use states planned, committed/untested, executed/pass, executed/fail, blocked. Never mark a test passed merely because it was written. Preserve negative results.
