@@ -1,0 +1,5 @@
+# Directional spatial reasoning prototype
+Separate experimental mechanism; do not modify existing eight inference rules. Interpret left/right as strict ordering of x coordinates, above/below as strict ordering of y coordinates, in one explicitly named coordinate frame. No inference across frames or axes. No metric distance, rotation, object extent or geometric containment assumptions.
+Normalize inverse relations to directed strict order. Reuse verified bigger_than goal proofs via deterministic synthetic labels; retain original fact mapping and verify by replay. Contradictions follow existing engine policy; reverse-only is insufficient support, not explicit negation. Reject ambiguous or unsupported inputs. This is a structured adapter, not natural-language extraction or production authorization.
+Test inverse directions, transitivity, frame and axis isolation, cycles, deterministic order and proof replay. Later extend to exact rational difference constraints and coordinate transforms only with explicit semantics.
+Prior gate: run 48731568889, 120/120 differential verdict matches, archive b08b94f; physical run 48731289446 archive ce9acb5. Synthetic evidence only.
