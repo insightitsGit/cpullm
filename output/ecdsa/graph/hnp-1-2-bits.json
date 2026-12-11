@@ -1,0 +1,73 @@
+{
+  "target": "secp256k1 biased-nonce HNP, 1-2 leaked bits per nonce",
+  "note": "synthetic instance; success = d*G == Q; recovers key only from a nonce defect, not from breaking ECDLP",
+  "secret_known_to_harness": "0xc5db4706b4c03e91b2956a1ce7c3d0159f4d5b0c7ca17fc85a240b940556e91d",
+  "cases": [
+    {
+      "recovered_d": null,
+      "curve_check": false,
+      "verified": false,
+      "reducer": "skipped",
+      "signatures": 160,
+      "nonce_bits": 254,
+      "leaked_msbs": 2,
+      "stages": [
+        {
+          "block": 0,
+          "method": "fpylll-LLL",
+          "verified": false,
+          "seconds": 570.36
+        },
+        {
+          "block": 20,
+          "method": "fpylll-BKZ(block=20)",
+          "verified": false,
+          "seconds": 735.68
+        },
+        {
+          "block": 30,
+          "method": "skipped",
+          "verified": false,
+          "reason": "deadline"
+        }
+      ],
+      "leaked_bits": 2,
+      "wall_seconds": 1306.05
+    },
+    {
+      "recovered_d": null,
+      "curve_check": false,
+      "verified": false,
+      "reducer": "skipped",
+      "signatures": 330,
+      "nonce_bits": 255,
+      "leaked_msbs": 1,
+      "stages": [
+        {
+          "block": 0,
+          "method": "fpylll-LLL",
+          "verified": false,
+          "seconds": 1098.25
+        },
+        {
+          "block": 20,
+          "method": "fpylll-BKZ(block=20)",
+          "verified": false,
+          "seconds": 1494.47
+        },
+        {
+          "block": 30,
+          "method": "skipped",
+          "verified": false,
+          "reason": "deadline"
+        }
+      ],
+      "leaked_bits": 1,
+      "wall_seconds": 2592.74
+    }
+  ],
+  "summary": {
+    "cases": 2,
+    "recovered": 0
+  }
+}
