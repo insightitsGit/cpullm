@@ -53,3 +53,24 @@ def test_persistent_benchmark(tmp_path):
             report.append(dict(noise=noise,repeat=i,ingest_ms=ingest,baseline_ms=baseline,persistent_ms=elapsed,storage_bytes=path.stat().st_size,examined_edges=result["examined_edges"]))
         db.close()
     print("RELATIONAL_MEMORY="+json.dumps(report))
+
+
+def test_cache(tmp_path):
+    db=RelationalMemory(tmp_path/"cache.db","one")
+    db.put("a","Alpha is bigger than Beta.")
+    db.put("b","Beta is bigger than Gamma.")
+    req=InferenceRequest("Alpha","bigger_than","Gamma")
+    first=db.query(req,cache=True)
+    assert not first["cache_hit"]
+    second=db.query(req,cache=True)
+    assert second["cache_hit"]
+    assert first["result"]==second["result"]
+    assert not db.query(req,scope=["a"],cache=True)["cache_hit"]
+    db.put("c","Alpha is not bigger than Gamma.")
+    conflict=db.query(req,cache=True)
+    assert not conflict["cache_hit"]
+    assert conflict["result"]["verdict"]=="CONFLICT"
+    db.delete("c")
+    assert not db.query(req,cache=True)["cache_hit"]
+    assert db.query(req,cache=True)["result"]["verdict"]=="ENTAILED_BY_RULES"
+    db.close()
