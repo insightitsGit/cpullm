@@ -45,3 +45,20 @@ def test_scope():
     result = explore_inference(rows, InferenceRequest("Alpha", "bigger_than", "Gamma"), scope=["doc-0"])
     assert result["selected_ids"] == ["doc-0"]
     assert result["result"]["verdict"] == "INSUFFICIENT_SUPPORT"
+
+
+def test_symbolic_candidates():
+    from cpu_llm.research_multihop import explore_symbolic
+    rows = [row(0, "Alpha has Beta."), row(1, "Beta has Gamma."),
+            row(2, "Delta has Epsilon.")]
+    result = explore_symbolic(rows, InferenceRequest("Alpha", "has", "Gamma"))
+    assert result["symbolic_candidate_ids"] == ["doc-0", "doc-1"]
+    assert result["learned_channels_used"] is False
+
+def test_symbolic_preserves_conflict():
+    from cpu_llm.research_multihop import explore_symbolic
+    rows = [row(0, "Alpha is bigger than Beta."), row(1, "Beta is bigger than Gamma."),
+            row(2, "Alpha is not bigger than Gamma.")]
+    result = explore_symbolic(rows, InferenceRequest("Alpha", "bigger_than", "Gamma"))
+    assert result["selected_rows"] == 3
+    assert result["result"]["verdict"] == "CONFLICT"
