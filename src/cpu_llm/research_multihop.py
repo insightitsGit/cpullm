@@ -35,3 +35,49 @@ def explore_inference(rows, request, *, scope=None, snapshot=None):
                 evidence_scope="lexical_connected_subset",
                 identity_resolution="exact_normalized_labels",
                 learned_channels_used=False)
+
+
+def explore_symbolic(rows, request, *, scope=None, snapshot=None):
+    """Use existing cycle graph edge construction for candidate discovery.
+
+    Symbolic channels nominate original chunks only; inference independently
+    extracts and verifies predicates. No vector scores or alias merges are assumed.
+    """
+    from cpu_llm.knowledge_graph import extract_facts
+    from cpu_llm.cycle_exploration import edge_record, key
+    prepared = PreparedInference(rows, scope=scope, snapshot=snapshot)
+    adjacency = defaultdict(list)
+    for row in prepared.rows:
+        for fact in extract_facts(row["document_id"], row["chunk_text"]):
+            edge = edge_record(fact)
+            channels = edge["channels"]
+            if not channels["epistemic"]["source_supported"]:
+                continue
+            if not any(c["symbolic_supported"] for c in channels["channels"].values()):
+                continue
+            adjacency[edge["source"]].append(edge)
+            adjacency[edge["target"]].append(edge)
+    queue = deque([key(request.subject), key(request.object)])
+    seen, candidates = set(), set()
+    while queue:
+        node = queue.popleft()
+        if node in seen:
+            continue
+        seen.add(node)
+        for edge in adjacency[node]:
+            candidates.add(edge["document_id"])
+            for endpoint in (edge["source"], edge["target"]):
+                if endpoint not in seen:
+                    queue.append(endpoint)
+    # Never discard negative or other inference predicates simply because the
+    # graph extractor cannot represent them. Union with the inference component.
+    base = explore_inference(prepared.rows, request, scope=scope, snapshot=snapshot)
+    ids = candidates.union(base["selected_ids"])
+    selected = [row for row in prepared.rows if row["document_id"] in ids]
+    receipt = PreparedInference(selected, scope=scope, snapshot=snapshot).deduce(request)
+    return dict(result=receipt, selected_ids=sorted(ids),
+                symbolic_candidate_ids=sorted(candidates),
+                snapshot_rows=len(prepared.rows), selected_rows=len(selected),
+                evidence_scope="lexical_connected_subset",
+                identity_resolution="exact_normalized_labels",
+                learned_channels_used=False)
