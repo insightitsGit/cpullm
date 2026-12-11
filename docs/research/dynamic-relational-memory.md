@@ -16,3 +16,6 @@ Next: strategy-specific goal receipt replay, integrate goal strategy opt-in, ben
 
 ## Integrated results
 Run 48726413754: 29 tests passed. Goal chains 10/20/25/50/100/200/256 all entailed, 19/39/49/99/199/399/511 states. At 256 edges 31.17ms. Integrated 20/50/100/200-edge uncached ms 1.76/4.16/9.38/23.65; cache creation 3.98/8.75/18.37/48.33; hits .131/.200/.343/.639. Single measurements per chain, synthetic ordering only, no general multi-hop claim. Archives 12a6105 and d0471b2. Next: adversarial branching and cycles, scope and receipt tampering, then held-out natural text. No physical chunk partitioning yet.
+
+## Adversarial gate
+Run 48726698026: 28 passed, one failed; archive commit 6a91866. Reverse-only ordering proof returned INSUFFICIENT_SUPPORT rather than expected CONTRADICTED_BY_RULES. Inspection of _deduce_prepared confirms original policy requires explicit negative target for contradiction; reverse is included in proof and conflict checks but not the contradicted verdict branch. Preserve existing policy in parity tests; separately review whether asymmetric reverse should entail negation, with explicit rule and verifier changes. Added explicit negative target case. Rerun pending. Do not claim adversarial gate passed yet.
