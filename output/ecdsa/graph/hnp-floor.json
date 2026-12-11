@@ -3,29 +3,29 @@
   "note": "synthetic; success = d*G == Q; one strong BKZ block per case; recovers only from a nonce defect, not the ECDLP",
   "cases": [
     {
-      "recovered_d": null,
-      "curve_check": false,
-      "verified": false,
-      "reducer": "fpylll-BKZ(block=30)",
-      "signatures": 80,
-      "nonce_bits": 252,
-      "leaked_msbs": 4,
+      "recovered_d": "0xd94ed781ff0a7cb1a502704c33dfc198b9be7572241f15a2ba03b5c341458245",
+      "curve_check": true,
+      "verified": true,
+      "reducer": "fpylll-BKZ(block=20)",
+      "signatures": 50,
+      "nonce_bits": 250,
+      "leaked_msbs": 6,
       "stages": [
         {
           "block": 0,
           "method": "fpylll-LLL",
           "verified": false,
-          "seconds": 271.64
+          "seconds": 101.75
         },
         {
-          "block": 30,
-          "method": "fpylll-BKZ(block=30)",
-          "verified": false,
-          "seconds": 263.26
+          "block": 20,
+          "method": "fpylll-BKZ(block=20)",
+          "verified": true,
+          "seconds": 5.42
         }
       ],
-      "leaked_bits": 4,
-      "wall_seconds": 534.9
+      "leaked_bits": 6,
+      "wall_seconds": 107.17
     }
   ]
 }
