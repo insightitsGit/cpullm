@@ -1,0 +1,370 @@
+{
+ "schema": "ecdsa-rotation-demo-v1",
+ "namespace": "ecdsamath",
+ "rows": 124,
+ "claim_status": "UNVERIFIED_HYPOTHESIS",
+ "promotion": "blocked",
+ "index_write": false,
+ "limits": {
+  "max_steps": 8
+ },
+ "results": [
+  {
+   "schema": "reasoning-rotation-v1",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "problem": {
+    "kind": "arithmetic",
+    "text": "2**256 - 2**32 - 977",
+    "note": "secp256k1 field prime -> math node should settle"
+   },
+   "classify": {
+    "candidates": [],
+    "primary": null,
+    "math_trigger": true
+   },
+   "limits": {
+    "max_steps": 8,
+    "allow_reframe_retry": true
+   },
+   "verdict": {
+    "settled": true,
+    "settled_by": "math",
+    "direction": null,
+    "value": "115792089237316195423570985008687907853269984665640564039457584007908834671663",
+    "wall": null
+   },
+   "steps": 1,
+   "trace": [
+    {
+     "index": 0,
+     "capability": "math",
+     "status": "computed",
+     "settled": true,
+     "direction": null,
+     "value": "115792089237316195423570985008687907853269984665640564039457584007908834671663",
+     "detail": "recomputed with exact fractions independently of the solver",
+     "applied_nodes": [],
+     "elapsed_ms": 2058.42
+    }
+   ],
+   "note": "secp256k1 field prime -> math node should settle"
+  },
+  {
+   "schema": "reasoning-rotation-v1",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "problem": {
+    "kind": "identity",
+    "text": "Show (a + r*d) - (b + r*d) = a - b",
+    "note": "reuse crux: d cancels on subtraction -> derive node should settle (supported)"
+   },
+   "classify": {
+    "candidates": [],
+    "primary": null,
+    "math_trigger": false
+   },
+   "limits": {
+    "max_steps": 8,
+    "allow_reframe_retry": true
+   },
+   "verdict": {
+    "settled": true,
+    "settled_by": "derive",
+    "direction": "supported",
+    "value": "identity holds",
+    "wall": null
+   },
+   "steps": 1,
+   "trace": [
+    {
+     "index": 0,
+     "capability": "derive",
+     "status": "derived",
+     "settled": true,
+     "direction": "supported",
+     "value": "identity holds",
+     "detail": "None",
+     "applied_nodes": [],
+     "elapsed_ms": 252.21
+    }
+   ],
+   "note": "reuse crux: d cancels on subtraction -> derive node should settle (supported)"
+  },
+  {
+   "schema": "reasoning-rotation-v1",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "problem": {
+    "kind": "identity",
+    "text": "Show r*d = s*k - h",
+    "note": "conditional, not a free identity -> derive should settle AGAINST (refuted)"
+   },
+   "classify": {
+    "candidates": [],
+    "primary": null,
+    "math_trigger": false
+   },
+   "limits": {
+    "max_steps": 8,
+    "allow_reframe_retry": true
+   },
+   "verdict": {
+    "settled": true,
+    "settled_by": "derive",
+    "direction": "against",
+    "value": "identity refuted",
+    "wall": null
+   },
+   "steps": 1,
+   "trace": [
+    {
+     "index": 0,
+     "capability": "derive",
+     "status": "refuted",
+     "settled": true,
+     "direction": "against",
+     "value": "identity refuted",
+     "detail": "The two sides differ at the point shown, so the statement is not an identity.",
+     "applied_nodes": [],
+     "elapsed_ms": 118.51
+    }
+   ],
+   "note": "conditional, not a free identity -> derive should settle AGAINST (refuted)"
+  },
+  {
+   "schema": "reasoning-rotation-v1",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "problem": {
+    "kind": "claim",
+    "subject": "nonce reuse",
+    "relation": "enables",
+    "object": "private key recovery",
+    "note": "attack claim -> reason panel should support"
+   },
+   "classify": {
+    "candidates": [],
+    "primary": null,
+    "math_trigger": false
+   },
+   "limits": {
+    "max_steps": 8,
+    "allow_reframe_retry": true
+   },
+   "verdict": {
+    "settled": false,
+    "settled_by": null,
+    "direction": null,
+    "value": null,
+    "wall": "every applicable capability hit a wall"
+   },
+   "steps": 4,
+   "trace": [
+    {
+     "index": 0,
+     "capability": "reason_panel",
+     "status": "conflict",
+     "settled": false,
+     "direction": null,
+     "value": "consensus=0.881",
+     "detail": "supported by abductive, argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.92, structural 0.61.",
+     "applied_nodes": 14,
+     "elapsed_ms": 21411.26
+    },
+    {
+     "index": 1,
+     "capability": "derive",
+     "status": "needs_clarification",
+     "settled": false,
+     "direction": null,
+     "value": null,
+     "detail": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Show <r> is a quadratic resid",
+     "applied_nodes": [],
+     "elapsed_ms": 61.88
+    },
+    {
+     "index": 2,
+     "capability": "math",
+     "status": "needs_clarification",
+     "settled": false,
+     "direction": null,
+     "value": "None",
+     "detail": null,
+     "applied_nodes": [],
+     "elapsed_ms": 0.31
+    },
+    {
+     "index": 3,
+     "capability": "reason_panel+context",
+     "status": "inconclusive",
+     "settled": false,
+     "direction": null,
+     "value": "consensus=0.8485",
+     "detail": "supported by argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.84, structural 0.61.",
+     "applied_nodes": [],
+     "elapsed_ms": 309.73
+    }
+   ],
+   "note": "attack claim -> reason panel should support"
+  },
+  {
+   "schema": "reasoning-rotation-v1",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "problem": {
+    "kind": "claim",
+    "subject": "deterministic nonces",
+    "relation": "enables",
+    "object": "private key recovery",
+    "note": "defense mis-cast as attack -> panel should NOT support (against/inconclusive/wall)"
+   },
+   "classify": {
+    "candidates": [],
+    "primary": null,
+    "math_trigger": false
+   },
+   "limits": {
+    "max_steps": 8,
+    "allow_reframe_retry": true
+   },
+   "verdict": {
+    "settled": false,
+    "settled_by": null,
+    "direction": null,
+    "value": null,
+    "wall": "every applicable capability hit a wall"
+   },
+   "steps": 4,
+   "trace": [
+    {
+     "index": 0,
+     "capability": "reason_panel",
+     "status": "conflict",
+     "settled": false,
+     "direction": null,
+     "value": "consensus=0.881",
+     "detail": "supported by abductive, argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.92, structural 0.61.",
+     "applied_nodes": 14,
+     "elapsed_ms": 507.04
+    },
+    {
+     "index": 1,
+     "capability": "derive",
+     "status": "needs_clarification",
+     "settled": false,
+     "direction": null,
+     "value": null,
+     "detail": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Show <r> is a quadratic resid",
+     "applied_nodes": [],
+     "elapsed_ms": 72.79
+    },
+    {
+     "index": 2,
+     "capability": "math",
+     "status": "needs_clarification",
+     "settled": false,
+     "direction": null,
+     "value": "None",
+     "detail": null,
+     "applied_nodes": [],
+     "elapsed_ms": 0.28
+    },
+    {
+     "index": 3,
+     "capability": "reason_panel+context",
+     "status": "inconclusive",
+     "settled": false,
+     "direction": null,
+     "value": "consensus=0.8485",
+     "detail": "supported by argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.84, structural 0.61.",
+     "applied_nodes": [],
+     "elapsed_ms": 47.06
+    }
+   ],
+   "note": "defense mis-cast as attack -> panel should NOT support (against/inconclusive/wall)"
+  },
+  {
+   "schema": "reasoning-rotation-v1",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "problem": {
+    "kind": "claim",
+    "subject": "the hidden number problem",
+    "relation": "enables",
+    "object": "private key recovery",
+    "note": "HNP claim -> panel should support"
+   },
+   "classify": {
+    "candidates": [],
+    "primary": null,
+    "math_trigger": false
+   },
+   "limits": {
+    "max_steps": 8,
+    "allow_reframe_retry": true
+   },
+   "verdict": {
+    "settled": false,
+    "settled_by": null,
+    "direction": null,
+    "value": null,
+    "wall": "every applicable capability hit a wall"
+   },
+   "steps": 4,
+   "trace": [
+    {
+     "index": 0,
+     "capability": "reason_panel",
+     "status": "conflict",
+     "settled": false,
+     "direction": null,
+     "value": "consensus=0.881",
+     "detail": "supported by abductive, argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.92, structural 0.61.",
+     "applied_nodes": 14,
+     "elapsed_ms": 150.65
+    },
+    {
+     "index": 1,
+     "capability": "derive",
+     "status": "needs_clarification",
+     "settled": false,
+     "direction": null,
+     "value": null,
+     "detail": "Write \"Simplify <expression>\", \"Show <A> = <B>\", \"Show <E> is divisible by <m>\", \"Show sum of <E> for <k> from <a> to <b> = <R>\", \"Show <r> is a quadratic resid",
+     "applied_nodes": [],
+     "elapsed_ms": 64.98
+    },
+    {
+     "index": 2,
+     "capability": "math",
+     "status": "needs_clarification",
+     "settled": false,
+     "direction": null,
+     "value": "None",
+     "detail": null,
+     "applied_nodes": [],
+     "elapsed_ms": 0.28
+    },
+    {
+     "index": 3,
+     "capability": "reason_panel+context",
+     "status": "inconclusive",
+     "settled": false,
+     "direction": null,
+     "value": "consensus=0.8485",
+     "detail": "supported by argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.84, structural 0.61.",
+     "applied_nodes": [],
+     "elapsed_ms": 45.31
+    }
+   ],
+   "note": "HNP claim -> panel should support"
+  }
+ ]
+}
