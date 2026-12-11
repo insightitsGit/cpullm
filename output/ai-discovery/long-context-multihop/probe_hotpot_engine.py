@@ -7,6 +7,8 @@ from cpu_llm.research_multihop import explore_inference
 from cpu_llm.inference import PreparedInference
 
 def main():
+    smoke=PreparedInference([dict(document_id="0:0",chunk_text="Alpha is bigger than Beta.")])
+    assert smoke.facts and smoke.facts[0]["source"]["document_id"]=="0:0"
     root=Path("build/hotpot-return")
     manifest=json.loads((root/"results/manifest.json").read_text())
     import hashlib
@@ -21,7 +23,7 @@ def main():
         rows=[dict(document_id=f"{j}:{k}",chunk_text=s) for j,lines in enumerate(sentences) for k,s in enumerate(lines)]
         prepared=PreparedInference(rows)
         gold=set(r["supporting_facts"]["title"])
-        covered={titles[int(f["document_id"].split(":")[0])] for f in prepared.facts}
+        covered={titles[int(f["source"]["document_id"].split(":")[0])] for f in prepared.facts}
         out.append(dict(id=i,graph_facts=sum(map(len,facts)),inference_facts=len(prepared.facts),support_documents_with_any_inference_fact=len(covered&gold),support_documents=len(gold),elapsed_ms=(time.perf_counter()-start)*1000))
     (root/"results/engine-coverage.json").write_text(json.dumps(out,indent=2))
     print("ENGINE_COVERAGE="+json.dumps(out))
