@@ -74,3 +74,22 @@ def test_cache(tmp_path):
     assert not db.query(req,cache=True)["cache_hit"]
     assert db.query(req,cache=True)["result"]["verdict"]=="ENTAILED_BY_RULES"
     db.close()
+
+
+def test_goal_memory(tmp_path):
+    db=RelationalMemory(tmp_path/"goal.db","one")
+    report=[]
+    for n in (20,50,100,200):
+        for i in range(0 if n==20 else previous,n):
+            db.put(f"s-{i}",f"Entity{i} is bigger than Entity{i+1}.")
+        previous=n
+        req=InferenceRequest("Entity0","bigger_than",f"Entity{n}",max_hops=10)
+        for cache in (False,True,True):
+            start=time.perf_counter()
+            result=db.query(req,cache=cache,strategy="goal")
+            report.append(dict(edges=n,cache=cache,hit=result["cache_hit"],ms=(time.perf_counter()-start)*1000,verdict=result["result"]["verdict"],states=result["result"]["visited_states"]))
+            assert result["result"]["verdict"]=="ENTAILED_BY_RULES"
+        assert result["cache_hit"]
+        assert not db.query(req,cache=True)["cache_hit"]
+    print("GOAL_MEMORY="+json.dumps(report))
+    db.close()
