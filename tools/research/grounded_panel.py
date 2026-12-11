@@ -94,6 +94,16 @@ def grounded_panel(subject, relation, object, adj, counter_adj, label, rows, *, 
     arg = vals.get("argumentation")
     nonmono = vals.get("nonmonotonic")
 
+    # chain-aware opposition: nodes ON the path (beyond the entry) that a KB defense undermines. This is
+    # distinct from `opposing` (which negates the entry node); a contested chain is still executable when
+    # its precondition holds, but a known mitigation exists against it.
+    defended = {e["to"] for edges in counter_adj.values() for e in edges}
+    contested = []
+    if path:
+        for lbl in via:   # only mechanism steps between entry and goal; the goal itself is excluded
+            if key(lbl) in defended and lbl not in contested:
+                contested.append(lbl)
+
     path_found = path is not None
     if not path_found:
         verdict, why = "against", "no grounded mechanism path in KB"
@@ -108,7 +118,7 @@ def grounded_panel(subject, relation, object, adj, counter_adj, label, rows, *, 
         schema="grounded-panel-v1", claim_status="UNVERIFIED_HYPOTHESIS",
         subject=subject, relation=relation, object=object, verdict=verdict, why=why,
         path=[label.get(sk, sk)] + via + [label.get(ok, ok)] if path_found else None,
-        opposing=opposing, support_mean=support_mean, argumentation=arg, nonmonotonic=nonmono,
+        opposing=opposing, contested=contested, support_mean=support_mean, argumentation=arg, nonmonotonic=nonmono,
         panel_consensus=panel.get("consensus"), panel_conflict=panel.get("conflict"),
         coverage=panel.get("coverage"), node_values=vals,
     )

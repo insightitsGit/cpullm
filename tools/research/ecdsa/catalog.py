@@ -16,7 +16,7 @@ def kind_of(g):
     v = g["verification"]
     if v.get("verified"):
         return "number: recovers the private key d (an actual integer), given its precondition"
-    if g["verdict"] == "supported":
+    if g["verdict"] in ("supported", "contested"):
         return "algorithm/mechanism: a grounded attack path, no executable recovery wired"
     return "rejected: the gated logic vetoed or found no grounded chain"
 
@@ -24,7 +24,11 @@ def kind_of(g):
 def result_of(g):
     v = g["verification"]
     if v.get("verified"):
-        return f"VERIFIED  d·G==Q True, d={v.get('recovered_d','')[:16]}…  (needs: {v.get('precondition','?')})"
+        tail = f"; mitigation exists ({', '.join(g['contested'])})" if g.get("contested") else ""
+        return (f"VERIFIED  d·G==Q True, d={v.get('recovered_d','')[:16]}…  "
+                f"(needs: {v.get('precondition','?')}{tail})")
+    if g["verdict"] == "contested":
+        return f"contested — grounded, but a KB defense undermines: {', '.join(g.get('contested', []))}"
     if g["verdict"] == "supported":
         plan = v.get("plan", "")
         return f"supported (not yet executable){'; ' + plan if plan else ''}"
@@ -34,8 +38,9 @@ def result_of(g):
 def main():
     receipt = json.loads((GRAPH / "guess-engine.json").read_text())
     guesses = receipt["guesses"]
+    order = {"supported": 0, "contested": 1}
     guesses.sort(key=lambda g: (not g["verification"].get("verified"),
-                                g["verdict"] != "supported", g["hops"], g["subject"]))
+                                order.get(g["verdict"], 2), g["hops"], g["subject"]))
 
     rows = []
     for g in guesses:
@@ -49,15 +54,22 @@ def main():
 
     n_ver = sum(r["verified"] for r in rows)
     n_sup = sum(r["verdict"] == "supported" for r in rows)
+    n_con = sum(r["verdict"] == "contested" for r in rows)
+    n_against = sum(r["verdict"] == "against" for r in rows)
+    n_grounded = n_sup + n_con
 
     md = []
     md.append("# Close-guess catalog — ECDSA / ECDLP private-key recovery\n")
     md.append(f"Goal: **{receipt['goal']}**  ·  KB namespace: `{receipt['namespace']}`  ·  "
               f"`index_write={receipt['index_write']}`  ·  every row stays an `UNVERIFIED_HYPOTHESIS` "
               f"until a deterministic recovery flips it to VERIFIED.\n")
-    md.append(f"**{len(rows)} close guesses** (all graph-connected to the goal, reverse-BFS radius 4)  ·  "
-              f"**{n_sup} supported** by the gated 18-node logic  ·  **{n_ver} VERIFIED** by an executable "
-              f"recovery against `d·G == Q`.\n")
+    md.append(f"**{len(rows)} close guesses** (all graph-connected to the goal, reverse-BFS radius 4). "
+              f"Gated 18-node logic: **{n_grounded} grounded** "
+              f"({n_sup} supported + {n_con} contested) · **{n_against} against**. "
+              f"**{n_ver} VERIFIED** by an executable recovery against `d·G == Q`.\n")
+    md.append("Verdicts: **supported** = grounded chain, no mitigated step; **contested** = grounded, but a "
+              "KB defense undermines a step on the path (still executes when its precondition holds); "
+              "**against** = the entry node is directly defeated or no grounded chain exists.\n")
 
     md.append("## Are these numbers or algorithms?\n")
     md.append("- The guesses are **attack mechanisms (algorithms)**, each with a precondition — not a general "

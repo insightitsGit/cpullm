@@ -8,30 +8,6 @@
   "verified": 17,
   "guesses": [
     {
-      "subject": "Invalid curve attacks",
-      "hops": 1,
-      "path": [
-        "Invalid curve attacks",
-        "private key recovery"
-      ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
-      "order": [
-        "GATE",
-        "DEFEAT",
-        "SUPPORT",
-        "CONTEXT"
-      ],
-      "gate": 0.7,
-      "support": 0.9167,
-      "opposing": 0,
-      "verification": {
-        "test": "no executable check wired for this mechanism",
-        "verified": false,
-        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
-      }
-    },
-    {
       "subject": "hidden number problem",
       "hops": 1,
       "path": [
@@ -49,8 +25,9 @@
       "gate": 0.7,
       "support": 0.9167,
       "opposing": 0,
+      "contested": [],
       "verification": {
-        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "recovered_d": "0xbb0662b13d1be9fce662a975cfa3b0921b6462428ef3980e039622eb2f854768",
         "curve_check": true,
         "verified": true,
         "signatures": 4,
@@ -60,102 +37,6 @@
         "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
         "math_node_check": null,
         "math_method": "exact-rational LLL + curve check d*G==Q"
-      }
-    },
-    {
-      "subject": "discrete logarithm",
-      "hops": 1,
-      "path": [
-        "discrete logarithm",
-        "private key recovery"
-      ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
-      "order": [
-        "GATE",
-        "DEFEAT",
-        "SUPPORT",
-        "CONTEXT"
-      ],
-      "gate": 0.7,
-      "support": 0.9167,
-      "opposing": 0,
-      "verification": {
-        "test": "no executable check wired for this mechanism",
-        "verified": false,
-        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
-      }
-    },
-    {
-      "subject": "Fault injection",
-      "hops": 1,
-      "path": [
-        "Fault injection",
-        "private key recovery"
-      ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
-      "order": [
-        "GATE",
-        "DEFEAT",
-        "SUPPORT",
-        "CONTEXT"
-      ],
-      "gate": 0.7,
-      "support": 0.9167,
-      "opposing": 0,
-      "verification": {
-        "test": "no executable check wired for this mechanism",
-        "verified": false,
-        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
-      }
-    },
-    {
-      "subject": "signature fault",
-      "hops": 1,
-      "path": [
-        "signature fault",
-        "private key recovery"
-      ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
-      "order": [
-        "GATE",
-        "DEFEAT",
-        "SUPPORT",
-        "CONTEXT"
-      ],
-      "gate": 0.7,
-      "support": 0.9167,
-      "opposing": 0,
-      "verification": {
-        "test": "no executable check wired for this mechanism",
-        "verified": false,
-        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
-      }
-    },
-    {
-      "subject": "reuse",
-      "hops": 1,
-      "path": [
-        "reuse",
-        "private key recovery"
-      ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
-      "order": [
-        "GATE",
-        "DEFEAT",
-        "SUPPORT",
-        "CONTEXT"
-      ],
-      "gate": 0.7,
-      "support": 0.9167,
-      "opposing": 0,
-      "verification": {
-        "test": "no executable check wired for this mechanism",
-        "verified": false,
-        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
@@ -176,8 +57,9 @@
       "gate": 0.7,
       "support": 0.9167,
       "opposing": 0,
+      "contested": [],
       "verification": {
-        "recovered_d": "0x4ccce5e804b956e6a19ecd9c01ca2a23c698d23bc29f8bd14e916d9134e227e6",
+        "recovered_d": "0xc42578c123823dfe1d3f4794529133b89c05f6a8f8977abf79fd1dba9425bba7",
         "curve_check": true,
         "math_node_check": true,
         "math_method": "recomputed with exact fractions independently of the solver",
@@ -194,8 +76,8 @@
         "hidden number problem",
         "private key recovery"
       ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
+      "verdict": "contested",
+      "why": "grounded and corroborated, but a KB defense undermines a node on the path",
       "order": [
         "GATE",
         "DEFEAT",
@@ -205,8 +87,11 @@
       "gate": 0.7,
       "support": 0.9333,
       "opposing": 0,
+      "contested": [
+        "hidden number problem"
+      ],
       "verification": {
-        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "recovered_d": "0xbb0662b13d1be9fce662a975cfa3b0921b6462428ef3980e039622eb2f854768",
         "curve_check": true,
         "verified": true,
         "signatures": 4,
@@ -226,8 +111,8 @@
         "hidden number problem",
         "private key recovery"
       ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
+      "verdict": "contested",
+      "why": "grounded and corroborated, but a KB defense undermines a node on the path",
       "order": [
         "GATE",
         "DEFEAT",
@@ -237,8 +122,11 @@
       "gate": 0.7,
       "support": 0.9333,
       "opposing": 0,
+      "contested": [
+        "hidden number problem"
+      ],
       "verification": {
-        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "recovered_d": "0xbb0662b13d1be9fce662a975cfa3b0921b6462428ef3980e039622eb2f854768",
         "curve_check": true,
         "verified": true,
         "signatures": 4,
@@ -258,8 +146,8 @@
         "hidden number problem",
         "private key recovery"
       ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
+      "verdict": "contested",
+      "why": "grounded and corroborated, but a KB defense undermines a node on the path",
       "order": [
         "GATE",
         "DEFEAT",
@@ -269,8 +157,11 @@
       "gate": 0.7,
       "support": 0.9333,
       "opposing": 0,
+      "contested": [
+        "hidden number problem"
+      ],
       "verification": {
-        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "recovered_d": "0xbb0662b13d1be9fce662a975cfa3b0921b6462428ef3980e039622eb2f854768",
         "curve_check": true,
         "verified": true,
         "signatures": 4,
@@ -290,8 +181,8 @@
         "hidden number problem",
         "private key recovery"
       ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
+      "verdict": "contested",
+      "why": "grounded and corroborated, but a KB defense undermines a node on the path",
       "order": [
         "GATE",
         "DEFEAT",
@@ -301,8 +192,11 @@
       "gate": 0.7,
       "support": 0.9333,
       "opposing": 0,
+      "contested": [
+        "hidden number problem"
+      ],
       "verification": {
-        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "recovered_d": "0xbb0662b13d1be9fce662a975cfa3b0921b6462428ef3980e039622eb2f854768",
         "curve_check": true,
         "verified": true,
         "signatures": 4,
@@ -312,106 +206,6 @@
         "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
         "math_node_check": null,
         "math_method": "exact-rational LLL + curve check d*G==Q"
-      }
-    },
-    {
-      "subject": "Subgroup discrete logarithms",
-      "hops": 2,
-      "path": [
-        "Subgroup discrete logarithms",
-        "discrete logarithm",
-        "private key recovery"
-      ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
-      "order": [
-        "GATE",
-        "DEFEAT",
-        "SUPPORT",
-        "CONTEXT"
-      ],
-      "gate": 0.7,
-      "support": 0.9333,
-      "opposing": 0,
-      "verification": {
-        "test": "no executable check wired for this mechanism",
-        "verified": false,
-        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
-      }
-    },
-    {
-      "subject": "collision",
-      "hops": 2,
-      "path": [
-        "collision",
-        "discrete logarithm",
-        "private key recovery"
-      ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
-      "order": [
-        "GATE",
-        "DEFEAT",
-        "SUPPORT",
-        "CONTEXT"
-      ],
-      "gate": 0.7,
-      "support": 0.9333,
-      "opposing": 0,
-      "verification": {
-        "test": "no executable check wired for this mechanism",
-        "verified": false,
-        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
-      }
-    },
-    {
-      "subject": "Period finding",
-      "hops": 2,
-      "path": [
-        "Period finding",
-        "discrete logarithm",
-        "private key recovery"
-      ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
-      "order": [
-        "GATE",
-        "DEFEAT",
-        "SUPPORT",
-        "CONTEXT"
-      ],
-      "gate": 0.7,
-      "support": 0.9333,
-      "opposing": 0,
-      "verification": {
-        "test": "no executable check wired for this mechanism",
-        "verified": false,
-        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
-      }
-    },
-    {
-      "subject": "Cancelling the private key term",
-      "hops": 2,
-      "path": [
-        "Cancelling the private key term",
-        "secret nonce",
-        "private key recovery"
-      ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
-      "order": [
-        "GATE",
-        "DEFEAT",
-        "SUPPORT",
-        "CONTEXT"
-      ],
-      "gate": 0.7,
-      "support": 0.9333,
-      "opposing": 0,
-      "verification": {
-        "test": "no executable check wired for this mechanism",
-        "verified": false,
-        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
@@ -433,8 +227,9 @@
       "gate": 0.7,
       "support": 0.9333,
       "opposing": 0,
+      "contested": [],
       "verification": {
-        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "recovered_d": "0xbb0662b13d1be9fce662a975cfa3b0921b6462428ef3980e039622eb2f854768",
         "curve_check": true,
         "verified": true,
         "signatures": 4,
@@ -465,8 +260,9 @@
       "gate": 0.7,
       "support": 0.9333,
       "opposing": 0,
+      "contested": [],
       "verification": {
-        "recovered_d": "0x4ccce5e804b956e6a19ecd9c01ca2a23c698d23bc29f8bd14e916d9134e227e6",
+        "recovered_d": "0xc42578c123823dfe1d3f4794529133b89c05f6a8f8977abf79fd1dba9425bba7",
         "curve_check": true,
         "math_node_check": true,
         "math_method": "recomputed with exact fractions independently of the solver",
@@ -494,8 +290,9 @@
       "gate": 0.7,
       "support": 0.9333,
       "opposing": 0,
+      "contested": [],
       "verification": {
-        "recovered_d": "0x4ccce5e804b956e6a19ecd9c01ca2a23c698d23bc29f8bd14e916d9134e227e6",
+        "recovered_d": "0xc42578c123823dfe1d3f4794529133b89c05f6a8f8977abf79fd1dba9425bba7",
         "curve_check": true,
         "math_node_check": true,
         "math_method": "recomputed with exact fractions independently of the solver",
@@ -513,8 +310,8 @@
         "hidden number problem",
         "private key recovery"
       ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
+      "verdict": "contested",
+      "why": "grounded and corroborated, but a KB defense undermines a node on the path",
       "order": [
         "GATE",
         "DEFEAT",
@@ -524,8 +321,11 @@
       "gate": 0.7,
       "support": 0.9444,
       "opposing": 0,
+      "contested": [
+        "hidden number problem"
+      ],
       "verification": {
-        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "recovered_d": "0xbb0662b13d1be9fce662a975cfa3b0921b6462428ef3980e039622eb2f854768",
         "curve_check": true,
         "verified": true,
         "signatures": 4,
@@ -546,8 +346,8 @@
         "hidden number problem",
         "private key recovery"
       ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
+      "verdict": "contested",
+      "why": "grounded and corroborated, but a KB defense undermines a node on the path",
       "order": [
         "GATE",
         "DEFEAT",
@@ -557,8 +357,11 @@
       "gate": 0.7,
       "support": 0.9444,
       "opposing": 0,
+      "contested": [
+        "hidden number problem"
+      ],
       "verification": {
-        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "recovered_d": "0xbb0662b13d1be9fce662a975cfa3b0921b6462428ef3980e039622eb2f854768",
         "curve_check": true,
         "verified": true,
         "signatures": 4,
@@ -579,8 +382,8 @@
         "hidden number problem",
         "private key recovery"
       ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
+      "verdict": "contested",
+      "why": "grounded and corroborated, but a KB defense undermines a node on the path",
       "order": [
         "GATE",
         "DEFEAT",
@@ -590,8 +393,11 @@
       "gate": 0.7,
       "support": 0.9444,
       "opposing": 0,
+      "contested": [
+        "hidden number problem"
+      ],
       "verification": {
-        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "recovered_d": "0xbb0662b13d1be9fce662a975cfa3b0921b6462428ef3980e039622eb2f854768",
         "curve_check": true,
         "verified": true,
         "signatures": 4,
@@ -612,8 +418,8 @@
         "hidden number problem",
         "private key recovery"
       ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
+      "verdict": "contested",
+      "why": "grounded and corroborated, but a KB defense undermines a node on the path",
       "order": [
         "GATE",
         "DEFEAT",
@@ -623,8 +429,11 @@
       "gate": 0.7,
       "support": 0.9444,
       "opposing": 0,
+      "contested": [
+        "hidden number problem"
+      ],
       "verification": {
-        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "recovered_d": "0xbb0662b13d1be9fce662a975cfa3b0921b6462428ef3980e039622eb2f854768",
         "curve_check": true,
         "verified": true,
         "signatures": 4,
@@ -645,8 +454,8 @@
         "solvable linear system",
         "private key recovery"
       ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
+      "verdict": "contested",
+      "why": "grounded and corroborated, but a KB defense undermines a node on the path",
       "order": [
         "GATE",
         "DEFEAT",
@@ -656,8 +465,11 @@
       "gate": 0.7,
       "support": 0.9444,
       "opposing": 0,
+      "contested": [
+        "nonce reuse"
+      ],
       "verification": {
-        "recovered_d": "0x4ccce5e804b956e6a19ecd9c01ca2a23c698d23bc29f8bd14e916d9134e227e6",
+        "recovered_d": "0xc42578c123823dfe1d3f4794529133b89c05f6a8f8977abf79fd1dba9425bba7",
         "curve_check": true,
         "math_node_check": true,
         "math_method": "recomputed with exact fractions independently of the solver",
@@ -675,8 +487,8 @@
         "hidden number problem",
         "private key recovery"
       ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
+      "verdict": "contested",
+      "why": "grounded and corroborated, but a KB defense undermines a node on the path",
       "order": [
         "GATE",
         "DEFEAT",
@@ -686,8 +498,11 @@
       "gate": 0.7,
       "support": 0.9444,
       "opposing": 0,
+      "contested": [
+        "hidden number problem"
+      ],
       "verification": {
-        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "recovered_d": "0xbb0662b13d1be9fce662a975cfa3b0921b6462428ef3980e039622eb2f854768",
         "curve_check": true,
         "verified": true,
         "signatures": 4,
@@ -708,6 +523,42 @@
         "hidden number problem",
         "private key recovery"
       ],
+      "verdict": "contested",
+      "why": "grounded and corroborated, but a KB defense undermines a node on the path",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9444,
+      "opposing": 0,
+      "contested": [
+        "hidden number problem"
+      ],
+      "verification": {
+        "recovered_d": "0xbb0662b13d1be9fce662a975cfa3b0921b6462428ef3980e039622eb2f854768",
+        "curve_check": true,
+        "verified": true,
+        "signatures": 4,
+        "nonce_bits": 110,
+        "leaked_msbs": 146,
+        "test": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
+        "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
+        "math_node_check": null,
+        "math_method": "exact-rational LLL + curve check d*G==Q"
+      }
+    },
+    {
+      "subject": "identical signature component r",
+      "hops": 3,
+      "path": [
+        "identical signature component r",
+        "Two equations",
+        "solvable linear system",
+        "private key recovery"
+      ],
       "verdict": "supported",
       "why": "grounded chain, not defeated, corroborated by the support family",
       "order": [
@@ -719,17 +570,244 @@
       "gate": 0.7,
       "support": 0.9444,
       "opposing": 0,
+      "contested": [],
       "verification": {
-        "recovered_d": "0x23d213a9e39413345fe674e0a0046813facea641eb9d4b80f2078d393810a9e",
+        "recovered_d": "0xc42578c123823dfe1d3f4794529133b89c05f6a8f8977abf79fd1dba9425bba7",
         "curve_check": true,
+        "math_node_check": true,
+        "math_method": "recomputed with exact fractions independently of the solver",
         "verified": true,
-        "signatures": 4,
-        "nonce_bits": 110,
-        "leaked_msbs": 146,
-        "test": "HNP lattice attack (Boneh-Venkatesan, exact LLL) on biased-nonce secp256k1",
-        "precondition": "nonces biased/leaked (146 MSBs known) over 4 signatures",
-        "math_node_check": null,
-        "math_method": "exact-rational LLL + curve check d*G==Q"
+        "test": "numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r)",
+        "precondition": "the same nonce k is reused for two signatures"
+      }
+    },
+    {
+      "subject": "Invalid curve attacks",
+      "hops": 1,
+      "path": [
+        "Invalid curve attacks",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 0,
+      "contested": [],
+      "verification": {
+        "test": "no executable check wired for this mechanism",
+        "verified": false,
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "discrete logarithm",
+      "hops": 1,
+      "path": [
+        "discrete logarithm",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 0,
+      "contested": [],
+      "verification": {
+        "test": "no executable check wired for this mechanism",
+        "verified": false,
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "Fault injection",
+      "hops": 1,
+      "path": [
+        "Fault injection",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 0,
+      "contested": [],
+      "verification": {
+        "test": "no executable check wired for this mechanism",
+        "verified": false,
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "signature fault",
+      "hops": 1,
+      "path": [
+        "signature fault",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 0,
+      "contested": [],
+      "verification": {
+        "test": "no executable check wired for this mechanism",
+        "verified": false,
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "reuse",
+      "hops": 1,
+      "path": [
+        "reuse",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 0,
+      "contested": [],
+      "verification": {
+        "test": "no executable check wired for this mechanism",
+        "verified": false,
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "Subgroup discrete logarithms",
+      "hops": 2,
+      "path": [
+        "Subgroup discrete logarithms",
+        "discrete logarithm",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "contested": [],
+      "verification": {
+        "test": "no executable check wired for this mechanism",
+        "verified": false,
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "collision",
+      "hops": 2,
+      "path": [
+        "collision",
+        "discrete logarithm",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "contested": [],
+      "verification": {
+        "test": "no executable check wired for this mechanism",
+        "verified": false,
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "Period finding",
+      "hops": 2,
+      "path": [
+        "Period finding",
+        "discrete logarithm",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "contested": [],
+      "verification": {
+        "test": "no executable check wired for this mechanism",
+        "verified": false,
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "Cancelling the private key term",
+      "hops": 2,
+      "path": [
+        "Cancelling the private key term",
+        "secret nonce",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "contested": [],
+      "verification": {
+        "test": "no executable check wired for this mechanism",
+        "verified": false,
+        "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
       }
     },
     {
@@ -752,6 +830,7 @@
       "gate": 0.7,
       "support": 0.9444,
       "opposing": 0,
+      "contested": [],
       "verification": {
         "test": "no executable check wired for this mechanism",
         "verified": false,
@@ -778,40 +857,11 @@
       "gate": 0.7,
       "support": 0.9444,
       "opposing": 0,
+      "contested": [],
       "verification": {
         "test": "no executable check wired for this mechanism",
         "verified": false,
         "plan": "route to the matching solver; verification = recovered d satisfies d*G == Q"
-      }
-    },
-    {
-      "subject": "identical signature component r",
-      "hops": 3,
-      "path": [
-        "identical signature component r",
-        "Two equations",
-        "solvable linear system",
-        "private key recovery"
-      ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
-      "order": [
-        "GATE",
-        "DEFEAT",
-        "SUPPORT",
-        "CONTEXT"
-      ],
-      "gate": 0.7,
-      "support": 0.9444,
-      "opposing": 0,
-      "verification": {
-        "recovered_d": "0x4ccce5e804b956e6a19ecd9c01ca2a23c698d23bc29f8bd14e916d9134e227e6",
-        "curve_check": true,
-        "math_node_check": true,
-        "math_method": "recomputed with exact fractions independently of the solver",
-        "verified": true,
-        "test": "numeric secp256k1 reused-nonce recovery (k=(h1-h2)/(s1-s2), d=(s1 k - h1)/r)",
-        "precondition": "the same nonce k is reused for two signatures"
       }
     },
     {
@@ -824,8 +874,8 @@
         "Shor algorithm",
         "private key recovery"
       ],
-      "verdict": "supported",
-      "why": "grounded chain, not defeated, corroborated by the support family",
+      "verdict": "contested",
+      "why": "grounded and corroborated, but a KB defense undermines a node on the path",
       "order": [
         "GATE",
         "DEFEAT",
@@ -835,6 +885,11 @@
       "gate": 0.7,
       "support": 0.9524,
       "opposing": 0,
+      "contested": [
+        "Quantum error correction",
+        "fault tolerant quantum computer",
+        "Shor algorithm"
+      ],
       "verification": {
         "test": "no executable check wired for this mechanism",
         "verified": false,
@@ -858,8 +913,9 @@
       "gate": 0.7,
       "support": 0.9167,
       "opposing": 4,
+      "contested": [],
       "verification": {
-        "test": "not tested (logic did not support the guess)",
+        "test": "not tested (logic did not ground the guess)",
         "verified": false
       }
     },
@@ -880,8 +936,9 @@
       "gate": 0.7,
       "support": 0.9167,
       "opposing": 2,
+      "contested": [],
       "verification": {
-        "test": "not tested (logic did not support the guess)",
+        "test": "not tested (logic did not ground the guess)",
         "verified": false
       }
     },
@@ -902,8 +959,9 @@
       "gate": 0.7,
       "support": 0.9167,
       "opposing": 2,
+      "contested": [],
       "verification": {
-        "test": "not tested (logic did not support the guess)",
+        "test": "not tested (logic did not ground the guess)",
         "verified": false
       }
     },
@@ -925,8 +983,11 @@
       "gate": 0.7,
       "support": 0.9333,
       "opposing": 1,
+      "contested": [
+        "Shor algorithm"
+      ],
       "verification": {
-        "test": "not tested (logic did not support the guess)",
+        "test": "not tested (logic did not ground the guess)",
         "verified": false
       }
     },
@@ -949,8 +1010,9 @@
       "gate": 0.7,
       "support": 0.9444,
       "opposing": 1,
+      "contested": [],
       "verification": {
-        "test": "not tested (logic did not support the guess)",
+        "test": "not tested (logic did not ground the guess)",
         "verified": false
       }
     },
@@ -973,8 +1035,12 @@
       "gate": 0.7,
       "support": 0.9444,
       "opposing": 1,
+      "contested": [
+        "fault tolerant quantum computer",
+        "Shor algorithm"
+      ],
       "verification": {
-        "test": "not tested (logic did not support the guess)",
+        "test": "not tested (logic did not ground the guess)",
         "verified": false
       }
     },
@@ -998,8 +1064,11 @@
       "gate": 0.7,
       "support": 0.9524,
       "opposing": 2,
+      "contested": [
+        "Pohlig Hellman"
+      ],
       "verification": {
-        "test": "not tested (logic did not support the guess)",
+        "test": "not tested (logic did not ground the guess)",
         "verified": false
       }
     }

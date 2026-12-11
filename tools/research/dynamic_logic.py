@@ -38,8 +38,13 @@ def _mean(xs):
     return round(sum(xs) / len(xs), 4) if xs else None
 
 
-def combine_dynamic(node_values, *, chain_present=None):
-    """node_values: {node_name: reading in [0,1]}. Returns a gated, conflict-free verdict + the order taken."""
+def combine_dynamic(node_values, *, chain_present=None, contested=False):
+    """node_values: {node_name: reading in [0,1]}. Returns a gated, conflict-free verdict + the order taken.
+
+    `contested` (chain-aware): the chain is grounded and not directly defeated, but a KB defense undermines a
+    node on the path. That is a real security caveat -- a mitigation exists -- but the attack still executes
+    when its precondition holds, so it is a verdict of its own, between `supported` and `against`.
+    """
     v = {k: float(x) for k, x in node_values.items() if x is not None}
 
     gate_vals = [v[n] for n in GATE if n in v]
@@ -82,6 +87,8 @@ def combine_dynamic(node_values, *, chain_present=None):
         verdict, why = "against", "defeated by opposing evidence (" + ", ".join(defeated_by) + ")"
     elif not gate_pass:
         verdict, why = "against", "no grounded chain to support the claim"
+    elif bool(contested) and (support is not None and support >= HIGH):
+        verdict, why = "contested", "grounded and corroborated, but a KB defense undermines a node on the path"
     elif support is not None and support >= HIGH:
         verdict, why = "supported", "grounded chain, not defeated, corroborated by the support family"
     elif support is not None and support <= LOW:
@@ -94,6 +101,6 @@ def combine_dynamic(node_values, *, chain_present=None):
         verdict=verdict, why=why, conflict=False,
         order=order, trace=trace,
         gate=gate, gate_pass=gate_pass, vetoed=vetoed, defeated_by=defeated_by,
-        support=support,
+        support=support, contested=bool(contested),
         context={n: v[n] for n in CONTEXT if n in v},
     )

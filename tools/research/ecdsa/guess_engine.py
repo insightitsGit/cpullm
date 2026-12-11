@@ -182,18 +182,22 @@ def main():
         for sk, hops in cands:
             subject = label.get(sk, sk)
             gp = grounded_panel(subject, "enables", goal, adj, counter_adj, label, rows, encode=encode)
-            combo = combine_dynamic(gp["node_values"], chain_present=(gp["path"] is not None))
-            # only test/verify guesses the gated logic actually supports -- that is what "close" buys us
-            if combo["verdict"] == "supported":
+            combo = combine_dynamic(gp["node_values"], chain_present=(gp["path"] is not None),
+                                    contested=bool(gp.get("contested")))
+            # test guesses the gated logic grounds -- supported OR contested (a mitigation exists, but the
+            # attack still executes when its precondition holds). Only `against`/`inconclusive` are skipped.
+            if combo["verdict"] in ("supported", "contested"):
                 check = classify_and_test(subject, gp["path"], verifiers)
             else:
-                check = dict(test="not tested (logic did not support the guess)", verified=False)
+                check = dict(test="not tested (logic did not ground the guess)", verified=False)
             guesses.append(dict(subject=subject, hops=hops, path=gp["path"],
                                 verdict=combo["verdict"], why=combo["why"],
                                 order=combo["order"], gate=combo["gate"], support=combo["support"],
-                                opposing=len(gp["opposing"]), verification=check))
+                                opposing=len(gp["opposing"]), contested=gp.get("contested", []),
+                                verification=check))
 
-    guesses.sort(key=lambda g: (g["verdict"] != "supported", g["hops"]))
+    guesses.sort(key=lambda g: (not g["verification"].get("verified"),
+                                 g["verdict"] not in ("supported", "contested"), g["hops"]))
 
     print("=" * 98)
     print(f"CLOSE-GUESS HYPOTHESIS ENGINE  ->  goal: {goal}   (advisory; preconditions kept explicit)")
@@ -220,7 +224,7 @@ def main():
             print(f"             plan   : {vr['plan']}")
         print()
 
-    n_sup = sum(1 for g in guesses if g["verdict"] == "supported")
+    n_sup = sum(1 for g in guesses if g["verdict"] in ("supported", "contested"))
     n_ver = sum(1 for g in guesses if g["verification"].get("verified"))
     print("=" * 98)
     print(f"{len(guesses)} close guesses | {n_sup} supported by the gated logic | {n_ver} VERIFIED by a deterministic test.")
