@@ -1,0 +1,74 @@
+"""Experimental goal-directed ordering only; other families use existing closure."""
+from collections import defaultdict, deque
+from cpu_llm.inference import PreparedInference, _new_step, _triple, _deduce_prepared, _family
+
+class GoalPrepared(PreparedInference):
+    def closure(self, request):
+        if request.relation != "bigger_than":
+            return super().closure(request)
+        facts=[f for f in self.facts if f["relation"] in _family(request.relation)]
+        steps,predicates={},{}
+        capped=len(facts)>request.max_predicates
+        adjacency=defaultdict(list)
+        operations=0
+        def add(step):
+            nonlocal capped
+            key=_triple(step)
+            if key in predicates: return predicates[key]
+            if len(steps)>=request.max_states:
+                capped=True
+                return None
+            steps[step["id"]]=step
+            predicates[key]=step
+            return step
+        for f in facts[:request.max_predicates]:
+            step=add(_new_step((f["subject"],f["relation"],f["object"],f["negative"]),"SOURCE",[],f["source"],0))
+            if step and not f["negative"]: adjacency[f["subject"]].append((f["object"],step))
+        for edges in adjacency.values(): edges.sort(key=lambda x:(x[0],x[1]["id"]))
+        def path(start,end):
+            nonlocal operations,capped
+            queue=deque([(start,[])])
+            seen={start}
+            while queue and not capped:
+                node,chain=queue.popleft()
+                if len(chain)>=2**request.max_hops: continue
+                for target,step in adjacency[node]:
+                    operations+=1
+                    if operations>request.max_operations:
+                        capped=True
+                        return None
+                    if target==end: return chain+[step]
+                    if target not in seen:
+                        seen.add(target)
+                        queue.append((target,chain+[step]))
+            return None
+        def build(chain):
+            if len(chain)==1: return chain[0]
+            mid=len(chain)//2
+            left,right=build(chain[:mid]),build(chain[mid:])
+            if left is None or right is None: return None
+            a,_,_,_=_triple(left)
+            _,_,b,_=_triple(right)
+            depth=max(left["depth"],right["depth"])+1
+            if depth>request.max_hops: return None
+            return add(_new_step((a,"bigger_than",b,False),"bigger_than.transitive.v1",[left["id"],right["id"]],None,depth))
+        def prove(a,b):
+            chain=path(a,b)
+            return build(chain) if chain else None
+        target=prove(request.subject,request.object)
+        reverse=prove(request.object,request.subject)
+        # Match existing selected-proof conflict policy, including negative
+        # source predicates and reverse reachability of every proof premise.
+        needed=set()
+        def collect(step):
+            if step is None or step["id"] in needed: return
+            needed.add(step["id"])
+            for p in step["inputs"]: collect(steps[p])
+        collect(target)
+        collect(reverse)
+        collect(predicates.get((request.subject,"bigger_than",request.object,True)))
+        for identifier in sorted(needed):
+            a,_,b,negative=_triple(steps[identifier])
+            if not negative: prove(b,a)
+            else: prove(a,b)
+        return steps,predicates,capped,len(facts)
