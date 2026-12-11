@@ -3,10 +3,13 @@ from collections import defaultdict, deque
 from cpu_llm.inference import PreparedInference, _family
 
 
-def _bounded_rows(rows):
+def _bounded_rows(rows, scope):
+    from cpu_llm.access import source_allowed
     result = []
     chars = 0
     for row in rows:
+        if not source_allowed(row['document_id'], scope):
+            continue
         chars += len(row['chunk_text'])
         if len(result) >= 10000 or chars > 8_000_000:
             raise ValueError('Research snapshot exceeds resource limit')
@@ -20,7 +23,7 @@ def explore_inference(rows, request, *, scope=None, snapshot=None):
     Preserve negative facts and original chunks. Do not equate lexical labels
     with resolved identities. Results are scoped to the selected subset.
     """
-    prepared = PreparedInference(_bounded_rows(rows), scope=scope, snapshot=snapshot)
+    prepared = PreparedInference(_bounded_rows(rows, scope), scope=scope, snapshot=snapshot)
     if len(prepared.facts) > 50000:
         raise ValueError('Research inference graph exceeds edge limit')
     family = _family(request.relation)
@@ -61,7 +64,7 @@ def explore_symbolic(rows, request, *, scope=None, snapshot=None,
     """
     from cpu_llm.knowledge_graph import extract_facts
     from cpu_llm.cycle_exploration import edge_record, key
-    prepared = PreparedInference(_bounded_rows(rows), scope=scope, snapshot=snapshot)
+    prepared = PreparedInference(_bounded_rows(rows, scope), scope=scope, snapshot=snapshot)
     from cpu_llm.connection_channels import evaluate_connection
     facts = [fact for row in prepared.rows for fact in
              extract_facts(row['document_id'], row['chunk_text'])]
