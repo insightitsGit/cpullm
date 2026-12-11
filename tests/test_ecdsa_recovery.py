@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "tools" / "research" / "ecdsa"))
 
 import dynamic_logic as DL        # noqa: E402
 import hnp_lattice as H           # noqa: E402
+import hnp_bootstrap as HB        # noqa: E402
 import dfa as DFA                 # noqa: E402
 
 
@@ -167,3 +168,30 @@ def test_invalid_curve_recovers_key():
     res = W.invalid_curve_attack(1019, E.a, E, G, Q, d, rng)
     assert res["verified"] is True
     assert res["recovered"] == d
+
+
+# ----------------------------- bootstrap loop (consume leaks, get more) -----------------------------
+def test_bootstrap_loop_consumes_leaks_and_recovers_full_nonces():
+    """The bounded loop grows the leaked-signature set until d*G == Q, then consumes d to reconstruct
+    every full nonce. An easy 16-bit leak keeps it fast and LLL-only."""
+    d = 1 + secrets.randbelow(H.N - 1)
+    Q = H.scalar_mul(d)
+    leak = 16
+    pool = H.make_biased_instance(d, 48, 256 - leak)
+    res = HB.bootstrap_recover(pool, leak, Q, start=8, step=8, max_sigs=48, blocks=(0,), budget=120)
+    assert res["recovered"] is True
+    assert int(res["recovered_d"], 16) == d
+    # every consumed signature's full nonce was reconstructed from only `leak` leaked bits and verified
+    assert res["full_nonces_recovered"] == res["min_signatures"]
+    # the loop is monotone: it only verified on the last (largest) batch it consumed
+    assert [t["verified"] for t in res["trail"]][:-1] == [False] * (len(res["trail"]) - 1)
+    assert res["trail"][-1]["verified"] is True
+    # consuming the key yields far more secret than was leaked
+    assert res["secret_bits_out"] > res["leaked_bits_consumed"]
+
+
+def test_recover_full_nonces_matches_curve():
+    d = 1 + secrets.randbelow(H.N - 1)
+    sigs = H.make_biased_instance(d, 5, 240)
+    nonces = HB.recover_full_nonces(sigs, d)
+    assert all(n["verified"] for n in nonces)

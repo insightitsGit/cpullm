@@ -1,0 +1,90 @@
+{
+  "target": "secp256k1 biased-nonce HNP, self-feeding bootstrap loop",
+  "note": "synthetic; success = d*G == Q and every nonce checked by (k*G).x == r; exploits a nonce defect, not the ECDLP",
+  "cases": [
+    {
+      "recovered": true,
+      "leaked_bits": 12,
+      "min_signatures": 32,
+      "recovered_d": "0x2b68996a3c0c87b65847e958222cf55a131b99d3add80ffa1e05603a6e4e7d2e",
+      "leaked_bits_consumed": 384,
+      "full_nonces_recovered": 32,
+      "secret_bits_out": 8448,
+      "amplification": 22.0,
+      "reducer": "fpylll-LLL",
+      "trail": [
+        {
+          "signatures_consumed": 8,
+          "leaked_bits_in": 96,
+          "verified": false,
+          "reducer": "fpylll-LLL"
+        },
+        {
+          "signatures_consumed": 16,
+          "leaked_bits_in": 192,
+          "verified": false,
+          "reducer": "fpylll-LLL"
+        },
+        {
+          "signatures_consumed": 24,
+          "leaked_bits_in": 288,
+          "verified": false,
+          "reducer": "fpylll-LLL"
+        },
+        {
+          "signatures_consumed": 32,
+          "leaked_bits_in": 384,
+          "verified": true,
+          "reducer": "fpylll-LLL"
+        }
+      ]
+    },
+    {
+      "recovered": true,
+      "leaked_bits": 8,
+      "min_signatures": 48,
+      "recovered_d": "0x2b68996a3c0c87b65847e958222cf55a131b99d3add80ffa1e05603a6e4e7d2e",
+      "leaked_bits_consumed": 384,
+      "full_nonces_recovered": 48,
+      "secret_bits_out": 12544,
+      "amplification": 32.7,
+      "reducer": "fpylll-LLL",
+      "trail": [
+        {
+          "signatures_consumed": 16,
+          "leaked_bits_in": 128,
+          "verified": false,
+          "reducer": "fpylll-LLL"
+        },
+        {
+          "signatures_consumed": 24,
+          "leaked_bits_in": 192,
+          "verified": false,
+          "reducer": "fpylll-LLL"
+        },
+        {
+          "signatures_consumed": 32,
+          "leaked_bits_in": 256,
+          "verified": false,
+          "reducer": "fpylll-LLL"
+        },
+        {
+          "signatures_consumed": 40,
+          "leaked_bits_in": 320,
+          "verified": false,
+          "reducer": "fpylll-LLL"
+        },
+        {
+          "signatures_consumed": 48,
+          "leaked_bits_in": 384,
+          "verified": true,
+          "reducer": "fpylll-LLL"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases": 2,
+    "recovered": 2
+  }
+}
