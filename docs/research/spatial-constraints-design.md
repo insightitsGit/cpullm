@@ -18,3 +18,7 @@ Explicit rational rotation R and translation t map p_target=R p_source+t. Valida
 Geometry run 48734250969: 39 passed, archive ce41eff. Transform run 48734476666: 41 passed, archive accef17.
 ## Geometric predicates
 Exact rational 2D infinite-line parallelism, perpendicularity and intersection via cross/dot products. Coincident and parallel-disjoint distinguished. Closed axis-aligned 2D/3D boxes support containment and intersection (touching counts). Box overlap is not mesh collision. Explicit common frame and unit supplied by caller, no automatic transforms. Reject degenerate lines and inverted bounds. Receipt replay only. This evaluates supplied primitives, not a general unknown-constraint solver. CI pending. Next independent verification, persistent storage, then held-out natural language research.
+
+Predicate run 48738136559: 43 passed, archive a442c7c.
+## Independent metric certificates and persistence
+Verifier checks source digest, signed path sum and connected-component consistency via repeated constraint relaxation rather than BFS replay. Only entailed metric receipts supported; other verdicts and geometry/transform independent verification remain open. SQLite spatial facts indexed by tenant/frame/axis/unit, revisioned atomic mutations, scope filtering, reopen support. Separate experimental store, not unified production memory or authorization boundary. Query scans selected axis partition, no connected-component SQL traversal or caching. Tests pending. Relaxation worst-case quadratic and rational growth need stronger caps.
