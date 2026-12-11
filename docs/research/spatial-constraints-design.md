@@ -11,3 +11,6 @@ Each fact states coordinate(subject)-coordinate(object)=delta, exact rational, e
 Directional run 48731954143: 36 passed, archive 642422f. Metric run 48732158349: 37 passed, archive bf55a53.
 ## Cartesian composition
 Explicit orthogonal Cartesian frame, common unit, dimension 2 or 3. Compose independent axis receipts; missing axis is insufficient support, never silently zero. Any axis conflict blocks distance. Squared Euclidean distance exact rational; perfect rational square returns exact fraction, otherwise symbolic sqrt. Relative coordinates only, no absolute origin or rotation. Replay verification only; independent arithmetic checker and stronger resource bounds pending. Geometry CI pending.
+
+## Rigid frame transformations
+Explicit rational rotation R and translation t map p_target=R p_source+t. Validate orthogonality and determinant +1; reject reflections and scale. Compose R2 R1 and R2 t1+t2; inverse uses transpose and negative transformed translation. Traverse frame graph and check full transform consistency on cycles, not merely one point. Unit isolation; 256 fact cap. Exact rational rotations only, no arbitrary angle approximation, no inferred frame alignment, no independent checker yet. Geometry run 48734250969 pending when checked; transform CI pending.
