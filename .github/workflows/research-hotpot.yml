@@ -5,6 +5,7 @@ on:
     branches: [research/long-context-multihop]
     paths:
       - 'output/ai-discovery/long-context-multihop/prepare_hotpot.py'
+      - 'output/ai-discovery/long-context-multihop/probe_hotpot_engine.py'
       - '.github/workflows/research-hotpot.yml'
 permissions:
   contents: read
@@ -36,6 +37,9 @@ jobs:
           Path("build/hotpot-return/revision.txt").write_text(revision)
           PY
       - run: python output/ai-discovery/long-context-multihop/prepare_hotpot.py --data build/hotpot-return/data.parquet --out build/hotpot-return/results
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e .
+      - run: python output/ai-discovery/long-context-multihop/probe_hotpot_engine.py
       - uses: actions/upload-artifact@v4
         with:
           name: hotpot-return
