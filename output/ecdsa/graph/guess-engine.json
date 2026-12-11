@@ -1,0 +1,947 @@
+{
+  "schema": "close-guess-engine-v1",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "index_write": false,
+  "goal": "private key recovery",
+  "namespace": "ecdsamath",
+  "supported": 29,
+  "verified": 5,
+  "guesses": [
+    {
+      "subject": "Invalid curve attacks",
+      "hops": 1,
+      "path": [
+        "Invalid curve attacks",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "hidden number problem",
+      "hops": 1,
+      "path": [
+        "hidden number problem",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "discrete logarithm",
+      "hops": 1,
+      "path": [
+        "discrete logarithm",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "Fault injection",
+      "hops": 1,
+      "path": [
+        "Fault injection",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "signature fault",
+      "hops": 1,
+      "path": [
+        "signature fault",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "reuse",
+      "hops": 1,
+      "path": [
+        "reuse",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "solvable linear system",
+      "hops": 1,
+      "path": [
+        "solvable linear system",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 0,
+      "verification": {
+        "test": "numeric secp256k1 reused-nonce recovery",
+        "precondition": "the same nonce k is used for two signatures",
+        "recovered_d": "0x7757361e0b99dbceb621e9918dfb475ca83ef84d803d50f4e3ac0f4331e936e9",
+        "curve_check": true,
+        "math_node_check": true,
+        "math_method": "recomputed with exact fractions independently of the solver",
+        "verified": true
+      }
+    },
+    {
+      "subject": "nonce leakage",
+      "hops": 2,
+      "path": [
+        "nonce leakage",
+        "hidden number problem",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "biased nonces",
+      "hops": 2,
+      "path": [
+        "biased nonces",
+        "hidden number problem",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "bounded nonce",
+      "hops": 2,
+      "path": [
+        "bounded nonce",
+        "hidden number problem",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "Partial nonce leakage",
+      "hops": 2,
+      "path": [
+        "Partial nonce leakage",
+        "hidden number problem",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "Subgroup discrete logarithms",
+      "hops": 2,
+      "path": [
+        "Subgroup discrete logarithms",
+        "discrete logarithm",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "collision",
+      "hops": 2,
+      "path": [
+        "collision",
+        "discrete logarithm",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "Period finding",
+      "hops": 2,
+      "path": [
+        "Period finding",
+        "discrete logarithm",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "Cancelling the private key term",
+      "hops": 2,
+      "path": [
+        "Cancelling the private key term",
+        "secret nonce",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "short lattice vector",
+      "hops": 2,
+      "path": [
+        "short lattice vector",
+        "secret nonce",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "nonce reuse",
+      "hops": 2,
+      "path": [
+        "nonce reuse",
+        "solvable linear system",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "verification": {
+        "test": "numeric secp256k1 reused-nonce recovery",
+        "precondition": "the same nonce k is used for two signatures",
+        "recovered_d": "0xf5a480184a5c990e3c0a3e43950bb10989ff44cb3742b075f7bc1c7b234e69b3",
+        "curve_check": true,
+        "math_node_check": true,
+        "math_method": "recomputed with exact fractions independently of the solver",
+        "verified": true
+      }
+    },
+    {
+      "subject": "Two equations",
+      "hops": 2,
+      "path": [
+        "Two equations",
+        "solvable linear system",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 0,
+      "verification": {
+        "test": "numeric secp256k1 reused-nonce recovery",
+        "precondition": "the same nonce k is used for two signatures",
+        "recovered_d": "0xc3de88c29eb2c1fb53ee462e0882864c4fef16f3b6db78968a1bfeb78484fc0e",
+        "curve_check": true,
+        "math_node_check": true,
+        "math_method": "recomputed with exact fractions independently of the solver",
+        "verified": true
+      }
+    },
+    {
+      "subject": "Side channel attacks",
+      "hops": 3,
+      "path": [
+        "Side channel attacks",
+        "nonce leakage",
+        "hidden number problem",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9444,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "Cache timing leakage",
+      "hops": 3,
+      "path": [
+        "Cache timing leakage",
+        "nonce leakage",
+        "hidden number problem",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9444,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "hardware fault",
+      "hops": 3,
+      "path": [
+        "hardware fault",
+        "nonce leakage",
+        "hidden number problem",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9444,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "LadderLeak",
+      "hops": 3,
+      "path": [
+        "LadderLeak",
+        "nonce leakage",
+        "hidden number problem",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9444,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "Weak random number generators",
+      "hops": 3,
+      "path": [
+        "Weak random number generators",
+        "nonce reuse",
+        "solvable linear system",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9444,
+      "opposing": 0,
+      "verification": {
+        "test": "numeric secp256k1 reused-nonce recovery",
+        "precondition": "the same nonce k is used for two signatures",
+        "recovered_d": "0x544b0bdc3d4d6d89dde875fb60d27415e5df5b0bbdba4c1c606bb6c3b0db1639",
+        "curve_check": true,
+        "math_node_check": true,
+        "math_method": "recomputed with exact fractions independently of the solver",
+        "verified": true
+      }
+    },
+    {
+      "subject": "Known nonce bits",
+      "hops": 3,
+      "path": [
+        "Known nonce bits",
+        "bounded nonce",
+        "hidden number problem",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9444,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "Minerva",
+      "hops": 3,
+      "path": [
+        "Minerva",
+        "Partial nonce leakage",
+        "hidden number problem",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9444,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "Pohlig Hellman",
+      "hops": 3,
+      "path": [
+        "Pohlig Hellman",
+        "Subgroup discrete logarithms",
+        "discrete logarithm",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9444,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "transform",
+      "hops": 3,
+      "path": [
+        "transform",
+        "Period finding",
+        "discrete logarithm",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9444,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "identical signature component r",
+      "hops": 3,
+      "path": [
+        "identical signature component r",
+        "Two equations",
+        "solvable linear system",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9444,
+      "opposing": 0,
+      "verification": {
+        "test": "numeric secp256k1 reused-nonce recovery",
+        "precondition": "the same nonce k is used for two signatures",
+        "recovered_d": "0xd1aa563ffe88309d7884e55cde552afb810681f01330b88938f6b2a3af8bbe9c",
+        "curve_check": true,
+        "math_node_check": true,
+        "math_method": "recomputed with exact fractions independently of the solver",
+        "verified": true
+      }
+    },
+    {
+      "subject": "Magic state distillation",
+      "hops": 4,
+      "path": [
+        "Magic state distillation",
+        "Quantum error correction",
+        "fault tolerant quantum computer",
+        "Shor algorithm",
+        "private key recovery"
+      ],
+      "verdict": "supported",
+      "why": "grounded chain, not defeated, corroborated by the support family",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "SUPPORT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9524,
+      "opposing": 0,
+      "verification": {
+        "test": "no executable numeric check in this engine",
+        "precondition": "requires a leaked/biased nonce or lattice data",
+        "verified": false,
+        "plan": "collect the required leak (partial nonce bits / timing trace), build the HNP lattice, and reduce; verification = recovered d satisfies d*G == Q"
+      }
+    },
+    {
+      "subject": "secret nonce",
+      "hops": 1,
+      "path": [
+        "secret nonce",
+        "private key recovery"
+      ],
+      "verdict": "against",
+      "why": "defeated by opposing evidence (argumentation, nonmonotonic)",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 4,
+      "verification": {
+        "test": "not tested (logic did not support the guess)",
+        "verified": false
+      }
+    },
+    {
+      "subject": "Lattice reduction",
+      "hops": 1,
+      "path": [
+        "Lattice reduction",
+        "private key recovery"
+      ],
+      "verdict": "against",
+      "why": "defeated by opposing evidence (argumentation, nonmonotonic)",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 2,
+      "verification": {
+        "test": "not tested (logic did not support the guess)",
+        "verified": false
+      }
+    },
+    {
+      "subject": "Shor algorithm",
+      "hops": 1,
+      "path": [
+        "Shor algorithm",
+        "private key recovery"
+      ],
+      "verdict": "against",
+      "why": "defeated by opposing evidence (argumentation, nonmonotonic)",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9167,
+      "opposing": 2,
+      "verification": {
+        "test": "not tested (logic did not support the guess)",
+        "verified": false
+      }
+    },
+    {
+      "subject": "fault tolerant quantum computer",
+      "hops": 2,
+      "path": [
+        "fault tolerant quantum computer",
+        "Shor algorithm",
+        "private key recovery"
+      ],
+      "verdict": "against",
+      "why": "defeated by opposing evidence (argumentation, nonmonotonic)",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9333,
+      "opposing": 1,
+      "verification": {
+        "test": "not tested (logic did not support the guess)",
+        "verified": false
+      }
+    },
+    {
+      "subject": "Pollard rho",
+      "hops": 3,
+      "path": [
+        "Pollard rho",
+        "collision",
+        "discrete logarithm",
+        "private key recovery"
+      ],
+      "verdict": "against",
+      "why": "defeated by opposing evidence (argumentation, nonmonotonic)",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9444,
+      "opposing": 1,
+      "verification": {
+        "test": "not tested (logic did not support the guess)",
+        "verified": false
+      }
+    },
+    {
+      "subject": "Quantum error correction",
+      "hops": 3,
+      "path": [
+        "Quantum error correction",
+        "fault tolerant quantum computer",
+        "Shor algorithm",
+        "private key recovery"
+      ],
+      "verdict": "against",
+      "why": "defeated by opposing evidence (argumentation, nonmonotonic)",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9444,
+      "opposing": 1,
+      "verification": {
+        "test": "not tested (logic did not support the guess)",
+        "verified": false
+      }
+    },
+    {
+      "subject": "smooth group order",
+      "hops": 4,
+      "path": [
+        "smooth group order",
+        "Pohlig Hellman",
+        "Subgroup discrete logarithms",
+        "discrete logarithm",
+        "private key recovery"
+      ],
+      "verdict": "against",
+      "why": "defeated by opposing evidence (argumentation, nonmonotonic)",
+      "order": [
+        "GATE",
+        "DEFEAT",
+        "CONTEXT"
+      ],
+      "gate": 0.7,
+      "support": 0.9524,
+      "opposing": 2,
+      "verification": {
+        "test": "not tested (logic did not support the guess)",
+        "verified": false
+      }
+    }
+  ]
+}
