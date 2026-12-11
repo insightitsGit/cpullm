@@ -81,3 +81,8 @@ Storage is replaceable; inference rules are not replaced. Vector scores nominate
 
 ### Update policy
 After each change append commit SHA, changed files, test command, observed results, blockers and next action. Use states planned, committed/untested, executed/pass, executed/fail, blocked. Never mark a test passed merely because it was written. Preserve negative results.
+
+
+### P0 audit update
+Source inspection confirmed extract_facts(document_id, text), Fact attributes, edge_record keys, key(label), evaluate_connection keyword arguments and nested channel receipt fields. Tensor evaluator expects shape (PSMTensorContract.TOTAL_DIM,) with finite non-header values; enabled heads and thresholds are explicit. Actual encoder output remains unverified.
+Commit e81a8a4: filter unauthorized rows before size accounting, preventing excluded chunks from triggering snapshot limits. Changed src/cpu_llm/research_multihop.py. No runtime tests executed. Next: verify original and new tests, add scope/resource regression tests, audit actual encoder output. P0 remains open until runtime validation.
