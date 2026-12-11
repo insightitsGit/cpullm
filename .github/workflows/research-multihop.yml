@@ -25,3 +25,5 @@ jobs:
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install -e .
       - run: python -m pytest -o addopts='' -q tests/test_inference.py tests/test_research_multihop.py
+
+      - run: python -m pytest -o addopts='' -q -s tests/test_research_multihop_benchmark.py
