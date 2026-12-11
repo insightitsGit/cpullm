@@ -14,3 +14,7 @@ Explicit orthogonal Cartesian frame, common unit, dimension 2 or 3. Compose inde
 
 ## Rigid frame transformations
 Explicit rational rotation R and translation t map p_target=R p_source+t. Validate orthogonality and determinant +1; reject reflections and scale. Compose R2 R1 and R2 t1+t2; inverse uses transpose and negative transformed translation. Traverse frame graph and check full transform consistency on cycles, not merely one point. Unit isolation; 256 fact cap. Exact rational rotations only, no arbitrary angle approximation, no inferred frame alignment, no independent checker yet. Geometry run 48734250969 pending when checked; transform CI pending.
+
+Geometry run 48734250969: 39 passed, archive ce41eff. Transform run 48734476666: 41 passed, archive accef17.
+## Geometric predicates
+Exact rational 2D infinite-line parallelism, perpendicularity and intersection via cross/dot products. Coincident and parallel-disjoint distinguished. Closed axis-aligned 2D/3D boxes support containment and intersection (touching counts). Box overlap is not mesh collision. Explicit common frame and unit supplied by caller, no automatic transforms. Reject degenerate lines and inverted bounds. Receipt replay only. This evaluates supplied primitives, not a general unknown-constraint solver. CI pending. Next independent verification, persistent storage, then held-out natural language research.
