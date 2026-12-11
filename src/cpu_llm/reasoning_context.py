@@ -8,9 +8,10 @@ from cpu_llm.reasoning_tools import invoke, list_tools
 from cpu_llm.access import source_allowed
 
 class ReasoningContext:
-    def __init__(self, *, rows=(), facts=(), scope=None, allowed_tools=None, max_calls=16):
+    def __init__(self, *, rows=(), facts=(), scope=None, snapshot=None, allowed_tools=None, max_calls=16):
         if type(max_calls) is not int or not 1 <= max_calls <= 64:
             raise ValueError("Invalid reasoning call budget")
+        self._snapshot = deepcopy(snapshot)
         self._scope = None if scope is None else tuple(scope)
         self._rows = tuple(deepcopy(r) for r in rows if source_allowed(r["document_id"], self._scope))
         # Structured facts require provenance even when scope is unrestricted.
@@ -40,6 +41,7 @@ class ReasoningContext:
         if name == "logical":
             arguments["rows"] = deepcopy(list(self._rows))
             arguments["scope"] = self._scope
+            arguments["snapshot"] = deepcopy(self._snapshot)
         elif name != "constraints":
             arguments["facts"] = deepcopy(list(self._facts))
         return invoke(name, **arguments)
