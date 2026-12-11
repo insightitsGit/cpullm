@@ -6,3 +6,8 @@ Prior gate: run 48731568889, 120/120 differential verdict matches, archive b08b9
 
 ## Metric axis prototype
 Each fact states coordinate(subject)-coordinate(object)=delta, exact rational, explicit axis x/y/z, frame and unit. Bidirectional weighted graph propagates potentials from query reference, checks all reachable constraints for inconsistent cycles, returns exact signed displacement and source IDs. No implicit unit conversion, frame transformation, Euclidean distance or absolute coordinates. Replay verifies deterministic receipt, not a separate proof checker. Component-wide conflict policy differs from selected-proof ordering policy. 10000 fact cap; path copies and rational growth need stronger resource bounds. Directional CI run 48731954143 was pending when checked. Metric tests pending.
+
+## Verified regressions
+Directional run 48731954143: 36 passed, archive 642422f. Metric run 48732158349: 37 passed, archive bf55a53.
+## Cartesian composition
+Explicit orthogonal Cartesian frame, common unit, dimension 2 or 3. Compose independent axis receipts; missing axis is insufficient support, never silently zero. Any axis conflict blocks distance. Squared Euclidean distance exact rational; perfect rational square returns exact fraction, otherwise symbolic sqrt. Relative coordinates only, no absolute origin or rotation. Replay verification only; independent arithmetic checker and stronger resource bounds pending. Geometry CI pending.
