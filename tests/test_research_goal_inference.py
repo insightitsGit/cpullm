@@ -107,3 +107,22 @@ def test_goal_universal():
             assert verify_goal_receipt(receipt,source)
             if n==5: assert PreparedInference(source).deduce(req)["verdict"]==receipt["verdict"]
     print("GOAL_UNIVERSAL="+json.dumps(report))
+
+
+def test_goal_physical():
+    from cpu_llm.research_goal_inference import goal_deduce, verify_goal_receipt
+    report=[]
+    for n in (5,20,50,100,200,255):
+        source=rows([f"Part{i} is a physical part of Part{i+1}." for i in range(n)]+[f"Part{n} is located in Room."])
+        for a,rel,b in (("Part0","physical_part_of",f"Part{n}"),(f"Part{n}","physically_contains","Part0"),("Part0","located_in","Room")):
+            req=InferenceRequest(a,rel,b,max_hops=10)
+            start=time.perf_counter()
+            receipt=goal_deduce(source,req)
+            report.append(dict(relation=rel,edges=n+1,ms=(time.perf_counter()-start)*1000,states=receipt["visited_states"],verdict=receipt["verdict"]))
+            assert receipt["verdict"]=="ENTAILED_BY_RULES"
+            assert verify_goal_receipt(receipt,source)
+            if n==5: assert PreparedInference(source).deduce(req)["verdict"]==receipt["verdict"]
+    source=rows(["Alpha is located in Beta.","Beta is located in Gamma."])
+    req=InferenceRequest("Alpha","located_in","Gamma")
+    assert goal_deduce(source,req)["verdict"]=="INSUFFICIENT_SUPPORT"
+    print("GOAL_PHYSICAL="+json.dumps(report))
