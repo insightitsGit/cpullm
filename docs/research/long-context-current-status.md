@@ -18,3 +18,6 @@ Synthetic ordering chains only; no demonstrated dense RAG superiority, no learne
 4. Held-out HotpotQA, MuSiQue and 2WikiMultiHopQA: report extraction coverage, complete evidence recall, answer accuracy, proof validity, abstention and latency; oracle evidence and matched retrieval baselines.
 5. Dynamic physical chunks, learned channels and production integration only after evidence gates.
 All failed runs retained. No claim of solving general long-context reasoning.
+
+## Follow-up results
+Run 48728085174: 31 passed; taxonomy 256 edges, 511 states, 22.80ms; 100-edge timing outlier 48.18ms. Archive 5d78430. Run 48728757004: 32 passed; mixed membership/taxonomy 256 edges, 511 states, 25.11ms. Archive 8e4b0b9. Single timings, synthetic data. Universal possession and requirement goal decomposition implemented 64dd424; validation pending. Cache strategy key versioning and proof-choice equivalence remain open. No natural-language benchmark yet.
