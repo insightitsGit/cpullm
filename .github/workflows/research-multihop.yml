@@ -68,3 +68,4 @@ jobs:
       - run: |
           export RESEARCH_SPACY_MODEL="$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')"
           python -m pytest -o addopts='' -q -s tests/test_hybrid_comparison.py
+      - run: python -m pytest -o addopts='' -q tests/test_predicate_service.py
