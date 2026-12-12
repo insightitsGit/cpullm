@@ -23,6 +23,9 @@ def main():
     configs=[("python",{}),("python_nlp",dict(local_provider=local))]
     for name,ov,ac in [("closed_root",False,False),("open_root",True,False),("closed_clauses",False,True),("open_clauses",True,True)]:
         configs.append((name,dict(local_provider=open_provider(nlp,open_vocab=ov,all_clauses=ac,diagnostics=diagnostics[name]))))
+    diagnostics["inherit_clauses"]=Counter()
+    configs.append(("inherit_clauses",dict(local_provider=open_provider(nlp,diagnostics=diagnostics["inherit_clauses"],inherit=True))))
+    configs.append(("clause_verified",dict(local_provider=open_provider(nlp,inherit=True),clause_verification=True)))
     output=[]
     for i in manifest["ids"]:
         r=lookup[i]; titles=r["context"]["title"]
