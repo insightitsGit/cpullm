@@ -9,7 +9,10 @@ def main():
     root=Path("build/hotpot-return")
     manifest=json.loads((root/"results/manifest.json").read_text())
     archive=json.loads(Path("output/ai-discovery/long-context-multihop/source-audit-run-48748241617.json").read_text())
-    assert [r["id"] for r in archive["rows"]]==manifest["ids"][:len(archive["rows"])]
+    identity=json.loads(archive["identity"].split("DATASET_IDENTITY=",1)[1])
+    assert identity["ids"]==manifest["ids"]
+    assert identity["sha256"]==manifest["dataset_sha256"]
+    assert identity["revision"]==(root/"revision.txt").read_text().strip()
     assert hashlib.sha256((root/"data.parquet").read_bytes()).hexdigest()==manifest["dataset_sha256"]
     lookup={r["id"]:r for r in pq.read_table(root/"data.parquet").to_pylist()}
     local=make_spacy_provider(os.environ["RESEARCH_SPACY_MODEL"])
