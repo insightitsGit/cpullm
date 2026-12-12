@@ -1,0 +1,115 @@
+{
+  "schema": "hnp-detect-v1",
+  "note": "CPU-LLM selects the attack from the KB; the HNP lattice measures the leak blind; every measurement verified by d*G == Q. Synthetic signers; recovers only from a nonce defect, not the ECDLP.",
+  "engine": {
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "graded": [
+      {
+        "subject": "biased nonces",
+        "role": "attack",
+        "verdict": "contested",
+        "why": "grounded and corroborated, but a defense undermines a node on the path",
+        "grounds": true,
+        "path": [
+          "biased nonces",
+          "hidden number problem",
+          "private key recovery"
+        ],
+        "gate": 0.7,
+        "support": 0.9333,
+        "opposing": 0,
+        "contested": [
+          "hidden number problem"
+        ]
+      },
+      {
+        "subject": "Deterministic nonces",
+        "role": "defense (decoy)",
+        "verdict": "against",
+        "why": "defeated by opposing evidence (argumentation, nonmonotonic)",
+        "grounds": false,
+        "path": null,
+        "gate": 0.0,
+        "support": 0.0555,
+        "opposing": 2,
+        "contested": []
+      }
+    ],
+    "selected_attack": "biased nonces"
+  },
+  "ladder": [
+    {
+      "leak": 6,
+      "sigs": 50,
+      "blocks": [
+        0,
+        20
+      ],
+      "budget": 260
+    },
+    {
+      "leak": 5,
+      "sigs": 66,
+      "blocks": [
+        0,
+        20,
+        30
+      ],
+      "budget": 420
+    },
+    {
+      "leak": 4,
+      "sigs": 85,
+      "blocks": [
+        0,
+        25,
+        35
+      ],
+      "budget": 640
+    }
+  ],
+  "signers": [
+    {
+      "true_leak": 6,
+      "measured_leak": 6,
+      "match": true,
+      "trail": [
+        {
+          "candidate_leak": 6,
+          "signatures": 50,
+          "verified": true,
+          "wall_seconds": 203.5,
+          "recovered_d": "0xd02826e82331df52bab007068619c298d6ae202cccfdad290a8549bcb18ceea7"
+        }
+      ]
+    },
+    {
+      "true_leak": 4,
+      "measured_leak": 4,
+      "match": true,
+      "trail": [
+        {
+          "candidate_leak": 6,
+          "signatures": 50,
+          "verified": false,
+          "wall_seconds": 253.9,
+          "recovered_d": null
+        },
+        {
+          "candidate_leak": 5,
+          "signatures": 66,
+          "verified": false,
+          "wall_seconds": 612.6,
+          "recovered_d": null
+        },
+        {
+          "candidate_leak": 4,
+          "signatures": 85,
+          "verified": true,
+          "wall_seconds": 658.6,
+          "recovered_d": "0x607279ac0b50a3860d2fca283670046369aabdd6f13b994166546add29ecd8dd"
+        }
+      ]
+    }
+  ]
+}
