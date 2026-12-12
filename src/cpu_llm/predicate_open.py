@@ -3,7 +3,7 @@ import hashlib,time
 from collections import Counter
 from cpu_llm.predicate_nlp import PREDICATES,_UNSAFE
 
-def open_provider(nlp, *, open_vocab=True, all_clauses=True, diagnostics=None):
+def open_provider(nlp, *, open_vocab=True, all_clauses=True, diagnostics=None, inherit=False):
     stats=diagnostics if diagnostics is not None else Counter()
     def extract(rows, *, timeout):
         deadline=time.monotonic()+timeout
@@ -40,6 +40,11 @@ def open_provider(nlp, *, open_vocab=True, all_clauses=True, diagnostics=None):
                         subjects,objects=agents,passive
                     elif not subjects and v.dep_=="relcl" and v.head.pos_ in {"NOUN","PROPN"}:
                         subjects=[v.head]
+                    if inherit and not subjects and not agents and v.dep_ in {'conj','xcomp'} and v.head.pos_=='VERB':
+                        # Only coordinated verbs inherit a subject; xcomp may be object-controlled.
+                        if v.dep_=='conj':
+                            subjects=[t for t in v.head.children if t.dep_=='nsubj']
+                            if subjects: stats['inherited_subject']+=1
                     pairs=[(s,o,rel) for s in subjects for o in objects]
                     if not objects and not agents:
                         pairs.extend((s,o,rel+" "+p.lemma_.lower()) for s in subjects for p in children if p.dep_=="prep" for o in p.children if o.dep_=="pobj")
