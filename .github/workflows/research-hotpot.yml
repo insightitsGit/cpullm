@@ -6,6 +6,7 @@ on:
     paths:
       - 'output/ai-discovery/long-context-multihop/prepare_hotpot.py'
       - 'output/ai-discovery/long-context-multihop/probe_hotpot_engine.py'
+      - 'output/ai-discovery/long-context-multihop/probe_hybrid_hotpot.py'
       - '.github/workflows/research-hotpot.yml'
 permissions:
   contents: read
@@ -29,7 +30,7 @@ jobs:
           from pathlib import Path
           import shutil
           repo="hotpotqa/hotpot_qa"
-          revision=HfApi().dataset_info(repo).sha
+          revision="1908d6afbbead072334abe2965f91bd2709910ab"
           files=HfApi().list_repo_files(repo,repo_type="dataset",revision=revision)
           candidates=[f for f in files if f.startswith("distractor/") and "validation" in f and f.endswith(".parquet")]
           if len(candidates)!=1: raise RuntimeError(str(candidates))
