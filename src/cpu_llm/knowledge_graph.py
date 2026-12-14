@@ -221,6 +221,21 @@ class KnowledgeGraph:
         with self._connect() as conn:
             return [json.loads(row['payload']) for row in conn.execute('SELECT * FROM relation_candidates ORDER BY document_id, payload') if source_allowed(row['document_id'], allowed)]
 
+    def recall_candidates(self, question: str, *, allowed=None, limit=100):
+        """Retrieve persisted hypotheses as evidence only; never admit as facts."""
+        from cpu_llm.channels import _content_words
+        seeds = set(_content_words(question))
+        q = ' ' + normalize(question) + ' '
+        ranked = []
+        for candidate in self.stored_candidates(allowed=allowed):
+            endpoints = [normalize(candidate[k]) for k in ('subject', 'object')]
+            exact = sum(bool(e and f' {e} ' in q) for e in endpoints)
+            overlap = len(seeds.intersection(word for e in endpoints for word in e.split()))
+            if exact or overlap:
+                ranked.append((exact, overlap, candidate))
+        ranked.sort(key=lambda row: (row[0], row[1]), reverse=True)
+        return [row[2] for row in ranked[:max(0, limit)]]
+
     def delete_prefix(self, prefix: str):
         if self.path.exists():
             with self._connect() as conn:
