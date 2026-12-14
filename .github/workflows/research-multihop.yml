@@ -70,3 +70,6 @@ jobs:
           python -m pytest -o addopts='' -q -s tests/test_hybrid_comparison.py
       - run: python -m pytest -o addopts='' -q tests/test_predicate_service.py
       - run: python -m pytest -o addopts='' -q tests/test_predicate_clause_verify.py
+
+      - name: Ingested graph and six-channel persistence regression
+        run: python -m pytest -o addopts='' -q tests/test_knowledge_graph.py tests/test_connection_channels.py
