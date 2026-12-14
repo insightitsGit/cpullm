@@ -36,8 +36,10 @@ def main():
             kg.replace([(row['document_id'],row['chunk_text']) for row in rows])
             reopened=KnowledgeGraph(db)
             stored=reopened.stored_candidates()
+            recalled_candidates=reopened.recall_candidates(r['question'],limit=100)
+            assert all(c['reasoning_admission'] is False for c in recalled_candidates)
             recalled=reopened.neighborhood(r['question'],limit=100)
-            persisted.append(dict(id=i,candidates=len(stored),gold_candidates=sum(c['source']['document_id'] in gold_ids for c in stored),gold_recalled=sum(f.document_id in gold_ids for f in recalled)))
+            persisted.append(dict(id=i,candidates=len(stored),gold_candidates=sum(c['source']['document_id'] in gold_ids for c in stored),gold_candidate_recalled=sum(c['source']['document_id'] in gold_ids for c in recalled_candidates),gold_recalled=sum(f.document_id in gold_ids for f in recalled)))
         graph=[asdict(f) for group in facts for f in group]
         predicates=prepared.facts
         audit.append(dict(id=i,question=r["question"],answer=r["answer"],
@@ -65,6 +67,6 @@ def main():
     print("DATASET_IDENTITY="+json.dumps(dict(sha256=manifest["dataset_sha256"],revision=(root/"revision.txt").read_text().strip(),ids=manifest["ids"])))
     print("RELATIONSHIP_AUDIT="+json.dumps(summary))
     (root/'results/persisted-graph.json').write_text(json.dumps(persisted,indent=2))
-    print('PERSISTED_GRAPH='+json.dumps(dict(questions=len(persisted),candidate_coverage=sum(x['gold_candidates']>0 for x in persisted),retrieval_coverage=sum(x['gold_recalled']>0 for x in persisted))))
+    print('PERSISTED_GRAPH='+json.dumps(dict(questions=len(persisted),candidate_coverage=sum(x['gold_candidates']>0 for x in persisted),candidate_retrieval_coverage=sum(x['gold_candidate_recalled']>0 for x in persisted),retrieval_coverage=sum(x['gold_recalled']>0 for x in persisted))))
     print("ENGINE_COVERAGE="+json.dumps(out))
 if __name__=="__main__":main()
