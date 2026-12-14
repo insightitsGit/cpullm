@@ -89,3 +89,18 @@ def test_fact_endpoints_are_encoded_once_across_documents(tmp_path):
     first = len(seen)
     graph.replace([('b-p0001', 'The moth is blue.')])
     assert first and len(seen) == first          # the same endpoints were not encoded again
+
+
+def test_ingested_film_credits_survive_reopen_without_extraction(tmp_path, monkeypatch):
+    import cpu_llm.knowledge_graph as kg
+    path = tmp_path / 'facts.db'
+    sentence = 'Moonstruck is a 1987 American romantic comedy film directed by Norman Jewison and written by John Patrick Shanley.'
+    KnowledgeGraph(path).replace([('film', sentence)])
+    def forbidden(*args, **kwargs):
+        raise AssertionError('query must not extract again')
+    monkeypatch.setattr(kg, 'extract_facts', forbidden)
+    facts = KnowledgeGraph(path).neighborhood('Moonstruck', channels={'relational'})
+    assert {(f.subject, f.relation, f.object) for f in facts} == {
+        ('Norman Jewison', 'directed', 'Moonstruck'),
+        ('John Patrick Shanley', 'authored', 'Moonstruck')}
+    assert all(f.sentence == sentence for f in facts)
