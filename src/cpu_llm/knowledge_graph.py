@@ -207,7 +207,7 @@ class KnowledgeGraph:
                     # Open predicates are hypotheses, not verified symbolic facts.
                     assessment['channels']['relational']['candidate_predicate'] = edge.relation
                     assessment['channels']['relational']['candidate_supported'] = bool(edge.relation and assessment['epistemic']['source_supported'])
-                    payload = dict(candidate, channel_assessment=assessment, reasoning_admission=False)
+                    payload = dict(candidate, channel_assessment=assessment, reasoning_admission=False, endpoint_tensors={k: tensors[candidate[k]].tolist() for k in ('subject', 'object') if candidate[k] in tensors})
                     conn.execute('INSERT OR IGNORE INTO relation_candidates VALUES (?, ?)', (document_id, json.dumps(payload, allow_nan=False)))
                 for fact in extracted[document_id]:
                     assessment = evaluate_connection(fact, enabled_channels=self.enabled_channels,
@@ -235,18 +235,23 @@ class KnowledgeGraph:
         if self.encode_texts is not None and candidates:
             import numpy as np
             from cpu_llm.connection_channels import CHANNEL_SLICES, channel_similarity
-            phrases = list(dict.fromkeys(c[k] for c in candidates for k in ('subject', 'object')))
-            query_vector = np.asarray(self.encode_texts([question])[0])
-            for start in range(0, len(phrases), 64):
-                batch = phrases[start:start+64]
-                for phrase, vector in zip(batch, self.encode_texts(batch)):
-                    scores = []
+            from cpu_llm.connection_channels import _vector
+            query_vector = _vector(self.encode_texts([question])[0])
+            for candidate in candidates:
+                if candidate['channel_assessment'].get('model_version') != self.model_version:
+                    continue
+                for key, stored in candidate.get('endpoint_tensors', {}).items():
+                    vector = _vector(stored)
+                    if vector is None or query_vector is None:
+                        continue
+                    matches = 0
                     for name in CHANNEL_SLICES:
                         if self.enabled_channels.get(name) and name in self.thresholds:
-                            score = channel_similarity(name, query_vector, np.asarray(vector), self.causal_matrix)
+                            score = channel_similarity(name, query_vector, vector, self.causal_matrix)
                             if score is not None and np.isfinite(score) and score >= self.thresholds[name]:
-                                scores.append(name)
-                    semantic[phrase] = len(scores)
+                                matches += 1
+                    phrase = candidate[key]
+                    semantic[phrase] = max(semantic.get(phrase, 0), matches)
         for candidate in candidates:
             endpoints = [normalize(candidate[k]) for k in ('subject', 'object')]
             exact = sum(bool(e and f' {e} ' in q) for e in endpoints)
