@@ -4,7 +4,8 @@ from dataclasses import asdict
 from pathlib import Path
 import pyarrow.parquet as pq
 from prepare_hotpot import rank
-from cpu_llm.knowledge_graph import extract_facts
+from cpu_llm.knowledge_graph import extract_facts, KnowledgeGraph
+from tempfile import TemporaryDirectory
 from cpu_llm.research_multihop import explore_inference
 from cpu_llm.inference import PreparedInference
 
@@ -17,6 +18,7 @@ def main():
     assert hashlib.sha256((root/"data.parquet").read_bytes()).hexdigest()==manifest["dataset_sha256"]
     lookup={r["id"]:r for r in pq.read_table(root/"data.parquet").to_pylist()}
     out=[]
+    persisted=[]
     audit=[]
     for i in manifest["ids"]:
         r=lookup[i]; titles=r["context"]["title"]; sentences=r["context"]["sentences"]
@@ -28,6 +30,14 @@ def main():
         gold=set(r["supporting_facts"]["title"])
         covered={titles[int(f["source"]["document_id"].split(":")[0])] for f in prepared.facts}
         gold_ids={f"{j}:{k}" for t,k in zip(r["supporting_facts"]["title"],r["supporting_facts"]["sent_id"]) for j,title in enumerate(titles) if title==t}
+        with TemporaryDirectory() as tmp:
+            db=Path(tmp)/'graph.sqlite'
+            kg=KnowledgeGraph(db)
+            kg.replace([(row['document_id'],row['chunk_text']) for row in rows])
+            reopened=KnowledgeGraph(db)
+            stored=reopened.stored_candidates()
+            recalled=reopened.neighborhood(r['question'],limit=100)
+            persisted.append(dict(id=i,candidates=len(stored),gold_candidates=sum(c['source']['document_id'] in gold_ids for c in stored),gold_recalled=sum(f.document_id in gold_ids for f in recalled)))
         graph=[asdict(f) for group in facts for f in group]
         predicates=prepared.facts
         audit.append(dict(id=i,question=r["question"],answer=r["answer"],
@@ -54,5 +64,7 @@ def main():
             inference=[f for f in a["inference"] if f["source"]["document_id"] in gold_ids])))
     print("DATASET_IDENTITY="+json.dumps(dict(sha256=manifest["dataset_sha256"],revision=(root/"revision.txt").read_text().strip(),ids=manifest["ids"])))
     print("RELATIONSHIP_AUDIT="+json.dumps(summary))
+    (root/'results/persisted-graph.json').write_text(json.dumps(persisted,indent=2))
+    print('PERSISTED_GRAPH='+json.dumps(dict(questions=len(persisted),candidate_coverage=sum(x['gold_candidates']>0 for x in persisted),retrieval_coverage=sum(x['gold_recalled']>0 for x in persisted))))
     print("ENGINE_COVERAGE="+json.dumps(out))
 if __name__=="__main__":main()
