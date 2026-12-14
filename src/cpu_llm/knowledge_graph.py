@@ -204,6 +204,9 @@ class KnowledgeGraph:
                         left_tensor=tensors.get(edge.subject), right_tensor=tensors.get(edge.object),
                         thresholds=self.thresholds, causal_matrix=self.causal_matrix)
                     assessment['model_version'] = self.model_version
+                    # Open predicates are hypotheses, not verified symbolic facts.
+                    assessment['channels']['relational']['candidate_predicate'] = edge.relation
+                    assessment['channels']['relational']['candidate_supported'] = bool(edge.relation and assessment['epistemic']['source_supported'])
                     payload = dict(candidate, channel_assessment=assessment, reasoning_admission=False)
                     conn.execute('INSERT OR IGNORE INTO relation_candidates VALUES (?, ?)', (document_id, json.dumps(payload, allow_nan=False)))
                 for fact in extracted[document_id]:
@@ -227,14 +230,32 @@ class KnowledgeGraph:
         seeds = set(_content_words(question))
         q = ' ' + normalize(question) + ' '
         ranked = []
-        for candidate in self.stored_candidates(allowed=allowed):
+        candidates = self.stored_candidates(allowed=allowed)
+        semantic = {}
+        if self.encode_texts is not None and candidates:
+            import numpy as np
+            from cpu_llm.connection_channels import CHANNEL_SLICES, channel_similarity
+            phrases = list(dict.fromkeys(c[k] for c in candidates for k in ('subject', 'object')))
+            query_vector = np.asarray(self.encode_texts([question])[0])
+            for start in range(0, len(phrases), 64):
+                batch = phrases[start:start+64]
+                for phrase, vector in zip(batch, self.encode_texts(batch)):
+                    scores = []
+                    for name in CHANNEL_SLICES:
+                        if self.enabled_channels.get(name) and name in self.thresholds:
+                            score = channel_similarity(name, query_vector, np.asarray(vector), self.causal_matrix)
+                            if score is not None and np.isfinite(score) and score >= self.thresholds[name]:
+                                scores.append(name)
+                    semantic[phrase] = len(scores)
+        for candidate in candidates:
             endpoints = [normalize(candidate[k]) for k in ('subject', 'object')]
             exact = sum(bool(e and f' {e} ' in q) for e in endpoints)
             overlap = len(seeds.intersection(word for e in endpoints for word in e.split()))
-            if exact or overlap:
-                ranked.append((exact, overlap, candidate))
-        ranked.sort(key=lambda row: (row[0], row[1]), reverse=True)
-        direct = [row[2] for row in ranked]
+            matches = max(semantic.get(candidate[k], 0) for k in ('subject', 'object'))
+            if exact or overlap or matches:
+                ranked.append((exact, matches, overlap, candidate))
+        ranked.sort(key=lambda row: row[:3], reverse=True)
+        direct = [row[3] for row in ranked]
         frontier = {normalize(c[k]) for c in direct for k in ('subject', 'object')}
         seen = {json.dumps(c, sort_keys=True) for c in direct}
         expanded = []
