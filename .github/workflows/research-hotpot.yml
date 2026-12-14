@@ -42,10 +42,10 @@ jobs:
       - run: python output/ai-discovery/long-context-multihop/prepare_hotpot.py --data build/hotpot-return/data.parquet --out build/hotpot-return/results
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e .
-      - run: python output/ai-discovery/long-context-multihop/probe_hotpot_engine.py
       - run: pip install spacy==3.8.7 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
       - run: |
           export RESEARCH_SPACY_MODEL="$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')"
+          python output/ai-discovery/long-context-multihop/probe_hotpot_engine.py
           python output/ai-discovery/long-context-multihop/probe_hybrid_hotpot.py
       - uses: actions/upload-artifact@v4
         with:
