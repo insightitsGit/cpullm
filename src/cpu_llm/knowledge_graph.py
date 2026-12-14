@@ -93,6 +93,15 @@ def extract_facts(document_id: str, text: str) -> list[Fact]:
         if explicit_color and normalize(explicit_color['subject']) not in {'it', 'they', 'he', 'she', 'this', 'that'}:
             facts.append(Fact(explicit_color['subject'], 'has_color', explicit_color['object'], document_id, sentence))
             continue
+        # Explicit coordinated film credits, preserving the original source.
+        credit = re.fullmatch(
+            r"(?P<title>[A-Z][\w '’-]*?) is (?:a|an|the) (?:[\w-]+ ){0,12}(?:film|movie) directed by (?P<director>[A-Z][A-Za-z'-]*(?: [A-Z][A-Za-z'-]*){0,5}) and written by (?P<writer>[A-Z][A-Za-z'-]*(?: [A-Z][A-Za-z'-]*){0,5})",
+            body,
+        )
+        if credit:
+            facts.append(Fact(credit['director'], 'directed', credit['title'], document_id, sentence))
+            facts.append(Fact(credit['writer'], 'authored', credit['title'], document_id, sentence))
+            continue
         patterns = [
             ('has_lifespan', rf"{_SUBJECT}\s+(?:can\s+)?lives?(?:\s+for)?\s+(?P<object>(?:(?:up to|at least|about|around)\s+)?\d+(?:\s*[-–]\s*\d+)?\s+(?:years?|months?|days?))"),
             ('causes', rf"{_SUBJECT}\s+causes?\s+(?P<object>.+)"),
