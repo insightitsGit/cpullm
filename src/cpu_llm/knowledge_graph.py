@@ -234,7 +234,14 @@ class KnowledgeGraph:
             if exact or overlap:
                 ranked.append((exact, overlap, candidate))
         ranked.sort(key=lambda row: (row[0], row[1]), reverse=True)
-        return [row[2] for row in ranked[:max(0, limit)]]
+        direct = [row[2] for row in ranked]
+        frontier = {normalize(c[k]) for c in direct for k in ('subject', 'object')}
+        seen = {json.dumps(c, sort_keys=True) for c in direct}
+        expanded = []
+        for c in self.stored_candidates(allowed=allowed):
+            if json.dumps(c, sort_keys=True) not in seen and frontier.intersection(normalize(c[k]) for k in ('subject', 'object')):
+                expanded.append(c)
+        return (direct + expanded)[:max(0, limit)]
 
     def delete_prefix(self, prefix: str):
         if self.path.exists():
