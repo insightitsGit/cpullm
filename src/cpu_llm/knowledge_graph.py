@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import sqlite3
 import json
+import os
 
 from cpu_llm.access import source_allowed
 from cpu_llm.answerability import _sentences
@@ -22,6 +23,7 @@ def _delete_document_prefix(conn, prefix: str) -> None:
     from cpu_llm.source_ids import is_source_prefix, matches_prefix
 
     if not is_source_prefix(prefix):
+        conn.execute('DELETE FROM relation_candidates WHERE substr(document_id, 1, ?) = ?', (len(prefix), prefix))
         conn.execute(
             'DELETE FROM facts WHERE substr(document_id, 1, ?) = ?',
             (len(prefix), prefix),
@@ -32,6 +34,9 @@ def _delete_document_prefix(conn, prefix: str) -> None:
         for row in conn.execute('SELECT DISTINCT document_id FROM facts')
         if matches_prefix(row['document_id'], prefix)
     ]
+    for row in conn.execute('SELECT DISTINCT document_id FROM relation_candidates').fetchall():
+        if matches_prefix(row['document_id'], prefix):
+            conn.execute('DELETE FROM relation_candidates WHERE document_id = ?', (row['document_id'],))
     for document_id in doomed:
         conn.execute('DELETE FROM facts WHERE document_id = ?', (document_id,))
 
@@ -140,6 +145,7 @@ class KnowledgeGraph:
         self.encode_texts = encode_texts
         self.causal_matrix = causal_matrix
         self.model_version = model_version
+        self._open_provider = None
         # Fact endpoints ("catastrophic forgetting") recur across documents; encode each phrase once per process.
         self._endpoint_vectors: dict[str, Any] = {}
 
@@ -153,14 +159,24 @@ class KnowledgeGraph:
                 columns = {row['name'] for row in conn.execute('PRAGMA table_info(facts)')}
                 if 'channel_data' not in columns:
                     conn.execute("ALTER TABLE facts ADD COLUMN channel_data TEXT NOT NULL DEFAULT ''")
+                conn.execute('CREATE TABLE IF NOT EXISTS relation_candidates (document_id TEXT, payload TEXT, PRIMARY KEY(document_id, payload))')
                 yield conn
         finally:
             conn.close()
 
     def replace(self, chunks: list[tuple[str, str]], prefix: str | None = None):
         extracted = {document_id: extract_facts(document_id, text) for document_id, text in chunks}
-        endpoints = list(dict.fromkeys(value for facts in extracted.values() for fact in facts
-                                       for value in (fact.subject, fact.object)))
+        candidates = {}
+        model_path = os.environ.get('RESEARCH_SPACY_MODEL')
+        if model_path:
+            if self._open_provider is None:
+                import spacy
+                from cpu_llm.predicate_open import open_provider
+                self._open_provider = open_provider(spacy.load(model_path), inherit=True)
+            for document_id, text in chunks:
+                candidates[document_id] = self._open_provider([dict(document_id=document_id, chunk_text=text)], timeout=120)
+        endpoints = list(dict.fromkeys([value for facts in extracted.values() for fact in facts
+                                       for value in (fact.subject, fact.object)] + [candidate[key] for group in candidates.values() for candidate in group for key in ('subject', 'object')]))
         tensors = {}
         if self.encode_texts is not None:
             cache = self._endpoint_vectors
@@ -181,6 +197,15 @@ class KnowledgeGraph:
                 _delete_document_prefix(conn, prefix)
             for document_id, text in chunks:
                 conn.execute('DELETE FROM facts WHERE document_id = ?', (document_id,))
+                conn.execute('DELETE FROM relation_candidates WHERE document_id = ?', (document_id,))
+                for candidate in candidates.get(document_id, []):
+                    edge = Fact(candidate['subject'], candidate['relation'], candidate['object'], document_id, candidate['source']['text'])
+                    assessment = evaluate_connection(edge, enabled_channels=self.enabled_channels,
+                        left_tensor=tensors.get(edge.subject), right_tensor=tensors.get(edge.object),
+                        thresholds=self.thresholds, causal_matrix=self.causal_matrix)
+                    assessment['model_version'] = self.model_version
+                    payload = dict(candidate, channel_assessment=assessment, reasoning_admission=False)
+                    conn.execute('INSERT OR IGNORE INTO relation_candidates VALUES (?, ?)', (document_id, json.dumps(payload, allow_nan=False)))
                 for fact in extracted[document_id]:
                     assessment = evaluate_connection(fact, enabled_channels=self.enabled_channels,
                         left_tensor=tensors.get(fact.subject), right_tensor=tensors.get(fact.object),
@@ -189,6 +214,12 @@ class KnowledgeGraph:
                     conn.execute('INSERT OR IGNORE INTO facts (subject, relation, object, document_id, sentence, channel_data) VALUES (?, ?, ?, ?, ?, ?)',
                                  (fact.subject, fact.relation, fact.object, fact.document_id, fact.sentence,
                                   json.dumps(assessment, allow_nan=False)))
+
+    def stored_candidates(self, *, allowed=None):
+        if not self.path.exists():
+            return []
+        with self._connect() as conn:
+            return [json.loads(row['payload']) for row in conn.execute('SELECT * FROM relation_candidates ORDER BY document_id, payload') if source_allowed(row['document_id'], allowed)]
 
     def delete_prefix(self, prefix: str):
         if self.path.exists():
