@@ -1,0 +1,158 @@
+"""Paired native-appliance diagnostic of the original frozen ConditionalQA 24 IDs.
+Not a reproduction of the reviewed-rule benchmark: its approved fixture/index
+bundle is absent. Gold labels/evidence are only used by the offline scorer.
+"""
+import argparse
+import hashlib
+import html
+import importlib.metadata
+import json
+import os
+import re
+import subprocess
+import time
+import urllib.request
+from collections import Counter
+from pathlib import Path
+
+FILES = {'dev.json': '18897c1134859a6deb23a7368da26d21d6e8d96e',
+         'documents.json': '200464ae6568ee6bf6ce3324485be07d6d678b8a'}
+BASE = 'https://raw.githubusercontent.com/haitian-sun/ConditionalQA/master/v1_0/'
+FROZEN = Path('output/ai-discovery/policy-revisions/policy-24-expanded-partial-rerun.json')
+ARTICLE = Path('docs/articles/how-can-ai-apply-policy-without-guessing.md')
+
+
+def clean(line):
+    return ' '.join(html.unescape(re.sub(r'<[^>]*>', '', line)).split())
+
+
+def blob_sha(data):
+    return hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
+
+
+def fetch(path, expected, root):
+    dest = root / path
+    if not dest.exists():
+        with urllib.request.urlopen(BASE + path, timeout=120) as response:
+            dest.write_bytes(response.read())
+    data = dest.read_bytes()
+    if blob_sha(data) != expected:
+        raise RuntimeError(f'Archived input hash mismatch: {path}')
+    return json.loads(data)
+
+
+def label(q):
+    if q['not_answerable']:
+        return 'insufficient'
+    values = {(a.strip().casefold(), bool(c)) for a, c in q['answers']}
+    if len(values) != 1:
+        raise ValueError(f'Unexpected answer format {q["id"]}')
+    a, conditional = values.pop()
+    assert a in {'yes', 'no'}
+    return 'conditional' if conditional else a
+
+
+def native_label(result):
+    # Conservative: never guess the benchmark label from a quote or a long reply.
+    status = result.get('answer_status')
+    reply = (result.get('reply') or {}).get('text', '')
+    if status in ('insufficient_evidence', 'unsupported'):
+        return 'insufficient'
+    if status in ('answered', 'derived_inference'):
+        direct = re.fullmatch(r'\s*(yes|no|conditional|insufficient)[.!]?\s*', str(reply), re.I)
+        if direct:
+            return direct.group(1).casefold()
+    return None
+
+
+def evidence_coverage(texts, gold):
+    if not gold:
+        return None
+    clean_texts = [clean(t) for t in texts]
+    return sum(any(g in t for t in clean_texts) for g in gold) / len(gold)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--mode', required=True, choices=['off', 'both'])
+    parser.add_argument('--out', required=True, type=Path)
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    assert os.environ.get('CPU_LLM_FOUNDATION_MODE') == args.mode
+    ref = json.loads(FROZEN.read_text(encoding='utf-8'))
+    ids = re.findall(r'^### A\d+\. (dev-\d+)$', ARTICLE.read_text(encoding='utf-8'), re.M)
+    assert ids == [row['id'] for row in ref['cases']] and len(set(ids)) == 24
+    assert sum(row['expected'] == row['full_decision'] for row in ref['cases']) == 18
+    qs = {q['id']: q for q in fetch('dev.json', FILES['dev.json'], args.out)}
+    docs = {d['url']: d for d in fetch('documents.json', FILES['documents.json'], args.out)}
+    questions = [qs[i] for i in ids]
+    assert [label(q) for q in questions] == [r['expected'] for r in ref['cases']]
+    urls = list(dict.fromkeys(q['url'] for q in questions))
+    assert len(urls) == 17
+    sources = {url: f'conditional-policy-{i+1:02d}' for i, url in enumerate(urls)}
+    from cpu_llm.documents import SourceDocument
+    from cpu_llm.pipeline import Appliance
+    from cpu_llm.retrieval import default_checkpoint
+    from cpu_llm.access import CallerContext, source_allowed
+    from cpu_llm.semantic_foundation import interpret
+    source_docs = [SourceDocument(sources[url], tuple(filter(None, map(clean, docs[url]['contents'])))) for url in urls]
+    receipt = {'mode': args.mode, 'protocol': 'native-scoped-fresh-index-not-reviewed-replay',
+               'git_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+               'archived_input_blobs': FILES, 'checkpoint_sha256': hashlib.sha256(default_checkpoint().read_bytes()).hexdigest(),
+               'dependencies': {n: importlib.metadata.version(n) for n in ('cpu-llm','vectorprism','sentence-transformers','torch','spacy')},
+               'case_ids': ids, 'documents': len(source_docs), 'cases': [], 'reviewed_baseline_exact': 18}
+    path = args.out / 'receipt.json'
+    start = time.perf_counter()
+    with Appliance(namespace='conditionalqa24-' + args.mode, state_dir=args.out/'state', small_talk=False) as app:
+        ingestion = app.ingest(source_docs, consolidate='end')
+        receipt['ingest'] = {k:v for k,v in ingestion.items() if isinstance(v, int)}
+        assert ingestion['documents'] == 17 and ingestion['chunks'] > 0
+        print('CONDITIONAL24_INGEST=' + json.dumps(receipt['ingest']), flush=True)
+        for case in questions:
+            cid = case['id']
+            message = f'{case["question"]} {case["scenario"]}'
+            scope = frozenset({sources[case['url']] + '-p'})
+            caller = CallerContext.make(app.tenant_id, 'conditionalqa24', scope)
+            rows, _ = app.index.strict_source_rows(scope)
+            assert rows and all(source_allowed(r['document_id'], scope) for r in rows)
+            gold = list(dict.fromkeys(filter(None, map(clean, case['evidences']))))
+            # Score only after calls. A fresh immutable namespace permits graph retrieval; explicit as_of disables it.
+            p = interpret(message, app.foundation) if app.foundation else None
+            hits = app.index.search_allowed(message, scope, top_k=10)
+            result = app.ask(message, caller=caller)
+            passages = result.get('passages') or []
+            assert all(source_allowed(r['document_id'], scope) for r in [*hits, *passages])
+            runtime_status = result.get('answer_status')
+            emitted = native_label(result)
+            # Any storage unavailable/guard block is recorded, never a successful abstention.
+            item = {'id':cid, 'expected':label(case), 'label':emitted, 'status':runtime_status,
+                    'label_match':emitted == label(case), 'reply':(result.get('reply') or {}).get('text'),
+                    'audit_passed':result.get('audit_passed'),
+                    'answer_evidence':result.get('answer_evidence') or [],
+                    'top10_ids':[r['document_id'] for r in hits],
+                    'passage_ids':[r['document_id'] for r in passages],
+                    'gold_evidence_count':len(gold), 'gold_in_index':evidence_coverage([r['chunk_text'] for r in rows],gold),
+                    'top10_evidence_recall':evidence_coverage([r['chunk_text'] for r in hits],gold),
+                    'pipeline_evidence_recall':evidence_coverage([r['chunk_text'] for r in passages],gold),
+                    'foundation_profile':p, 'graph_evidence_count':sum(len(r.get('graph_evidence') or []) for r in passages)}
+            receipt['cases'].append(item)
+            path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
+            print('CONDITIONAL24_CASE=' + json.dumps({k:item[k] for k in ('id','expected','label','status','label_match','gold_in_index','top10_evidence_recall','pipeline_evidence_recall','graph_evidence_count')}, default=str), flush=True)
+    def mean(key):
+        values = [r[key] for r in receipt['cases'] if r[key] is not None]
+        return sum(values)/len(values) if values else None
+    receipt['summary'] = {'questions':len(receipt['cases']), 'conservative_label_matches':sum(r['label_match'] for r in receipt['cases']),
+                          'unlabeled_replies':sum(r['label'] is None for r in receipt['cases']),
+                          'statuses':dict(Counter(r['status'] for r in receipt['cases'])),
+                          'top10_evidence_recall':mean('top10_evidence_recall'),
+                          'pipeline_evidence_recall':mean('pipeline_evidence_recall'), 'gold_in_index':mean('gold_in_index'),
+                          'foundation_actionable_questions':sum(bool((r['foundation_profile'] or {}).get('variants') or (r['foundation_profile'] or {}).get('lookups') or (r['foundation_profile'] or {}).get('requested')) for r in receipt['cases']),
+                          'elapsed_seconds':round(time.perf_counter()-start,1)}
+    path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
+    print('CONDITIONAL24_SUMMARY=' + json.dumps(receipt['summary']), flush=True)
+    assert len(receipt['cases']) == 24
+    assert not any(r['status'] == 'unavailable' for r in receipt['cases']), 'storage failure'
+
+
+if __name__ == '__main__':
+    main()
