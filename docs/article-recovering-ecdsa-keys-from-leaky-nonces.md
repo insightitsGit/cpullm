@@ -4,6 +4,8 @@
 reasoning engine that proposes its own attacks and refuses to call any of them "successful" until the
 recovered key passes `d·G == Q`.*
 
+**By Amin Parva** · December 2026
+
 Branch `claude/cpullm-master-implementation-xlk0se`. Companion to
 [`ecdsa-attack-methods-and-findings.md`](ecdsa-attack-methods-and-findings.md) and
 [`ecdsa-reasoning-stack-spec.md`](ecdsa-reasoning-stack-spec.md).
@@ -126,6 +128,33 @@ Raw time was not the lever — a **better lattice** was. Since `0 ≤ kᵢ < B`,
 vector gets **~2× shorter**, worth roughly **one extra leaked bit at zero compute cost**. This single change
 moved the verified floor from 8 bits to 6 — and then lower.
 
+### Step 7 — Let the engine find the leak: blind detection
+The final piece closes the loop and answers the question *"is CPU-LLM actually the tool here, or just
+decoration on a lattice script?"* We built a **blind detector** (`hnp_detect.py`):
+
+1. **CPU-LLM selects the attack.** The engine reads its ingested ECDSA knowledge base and has the 18-node
+   panel + gated dynamic logic grade candidate claims. It **grounds** `biased nonces → private key recovery`
+   (cited path *biased nonces → hidden number problem → private key recovery*, verdict `contested`) and
+   **rejects** the decoy defense `Deterministic nonces → recovery` (RFC 6979; verdict `against`, defeated by
+   opposing evidence). The lattice runs **only** for the attack the engine grounds — the choice comes from
+   evidence, not from us hard-wiring it.
+2. **The detector is blind.** Each signer leaks an *undisclosed* number of top nonce bits; the probe sees
+   only the public key and the signatures. It sweeps a **fixed** ladder of candidate leak sizes; the largest
+   candidate that recovers a key passing `d·G == Q` is the measurement. A guess *tighter* than the truth
+   makes the real nonces violate the bound, so it cannot verify.
+
+Two blind signers, same fixed detector, each confirmed against the public key:
+
+| signer's secret leak | detector measured | how it landed |
+|---|---|---|
+| 6 bits | **6** ✓ | rung ≤6 verified (≈203 s) |
+| 4 bits | **4** ✓ | rungs ≤6 and ≤5 correctly **failed**, rung ≤4 verified (≈659 s) |
+
+**2/2 correct, and not rigged:** on the 4-bit signer the over-tight 6- and 5-bit assumptions *failed* — the
+real nonces violate those bounds — and only the correct 4-bit assumption verified. The detector was never
+told the answer. CPU-LLM chose the attack from its own evidence; the lattice proved the leak against the
+public key. (This step needs the CPU-LLM engine running; the lattice steps above do not.)
+
 ---
 
 ## 3. Results — the verified floor (single CPU core, recentered)
@@ -208,6 +237,8 @@ python hnp_floor.py          # recentered feasibility sweep, 6 -> 2 bits
 python dfa.py                # differential fault analysis
 python run_weak_attacks.py   # Pollard rho / Pohlig-Hellman / invalid-curve (toy)
 python report.py             # consolidate every receipt -> output/ecdsa/REPORT.md
+python hnp_detect.py 6 4     # CPU-LLM selects the attack, then blind-measures a 6- and 4-bit leak
+                             #   (needs the CPU-LLM engine + its database running)
 
 cd ../../..
 python -m pytest tests/test_ecdsa_recovery.py tests/test_dynamic_logic.py -q
