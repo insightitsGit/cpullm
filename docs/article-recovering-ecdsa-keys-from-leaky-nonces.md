@@ -48,6 +48,36 @@ We would rather underclaim than overclaim. Concretely:
 
 ---
 
+## What CPU-LLM does — and does not — contribute here
+
+Let's be blunt, because the distinction is the whole point of this write-up:
+
+- **The cryptography here does not need CPU-LLM.** The HNP lattice, the recentering trick, the BKZ sweep,
+  the blind-bound detection — these are standard, published techniques. Anyone with `fpylll` and the
+  know-how can reproduce every recovery in this article *without* our engine. We are not claiming otherwise.
+- **Knowing *which* attack to run is not the hard part either.** That biased nonces are attacked via the
+  Hidden Number Problem is textbook. An engine "discovering" that from a curated knowledge base is a
+  demonstration of grounded reasoning — not a cryptanalytic edge, and we don't dress it up as one.
+
+So what is CPU-LLM actually for? **Discipline.** CPU-LLM is an evidence-gated research engine, not a
+generative model, and in this project its job was to keep the process honest in the exact ways a confident
+chatbot does not:
+
+- It proposes attacks only as **cited, graph-connected hypotheses** — never free-associated — and grades
+  them with a conflict-free gated logic.
+- It **refuses to label anything "verified"** until a deterministic check (`d·G == Q`) passes; otherwise a
+  claim stays an explicit `UNVERIFIED_HYPOTHESIS`.
+- It **records the misses.** 3, 2 and 1 leaked bits did not recover, and the engine logged them as honest
+  negatives instead of letting them quietly vanish.
+
+That contrast is the value, not the lattice: ask a plain generative LLM "can you break ECDSA?" and it will
+happily produce confident, wrong answers. This engine proposes, tests, and certifies **only** what survives
+a check — and says "not verified" the rest of the time. ECDSA is simply a domain where that discipline is
+easy to *audit*, because every claim has a one-line proof. The same propose-test-certify discipline is what
+you would want where claims are far harder to check and a hallucinated "yes" would cost you.
+
+---
+
 ## 1. The problem, in one picture
 
 An ECDSA signature is `(r, s)` with `r = (k·G).x mod n` and `s = k⁻¹(h + r·d) mod n`, where `d` is the
@@ -128,9 +158,9 @@ Raw time was not the lever — a **better lattice** was. Since `0 ≤ kᵢ < B`,
 vector gets **~2× shorter**, worth roughly **one extra leaked bit at zero compute cost**. This single change
 moved the verified floor from 8 bits to 6 — and then lower.
 
-### Step 7 — Let the engine find the leak: blind detection
-The final piece closes the loop and answers the question *"is CPU-LLM actually the tool here, or just
-decoration on a lattice script?"* We built a **blind detector** (`hnp_detect.py`):
+### Step 7 — The discipline, end to end: blind detection
+This last piece is not a new attack — it is the propose-test-certify discipline (above) running start to
+finish, with no human telling the engine the answer. We built a **blind detector** (`hnp_detect.py`):
 
 1. **CPU-LLM selects the attack.** The engine reads its ingested ECDSA knowledge base and has the 18-node
    panel + gated dynamic logic grade candidate claims. It **grounds** `biased nonces → private key recovery`
@@ -152,8 +182,11 @@ Two blind signers, same fixed detector, each confirmed against the public key:
 
 **2/2 correct, and not rigged:** on the 4-bit signer the over-tight 6- and 5-bit assumptions *failed* — the
 real nonces violate those bounds — and only the correct 4-bit assumption verified. The detector was never
-told the answer. CPU-LLM chose the attack from its own evidence; the lattice proved the leak against the
-public key. (This step needs the CPU-LLM engine running; the lattice steps above do not.)
+told the answer. The lattice did the measuring (as it would in any hands); CPU-LLM's contribution was the
+wrapper that proposed the attack from cited evidence and **refused to report any leak it could not prove**
+against the public key. That is the whole claim — not that the engine cracked anything, but that it would
+not *say* it had without a check. (This step needs the CPU-LLM engine running; the lattice steps above
+do not.)
 
 ---
 
