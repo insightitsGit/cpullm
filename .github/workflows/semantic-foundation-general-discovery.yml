@@ -1,0 +1,77 @@
+name: General semantic relations - AI bottlenecks
+on:
+  push:
+    branches: [research/semantic-foundation-general-relations]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: ["off", "both"]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: vectorprism
+          POSTGRES_PASSWORD: vectorprism
+          POSTGRES_DB: vectorprism
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd=pg_isready
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      VECTORPRISM_PG_DSN: postgresql://vectorprism:vectorprism@localhost:5433/vectorprism
+      CPU_LLM_FOUNDATION_MODE: ${{ matrix.mode }}
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e .
+      - run: pip install spacy==3.8.7 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+      - name: Replay original broad and focused prompts
+        run: |
+          # Adapt only infrastructure paths and DSN; leave source selection, prompts, snapshot, budgets, and checks unchanged.
+          mkdir -p build/ai-bottlenecks-nlp/en_core_web_sm build/replay-scripts
+          ln -s "$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')" build/ai-bottlenecks-nlp/en_core_web_sm/en_core_web_sm-3.8.0
+          export RESEARCH_SPACY_MODEL="$PWD/build/ai-bottlenecks-nlp/en_core_web_sm/en_core_web_sm-3.8.0"
+          for script in run.py focused.py; do
+            sed "s|postgresql://postgres@127.0.0.1:55433/cpullm_inference_live|$VECTORPRISM_PG_DSN|g" "docs/reviews/2026-11-21-ai-bottlenecks-fixed-run/$script" > "build/replay-scripts/$script"
+          done
+          python build/replay-scripts/run.py
+          python build/replay-scripts/focused.py
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root=Path('build/ai-bottlenecks-fixed-run')
+          r=json.loads((root/'results.json').read_text())
+          f=json.loads((root/'focused.json').read_text())
+          assert r['documents']==64 and r['expected_chunks']==1054 and r['restored_passages']==20, 'corpus drift'
+          assert len(r['runs'])==3 and f['chunk_count']==360, 'scope drift'
+          for case in [*r['runs'],f]:
+              response=case['response']; frontier=response.get('frontier') or {}; leads=frontier.get('hypotheses') or []
+              assert response['answer_status']!='unavailable'
+              assert not frontier.get('index_write') and all(h.get('claim_status')=='UNVERIFIED_HYPOTHESIS' for h in leads)
+              print('BOTTLENECK_CASE='+json.dumps({'mode':os.environ['CPU_LLM_FOUNDATION_MODE'],'prompt':case['prompt'],'status':response['answer_status'],'generated':frontier.get('candidates_generated'),'returned':len(leads),'lead_statuses':[(h.get('check') or {}).get('lead_status') for h in leads],'top':[(h.get('text'),h.get('check')) for h in leads[:3]]},default=str),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-bottlenecks-${{ matrix.mode }}
+          path: |
+            build/ai-bottlenecks-fixed-run/manifest.json
+            build/ai-bottlenecks-fixed-run/results.json
+            build/ai-bottlenecks-fixed-run/focused.json
+            build/ai-bottlenecks-fixed-run/source-gap-statements.json

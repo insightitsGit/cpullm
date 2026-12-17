@@ -88,6 +88,8 @@ def source_claims(document_id, sentence, store):
 def interpret(text, store):
     result = dict(release=store.release, concepts=concept_candidates(text,store),
                   requested=None, variants=[], lookups=[], rule_candidates=[], status="hint_only")
+    from cpu_llm.qualified_relations import query_profile
+    result["qualified"] = query_profile(text,store)
     if _UNSAFE.search(text):
         result["status"]="guarded"
         return result
@@ -132,12 +134,17 @@ def relation_context(hits, profile, allowed=None):
     """Authorized retrieved claims and optional unverified rule hints; no proof promotion."""
     from cpu_llm.access import source_allowed
     profile=profile or {}
+    from cpu_llm.qualified_relations import valid_record
     statements=[]
+    qualified=[]
     for row in hits:
         document_id=str(row.get("document_id",""))
         if not source_allowed(document_id,allowed):
             continue
         text=str(row.get("chunk_text",""))
+        for record in row.get("qualified_evidence",[]):
+            if valid_record(record,document_id,text,profile.get("release")):
+                qualified.append(record)
         for fact in row.get("graph_evidence",[]):
             quote=fact.get("sentence","")
             start=text.find(quote) if quote else -1
@@ -147,4 +154,4 @@ def relation_context(hits, profile, allowed=None):
                                        quote=quote,start=start,end=start+len(quote),status="source_stated"))
     return dict(schema="sfg-relation-context-v1",foundation_release=profile.get("release"),
                 concepts=profile.get("concepts",[])[:32],rule_candidates=profile.get("rule_candidates",[])[:8],
-                source_statements=statements[:24],candidate_hints=[],promotion="blocked")
+                source_statements=statements[:24],qualified_statements=qualified[:24],candidate_hints=[],promotion="blocked")

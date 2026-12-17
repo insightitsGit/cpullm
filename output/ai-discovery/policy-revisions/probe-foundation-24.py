@@ -138,10 +138,10 @@ def main():
                     'gold_evidence_count':len(gold), 'gold_in_index':evidence_coverage([r['chunk_text'] for r in rows],gold),
                     'top10_evidence_recall':evidence_coverage([r['chunk_text'] for r in hits],gold),
                     'pipeline_evidence_recall':evidence_coverage([r['chunk_text'] for r in passages],gold),
-                    'foundation_profile':p, 'graph_evidence_count':sum(len(r.get('graph_evidence') or []) for r in passages)}
+                    'foundation_profile':p, 'scenario_route':bool(result.get('scenario_context')), 'scenario_retrieval':result.get('scenario_retrieval'), 'qualified_evidence_count':sum(len(r.get('qualified_evidence') or []) for r in passages), 'base_passage_count':len((result.get('scenario_retrieval') or {}).get('base_ids',[])), 'passage_count':len(passages), 'graph_evidence_count':sum(len(r.get('graph_evidence') or []) for r in passages)}
             receipt['cases'].append(item)
             path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
-            print('CONDITIONAL24_CASE=' + json.dumps({k:item[k] for k in ('id','expected','label','status','label_match','gold_in_index','top10_evidence_recall','pipeline_evidence_recall','graph_evidence_count','reply_status','result_status','needs_clarification')}, default=str), flush=True)
+            print('CONDITIONAL24_CASE=' + json.dumps({k:item[k] for k in ('id','expected','label','status','label_match','gold_in_index','top10_evidence_recall','pipeline_evidence_recall','graph_evidence_count','qualified_evidence_count','scenario_route','passage_count','reply_status','result_status','needs_clarification')}, default=str), flush=True)
     def mean(key):
         values = [r[key] for r in receipt['cases'] if r[key] is not None]
         return sum(values)/len(values) if values else None
@@ -150,6 +150,9 @@ def main():
                           'statuses':dict(Counter(r['status'] for r in receipt['cases'])),
                           'top10_evidence_recall':mean('top10_evidence_recall'),
                           'pipeline_evidence_recall':mean('pipeline_evidence_recall'), 'gold_in_index':mean('gold_in_index'),
+                          'scenario_routes':sum(r['scenario_route'] for r in receipt['cases']),
+                          'qualified_candidate_questions':sum(r['qualified_evidence_count']>0 for r in receipt['cases']),
+                          'qualified_candidates_total':sum(r['qualified_evidence_count'] for r in receipt['cases']),
                           'foundation_actionable_questions':sum(bool((r['foundation_profile'] or {}).get('variants') or (r['foundation_profile'] or {}).get('lookups') or (r['foundation_profile'] or {}).get('requested')) for r in receipt['cases']),
                           'elapsed_seconds':round(time.perf_counter()-start,1)}
     path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2, default=str), encoding='utf-8')

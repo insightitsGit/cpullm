@@ -239,7 +239,7 @@ def supported_ranking(plan, rows):
 
 def clarification_result(outcome, message, tenant):
     result = dict(message=message, original_message=message, tenant_id=tenant, answer=None,
-                  status=outcome['status'], needs_clarification=outcome['status'] == 'needs_clarification',
+                  status=outcome['status'], answer_status=outcome['status'], needs_clarification=outcome['status'] == 'needs_clarification',
                   clarification=outcome, reply=dict(text=outcome['text'], answer_status=outcome['status']),
                   passages=[], related=[])
     if outcome.get('clarification_abandoned'):

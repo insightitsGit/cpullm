@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from collections import OrderedDict
 import re
+import os
 import threading
 import time
 import uuid
@@ -385,6 +386,15 @@ def dispatch_request(app, message, propositions, options):
     from cpu_llm.numeric_comparison import compare_prompt
     if compare_prompt(message) is not None:
         return app._ask_single(message, propositions, **options)
+    # Do not intercept explicit specialists, policy/proposed transactions,
+    # recovery overrides or established conversational continuations.
+    if os.getenv("CPU_LLM_SCENARIO_EVIDENCE")=="1" and propositions is None and not any(options.get(k) for k in ("discover","imagine","deep","math","finance",
+            "payment","authority","objective","hypothesis","causal_graph","session_id","account","grade",
+            "child_safety","_retrieval_hint","_retained_hits","_response_budget")) and options.get("realization","deterministic")=="deterministic":
+        from cpu_llm.scenario_context import parse_scenario, execute_scenario
+        scenario=parse_scenario(message)
+        if scenario is not None:
+            return execute_scenario(app,message,scenario,context,options)
     planned = separate_request(message, interpreter=getattr(app, 'prompt_interpreter', None))
     message = planned.get('content_query', message)
     sessions = getattr(app, 'request_sessions', None)

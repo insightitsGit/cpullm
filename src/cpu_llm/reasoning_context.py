@@ -27,6 +27,9 @@ class ReasoningContext:
         packet["source_statements"] = [c for c in packet.get("source_statements", [])
             if c.get("document_id") in by_id and c.get("quote") and c["quote"] in by_id[c["document_id"]]
             and c.get("status") == "source_stated"][:24]
+        from cpu_llm.qualified_relations import valid_record
+        packet["qualified_statements"] = [c for c in packet.get("qualified_statements",[])
+            if c.get("document_id") in by_id and valid_record(c,c["document_id"],by_id[c["document_id"]],packet.get("foundation_release"))][:24]
         self._relation_context = packet
 
     @property
