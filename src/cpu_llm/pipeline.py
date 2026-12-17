@@ -407,10 +407,15 @@ class Appliance:
         stored: list[tuple[str, np.ndarray]] = []
         edges = _passage_edges(self, chunks)
         _term_relations(self, chunks)
-        if getattr(self, "knowledge_graph", None) is not None:
-            self.knowledge_graph.replace(chunks)
+        graph = getattr(self,"knowledge_graph",None)
+        prepared = graph.prepare(chunks) if graph is not None and getattr(graph,"foundation",None) is not None else None
         indexer = _taxonomy_indexer(self)
         vectors = self.index.save_catalog_chunks(chunks)
+        if graph is not None:
+            if prepared is not None:
+                graph.replace(chunks,prepared=prepared)
+            else:
+                graph.replace(chunks)
         for (document_id, chunk_text), vector in zip(chunks, vectors, strict=True):
             tensor = np.asarray(vector, dtype=np.float32).reshape(-1)
             signed, hands = _signed_row(self.index.db, document_id, chunk_text, tensor, edges)
@@ -446,10 +451,15 @@ class Appliance:
 
         Encode each chunk once and reuse its tensor for the graph.
         """
+        graph = getattr(self,"knowledge_graph",None)
+        prepared = graph.prepare(chunks) if graph is not None and getattr(graph,"foundation",None) is not None else None
         vectors = self.index.save_catalog_chunks(chunks, replace_prefix=replace_prefix,
                                                  encoder_workers=encoder_workers)
-        if getattr(self, "knowledge_graph", None) is not None:
-            self.knowledge_graph.replace(chunks, prefix=replace_prefix)
+        if graph is not None:
+            if prepared is not None:
+                graph.replace(chunks,prefix=replace_prefix,prepared=prepared)
+            else:
+                graph.replace(chunks,prefix=replace_prefix)
         bound = propositions or {}
         known = {node.id: node for node in self.memory.all_nodes()}
         pending: dict[str, str] = {}
@@ -999,7 +1009,7 @@ class Appliance:
             from cpu_llm.foundation_reasoning import packet_for_rows, evaluate_claim
             from cpu_llm.reasoning.aggregate import aggregate
             packet=packet_for_rows(rows or (), foundation, f"{subject} {relation} {object}")
-            result=evaluate_claim(subject,relation,object,packet)
+            result=evaluate_claim(subject,relation,object,packet,encode=encode)
             return dict(result, **aggregate(result["nodes"]))
         return reason_about(subject, relation, object, via=via, premises=premises, rows=rows, encode=encode)
 

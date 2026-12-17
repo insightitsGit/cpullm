@@ -33,7 +33,7 @@ def _key(value):
     return " ".join(str(value).casefold().split())
 
 
-def evaluate_claim(subject, predicate, object_, packet, *, node_get=None):
+def evaluate_claim(subject, predicate, object_, packet, *, node_get=None, encode=None):
     """Run eligible existing nodes; a relation is not automatically an implication.
 
     The causal reading is binary assertion connectivity, not a physical
@@ -43,12 +43,14 @@ def evaluate_claim(subject, predicate, object_, packet, *, node_get=None):
         from cpu_llm.reasoning.registry import get
         node_get=get
     statements=packet.get("source_statements",[])
-    source, target = _key(subject), _key(object_)
+    subjects = tuple(subject) if isinstance(subject,(list,tuple)) else (subject,)
+    sources={_key(s) for s in subjects}
+    source, target = _key(subjects[0]), _key(object_)
     pred=str(predicate)
     admissible=[s for s in statements if s.get("status")=="source_stated"
                 and s.get("quote") and s.get("document_id")]
     matching=[s for s in admissible if s.get("predicate")==pred
-              and _key(s.get("subject"))==source and _key(s.get("object"))==target]
+              and _key(s.get("subject")) in sources and _key(s.get("object"))==target]
     readings={n:dict(node=n,status="not_applicable",value=None,reason="requires "+why)
               for n,why in _REQUIREMENTS.items()}
     def run(name, payload, label):
@@ -62,8 +64,22 @@ def evaluate_claim(subject, predicate, object_, packet, *, node_get=None):
     # real-world class or general truth. Use it as a deliberately labeled
     # fuzzy evidence-coverage diagnostic for this specific claim.
     if matching:
-        run("fuzzy",{"degrees":[1.0]},"source assertion coverage (not truth)")
-    if pred=="causes":
+        supported={_key(s["subject"]) for s in matching}
+        degrees=[float(a in supported) for a in sorted(sources)]
+        run("fuzzy",{"degrees":degrees},"source assertion coverage (not truth)")
+        if len(sources)>1 and supported==sources:
+            run("compositional",{"parts":degrees,"operator":"and"},
+                "conjunctive source assertion coverage (not inferred relation)")
+        peers=[s for s in admissible if s["predicate"]==pred
+               and _key(s["subject"]) not in sources and _key(s["object"])!=target]
+        if encode is not None and len(subjects)==1 and peers:
+            try:
+                pair=peers[0]
+                a,b,c,d=encode([subjects[0],object_,pair["subject"],pair["object"]])
+                run("analogical",dict(a=a,b=b,c=c,d=d),"role-aligned observed pairs; analogy is not proof")
+            except Exception:
+                pass
+    if pred=="causes" and len(subjects)==1:
         links=[(_key(s["subject"]),_key(s["object"]),1.0) for s in admissible
                if s.get("predicate")=="causes"]
         if links:
@@ -86,7 +102,7 @@ def packet_for_rows(rows, store, query):
     from cpu_llm.semantic_foundation import interpret, relation_context
     profile=interpret(query,store)
     hits=[]
-    terms=set(_key(query).split())
+    terms=set(_key(query).split())-{"a","an","the","of","is","are","and","or","to","in","why","what","who","did"}
     for row in rows or ():
         text=str(row.get("chunk_text",""))
         if not terms.intersection(_key(text).split()):

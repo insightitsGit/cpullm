@@ -84,6 +84,33 @@ def _na(node: str, reason: str) -> dict[str, Any]:
 def reasoning_panel(candidate: Candidate, index, *, encode=None, peers: Sequence[Candidate] = (),
                     opposing: Sequence[Any] = ()) -> dict[str, Any]:
     """Run the eighteen nodes against one hypothesis chain. Advisory; never raises on a single node."""
+    from cpu_llm.semantic_foundation import foundation_mode
+    if foundation_mode() in {"query","both"}:
+        # Discovery's RelationIndex is built from authorized source rows.
+        # Re-extract its exact cited spans, never treat a candidate or generic
+        # edge as a deductive implication, probability or structural equation.
+        from cpu_llm.foundation_store import bundled_foundation
+        from cpu_llm.foundation_reasoning import packet_for_rows, evaluate_claim
+        from cpu_llm.reasoning.aggregate import aggregate
+        rows=[]
+        seen=set()
+        relevant={key(s) for s in (*candidate.subjects,*candidate.via,candidate.object)}
+        for term in sorted(relevant):
+            for edge in [*index.out.get(term,()),*index.into.get(term,())]:
+                premise=index.premise(edge)
+                ev=premise.evidence
+                ident=(ev.document_id,ev.quote)
+                if ev.source_class=="source_statement" and ev.quote and ident not in seen:
+                    seen.add(ident)
+                    rows.append(dict(document_id=ev.document_id,chunk_text=ev.quote))
+                if len(rows)>=24:
+                    break
+            if len(rows)>=24:
+                break
+        packet=packet_for_rows(rows,bundled_foundation(),candidate.text)
+        result=evaluate_claim(candidate.subjects,candidate.predicate,candidate.object,packet,encode=encode)
+        summary=aggregate(result["nodes"])
+        return dict(result,**summary,chain_strength=result["coverage"])
     links, strengths, coverage, docs = _chain(candidate)
     chain_strength = 1.0
     for s in strengths:
@@ -262,3 +289,4 @@ def _rough_set(candidate, encode):
     # tighter concept (fewer granules over the same terms) => higher reading
     value = 1.0 / len(granules) if granules else 0.0
     return _reading("rough_set", value, "conceptual tightness of the chain's terms", granules=len(granules))
+

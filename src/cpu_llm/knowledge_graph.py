@@ -179,8 +179,8 @@ class KnowledgeGraph:
         finally:
             conn.close()
 
-    def replace(self, chunks: list[tuple[str, str]], prefix: str | None = None):
-        from cpu_llm.semantic_foundation import concept_candidates, claim_record
+    def prepare(self, chunks: list[tuple[str, str]]):
+        from cpu_llm.semantic_foundation import concept_candidates
         profiles = {document_id: concept_candidates(text, self.foundation)
                     for document_id,text in chunks} if self.foundation is not None else {}
         extracted = {document_id: extract_facts(document_id, text, foundation=self.foundation) if self.foundation is not None
@@ -194,6 +194,13 @@ class KnowledgeGraph:
                 self._open_provider = open_provider(spacy.load(model_path), inherit=True)
             for document_id, text in chunks:
                 candidates[document_id] = self._open_provider([dict(document_id=document_id, chunk_text=text)], timeout=120)
+        return (tuple(chunks), profiles, extracted, candidates)
+
+    def replace(self, chunks: list[tuple[str, str]], prefix: str | None = None, *, prepared=None):
+        from cpu_llm.semantic_foundation import claim_record
+        source, profiles, extracted, candidates = self.prepare(chunks) if prepared is None else prepared
+        if source != tuple(chunks):
+            raise ValueError("Prepared graph data does not match source chunks")
         endpoints = list(dict.fromkeys([value for facts in extracted.values() for fact in facts
                                        for value in (fact.subject, fact.object)] + [candidate[key] for group in candidates.values() for candidate in group for key in ('subject', 'object')]))
         tensors = {}

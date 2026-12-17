@@ -21,6 +21,7 @@ jobs:
       - run: |
           python -m pytest tests/test_eligible_retrieval.py tests/test_relations.py tests/test_knowledge_graph.py
           if test -f tests/test_semantic_foundation.py; then python -m pytest tests/test_semantic_foundation.py; fi
+          python -m pytest -o addopts='' -q tests/test_inference.py tests/test_research_multihop.py tests/test_research_multihop_benchmark.py tests/test_research_multihop_retrieval.py tests/test_research_relational_memory.py tests/test_reasoning_context.py tests/test_reasoning_tools.py tests/test_reasoning_router.py
   hotpot:
     runs-on: ubuntu-latest
     timeout-minutes: 35
