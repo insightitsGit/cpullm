@@ -23,6 +23,8 @@ def _delete_document_prefix(conn, prefix: str) -> None:
     from cpu_llm.source_ids import is_source_prefix, matches_prefix
 
     if not is_source_prefix(prefix):
+        conn.execute('DELETE FROM foundation_claims WHERE substr(document_id, 1, ?) = ?', (len(prefix), prefix))
+        conn.execute('DELETE FROM foundation_documents WHERE substr(document_id, 1, ?) = ?', (len(prefix), prefix))
         conn.execute('DELETE FROM relation_candidates WHERE substr(document_id, 1, ?) = ?', (len(prefix), prefix))
         conn.execute(
             'DELETE FROM facts WHERE substr(document_id, 1, ?) = ?',
@@ -39,6 +41,10 @@ def _delete_document_prefix(conn, prefix: str) -> None:
             conn.execute('DELETE FROM relation_candidates WHERE document_id = ?', (row['document_id'],))
     for document_id in doomed:
         conn.execute('DELETE FROM facts WHERE document_id = ?', (document_id,))
+    for row in conn.execute('SELECT DISTINCT document_id FROM foundation_documents').fetchall():
+        if matches_prefix(row['document_id'], prefix):
+            conn.execute('DELETE FROM foundation_claims WHERE document_id=?',(row['document_id'],))
+            conn.execute('DELETE FROM foundation_documents WHERE document_id=?',(row['document_id'],))
 
 
 def normalize(text: str) -> str:
@@ -70,11 +76,15 @@ _SUBJECT = r"(?P<subject>[\w][\w '’-]*?)"
 _COLOR = "(?:" + "|".join(sorted(COLOR_VOCABULARY, key=len, reverse=True)) + ")"
 
 
-def extract_facts(document_id: str, text: str) -> list[Fact]:
+def extract_facts(document_id: str, text: str, *, foundation=None) -> list[Fact]:
     facts = []
     for sentence in _sentences(text):
         if _UNSAFE.search(sentence):
             continue
+        if foundation is not None:
+            from cpu_llm.semantic_foundation import source_claims
+            for claim in source_claims(document_id, sentence, foundation):
+                facts.append(Fact(claim['subject'],claim['relation'],claim['object'],document_id,sentence))
         body = sentence.rstrip('.!?')
         because = re.fullmatch(r'(?P<effect>.+?)\s+because\s+(?P<cause>.+)', body, re.I)
         if because:
@@ -138,13 +148,14 @@ ENDPOINT_CACHE_LIMIT = 50000
 
 class KnowledgeGraph:
     def __init__(self, path: Path, *, enabled_channels=None, thresholds=None,
-                 encode_texts=None, causal_matrix=None, model_version=None):
+                 encode_texts=None, causal_matrix=None, model_version=None, foundation=None):
         self.path = path
         self.enabled_channels = enabled_channels or {}
         self.thresholds = thresholds or {}
         self.encode_texts = encode_texts
         self.causal_matrix = causal_matrix
         self.model_version = model_version
+        self.foundation = foundation
         self._open_provider = None
         # Fact endpoints ("catastrophic forgetting") recur across documents; encode each phrase once per process.
         self._endpoint_vectors: dict[str, Any] = {}
@@ -160,12 +171,20 @@ class KnowledgeGraph:
                 if 'channel_data' not in columns:
                     conn.execute("ALTER TABLE facts ADD COLUMN channel_data TEXT NOT NULL DEFAULT ''")
                 conn.execute('CREATE TABLE IF NOT EXISTS relation_candidates (document_id TEXT, payload TEXT, PRIMARY KEY(document_id, payload))')
+                conn.execute('CREATE TABLE IF NOT EXISTS foundation_documents (document_id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
+                conn.execute('CREATE TABLE IF NOT EXISTS foundation_claims (document_id TEXT, subject_key TEXT, predicate TEXT, object_key TEXT, payload TEXT, PRIMARY KEY(document_id,subject_key,predicate,object_key,payload))')
+                conn.execute('CREATE INDEX IF NOT EXISTS foundation_subject_predicate ON foundation_claims(subject_key,predicate,document_id)')
+                conn.execute('CREATE INDEX IF NOT EXISTS foundation_object_predicate ON foundation_claims(object_key,predicate,document_id)')
                 yield conn
         finally:
             conn.close()
 
-    def replace(self, chunks: list[tuple[str, str]], prefix: str | None = None):
-        extracted = {document_id: extract_facts(document_id, text) for document_id, text in chunks}
+    def prepare(self, chunks: list[tuple[str, str]]):
+        from cpu_llm.semantic_foundation import concept_candidates
+        profiles = {document_id: concept_candidates(text, self.foundation)
+                    for document_id,text in chunks} if self.foundation is not None else {}
+        extracted = {document_id: extract_facts(document_id, text, foundation=self.foundation) if self.foundation is not None
+                     else extract_facts(document_id, text) for document_id, text in chunks}
         candidates = {}
         model_path = os.environ.get('RESEARCH_SPACY_MODEL')
         if model_path:
@@ -175,6 +194,13 @@ class KnowledgeGraph:
                 self._open_provider = open_provider(spacy.load(model_path), inherit=True)
             for document_id, text in chunks:
                 candidates[document_id] = self._open_provider([dict(document_id=document_id, chunk_text=text)], timeout=120)
+        return (tuple(chunks), profiles, extracted, candidates)
+
+    def replace(self, chunks: list[tuple[str, str]], prefix: str | None = None, *, prepared=None):
+        from cpu_llm.semantic_foundation import claim_record
+        source, profiles, extracted, candidates = self.prepare(chunks) if prepared is None else prepared
+        if source != tuple(chunks):
+            raise ValueError("Prepared graph data does not match source chunks")
         endpoints = list(dict.fromkeys([value for facts in extracted.values() for fact in facts
                                        for value in (fact.subject, fact.object)] + [candidate[key] for group in candidates.values() for candidate in group for key in ('subject', 'object')]))
         tensors = {}
@@ -198,6 +224,11 @@ class KnowledgeGraph:
             for document_id, text in chunks:
                 conn.execute('DELETE FROM facts WHERE document_id = ?', (document_id,))
                 conn.execute('DELETE FROM relation_candidates WHERE document_id = ?', (document_id,))
+                conn.execute('DELETE FROM foundation_claims WHERE document_id=?',(document_id,))
+                conn.execute('DELETE FROM foundation_documents WHERE document_id=?',(document_id,))
+                if self.foundation is not None:
+                    conn.execute('INSERT INTO foundation_documents VALUES (?,?)',(document_id,json.dumps(
+                        dict(foundation_release=self.foundation.release,concept_hints=profiles[document_id],reasoning_admission=False))))
                 for candidate in candidates.get(document_id, []):
                     edge = Fact(candidate['subject'], candidate['relation'], candidate['object'], document_id, candidate['source']['text'])
                     assessment = evaluate_connection(edge, enabled_channels=self.enabled_channels,
@@ -217,6 +248,32 @@ class KnowledgeGraph:
                     conn.execute('INSERT OR IGNORE INTO facts (subject, relation, object, document_id, sentence, channel_data) VALUES (?, ?, ?, ?, ?, ?)',
                                  (fact.subject, fact.relation, fact.object, fact.document_id, fact.sentence,
                                   json.dumps(assessment, allow_nan=False)))
+                    if self.foundation is not None and self.foundation.predicate(fact.relation):
+                        record = claim_record(fact, text, self.foundation)
+                        if record is not None:
+                            record['model_version'] = self.model_version
+                            conn.execute('INSERT OR IGNORE INTO foundation_claims VALUES (?,?,?,?,?)',
+                                         (document_id, normalize(fact.subject), fact.relation, normalize(fact.object), json.dumps(record)))
+
+    def foundation_neighborhood(self, request, *, allowed=None, limit=24):
+        """Exact typed, scoped sidecar lookup; source text rechecked by caller.
+        Match either the requested subject or object, not generic cooccurrence.
+        """
+        if not request or not self.path.exists() or allowed == set() or allowed == frozenset():
+            return []
+        direction = request.get('direction')
+        if direction not in {'subject','object'} or not request.get('relation') or not request.get('entity'):
+            return []
+        key = direction + '_key'
+        with self._connect() as conn:
+            conn.create_function('in_scope',1,lambda doc: int(source_allowed(doc,allowed)))
+            rows = conn.execute(f'SELECT payload FROM foundation_claims WHERE {key}=? AND predicate=? AND in_scope(document_id)=1 ORDER BY document_id,payload LIMIT ?',
+                (normalize(request['entity']),request['relation'],min(max(limit,0),24))).fetchall()
+        found=[]
+        for row in rows:
+            record=json.loads(row['payload'])
+            found.append(Fact(record['subject'],record['predicate'],record['object'],record['document_id'],record['quote']))
+        return found
 
     def stored_candidates(self, *, allowed=None):
         if not self.path.exists():
@@ -324,3 +381,4 @@ class KnowledgeGraph:
                            document_id=f.document_id, sentence=f.sentence)
                        for f in facts if name in f.channels]
                 for name in ('dense', 'relational', 'disentangled', 'hyperbolic', 'identity', 'causal')}
+

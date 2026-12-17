@@ -139,7 +139,7 @@ class _Vectors:
         self.rows[document_id] = np.asarray(vector, dtype=np.float32)
 
 
-def test_sleep_writes_the_relation_tail_and_leaves_the_dense_core(tmp_path: Path):
+def test_sleep_keeps_original_vector_and_updates_relation_metadata(tmp_path: Path):
     store = _store(tmp_path)
     original = _tensor()
     _put(store, "a", "Peat covers the volcanic rock.", original)
@@ -151,11 +151,7 @@ def test_sleep_writes_the_relation_tail_and_leaves_the_dense_core(tmp_path: Path
         ]
     )
     CortexSleepConsolidator(store, vector_db=database, relation_edges=edges).run_sleep_cycle()
-    saved = database.rows["a"]
-    dense = PSMTensorContract.DENSE_CORE
-    relation = PSMTensorContract.RELATIONAL
-    assert saved[dense.start] == original[dense.start]
-    assert saved[relation.start] == original[relation.start]
-    assert abs(float(np.linalg.norm(saved[relation.end - 32 : relation.end])) - 0.05) < 1e-5
+    assert database.rows == {}  # sleep must not re-upsert even a stale/retired vector
     node = next(item for item in store.all_nodes() if item.id == "a")
     assert node.embedding == [float(value) for value in original]
+    assert node.attributes.get("relation_hands")

@@ -1,0 +1,623 @@
+{
+  "schema": "semantic-foundation-v1",
+  "release": "sfg-pilot-0.1",
+  "status": "research_seed_not_scientifically_reviewed",
+  "source": "CPU-LLM original pilot concept definitions and illustrative rule templates; no benchmark instance facts",
+  "concepts": [
+    {
+      "id": "physical_object",
+      "aliases": [
+        "object",
+        "physical object",
+        "ball",
+        "box",
+        "block"
+      ],
+      "definition": "Material physical entity."
+    },
+    {
+      "id": "impact",
+      "aliases": [
+        "impact",
+        "collision",
+        "hit",
+        "hits",
+        "struck"
+      ],
+      "definition": "Physical contact interaction.",
+      "context": [
+        "ball",
+        "box",
+        "block",
+        "force",
+        "motion",
+        "object",
+        "collision",
+        "physical",
+        "moving"
+      ]
+    },
+    {
+      "id": "popular_work",
+      "aliases": [
+        "hit"
+      ],
+      "definition": "Popular or successful creative work.",
+      "context": [
+        "film",
+        "movie",
+        "song",
+        "album",
+        "popular",
+        "successful"
+      ]
+    },
+    {
+      "id": "motion",
+      "aliases": [
+        "motion",
+        "move",
+        "moves",
+        "moving",
+        "moved",
+        "velocity",
+        "speed"
+      ],
+      "definition": "Change of position in a reference frame."
+    },
+    {
+      "id": "force",
+      "aliases": [
+        "force",
+        "contact force",
+        "net force"
+      ],
+      "definition": "Interaction represented by force in classical mechanics."
+    },
+    {
+      "id": "momentum",
+      "aliases": [
+        "momentum"
+      ],
+      "definition": "Classical linear momentum of a system."
+    },
+    {
+      "id": "impulse",
+      "aliases": [
+        "impulse",
+        "net impulse"
+      ],
+      "definition": "Time integral of force over a specified interval."
+    },
+    {
+      "id": "mass",
+      "aliases": [
+        "mass"
+      ],
+      "definition": "Inertial mass."
+    },
+    {
+      "id": "acceleration",
+      "aliases": [
+        "acceleration",
+        "accelerate"
+      ],
+      "definition": "Time rate of change of velocity."
+    },
+    {
+      "id": "energy",
+      "aliases": [
+        "energy",
+        "kinetic energy",
+        "work"
+      ],
+      "definition": "Energy or work in a specified physical model."
+    },
+    {
+      "id": "friction",
+      "aliases": [
+        "friction"
+      ],
+      "definition": "Force associated with resistance to relative motion."
+    },
+    {
+      "id": "deformation",
+      "aliases": [
+        "deformation",
+        "deform"
+      ],
+      "definition": "Change of shape."
+    },
+    {
+      "id": "state_change",
+      "aliases": [
+        "change",
+        "state change"
+      ],
+      "definition": "Difference between states across an interval."
+    },
+    {
+      "id": "event",
+      "aliases": [
+        "event",
+        "happened"
+      ],
+      "definition": "Occurrence with participants and conditions."
+    },
+    {
+      "id": "cause",
+      "aliases": [
+        "cause",
+        "causes",
+        "caused",
+        "because",
+        "why",
+        "effect"
+      ],
+      "definition": "Directed explanatory relation under applicable conditions."
+    },
+    {
+      "id": "person",
+      "aliases": [
+        "person",
+        "people"
+      ],
+      "definition": "Human individual."
+    },
+    {
+      "id": "film",
+      "aliases": [
+        "film",
+        "movie",
+        "motion picture"
+      ],
+      "definition": "Creative audiovisual work."
+    },
+    {
+      "id": "director_role",
+      "aliases": [
+        "director",
+        "directed",
+        "directed by",
+        "filmmaker"
+      ],
+      "definition": "Film direction role."
+    },
+    {
+      "id": "writer_role",
+      "aliases": [
+        "writer",
+        "written by",
+        "wrote",
+        "screenwriter",
+        "screenplay",
+        "authored"
+      ],
+      "definition": "Author or screenplay writer role; context distinguishes works."
+    },
+    {
+      "id": "creative_work",
+      "aliases": [
+        "book",
+        "novel",
+        "work"
+      ],
+      "definition": "Authored creative artifact."
+    },
+    {
+      "id": "place",
+      "aliases": [
+        "place",
+        "location",
+        "located",
+        "country",
+        "city"
+      ],
+      "definition": "Geographic or spatial region."
+    },
+    {
+      "id": "organization",
+      "aliases": [
+        "organization",
+        "company",
+        "institution"
+      ],
+      "definition": "Organized group or institution."
+    },
+    {
+      "id": "membership",
+      "aliases": [
+        "member",
+        "instance",
+        "type",
+        "kind",
+        "category"
+      ],
+      "definition": "Membership in a type or group."
+    },
+    {
+      "id": "time_order",
+      "aliases": [
+        "before",
+        "after",
+        "preceded"
+      ],
+      "definition": "Temporal ordering, not causality."
+    },
+    {
+      "id": "containment",
+      "aliases": [
+        "inside",
+        "contains",
+        "contained in"
+      ],
+      "definition": "Spatial or structural containment."
+    },
+    {
+      "id": "support",
+      "aliases": [
+        "supports",
+        "evidence"
+      ],
+      "definition": "Evidence relevant to a proposition."
+    },
+    {
+      "id": "conflict",
+      "aliases": [
+        "contradicts",
+        "conflict",
+        "exception"
+      ],
+      "definition": "Incompatible evidence or exception."
+    }
+  ],
+  "predicates": [
+    {
+      "id": "directed",
+      "subject": "person",
+      "object": "film",
+      "inverse": "directed_by",
+      "aliases": [
+        "directed",
+        "director",
+        "directed by"
+      ],
+      "family": "role",
+      "extraction_templates": [
+        "film_director",
+        "coordinated_credits"
+      ]
+    },
+    {
+      "id": "authored",
+      "subject": "person",
+      "object": "creative_work",
+      "inverse": "written_by",
+      "aliases": [
+        "authored",
+        "writer",
+        "wrote",
+        "written by",
+        "screenwriter",
+        "screenplay"
+      ],
+      "family": "role",
+      "extraction_templates": [
+        "film_writer",
+        "screenplay_credit",
+        "coordinated_credits"
+      ]
+    },
+    {
+      "id": "causes",
+      "subject": "event",
+      "object": "state_change",
+      "inverse": "caused_by",
+      "aliases": [
+        "cause",
+        "causes",
+        "because",
+        "why"
+      ],
+      "family": "causal"
+    },
+    {
+      "id": "is_a",
+      "subject": "entity",
+      "object": "concept",
+      "aliases": [
+        "type",
+        "kind",
+        "category"
+      ],
+      "family": "taxonomy"
+    },
+    {
+      "id": "alias_of",
+      "subject": "entity",
+      "object": "entity",
+      "aliases": [
+        "known as",
+        "alias"
+      ],
+      "family": "identity"
+    },
+    {
+      "id": "has",
+      "subject": "entity",
+      "object": "entity",
+      "aliases": [
+        "has",
+        "contains"
+      ],
+      "family": "structure"
+    },
+    {
+      "id": "lives_in",
+      "subject": "entity",
+      "object": "place",
+      "aliases": [
+        "live",
+        "reside"
+      ],
+      "family": "spatial"
+    },
+    {
+      "id": "has_color",
+      "subject": "entity",
+      "object": "attribute",
+      "aliases": [
+        "color",
+        "colour"
+      ],
+      "family": "attribute"
+    },
+    {
+      "id": "has_lifespan",
+      "subject": "entity",
+      "object": "duration",
+      "aliases": [
+        "lifespan",
+        "longevity"
+      ],
+      "family": "temporal"
+    },
+    {
+      "id": "differs_from",
+      "subject": "entity",
+      "object": "entity",
+      "aliases": [
+        "differs",
+        "versus"
+      ],
+      "family": "contrast"
+    },
+    {
+      "id": "precedes",
+      "subject": "event",
+      "object": "event",
+      "aliases": [
+        "before",
+        "preceded"
+      ],
+      "family": "temporal"
+    },
+    {
+      "id": "supports",
+      "subject": "claim",
+      "object": "claim",
+      "aliases": [
+        "supports"
+      ],
+      "family": "evidence"
+    },
+    {
+      "id": "contradicts",
+      "subject": "claim",
+      "object": "claim",
+      "aliases": [
+        "contradicts"
+      ],
+      "family": "evidence"
+    },
+    {
+      "id": "acts_on",
+      "subject": "event",
+      "object": "physical_object",
+      "aliases": [
+        "acts on"
+      ],
+      "family": "event"
+    },
+    {
+      "id": "changes_state",
+      "subject": "event",
+      "object": "state_change",
+      "aliases": [
+        "changes"
+      ],
+      "family": "event",
+      "extraction_templates": [
+        "explicit_motion_change"
+      ]
+    },
+    {
+      "id": "can_transfer",
+      "subject": "event",
+      "object": "momentum",
+      "aliases": [],
+      "family": "mechanism"
+    },
+    {
+      "id": "can_change",
+      "subject": "entity",
+      "object": "state_change",
+      "aliases": [],
+      "family": "mechanism"
+    },
+    {
+      "id": "impacts",
+      "subject": "physical_object",
+      "object": "physical_object",
+      "inverse": "impacted_by",
+      "aliases": [
+        "hit",
+        "hits",
+        "collided with",
+        "struck"
+      ],
+      "family": "event",
+      "extraction_templates": [
+        "physical_impact"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "subject": "impact",
+      "predicate": "can_transfer",
+      "object": "momentum",
+      "conditions": [
+        "contact interaction",
+        "defined system and interval"
+      ],
+      "status": "candidate_template"
+    },
+    {
+      "subject": "impulse",
+      "predicate": "can_change",
+      "object": "momentum",
+      "conditions": [
+        "nonzero net impulse",
+        "classical mechanics",
+        "defined system"
+      ],
+      "status": "candidate_template"
+    },
+    {
+      "subject": "momentum",
+      "predicate": "can_change",
+      "object": "motion",
+      "conditions": [
+        "appropriate mass and reference frame"
+      ],
+      "status": "candidate_template"
+    },
+    {
+      "subject": "force",
+      "predicate": "can_change",
+      "object": "motion",
+      "conditions": [
+        "nonzero net force",
+        "applicable system"
+      ],
+      "status": "candidate_template"
+    },
+    {
+      "subject": "impact",
+      "predicate": "can_change",
+      "object": "deformation",
+      "conditions": [
+        "materials and loading permit deformation"
+      ],
+      "status": "candidate_template"
+    }
+  ],
+  "rules": [
+    {
+      "id": "mechanics.impulse_momentum",
+      "concepts": [
+        "impact",
+        "impulse",
+        "momentum",
+        "motion",
+        "force"
+      ],
+      "formula": "delta_p = integral(F_net(t),dt)",
+      "conditions": [
+        "defined system and time interval",
+        "classical mechanics",
+        "inertial frame"
+      ],
+      "units": "N*s = kg*m/s",
+      "status": "draft_rule"
+    },
+    {
+      "id": "mechanics.newton2",
+      "concepts": [
+        "force",
+        "mass",
+        "acceleration",
+        "motion"
+      ],
+      "formula": "F_net = m*a",
+      "conditions": [
+        "constant mass",
+        "inertial frame",
+        "classical mechanics"
+      ],
+      "units": "N = kg*m/s^2",
+      "status": "draft_rule"
+    },
+    {
+      "id": "mechanics.momentum",
+      "concepts": [
+        "mass",
+        "momentum",
+        "motion"
+      ],
+      "formula": "p = m*v",
+      "conditions": [
+        "nonrelativistic model",
+        "defined reference frame"
+      ],
+      "units": "kg*m/s",
+      "status": "draft_rule"
+    },
+    {
+      "id": "mechanics.kinetic_energy",
+      "concepts": [
+        "energy",
+        "mass",
+        "motion"
+      ],
+      "formula": "K = m*v^2/2",
+      "conditions": [
+        "nonrelativistic model",
+        "defined reference frame"
+      ],
+      "units": "J",
+      "status": "draft_rule"
+    },
+    {
+      "id": "mechanics.work_energy",
+      "concepts": [
+        "force",
+        "energy",
+        "motion"
+      ],
+      "formula": "delta_K = W_net",
+      "conditions": [
+        "classical particle model",
+        "net work evaluated along path"
+      ],
+      "units": "J",
+      "status": "draft_rule"
+    },
+    {
+      "id": "mechanics.momentum_conservation",
+      "concepts": [
+        "impact",
+        "momentum",
+        "force"
+      ],
+      "formula": "delta_p_system = 0",
+      "conditions": [
+        "zero net external impulse",
+        "defined closed system"
+      ],
+      "units": "kg*m/s",
+      "status": "draft_rule"
+    }
+  ]
+}

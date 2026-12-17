@@ -19,10 +19,9 @@ The write updates ``related_terms`` on both nodes and adds one
 The same cycle judges stored copula claims with PrismCognition and writes
 ``INSTANCE_OF`` word edges for the claims it accepts. A chained claim whose
 child tensor lies in the parent cone becomes ``SUBCLASS_OF``.
-When a vector database and relation edges are supplied, the same cycle
-writes the second- and third-hand signature into the relational tail of
-each stored tensor. The dense core is not part of that write. Concept
-nodes are not written back into that database.
+When relation edges are supplied, the same cycle updates word-hand
+metadata on chunk nodes. Neither learned vector slices nor the vector
+database are rewritten by lexical consolidation.
 """
 
 from __future__ import annotations
@@ -97,16 +96,29 @@ class CortexSleepConsolidator:
         return consolidate_word_relations(self.store, self.cognition)
 
     def _upgrade_vectors(self) -> int:
-        if self.vector_db is None or not self.relation_edges:
+        if not self.relation_edges:
             return 0
-        from cpu_llm.relations import sign_and_store
+        from cpu_llm.relations import hands_for_text
 
-        rows = []
+        ops = []
         for node in self.store.all_nodes():
-            if getattr(node, "kind", "") == "concept" or not node.embedding:
+            if getattr(node, "kind", "") != "chunk":
                 continue
-            rows.append((node.id, node.label, np.asarray(node.embedding, dtype=np.float32)))
-        return sign_and_store(self.vector_db, rows, self.relation_edges)
+            hands = hands_for_text(self.relation_edges, node.label)
+            attrs = dict(node.attributes)
+            metadata = {str(hand): words for hand, words in hands.items()} if any(hands.values()) else None
+            if attrs.get("relation_hands") == metadata:
+                continue
+            if metadata is None:
+                attrs.pop("relation_hands", None)
+            else:
+                attrs["relation_hands"] = metadata
+            ops.append(DeltaOp(operation=Operation.ASSIMILATE,
+                               node=node.model_copy(update={"attributes": attrs}),
+                               reason="sleep word-hand metadata"))
+        if ops:
+            self.store.apply(StateDelta(ops=ops))
+        return len(ops)
 
     def _already_linked(self, left_id: str, right_id: str) -> bool:
         for edge in self.store.all_edges():
@@ -209,3 +221,4 @@ def _with_related(attributes: dict[str, Any], label: str) -> dict[str, Any]:
     related.add(label)
     updated["related_terms"] = sorted(related)
     return updated
+

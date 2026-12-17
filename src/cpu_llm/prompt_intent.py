@@ -52,13 +52,18 @@ def _requested(message):
     return None
 
 
-def route_prompt(message, *, query_tensor=None, enabled_channels=None, prototypes=None, causal_matrix=None):
+def route_prompt(message, *, query_tensor=None, enabled_channels=None, prototypes=None, causal_matrix=None, foundation=None):
     """Evaluate every channel; retain evidence and vector availability separately."""
     from cpu_llm.query_dictionary import interpret_prompt
     dictionary = interpret_prompt(message)
     interpreted = dictionary['canonical']
     text = ' '.join(interpreted.lower().split())
     request = _requested(interpreted)
+    foundation_profile = None
+    if foundation is not None:
+        from cpu_llm.semantic_foundation import interpret
+        foundation_profile = interpret(message, foundation)
+        request = request or foundation_profile.get("requested")
     cues = {
         'dense': bool(text.strip()),
         'relational': request is not None or bool(re.search(r'\b(?:whose|where|attribute|relationship|has|have)\b', text)),
@@ -88,7 +93,8 @@ def route_prompt(message, *, query_tensor=None, enabled_channels=None, prototype
                               prototype_score=score, weight=float(cues[name]) + soft * 0.25,
                               basis='recognized prompt form' if cues[name] else 'no explicit prompt cue')
     return dict(schema='prompt-intent-v1', channels=channels, requested=request, dictionary=dictionary,
-                vector_scope='enabled-head prototype scores are uncalibrated soft routing signals')
+                vector_scope='enabled-head prototype scores are uncalibrated soft routing signals',
+                foundation=foundation_profile)
 
 
 def _entity_key(text):
@@ -129,6 +135,13 @@ def select_channel_answer(message, chunks, *, intent=None):
     from cpu_llm.semantic import assemble_proof, compile_request, decide, scope_allows
 
     compiled = compile_request(request)
+    foundation = None
+    profile = intent.get("foundation") or {}
+    if profile.get("release"):
+        from cpu_llm.foundation_store import bundled_foundation
+        candidate = bundled_foundation()
+        if candidate.release == profile["release"]:
+            foundation = candidate
     facts = []
     for index, row in enumerate(chunks):
         if isinstance(row, str):
@@ -136,7 +149,7 @@ def select_channel_answer(message, chunks, *, intent=None):
         else:
             document_id = str(row.get('document_id') or row.get('chunk_id') or f'chunk-{index}')
             text = str(row.get('text') or row.get('chunk_text') or '')
-        facts.extend(extract_facts(document_id, text))
+        facts.extend(extract_facts(document_id, text, foundation=foundation) if foundation else extract_facts(document_id,text))
     # Alias equivalence only; shared taxonomy is not identity. Preserve the
     # identity premises used to bind the question to the source's name.
     aliases = _alias_paths(request['entity'], facts)

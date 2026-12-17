@@ -281,12 +281,19 @@ class Appliance:
         self.relations_path = cache / "word_relations.json"
         self.term_relations_path = cache / "term_relations.json"
         from cpu_llm.knowledge_graph import KnowledgeGraph
+        from cpu_llm.semantic_foundation import foundation_mode
+        from cpu_llm.foundation_store import bundled_foundation
+        # Opt-in research mode: pin one immutable public dataset for this appliance.
+        self.foundation_mode = foundation_mode()
+        self.foundation = bundled_foundation() if self.foundation_mode != "off" else None
+        self.index.foundation = self.foundation if self.foundation_mode in {"query","both"} else None
         self.knowledge_graph = KnowledgeGraph(
             cache / "knowledge_graph.db",
             enabled_channels=self.index.pipeline.enabled_channels,
             encode_texts=self.index.pipeline.encode_texts,
             causal_matrix=self.index.engine.causal_matrix,
             model_version=self.index.pipeline.model_version,
+            foundation=self.foundation if self.foundation_mode in {"ingest","both"} else None,
         )
         from cpu_llm.clarification import ClarificationLoop
         from cpu_llm.resonance_groups import ResonanceTags
@@ -400,12 +407,17 @@ class Appliance:
         stored: list[tuple[str, np.ndarray]] = []
         edges = _passage_edges(self, chunks)
         _term_relations(self, chunks)
-        if getattr(self, "knowledge_graph", None) is not None:
-            self.knowledge_graph.replace(chunks)
+        graph = getattr(self,"knowledge_graph",None)
+        prepared = graph.prepare(chunks) if graph is not None and getattr(graph,"foundation",None) is not None else None
         indexer = _taxonomy_indexer(self)
-        for document_id, chunk_text in chunks:
-            self.index.upsert(document_id, chunk_text)
-            tensor = np.asarray(self.index.encode_chunk(chunk_text), dtype=np.float32).reshape(-1)
+        vectors = self.index.save_catalog_chunks(chunks)
+        if graph is not None:
+            if prepared is not None:
+                graph.replace(chunks,prepared=prepared)
+            else:
+                graph.replace(chunks)
+        for (document_id, chunk_text), vector in zip(chunks, vectors, strict=True):
+            tensor = np.asarray(vector, dtype=np.float32).reshape(-1)
             signed, hands = _signed_row(self.index.db, document_id, chunk_text, tensor, edges)
             stored.append((document_id, signed))
             tags = indexer.build_chunk_tags(document_id, chunk_text, signed)
@@ -439,10 +451,15 @@ class Appliance:
 
         Encode each chunk once and reuse its tensor for the graph.
         """
+        graph = getattr(self,"knowledge_graph",None)
+        prepared = graph.prepare(chunks) if graph is not None and getattr(graph,"foundation",None) is not None else None
         vectors = self.index.save_catalog_chunks(chunks, replace_prefix=replace_prefix,
                                                  encoder_workers=encoder_workers)
-        if getattr(self, "knowledge_graph", None) is not None:
-            self.knowledge_graph.replace(chunks, prefix=replace_prefix)
+        if graph is not None:
+            if prepared is not None:
+                graph.replace(chunks,prefix=replace_prefix,prepared=prepared)
+            else:
+                graph.replace(chunks,prefix=replace_prefix)
         bound = propositions or {}
         known = {node.id: node for node in self.memory.all_nodes()}
         pending: dict[str, str] = {}
@@ -988,6 +1005,13 @@ class Appliance:
             encode = dense_encoder(pipeline)
             if context:
                 rows, _ = self.index.strict_source_rows(None, as_of=as_of)
+        foundation = getattr(self, "foundation", None)
+        if foundation is not None and getattr(self, "foundation_mode", "off") in {"both", "query"}:
+            from cpu_llm.foundation_reasoning import packet_for_rows, evaluate_claim
+            from cpu_llm.reasoning.aggregate import aggregate
+            packet = packet_for_rows(rows or (), foundation, f"{subject} {relation} {object}")
+            result = evaluate_claim(subject, relation, object, packet, encode=encode)
+            return dict(result, **aggregate(result["nodes"]))
         return reason_about(subject, relation, object, via=via, premises=premises, rows=rows, encode=encode,
                             combine=combine, contested=contested)
 
@@ -1999,9 +2023,9 @@ def _assimilation(
         same_tags = current is not None and current.attributes.get("taxonomy_tags") == attributes.get("taxonomy_tags")
         same_hands = current is not None and current.attributes.get("relation_hands") == attributes.get("relation_hands")
         same_frame = current is not None and current.attributes.get("event_frame") == attributes.get("event_frame")
-        if payload is None and not tag_payload and not relation_hands and frame is None:
-            return None
-        if same_proposition and same_tags and same_hands and same_frame:
+        same_embedding = current is not None and np.array_equal(
+            np.asarray(current.embedding, dtype=np.float32), tensor, equal_nan=True)
+        if same_proposition and same_tags and same_hands and same_frame and same_embedding:
             return None
         node_id = existing_id
     else:
@@ -3302,15 +3326,10 @@ def _term_relations(appliance: Appliance, chunks: list[tuple[str, str]]) -> int:
 
 
 def _signed_row(db, document_id: str, text: str, tensor: np.ndarray, edges):
-    from cpu_llm.relations import apply_relation_signature, hands_for_text
-    from cpu_llm.word_taxonomy import write_stamped_tensor
+    # Word associations are metadata, not learned relational coordinates.
+    from cpu_llm.relations import hands_for_text
 
-    hands = hands_for_text(edges, text)
-    if not any(hands.values()):
-        return tensor, hands
-    signed = apply_relation_signature(tensor, hands)
-    write_stamped_tensor(db, document_id, text, signed)
-    return signed, hands
+    return tensor, hands_for_text(edges, text)
 
 
 def _resonance_store(appliance):
@@ -3518,12 +3537,18 @@ def _with_graph_paragraphs(appliance, message, hits, *, allowed=None, as_of=None
     graph = getattr(appliance, "knowledge_graph", None)
     if graph is None or as_of is not None or not hasattr(appliance.index.db, "get_by_ids"):
         return hits
-    facts = graph.neighborhood(message, allowed=allowed, hops=2, limit=24, intent=intent)
+    profile=(intent or {}).get("foundation") or {}
+    typed = []
+    if profile and hasattr(graph,"foundation_neighborhood"):
+        for request in [profile.get("requested"), *profile.get("lookups",[])[:4]]:
+            typed.extend(graph.foundation_neighborhood(request,allowed=allowed,limit=6))
+    facts = list(dict.fromkeys([*typed,*graph.neighborhood(message, allowed=allowed, hops=2, limit=24, intent=intent)]))[:24]
     have = {str(hit["document_id"]) for hit in hits}
     wanted = list(dict.fromkeys(fact.document_id for fact in facts if fact.document_id not in have))[:12]
     candidates = list(hits)
     if wanted:
-        candidates.extend(keep_allowed(list(appliance.index.db.get_by_ids(wanted)), allowed))
+        fetch = getattr(appliance.index,"current_chunks_by_ids",appliance.index.db.get_by_ids)
+        candidates.extend(keep_allowed(list(fetch(wanted)), allowed))
     added = []
     for row in candidates:
         text = str(row.get("chunk_text") or "")
@@ -3563,6 +3588,10 @@ def _retrieve(appliance: Appliance):
         # dedicated retry, one rewrite can add scoped candidates.
         seen = {str(hit['document_id']) for hit in hits}
         variants = intent.get('dictionary', {}).get('variants', [])[:1]
+        profile = intent.get("foundation") or {}
+        for variant in profile.get("variants",[])[:1]:
+            if variant not in variants and variant != message:
+                variants.append(variant)
         hint = turn.get("retrieval_hint")
         if isinstance(hint, str) and hint != message and hint not in variants:
             variants = [*variants, hint]
@@ -3629,6 +3658,9 @@ def _retrieve(appliance: Appliance):
 
         conflict = conflict_among(appliance.memory, hits)
         turn["hits"] = hits
+        if profile:
+            from cpu_llm.semantic_foundation import relation_context
+            turn["relation_context"] = relation_context(hits, profile, allowed)
         appliance._turn = turn
         return {
             "correction_conflict": conflict,
@@ -3958,6 +3990,11 @@ def _think(appliance: Appliance):
     def node(state: dict[str, Any]) -> dict[str, Any]:
         related = list(state.get("related") or [])
         metadata = _structure_metadata(related)
+        relation_packet=(appliance._turn or {}).get("relation_context") or {}
+        for claim in relation_packet.get("source_statements",[]):
+            for item in related:
+                if item["chunk_id"] == claim["document_id"] and claim["quote"] in item["chunk_text"]:
+                    metadata.setdefault(item["chunk_id"],{}).setdefault("source_relations",[]).append(claim)
         documents = [
             RetrievedDocument(
                 id=item["chunk_id"],
