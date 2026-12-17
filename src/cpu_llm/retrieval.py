@@ -147,7 +147,8 @@ class VectorPrismIndex:
             self._intent_prototypes = dict(zip(PROTOTYPE_TEXTS, vectors))
         vector = self.encode_query(query) if query_tensor is None else query_tensor
         return route_prompt(query, query_tensor=vector, enabled_channels=self.pipeline.enabled_channels,
-                            prototypes=self._intent_prototypes, causal_matrix=self.engine.causal_matrix)
+                            prototypes=self._intent_prototypes, causal_matrix=self.engine.causal_matrix,
+                            foundation=getattr(self,"foundation",None))
 
     def search(self, query: str, top_k: int = 5, *, query_tensor: object | None = None, as_of: int | None = None):
         """Nearest chunks for ``query``.

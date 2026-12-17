@@ -281,12 +281,19 @@ class Appliance:
         self.relations_path = cache / "word_relations.json"
         self.term_relations_path = cache / "term_relations.json"
         from cpu_llm.knowledge_graph import KnowledgeGraph
+        from cpu_llm.semantic_foundation import foundation_mode
+        from cpu_llm.foundation_store import bundled_foundation
+        # Opt-in research mode: pin one immutable public dataset for this appliance.
+        self.foundation_mode = foundation_mode()
+        self.foundation = bundled_foundation() if self.foundation_mode != "off" else None
+        self.index.foundation = self.foundation if self.foundation_mode in {"query","both"} else None
         self.knowledge_graph = KnowledgeGraph(
             cache / "knowledge_graph.db",
             enabled_channels=self.index.pipeline.enabled_channels,
             encode_texts=self.index.pipeline.encode_texts,
             causal_matrix=self.index.engine.causal_matrix,
             model_version=self.index.pipeline.model_version,
+            foundation=self.foundation if self.foundation_mode in {"ingest","both"} else None,
         )
         from cpu_llm.clarification import ClarificationLoop
         from cpu_llm.resonance_groups import ResonanceTags
@@ -987,6 +994,13 @@ class Appliance:
             encode = dense_encoder(pipeline)
             if context:
                 rows, _ = self.index.strict_source_rows(None, as_of=as_of)
+        foundation=getattr(self,"foundation",None)
+        if foundation is not None and getattr(self,"foundation_mode","off") in {"both","query"}:
+            from cpu_llm.foundation_reasoning import packet_for_rows, evaluate_claim
+            from cpu_llm.reasoning.aggregate import aggregate
+            packet=packet_for_rows(rows or (), foundation, f"{subject} {relation} {object}")
+            result=evaluate_claim(subject,relation,object,packet)
+            return dict(result, **aggregate(result["nodes"]))
         return reason_about(subject, relation, object, via=via, premises=premises, rows=rows, encode=encode)
 
     def hypothesize(self, topic, *, max_claims=12):
@@ -3511,12 +3525,18 @@ def _with_graph_paragraphs(appliance, message, hits, *, allowed=None, as_of=None
     graph = getattr(appliance, "knowledge_graph", None)
     if graph is None or as_of is not None or not hasattr(appliance.index.db, "get_by_ids"):
         return hits
-    facts = graph.neighborhood(message, allowed=allowed, hops=2, limit=24, intent=intent)
+    profile=(intent or {}).get("foundation") or {}
+    typed = []
+    if profile and hasattr(graph,"foundation_neighborhood"):
+        for request in [profile.get("requested"), *profile.get("lookups",[])[:4]]:
+            typed.extend(graph.foundation_neighborhood(request,allowed=allowed,limit=6))
+    facts = list(dict.fromkeys([*typed,*graph.neighborhood(message, allowed=allowed, hops=2, limit=24, intent=intent)]))[:24]
     have = {str(hit["document_id"]) for hit in hits}
     wanted = list(dict.fromkeys(fact.document_id for fact in facts if fact.document_id not in have))[:12]
     candidates = list(hits)
     if wanted:
-        candidates.extend(keep_allowed(list(appliance.index.db.get_by_ids(wanted)), allowed))
+        fetch = getattr(appliance.index,"current_chunks_by_ids",appliance.index.db.get_by_ids)
+        candidates.extend(keep_allowed(list(fetch(wanted)), allowed))
     added = []
     for row in candidates:
         text = str(row.get("chunk_text") or "")
@@ -3556,6 +3576,10 @@ def _retrieve(appliance: Appliance):
         # dedicated retry, one rewrite can add scoped candidates.
         seen = {str(hit['document_id']) for hit in hits}
         variants = intent.get('dictionary', {}).get('variants', [])[:1]
+        profile = intent.get("foundation") or {}
+        for variant in profile.get("variants",[])[:1]:
+            if variant not in variants and variant != message:
+                variants.append(variant)
         hint = turn.get("retrieval_hint")
         if isinstance(hint, str) and hint != message and hint not in variants:
             variants = [*variants, hint]
@@ -3622,6 +3646,9 @@ def _retrieve(appliance: Appliance):
 
         conflict = conflict_among(appliance.memory, hits)
         turn["hits"] = hits
+        if profile:
+            from cpu_llm.semantic_foundation import relation_context
+            turn["relation_context"] = relation_context(hits, profile, allowed)
         appliance._turn = turn
         return {
             "correction_conflict": conflict,
@@ -3951,6 +3978,11 @@ def _think(appliance: Appliance):
     def node(state: dict[str, Any]) -> dict[str, Any]:
         related = list(state.get("related") or [])
         metadata = _structure_metadata(related)
+        relation_packet=(appliance._turn or {}).get("relation_context") or {}
+        for claim in relation_packet.get("source_statements",[]):
+            for item in related:
+                if item["chunk_id"] == claim["document_id"] and claim["quote"] in item["chunk_text"]:
+                    metadata.setdefault(item["chunk_id"],{}).setdefault("source_relations",[]).append(claim)
         documents = [
             RetrievedDocument(
                 id=item["chunk_id"],

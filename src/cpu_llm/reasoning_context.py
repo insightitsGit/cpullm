@@ -8,7 +8,7 @@ from cpu_llm.reasoning_tools import invoke, list_tools
 from cpu_llm.access import source_allowed
 
 class ReasoningContext:
-    def __init__(self, *, rows=(), facts=(), scope=None, snapshot=None, allowed_tools=None, max_calls=16):
+    def __init__(self, *, rows=(), facts=(), scope=None, snapshot=None, allowed_tools=None, max_calls=16, relation_context=None):
         if type(max_calls) is not int or not 1 <= max_calls <= 64:
             raise ValueError("Invalid reasoning call budget")
         self._snapshot = deepcopy(snapshot)
@@ -22,6 +22,23 @@ class ReasoningContext:
         if not self._allowed.issubset(list_tools()):
             raise ValueError("Unknown reasoning tool")
         self._remaining = max_calls
+        packet = deepcopy(relation_context or {})
+        by_id = {r["document_id"]: str(r.get("chunk_text", "")) for r in self._rows}
+        packet["source_statements"] = [c for c in packet.get("source_statements", [])
+            if c.get("document_id") in by_id and c.get("quote") and c["quote"] in by_id[c["document_id"]]
+            and c.get("status") == "source_stated"][:24]
+        self._relation_context = packet
+
+    @property
+    def relation_context(self):
+        return deepcopy(self._relation_context)
+
+    def advise(self, subject, predicate, object_):
+        if self._remaining <= 0:
+            raise RuntimeError("Reasoning call budget exhausted")
+        from cpu_llm.foundation_reasoning import evaluate_claim
+        self._remaining -= 1
+        return evaluate_claim(subject,predicate,object_,self._relation_context)
 
     def available(self):
         return tuple(sorted(self._allowed))
@@ -45,3 +62,4 @@ class ReasoningContext:
         elif name != "constraints":
             arguments["facts"] = deepcopy(list(self._facts))
         return invoke(name, **arguments)
+
