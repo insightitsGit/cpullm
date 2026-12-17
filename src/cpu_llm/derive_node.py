@@ -1510,3 +1510,103 @@ def _format_step(number, step):
         return (f'{number}. Case residue {step.get("residue")}: {step["before"]}  =  {step["after"]}   '
                 f'by {step["rule"]}{cite}; check: {step["check"]}')
     return f'{number}. {step["before"]}  =  {step["after"]}   by {step["rule"]}{cite}; check: {step["check"]}'
+
+
+# ----------------------------------------------------------------------------
+# ask() wiring: seed detection, option validation, and the response envelope.
+# Mirrors cpu_llm.math_node (validate_compute_option / math_seed / execute_math)
+# so the Derive node is reachable through the flag-routing contract.
+# ----------------------------------------------------------------------------
+
+MAX_DERIVE_SECONDS = 120.0
+DERIVE_STAGES = ['derive_unfold', 'derive_connect', 'derive_check']
+
+# Only the "Derive:" prefix is a strippable forced marker. "Show"/"Prove"/
+# "Verify" are part of the Derive grammar itself, so they are recognised by
+# _parse_problem rather than stripped here.
+_DERIVE_PREFIX = re.compile(r'^\s*derive\s*[:\-]\s+(?P<problem>.+)$', re.I | re.S)
+
+# Grammar kinds that Derive claims from a bare message. "simplify" is left to
+# the Math node (overlapping surface form) and "explain" is avoided (free-text
+# body that could hijack ordinary questions).
+_DERIVE_NATURAL = frozenset({'show', 'divisible', 'quadratic_residue', 'sum'})
+
+# A derive() receipt status mapped to a published answer_status.
+_DERIVE_STATUS = {
+    'derived': 'computed',
+    'derived_approximate': 'computed_approximate',
+    'refuted': 'unsupported',
+    'incomplete': 'partial',
+    'needs_clarification': 'needs_clarification',
+}
+
+
+def validate_derive_option(option):
+    """Normalise the ``derive`` ask() option to None or a settings dict."""
+    if option is None or option is False:
+        return None
+    if option is True:
+        return dict(problem=None, max_seconds=DEFAULT_SECONDS, reframe=True)
+    if not isinstance(option, dict) or set(option) - {'problem', 'max_seconds', 'reframe'}:
+        raise ValueError('derive must be a boolean or an object with optional problem, max_seconds and reframe')
+    problem = option.get('problem')
+    if problem is not None and (not isinstance(problem, str) or not problem.strip()):
+        raise ValueError('derive.problem must be a nonempty string')
+    seconds = option.get('max_seconds', DEFAULT_SECONDS)
+    if type(seconds) not in (int, float) or not 0 < seconds <= MAX_DERIVE_SECONDS:
+        raise ValueError(f'derive.max_seconds must be in (0, {MAX_DERIVE_SECONDS:g}]')
+    reframe = option.get('reframe', True)
+    if not isinstance(reframe, bool):
+        raise ValueError('derive.reframe must be a boolean')
+    return dict(problem=problem, max_seconds=float(seconds), reframe=reframe)
+
+
+def derive_seed(message, *, forced=False):
+    """(problem_text, natural) for a Derive request, or None for another route."""
+    text = (message or '').strip()
+    match = _DERIVE_PREFIX.match(text)
+    if match:
+        return match['problem'].strip(), False
+    if forced:
+        return text, False
+    try:
+        parsed = _parse_problem(text)
+    except Exception:                               # a seed probe never raises
+        return None
+    if parsed.get('error') or parsed.get('kind') not in _DERIVE_NATURAL:
+        return None
+    return text, True
+
+
+def execute_derive(app, message, problem, *, options=None, strict=False):
+    """Run the Derive node and wrap its receipt in the standard response envelope."""
+    options = options or dict(problem=None, max_seconds=DEFAULT_SECONDS, reframe=True)
+    started = time.monotonic()
+
+    def result(status, text, receipt=None, answer=None):
+        response = dict(message=message, tenant_id=app.tenant_id, status=status, answer_status=status, answer=answer,
+                        audit_passed=False, answer_evidence=[], reply=dict(text=text, body=text),
+                        needs_clarification=status == 'needs_clarification',
+                        judgment=dict(outcome=status, complete=status in {'computed', 'computed_approximate'}),
+                        routing=dict(schema='flag-routing-contract-v1', executed_nodes=[], post_stages=list(DERIVE_STAGES)))
+        if receipt is not None:
+            response['derive'] = receipt
+        return response
+
+    if app.guard.check(message).decision != 'allow':
+        return result('blocked', 'Request blocked.')
+    problem = options.get('problem') or problem
+    try:
+        receipt = derive(problem, seconds=options['max_seconds'], reframe=options.get('reframe', True))
+    except Exception as exc:                         # never let a solver failure escape as an answer
+        blank = _blank(problem)
+        blank.update(status='incomplete', reason=f'{type(exc).__name__}: {exc}'[:300],
+                     seconds=round(time.monotonic() - started, 3))
+        return result('partial', 'The derivation could not be completed; no result is published.', blank)
+    receipt['seconds'] = round(time.monotonic() - started, 3)
+    published = _DERIVE_STATUS.get(receipt.get('status'), 'unsupported')
+    if strict and published == 'computed_approximate':
+        return result('unsupported', 'Strict evidence mode publishes only exactly checked derivations; this one '
+                      'has only an approximate check.', receipt)
+    answer = receipt.get('result') if published in ('computed', 'computed_approximate') else None
+    return result(published, format_derivation(receipt), receipt, answer=answer)

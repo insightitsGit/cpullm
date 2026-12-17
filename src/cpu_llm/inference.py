@@ -149,8 +149,11 @@ def request_from(message, option=None):
     raise ValueError("Use Infer whether followed by a supported explicit relationship.")
 
 
-def attach_inference(response, query, rows, *, snapshot=None, scope=None):
+def attach_inference(response, query, rows, *, snapshot=None, scope=None, reasoning_strategy='exhaustive'):
     """Share bounded rule proofs with research without promoting hypotheses."""
+    if reasoning_strategy not in {'exhaustive', 'shared_goal'}:
+        raise ValueError('Unknown research reasoning strategy')
+    rows = list(rows)
     prepared = PreparedInference(rows, snapshot=snapshot, scope=scope)
     candidates = []
     capped = False
@@ -167,7 +170,21 @@ def attach_inference(response, query, rows, *, snapshot=None, scope=None):
                 continue
             candidates.append((subject, relation, obj))
     targets = sorted(set(candidates))
-    receipts = [prepared.deduce(InferenceRequest(*target)) for target in targets[:8]]
+    if reasoning_strategy == 'shared_goal':
+        from cpu_llm.reasoning_context import ReasoningContext
+        from cpu_llm.reasoning_router import route
+        from dataclasses import asdict
+        context = ReasoningContext(rows=rows, scope=scope, snapshot=snapshot,
+                                   allowed_tools=['logical'], max_calls=8)
+        receipts = []
+        for target in targets[:8]:
+            result = route(context, dict(kind='deduction', arguments=dict(request=asdict(InferenceRequest(*target)))))['result']
+            if result['replay_verified']:
+                receipts.append(result['receipt'])
+            else:
+                capped = True
+    else:
+        receipts = [prepared.deduce(InferenceRequest(*target)) for target in targets[:8]]
     response['research_inference'] = dict(triggered=True, mode='deductive', receipts=receipts,
         complete=not capped and len(targets) <= 8,
         outcome='partial' if capped or len(targets) > 8 else 'checked' if receipts else 'no_applicable_rule',
@@ -464,7 +481,7 @@ def augment_retrieved_inference(response, message, *, as_of=None, scope=None):
     return response
 
 
-def execute_inference(app, message, request, *, caller=None, as_of=None, strict=False):
+def execute_inference(app, message, request, *, caller=None, as_of=None, strict=False, reasoning_strategy='exhaustive'):
     from cpu_llm.invention import _snapshot
     from cpu_llm.pipeline import _caller_for
 
@@ -503,7 +520,24 @@ def execute_inference(app, message, request, *, caller=None, as_of=None, strict=
         elif request.mode == 'inductive':
             body += '\nStatistical note: this estimate depends on sampling and independence assumptions.'
         return finish(status, body)
-    receipt = deduce(rows, request, snapshot=when, scope=sorted(allowed) if allowed is not None else None)
+    if reasoning_strategy == "shared_goal":
+        from cpu_llm.reasoning_context import ReasoningContext
+        from cpu_llm.reasoning_router import route
+        from dataclasses import asdict
+        try:
+            reasoning = ReasoningContext(rows=rows, scope=sorted(allowed) if allowed is not None else None,
+                                         snapshot=when, allowed_tools=["logical"], max_calls=1)
+            execution = route(reasoning, dict(kind="deduction", arguments=dict(request=asdict(request))))
+            tool_result = execution["result"]
+            if not tool_result["replay_verified"]:
+                return finish("partial", "Shared reasoning receipt could not be verified.")
+            receipt = tool_result["receipt"]
+        except (ValueError, RuntimeError):
+            return finish("partial", "Shared reasoning could not complete within its supported contract.")
+    elif reasoning_strategy == "exhaustive":
+        receipt = deduce(rows, request, snapshot=when, scope=sorted(allowed) if allowed is not None else None)
+    else:
+        return finish("unsupported", "Unknown reasoning strategy.")
     result["inference"] = receipt
     result["judgment"] = dict(outcome=receipt["verdict"], verification="replayed_rule_proof")
     for step in receipt["proof"]:

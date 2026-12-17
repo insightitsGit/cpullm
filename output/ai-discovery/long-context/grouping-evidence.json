@@ -1,0 +1,35 @@
+[
+  [
+    "Labeled supporting evidence adjacency benchmark",
+    "hotpotqa-support-grouping.json",
+    [
+      "On 48 HotpotQA questions with two labeled supporting documents, grouping supporting sentence blocks increased answer F1 by 7.71 points relative to separating the same blocks. The paired bootstrap interval was 3.17 to 12.71 points. Supporting sentences and the token budget were matched within a question and distractor condition.",
+      "Evidence grouping increased answer F1 by 5.79 points with lower-relevance distractors and 9.63 points with higher-relevance distractors. The difference between those gains was uncertain. Benchmark labels identified supporting sentences, so the result does not establish automatic evidence grouping performance.",
+      "Evidence placement in the prompt was counterbalanced across layouts. Moving supporting facts together changed answer F1 without changing supporting-sentence retention."
+    ]
+  ],
+  [
+    "Lost in the Middle and In-Between",
+    "https://arxiv.org/abs/2412.10079",
+    [
+      "The multi-hop question answering study manipulated the positions and distance between labeled supporting documents. Increased distance between supporting documents reduced answer accuracy in reported conditions. The study includes HotpotQA, 2WikiMultiHopQA, and MuSiQue.",
+      "Supporting document distance is an input-layout variable distinct from evidence recall. Labeled supporting documents allow a controlled evidence-distance experiment."
+    ]
+  ],
+  [
+    "Entity-centric multi-step retrieval",
+    "https://aclanthology.org/D19-5816/",
+    [
+      "Entity-centric retrieval uses entities in an initially retrieved passage to find complementary evidence for a later reasoning hop. Retrieval based only on the original question can miss a supporting document that mentions an intermediate entity.",
+      "A second retrieval step based on an intermediate entity can improve recovery of multi-hop evidence. Incorrect intermediate entities can select irrelevant documents."
+    ]
+  ],
+  [
+    "Evidence repair and sequence pruning for multi-hop RAG",
+    "https://www.mdpi.com/2078-2489/17/10/1052",
+    [
+      "SPARE-RAG evaluates evidence repair and pruning with answer F1 and full-chain evidence recall. Independently ranking passages by relevance can omit complementary evidence needed for multi-hop answering.",
+      "At the same evidence passage count, the reported comparison improves full-chain recall and answer F1 in its evaluated settings. The method provides a precedent for linking evidence selection to a downstream reader metric."
+    ]
+  ]
+]

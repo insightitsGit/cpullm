@@ -1,0 +1,495 @@
+{
+ "message": "Deepen idea 1",
+ "tenant_id": "ecdlp_full",
+ "status": "deepened",
+ "answer_status": "deepened",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "arxiv-https-arxiv-org-abs-math-0603727-p0001",
+   "quote": "We show that the classical Pollard rho algorithm for discrete logarithms produces a collision in expected time O(sqrt(n)(log n)^3).",
+   "start": 45,
+   "end": 176,
+   "chunk_sha256": "b715a5c87b6dc4260a1591f08c9c5fbe961985d8a46b7628df59b1d2d4f81fd7",
+   "relation": "causes",
+   "subject": "classical Pollard rho algorithm for discrete",
+   "object": "collision",
+   "hedged": false,
+   "endpoint_match": "exact"
+  },
+  {
+   "document_id": "1607-05901-p0001",
+   "quote": "New Collisions to Improve Pollard's Rho Method of Solving the Discrete Logarithm Problem on Elliptic Curves.",
+   "start": 0,
+   "end": 108,
+   "chunk_sha256": "1bf6d98bf2990ea4ee9c3c56f866d312463fbfc2777d88075da23d07beb00e0f",
+   "relation": "increases",
+   "subject": "Collisions",
+   "object": "Pollard Rho Method",
+   "hedged": false,
+   "endpoint_match": "exact"
+  }
+ ],
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "deepened",
+  "complete": true
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "deepen_snapshot",
+   "deepen_links",
+   "deepen_evidence",
+   "deepen_plan"
+  ]
+ },
+ "deepen": {
+  "schema": "deepen-v1",
+  "triggered": true,
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "pattern": "chain",
+  "terms": {
+   "a": "classical Pollard rho algorithm for discrete",
+   "b": "collision",
+   "c": "Pollard Rho Method"
+  },
+  "path_nodes": [
+   "classical Pollard rho algorithm for discrete",
+   "collision",
+   "Pollard Rho Method"
+  ],
+  "links": [
+   {
+    "source": "classical Pollard rho algorithm for discrete",
+    "target": "collision",
+    "expected_relation": "causes",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "arxiv-https-arxiv-org-abs-math-0603727-p0001",
+      "quote": "We show that the classical Pollard rho algorithm for discrete logarithms produces a collision in expected time O(sqrt(n)(log n)^3).",
+      "start": 45,
+      "end": 176,
+      "chunk_sha256": "b715a5c87b6dc4260a1591f08c9c5fbe961985d8a46b7628df59b1d2d4f81fd7",
+      "relation": "causes",
+      "subject": "classical Pollard rho algorithm for discrete",
+      "object": "collision",
+      "hedged": false,
+      "endpoint_match": "exact"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [
+     {
+      "document_id": "arxiv-https-arxiv-org-abs-math-0603727-p0001",
+      "quote": "We show that the classical Pollard rho algorithm for discrete logarithms produces a collision in expected time O(sqrt(n)(log n)^3).",
+      "start": 45,
+      "end": 176,
+      "chunk_sha256": "b715a5c87b6dc4260a1591f08c9c5fbe961985d8a46b7628df59b1d2d4f81fd7"
+     }
+    ],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "causes"
+    ],
+    "exact_observed_relations": [
+     "causes"
+    ]
+   },
+   {
+    "source": "collision",
+    "target": "Pollard Rho Method",
+    "expected_relation": "increases",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "1607-05901-p0001",
+      "quote": "New Collisions to Improve Pollard's Rho Method of Solving the Discrete Logarithm Problem on Elliptic Curves.",
+      "start": 0,
+      "end": 108,
+      "chunk_sha256": "1bf6d98bf2990ea4ee9c3c56f866d312463fbfc2777d88075da23d07beb00e0f",
+      "relation": "increases",
+      "subject": "Collisions",
+      "object": "Pollard Rho Method",
+      "hedged": false,
+      "endpoint_match": "exact"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [
+     {
+      "document_id": "1607-05901-p0001",
+      "quote": "New Collisions to Improve Pollard's Rho Method of Solving the Discrete Logarithm Problem on Elliptic Curves.",
+      "start": 0,
+      "end": 108,
+      "chunk_sha256": "1bf6d98bf2990ea4ee9c3c56f866d312463fbfc2777d88075da23d07beb00e0f"
+     },
+     {
+      "document_id": "1607-05901-p0001",
+      "quote": "Thus, the performance of Pollard's Rho method is more efficiently because the improved method not only reduces the number of mathematical operations but these collisions can also applied on previous improvements which reported in the literature.",
+      "start": 598,
+      "end": 843,
+      "chunk_sha256": "1bf6d98bf2990ea4ee9c3c56f866d312463fbfc2777d88075da23d07beb00e0f"
+     },
+     {
+      "document_id": "2506-12844-p0001",
+      "quote": "Pollard's rho method finds a prime factor $p$ of an integer $N$ by searching for a collision in a map of the form $x \\mapsto x^{2k} + c$ modulo $N$.",
+      "start": 61,
+      "end": 209,
+      "chunk_sha256": "8366a4b84305fe88c67b21c2d88f9a40e6dbe2826b0faa7a6b026a2bc7e0efe9"
+     }
+    ],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "increases"
+    ],
+    "exact_observed_relations": [
+     "increases"
+    ]
+   }
+  ],
+  "expected_relation": "increases",
+  "direction_check": {
+   "requested": "increases",
+   "status": "consistent",
+   "observed": [
+    "increases"
+   ],
+   "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+  },
+  "verdict": "all_links_supported",
+  "lead_status": "testable",
+  "predictions": [],
+  "setups": [],
+  "confounders": [],
+  "composition": {
+   "status": "conditional",
+   "bridges": [],
+   "qualifications": [],
+   "source_contexts": [],
+   "scope_differences": [],
+   "context_coverage": "not_recorded",
+   "interaction": {
+    "status": "not_applicable",
+    "reason": "Individual effects do not establish a joint interaction."
+   },
+   "assumptions": [
+    "Source terms denote compatible quantities and settings.",
+    "Composed source relationships are not causal identification."
+   ],
+   "scientific_validity": "not_established"
+  },
+  "novelty_review": {
+   "requested": false,
+   "kb_status": "not_requested",
+   "matches": [],
+   "external_status": "not_requested",
+   "external_matches": [],
+   "prior_art_status": "not_checked",
+   "scientific_novelty": "not_established"
+  },
+  "research_actions": [
+   {
+    "id": "de7699c6e62746d7",
+    "kind": "variable",
+    "term": "classical Pollard rho algorithm for discrete",
+    "requirement": "intervention levels",
+    "instruction": "Supply intervention levels for classical Pollard rho algorithm for discrete."
+   },
+   {
+    "id": "06444c2fe45cde1e",
+    "kind": "variable",
+    "term": "classical Pollard rho algorithm for discrete",
+    "requirement": "feasible intervention or justified observational design",
+    "instruction": "Supply feasible intervention or justified observational design for classical Pollard rho algorithm for discrete."
+   },
+   {
+    "id": "394682b831a8a316",
+    "kind": "variable",
+    "term": "Pollard Rho Method",
+    "requirement": "measurement procedure",
+    "instruction": "Supply measurement procedure for Pollard Rho Method."
+   },
+   {
+    "id": "7f32825e458c11e3",
+    "kind": "variable",
+    "term": "Pollard Rho Method",
+    "requirement": "unit or explicit categorical scale",
+    "instruction": "Supply unit or explicit categorical scale for Pollard Rho Method."
+   },
+   {
+    "id": "e286efb24638583e",
+    "kind": "variable",
+    "term": "Pollard Rho Method",
+    "requirement": "a measurable outcome (this term is not a metric)",
+    "instruction": "Supply a measurable outcome (this term is not a metric) for Pollard Rho Method."
+   },
+   {
+    "id": "1676d963faac8191",
+    "kind": "variable",
+    "term": "collision",
+    "requirement": "measurement procedure",
+    "instruction": "Supply measurement procedure for collision."
+   },
+   {
+    "id": "e4c5a9940dc76860",
+    "kind": "variable",
+    "term": "collision",
+    "requirement": "unit or explicit categorical scale",
+    "instruction": "Supply unit or explicit categorical scale for collision."
+   },
+   {
+    "id": "ed73fcf363a41e96",
+    "kind": "protocol",
+    "requirement": "replicates",
+    "instruction": "Supply replicates."
+   },
+   {
+    "id": "152d768f932c8895",
+    "kind": "protocol",
+    "requirement": "acceptance_criterion",
+    "instruction": "Supply acceptance_criterion."
+   },
+   {
+    "id": "novelty_review",
+    "kind": "novelty",
+    "instruction": "Compare this exact proposal with current literature; inspect overlap candidates and document coverage."
+   },
+   {
+    "id": "execute_reviewed_plan",
+    "kind": "execution",
+    "instruction": "After resolving requirements, execute the reviewed protocol and supply measurements; this node has not run an experiment."
+   }
+  ],
+  "test_plan": {
+   "design": "mediation",
+   "manipulate": [
+    "classical Pollard rho algorithm for discrete"
+   ],
+   "measure": [
+    "Pollard Rho Method"
+   ],
+   "mediator": "collision",
+   "controls": [],
+   "steps": [
+    "Vary classical Pollard rho algorithm for discrete across matched settings and measure Pollard Rho Method.",
+    "No additional outcome cause was extracted; this does not establish absence of confounding.",
+    "Repeat with collision held fixed or blocked to test whether it carries the effect."
+   ],
+   "fails_if": "Pollard Rho Method does not change when classical Pollard rho algorithm for discrete varies with the controls fixed, or holding collision fixed leaves the effect unchanged.",
+   "variable_types": {
+    "a": "unknown",
+    "b": "unknown",
+    "c": "unknown"
+   },
+   "design_reason": "The exposure can be manipulated directly.",
+   "variables": [
+    {
+     "term": "classical Pollard rho algorithm for discrete",
+     "role": "intervention",
+     "definition": {},
+     "missing": [
+      "intervention levels",
+      "feasible intervention or justified observational design"
+     ],
+     "source_hints": [],
+     "provenance": "not_defined"
+    },
+    {
+     "term": "Pollard Rho Method",
+     "role": "outcome",
+     "definition": {},
+     "missing": [
+      "measurement procedure",
+      "unit or explicit categorical scale",
+      "a measurable outcome (this term is not a metric)"
+     ],
+     "source_hints": [],
+     "provenance": "not_defined"
+    },
+    {
+     "term": "collision",
+     "role": "mediator",
+     "definition": {},
+     "missing": [
+      "measurement procedure",
+      "unit or explicit categorical scale"
+     ],
+     "source_hints": [
+      {
+       "document_id": "2508-17296-p0001",
+       "quote": "Grovers algorithm undermines hash-based functions, increasing the feasibility of fifty one percent attacks and hash collisions.",
+       "start": 612,
+       "end": 739,
+       "chunk_sha256": "7f79d114fd4891b7c7f62f01c9b1997601fc90d54055d6ad87ea30ff74c51615",
+       "qualification": "measurement_hint_not_validated_definition"
+      },
+      {
+       "document_id": "2606-07390-p0001",
+       "quote": "This gives closed formulae for the image size, total variation distance from uniform, collision probability, power sums, entropy measures and basic batch statistics.",
+       "start": 475,
+       "end": 640,
+       "chunk_sha256": "aed5ea8301fd3e7c4904ec8eab05fe2bc6f5751060fffa6f2312951a9c4086bd",
+       "qualification": "measurement_hint_not_validated_definition"
+      }
+     ],
+     "provenance": "not_defined"
+    }
+   ],
+   "protocol": {},
+   "missing_requirements": [
+    {
+     "kind": "variable",
+     "term": "classical Pollard rho algorithm for discrete",
+     "requirement": "intervention levels"
+    },
+    {
+     "kind": "variable",
+     "term": "classical Pollard rho algorithm for discrete",
+     "requirement": "feasible intervention or justified observational design"
+    },
+    {
+     "kind": "variable",
+     "term": "Pollard Rho Method",
+     "requirement": "measurement procedure"
+    },
+    {
+     "kind": "variable",
+     "term": "Pollard Rho Method",
+     "requirement": "unit or explicit categorical scale"
+    },
+    {
+     "kind": "variable",
+     "term": "Pollard Rho Method",
+     "requirement": "a measurable outcome (this term is not a metric)"
+    },
+    {
+     "kind": "variable",
+     "term": "collision",
+     "requirement": "measurement procedure"
+    },
+    {
+     "kind": "variable",
+     "term": "collision",
+     "requirement": "unit or explicit categorical scale"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "replicates"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "acceptance_criterion"
+    }
+   ],
+   "readiness": "needs_input",
+   "executed": false,
+   "control_policy": "Candidate controls require causal review; do not adjust automatically.",
+   "statistical_validity": "not_established",
+   "mediators": [
+    "collision"
+   ],
+   "suggested_procedures": {
+    "collision": [
+     {
+      "document_id": "2508-17296-p0001",
+      "quote": "Grovers algorithm undermines hash-based functions, increasing the feasibility of fifty one percent attacks and hash collisions.",
+      "source": "measurement_hint",
+      "qualification": "suggested_not_validated"
+     },
+     {
+      "document_id": "2606-07390-p0001",
+      "quote": "This gives closed formulae for the image size, total variation distance from uniform, collision probability, power sums, entropy measures and basic batch statistics.",
+      "source": "measurement_hint",
+      "qualification": "suggested_not_validated"
+     }
+    ]
+   }
+  },
+  "relation_edges": 686,
+  "bridge_check": "encoder",
+  "encoded_terms": 714,
+  "graph_reused": false,
+  "incomplete": false,
+  "stop_reason": null,
+  "budget_used": {
+   "rounds": 0,
+   "candidates": 0,
+   "edges": 700,
+   "bytes": 330224,
+   "seconds": 1.61
+  },
+  "snapshot": {
+   "as_of": 1796704542,
+   "chunk_count": 3038,
+   "fingerprint": "fddbc68dd11d9d96dce3433777098c971fbd8255e60621d0059834a756a13637"
+  },
+  "progress": {
+   "status": "initial_review",
+   "focus": null,
+   "new_source_evidence": null,
+   "requirements_resolved": false,
+   "reviewed_action_count": 0
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Deepen idea 1",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "arxiv-https-arxiv-org-abs-math-0603727-p0001",
+    "excerpt": "We show that the classical Pollard rho algorithm for discrete logarithms produces a collision in expected time O(sqrt(n)(log n)^3).",
+    "role": "answer",
+    "start": 45,
+    "end": 176,
+    "chunk_sha256": "b715a5c87b6dc4260a1591f08c9c5fbe961985d8a46b7628df59b1d2d4f81fd7"
+   },
+   {
+    "document_id": "1607-05901-p0001",
+    "excerpt": "New Collisions to Improve Pollard's Rho Method of Solving the Discrete Logarithm Problem on Elliptic Curves.",
+    "role": "answer",
+    "start": 0,
+    "end": 108,
+    "chunk_sha256": "1bf6d98bf2990ea4ee9c3c56f866d312463fbfc2777d88075da23d07beb00e0f"
+   }
+  ],
+  "calculations": []
+ }
+}

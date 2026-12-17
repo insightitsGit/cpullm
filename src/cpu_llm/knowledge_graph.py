@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import sqlite3
 import json
+import os
 
 from cpu_llm.access import source_allowed
 from cpu_llm.answerability import _sentences
@@ -22,6 +23,7 @@ def _delete_document_prefix(conn, prefix: str) -> None:
     from cpu_llm.source_ids import is_source_prefix, matches_prefix
 
     if not is_source_prefix(prefix):
+        conn.execute('DELETE FROM relation_candidates WHERE substr(document_id, 1, ?) = ?', (len(prefix), prefix))
         conn.execute(
             'DELETE FROM facts WHERE substr(document_id, 1, ?) = ?',
             (len(prefix), prefix),
@@ -32,6 +34,9 @@ def _delete_document_prefix(conn, prefix: str) -> None:
         for row in conn.execute('SELECT DISTINCT document_id FROM facts')
         if matches_prefix(row['document_id'], prefix)
     ]
+    for row in conn.execute('SELECT DISTINCT document_id FROM relation_candidates').fetchall():
+        if matches_prefix(row['document_id'], prefix):
+            conn.execute('DELETE FROM relation_candidates WHERE document_id = ?', (row['document_id'],))
     for document_id in doomed:
         conn.execute('DELETE FROM facts WHERE document_id = ?', (document_id,))
 
@@ -93,6 +98,15 @@ def extract_facts(document_id: str, text: str) -> list[Fact]:
         if explicit_color and normalize(explicit_color['subject']) not in {'it', 'they', 'he', 'she', 'this', 'that'}:
             facts.append(Fact(explicit_color['subject'], 'has_color', explicit_color['object'], document_id, sentence))
             continue
+        # Explicit coordinated film credits, preserving the original source.
+        credit = re.fullmatch(
+            r"(?P<title>[A-Z][\w '’-]*?) is (?:a|an|the) (?:[\w-]+ ){0,12}(?:film|movie) directed by (?P<director>[A-Z][A-Za-z'-]*(?: [A-Z][A-Za-z'-]*){0,5}) and written by (?P<writer>[A-Z][A-Za-z'-]*(?: [A-Z][A-Za-z'-]*){0,5})",
+            body,
+        )
+        if credit:
+            facts.append(Fact(credit['director'], 'directed', credit['title'], document_id, sentence))
+            facts.append(Fact(credit['writer'], 'authored', credit['title'], document_id, sentence))
+            continue
         patterns = [
             ('has_lifespan', rf"{_SUBJECT}\s+(?:can\s+)?lives?(?:\s+for)?\s+(?P<object>(?:(?:up to|at least|about|around)\s+)?\d+(?:\s*[-–]\s*\d+)?\s+(?:years?|months?|days?))"),
             ('causes', rf"{_SUBJECT}\s+causes?\s+(?P<object>.+)"),
@@ -131,6 +145,7 @@ class KnowledgeGraph:
         self.encode_texts = encode_texts
         self.causal_matrix = causal_matrix
         self.model_version = model_version
+        self._open_provider = None
         # Fact endpoints ("catastrophic forgetting") recur across documents; encode each phrase once per process.
         self._endpoint_vectors: dict[str, Any] = {}
 
@@ -144,14 +159,24 @@ class KnowledgeGraph:
                 columns = {row['name'] for row in conn.execute('PRAGMA table_info(facts)')}
                 if 'channel_data' not in columns:
                     conn.execute("ALTER TABLE facts ADD COLUMN channel_data TEXT NOT NULL DEFAULT ''")
+                conn.execute('CREATE TABLE IF NOT EXISTS relation_candidates (document_id TEXT, payload TEXT, PRIMARY KEY(document_id, payload))')
                 yield conn
         finally:
             conn.close()
 
     def replace(self, chunks: list[tuple[str, str]], prefix: str | None = None):
         extracted = {document_id: extract_facts(document_id, text) for document_id, text in chunks}
-        endpoints = list(dict.fromkeys(value for facts in extracted.values() for fact in facts
-                                       for value in (fact.subject, fact.object)))
+        candidates = {}
+        model_path = os.environ.get('RESEARCH_SPACY_MODEL')
+        if model_path:
+            if self._open_provider is None:
+                import spacy
+                from cpu_llm.predicate_open import open_provider
+                self._open_provider = open_provider(spacy.load(model_path), inherit=True)
+            for document_id, text in chunks:
+                candidates[document_id] = self._open_provider([dict(document_id=document_id, chunk_text=text)], timeout=120)
+        endpoints = list(dict.fromkeys([value for facts in extracted.values() for fact in facts
+                                       for value in (fact.subject, fact.object)] + [candidate[key] for group in candidates.values() for candidate in group for key in ('subject', 'object')]))
         tensors = {}
         if self.encode_texts is not None:
             cache = self._endpoint_vectors
@@ -172,6 +197,18 @@ class KnowledgeGraph:
                 _delete_document_prefix(conn, prefix)
             for document_id, text in chunks:
                 conn.execute('DELETE FROM facts WHERE document_id = ?', (document_id,))
+                conn.execute('DELETE FROM relation_candidates WHERE document_id = ?', (document_id,))
+                for candidate in candidates.get(document_id, []):
+                    edge = Fact(candidate['subject'], candidate['relation'], candidate['object'], document_id, candidate['source']['text'])
+                    assessment = evaluate_connection(edge, enabled_channels=self.enabled_channels,
+                        left_tensor=tensors.get(edge.subject), right_tensor=tensors.get(edge.object),
+                        thresholds=self.thresholds, causal_matrix=self.causal_matrix)
+                    assessment['model_version'] = self.model_version
+                    # Open predicates are hypotheses, not verified symbolic facts.
+                    assessment['channels']['relational']['candidate_predicate'] = edge.relation
+                    assessment['channels']['relational']['candidate_supported'] = bool(edge.relation and assessment['epistemic']['source_supported'])
+                    payload = dict(candidate, channel_assessment=assessment, reasoning_admission=False, endpoint_tensors={k: tensors[candidate[k]].tolist() for k in ('subject', 'object') if candidate[k] in tensors})
+                    conn.execute('INSERT OR IGNORE INTO relation_candidates VALUES (?, ?)', (document_id, json.dumps(payload, allow_nan=False)))
                 for fact in extracted[document_id]:
                     assessment = evaluate_connection(fact, enabled_channels=self.enabled_channels,
                         left_tensor=tensors.get(fact.subject), right_tensor=tensors.get(fact.object),
@@ -180,6 +217,57 @@ class KnowledgeGraph:
                     conn.execute('INSERT OR IGNORE INTO facts (subject, relation, object, document_id, sentence, channel_data) VALUES (?, ?, ?, ?, ?, ?)',
                                  (fact.subject, fact.relation, fact.object, fact.document_id, fact.sentence,
                                   json.dumps(assessment, allow_nan=False)))
+
+    def stored_candidates(self, *, allowed=None):
+        if not self.path.exists():
+            return []
+        with self._connect() as conn:
+            return [json.loads(row['payload']) for row in conn.execute('SELECT * FROM relation_candidates ORDER BY document_id, payload') if source_allowed(row['document_id'], allowed)]
+
+    def recall_candidates(self, question: str, *, allowed=None, limit=100):
+        """Retrieve persisted hypotheses as evidence only; never admit as facts."""
+        from cpu_llm.channels import _content_words
+        seeds = set(_content_words(question))
+        q = ' ' + normalize(question) + ' '
+        ranked = []
+        candidates = self.stored_candidates(allowed=allowed)
+        semantic = {}
+        if self.encode_texts is not None and candidates:
+            import numpy as np
+            from cpu_llm.connection_channels import CHANNEL_SLICES, channel_similarity
+            from cpu_llm.connection_channels import _vector
+            query_vector = _vector(self.encode_texts([question])[0])
+            for candidate in candidates:
+                if candidate['channel_assessment'].get('model_version') != self.model_version:
+                    continue
+                for key, stored in candidate.get('endpoint_tensors', {}).items():
+                    vector = _vector(stored)
+                    if vector is None or query_vector is None:
+                        continue
+                    matches = 0
+                    for name in CHANNEL_SLICES:
+                        if self.enabled_channels.get(name) and name in self.thresholds:
+                            score = channel_similarity(name, query_vector, vector, self.causal_matrix)
+                            if score is not None and np.isfinite(score) and score >= self.thresholds[name]:
+                                matches += 1
+                    phrase = candidate[key]
+                    semantic[phrase] = max(semantic.get(phrase, 0), matches)
+        for candidate in candidates:
+            endpoints = [normalize(candidate[k]) for k in ('subject', 'object')]
+            exact = sum(bool(e and f' {e} ' in q) for e in endpoints)
+            overlap = len(seeds.intersection(word for e in endpoints for word in e.split()))
+            matches = max(semantic.get(candidate[k], 0) for k in ('subject', 'object'))
+            if exact or overlap or matches:
+                ranked.append((exact, matches, overlap, candidate))
+        ranked.sort(key=lambda row: row[:3], reverse=True)
+        direct = [row[3] for row in ranked]
+        frontier = {normalize(c[k]) for c in direct for k in ('subject', 'object')}
+        seen = {json.dumps(c, sort_keys=True) for c in direct}
+        expanded = []
+        for c in self.stored_candidates(allowed=allowed):
+            if json.dumps(c, sort_keys=True) not in seen and frontier.intersection(normalize(c[k]) for k in ('subject', 'object')):
+                expanded.append(c)
+        return (direct + expanded)[:max(0, limit)]
 
     def delete_prefix(self, prefix: str):
         if self.path.exists():

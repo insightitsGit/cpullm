@@ -1,0 +1,599 @@
+{
+ "message": "Deepen idea 1",
+ "tenant_id": "ecdlp_full",
+ "status": "deepened",
+ "answer_status": "deepened",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "2501-13733-p0001",
+   "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+   "start": 392,
+   "end": 568,
+   "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+   "relation": "constrains",
+   "subject": "elliptic curve discrete logarithm problem",
+   "object": "protocols",
+   "hedged": true,
+   "endpoint_match": "exact"
+  },
+  {
+   "document_id": "2511-15272-p0001",
+   "quote": "Securing the massive, long-lived data streams from these systems requires protocols that are both quantum-resistant and highly scalable.",
+   "start": 210,
+   "end": 346,
+   "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937",
+   "relation": "constrains",
+   "subject": "protocols",
+   "object": "long-lived data streams from these systems",
+   "hedged": false,
+   "endpoint_match": "exact"
+  }
+ ],
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "deepened",
+  "complete": true
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "deepen_snapshot",
+   "deepen_links",
+   "deepen_evidence",
+   "deepen_plan"
+  ]
+ },
+ "deepen": {
+  "schema": "deepen-v1",
+  "triggered": true,
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "pattern": "chain",
+  "terms": {
+   "a": "elliptic curve discrete logarithm problem",
+   "b": "protocols",
+   "c": "long-lived data streams from these systems"
+  },
+  "path_nodes": [
+   "elliptic curve discrete logarithm problem",
+   "protocols",
+   "long-lived data streams from these systems"
+  ],
+  "links": [
+   {
+    "source": "elliptic curve discrete logarithm problem",
+    "target": "protocols",
+    "expected_relation": "constrains",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "relation": "constrains",
+      "subject": "elliptic curve discrete logarithm problem",
+      "object": "protocols",
+      "hedged": true,
+      "endpoint_match": "exact"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [
+     {
+      "document_id": "2007-14423-p0001",
+      "quote": "We weaken the assumptions about blockchains that can be included in the ACCS protocol, and only require that (1) a threshold variant exists to the underlying digital signature scheme and (2) it is based on the elliptic curve discrete logarithm problem (ECDLP).",
+      "start": 1245,
+      "end": 1505,
+      "chunk_sha256": "bb15c195364a3b6f2e736c4caa48a32104428489b82ff9ac451204331ae1faf3"
+     },
+     {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f"
+     },
+     {
+      "document_id": "wikipedia-elliptic-curve-cryptography-p0014",
+      "quote": "For elliptic-curve protocols, a central hardness assumption is the elliptic curve discrete logarithm problem (ECDLP): given a public base point P and another point Q=kP, it should be infeasible to recover k.",
+      "start": 293,
+      "end": 500,
+      "chunk_sha256": "9061ee37b3d016c841a749d485103d358aae0faa869d01d6793e9f43920d5bdb"
+     }
+    ],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "constrains"
+    ],
+    "exact_observed_relations": [
+     "constrains"
+    ]
+   },
+   {
+    "source": "protocols",
+    "target": "long-lived data streams from these systems",
+    "expected_relation": "constrains",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "2511-15272-p0001",
+      "quote": "Securing the massive, long-lived data streams from these systems requires protocols that are both quantum-resistant and highly scalable.",
+      "start": 210,
+      "end": 346,
+      "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937",
+      "relation": "constrains",
+      "subject": "protocols",
+      "object": "long-lived data streams from these systems",
+      "hedged": false,
+      "endpoint_match": "exact"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [
+     {
+      "document_id": "2511-15272-p0001",
+      "quote": "Securing the massive, long-lived data streams from these systems requires protocols that are both quantum-resistant and highly scalable.",
+      "start": 210,
+      "end": 346,
+      "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937"
+     }
+    ],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "constrains"
+    ],
+    "exact_observed_relations": [
+     "constrains"
+    ]
+   }
+  ],
+  "expected_relation": "constrains",
+  "direction_check": {
+   "requested": "constrains",
+   "status": "consistent",
+   "observed": [
+    "constrains"
+   ],
+   "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+  },
+  "verdict": "all_links_supported",
+  "lead_status": "needs_review",
+  "predictions": [
+   {
+    "document_id": "2501-13733-p0001",
+    "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+    "start": 392,
+    "end": 568,
+    "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+    "qualification": "source_prediction"
+   },
+   {
+    "document_id": "wikipedia-elliptic-curve-cryptography-p0014",
+    "quote": "For elliptic-curve protocols, a central hardness assumption is the elliptic curve discrete logarithm problem (ECDLP): given a public base point P and another point Q=kP, it should be infeasible to recover k.",
+    "start": 293,
+    "end": 500,
+    "chunk_sha256": "9061ee37b3d016c841a749d485103d358aae0faa869d01d6793e9f43920d5bdb",
+    "qualification": "source_prediction"
+   }
+  ],
+  "setups": [
+   {
+    "document_id": "2412-01434-p0001",
+    "quote": "We simulate the protocols using realistic experimental parameters, including ion trap memories, noisy optical channels, frequency conversion, and non-destructive detection of photonic qubits.",
+    "start": 443,
+    "end": 634,
+    "chunk_sha256": "7dcc32bf5726a82d33b1c1b566d621ad4af252e3924ba2c3d51b80c81bfb585f",
+    "measures": [
+     "protocols"
+    ]
+   },
+   {
+    "document_id": "2511-15272-p0001",
+    "quote": "This paper introduces the Quantum Anonymous Data Reporting (QADR) protocol, a hybrid framework that provides a theoretical benchmark and high-performance architecture for this challenge, designed for future fully-connected quantum networks.",
+    "start": 568,
+    "end": 808,
+    "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937",
+    "measures": [
+     "protocols"
+    ]
+   },
+   {
+    "document_id": "2511-15272-p0001",
+    "quote": "We prove the protocol's critical advantage as a performance benchmark: its primary communication cost scales as $O(n^2)$, a dramatic improvement over quantum-native alternatives ($O(n^4)$), establishing a high-performance goal for future quantum-secured anonymity systems.",
+    "start": 1594,
+    "end": 1866,
+    "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937",
+    "measures": [
+     "protocols"
+    ]
+   },
+   {
+    "document_id": "2603-01091-p0001",
+    "quote": "We evaluate protocol configuration strategies that act along two independent cost axes: storage overhead and quantum workload.",
+    "start": 650,
+    "end": 776,
+    "chunk_sha256": "57101760eb96ee30601ba4f4f1f75d4f90357e7d3cbd2ec5989b8d80d23be749",
+    "measures": [
+     "protocols"
+    ]
+   }
+  ],
+  "confounders": [],
+  "composition": {
+   "status": "requires_review",
+   "bridges": [],
+   "qualifications": [
+    {
+     "link": 0,
+     "citation": {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "relation": "constrains",
+      "subject": "elliptic curve discrete logarithm problem",
+      "object": "protocols",
+      "hedged": true,
+      "endpoint_match": "exact"
+     },
+     "instruction": "Retain this full qualified statement; do not treat it as universal."
+    }
+   ],
+   "source_contexts": [],
+   "scope_differences": [],
+   "context_coverage": "not_recorded",
+   "interaction": {
+    "status": "not_applicable",
+    "reason": "Individual effects do not establish a joint interaction."
+   },
+   "assumptions": [
+    "Source terms denote compatible quantities and settings.",
+    "Composed source relationships are not causal identification."
+   ],
+   "scientific_validity": "not_established"
+  },
+  "novelty_review": {
+   "requested": false,
+   "kb_status": "not_requested",
+   "matches": [],
+   "external_status": "not_requested",
+   "external_matches": [],
+   "prior_art_status": "not_checked",
+   "scientific_novelty": "not_established"
+  },
+  "research_actions": [
+   {
+    "id": "qualification_review",
+    "kind": "scope",
+    "instruction": "Restrict the proposal to the cited conditions and quantifiers."
+   },
+   {
+    "id": "8c9228ffd2cd8fad",
+    "kind": "variable",
+    "term": "elliptic curve discrete logarithm problem",
+    "requirement": "intervention levels",
+    "instruction": "Supply intervention levels for elliptic curve discrete logarithm problem."
+   },
+   {
+    "id": "5968462cf2638b54",
+    "kind": "variable",
+    "term": "elliptic curve discrete logarithm problem",
+    "requirement": "feasible intervention or justified observational design",
+    "instruction": "Supply feasible intervention or justified observational design for elliptic curve discrete logarithm problem."
+   },
+   {
+    "id": "931985f3907436f8",
+    "kind": "variable",
+    "term": "long-lived data streams from these systems",
+    "requirement": "measurement procedure",
+    "instruction": "Supply measurement procedure for long-lived data streams from these systems."
+   },
+   {
+    "id": "a0813906b0485963",
+    "kind": "variable",
+    "term": "long-lived data streams from these systems",
+    "requirement": "unit or explicit categorical scale",
+    "instruction": "Supply unit or explicit categorical scale for long-lived data streams from these systems."
+   },
+   {
+    "id": "95cf8e0c1a51391c",
+    "kind": "variable",
+    "term": "long-lived data streams from these systems",
+    "requirement": "a measurable outcome (this term is not a metric)",
+    "instruction": "Supply a measurable outcome (this term is not a metric) for long-lived data streams from these systems."
+   },
+   {
+    "id": "94593bfc6df81a64",
+    "kind": "variable",
+    "term": "protocols",
+    "requirement": "measurement procedure",
+    "instruction": "Supply measurement procedure for protocols."
+   },
+   {
+    "id": "3deb5f40e6fcd152",
+    "kind": "variable",
+    "term": "protocols",
+    "requirement": "unit or explicit categorical scale",
+    "instruction": "Supply unit or explicit categorical scale for protocols."
+   },
+   {
+    "id": "ed73fcf363a41e96",
+    "kind": "protocol",
+    "requirement": "replicates",
+    "instruction": "Supply replicates."
+   },
+   {
+    "id": "152d768f932c8895",
+    "kind": "protocol",
+    "requirement": "acceptance_criterion",
+    "instruction": "Supply acceptance_criterion."
+   },
+   {
+    "id": "575285a148363b8f",
+    "kind": "composition",
+    "requirement": "Resolve semantic, scope or evidence concerns.",
+    "instruction": "Supply Resolve semantic, scope or evidence concerns."
+   },
+   {
+    "id": "novelty_review",
+    "kind": "novelty",
+    "instruction": "Compare this exact proposal with current literature; inspect overlap candidates and document coverage."
+   },
+   {
+    "id": "execute_reviewed_plan",
+    "kind": "execution",
+    "instruction": "After resolving requirements, execute the reviewed protocol and supply measurements; this node has not run an experiment."
+   }
+  ],
+  "test_plan": {
+   "design": "mediation",
+   "manipulate": [
+    "elliptic curve discrete logarithm problem"
+   ],
+   "measure": [
+    "long-lived data streams from these systems"
+   ],
+   "mediator": "protocols",
+   "controls": [],
+   "steps": [
+    "Vary elliptic curve discrete logarithm problem across matched settings and measure long-lived data streams from these systems.",
+    "No additional outcome cause was extracted; this does not establish absence of confounding.",
+    "Repeat with protocols held fixed or blocked to test whether it carries the effect."
+   ],
+   "fails_if": "long-lived data streams from these systems does not change when elliptic curve discrete logarithm problem varies with the controls fixed, or holding protocols fixed leaves the effect unchanged.",
+   "variable_types": {
+    "a": "unknown",
+    "b": "intervention",
+    "c": "unknown"
+   },
+   "design_reason": "The exposure can be manipulated directly.",
+   "variables": [
+    {
+     "term": "elliptic curve discrete logarithm problem",
+     "role": "intervention",
+     "definition": {},
+     "missing": [
+      "intervention levels",
+      "feasible intervention or justified observational design"
+     ],
+     "source_hints": [],
+     "provenance": "not_defined"
+    },
+    {
+     "term": "long-lived data streams from these systems",
+     "role": "outcome",
+     "definition": {},
+     "missing": [
+      "measurement procedure",
+      "unit or explicit categorical scale",
+      "a measurable outcome (this term is not a metric)"
+     ],
+     "source_hints": [],
+     "provenance": "not_defined"
+    },
+    {
+     "term": "protocols",
+     "role": "mediator",
+     "definition": {},
+     "missing": [
+      "measurement procedure",
+      "unit or explicit categorical scale"
+     ],
+     "source_hints": [
+      {
+       "document_id": "2511-07548-p0001",
+       "quote": "Experimental results on both Raspberry Pi and Intel Core i9-based systems demonstrate practical efficiency, achieving execution times under 5.5 milliseconds on embedded hardware and a communication cost of only 1024 bits for the protocol's message exchanges.",
+       "start": 1431,
+       "end": 1689,
+       "chunk_sha256": "bc198cab48ec4106a9eb84220a2b0f1bd5ee8c18bca43539e0cdf856171b71b8",
+       "qualification": "measurement_hint_not_validated_definition"
+      },
+      {
+       "document_id": "2608-22360-p0001",
+       "quote": "We implement the protocol twice, in C and independently in Python, cross check the two, and measure what a session costs in field operations, time and memory.",
+       "start": 1431,
+       "end": 1589,
+       "chunk_sha256": "434d27d3248c9832f1d6bd7f491427cb03d8bafe02af117a70b0398f4bc3a56d",
+       "qualification": "measurement_hint_not_validated_definition"
+      },
+      {
+       "document_id": "2609-05625-p0001",
+       "quote": "We increase the logical-measurement parallelism using non-overlapping cat-based measurements in parallel, and we leverage the recently proposed logical CliNR protocol to speed up Clifford operations.",
+       "start": 1325,
+       "end": 1524,
+       "chunk_sha256": "6361dba592cf3e692659bb312b911249d2dbb03d21fd65ece08cd7b19a68bfe2",
+       "qualification": "measurement_hint_not_validated_definition"
+      }
+     ],
+     "provenance": "not_defined"
+    }
+   ],
+   "protocol": {},
+   "missing_requirements": [
+    {
+     "kind": "variable",
+     "term": "elliptic curve discrete logarithm problem",
+     "requirement": "intervention levels"
+    },
+    {
+     "kind": "variable",
+     "term": "elliptic curve discrete logarithm problem",
+     "requirement": "feasible intervention or justified observational design"
+    },
+    {
+     "kind": "variable",
+     "term": "long-lived data streams from these systems",
+     "requirement": "measurement procedure"
+    },
+    {
+     "kind": "variable",
+     "term": "long-lived data streams from these systems",
+     "requirement": "unit or explicit categorical scale"
+    },
+    {
+     "kind": "variable",
+     "term": "long-lived data streams from these systems",
+     "requirement": "a measurable outcome (this term is not a metric)"
+    },
+    {
+     "kind": "variable",
+     "term": "protocols",
+     "requirement": "measurement procedure"
+    },
+    {
+     "kind": "variable",
+     "term": "protocols",
+     "requirement": "unit or explicit categorical scale"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "replicates"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "acceptance_criterion"
+    },
+    {
+     "kind": "composition",
+     "requirement": "Resolve semantic, scope or evidence concerns."
+    }
+   ],
+   "readiness": "needs_input",
+   "executed": false,
+   "control_policy": "Candidate controls require causal review; do not adjust automatically.",
+   "statistical_validity": "not_established",
+   "mediators": [
+    "protocols"
+   ],
+   "suggested_procedures": {
+    "protocols": [
+     {
+      "document_id": "2412-01434-p0001",
+      "quote": "We simulate the protocols using realistic experimental parameters, including ion trap memories, noisy optical channels, frequency conversion, and non-destructive detection of photonic qubits.",
+      "source": "existing_setup",
+      "qualification": "suggested_not_validated"
+     },
+     {
+      "document_id": "2511-15272-p0001",
+      "quote": "This paper introduces the Quantum Anonymous Data Reporting (QADR) protocol, a hybrid framework that provides a theoretical benchmark and high-performance architecture for this challenge, designed for future fully-connected quantum networks.",
+      "source": "existing_setup",
+      "qualification": "suggested_not_validated"
+     },
+     {
+      "document_id": "2511-15272-p0001",
+      "quote": "We prove the protocol's critical advantage as a performance benchmark: its primary communication cost scales as $O(n^2)$, a dramatic improvement over quantum-native alternatives ($O(n^4)$), establishing a high-performance goal for future quantum-secured anonymity systems.",
+      "source": "existing_setup",
+      "qualification": "suggested_not_validated"
+     }
+    ]
+   }
+  },
+  "relation_edges": 981,
+  "bridge_check": "encoder",
+  "encoded_terms": 1166,
+  "graph_reused": false,
+  "incomplete": false,
+  "stop_reason": null,
+  "budget_used": {
+   "rounds": 0,
+   "candidates": 0,
+   "edges": 996,
+   "bytes": 462236,
+   "seconds": 10.125
+  },
+  "snapshot": {
+   "as_of": 1796698719,
+   "chunk_count": 3038,
+   "fingerprint": "fddbc68dd11d9d96dce3433777098c971fbd8255e60621d0059834a756a13637"
+  },
+  "progress": {
+   "status": "initial_review",
+   "focus": null,
+   "new_source_evidence": null,
+   "requirements_resolved": false,
+   "reviewed_action_count": 0
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Deepen idea 1",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "2501-13733-p0001",
+    "excerpt": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+    "role": "answer",
+    "start": 392,
+    "end": 568,
+    "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f"
+   },
+   {
+    "document_id": "2511-15272-p0001",
+    "excerpt": "Securing the massive, long-lived data streams from these systems requires protocols that are both quantum-resistant and highly scalable.",
+    "role": "answer",
+    "start": 210,
+    "end": 346,
+    "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937"
+   }
+  ],
+  "calculations": []
+ }
+}

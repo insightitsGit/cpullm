@@ -1,0 +1,760 @@
+{
+ "message": "Deepen idea 1",
+ "tenant_id": "ecdlp_full",
+ "status": "deepened",
+ "answer_status": "deepened",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "2501-13733-p0001",
+   "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+   "start": 392,
+   "end": 568,
+   "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+   "relation": "constrains",
+   "subject": "elliptic curve discrete logarithm problem",
+   "object": "protocols",
+   "hedged": true,
+   "endpoint_match": "exact"
+  },
+  {
+   "document_id": "1103-4093-p0001",
+   "quote": "Most common public key cryptosystems and public key exchange protocols presently in use, such as the RSA algorithm, Diffie-Hellman, and elliptic curve methods are number theory based and hence depend on the structure of abelian groups.",
+   "start": 76,
+   "end": 311,
+   "chunk_sha256": "15533713ae4200f6e9ef7fb38b264e2a9295a35b296ae2237103d3861dba723e",
+   "relation": "constrains",
+   "subject": "structure of abelian groups",
+   "object": "public key exchange protocols",
+   "hedged": false,
+   "endpoint_match": "contained"
+  }
+ ],
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "deepened",
+  "complete": true
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "deepen_snapshot",
+   "deepen_links",
+   "deepen_evidence",
+   "deepen_plan"
+  ]
+ },
+ "deepen": {
+  "schema": "deepen-v1",
+  "triggered": true,
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "pattern": "convergent",
+  "terms": {
+   "a": "elliptic curve discrete logarithm problem",
+   "b": "structure of abelian groups",
+   "c": "protocols"
+  },
+  "path_nodes": null,
+  "links": [
+   {
+    "source": "elliptic curve discrete logarithm problem",
+    "target": "protocols",
+    "expected_relation": "constrains",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "relation": "constrains",
+      "subject": "elliptic curve discrete logarithm problem",
+      "object": "protocols",
+      "hedged": true,
+      "endpoint_match": "exact"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [
+     {
+      "document_id": "2007-14423-p0001",
+      "quote": "We weaken the assumptions about blockchains that can be included in the ACCS protocol, and only require that (1) a threshold variant exists to the underlying digital signature scheme and (2) it is based on the elliptic curve discrete logarithm problem (ECDLP).",
+      "start": 1245,
+      "end": 1505,
+      "chunk_sha256": "bb15c195364a3b6f2e736c4caa48a32104428489b82ff9ac451204331ae1faf3"
+     },
+     {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f"
+     },
+     {
+      "document_id": "wikipedia-elliptic-curve-cryptography-p0014",
+      "quote": "For elliptic-curve protocols, a central hardness assumption is the elliptic curve discrete logarithm problem (ECDLP): given a public base point P and another point Q=kP, it should be infeasible to recover k.",
+      "start": 293,
+      "end": 500,
+      "chunk_sha256": "9061ee37b3d016c841a749d485103d358aae0faa869d01d6793e9f43920d5bdb"
+     }
+    ],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "constrains"
+    ],
+    "exact_observed_relations": [
+     "constrains"
+    ]
+   },
+   {
+    "source": "structure of abelian groups",
+    "target": "protocols",
+    "expected_relation": "constrains",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "1103-4093-p0001",
+      "quote": "Most common public key cryptosystems and public key exchange protocols presently in use, such as the RSA algorithm, Diffie-Hellman, and elliptic curve methods are number theory based and hence depend on the structure of abelian groups.",
+      "start": 76,
+      "end": 311,
+      "chunk_sha256": "15533713ae4200f6e9ef7fb38b264e2a9295a35b296ae2237103d3861dba723e",
+      "relation": "constrains",
+      "subject": "structure of abelian groups",
+      "object": "public key exchange protocols",
+      "hedged": false,
+      "endpoint_match": "contained"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [
+     {
+      "document_id": "1103-4093-p0001",
+      "quote": "Most common public key cryptosystems and public key exchange protocols presently in use, such as the RSA algorithm, Diffie-Hellman, and elliptic curve methods are number theory based and hence depend on the structure of abelian groups.",
+      "start": 76,
+      "end": 311,
+      "chunk_sha256": "15533713ae4200f6e9ef7fb38b264e2a9295a35b296ae2237103d3861dba723e"
+     }
+    ],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "constrains"
+    ],
+    "exact_observed_relations": [
+     "constrains"
+    ]
+   }
+  ],
+  "expected_relation": "co_constrain",
+  "direction_check": {
+   "requested": "co_constrain",
+   "status": "unspecified",
+   "observed": []
+  },
+  "verdict": "all_links_supported",
+  "lead_status": "needs_review",
+  "predictions": [
+   {
+    "document_id": "2501-13733-p0001",
+    "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+    "start": 392,
+    "end": 568,
+    "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+    "qualification": "source_prediction"
+   },
+   {
+    "document_id": "wikipedia-elliptic-curve-cryptography-p0014",
+    "quote": "For elliptic-curve protocols, a central hardness assumption is the elliptic curve discrete logarithm problem (ECDLP): given a public base point P and another point Q=kP, it should be infeasible to recover k.",
+    "start": 293,
+    "end": 500,
+    "chunk_sha256": "9061ee37b3d016c841a749d485103d358aae0faa869d01d6793e9f43920d5bdb",
+    "qualification": "source_prediction"
+   }
+  ],
+  "setups": [
+   {
+    "document_id": "2412-01434-p0001",
+    "quote": "We simulate the protocols using realistic experimental parameters, including ion trap memories, noisy optical channels, frequency conversion, and non-destructive detection of photonic qubits.",
+    "start": 443,
+    "end": 634,
+    "chunk_sha256": "7dcc32bf5726a82d33b1c1b566d621ad4af252e3924ba2c3d51b80c81bfb585f",
+    "measures": [
+     "protocols"
+    ]
+   },
+   {
+    "document_id": "2511-15272-p0001",
+    "quote": "This paper introduces the Quantum Anonymous Data Reporting (QADR) protocol, a hybrid framework that provides a theoretical benchmark and high-performance architecture for this challenge, designed for future fully-connected quantum networks.",
+    "start": 568,
+    "end": 808,
+    "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937",
+    "measures": [
+     "protocols"
+    ]
+   },
+   {
+    "document_id": "2511-15272-p0001",
+    "quote": "We prove the protocol's critical advantage as a performance benchmark: its primary communication cost scales as $O(n^2)$, a dramatic improvement over quantum-native alternatives ($O(n^4)$), establishing a high-performance goal for future quantum-secured anonymity systems.",
+    "start": 1594,
+    "end": 1866,
+    "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937",
+    "measures": [
+     "protocols"
+    ]
+   },
+   {
+    "document_id": "2603-01091-p0001",
+    "quote": "We evaluate protocol configuration strategies that act along two independent cost axes: storage overhead and quantum workload.",
+    "start": 650,
+    "end": 776,
+    "chunk_sha256": "57101760eb96ee30601ba4f4f1f75d4f90357e7d3cbd2ec5989b8d80d23be749",
+    "measures": [
+     "protocols"
+    ]
+   }
+  ],
+  "confounders": [
+   {
+    "term": "computational assumptions",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2511-15272-p0001",
+     "quote": "Existing solutions are insufficient: post-quantum classical protocols rely on computational assumptions that may not hold for decades, while purely quantum protocols are too resource-intensive for the sheer scale of IoT.",
+     "start": 347,
+     "end": 567,
+     "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937",
+     "relation": "constrains",
+     "subject": "computational assumptions",
+     "object": "post-quantum classical protocols",
+     "hedged": true
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "deterministic state machines",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2512-00491-p0001",
+     "quote": "The Transmission Control Protocol (TCP) relies on deterministic state machines and sequence-number arithmetic to ensure reliable communication.",
+     "start": 69,
+     "end": 212,
+     "chunk_sha256": "87229b1fc29665833e510bae8b75a126757a90eb1ef393a2bc4813a65c1600e2",
+     "relation": "constrains",
+     "subject": "deterministic state machines",
+     "object": "Transmission Control Protocol",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "primitives",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2603-28728-p0001",
+     "quote": "As many critical network and security protocols depend on these primitives for key exchange and authentication, there is an urgent need to understand their quantum vulnerability and assess the progress made towards integrating post-quantum cryptography (PQC).",
+     "start": 207,
+     "end": 466,
+     "chunk_sha256": "f73fc88f06463bc800117513ffb2afba127119a684b4c9a05819925f32d0ba7a",
+     "relation": "constrains",
+     "subject": "primitives",
+     "object": "security protocols",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "proposed storage scheme",
+    "relation": "increases",
+    "citation": {
+     "document_id": "2103-09668-p0001",
+     "quote": "The proposed storage scheme enables the protocols to handle query with much larger radius values.",
+     "start": 1421,
+     "end": 1518,
+     "chunk_sha256": "17d6040124e0273d0f13a4c0726033aa92db8cdf0fd7913eadbf8b6062958973",
+     "relation": "increases",
+     "subject": "proposed storage scheme",
+     "object": "protocols",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "related Diffie Hellman assumptions",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "wikipedia-elliptic-curve-cryptography-p0014",
+     "quote": "Key-agreement protocols such as ECDH rely on related Diffie\u2013Hellman assumptions, such as the difficulty of computing abP from P, aP, and bP.",
+     "start": 501,
+     "end": 641,
+     "chunk_sha256": "9061ee37b3d016c841a749d485103d358aae0faa869d01d6793e9f43920d5bdb",
+     "relation": "constrains",
+     "subject": "related Diffie Hellman assumptions",
+     "object": "agreement protocols",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "secure curves for instantation",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2602-02263-p0001",
+     "quote": "This problem has recently gained considerable attention as many isogeny-based cryptographic protocols require such ``secure'' curves for instantation, while existing methods achieve this only in a trusted-setup setting.",
+     "start": 221,
+     "end": 440,
+     "chunk_sha256": "21eb3c27451b8598eba95b3e125f1f1b2654e1ecfbb0e476207269e888fe255d",
+     "relation": "constrains",
+     "subject": "secure curves for instantation",
+     "object": "isogeny based cryptographic protocols",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   }
+  ],
+  "composition": {
+   "status": "requires_review",
+   "bridges": [
+    {
+     "link": 1,
+     "requested": "protocols",
+     "source_term": "public key exchange protocols",
+     "citation": {
+      "document_id": "1103-4093-p0001",
+      "quote": "Most common public key cryptosystems and public key exchange protocols presently in use, such as the RSA algorithm, Diffie-Hellman, and elliptic curve methods are number theory based and hence depend on the structure of abelian groups.",
+      "start": 76,
+      "end": 311,
+      "chunk_sha256": "15533713ae4200f6e9ef7fb38b264e2a9295a35b296ae2237103d3861dba723e",
+      "relation": "constrains",
+      "subject": "structure of abelian groups",
+      "object": "public key exchange protocols",
+      "hedged": false,
+      "endpoint_match": "contained"
+     },
+     "status": "requires_review",
+     "kind": "modifier",
+     "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+    }
+   ],
+   "qualifications": [
+    {
+     "link": 0,
+     "citation": {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "relation": "constrains",
+      "subject": "elliptic curve discrete logarithm problem",
+      "object": "protocols",
+      "hedged": true,
+      "endpoint_match": "exact"
+     },
+     "instruction": "Retain this full qualified statement; do not treat it as universal."
+    }
+   ],
+   "source_contexts": [],
+   "scope_differences": [],
+   "context_coverage": "not_recorded",
+   "interaction": {
+    "status": "untested",
+    "reason": "Individual effects do not establish a joint interaction."
+   },
+   "assumptions": [
+    "Source terms denote compatible quantities and settings.",
+    "Composed source relationships are not causal identification."
+   ],
+   "scientific_validity": "not_established"
+  },
+  "novelty_review": {
+   "requested": false,
+   "kb_status": "not_requested",
+   "matches": [],
+   "external_status": "not_requested",
+   "external_matches": [],
+   "prior_art_status": "not_checked",
+   "scientific_novelty": "not_established"
+  },
+  "research_actions": [
+   {
+    "id": "bridge_review",
+    "kind": "semantic",
+    "instruction": "Resolve the listed endpoint meanings and source-setting differences."
+   },
+   {
+    "id": "qualification_review",
+    "kind": "scope",
+    "instruction": "Restrict the proposal to the cited conditions and quantifiers."
+   },
+   {
+    "id": "8c9228ffd2cd8fad",
+    "kind": "variable",
+    "term": "elliptic curve discrete logarithm problem",
+    "requirement": "intervention levels",
+    "instruction": "Supply intervention levels for elliptic curve discrete logarithm problem."
+   },
+   {
+    "id": "5968462cf2638b54",
+    "kind": "variable",
+    "term": "elliptic curve discrete logarithm problem",
+    "requirement": "feasible intervention or justified observational design",
+    "instruction": "Supply feasible intervention or justified observational design for elliptic curve discrete logarithm problem."
+   },
+   {
+    "id": "0386c6d36eeab04a",
+    "kind": "variable",
+    "term": "structure of abelian groups",
+    "requirement": "intervention levels",
+    "instruction": "Supply intervention levels for structure of abelian groups."
+   },
+   {
+    "id": "4987696f2059c26e",
+    "kind": "variable",
+    "term": "structure of abelian groups",
+    "requirement": "feasible intervention or justified observational design",
+    "instruction": "Supply feasible intervention or justified observational design for structure of abelian groups."
+   },
+   {
+    "id": "94593bfc6df81a64",
+    "kind": "variable",
+    "term": "protocols",
+    "requirement": "measurement procedure",
+    "instruction": "Supply measurement procedure for protocols."
+   },
+   {
+    "id": "3deb5f40e6fcd152",
+    "kind": "variable",
+    "term": "protocols",
+    "requirement": "unit or explicit categorical scale",
+    "instruction": "Supply unit or explicit categorical scale for protocols."
+   },
+   {
+    "id": "c3d90532025d9f45",
+    "kind": "variable",
+    "term": "protocols",
+    "requirement": "a measurable outcome (this term is not a metric)",
+    "instruction": "Supply a measurable outcome (this term is not a metric) for protocols."
+   },
+   {
+    "id": "ed73fcf363a41e96",
+    "kind": "protocol",
+    "requirement": "replicates",
+    "instruction": "Supply replicates."
+   },
+   {
+    "id": "152d768f932c8895",
+    "kind": "protocol",
+    "requirement": "acceptance_criterion",
+    "instruction": "Supply acceptance_criterion."
+   },
+   {
+    "id": "575285a148363b8f",
+    "kind": "composition",
+    "requirement": "Resolve semantic, scope or evidence concerns.",
+    "instruction": "Supply Resolve semantic, scope or evidence concerns."
+   },
+   {
+    "id": "novelty_review",
+    "kind": "novelty",
+    "instruction": "Compare this exact proposal with current literature; inspect overlap candidates and document coverage."
+   },
+   {
+    "id": "execute_reviewed_plan",
+    "kind": "execution",
+    "instruction": "After resolving requirements, execute the reviewed protocol and supply measurements; this node has not run an experiment."
+   }
+  ],
+  "test_plan": {
+   "design": "2x2 factorial",
+   "manipulate": [
+    "elliptic curve discrete logarithm problem",
+    "structure of abelian groups"
+   ],
+   "measure": [
+    "protocols"
+   ],
+   "mediator": null,
+   "controls": [
+    "computational assumptions",
+    "deterministic state machines",
+    "primitives",
+    "proposed storage scheme",
+    "related Diffie Hellman assumptions",
+    "secure curves for instantation"
+   ],
+   "steps": [
+    "Run all four combinations of low and high elliptic curve discrete logarithm problem and structure of abelian groups; measure protocols.",
+    "Review candidate controls (computational assumptions, deterministic state machines, primitives, proposed storage scheme, related Diffie Hellman assumptions, secure curves for instantation) for timing, feasibility and causal role before adjustment.",
+    "Compare the joint effect with the sum of the separate effects."
+   ],
+   "fails_if": "A precisely measured absence of an interaction challenges compounding in protocols; it does not refute individual effects of elliptic curve discrete logarithm problem or structure of abelian groups. Predefine a meaningful effect threshold.",
+   "variable_types": {
+    "a": "unknown",
+    "b": "observable_property",
+    "c": "intervention"
+   },
+   "design_reason": "Factor types are unknown; confirm both can be manipulated before running a factorial.",
+   "variables": [
+    {
+     "term": "elliptic curve discrete logarithm problem",
+     "role": "intervention",
+     "definition": {},
+     "missing": [
+      "intervention levels",
+      "feasible intervention or justified observational design"
+     ],
+     "source_hints": [],
+     "provenance": "not_defined"
+    },
+    {
+     "term": "structure of abelian groups",
+     "role": "intervention",
+     "definition": {},
+     "missing": [
+      "intervention levels",
+      "feasible intervention or justified observational design"
+     ],
+     "source_hints": [
+      {
+       "document_id": "arxiv-https-arxiv-org-abs-math-0603185-p0001",
+       "quote": "The so-called class-invariant homomorphism $\u03c8$ measures the Galois module structure of torsors--under a finite flat group scheme $G$--which lie in the image of a coboundary map associated to an isogeny between (N\u00e9ron models of) abelian varieties with kernel $G$.",
+       "start": 76,
+       "end": 338,
+       "chunk_sha256": "f2ed61319639f5a3eef91dffcac90fc9586022ca11692945d3f852d2fc03e0c8",
+       "qualification": "measurement_hint_not_validated_definition"
+      }
+     ],
+     "provenance": "not_defined"
+    },
+    {
+     "term": "protocols",
+     "role": "outcome",
+     "definition": {},
+     "missing": [
+      "measurement procedure",
+      "unit or explicit categorical scale",
+      "a measurable outcome (this term is not a metric)"
+     ],
+     "source_hints": [
+      {
+       "document_id": "2511-07548-p0001",
+       "quote": "Experimental results on both Raspberry Pi and Intel Core i9-based systems demonstrate practical efficiency, achieving execution times under 5.5 milliseconds on embedded hardware and a communication cost of only 1024 bits for the protocol's message exchanges.",
+       "start": 1431,
+       "end": 1689,
+       "chunk_sha256": "bc198cab48ec4106a9eb84220a2b0f1bd5ee8c18bca43539e0cdf856171b71b8",
+       "qualification": "measurement_hint_not_validated_definition"
+      },
+      {
+       "document_id": "2608-22360-p0001",
+       "quote": "We implement the protocol twice, in C and independently in Python, cross check the two, and measure what a session costs in field operations, time and memory.",
+       "start": 1431,
+       "end": 1589,
+       "chunk_sha256": "434d27d3248c9832f1d6bd7f491427cb03d8bafe02af117a70b0398f4bc3a56d",
+       "qualification": "measurement_hint_not_validated_definition"
+      },
+      {
+       "document_id": "2609-05625-p0001",
+       "quote": "We increase the logical-measurement parallelism using non-overlapping cat-based measurements in parallel, and we leverage the recently proposed logical CliNR protocol to speed up Clifford operations.",
+       "start": 1325,
+       "end": 1524,
+       "chunk_sha256": "6361dba592cf3e692659bb312b911249d2dbb03d21fd65ece08cd7b19a68bfe2",
+       "qualification": "measurement_hint_not_validated_definition"
+      }
+     ],
+     "provenance": "not_defined"
+    }
+   ],
+   "protocol": {},
+   "missing_requirements": [
+    {
+     "kind": "variable",
+     "term": "elliptic curve discrete logarithm problem",
+     "requirement": "intervention levels"
+    },
+    {
+     "kind": "variable",
+     "term": "elliptic curve discrete logarithm problem",
+     "requirement": "feasible intervention or justified observational design"
+    },
+    {
+     "kind": "variable",
+     "term": "structure of abelian groups",
+     "requirement": "intervention levels"
+    },
+    {
+     "kind": "variable",
+     "term": "structure of abelian groups",
+     "requirement": "feasible intervention or justified observational design"
+    },
+    {
+     "kind": "variable",
+     "term": "protocols",
+     "requirement": "measurement procedure"
+    },
+    {
+     "kind": "variable",
+     "term": "protocols",
+     "requirement": "unit or explicit categorical scale"
+    },
+    {
+     "kind": "variable",
+     "term": "protocols",
+     "requirement": "a measurable outcome (this term is not a metric)"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "replicates"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "acceptance_criterion"
+    },
+    {
+     "kind": "composition",
+     "requirement": "Resolve semantic, scope or evidence concerns."
+    }
+   ],
+   "readiness": "needs_input",
+   "executed": false,
+   "control_policy": "Candidate controls require causal review; do not adjust automatically.",
+   "statistical_validity": "not_established",
+   "interaction_test": {
+    "contrast": "Y11 - Y10 - Y01 + Y00",
+    "assumptions": "Additive outcome scale, matched conditions and defined interventions.",
+    "interpretation": "A zero interaction contrast challenges compounding, not the individual effects."
+   },
+   "suggested_procedures": {
+    "structure of abelian groups": [
+     {
+      "document_id": "arxiv-https-arxiv-org-abs-math-0603185-p0001",
+      "quote": "The so-called class-invariant homomorphism $\u03c8$ measures the Galois module structure of torsors--under a finite flat group scheme $G$--which lie in the image of a coboundary map associated to an isogeny between (N\u00e9ron models of) abelian varieties with kernel $G$.",
+      "source": "measurement_hint",
+      "qualification": "suggested_not_validated"
+     }
+    ],
+    "protocols": [
+     {
+      "document_id": "2412-01434-p0001",
+      "quote": "We simulate the protocols using realistic experimental parameters, including ion trap memories, noisy optical channels, frequency conversion, and non-destructive detection of photonic qubits.",
+      "source": "existing_setup",
+      "qualification": "suggested_not_validated"
+     },
+     {
+      "document_id": "2511-15272-p0001",
+      "quote": "This paper introduces the Quantum Anonymous Data Reporting (QADR) protocol, a hybrid framework that provides a theoretical benchmark and high-performance architecture for this challenge, designed for future fully-connected quantum networks.",
+      "source": "existing_setup",
+      "qualification": "suggested_not_validated"
+     },
+     {
+      "document_id": "2511-15272-p0001",
+      "quote": "We prove the protocol's critical advantage as a performance benchmark: its primary communication cost scales as $O(n^2)$, a dramatic improvement over quantum-native alternatives ($O(n^4)$), establishing a high-performance goal for future quantum-secured anonymity systems.",
+      "source": "existing_setup",
+      "qualification": "suggested_not_validated"
+     }
+    ]
+   }
+  },
+  "relation_edges": 681,
+  "bridge_check": "encoder",
+  "encoded_terms": 711,
+  "graph_reused": false,
+  "incomplete": false,
+  "stop_reason": null,
+  "budget_used": {
+   "rounds": 0,
+   "candidates": 0,
+   "edges": 695,
+   "bytes": 327891,
+   "seconds": 5.125
+  },
+  "snapshot": {
+   "as_of": 1796707517,
+   "chunk_count": 3038,
+   "fingerprint": "fddbc68dd11d9d96dce3433777098c971fbd8255e60621d0059834a756a13637"
+  },
+  "progress": {
+   "status": "initial_review",
+   "focus": null,
+   "new_source_evidence": null,
+   "requirements_resolved": false,
+   "reviewed_action_count": 0
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Deepen idea 1",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "2501-13733-p0001",
+    "excerpt": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+    "role": "answer",
+    "start": 392,
+    "end": 568,
+    "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f"
+   },
+   {
+    "document_id": "1103-4093-p0001",
+    "excerpt": "Most common public key cryptosystems and public key exchange protocols presently in use, such as the RSA algorithm, Diffie-Hellman, and elliptic curve methods are number theory based and hence depend on the structure of abelian groups.",
+    "role": "answer",
+    "start": 76,
+    "end": 311,
+    "chunk_sha256": "15533713ae4200f6e9ef7fb38b264e2a9295a35b296ae2237103d3861dba723e"
+   }
+  ],
+  "calculations": []
+ }
+}

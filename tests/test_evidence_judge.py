@@ -4,6 +4,19 @@ from cpu_llm.evidence_judge import finalize_turn, sense_decision
 from cpu_llm.prompt_intent import select_channel_answer
 
 
+def test_ordinary_passage_only_response_cannot_leave_without_answer_status():
+    passage = "User's reply: I sent it through the portal this morning."
+    result = finalize_turn({
+        "message": "Did you submit the appeal?",
+        "reply": {"text": passage, "body": passage},
+        "passages": [{"document_id": "appeal-p0001", "chunk_text": passage}],
+    }, None)
+
+    assert result["answer_status"] == result["reply"]["answer_status"] == "insufficient_evidence"
+    assert result["reply"]["text"] != passage
+    assert result["answer_evidence"] == []
+
+
 def _sense(words, *texts):
     return {"words": list(words), "size": max(len(texts), 1), "texts": list(texts)}
 

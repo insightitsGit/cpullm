@@ -1,0 +1,693 @@
+{
+ "message": "Deepen idea 2",
+ "tenant_id": "ecdlp_full",
+ "status": "deepened",
+ "answer_status": "deepened",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "1209-6348-p0001",
+   "quote": "Efficient quantum circuits for binary elliptic curve arithmetic: reducing T-gate complexity.",
+   "start": 0,
+   "end": 92,
+   "chunk_sha256": "e6662b0a8826712db7337e66d36e7eba161de04d210cee59baa6383ae495f366",
+   "relation": "constrains",
+   "subject": "reducing T-",
+   "object": "complexity",
+   "hedged": false,
+   "endpoint_match": "exact"
+  },
+  {
+   "document_id": "2002-07923-p0001",
+   "quote": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+   "start": 1304,
+   "end": 1604,
+   "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3",
+   "relation": "constrains",
+   "subject": "computational complexity of a trapdoor discrete",
+   "object": "security of the trilinear maps",
+   "hedged": false,
+   "endpoint_match": "contained"
+  }
+ ],
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "deepened",
+  "complete": true
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "deepen_snapshot",
+   "deepen_links",
+   "deepen_evidence",
+   "deepen_plan"
+  ]
+ },
+ "deepen": {
+  "schema": "deepen-v1",
+  "triggered": true,
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "pattern": "chain",
+  "terms": {
+   "a": "reducing T-",
+   "b": "complexity",
+   "c": "security of the trilinear maps"
+  },
+  "path_nodes": [
+   "reducing T-",
+   "complexity",
+   "security of the trilinear maps"
+  ],
+  "links": [
+   {
+    "source": "reducing T-",
+    "target": "complexity",
+    "expected_relation": "constrains",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "1209-6348-p0001",
+      "quote": "Efficient quantum circuits for binary elliptic curve arithmetic: reducing T-gate complexity.",
+      "start": 0,
+      "end": 92,
+      "chunk_sha256": "e6662b0a8826712db7337e66d36e7eba161de04d210cee59baa6383ae495f366",
+      "relation": "constrains",
+      "subject": "reducing T-",
+      "object": "complexity",
+      "hedged": false,
+      "endpoint_match": "exact"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "constrains"
+    ],
+    "exact_observed_relations": [
+     "constrains"
+    ]
+   },
+   {
+    "source": "complexity",
+    "target": "security of the trilinear maps",
+    "expected_relation": "constrains",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "2002-07923-p0001",
+      "quote": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+      "start": 1304,
+      "end": 1604,
+      "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3",
+      "relation": "constrains",
+      "subject": "computational complexity of a trapdoor discrete",
+      "object": "security of the trilinear maps",
+      "hedged": false,
+      "endpoint_match": "contained"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [
+     {
+      "document_id": "1908-06891-p0001",
+      "quote": "The security of these candidate cryptographic trilinear maps raises several interesting questions, including the computational complexity of a trapdoor discrete logarithm problem.",
+      "start": 385,
+      "end": 564,
+      "chunk_sha256": "a812ab09694ed387e2c3335d14eca63e3dede8032767b48c5354859065f89a90"
+     },
+     {
+      "document_id": "2002-07923-p0001",
+      "quote": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+      "start": 1304,
+      "end": 1604,
+      "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3"
+     }
+    ],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "constrains"
+    ],
+    "exact_observed_relations": [
+     "constrains"
+    ]
+   }
+  ],
+  "expected_relation": "constrains",
+  "direction_check": {
+   "requested": "constrains",
+   "status": "consistent",
+   "observed": [
+    "constrains"
+   ],
+   "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+  },
+  "verdict": "all_links_supported",
+  "lead_status": "needs_review",
+  "predictions": [],
+  "setups": [
+   {
+    "document_id": "1803-04933-p0001",
+    "quote": "The standard fault-tolerant implementation of an $n$-qubit unitary QFT approximates the desired transformation by removing small-angle controlled rotations and synthesizing the remaining ones into Clifford+T gates, incurring the T-count complexity of $O(n \\log^2(n))$.",
+    "start": 406,
+    "end": 674,
+    "chunk_sha256": "6db064032ac7a7c4e8d3818e48f5d4b617a81b9724047b663c9e0845b676297f",
+    "measures": [
+     "complexity"
+    ]
+   },
+   {
+    "document_id": "1907-12731-p0001",
+    "quote": "We compare their asymptotic complexity to that of previous algorithms given by Gekeler, Narayanan and Garai-Papikian and discuss their practical behavior.",
+    "start": 310,
+    "end": 464,
+    "chunk_sha256": "b6080beef218c3c8934179ae186206fad8fe1bd8836bbcec270b2e026fdd41a5",
+    "measures": [
+     "complexity"
+    ]
+   },
+   {
+    "document_id": "2008-02717-p0001",
+    "quote": "The present computation made essential use of the elimination step of the quasi-polynomial algorithm due to Granger, Kleinjung and Zumbr\u00e4gel, and is the first large-scale experiment to truly test and successfully demonstrate its potential when applied recursively, which is when it leads to the stated complexity.",
+    "start": 289,
+    "end": 602,
+    "chunk_sha256": "fe7023b0c51791c6e7273b968ab9d7613fc5753e01a749f5c3b5fb282f8e7f64",
+    "measures": [
+     "complexity"
+    ]
+   },
+   {
+    "document_id": "2604-25414-p0001",
+    "quote": "We compare several complexity measures for self-mappings of finite fields.",
+    "start": 33,
+    "end": 107,
+    "chunk_sha256": "57538079b224ee0cde9261ecfbeb57ac1684053a76a47a7051887889dd4964e3",
+    "measures": [
+     "complexity"
+    ]
+   }
+  ],
+  "confounders": [
+   {
+    "term": "ability",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "wikipedia-elliptic-curve-cryptography-p0014",
+     "quote": "The security of elliptic curve cryptography depends on the ability to compute point multiplication efficiently and the apparent inability to reverse it for properly chosen curves and key sizes.",
+     "start": 642,
+     "end": 835,
+     "chunk_sha256": "9061ee37b3d016c841a749d485103d358aae0faa869d01d6793e9f43920d5bdb",
+     "relation": "constrains",
+     "subject": "ability",
+     "object": "security of elliptic curve cryptography",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "classical attacks",
+    "relation": "undermines",
+    "citation": {
+     "document_id": "wikipedia-elliptic-curve-cryptography-p0036",
+     "quote": "However, new classical attacks undermined the security of this protocol.",
+     "start": 140,
+     "end": 212,
+     "chunk_sha256": "dec5d20dc32d369129fe5ffb9a76517208e40ad6be2ce5ba205d7dadd97e1b72",
+     "relation": "undermines",
+     "subject": "classical attacks",
+     "object": "security of this protocol",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "DDH assumption",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "wikipedia-decisional-diffie-hellman-assumption-p0008",
+     "quote": "When using a cryptographic protocol whose security depends on the DDH assumption, it is important that the protocol is implemented using groups where DDH is believed to hold:",
+     "start": 0,
+     "end": 174,
+     "chunk_sha256": "c666f7965635a9246ce2cc3a84377452f6775492e8aaefa69d2c31e5782b42f3",
+     "relation": "constrains",
+     "subject": "DDH assumption",
+     "object": "using a cryptographic protocol whose security",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "Discrete Logarithm Problem",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2003-08634-p0001",
+     "quote": "The proposed cryptography comes with a large keyspace and its security relies on the Discrete Logarithm Problem(DLP).",
+     "start": 508,
+     "end": 625,
+     "chunk_sha256": "5183e7d19f688191392d7b67e9e62c9df4a9a45ccb2a18a7ddba820e300f422b",
+     "relation": "constrains",
+     "subject": "Discrete Logarithm Problem",
+     "object": "security",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "discrete-logarithm problem",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2501-09568-p0001",
+     "quote": "Its security relies on the discrete-logarithm problem, which is considered to be a mathematical one-way function, while the final key is formed by random independent actions of the two users.",
+     "start": 208,
+     "end": 399,
+     "chunk_sha256": "5094e70d38a3769bff0730794ff330d3979b0183408cc55f645292e7a9e7c8ee",
+     "relation": "constrains",
+     "subject": "discrete-logarithm problem",
+     "object": "security",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "hardness assumptions of the underlying digital",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2601-17785-p0001",
+     "quote": "The long-term security of public blockchains strictly depends on the hardness assumptions of the underlying digital signature schemes.",
+     "start": 83,
+     "end": 217,
+     "chunk_sha256": "1677f053b650e83db7137a75c5cda14ed0d8e1a0b52665ee5a989729d6957a6d",
+     "relation": "constrains",
+     "subject": "hardness assumptions of the underlying digital",
+     "object": "long-term security of public blockchains",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   }
+  ],
+  "composition": {
+   "status": "requires_review",
+   "bridges": [
+    {
+     "link": 1,
+     "requested": "complexity",
+     "source_term": "computational complexity of a trapdoor discrete",
+     "citation": {
+      "document_id": "2002-07923-p0001",
+      "quote": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+      "start": 1304,
+      "end": 1604,
+      "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3",
+      "relation": "constrains",
+      "subject": "computational complexity of a trapdoor discrete",
+      "object": "security of the trilinear maps",
+      "hedged": false,
+      "endpoint_match": "contained"
+     },
+     "status": "requires_review",
+     "kind": "modifier",
+     "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+    }
+   ],
+   "qualifications": [],
+   "source_contexts": [],
+   "scope_differences": [],
+   "context_coverage": "not_recorded",
+   "interaction": {
+    "status": "not_applicable",
+    "reason": "Individual effects do not establish a joint interaction."
+   },
+   "assumptions": [
+    "Source terms denote compatible quantities and settings.",
+    "Composed source relationships are not causal identification."
+   ],
+   "scientific_validity": "not_established"
+  },
+  "novelty_review": {
+   "requested": false,
+   "kb_status": "not_requested",
+   "matches": [],
+   "external_status": "not_requested",
+   "external_matches": [],
+   "prior_art_status": "not_checked",
+   "scientific_novelty": "not_established"
+  },
+  "research_actions": [
+   {
+    "id": "bridge_review",
+    "kind": "semantic",
+    "instruction": "Resolve the listed endpoint meanings and source-setting differences."
+   },
+   {
+    "id": "a78aa809c83ff616",
+    "kind": "variable",
+    "term": "reducing T-",
+    "requirement": "intervention levels",
+    "instruction": "Supply intervention levels for reducing T-."
+   },
+   {
+    "id": "e3f4db26fd48325b",
+    "kind": "variable",
+    "term": "reducing T-",
+    "requirement": "feasible intervention or justified observational design",
+    "instruction": "Supply feasible intervention or justified observational design for reducing T-."
+   },
+   {
+    "id": "b448f38ff02058e6",
+    "kind": "variable",
+    "term": "security of the trilinear maps",
+    "requirement": "measurement procedure",
+    "instruction": "Supply measurement procedure for security of the trilinear maps."
+   },
+   {
+    "id": "1e54acb93582152a",
+    "kind": "variable",
+    "term": "security of the trilinear maps",
+    "requirement": "unit or explicit categorical scale",
+    "instruction": "Supply unit or explicit categorical scale for security of the trilinear maps."
+   },
+   {
+    "id": "6d73ff340c5cde11",
+    "kind": "variable",
+    "term": "security of the trilinear maps",
+    "requirement": "a measurable outcome (this term is not a metric)",
+    "instruction": "Supply a measurable outcome (this term is not a metric) for security of the trilinear maps."
+   },
+   {
+    "id": "f318939d9f256895",
+    "kind": "variable",
+    "term": "complexity",
+    "requirement": "measurement procedure",
+    "instruction": "Supply measurement procedure for complexity."
+   },
+   {
+    "id": "8025fa58f1ed6978",
+    "kind": "variable",
+    "term": "complexity",
+    "requirement": "unit or explicit categorical scale",
+    "instruction": "Supply unit or explicit categorical scale for complexity."
+   },
+   {
+    "id": "ed73fcf363a41e96",
+    "kind": "protocol",
+    "requirement": "replicates",
+    "instruction": "Supply replicates."
+   },
+   {
+    "id": "152d768f932c8895",
+    "kind": "protocol",
+    "requirement": "acceptance_criterion",
+    "instruction": "Supply acceptance_criterion."
+   },
+   {
+    "id": "575285a148363b8f",
+    "kind": "composition",
+    "requirement": "Resolve semantic, scope or evidence concerns.",
+    "instruction": "Supply Resolve semantic, scope or evidence concerns."
+   },
+   {
+    "id": "novelty_review",
+    "kind": "novelty",
+    "instruction": "Compare this exact proposal with current literature; inspect overlap candidates and document coverage."
+   },
+   {
+    "id": "execute_reviewed_plan",
+    "kind": "execution",
+    "instruction": "After resolving requirements, execute the reviewed protocol and supply measurements; this node has not run an experiment."
+   }
+  ],
+  "test_plan": {
+   "design": "mediation",
+   "manipulate": [
+    "reducing T-"
+   ],
+   "measure": [
+    "security of the trilinear maps"
+   ],
+   "mediator": "complexity",
+   "controls": [
+    "ability",
+    "classical attacks",
+    "DDH assumption",
+    "Discrete Logarithm Problem",
+    "discrete-logarithm problem",
+    "hardness assumptions of the underlying digital"
+   ],
+   "steps": [
+    "Vary reducing T- across matched settings and measure security of the trilinear maps.",
+    "Review candidate controls (ability, classical attacks, DDH assumption, Discrete Logarithm Problem, discrete-logarithm problem, hardness assumptions of the underlying digital) for timing, feasibility and causal role before adjustment.",
+    "Repeat with complexity held fixed or blocked to test whether it carries the effect."
+   ],
+   "fails_if": "security of the trilinear maps does not change when reducing T- varies with the controls fixed, or holding complexity fixed leaves the effect unchanged.",
+   "variable_types": {
+    "a": "unknown",
+    "b": "unknown",
+    "c": "unknown"
+   },
+   "design_reason": "The exposure can be manipulated directly.",
+   "variables": [
+    {
+     "term": "reducing T-",
+     "role": "intervention",
+     "definition": {},
+     "missing": [
+      "intervention levels",
+      "feasible intervention or justified observational design"
+     ],
+     "source_hints": [],
+     "provenance": "not_defined"
+    },
+    {
+     "term": "security of the trilinear maps",
+     "role": "outcome",
+     "definition": {},
+     "missing": [
+      "measurement procedure",
+      "unit or explicit categorical scale",
+      "a measurable outcome (this term is not a metric)"
+     ],
+     "source_hints": [],
+     "provenance": "not_defined"
+    },
+    {
+     "term": "complexity",
+     "role": "mediator",
+     "definition": {},
+     "missing": [
+      "measurement procedure",
+      "unit or explicit categorical scale"
+     ],
+     "source_hints": [
+      {
+       "document_id": "1201-6439-p0001",
+       "quote": "The complexity of the algorithm, measured by the number of arithmetic operations in the ordered domain $\\mathrm{D}$, is bounded by $d^{O(k \\sqrt{k})}$, where $d = \\mathrm{deg}(Q)\\ge 2$.",
+       "start": 373,
+       "end": 558,
+       "chunk_sha256": "3d0befbfa4530d052a2c8069313259c9f7c8a83cdff9606b9702498c01147ac1",
+       "qualification": "measurement_hint_not_validated_definition"
+      },
+      {
+       "document_id": "2301-06035-p0001",
+       "quote": "In this paper, we present a novel anomaly detection method for a large number of rooftop PV systems installed in a region using big data and a time series complexity measure called weighted permutation entropy (WPE).",
+       "start": 471,
+       "end": 687,
+       "chunk_sha256": "01e0b2eb7dd26642b3024aab8b03e54a00ded988cd50f3b8b8cf959fdd02bbf0",
+       "qualification": "measurement_hint_not_validated_definition"
+      },
+      {
+       "document_id": "2601-13034-p0001",
+       "quote": "Several complexity measures such as degree, sparsity and multiplicative index for cryptographic functions including the Diffie-Hellman mapping and the discrete logarithm in a finite field have been studied in the literature.",
+       "start": 80,
+       "end": 304,
+       "chunk_sha256": "2520aa213594f48b58829b11db99c3d98e233def6727de60ff3aee85a538e787",
+       "qualification": "measurement_hint_not_validated_definition"
+      }
+     ],
+     "provenance": "not_defined"
+    }
+   ],
+   "protocol": {},
+   "missing_requirements": [
+    {
+     "kind": "variable",
+     "term": "reducing T-",
+     "requirement": "intervention levels"
+    },
+    {
+     "kind": "variable",
+     "term": "reducing T-",
+     "requirement": "feasible intervention or justified observational design"
+    },
+    {
+     "kind": "variable",
+     "term": "security of the trilinear maps",
+     "requirement": "measurement procedure"
+    },
+    {
+     "kind": "variable",
+     "term": "security of the trilinear maps",
+     "requirement": "unit or explicit categorical scale"
+    },
+    {
+     "kind": "variable",
+     "term": "security of the trilinear maps",
+     "requirement": "a measurable outcome (this term is not a metric)"
+    },
+    {
+     "kind": "variable",
+     "term": "complexity",
+     "requirement": "measurement procedure"
+    },
+    {
+     "kind": "variable",
+     "term": "complexity",
+     "requirement": "unit or explicit categorical scale"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "replicates"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "acceptance_criterion"
+    },
+    {
+     "kind": "composition",
+     "requirement": "Resolve semantic, scope or evidence concerns."
+    }
+   ],
+   "readiness": "needs_input",
+   "executed": false,
+   "control_policy": "Candidate controls require causal review; do not adjust automatically.",
+   "statistical_validity": "not_established",
+   "mediators": [
+    "complexity"
+   ],
+   "suggested_procedures": {
+    "complexity": [
+     {
+      "document_id": "1803-04933-p0001",
+      "quote": "The standard fault-tolerant implementation of an $n$-qubit unitary QFT approximates the desired transformation by removing small-angle controlled rotations and synthesizing the remaining ones into Clifford+T gates, incurring the T-count complexity of $O(n \\log^2(n))$.",
+      "source": "existing_setup",
+      "qualification": "suggested_not_validated"
+     },
+     {
+      "document_id": "1907-12731-p0001",
+      "quote": "We compare their asymptotic complexity to that of previous algorithms given by Gekeler, Narayanan and Garai-Papikian and discuss their practical behavior.",
+      "source": "existing_setup",
+      "qualification": "suggested_not_validated"
+     },
+     {
+      "document_id": "2008-02717-p0001",
+      "quote": "The present computation made essential use of the elimination step of the quasi-polynomial algorithm due to Granger, Kleinjung and Zumbr\u00e4gel, and is the first large-scale experiment to truly test and successfully demonstrate its potential when applied recursively, which is when it leads to the stated complexity.",
+      "source": "existing_setup",
+      "qualification": "suggested_not_validated"
+     }
+    ]
+   }
+  },
+  "relation_edges": 981,
+  "bridge_check": "encoder",
+  "encoded_terms": 1166,
+  "graph_reused": false,
+  "incomplete": false,
+  "stop_reason": null,
+  "budget_used": {
+   "rounds": 0,
+   "candidates": 0,
+   "edges": 996,
+   "bytes": 462236,
+   "seconds": 9.281
+  },
+  "snapshot": {
+   "as_of": 1796698730,
+   "chunk_count": 3038,
+   "fingerprint": "fddbc68dd11d9d96dce3433777098c971fbd8255e60621d0059834a756a13637"
+  },
+  "progress": {
+   "status": "initial_review",
+   "focus": null,
+   "new_source_evidence": null,
+   "requirements_resolved": false,
+   "reviewed_action_count": 0
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Deepen idea 2",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "1209-6348-p0001",
+    "excerpt": "Efficient quantum circuits for binary elliptic curve arithmetic: reducing T-gate complexity.",
+    "role": "answer",
+    "start": 0,
+    "end": 92,
+    "chunk_sha256": "e6662b0a8826712db7337e66d36e7eba161de04d210cee59baa6383ae495f366"
+   },
+   {
+    "document_id": "2002-07923-p0001",
+    "excerpt": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+    "role": "answer",
+    "start": 1304,
+    "end": 1604,
+    "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3"
+   }
+  ],
+  "calculations": []
+ }
+}

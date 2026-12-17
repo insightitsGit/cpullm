@@ -1,0 +1,75 @@
+name: Research multihop regression
+on:
+  push:
+    branches: [research/long-context-multihop]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - '.github/workflows/research-multihop.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e .
+      - run: python -m pytest -o addopts='' -q tests/test_inference.py tests/test_research_multihop.py
+
+      - run: python -m pytest -o addopts='' -q -s tests/test_research_multihop_benchmark.py
+
+      - run: python -m pytest -o addopts='' -q -s tests/test_research_multihop_retrieval.py
+
+      - run: python -m pytest -o addopts='' -q -s tests/test_research_closure_diagnostics.py
+
+      - run: python -m pytest -o addopts='' -q -s tests/test_research_indexed_inference.py
+
+      - run: python -m pytest -o addopts='' -q -s tests/test_research_relational_memory.py
+
+      - run: python -m pytest -o addopts='' -q -s tests/test_research_goal_inference.py
+
+      - name: Directional spatial constraints
+        run: python -m pytest -o addopts='' -q tests/test_research_spatial.py
+
+      - name: Exact metric spatial constraints
+        run: python -m pytest -o addopts='' -q tests/test_research_metric_spatial.py
+
+      - name: Relative Cartesian geometry
+        run: python -m pytest -o addopts='' -q tests/test_research_geometry.py
+
+      - name: Rigid frame transforms
+        run: python -m pytest -o addopts='' -q tests/test_research_transforms.py
+
+      - name: Exact geometric predicates
+        run: python -m pytest -o addopts='' -q tests/test_research_geometric_constraints.py
+
+      - name: Spatial memory and certificates
+        run: python -m pytest -o addopts='' -q tests/test_research_spatial_memory.py
+      - run: python -m pytest -o addopts='' -q tests/test_research_predicate_bridge.py
+      - run: python -m pytest -o addopts='' -q tests/test_reasoning_tools.py
+      - run: python -m pytest -o addopts='' -q tests/test_reasoning_context.py
+      - run: python -m pytest -o addopts='' -q tests/test_reasoning_dispatch.py
+      - run: python -m pytest -o addopts='' -q tests/test_reasoning_router.py
+      - run: python -m pytest -o addopts='' -q tests/test_hybrid_predicates.py
+      - run: python -m pip install spacy==3.8.7
+      - run: python -m pytest -o addopts='' -q tests/test_predicate_nlp.py
+      - run: python -m pytest -o addopts='' -q tests/test_hybrid_extensions.py
+      - run: python -m pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+      - run: |
+          export RESEARCH_SPACY_MODEL="$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')"
+          python -m pytest -o addopts='' -q -s tests/test_hybrid_comparison.py
+      - run: python -m pytest -o addopts='' -q tests/test_predicate_service.py
+      - run: python -m pytest -o addopts='' -q tests/test_predicate_clause_verify.py
+
+      - name: Ingested graph and six-channel persistence regression
+        run: python -m pytest -o addopts='' -q tests/test_knowledge_graph.py tests/test_connection_channels.py

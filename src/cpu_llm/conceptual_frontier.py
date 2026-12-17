@@ -65,6 +65,8 @@ def run_pilot(topic, rows, encode, *, limits):
         existing.add((edge.subject_key, edge.kind, edge.object_key))
     surfaces = sorted({topic, *(edge.subject for edge in edges), *(edge.object for edge in edges)})
     mappings = defaultdict(list)
+    alignments_checked = 0
+    best_alignment = None
     stop = graph.stop_reason if not graph.complete else None
     try:
         budget.check()
@@ -84,6 +86,8 @@ def run_pilot(topic, rows, encode, *, limits):
                     continue
                 alignment = analogy.decide(a=vec[seed.subject], b=vec[seed.object],
                                            c=vec[topic], d=vec[donor.object]).value
+                alignments_checked += 1
+                best_alignment = alignment if best_alignment is None else max(best_alignment, alignment)
                 if alignment >= 0.75:
                     budget.charge("bytes", 256 + sum(len(text.encode("utf-8")) for text in (
                         seed.subject, seed.object, topic, donor.object, seed.kind, seed.id, donor.id,
@@ -128,4 +132,7 @@ def run_pilot(topic, rows, encode, *, limits):
             })
     return {**base, "status": "budget_exhausted" if stop else "completed" if mappings else "insufficient_evidence",
             "stop_reason": stop or ("rotation_complete" if mappings else "no_structural_mapping"),
-            "budget_usage": budget.counters}
+            "budget_usage": budget.counters,
+            "diagnostics": {"source_rows": len(rows), "relation_edges": len(edges),
+                            "alignments_checked": alignments_checked, "best_alignment": best_alignment,
+                            "minimum_alignment": 0.75, "accepted_mappings": sum(map(len, mappings.values()))}}

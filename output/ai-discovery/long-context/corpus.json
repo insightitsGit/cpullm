@@ -1,0 +1,74 @@
+[
+  [
+    "Lost in the Middle position sweep",
+    "https://aclanthology.org/2024.tacl-1.9/",
+    [
+      "Moving the answer-bearing document among otherwise comparable distractors changes multi-document question answering accuracy. Accuracy often falls when the relevant document is in the middle. The controlled position sweep uses the same question and evidence set across positions.",
+      "Repeating the question before and after the documents did not materially improve position robustness in the reported multi-document question answering experiment. Long-context retrieval recall and reader answer accuracy are distinct."
+    ]
+  ],
+  [
+    "Found in the Middle attention calibration",
+    "https://aclanthology.org/2024.findings-acl.890/",
+    [
+      "Positional attention bias favors the beginning and end of a context even after accounting for relevance. Distractor passages at favored positions can draw attention from relevant passages in the middle.",
+      "Attention calibration reduces position bias by subtracting a position-dependent component. The paper reports improved retrieval-augmented question answering in its test conditions."
+    ]
+  ],
+  [
+    "LongLLMLingua question-aware compression",
+    "https://aclanthology.org/2024.acl-long.91/",
+    [
+      "Question-aware compression increases the density of relevant information in a prompt. Document reordering moves high-relevance documents toward favored positions. Compression and reordering are distinct interventions.",
+      "NaturalQuestions ablations change the compression and ordering components and measure question answering accuracy under token budgets. Relevant evidence can be lost when compression removes a necessary passage."
+    ]
+  ],
+  [
+    "NoLiMa minimal lexical overlap",
+    "https://proceedings.mlr.press/v267/modarressi25a.html",
+    [
+      "NoLiMa minimizes lexical overlap between a question and its supporting evidence. Reduced lexical overlap requires indirect association to identify the evidence.",
+      "Answer accuracy declines with context length on tasks requiring indirect association. Literal retrieval probes alone can overstate effective long-context performance."
+    ]
+  ],
+  [
+    "RULER context complexity benchmark",
+    "https://arxiv.org/abs/2404.06654",
+    [
+      "RULER varies sequence length and task complexity. Multi-hop tracing and aggregation require combining dispersed evidence. Effective context length depends on the task and model.",
+      "A context intervention can improve single-span retrieval while still dropping evidence needed for multi-hop questions. Measure accuracy by task type and context length."
+    ]
+  ],
+  [
+    "Document position and context size reproducibility study",
+    "https://arxiv.org/abs/2605.27105",
+    [
+      "This preprint revisits document position and context size effects in retrieval-augmented generation under controlled evaluation. Its repeated subset sampling estimates the sensitivity of conclusions to the number of evaluated topics.",
+      "Position effects should be measured on the intended models and document sets. Paired item-level evaluation controls for differences in question difficulty."
+    ]
+  ],
+  [
+    "Hard negatives and retrieval reordering",
+    "https://proceedings.iclr.cc/paper_files/paper/2025/file/5df5b1f121c915d8bdd00db6aac20827-Paper-Conference.pdf#page=6",
+    [
+      "Hard negatives reduce answer accuracy in long-context retrieval-augmented generation. Larger retrieval sets increase the prevalence of hard negatives in the studied setup.",
+      "Retrieval reordering places highly ranked evidence at favorable positions. Retrieval reordering improves answer accuracy under the reported retrieval conditions. Retriever relevance scores may also assign high rank to hard negatives."
+    ]
+  ],
+  [
+    "Lost in the Middle query repetition ablation",
+    "https://aclanthology.org/2024.tacl-1.9.pdf#page=9",
+    [
+      "In Figure 9, query repetition did not substantially improve position robustness on multi-document question answering with 20 retrieved documents. Repeating the query slightly improved accuracy at the beginning and otherwise slightly reduced accuracy.",
+      "Position robustness is evaluated by moving the relevant document while holding the query and distractor set fixed."
+    ]
+  ],
+  [
+    "LongLLMLingua compression ablations",
+    "https://aclanthology.org/2024.acl-long.91.pdf#page=7",
+    [
+      "Table 1 compares compression variants on NaturalQuestions with 20 documents. Question-aware compression prioritizes relevant documents before compressing passages. Removing compression components reduced answer accuracy in the reported ablations.",
+      "Question-aware compression can reduce distractor text while retaining supporting passages. Retrieval reordering changes evidence position and can be tested with the same evidence selection."
+    ]
+  ]
+]

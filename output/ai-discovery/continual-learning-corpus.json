@@ -1,0 +1,73 @@
+[
+  [
+    "Loss of plasticity in deep continual learning",
+    "https://doi.org/10.1038/s41586-024-07711-7",
+    [
+      "In long sequences of supervised tasks and changing reinforcement-learning environments, standard training gradually reduced adaptation to new tasks. The investigators tracked dormant units, weight magnitude, effective representation rank, and fresh-model reference performance. Adaptation performance is distinct from old-task retention.",
+      "Continual backpropagation selectively reinitializes low-utility units. Selective reinitialization preserves plasticity in the studied continual learning tasks. L2 regularization partly mitigated weight growth, while the reported effects depend on optimizer and setting."
+    ]
+  ],
+  [
+    "Experience Replay Addresses Loss of Plasticity in Continual Learning (preprint)",
+    "https://arxiv.org/abs/2503.20018",
+    [
+      "This preprint tests the hypothesis that experience replay mitigates plasticity loss. Its experiments compare training with replay to training without replay on continual learning settings. Experience replay improved adaptation in the reported settings, providing a baseline for claims about reinitialization."
+    ]
+  ],
+  [
+    "Gradient Episodic Memory",
+    "https://arxiv.org/abs/1706.08840",
+    [
+      "Gradient Episodic Memory constrains the current update against gradients computed from stored examples of past tasks. Gradient projection reduces predicted increases in replay loss. The method measures backward transfer and forgetting after learning successive tasks.",
+      "The constraint is imposed on stored examples and the proposed gradient step. Retention on held-out old examples is a separate outcome from the replay loss used by the constraint."
+    ]
+  ],
+  [
+    "Efficient Lifelong Learning with A-GEM",
+    "https://arxiv.org/abs/1812.00420",
+    [
+      "A-GEM computes a single reference gradient from a sampled episodic-memory batch. It projects conflicting current gradients relative to that reference. Averaging reduces the cost of gradient constraints compared with retaining individual task constraints.",
+      "The benchmarks compare average accuracy and learning efficiency. An average reference pools examples across past tasks."
+    ]
+  ],
+  [
+    "Maximally Interfered Retrieval",
+    "https://proceedings.neurips.cc/paper/2019/file/15825aee15eb335cc13f9b559f166ee8-Paper.pdf",
+    [
+      "Maximally Interfered Retrieval retrieves examples whose loss is predicted to rise most after a virtual current-task update. Loss increase provides a query-dependent estimate of interference. The paper compares interference-ranked replay with random replay in online continual learning.",
+      "Interference-ranked replay reduced forgetting in the reported benchmarks. A virtual update adds computation, and the retrieval criterion depends on the sampled candidate pool."
+    ]
+  ],
+  [
+    "Experience Replay for Continual Learning CLEAR",
+    "https://proceedings.neurips.cc/paper/2019/hash/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Abstract.html",
+    [
+      "CLEAR combines replay of past experience and behavioral cloning with learning from fresh experience. Replay improves retention in multi-task reinforcement learning. Fresh experience supports adaptation to current tasks.",
+      "The observed outcome is multi-task reinforcement learning performance. Replay ratios and behavior cloning change the balance between stability and plasticity."
+    ]
+  ],
+  [
+    "Primacy bias in deep reinforcement learning",
+    "https://proceedings.mlr.press/v162/nikishin22a.html",
+    [
+      "Dependence on early interactions limits the ability of deep reinforcement learning agents to benefit from subsequent data. The authors found that a fresh agent could learn from a replay buffer collected by an underperforming agent.",
+      "Partial network resets retain the replay buffer. Network resets improve performance in the tested off-policy reinforcement learning settings and permit higher replay ratios in some experiments."
+    ]
+  ],
+  [
+    "Plasticity injection",
+    "https://arxiv.org/abs/2305.15555",
+    [
+      "Plasticity injection adds randomly initialized parameters without changing the network output at injection time. This design distinguishes changes in ability to learn from the immediate performance disruption that can accompany resets.",
+      "The paper evaluates plasticity in deep reinforcement learning. Output preservation at injection time leaves subsequent retention and adaptation to be measured."
+    ]
+  ],
+  [
+    "Elastic Weight Consolidation",
+    "https://doi.org/10.1073/pnas.1611835114",
+    [
+      "Elastic weight consolidation penalizes changes to parameters estimated to be important to earlier tasks. Parameter regularization reduces forgetting in the reported continual learning experiments.",
+      "Constraining parameters important for old tasks and preserving ability to fit new tasks are distinct goals. The evaluation compares sequential task performance under regularization and ordinary training."
+    ]
+  ]
+]

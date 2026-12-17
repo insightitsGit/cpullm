@@ -1,0 +1,55 @@
+name: Research HotpotQA retrieval
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/long-context-multihop]
+    paths:
+      - 'src/cpu_llm/knowledge_graph.py'
+      - 'src/cpu_llm/connection_channels.py'
+      - 'output/ai-discovery/long-context-multihop/prepare_hotpot.py'
+      - 'output/ai-discovery/long-context-multihop/probe_hotpot_engine.py'
+      - 'output/ai-discovery/long-context-multihop/probe_hybrid_hotpot.py'
+      - '.github/workflows/research-hotpot.yml'
+permissions:
+  contents: read
+jobs:
+  lexical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pyarrow huggingface_hub
+      - name: Fetch public validation data and record revision
+        run: |
+          mkdir -p build/hotpot-return
+          python - <<'PY'
+          from huggingface_hub import HfApi,hf_hub_download
+          from pathlib import Path
+          import shutil
+          repo="hotpotqa/hotpot_qa"
+          revision="1908d6afbbead072334abe2965f91bd2709910ab"
+          files=HfApi().list_repo_files(repo,repo_type="dataset",revision=revision)
+          candidates=[f for f in files if f.startswith("distractor/") and "validation" in f and f.endswith(".parquet")]
+          if len(candidates)!=1: raise RuntimeError(str(candidates))
+          shutil.copyfile(hf_hub_download(repo,candidates[0],repo_type="dataset",revision=revision),"build/hotpot-return/data.parquet")
+          Path("build/hotpot-return/revision.txt").write_text(revision)
+          PY
+      - run: python output/ai-discovery/long-context-multihop/prepare_hotpot.py --data build/hotpot-return/data.parquet --out build/hotpot-return/results
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e .
+      - run: pip install spacy==3.8.7 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+      - run: |
+          export RESEARCH_SPACY_MODEL="$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')"
+          python output/ai-discovery/long-context-multihop/probe_hotpot_engine.py
+          python output/ai-discovery/long-context-multihop/probe_hybrid_hotpot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hotpot-return
+          path: |
+            build/hotpot-return/results/
+            build/hotpot-return/revision.txt

@@ -1,0 +1,624 @@
+{
+ "message": "Deepen idea 2",
+ "tenant_id": "ecdlp_full",
+ "status": "deepened",
+ "answer_status": "deepened",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "2002-07923-p0001",
+   "quote": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+   "start": 1304,
+   "end": 1604,
+   "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3",
+   "relation": "constrains",
+   "subject": "computational complexity of trapdoor discrete logarithm",
+   "object": "security of trilinear maps",
+   "hedged": false,
+   "endpoint_match": "exact"
+  },
+  {
+   "document_id": "1911-13119-p0001",
+   "quote": "The security only relies on rank metric decoding problems, and does not require to hide the structure of a code.",
+   "start": 382,
+   "end": 494,
+   "chunk_sha256": "2d63a577d63e3d135be4c657f0220f00e63c5843a4572f80555908a0dc4e4c5d",
+   "relation": "constrains",
+   "subject": "rank metric decoding problems",
+   "object": "security",
+   "hedged": false,
+   "endpoint_match": "contained"
+  }
+ ],
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "deepened",
+  "complete": true
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "deepen_snapshot",
+   "deepen_links",
+   "deepen_evidence",
+   "deepen_plan"
+  ]
+ },
+ "deepen": {
+  "schema": "deepen-v1",
+  "triggered": true,
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "pattern": "convergent",
+  "terms": {
+   "a": "computational complexity of trapdoor discrete logarithm",
+   "b": "rank metric decoding problems",
+   "c": "security of trilinear maps"
+  },
+  "path_nodes": null,
+  "links": [
+   {
+    "source": "computational complexity of trapdoor discrete logarithm",
+    "target": "security of trilinear maps",
+    "expected_relation": "constrains",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "2002-07923-p0001",
+      "quote": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+      "start": 1304,
+      "end": 1604,
+      "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3",
+      "relation": "constrains",
+      "subject": "computational complexity of trapdoor discrete logarithm",
+      "object": "security of trilinear maps",
+      "hedged": false,
+      "endpoint_match": "exact"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [
+     {
+      "document_id": "1908-06891-p0001",
+      "quote": "The security of these candidate cryptographic trilinear maps raises several interesting questions, including the computational complexity of a trapdoor discrete logarithm problem.",
+      "start": 385,
+      "end": 564,
+      "chunk_sha256": "a812ab09694ed387e2c3335d14eca63e3dede8032767b48c5354859065f89a90"
+     },
+     {
+      "document_id": "2002-07923-p0001",
+      "quote": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+      "start": 1304,
+      "end": 1604,
+      "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3"
+     }
+    ],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "constrains"
+    ],
+    "exact_observed_relations": [
+     "constrains"
+    ]
+   },
+   {
+    "source": "rank metric decoding problems",
+    "target": "security of trilinear maps",
+    "expected_relation": "constrains",
+    "status": "supported",
+    "support": [
+     {
+      "document_id": "1911-13119-p0001",
+      "quote": "The security only relies on rank metric decoding problems, and does not require to hide the structure of a code.",
+      "start": 382,
+      "end": 494,
+      "chunk_sha256": "2d63a577d63e3d135be4c657f0220f00e63c5843a4572f80555908a0dc4e4c5d",
+      "relation": "constrains",
+      "subject": "rank metric decoding problems",
+      "object": "security",
+      "hedged": false,
+      "endpoint_match": "contained"
+     }
+    ],
+    "counter": [],
+    "co_mentions": [],
+    "support_count": 1,
+    "counter_count": 0,
+    "negations": [],
+    "observed_relations": [
+     "constrains"
+    ],
+    "exact_observed_relations": [
+     "constrains"
+    ]
+   }
+  ],
+  "expected_relation": "co_constrain",
+  "direction_check": {
+   "requested": "co_constrain",
+   "status": "unspecified",
+   "observed": []
+  },
+  "verdict": "all_links_supported",
+  "lead_status": "needs_review",
+  "predictions": [],
+  "setups": [],
+  "confounders": [
+   {
+    "term": "ability",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2005-07158-p0001",
+     "quote": "The security of energy supply in a power grid critically depends on the ability to accurately estimate the state of the system.",
+     "start": 85,
+     "end": 212,
+     "chunk_sha256": "07252c519079b5b76c805602883bb5072b51530fcf1612a2b2749372ee0dea12",
+     "relation": "constrains",
+     "subject": "ability",
+     "object": "security of energy supply",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "apparent inability",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "wikipedia-elliptic-curve-cryptography-p0014",
+     "quote": "The security of elliptic curve cryptography depends on the ability to compute point multiplication efficiently and the apparent inability to reverse it for properly chosen curves and key sizes.",
+     "start": 642,
+     "end": 835,
+     "chunk_sha256": "9061ee37b3d016c841a749d485103d358aae0faa869d01d6793e9f43920d5bdb",
+     "relation": "constrains",
+     "subject": "apparent inability",
+     "object": "security of elliptic curve cryptography",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "classical attacks",
+    "relation": "undermines",
+    "citation": {
+     "document_id": "wikipedia-elliptic-curve-cryptography-p0036",
+     "quote": "However, new classical attacks undermined the security of this protocol.",
+     "start": 140,
+     "end": 212,
+     "chunk_sha256": "dec5d20dc32d369129fe5ffb9a76517208e40ad6be2ce5ba205d7dadd97e1b72",
+     "relation": "undermines",
+     "subject": "classical attacks",
+     "object": "security of protocol",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "computational intractability of integer factorization",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2610-30935-p0001",
+     "quote": "The security of modern public-key cryptographic systems, such as RSA, Diffie-Hellman, and ECC, depends entirely on the computational intractability of the integer factorization and discrete logarithm problems.",
+     "start": 111,
+     "end": 320,
+     "chunk_sha256": "ebcb0abda4052e5327c2e0a2e066117f622d15d786066e0efacb1c32a28a0e7c",
+     "relation": "constrains",
+     "subject": "computational intractability of integer factorization",
+     "object": "security of modern public key cryptographic",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "hardness",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2011-01032-p0001",
+     "quote": "The security of multivariate cryptosystems and digital signature schemes relies on the hardness of solving a system of polynomial equations over a finite field.",
+     "start": 62,
+     "end": 222,
+     "chunk_sha256": "0bb37e29b44e4f19c64683a332f7e22a2eee006613a38fa22499e949f2dbee83",
+     "relation": "constrains",
+     "subject": "hardness",
+     "object": "security of multivariate cryptosystems",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   },
+   {
+    "term": "hardness assumptions of underlying digital signature",
+    "relation": "constrains",
+    "citation": {
+     "document_id": "2601-17785-p0001",
+     "quote": "The long-term security of public blockchains strictly depends on the hardness assumptions of the underlying digital signature schemes.",
+     "start": 83,
+     "end": 217,
+     "chunk_sha256": "1677f053b650e83db7137a75c5cda14ed0d8e1a0b52665ee5a989729d6957a6d",
+     "relation": "constrains",
+     "subject": "hardness assumptions of underlying digital signature",
+     "object": "long term security of public blockchains",
+     "hedged": false
+    },
+    "role": "outcome_predictor",
+    "recommended_action": "Review before adjustment; not an established confounder.",
+    "exposure_evidence": [],
+    "downstream_evidence": []
+   }
+  ],
+  "composition": {
+   "status": "requires_review",
+   "bridges": [
+    {
+     "link": 1,
+     "requested": "security of trilinear maps",
+     "source_term": "security",
+     "citation": {
+      "document_id": "1911-13119-p0001",
+      "quote": "The security only relies on rank metric decoding problems, and does not require to hide the structure of a code.",
+      "start": 382,
+      "end": 494,
+      "chunk_sha256": "2d63a577d63e3d135be4c657f0220f00e63c5843a4572f80555908a0dc4e4c5d",
+      "relation": "constrains",
+      "subject": "rank metric decoding problems",
+      "object": "security",
+      "hedged": false,
+      "endpoint_match": "contained"
+     },
+     "status": "requires_review",
+     "kind": "modifier",
+     "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+    }
+   ],
+   "qualifications": [
+    {
+     "link": 1,
+     "citation": {
+      "document_id": "1911-13119-p0001",
+      "quote": "The security only relies on rank metric decoding problems, and does not require to hide the structure of a code.",
+      "start": 382,
+      "end": 494,
+      "chunk_sha256": "2d63a577d63e3d135be4c657f0220f00e63c5843a4572f80555908a0dc4e4c5d",
+      "relation": "constrains",
+      "subject": "rank metric decoding problems",
+      "object": "security",
+      "hedged": false,
+      "endpoint_match": "contained"
+     },
+     "instruction": "Retain this full qualified statement; do not treat it as universal."
+    }
+   ],
+   "source_contexts": [],
+   "scope_differences": [],
+   "context_coverage": "not_recorded",
+   "interaction": {
+    "status": "untested",
+    "reason": "Individual effects do not establish a joint interaction."
+   },
+   "assumptions": [
+    "Source terms denote compatible quantities and settings.",
+    "Composed source relationships are not causal identification."
+   ],
+   "scientific_validity": "not_established"
+  },
+  "novelty_review": {
+   "requested": false,
+   "kb_status": "not_requested",
+   "matches": [],
+   "external_status": "not_requested",
+   "external_matches": [],
+   "prior_art_status": "not_checked",
+   "scientific_novelty": "not_established"
+  },
+  "research_actions": [
+   {
+    "id": "bridge_review",
+    "kind": "semantic",
+    "instruction": "Resolve the listed endpoint meanings and source-setting differences."
+   },
+   {
+    "id": "qualification_review",
+    "kind": "scope",
+    "instruction": "Restrict the proposal to the cited conditions and quantifiers."
+   },
+   {
+    "id": "9261f2e29404e731",
+    "kind": "variable",
+    "term": "computational complexity of trapdoor discrete logarithm",
+    "requirement": "intervention levels",
+    "instruction": "Supply intervention levels for computational complexity of trapdoor discrete logarithm."
+   },
+   {
+    "id": "30b83772b548b202",
+    "kind": "variable",
+    "term": "computational complexity of trapdoor discrete logarithm",
+    "requirement": "feasible intervention or justified observational design",
+    "instruction": "Supply feasible intervention or justified observational design for computational complexity of trapdoor discrete logarithm."
+   },
+   {
+    "id": "e8f37a3c7852e215",
+    "kind": "variable",
+    "term": "rank metric decoding problems",
+    "requirement": "intervention levels",
+    "instruction": "Supply intervention levels for rank metric decoding problems."
+   },
+   {
+    "id": "7c59680419e328aa",
+    "kind": "variable",
+    "term": "rank metric decoding problems",
+    "requirement": "feasible intervention or justified observational design",
+    "instruction": "Supply feasible intervention or justified observational design for rank metric decoding problems."
+   },
+   {
+    "id": "0348f69e3ab461ce",
+    "kind": "variable",
+    "term": "security of trilinear maps",
+    "requirement": "measurement procedure",
+    "instruction": "Supply measurement procedure for security of trilinear maps."
+   },
+   {
+    "id": "ed7c51e0965aac8e",
+    "kind": "variable",
+    "term": "security of trilinear maps",
+    "requirement": "unit or explicit categorical scale",
+    "instruction": "Supply unit or explicit categorical scale for security of trilinear maps."
+   },
+   {
+    "id": "a5f2b0771be94b14",
+    "kind": "variable",
+    "term": "security of trilinear maps",
+    "requirement": "a measurable outcome (this term is not a metric)",
+    "instruction": "Supply a measurable outcome (this term is not a metric) for security of trilinear maps."
+   },
+   {
+    "id": "ed73fcf363a41e96",
+    "kind": "protocol",
+    "requirement": "replicates",
+    "instruction": "Supply replicates."
+   },
+   {
+    "id": "152d768f932c8895",
+    "kind": "protocol",
+    "requirement": "acceptance_criterion",
+    "instruction": "Supply acceptance_criterion."
+   },
+   {
+    "id": "575285a148363b8f",
+    "kind": "composition",
+    "requirement": "Resolve semantic, scope or evidence concerns.",
+    "instruction": "Supply Resolve semantic, scope or evidence concerns."
+   },
+   {
+    "id": "novelty_review",
+    "kind": "novelty",
+    "instruction": "Compare this exact proposal with current literature; inspect overlap candidates and document coverage."
+   },
+   {
+    "id": "execute_reviewed_plan",
+    "kind": "execution",
+    "instruction": "After resolving requirements, execute the reviewed protocol and supply measurements; this node has not run an experiment."
+   }
+  ],
+  "test_plan": {
+   "design": "2x2 factorial",
+   "manipulate": [
+    "computational complexity of trapdoor discrete logarithm",
+    "rank metric decoding problems"
+   ],
+   "measure": [
+    "security of trilinear maps"
+   ],
+   "mediator": null,
+   "controls": [
+    "ability",
+    "apparent inability",
+    "classical attacks",
+    "computational intractability of integer factorization",
+    "hardness",
+    "hardness assumptions of underlying digital signature"
+   ],
+   "steps": [
+    "Run all four combinations of low and high computational complexity of trapdoor discrete logarithm and rank metric decoding problems; measure security of trilinear maps.",
+    "Review candidate controls (ability, apparent inability, classical attacks, computational intractability of integer factorization, hardness, hardness assumptions of underlying digital signature) for timing, feasibility and causal role before adjustment.",
+    "Compare the joint effect with the sum of the separate effects."
+   ],
+   "fails_if": "A precisely measured absence of an interaction challenges compounding in security of trilinear maps; it does not refute individual effects of computational complexity of trapdoor discrete logarithm or rank metric decoding problems. Predefine a meaningful effect threshold.",
+   "variable_types": {
+    "a": "unknown",
+    "b": "observable_property",
+    "c": "unknown"
+   },
+   "design_reason": "Factor types are unknown; confirm both can be manipulated before running a factorial.",
+   "variables": [
+    {
+     "term": "computational complexity of trapdoor discrete logarithm",
+     "role": "intervention",
+     "definition": {},
+     "missing": [
+      "intervention levels",
+      "feasible intervention or justified observational design"
+     ],
+     "source_hints": [],
+     "provenance": "not_defined"
+    },
+    {
+     "term": "rank metric decoding problems",
+     "role": "intervention",
+     "definition": {},
+     "missing": [
+      "intervention levels",
+      "feasible intervention or justified observational design"
+     ],
+     "source_hints": [],
+     "provenance": "not_defined"
+    },
+    {
+     "term": "security of trilinear maps",
+     "role": "outcome",
+     "definition": {},
+     "missing": [
+      "measurement procedure",
+      "unit or explicit categorical scale",
+      "a measurable outcome (this term is not a metric)"
+     ],
+     "source_hints": [],
+     "provenance": "not_defined"
+    }
+   ],
+   "protocol": {},
+   "missing_requirements": [
+    {
+     "kind": "variable",
+     "term": "computational complexity of trapdoor discrete logarithm",
+     "requirement": "intervention levels"
+    },
+    {
+     "kind": "variable",
+     "term": "computational complexity of trapdoor discrete logarithm",
+     "requirement": "feasible intervention or justified observational design"
+    },
+    {
+     "kind": "variable",
+     "term": "rank metric decoding problems",
+     "requirement": "intervention levels"
+    },
+    {
+     "kind": "variable",
+     "term": "rank metric decoding problems",
+     "requirement": "feasible intervention or justified observational design"
+    },
+    {
+     "kind": "variable",
+     "term": "security of trilinear maps",
+     "requirement": "measurement procedure"
+    },
+    {
+     "kind": "variable",
+     "term": "security of trilinear maps",
+     "requirement": "unit or explicit categorical scale"
+    },
+    {
+     "kind": "variable",
+     "term": "security of trilinear maps",
+     "requirement": "a measurable outcome (this term is not a metric)"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "replicates"
+    },
+    {
+     "kind": "protocol",
+     "requirement": "acceptance_criterion"
+    },
+    {
+     "kind": "composition",
+     "requirement": "Resolve semantic, scope or evidence concerns."
+    }
+   ],
+   "readiness": "needs_input",
+   "executed": false,
+   "control_policy": "Candidate controls require causal review; do not adjust automatically.",
+   "statistical_validity": "not_established",
+   "interaction_test": {
+    "contrast": "Y11 - Y10 - Y01 + Y00",
+    "assumptions": "Additive outcome scale, matched conditions and defined interventions.",
+    "interpretation": "A zero interaction contrast challenges compounding, not the individual effects."
+   },
+   "suggested_procedures": {}
+  },
+  "relation_edges": 686,
+  "bridge_check": "encoder",
+  "encoded_terms": 714,
+  "graph_reused": false,
+  "incomplete": false,
+  "stop_reason": null,
+  "budget_used": {
+   "rounds": 0,
+   "candidates": 0,
+   "edges": 700,
+   "bytes": 330224,
+   "seconds": 1.906
+  },
+  "snapshot": {
+   "as_of": 1796706137,
+   "chunk_count": 3038,
+   "fingerprint": "fddbc68dd11d9d96dce3433777098c971fbd8255e60621d0059834a756a13637"
+  },
+  "progress": {
+   "status": "initial_review",
+   "focus": null,
+   "new_source_evidence": null,
+   "requirements_resolved": false,
+   "reviewed_action_count": 0
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Deepen idea 2",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "2002-07923-p0001",
+    "excerpt": "In addition to algebraic blinding, the security of the trilinear maps also depends on the computational complexity of a trapdoor discrete logarithm problem which is defined in terms of an associative non-commutative polynomial algebra acting on torsion points of a blinded product of elliptic curves.",
+    "role": "answer",
+    "start": 1304,
+    "end": 1604,
+    "chunk_sha256": "3a557f6ae98393385ca6f94e6876c02187d7abb1f169922bed92c828f86111c3"
+   },
+   {
+    "document_id": "1911-13119-p0001",
+    "excerpt": "The security only relies on rank metric decoding problems, and does not require to hide the structure of a code.",
+    "role": "answer",
+    "start": 382,
+    "end": 494,
+    "chunk_sha256": "2d63a577d63e3d135be4c657f0220f00e63c5843a4572f80555908a0dc4e4c5d"
+   }
+  ],
+  "calculations": []
+ }
+}

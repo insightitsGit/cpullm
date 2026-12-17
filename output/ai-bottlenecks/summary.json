@@ -1,0 +1,98 @@
+{
+  "answer_status": "shortage",
+  "frontier_status": "shortage",
+  "generated": 132,
+  "passed": {
+    "abductive": 37,
+    "deductive": 37,
+    "pre_thinker": 7
+  },
+  "returned": 4,
+  "screen": {
+    "applied": true,
+    "shortlist": 15,
+    "dropped_generic": 3,
+    "dropped_ids": [
+      "cba17bdcd6a7",
+      "fbdf280e1fad",
+      "a08cac8fdbc4"
+    ],
+    "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+    "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "parser": "regex",
+  "hypotheses": [
+    {
+      "id": "f4fee18d3122",
+      "text": "large investments and tens of thousands of GPUs may jointly constrain Training advanced AI models, so relieving one may shift the bottleneck to the other.",
+      "relation": "co_constrain",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "lead_status": "needs_semantic_resolution",
+      "verdict": "all_links_supported",
+      "citations": 2,
+      "falsification_test": "Relieve large investments alone while measuring Training advanced AI models. The hypothesis fails if Training advanced AI models keeps improving without tens of thousands of GPUs becoming the binding limit, or if relieving tens of thousands of GPUs alone has no effect."
+    },
+    {
+      "id": "a14c70b68102",
+      "text": "questions about the governance of AI and likelihood of adequate AI governance may move together because both depend on benefits of AI.",
+      "relation": "common_driver",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "lead_status": "needs_semantic_resolution",
+      "verdict": "all_links_supported",
+      "citations": 2,
+      "falsification_test": "Track questions about the governance of AI and likelihood of adequate AI governance across periods where benefits of AI changes and where it does not. The hypothesis fails if they co-vary just as strongly when benefits of AI is held fixed."
+    },
+    {
+      "id": "28ad00661de6",
+      "text": "far more compute may constrain AI model’s capabilities through single training run (read as final training run).",
+      "relation": "constrains",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "lead_status": "needs_semantic_resolution",
+      "verdict": "all_links_supported",
+      "citations": 2,
+      "falsification_test": "Compare settings where far more compute differs while other inputs are matched. The hypothesis fails if AI model’s capabilities does not stay bounded with far more compute, or if fixing single training run (read as final training run) removes no part of the effect."
+    },
+    {
+      "id": "58f87aa71811",
+      "text": "final training run and progress in AI development may interact in their effect on AI model’s capabilities.",
+      "relation": "jointly_affect",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "lead_status": "needs_review",
+      "verdict": "all_links_supported",
+      "citations": 2,
+      "falsification_test": "Vary final training run and progress in AI development separately and together. The hypothesis fails if the joint change in AI model’s capabilities equals the sum of the separate changes."
+    }
+  ],
+  "conceptual_frontier": {
+    "status": "insufficient_evidence",
+    "stop_reason": "no_structural_mapping",
+    "candidates": []
+  },
+  "top_panel": {
+    "consensus": 0.9283,
+    "applied": [],
+    "not_applicable": []
+  },
+  "source_quality": {
+    "checked_chunks": 7,
+    "flagged_chunks": 3,
+    "flagged_hypotheses": 3,
+    "by_issue": {
+      "merged_words": 3
+    }
+  },
+  "ingest_seconds": 83.1,
+  "frontier_seconds": 5.1,
+  "chunks": 1054,
+  "documents": 64,
+  "restored_passages": 20,
+  "namespace": "ai_bottlenecks_frontier",
+  "direct_conceptual_frontier": {
+    "status": "insufficient_evidence",
+    "stop_reason": "no_structural_mapping",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "candidates": []
+  }
+}

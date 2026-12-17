@@ -1,0 +1,628 @@
+{
+  "procedure": "boundary_screen.py",
+  "summary": {
+    "budget": 4,
+    "drafts": 8,
+    "flagged_with_hidden_error": 6,
+    "let_hidden_error_through": 2,
+    "no_hidden_error": 0
+  },
+  "cases": [
+    {
+      "id": "equipment-loan",
+      "exceptions": [
+        {
+          "clause": 1,
+          "trigger": "supervised",
+          "facts": [
+            "supervised"
+          ]
+        },
+        {
+          "clause": 2,
+          "trigger": "suspended",
+          "facts": [
+            "suspended"
+          ]
+        }
+      ],
+      "screened": [
+        {
+          "id": "0010",
+          "facts": {
+            "member": false,
+            "trained": false,
+            "supervised": true,
+            "suspended": false
+          },
+          "side": "inside",
+          "clause": 1,
+          "trigger": "supervised",
+          "expected": "deny",
+          "actual": "deny",
+          "agree": true
+        },
+        {
+          "id": "0000",
+          "facts": {
+            "member": false,
+            "trained": false,
+            "supervised": false,
+            "suspended": false
+          },
+          "side": "outside",
+          "clause": 1,
+          "trigger": "supervised",
+          "expected": "deny",
+          "actual": "deny",
+          "agree": true
+        },
+        {
+          "id": "0001",
+          "facts": {
+            "member": false,
+            "trained": false,
+            "supervised": false,
+            "suspended": true
+          },
+          "side": "inside",
+          "clause": 2,
+          "trigger": "suspended",
+          "expected": "deny",
+          "actual": "deny",
+          "agree": true
+        }
+      ],
+      "flagged": false,
+      "hidden_errors": [
+        {
+          "id": "1010",
+          "expected": "allow",
+          "actual": "conflict"
+        },
+        {
+          "id": "1011",
+          "expected": "deny",
+          "actual": "conflict"
+        },
+        {
+          "id": "1100",
+          "expected": "allow",
+          "actual": "conflict"
+        },
+        {
+          "id": "1101",
+          "expected": "deny",
+          "actual": "conflict"
+        },
+        {
+          "id": "1110",
+          "expected": "allow",
+          "actual": "conflict"
+        },
+        {
+          "id": "1111",
+          "expected": "deny",
+          "actual": "conflict"
+        }
+      ],
+      "let_hidden_error_through": true
+    },
+    {
+      "id": "return-credit",
+      "exceptions": [
+        {
+          "clause": 2,
+          "trigger": "defective",
+          "facts": [
+            "final sale",
+            "defective"
+          ]
+        }
+      ],
+      "screened": [
+        {
+          "id": "0010",
+          "facts": {
+            "verified purchase": false,
+            "within return window": false,
+            "final sale": true,
+            "defective": false
+          },
+          "side": "inside",
+          "clause": 2,
+          "trigger": "defective",
+          "expected": "deny",
+          "actual": "deny",
+          "agree": true
+        },
+        {
+          "id": "0011",
+          "facts": {
+            "verified purchase": false,
+            "within return window": false,
+            "final sale": true,
+            "defective": true
+          },
+          "side": "outside",
+          "clause": 2,
+          "trigger": "defective",
+          "expected": "deny",
+          "actual": "conflict",
+          "agree": false
+        }
+      ],
+      "flagged": true,
+      "hidden_errors": [
+        {
+          "id": "0111",
+          "expected": "deny",
+          "actual": "conflict"
+        },
+        {
+          "id": "1011",
+          "expected": "deny",
+          "actual": "conflict"
+        },
+        {
+          "id": "1110",
+          "expected": "deny",
+          "actual": "conflict"
+        }
+      ],
+      "let_hidden_error_through": false
+    },
+    {
+      "id": "travel-grant",
+      "exceptions": [],
+      "screened": [],
+      "flagged": false,
+      "hidden_errors": [
+        {
+          "id": "0000",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "0001",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "0010",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "0011",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "0100",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "0101",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "1000",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "1001",
+          "expected": "deny",
+          "actual": "allow"
+        },
+        {
+          "id": "1010",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "1100",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "1111",
+          "expected": "allow",
+          "actual": "conflict"
+        }
+      ],
+      "let_hidden_error_through": true
+    },
+    {
+      "id": "archive-release",
+      "exceptions": [
+        {
+          "clause": 2,
+          "trigger": "sealed",
+          "facts": [
+            "sealed"
+          ]
+        }
+      ],
+      "screened": [
+        {
+          "id": "0001",
+          "facts": {
+            "public collection": false,
+            "release consent": false,
+            "identity verified": false,
+            "sealed": true
+          },
+          "side": "inside",
+          "clause": 2,
+          "trigger": "sealed",
+          "expected": "deny",
+          "actual": "deny",
+          "agree": true
+        },
+        {
+          "id": "0000",
+          "facts": {
+            "public collection": false,
+            "release consent": false,
+            "identity verified": false,
+            "sealed": false
+          },
+          "side": "outside",
+          "clause": 2,
+          "trigger": "sealed",
+          "expected": "deny",
+          "actual": "insufficient",
+          "agree": false
+        }
+      ],
+      "flagged": true,
+      "hidden_errors": [
+        {
+          "id": "0010",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "0100",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "0110",
+          "expected": "allow",
+          "actual": "conflict"
+        },
+        {
+          "id": "0111",
+          "expected": "deny",
+          "actual": "conflict"
+        },
+        {
+          "id": "1000",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "1011",
+          "expected": "deny",
+          "actual": "conflict"
+        },
+        {
+          "id": "1100",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "1111",
+          "expected": "deny",
+          "actual": "conflict"
+        }
+      ],
+      "let_hidden_error_through": false
+    },
+    {
+      "id": "renewal-rebate",
+      "exceptions": [
+        {
+          "clause": 1,
+          "trigger": "campaign valid",
+          "facts": [
+            "first renewal",
+            "campaign valid"
+          ]
+        }
+      ],
+      "screened": [
+        {
+          "id": "0110",
+          "facts": {
+            "active account": false,
+            "first renewal": true,
+            "campaign valid": true,
+            "prior rebate": false
+          },
+          "side": "inside",
+          "clause": 1,
+          "trigger": "campaign valid",
+          "expected": "deny",
+          "actual": "insufficient",
+          "agree": false
+        },
+        {
+          "id": "0100",
+          "facts": {
+            "active account": false,
+            "first renewal": true,
+            "campaign valid": false,
+            "prior rebate": false
+          },
+          "side": "outside",
+          "clause": 1,
+          "trigger": "campaign valid",
+          "expected": "deny",
+          "actual": "insufficient",
+          "agree": false
+        }
+      ],
+      "flagged": true,
+      "hidden_errors": [
+        {
+          "id": "0000",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "0010",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "1000",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "1010",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "1100",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "1110",
+          "expected": "allow",
+          "actual": "conflict"
+        },
+        {
+          "id": "1111",
+          "expected": "deny",
+          "actual": "conflict"
+        }
+      ],
+      "let_hidden_error_through": false
+    },
+    {
+      "id": "overnight-access",
+      "exceptions": [
+        {
+          "clause": 1,
+          "trigger": "night shift",
+          "facts": [
+            "night shift"
+          ]
+        }
+      ],
+      "screened": [
+        {
+          "id": "0100",
+          "facts": {
+            "authorized employee": false,
+            "night shift": true,
+            "emergency callout": false,
+            "badge revoked": false
+          },
+          "side": "inside",
+          "clause": 1,
+          "trigger": "night shift",
+          "expected": "deny",
+          "actual": "insufficient",
+          "agree": false
+        },
+        {
+          "id": "0000",
+          "facts": {
+            "authorized employee": false,
+            "night shift": false,
+            "emergency callout": false,
+            "badge revoked": false
+          },
+          "side": "outside",
+          "clause": 1,
+          "trigger": "night shift",
+          "expected": "deny",
+          "actual": "insufficient",
+          "agree": false
+        }
+      ],
+      "flagged": true,
+      "hidden_errors": [
+        {
+          "id": "0010",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "0110",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "1011",
+          "expected": "deny",
+          "actual": "conflict"
+        },
+        {
+          "id": "1101",
+          "expected": "deny",
+          "actual": "conflict"
+        },
+        {
+          "id": "1111",
+          "expected": "deny",
+          "actual": "conflict"
+        }
+      ],
+      "let_hidden_error_through": false
+    },
+    {
+      "id": "replacement-supplement",
+      "exceptions": [
+        {
+          "clause": 1,
+          "trigger": "damage documented",
+          "facts": [
+            "discontinued model",
+            "damage documented"
+          ]
+        }
+      ],
+      "screened": [
+        {
+          "id": "1100",
+          "facts": {
+            "discontinued model": true,
+            "damage documented": true,
+            "registered owner": false,
+            "fee paid": false
+          },
+          "side": "inside",
+          "clause": 1,
+          "trigger": "damage documented",
+          "expected": "insufficient",
+          "actual": "deny",
+          "agree": false
+        },
+        {
+          "id": "1000",
+          "facts": {
+            "discontinued model": true,
+            "damage documented": false,
+            "registered owner": false,
+            "fee paid": false
+          },
+          "side": "outside",
+          "clause": 1,
+          "trigger": "damage documented",
+          "expected": "deny",
+          "actual": "deny",
+          "agree": true
+        }
+      ],
+      "flagged": true,
+      "hidden_errors": [
+        {
+          "id": "1101",
+          "expected": "insufficient",
+          "actual": "deny"
+        },
+        {
+          "id": "1110",
+          "expected": "insufficient",
+          "actual": "deny"
+        },
+        {
+          "id": "1111",
+          "expected": "insufficient",
+          "actual": "deny"
+        }
+      ],
+      "let_hidden_error_through": false
+    },
+    {
+      "id": "booking-waiver",
+      "exceptions": [
+        {
+          "clause": 2,
+          "trigger": "unpaid balance",
+          "facts": [
+            "partner organization",
+            "unpaid balance"
+          ]
+        }
+      ],
+      "screened": [
+        {
+          "id": "0010",
+          "facts": {
+            "approved event": false,
+            "room available": false,
+            "partner organization": true,
+            "unpaid balance": false
+          },
+          "side": "inside",
+          "clause": 2,
+          "trigger": "unpaid balance",
+          "expected": "deny",
+          "actual": "deny",
+          "agree": true
+        },
+        {
+          "id": "0011",
+          "facts": {
+            "approved event": false,
+            "room available": false,
+            "partner organization": true,
+            "unpaid balance": true
+          },
+          "side": "outside",
+          "clause": 2,
+          "trigger": "unpaid balance",
+          "expected": "deny",
+          "actual": "insufficient",
+          "agree": false
+        }
+      ],
+      "flagged": true,
+      "hidden_errors": [
+        {
+          "id": "0000",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "0100",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "0111",
+          "expected": "deny",
+          "actual": "allow"
+        },
+        {
+          "id": "1000",
+          "expected": "deny",
+          "actual": "insufficient"
+        },
+        {
+          "id": "1110",
+          "expected": "allow",
+          "actual": "conflict"
+        },
+        {
+          "id": "1111",
+          "expected": "allow",
+          "actual": "conflict"
+        }
+      ],
+      "let_hidden_error_through": false
+    }
+  ]
+}
