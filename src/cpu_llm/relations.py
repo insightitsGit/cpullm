@@ -9,10 +9,9 @@ share an edge with a seed. The second hand is the next ring. The third hand
 is the ring after that. Words that occur in too many paragraphs are not
 bridges, so a common word does not tie unrelated articles together.
 
-The hands are written into the tail of the relational channel, 32 values
-whose length is 0.05. The dense core and the rest of the relational channel
-stay as VectorPrism stored them. A large integer in that channel is what
-pulled unrelated paragraphs into why-questions, so this write stays small.
+Word hands are sidecar metadata. Never persist them in learned VectorPrism
+coordinates. The historical signature helper is retained for diagnostic
+comparison only.
 """
 
 from __future__ import annotations
@@ -147,7 +146,9 @@ def hands_for_text(edges: list[GraphEdge], text: str) -> dict[int, list[str]]:
 
 
 def apply_relation_signature(tensor: np.ndarray, hands: dict[int, list[str]]) -> np.ndarray:
-    """Copy ``tensor`` and write the hand signature into the relational tail.
+    """Legacy diagnostic only: copy tensor and stamp its relational tail.
+
+    Never persist this result or use it as a learned embedding.
 
     An empty hand list leaves the tensor unchanged. The dense core is not
     written. The first part of the relational channel is not written.
@@ -273,22 +274,12 @@ def merge_passage_edges(
 
 
 def sign_and_store(db: Any, rows: list[tuple[str, str, np.ndarray]], edges: list[GraphEdge]) -> int:
-    """Write the hand signature for each row that has a relation.
+    """Deprecated compatibility entry point. Never rewrite a stored embedding.
 
-    ``rows`` are ``(document_id, text, tensor)``. The tensor VectorPrism
-    stored is copied. Only the relational tail changes.
+    Association metadata belongs on the associated graph node. In particular,
+    do not upsert an old node tensor: it may resurrect a retired DB row.
     """
-    from cpu_llm.word_taxonomy import write_stamped_tensor
-
-    written = 0
-    for document_id, text, tensor in rows:
-        hands = hands_for_text(edges, text)
-        if not any(hands.values()):
-            continue
-        signed = apply_relation_signature(tensor, hands)
-        write_stamped_tensor(db, document_id, text, signed)
-        written += 1
-    return written
+    return 0
 
 
 def creation_relations(
@@ -373,3 +364,4 @@ def _signature(hands: dict[int, list[str]]) -> np.ndarray | None:
     if norm == 0.0:
         return None
     return (packed / norm * _TAIL_NORM).astype(np.float32)
+

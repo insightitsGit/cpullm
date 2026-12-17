@@ -403,9 +403,9 @@ class Appliance:
         if getattr(self, "knowledge_graph", None) is not None:
             self.knowledge_graph.replace(chunks)
         indexer = _taxonomy_indexer(self)
-        for document_id, chunk_text in chunks:
-            self.index.upsert(document_id, chunk_text)
-            tensor = np.asarray(self.index.encode_chunk(chunk_text), dtype=np.float32).reshape(-1)
+        vectors = self.index.save_catalog_chunks(chunks)
+        for (document_id, chunk_text), vector in zip(chunks, vectors, strict=True):
+            tensor = np.asarray(vector, dtype=np.float32).reshape(-1)
             signed, hands = _signed_row(self.index.db, document_id, chunk_text, tensor, edges)
             stored.append((document_id, signed))
             tags = indexer.build_chunk_tags(document_id, chunk_text, signed)
@@ -1997,9 +1997,9 @@ def _assimilation(
         same_tags = current is not None and current.attributes.get("taxonomy_tags") == attributes.get("taxonomy_tags")
         same_hands = current is not None and current.attributes.get("relation_hands") == attributes.get("relation_hands")
         same_frame = current is not None and current.attributes.get("event_frame") == attributes.get("event_frame")
-        if payload is None and not tag_payload and not relation_hands and frame is None:
-            return None
-        if same_proposition and same_tags and same_hands and same_frame:
+        same_embedding = current is not None and np.array_equal(
+            np.asarray(current.embedding, dtype=np.float32), tensor, equal_nan=True)
+        if same_proposition and same_tags and same_hands and same_frame and same_embedding:
             return None
         node_id = existing_id
     else:
@@ -3300,15 +3300,10 @@ def _term_relations(appliance: Appliance, chunks: list[tuple[str, str]]) -> int:
 
 
 def _signed_row(db, document_id: str, text: str, tensor: np.ndarray, edges):
-    from cpu_llm.relations import apply_relation_signature, hands_for_text
-    from cpu_llm.word_taxonomy import write_stamped_tensor
+    # Word associations are metadata, not learned relational coordinates.
+    from cpu_llm.relations import hands_for_text
 
-    hands = hands_for_text(edges, text)
-    if not any(hands.values()):
-        return tensor, hands
-    signed = apply_relation_signature(tensor, hands)
-    write_stamped_tensor(db, document_id, text, signed)
-    return signed, hands
+    return tensor, hands_for_text(edges, text)
 
 
 def _resonance_store(appliance):

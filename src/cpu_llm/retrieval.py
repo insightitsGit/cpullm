@@ -156,18 +156,25 @@ class VectorPrismIndex:
         scan then uses that 1024-d vector instead of encoding again.
         """
         vector = self.encode_query(query) if query_tensor is None else query_tensor
-        flags = getattr(self.pipeline, "enabled_channels", None) or {}
-        auxiliary = ("relational", "disentangled", "hyperbolic", "causal")
-        dense_only = not any(_channel_on(flags, name) for name in auxiliary)
-        fetch = max(top_k, 32) if dense_only else top_k
-        when = _as_of(self, as_of)
-        if when is None:
-            hits = self.engine.search(vector, query, top_k=fetch)
-        else:
-            hits = self.engine.search(vector, query, top_k=fetch, as_of=when)
-        if dense_only:
-            hits = _order_by_dense_core(hits, vector)
-        return hits[:top_k]
+        if top_k <= 0:
+            return []
+        query_vector = np.asarray(vector, dtype=np.float32).reshape(-1)
+        dense = PSMTensorContract.DENSE_CORE
+        hits = self.db.query_dense_slice(
+            vector_slice=query_vector[dense.start:dense.end],
+            min_truth=0.0, max_anchor_dist=0.85,
+            limit=max(top_k, 100),
+            model_version=getattr(self.pipeline, "model_version", None),
+            as_of=_as_of(self, as_of),
+        )
+        return self._rank_eligible(hits, query_vector, query, top_k)
+
+    def _rank_eligible(self, hits, vector, query, top_k):
+        from cpu_llm.eligible_retrieval import rank_eligible
+        weights, _ = self.engine.classifier.classify(query)
+        return rank_eligible(hits, vector, flags=self.pipeline.enabled_channels,
+                             weights=weights, causal_matrix=self.engine.causal_matrix,
+                             top_k=top_k)
 
     def search_allowed(
         self,
@@ -197,13 +204,12 @@ class VectorPrismIndex:
         query_vector = np.asarray(vector, dtype=np.float32).reshape(-1)
         dense = PSMTensorContract.DENSE_CORE
         dense_slice = query_vector[dense.start : dense.end]
-        flags = getattr(self.pipeline, "enabled_channels", None) or {}
-        auxiliary = ("relational", "disentangled", "hyperbolic", "causal")
-        dense_only = not any(_channel_on(flags, name) for name in auxiliary)
-        fetch = max(top_k, 32) if dense_only else top_k
+        if top_k <= 0:
+            return []
+        fetch = max(top_k, 100)
         where = "epistemic_truth >= %s AND anchor_dist <= %s AND " + clause
         params: list[object] = [0.0, 0.85, *clause_params]
-        model_version = getattr(self.engine, "model_version", None)
+        model_version = getattr(self.pipeline, "model_version", None)
         if model_version is not None:
             where += " AND model_version = %s"
             params.append(int(model_version))
@@ -226,12 +232,7 @@ class VectorPrismIndex:
             rows = cursor.fetchall()
         hits = [_chunk_row(row) for row in rows]
         hits = [hit for hit in hits if _row_in_scope(str(hit["document_id"]), scope)]
-        if dense_only:
-            hits = _order_by_dense_core(hits, vector)
-        for hit in hits:
-            if "final_score" not in hit:
-                hit["final_score"] = 0.0
-        return hits[:top_k]
+        return self._rank_eligible(hits, query_vector, query, top_k)
 
     def current_chunks_by_ids(self, document_ids: list[str]) -> list[dict]:
         """Load candidate rows only if their validity interval is open now."""
@@ -590,3 +591,4 @@ def _enable_pgvector(dsn: str) -> None:
             # IF NOT EXISTS leaves an extension that an older tenant schema
             # already installed. The type has to live in public.
             conn.execute("ALTER EXTENSION vector SET SCHEMA public")
+
