@@ -1,0 +1,2623 @@
+{
+ "schema": "discovery-synthesis-v1",
+ "run_id": "syn-the-elliptic-curve-discrete-logarithm-problem",
+ "snapshot_id": "snap-18325677b0f6ce43",
+ "topic": "the elliptic curve discrete logarithm problem",
+ "status": "hypotheses",
+ "claim_status": "UNVERIFIED_HYPOTHESIS",
+ "promotion": "blocked",
+ "index_write": false,
+ "hypotheses": [
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-01ffc63c2f1559de",
+   "text": "elliptic curve cryptography and elliptic curve discrete logarithm problem may jointly constrain privacy protocols, so relieving one may shift the bottleneck to the other.",
+   "pattern": "convergent",
+   "subjects": [
+    "elliptic curve cryptography",
+    "elliptic curve discrete logarithm problem"
+   ],
+   "predicate": "co_constrain",
+   "object": "privacy protocols",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "privacy protocol",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "elliptic curve cryptography",
+     "predicate": "constrains",
+     "object": "privacy protocols",
+     "evidence": {
+      "document_id": "2608-22645-p0001",
+      "quote": "Public blockchains expose the complete transaction graph, and the privacy protocols deployed to obscure it rely almost exclusively on elliptic-curve cryptography, whose discrete-logarithm foundations fall to Shor's algorithm.",
+      "start": 127,
+      "end": 352,
+      "chunk_sha256": "37f6e8a2a04d41d6f989715adb6819012babea6b64611edb6f9fe198bdd74664",
+      "source_class": "source_statement",
+      "evidence_id": "ev-b08dbfc892d6f1"
+     }
+    },
+    {
+     "subject": "elliptic curve discrete logarithm problem",
+     "predicate": "constrains",
+     "object": "protocols",
+     "evidence": {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "source_class": "source_statement",
+      "evidence_id": "ev-80871026d782bf"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Relieve elliptic curve cryptography alone while measuring privacy protocols. The hypothesis fails if privacy protocols keeps improving without elliptic curve discrete logarithm problem becoming the binding limit, or if relieving elliptic curve discrete logarithm problem alone has no effect.",
+   "origin_id": "f7d419831570",
+   "origin_scores": {
+    "source_support": 0.55,
+    "deductive_relevance": 0.678,
+    "novelty": 0.586
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2608-22645-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 1.0
+   },
+   "score": 0.815,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": {
+    "lead_status": "needs_review",
+    "verdict": "all_links_supported",
+    "research_actions": [
+     "bridge_review",
+     "qualification_review",
+     "35dca784c921c780",
+     "a94702b16ab15ebf"
+    ],
+    "incomplete": false
+   },
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 4,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 1.0,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 0
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no parallel single-link chain to map against"
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 0.9277,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "elliptic curve discrete logarithm problem and structure of abelian groups may jointly constrain protocols, so relieving one may shift the bottleneck to the other."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "needs a single driver to intervene on"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 1.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 2
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 3
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 1.0,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 1
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.9663,
+    "by_family": {
+     "logic": {
+      "mean": 1.0,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.9333,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.9759,
+      "n": 3
+     }
+    },
+    "applied": 14,
+    "support": {
+     "high": [
+      "abductive",
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "deductive",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic",
+      "rough_set"
+     ],
+     "low": [],
+     "spread": 0.4
+    },
+    "conflict": false,
+    "rationale": "supported by abductive, argumentation, case_based, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic, rough_set; the applicable modes agree; by family: logic 1.00, uncertainty 0.93, structural 0.98.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-53e762bdb0d0bd68",
+   "text": "NIST P-256 may affect Security of Elliptic Curve Digital Signature through exchange, secrecy.",
+   "pattern": "chain",
+   "subjects": [
+    "NIST P-256"
+   ],
+   "predicate": "affects",
+   "object": "Security of Elliptic Curve Digital Signature",
+   "via": [
+    "exchange",
+    "secrecy"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "exchange",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "upstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-a2cba0c521d2d06d"
+   ],
+   "inherited": [
+    "exchange may affect Security of Elliptic Curve Digital Signature through secrecy (read as secrecy of per nonce)."
+   ],
+   "added": "Upstream driver NIST P-256 acting through exchange",
+   "premises": [
+    {
+     "subject": "NIST P-256",
+     "predicate": "constrains",
+     "object": "exchange",
+     "evidence": {
+      "document_id": "2509-04097-p0001",
+      "quote": "Whilst many key exchange and digital signature systems still rely on NIST P-256 (secp256r1) and secp256k1, offering around 128-bit security, there is an increasing demand for transparent and reproducible curves at the 256-bit security level.",
+      "start": 62,
+      "end": 303,
+      "chunk_sha256": "19ae8ef114541b181d275a55ec872af550bd74d55eb218ca6802f494779f8760",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4726f51671c7c7"
+     }
+    },
+    {
+     "subject": "exchange",
+     "predicate": "supports",
+     "object": "secrecy",
+     "evidence": {
+      "document_id": "wikipedia-post-quantum-cryptography-p0036",
+      "quote": "Both the Ring-LWE key exchange and supersingular isogeny Diffie\u2013Hellman (SIDH) key exchange can support forward secrecy in one exchange with the other party.",
+      "start": 0,
+      "end": 157,
+      "chunk_sha256": "ec55ccae7b84dad5b1de932c0abdb4992dca2cc260540895a16ef26ae9b2ab17",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4918d1d0f9658a"
+     }
+    },
+    {
+     "subject": "secrecy of per nonce",
+     "predicate": "constrains",
+     "object": "Security of Elliptic Curve Digital Signature",
+     "evidence": {
+      "document_id": "2602-01491-p0001",
+      "quote": "Security of Elliptic Curve Digital Signature Algorithm (ECDSA) depends on the secrecy of the per-signature nonce.",
+      "start": 92,
+      "end": 205,
+      "chunk_sha256": "ec21de0bbc440c6f32bc964513d1227c5a7ffe109a0246eecd5cf1ceb39b0062",
+      "source_class": "source_statement",
+      "evidence_id": "ev-d3a9487e6b6875"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes NIST P-256 changes exchange enough to matter."
+   ],
+   "predictions": [
+    "Changing NIST P-256 shifts Security of Elliptic Curve Digital Signature."
+   ],
+   "falsification_test": "Vary NIST P-256 with exchange held fixed; the extension fails if Security of Elliptic Curve Digital Signature still responds.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.5,
+    "falsifiability": 1.0,
+    "diversity": 0.3333
+   },
+   "score": 0.8117,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 2,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 1
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "applied",
+      "value": 0.8393,
+      "label": "best relation-parallel chain in the population",
+      "detail": {
+       "like": "secp256k1 may affect Security of Elliptic Curve Digital Signature through exchange, secrecy."
+      }
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 1.0,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "secrecy of per nonce may explain changes in Security of Elliptic Curve Digital Signature that are attributed to exchange."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "normalised twin-network response"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 0.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 3
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 4
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 0.25,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 4
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.7973,
+    "by_family": {
+     "logic": {
+      "mean": 0.8,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.8889,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.6845,
+      "n": 5
+     }
+    },
+    "applied": 16,
+    "support": {
+     "high": [
+      "analogical",
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic"
+     ],
+     "low": [
+      "counterfactual",
+      "deductive",
+      "rough_set"
+     ],
+     "spread": 1.0
+    },
+    "conflict": true,
+    "rationale": "supported by analogical, argumentation, case_based, causal, compositional, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual, deductive, rough_set; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.80, uncertainty 0.89, structural 0.68.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-2a2574190f18378e",
+   "text": "secrecy of per nonce may explain changes in Security of Elliptic Curve Digital Signature that are attributed to exchange.",
+   "pattern": "direct",
+   "subjects": [
+    "secrecy of per nonce"
+   ],
+   "predicate": "affects",
+   "object": "Security of Elliptic Curve Digital Signature",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "secrecy of per nonce",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "competing_explanation",
+   "generation": 1,
+   "parent_ids": [
+    "cand-a2cba0c521d2d06d"
+   ],
+   "inherited": [
+    "exchange may affect Security of Elliptic Curve Digital Signature through secrecy (read as secrecy of per nonce)."
+   ],
+   "added": "Competing driver secrecy of per nonce of Security of Elliptic Curve Digital Signature",
+   "premises": [
+    {
+     "subject": "secrecy of per nonce",
+     "predicate": "constrains",
+     "object": "Security of Elliptic Curve Digital Signature",
+     "evidence": {
+      "document_id": "2602-01491-p0001",
+      "quote": "Security of Elliptic Curve Digital Signature Algorithm (ECDSA) depends on the secrecy of the per-signature nonce.",
+      "start": 92,
+      "end": 205,
+      "chunk_sha256": "ec21de0bbc440c6f32bc964513d1227c5a7ffe109a0246eecd5cf1ceb39b0062",
+      "source_class": "source_statement",
+      "evidence_id": "ev-d3a9487e6b6875"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes secrecy of per nonce varies across the settings where the parent effect was seen."
+   ],
+   "predictions": [
+    "With secrecy of per nonce held fixed, the parent effect on Security of Elliptic Curve Digital Signature shrinks."
+   ],
+   "falsification_test": "Hold secrecy of per nonce fixed; the competing explanation fails if the parent effect is unchanged.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2602-01491-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 1.0,
+    "diversity": 1.0
+   },
+   "score": 0.78,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 2,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 1.0,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 0
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "applied",
+      "value": 0.7393,
+      "label": "best relation-parallel chain in the population",
+      "detail": {
+       "like": "NIST P-256 may affect Security of Elliptic Curve Digital Signature through exchange, secrecy."
+      }
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 1.0,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "NIST P-256 may affect Security of Elliptic Curve Digital Signature through exchange, secrecy."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "normalised twin-network response"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 1.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.5,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 1
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 2
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 1.0,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 1
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.9108,
+    "by_family": {
+     "logic": {
+      "mean": 1.0,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.9167,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.8145,
+      "n": 5
+     }
+    },
+    "applied": 16,
+    "support": {
+     "high": [
+      "abductive",
+      "analogical",
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "deductive",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic",
+      "rough_set"
+     ],
+     "low": [
+      "counterfactual"
+     ],
+     "spread": 0.6667
+    },
+    "conflict": true,
+    "rationale": "supported by abductive, analogical, argumentation, case_based, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic, rough_set; but weak on counterfactual; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.92, structural 0.81.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-a27cabac8c6b0199",
+   "text": "secp256k1 may affect Security of Elliptic Curve Digital Signature through exchange, secrecy.",
+   "pattern": "chain",
+   "subjects": [
+    "secp256k1"
+   ],
+   "predicate": "affects",
+   "object": "Security of Elliptic Curve Digital Signature",
+   "via": [
+    "exchange",
+    "secrecy"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "exchange",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "upstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-a2cba0c521d2d06d"
+   ],
+   "inherited": [
+    "exchange may affect Security of Elliptic Curve Digital Signature through secrecy (read as secrecy of per nonce)."
+   ],
+   "added": "Upstream driver secp256k1 acting through exchange",
+   "premises": [
+    {
+     "subject": "secp256k1",
+     "predicate": "constrains",
+     "object": "exchange",
+     "evidence": {
+      "document_id": "2509-04097-p0001",
+      "quote": "Whilst many key exchange and digital signature systems still rely on NIST P-256 (secp256r1) and secp256k1, offering around 128-bit security, there is an increasing demand for transparent and reproducible curves at the 256-bit security level.",
+      "start": 62,
+      "end": 303,
+      "chunk_sha256": "19ae8ef114541b181d275a55ec872af550bd74d55eb218ca6802f494779f8760",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4726f51671c7c7"
+     }
+    },
+    {
+     "subject": "exchange",
+     "predicate": "supports",
+     "object": "secrecy",
+     "evidence": {
+      "document_id": "wikipedia-post-quantum-cryptography-p0036",
+      "quote": "Both the Ring-LWE key exchange and supersingular isogeny Diffie\u2013Hellman (SIDH) key exchange can support forward secrecy in one exchange with the other party.",
+      "start": 0,
+      "end": 157,
+      "chunk_sha256": "ec55ccae7b84dad5b1de932c0abdb4992dca2cc260540895a16ef26ae9b2ab17",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4918d1d0f9658a"
+     }
+    },
+    {
+     "subject": "secrecy of per nonce",
+     "predicate": "constrains",
+     "object": "Security of Elliptic Curve Digital Signature",
+     "evidence": {
+      "document_id": "2602-01491-p0001",
+      "quote": "Security of Elliptic Curve Digital Signature Algorithm (ECDSA) depends on the secrecy of the per-signature nonce.",
+      "start": 92,
+      "end": 205,
+      "chunk_sha256": "ec21de0bbc440c6f32bc964513d1227c5a7ffe109a0246eecd5cf1ceb39b0062",
+      "source_class": "source_statement",
+      "evidence_id": "ev-d3a9487e6b6875"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes secp256k1 changes exchange enough to matter."
+   ],
+   "predictions": [
+    "Changing secp256k1 shifts Security of Elliptic Curve Digital Signature."
+   ],
+   "falsification_test": "Vary secp256k1 with exchange held fixed; the extension fails if Security of Elliptic Curve Digital Signature still responds.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.25,
+    "falsifiability": 1.0,
+    "diversity": 0.3333
+   },
+   "score": 0.7742,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 2,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 1
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "applied",
+      "value": 0.8393,
+      "label": "best relation-parallel chain in the population",
+      "detail": {
+       "like": "NIST P-256 may affect Security of Elliptic Curve Digital Signature through exchange, secrecy."
+      }
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 1.0,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "NIST P-256 may affect Security of Elliptic Curve Digital Signature through exchange, secrecy."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "normalised twin-network response"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 0.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 3
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 4
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 0.25,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 4
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.7973,
+    "by_family": {
+     "logic": {
+      "mean": 0.8,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.8889,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.6845,
+      "n": 5
+     }
+    },
+    "applied": 16,
+    "support": {
+     "high": [
+      "analogical",
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic"
+     ],
+     "low": [
+      "counterfactual",
+      "deductive",
+      "rough_set"
+     ],
+     "spread": 1.0
+    },
+    "conflict": true,
+    "rationale": "supported by analogical, argumentation, case_based, causal, compositional, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual, deductive, rough_set; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.80, uncertainty 0.89, structural 0.68.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-a2cba0c521d2d06d",
+   "text": "exchange may affect Security of Elliptic Curve Digital Signature through secrecy (read as secrecy of per nonce).",
+   "pattern": "chain",
+   "subjects": [
+    "exchange"
+   ],
+   "predicate": "affects",
+   "object": "Security of Elliptic Curve Digital Signature",
+   "via": [
+    "secrecy"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "secrecy",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "exchange",
+     "predicate": "supports",
+     "object": "secrecy",
+     "evidence": {
+      "document_id": "wikipedia-post-quantum-cryptography-p0036",
+      "quote": "Both the Ring-LWE key exchange and supersingular isogeny Diffie\u2013Hellman (SIDH) key exchange can support forward secrecy in one exchange with the other party.",
+      "start": 0,
+      "end": 157,
+      "chunk_sha256": "ec55ccae7b84dad5b1de932c0abdb4992dca2cc260540895a16ef26ae9b2ab17",
+      "source_class": "source_statement",
+      "evidence_id": "ev-4918d1d0f9658a"
+     }
+    },
+    {
+     "subject": "secrecy of per nonce",
+     "predicate": "constrains",
+     "object": "Security of Elliptic Curve Digital Signature",
+     "evidence": {
+      "document_id": "2602-01491-p0001",
+      "quote": "Security of Elliptic Curve Digital Signature Algorithm (ECDSA) depends on the secrecy of the per-signature nonce.",
+      "start": 92,
+      "end": 205,
+      "chunk_sha256": "ec21de0bbc440c6f32bc964513d1227c5a7ffe109a0246eecd5cf1ceb39b0062",
+      "source_class": "source_statement",
+      "evidence_id": "ev-d3a9487e6b6875"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Compare settings where exchange differs while other inputs are matched. The hypothesis fails if Security of Elliptic Curve Digital Signature does not change with exchange, or if fixing secrecy (read as secrecy of per nonce) removes no part of the effect.",
+   "origin_id": "9afa8be035ee",
+   "origin_scores": {
+    "source_support": 0.55,
+    "deductive_relevance": 0.394,
+    "novelty": 0.482
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.3333,
+    "falsifiability": 0.7,
+    "diversity": 0.3333
+   },
+   "score": 0.7417,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": {
+    "schema": "synthesis-reasoning-panel-v1",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "coverage": 1.0,
+    "chain_strength": 1.0,
+    "not_applicable": 2,
+    "nodes": [
+     {
+      "node": "abductive",
+      "status": "applied",
+      "value": 0.6667,
+      "label": "share vs competing drivers",
+      "detail": {
+       "competing": 1
+      }
+     },
+     {
+      "node": "analogical",
+      "status": "applied",
+      "value": 0.7725,
+      "label": "best relation-parallel chain in the population",
+      "detail": {
+       "like": "secp256k1 may affect Security of Elliptic Curve Digital Signature through exchange, secrecy."
+      }
+     },
+     {
+      "node": "argumentation",
+      "status": "applied",
+      "value": 1.0,
+      "label": "accepted in grounded extension",
+      "detail": {
+       "attackers": 0
+      }
+     },
+     {
+      "node": "case_based",
+      "status": "applied",
+      "value": 1.0,
+      "label": "nearest prior candidate by outcome",
+      "detail": {
+       "like": "NIST P-256 may affect Security of Elliptic Curve Digital Signature through exchange, secrecy."
+      }
+     },
+     {
+      "node": "causal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "strongest directed-path strength"
+     },
+     {
+      "node": "compositional",
+      "status": "applied",
+      "value": 1.0,
+      "label": "composed chain truth"
+     },
+     {
+      "node": "counterfactual",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "normalised twin-network response"
+     },
+     {
+      "node": "deductive",
+      "status": "applied",
+      "value": 0.0,
+      "label": "modus-ponens derivability of the conclusion"
+     },
+     {
+      "node": "evidential",
+      "status": "applied",
+      "value": 1.0,
+      "label": "Dempster-Shafer belief over links"
+     },
+     {
+      "node": "fuzzy",
+      "status": "applied",
+      "value": 1.0,
+      "label": "chain membership (fuzzy-AND)"
+     },
+     {
+      "node": "inductive",
+      "status": "applied",
+      "value": 0.6,
+      "label": "support from distinct sources",
+      "detail": {
+       "sources": 2
+      }
+     },
+     {
+      "node": "modal",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity across source worlds",
+      "detail": {
+       "worlds": 3
+      }
+     },
+     {
+      "node": "nonmonotonic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "holds unless a source defeater is known",
+      "detail": {
+       "defeated": false
+      }
+     },
+     {
+      "node": "possibilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "necessity the chain holds"
+     },
+     {
+      "node": "probabilistic",
+      "status": "applied",
+      "value": 1.0,
+      "label": "posterior from link coverage"
+     },
+     {
+      "node": "rough_set",
+      "status": "applied",
+      "value": 0.3333,
+      "label": "conceptual tightness of the chain's terms",
+      "detail": {
+       "granules": 3
+      }
+     },
+     {
+      "node": "spatial",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no spatial regions in a relation chain"
+     },
+     {
+      "node": "temporal",
+      "status": "not_applicable",
+      "value": null,
+      "reason": "no temporal intervals or trace in a relation chain"
+     }
+    ],
+    "consensus": 0.7941,
+    "by_family": {
+     "logic": {
+      "mean": 0.8,
+      "n": 5
+     },
+     "uncertainty": {
+      "mean": 0.8778,
+      "n": 6
+     },
+     "structural": {
+      "mean": 0.6878,
+      "n": 5
+     }
+    },
+    "applied": 16,
+    "support": {
+     "high": [
+      "analogical",
+      "argumentation",
+      "case_based",
+      "causal",
+      "compositional",
+      "evidential",
+      "fuzzy",
+      "modal",
+      "nonmonotonic",
+      "possibilistic",
+      "probabilistic"
+     ],
+     "low": [
+      "counterfactual",
+      "deductive",
+      "rough_set"
+     ],
+     "spread": 1.0
+    },
+    "conflict": true,
+    "rationale": "supported by analogical, argumentation, case_based, causal, compositional, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual, deductive, rough_set; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.80, uncertainty 0.88, structural 0.69.",
+    "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+   },
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-eb02d699a6e70e81",
+   "text": "elliptic curve discrete logarithm problem and structure of abelian groups may jointly constrain protocols, so relieving one may shift the bottleneck to the other.",
+   "pattern": "convergent",
+   "subjects": [
+    "elliptic curve discrete logarithm problem",
+    "structure of abelian groups"
+   ],
+   "predicate": "co_constrain",
+   "object": "protocols",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "protocol",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "elliptic curve discrete logarithm problem",
+     "predicate": "constrains",
+     "object": "protocols",
+     "evidence": {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "source_class": "source_statement",
+      "evidence_id": "ev-80871026d782bf"
+     }
+    },
+    {
+     "subject": "structure of abelian groups",
+     "predicate": "constrains",
+     "object": "public key exchange protocols",
+     "evidence": {
+      "document_id": "1103-4093-p0001",
+      "quote": "Most common public key cryptosystems and public key exchange protocols presently in use, such as the RSA algorithm, Diffie-Hellman, and elliptic curve methods are number theory based and hence depend on the structure of abelian groups.",
+      "start": 76,
+      "end": 311,
+      "chunk_sha256": "15533713ae4200f6e9ef7fb38b264e2a9295a35b296ae2237103d3861dba723e",
+      "source_class": "source_statement",
+      "evidence_id": "ev-ba7cab156bf0d6"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity."
+   ],
+   "predictions": [],
+   "falsification_test": "Relieve elliptic curve discrete logarithm problem alone while measuring protocols. The hypothesis fails if protocols keeps improving without structure of abelian groups becoming the binding limit, or if relieving structure of abelian groups alone has no effect.",
+   "origin_id": "b1aa6a88c833",
+   "origin_scores": {
+    "source_support": 0.55,
+    "deductive_relevance": 0.678,
+    "novelty": 0.6
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "1103-4093-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 1.0,
+    "coherence": 1.0,
+    "novelty": 0.3,
+    "specificity": 0.6667,
+    "falsifiability": 0.7,
+    "diversity": 0.3333
+   },
+   "score": 0.7317,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-a8b312f7ee7fd12d",
+   "text": "elliptic curve discrete logarithm problem and structure of abelian groups may affect Securing the massive, long-lived data streams through protocols.",
+   "pattern": "convergent",
+   "subjects": [
+    "elliptic curve discrete logarithm problem",
+    "structure of abelian groups"
+   ],
+   "predicate": "affects",
+   "object": "Securing the massive, long-lived data streams",
+   "via": [
+    "protocols"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "protocols",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-eb02d699a6e70e81"
+   ],
+   "inherited": [
+    "elliptic curve discrete logarithm problem and structure of abelian groups may jointly constrain protocols, so relieving one may shift the bottleneck to the other."
+   ],
+   "added": "Downstream consequence on Securing the massive, long-lived data streams through protocols",
+   "premises": [
+    {
+     "subject": "elliptic curve discrete logarithm problem",
+     "predicate": "constrains",
+     "object": "protocols",
+     "evidence": {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "source_class": "source_statement",
+      "evidence_id": "ev-80871026d782bf"
+     }
+    },
+    {
+     "subject": "structure of abelian groups",
+     "predicate": "constrains",
+     "object": "public key exchange protocols",
+     "evidence": {
+      "document_id": "1103-4093-p0001",
+      "quote": "Most common public key cryptosystems and public key exchange protocols presently in use, such as the RSA algorithm, Diffie-Hellman, and elliptic curve methods are number theory based and hence depend on the structure of abelian groups.",
+      "start": 76,
+      "end": 311,
+      "chunk_sha256": "15533713ae4200f6e9ef7fb38b264e2a9295a35b296ae2237103d3861dba723e",
+      "source_class": "source_statement",
+      "evidence_id": "ev-ba7cab156bf0d6"
+     }
+    },
+    {
+     "subject": "protocols",
+     "predicate": "constrains",
+     "object": "Securing the massive, long-lived data streams",
+     "evidence": {
+      "document_id": "2511-15272-p0001",
+      "quote": "Securing the massive, long-lived data streams from these systems requires protocols that are both quantum-resistant and highly scalable.",
+      "start": 210,
+      "end": 346,
+      "chunk_sha256": "cda9e71d6ce369bfa3c2b7add600747bf5b54757fb6678fe9bc5ad9bf4156937",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1ef303d0ec5f89"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "Assumes the effect on protocols is large enough to move Securing the massive, long-lived data streams."
+   ],
+   "predictions": [
+    "Settings with higher elliptic curve discrete logarithm problem and structure of abelian groups show a shifted Securing the massive, long-lived data streams."
+   ],
+   "falsification_test": "Hold protocols fixed; the extension fails if Securing the massive, long-lived data streams still responds, or if Securing the massive, long-lived data streams does not respond when protocols changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.3,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.75,
+    "falsifiability": 1.0,
+    "diversity": 0.3333
+   },
+   "score": 0.6742,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": {
+    "lead_status": "coverage_gap",
+    "verdict": "unsupported",
+    "research_actions": [
+     "add_sources",
+     "8c9228ffd2cd8fad",
+     "5968462cf2638b54",
+     "0386c6d36eeab04a"
+    ],
+    "incomplete": false
+   },
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-e26afce85cedc77f",
+   "text": "elliptic curve discrete logarithm problem and structure of abelian groups may affect total delay of authentication phase through protocols.",
+   "pattern": "convergent",
+   "subjects": [
+    "elliptic curve discrete logarithm problem",
+    "structure of abelian groups"
+   ],
+   "predicate": "affects",
+   "object": "total delay of authentication phase",
+   "via": [
+    "protocols"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "protocols",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-eb02d699a6e70e81"
+   ],
+   "inherited": [
+    "elliptic curve discrete logarithm problem and structure of abelian groups may jointly constrain protocols, so relieving one may shift the bottleneck to the other."
+   ],
+   "added": "Downstream consequence on total delay of authentication phase through protocols",
+   "premises": [
+    {
+     "subject": "elliptic curve discrete logarithm problem",
+     "predicate": "constrains",
+     "object": "protocols",
+     "evidence": {
+      "document_id": "2501-13733-p0001",
+      "quote": "These protocols depend on the elliptic curve discrete logarithm problem, which could be efficiently solved on a sufficiently powerful quantum computer using the Shor algorithm.",
+      "start": 392,
+      "end": 568,
+      "chunk_sha256": "fe595fd4895693005aad8ebfa066720558d920781981d60d9333a5feb16a3b3f",
+      "source_class": "source_statement",
+      "evidence_id": "ev-80871026d782bf"
+     }
+    },
+    {
+     "subject": "structure of abelian groups",
+     "predicate": "constrains",
+     "object": "public key exchange protocols",
+     "evidence": {
+      "document_id": "1103-4093-p0001",
+      "quote": "Most common public key cryptosystems and public key exchange protocols presently in use, such as the RSA algorithm, Diffie-Hellman, and elliptic curve methods are number theory based and hence depend on the structure of abelian groups.",
+      "start": 76,
+      "end": 311,
+      "chunk_sha256": "15533713ae4200f6e9ef7fb38b264e2a9295a35b296ae2237103d3861dba723e",
+      "source_class": "source_statement",
+      "evidence_id": "ev-ba7cab156bf0d6"
+     }
+    },
+    {
+     "subject": "protocol",
+     "predicate": "decreases",
+     "object": "total delay of authentication phase",
+     "evidence": {
+      "document_id": "2208-00901-p0001",
+      "quote": "The protocol not only meets the pre-defined security requirements, but also reduces the total delay of the authentication phase based on the pre-negotiation and fewer authentication transmission.",
+      "start": 959,
+      "end": 1154,
+      "chunk_sha256": "e8c3cc993e6df336a21c7a1bdf510dba8c757796774f58846de0ddfc2d457a5e",
+      "source_class": "source_statement",
+      "evidence_id": "ev-1087fd63956519"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "Assumes the effect on protocols is large enough to move total delay of authentication phase."
+   ],
+   "predictions": [
+    "Settings with higher elliptic curve discrete logarithm problem and structure of abelian groups show a shifted total delay of authentication phase."
+   ],
+   "falsification_test": "Hold protocols fixed; the extension fails if total delay of authentication phase still responds, or if total delay of authentication phase does not respond when protocols changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "absent_explicit_claim",
+    "value": 1.0,
+    "scope": "inspected corpus; lexical check; paraphrases are not detected",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.3,
+    "coherence": 0.6,
+    "novelty": 1.0,
+    "specificity": 0.75,
+    "falsifiability": 1.0,
+    "diversity": 0.3333
+   },
+   "score": 0.6742,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": {
+    "lead_status": "coverage_gap",
+    "verdict": "unsupported",
+    "research_actions": [
+     "add_sources",
+     "8c9228ffd2cd8fad",
+     "5968462cf2638b54",
+     "0386c6d36eeab04a"
+    ],
+    "incomplete": false
+   },
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-cac7d37457ec73d3",
+   "text": "deployed cryptocurrencies and privacy protocols may affect blockchain platforms through elliptic curve cryptography.",
+   "pattern": "divergent",
+   "subjects": [
+    "deployed cryptocurrencies",
+    "privacy protocols"
+   ],
+   "predicate": "affects",
+   "object": "blockchain platforms",
+   "via": [
+    "elliptic curve cryptography"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "elliptic curve cryptography",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-6fd67dcb8aeec310"
+   ],
+   "inherited": [
+    "deployed cryptocurrencies and privacy protocols may move together because both depend on elliptic curve cryptography."
+   ],
+   "added": "Downstream consequence on blockchain platforms through elliptic curve cryptography",
+   "premises": [
+    {
+     "subject": "elliptic curve cryptography",
+     "predicate": "constrains",
+     "object": "deployed cryptocurrencies",
+     "evidence": {
+      "document_id": "2601-17785-p0001",
+      "quote": "In the current scenario, most deployed cryptocurrencies and blockchain platforms rely on elliptic-curve cryptography, which is vulnerable to quantum attacks due to Shor's algorithm.",
+      "start": 218,
+      "end": 399,
+      "chunk_sha256": "1677f053b650e83db7137a75c5cda14ed0d8e1a0b52665ee5a989729d6957a6d",
+      "source_class": "source_statement",
+      "evidence_id": "ev-000650c278780f"
+     }
+    },
+    {
+     "subject": "elliptic curve cryptography",
+     "predicate": "constrains",
+     "object": "privacy protocols",
+     "evidence": {
+      "document_id": "2608-22645-p0001",
+      "quote": "Public blockchains expose the complete transaction graph, and the privacy protocols deployed to obscure it rely almost exclusively on elliptic-curve cryptography, whose discrete-logarithm foundations fall to Shor's algorithm.",
+      "start": 127,
+      "end": 352,
+      "chunk_sha256": "37f6e8a2a04d41d6f989715adb6819012babea6b64611edb6f9fe198bdd74664",
+      "source_class": "source_statement",
+      "evidence_id": "ev-b08dbfc892d6f1"
+     }
+    },
+    {
+     "subject": "elliptic curve cryptography",
+     "predicate": "constrains",
+     "object": "blockchain platforms",
+     "evidence": {
+      "document_id": "2601-17785-p0001",
+      "quote": "In the current scenario, most deployed cryptocurrencies and blockchain platforms rely on elliptic-curve cryptography, which is vulnerable to quantum attacks due to Shor's algorithm.",
+      "start": 218,
+      "end": 399,
+      "chunk_sha256": "1677f053b650e83db7137a75c5cda14ed0d8e1a0b52665ee5a989729d6957a6d",
+      "source_class": "source_statement",
+      "evidence_id": "ev-000650c278780f"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "Assumes the effect on elliptic curve cryptography is large enough to move blockchain platforms."
+   ],
+   "predictions": [
+    "Settings with higher deployed cryptocurrencies and privacy protocols show a shifted blockchain platforms."
+   ],
+   "falsification_test": "Hold elliptic curve cryptography fixed; the extension fails if blockchain platforms still responds, or if blockchain platforms does not respond when elliptic curve cryptography changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2601-17785-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.3333,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 1.0,
+    "diversity": 0.25
+   },
+   "score": 0.5758,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-f066fae1358cb116",
+   "text": "blockchain platforms and privacy protocols may affect deployed cryptocurrencies through elliptic curve cryptography.",
+   "pattern": "divergent",
+   "subjects": [
+    "blockchain platforms",
+    "privacy protocols"
+   ],
+   "predicate": "affects",
+   "object": "deployed cryptocurrencies",
+   "via": [
+    "elliptic curve cryptography"
+   ],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "elliptic curve cryptography",
+   "producer": "cpu_synthesis",
+   "model": null,
+   "operator": "downstream_extension",
+   "generation": 1,
+   "parent_ids": [
+    "cand-dc1d1a7b1d86b611"
+   ],
+   "inherited": [
+    "blockchain platforms and privacy protocols may move together because both depend on elliptic curve cryptography."
+   ],
+   "added": "Downstream consequence on deployed cryptocurrencies through elliptic curve cryptography",
+   "premises": [
+    {
+     "subject": "elliptic curve cryptography",
+     "predicate": "constrains",
+     "object": "blockchain platforms",
+     "evidence": {
+      "document_id": "2601-17785-p0001",
+      "quote": "In the current scenario, most deployed cryptocurrencies and blockchain platforms rely on elliptic-curve cryptography, which is vulnerable to quantum attacks due to Shor's algorithm.",
+      "start": 218,
+      "end": 399,
+      "chunk_sha256": "1677f053b650e83db7137a75c5cda14ed0d8e1a0b52665ee5a989729d6957a6d",
+      "source_class": "source_statement",
+      "evidence_id": "ev-000650c278780f"
+     }
+    },
+    {
+     "subject": "elliptic curve cryptography",
+     "predicate": "constrains",
+     "object": "privacy protocols",
+     "evidence": {
+      "document_id": "2608-22645-p0001",
+      "quote": "Public blockchains expose the complete transaction graph, and the privacy protocols deployed to obscure it rely almost exclusively on elliptic-curve cryptography, whose discrete-logarithm foundations fall to Shor's algorithm.",
+      "start": 127,
+      "end": 352,
+      "chunk_sha256": "37f6e8a2a04d41d6f989715adb6819012babea6b64611edb6f9fe198bdd74664",
+      "source_class": "source_statement",
+      "evidence_id": "ev-b08dbfc892d6f1"
+     }
+    },
+    {
+     "subject": "elliptic curve cryptography",
+     "predicate": "constrains",
+     "object": "deployed cryptocurrencies",
+     "evidence": {
+      "document_id": "2601-17785-p0001",
+      "quote": "In the current scenario, most deployed cryptocurrencies and blockchain platforms rely on elliptic-curve cryptography, which is vulnerable to quantum attacks due to Shor's algorithm.",
+      "start": 218,
+      "end": 399,
+      "chunk_sha256": "1677f053b650e83db7137a75c5cda14ed0d8e1a0b52665ee5a989729d6957a6d",
+      "source_class": "source_statement",
+      "evidence_id": "ev-000650c278780f"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "Assumes the effect on elliptic curve cryptography is large enough to move deployed cryptocurrencies."
+   ],
+   "predictions": [
+    "Settings with higher blockchain platforms and privacy protocols show a shifted deployed cryptocurrencies."
+   ],
+   "falsification_test": "Hold elliptic curve cryptography fixed; the extension fails if deployed cryptocurrencies still responds, or if deployed cryptocurrencies does not respond when elliptic curve cryptography changes.",
+   "origin_id": null,
+   "origin_scores": {},
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2601-17785-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.3333,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 1.0,
+    "diversity": 0.25
+   },
+   "score": 0.5758,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-6fd67dcb8aeec310",
+   "text": "deployed cryptocurrencies and privacy protocols may move together because both depend on elliptic curve cryptography.",
+   "pattern": "divergent",
+   "subjects": [
+    "deployed cryptocurrencies",
+    "privacy protocols"
+   ],
+   "predicate": "common_driver",
+   "object": "elliptic curve cryptography",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "elliptic curve cryptography",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "elliptic curve cryptography",
+     "predicate": "constrains",
+     "object": "deployed cryptocurrencies",
+     "evidence": {
+      "document_id": "2601-17785-p0001",
+      "quote": "In the current scenario, most deployed cryptocurrencies and blockchain platforms rely on elliptic-curve cryptography, which is vulnerable to quantum attacks due to Shor's algorithm.",
+      "start": 218,
+      "end": 399,
+      "chunk_sha256": "1677f053b650e83db7137a75c5cda14ed0d8e1a0b52665ee5a989729d6957a6d",
+      "source_class": "source_statement",
+      "evidence_id": "ev-000650c278780f"
+     }
+    },
+    {
+     "subject": "elliptic curve cryptography",
+     "predicate": "constrains",
+     "object": "privacy protocols",
+     "evidence": {
+      "document_id": "2608-22645-p0001",
+      "quote": "Public blockchains expose the complete transaction graph, and the privacy protocols deployed to obscure it rely almost exclusively on elliptic-curve cryptography, whose discrete-logarithm foundations fall to Shor's algorithm.",
+      "start": 127,
+      "end": 352,
+      "chunk_sha256": "37f6e8a2a04d41d6f989715adb6819012babea6b64611edb6f9fe198bdd74664",
+      "source_class": "source_statement",
+      "evidence_id": "ev-b08dbfc892d6f1"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+   ],
+   "predictions": [],
+   "falsification_test": "Track deployed cryptocurrencies and privacy protocols across periods where elliptic curve cryptography changes and where it does not. The hypothesis fails if they co-vary just as strongly when elliptic curve cryptography is held fixed.",
+   "origin_id": "657e08b435ed",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.426,
+    "novelty": 0.668
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2601-17785-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 0.25
+   },
+   "score": 0.4475,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  },
+  {
+   "schema": "discovery-candidate-v1",
+   "candidate_id": "cand-dc1d1a7b1d86b611",
+   "text": "blockchain platforms and privacy protocols may move together because both depend on elliptic curve cryptography.",
+   "pattern": "divergent",
+   "subjects": [
+    "blockchain platforms",
+    "privacy protocols"
+   ],
+   "predicate": "common_driver",
+   "object": "elliptic curve cryptography",
+   "via": [],
+   "polarity": "positive",
+   "modality": "hypothetical",
+   "scope": "authorized snapshot",
+   "mechanism": "elliptic curve cryptography",
+   "producer": "frontier",
+   "model": null,
+   "operator": "seed",
+   "generation": 0,
+   "parent_ids": [],
+   "inherited": [],
+   "added": "",
+   "premises": [
+    {
+     "subject": "elliptic curve cryptography",
+     "predicate": "constrains",
+     "object": "blockchain platforms",
+     "evidence": {
+      "document_id": "2601-17785-p0001",
+      "quote": "In the current scenario, most deployed cryptocurrencies and blockchain platforms rely on elliptic-curve cryptography, which is vulnerable to quantum attacks due to Shor's algorithm.",
+      "start": 218,
+      "end": 399,
+      "chunk_sha256": "1677f053b650e83db7137a75c5cda14ed0d8e1a0b52665ee5a989729d6957a6d",
+      "source_class": "source_statement",
+      "evidence_id": "ev-000650c278780f"
+     }
+    },
+    {
+     "subject": "elliptic curve cryptography",
+     "predicate": "constrains",
+     "object": "privacy protocols",
+     "evidence": {
+      "document_id": "2608-22645-p0001",
+      "quote": "Public blockchains expose the complete transaction graph, and the privacy protocols deployed to obscure it rely almost exclusively on elliptic-curve cryptography, whose discrete-logarithm foundations fall to Shor's algorithm.",
+      "start": 127,
+      "end": 352,
+      "chunk_sha256": "37f6e8a2a04d41d6f989715adb6819012babea6b64611edb6f9fe198bdd74664",
+      "source_class": "source_statement",
+      "evidence_id": "ev-b08dbfc892d6f1"
+     }
+    }
+   ],
+   "assumptions": [
+    "Assumes each cited relation holds in the same setting and that effects carry across the shared term."
+   ],
+   "predictions": [],
+   "falsification_test": "Track blockchain platforms and privacy protocols across periods where elliptic curve cryptography changes and where it does not. The hypothesis fails if they co-vary just as strongly when elliptic curve cryptography is held fixed.",
+   "origin_id": "1995c80f1f39",
+   "origin_scores": {
+    "source_support": 0.8,
+    "deductive_relevance": 0.415,
+    "novelty": 0.668
+   },
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "gate": "passed",
+   "gate_reasons": [],
+   "novelty": {
+    "corpus": "endpoints_co_mentioned",
+    "value": 0.3,
+    "document_id": "2601-17785-p0001",
+    "scope": "inspected corpus; lexical co-mention, may be stated in other words",
+    "run": "distinct_from_prior_candidates",
+    "external": "not_assessed"
+   },
+   "scores": {
+    "evidence": 0.0,
+    "coherence": 0.6,
+    "novelty": 0.3,
+    "specificity": 1.0,
+    "falsifiability": 0.7,
+    "diversity": 0.25
+   },
+   "score": 0.4475,
+   "score_coverage": 1.0,
+   "score_note": "Provisional weighted ranking, not a probability of truth; unknown dimensions excluded.",
+   "deepen": null,
+   "reasoning": null,
+   "evaluator": "discovery-synthesis-v1"
+  }
+ ],
+ "generations": [
+  {
+   "generation": 0,
+   "population": 5,
+   "archive": 14,
+   "best_score": 0.815,
+   "mechanisms": 4,
+   "new": 14
+  },
+  {
+   "generation": 1,
+   "population": 12,
+   "archive": 21,
+   "best_score": 0.8492,
+   "mechanisms": 5,
+   "new": 7,
+   "exhausted": true
+  },
+  {
+   "generation": 2,
+   "population": 12,
+   "archive": 21,
+   "best_score": 0.8492,
+   "mechanisms": 5,
+   "new": 0
+  }
+ ],
+ "producers": {
+  "frontier": {
+   "producer": "frontier",
+   "status": "hypotheses",
+   "returned": 14,
+   "survivors": 14,
+   "relation_edges": 692,
+   "scoped_edges": 182,
+   "candidates_generated": 561,
+   "candidates_passed": {
+    "abductive": 294,
+    "deductive": 294,
+    "pre_thinker": 14
+   },
+   "candidates_rejected": {
+    "abductive:incoherent_composition": 2,
+    "abductive:no_explanatory_relation": 26,
+    "abductive:polysemous_hub": 89,
+    "abductive:unrelated_bridge": 150,
+    "pre_thinker:artefact": 34,
+    "pre_thinker:circular": 2,
+    "pre_thinker:generic_term": 2,
+    "pre_thinker:malformed": 224,
+    "pre_thinker:restates_source": 1,
+    "pre_thinker:single_source": 17
+   },
+   "topic_terms": [
+    "elliptic",
+    "curve",
+    "discrete",
+    "logarithm",
+    "problem"
+   ],
+   "focus_terms": [
+    "elliptic",
+    "curve",
+    "discrete",
+    "logarithm"
+   ],
+   "topic_match": {
+    "focus_terms": [
+     "curve",
+     "discrete",
+     "elliptic",
+     "logarithm"
+    ],
+    "matched_chunks": 1228,
+    "on_topic_share": 0.43,
+    "drift_warning": null
+   },
+   "incomplete": false,
+   "stop_reason": null
+  },
+  "invention": {
+   "producer": "invention",
+   "status": "research_question",
+   "returned": 0,
+   "relationships": 0,
+   "complete": true,
+   "reasoning_recovery": {
+    "schema": "reasoning-recovery-v1",
+    "topic": "the elliptic curve discrete logarithm problem",
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "nodes_used": [
+     "fuzzy",
+     "inductive",
+     "evidential",
+     "abductive"
+    ],
+    "leads": [
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "the elliptic curve discrete logarithm problem is conceptually close to \u201clog\u2061(q+1\u201d (membership 0.45); that term constrains \u201ccomputation of Q\u201d in the sources.",
+      "confidence": 0.4497,
+      "membership": 0.4497,
+      "anchor": "log\u2061(q+1",
+      "relation": "constrains",
+      "endpoint": "computation of Q",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "wikipedia-counting-points-on-elliptic-curves-p0010",
+        "quote": "The computation of Q requires log\u2061(q+1) doublings and w additions, where w is the number of nonzero digits in the binary representation of q+1; note that knowledge of the jP and 2mP allows us to reduce the number of doublings.",
+        "start": 234,
+        "end": 460
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.4497,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.7248
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "the elliptic curve discrete logarithm problem is conceptually close to \u201clog2(d\u201d (membership 0.39); that term constrains \u201calgorithm\u201d in the sources.",
+      "confidence": 0.387,
+      "membership": 0.387,
+      "anchor": "log2(d",
+      "relation": "constrains",
+      "endpoint": "algorithm",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "wikipedia-elliptic-curve-point-multiplication-p0015",
+        "quote": "This algorithm requires log2(d) iterations of point doubling and addition to compute the full point multiplication.",
+        "start": 0,
+        "end": 115
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.387,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6935
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "the elliptic curve discrete logarithm problem is conceptually close to \u201cO(log4q\u201d (membership 0.38); that term constrains \u201cmultiplication\u201d in the sources.",
+      "confidence": 0.3813,
+      "membership": 0.3813,
+      "anchor": "O(log4q",
+      "relation": "constrains",
+      "endpoint": "multiplication",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "wikipedia-schoof-s-algorithm-p0027",
+        "quote": "Thus each multiplication in the ring R requires O(log4q) multiplications in \ud835\udd3dq which in turn requires O(log2q) bit operations.",
+        "start": 479,
+        "end": 605
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3813,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6906
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "the elliptic curve discrete logarithm problem is conceptually close to \u201cfewer modular multiplications\u201d (membership 0.35); that term constrains \u201cuse of Edwards curves\u201d in the sources.",
+      "confidence": 0.3457,
+      "membership": 0.3457,
+      "anchor": "fewer modular multiplications",
+      "relation": "constrains",
+      "endpoint": "use of Edwards curves",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "wikipedia-lenstra-elliptic-curve-factorization-p0038",
+        "quote": "The use of Edwards curves needs fewer modular multiplications and less time than the use of Montgomery curves or Weierstrass curves (other used methods).",
+        "start": 0,
+        "end": 153
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3457,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6728
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "the elliptic curve discrete logarithm problem is conceptually close to \u201cproposed modular exponentiation circuit\u201d (membership 0.32); that term constrains \u201c$9n+2$ qubits\u201d in the sources.",
+      "confidence": 0.3153,
+      "membership": 0.3153,
+      "anchor": "proposed modular exponentiation circuit",
+      "relation": "constrains",
+      "endpoint": "$9n+2$ qubits",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "1207-0511-p0001",
+        "quote": "The proposed modular exponentiation circuit has a depth of about $2000n^{2}$ and requires $9n+2$ qubits, where $n$ is the number of bits of the classical number to be factored.",
+        "start": 654,
+        "end": 830
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3153,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6577
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "the elliptic curve discrete logarithm problem is conceptually close to \u201cEfficient finite field -\u201d (membership 0.31); that term increases \u201ctwo orders of magnitude energy savings\u201d in the sources.",
+      "confidence": 0.3111,
+      "membership": 0.3111,
+      "anchor": "Efficient finite field -",
+      "relation": "increases",
+      "endpoint": "two orders of magnitude energy savings",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "2201-07496-p0001",
+        "quote": "Efficient finite field arithmetic and algorithm-architecture co-optimizations together enable two orders of magnitude energy savings.",
+        "start": 216,
+        "end": 349
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3111,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.6556
+      }
+     },
+     {
+      "schema": "fuzzy-conceptual-recovery-v1",
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "index_write": false,
+      "text": "the elliptic curve discrete logarithm problem is conceptually close to \u201cp}{\\log Q}\\right)$\u201d (membership 0.30); that term decreases \u201cmethod\u201d in the sources.",
+      "confidence": 0.3039,
+      "membership": 0.3039,
+      "anchor": "p}{\\log Q}\\right)$",
+      "relation": "decreases",
+      "endpoint": "method",
+      "hops": 1,
+      "evidence": [
+       {
+        "document_id": "2505-01845-p0001",
+        "quote": "The method reduces the time complexity from $\u0398(Q \\log p)$ to $\u0398\\left(\\frac{Q \\log p}{\\log Q}\\right)$ and achieves a memory complexity of $\u0398\\left(\\frac{Q \\log p}{\\log^2 Q}\\right)$.",
+        "start": 464,
+        "end": 643
+       }
+      ],
+      "ensemble": {
+       "fuzzy_membership": 0.3039,
+       "sources": 1,
+       "inductive_support": 0.5,
+       "evidential_belief": 0.652
+      }
+     }
+    ],
+    "status": "advisory_leads",
+    "neighbourhood": [
+     {
+      "term": "log\u2061(q+1",
+      "cosine": 0.7524,
+      "membership": 0.4497
+     },
+     {
+      "term": "log2(d",
+      "cosine": 0.7242,
+      "membership": 0.387
+     },
+     {
+      "term": "O(log4q",
+      "cosine": 0.7216,
+      "membership": 0.3813
+     },
+     {
+      "term": "fewer modular multiplications",
+      "cosine": 0.7055,
+      "membership": 0.3457
+     },
+     {
+      "term": "proposed modular exponentiation circuit",
+      "cosine": 0.6919,
+      "membership": 0.3153
+     },
+     {
+      "term": "Efficient finite field -",
+      "cosine": 0.69,
+      "membership": 0.3111
+     },
+     {
+      "term": "p}{\\log Q}\\right)$",
+      "cosine": 0.6868,
+      "membership": 0.3039
+     },
+     {
+      "term": "Elkies primes",
+      "cosine": 0.6801,
+      "membership": 0.2891
+     },
+     {
+      "term": "low power modular arithmetic unit",
+      "cosine": 0.6752,
+      "membership": 0.2781
+     },
+     {
+      "term": "few integer",
+      "cosine": 0.6688,
+      "membership": 0.2641
+     }
+    ]
+   }
+  }
+ },
+ "producer_contributions": {
+  "cpu_synthesis": 7,
+  "frontier": 5
+ },
+ "diagnostics": {
+  "source_rows": 3038,
+  "seed_candidates": 14,
+  "surviving_candidates": 12,
+  "reasoning_requested": 5,
+  "reasoning_completed": 5
+ },
+ "operator_contributions": {
+  "competing_explanation": 1,
+  "downstream_extension": 4,
+  "upstream_extension": 2
+ },
+ "synthesized_in_final": 7,
+ "rejected": 9,
+ "rejected_reasons": {
+  "duplicate": 9
+ },
+ "quarantined": [
+  {
+   "candidate_id": "cand-bc26db2e0162fe51",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "computational intractability of integer factorization may constrain interesting questions through security of modern public key cryptographic (read as security of candidate cryptographic trilinear maps)."
+  },
+  {
+   "candidate_id": "cand-9cd182bebd4c9b94",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "deployed systems and digital signature systems may move together because both depend on NIST P-256."
+  },
+  {
+   "candidate_id": "cand-d7663c2c09005fbf",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "deployed systems and exchange may move together because both depend on NIST P-256."
+  },
+  {
+   "candidate_id": "cand-f8340d746d707521",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "deployed systems and digital signature systems may move together because both depend on secp256k1."
+  },
+  {
+   "candidate_id": "cand-b1625e086b64ca59",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "basic strategy and CRT decomposition may both reduce cost, and their gains may overlap rather than add up."
+  },
+  {
+   "candidate_id": "cand-64444fa6068a678b",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "cost may constrain security of trilinear maps through computational complexity (read as computational complexity of trapdoor discrete logarithm)."
+  },
+  {
+   "candidate_id": "cand-f1af16f09133c646",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "NIST P-256 may affect secrecy through exchange."
+  },
+  {
+   "candidate_id": "cand-d2b2510688936472",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "deployed systems and exchange may move together because both depend on secp256k1."
+  },
+  {
+   "candidate_id": "cand-aeef1052db62cf95",
+   "reasons": [
+    "outside the objective's terms"
+   ],
+   "text": "secp256k1 may affect secrecy through exchange."
+  }
+ ],
+ "deepened": 3,
+ "reasoned": 5,
+ "weights": {
+  "evidence": 0.25,
+  "coherence": 0.2,
+  "novelty": 0.2,
+  "specificity": 0.15,
+  "falsifiability": 0.15,
+  "diversity": 0.05
+ },
+ "options": {
+  "max_generations": 3,
+  "population": 30,
+  "max_new": 60,
+  "max_seconds": 120.0,
+  "per_mechanism": 3,
+  "deepen_top": 3,
+  "plateau": 2,
+  "external_calls": 6,
+  "min_improvement": 0.01,
+  "reasoning_top": 5,
+  "external": false,
+  "producers": [
+   "frontier",
+   "invention"
+  ]
+ },
+ "novelty_scope": "inspected corpus only (lexical); not worldwide novelty; external prior art not assessed",
+ "stop_reason": "converged",
+ "incomplete": false,
+ "elapsed_seconds": 22.806,
+ "conceptual_frontier": {
+  "schema": "conceptual-frontier-v1",
+  "topic": "the elliptic curve discrete logarithm problem",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "candidates": [],
+  "rotations": [],
+  "status": "insufficient_evidence",
+  "stop_reason": "no_structural_mapping",
+  "budget_usage": {
+   "rounds": 0,
+   "candidates": 5,
+   "edges": 3,
+   "bytes": 1121
+  },
+  "diagnostics": {
+   "source_rows": 24,
+   "relation_edges": 3,
+   "alignments_checked": 2,
+   "best_alignment": 0.4913007439260247,
+   "minimum_alignment": 0.75,
+   "accepted_mappings": 0
+  }
+ },
+ "report": "Discovery synthesis on 'the elliptic curve discrete logarithm problem': 12 UNVERIFIED_HYPOTHESIS leads after 2 generation(s); stop reason: converged.\nNone is established; each needs the listed test. Novelty is checked only against the inspected sources.\n1. [UNVERIFIED_HYPOTHESIS] elliptic curve cryptography and elliptic curve discrete logarithm problem may jointly constrain privacy protocols, so relieving one may shift the bottleneck to the other. (seed, frontier; score 0.81, coverage 1.00)\n   Established premises: 2608-22645-p0001, 2501-13733-p0001.\n   Disproof test: Relieve elliptic curve cryptography alone while measuring privacy protocols. The hypothesis fails if privacy protocols keeps improving without elliptic curve discrete logarithm problem becoming the binding limit, or if relieving elliptic curve discrete logarithm problem alone has no effect.\n   Deepen: needs_review.\n   Reasoning nodes: consensus 0.9663 across 14 applicable modes (4 n/a); advisory, not a probability.\n2. [UNVERIFIED_HYPOTHESIS] NIST P-256 may affect Security of Elliptic Curve Digital Signature through exchange, secrecy. (upstream_extension, cpu_synthesis; score 0.81, coverage 1.00)\n   Established premises: 2509-04097-p0001, wikipedia-post-quantum-cryptography-p0036, 2602-01491-p0001.\n   Speculative step: Upstream driver NIST P-256 acting through exchange.\n   Disproof test: Vary NIST P-256 with exchange held fixed; the extension fails if Security of Elliptic Curve Digital Signature still responds.\n   Reasoning nodes: consensus 0.7973 across 16 applicable modes (2 n/a); advisory, not a probability.\n3. [UNVERIFIED_HYPOTHESIS] secrecy of per nonce may explain changes in Security of Elliptic Curve Digital Signature that are attributed to exchange. (competing_explanation, cpu_synthesis; score 0.78, coverage 1.00)\n   Established premises: 2602-01491-p0001.\n   Speculative step: Competing driver secrecy of per nonce of Security of Elliptic Curve Digital Signature.\n   Disproof test: Hold secrecy of per nonce fixed; the competing explanation fails if the parent effect is unchanged.\n   Reasoning nodes: consensus 0.9108 across 16 applicable modes (2 n/a); advisory, not a probability.\n4. [UNVERIFIED_HYPOTHESIS] secp256k1 may affect Security of Elliptic Curve Digital Signature through exchange, secrecy. (upstream_extension, cpu_synthesis; score 0.77, coverage 1.00)\n   Established premises: 2509-04097-p0001, wikipedia-post-quantum-cryptography-p0036, 2602-01491-p0001.\n   Speculative step: Upstream driver secp256k1 acting through exchange.\n   Disproof test: Vary secp256k1 with exchange held fixed; the extension fails if Security of Elliptic Curve Digital Signature still responds.\n   Reasoning nodes: consensus 0.7973 across 16 applicable modes (2 n/a); advisory, not a probability.\n5. [UNVERIFIED_HYPOTHESIS] exchange may affect Security of Elliptic Curve Digital Signature through secrecy (read as secrecy of per nonce). (seed, frontier; score 0.74, coverage 1.00)\n   Established premises: wikipedia-post-quantum-cryptography-p0036, 2602-01491-p0001.\n   Disproof test: Compare settings where exchange differs while other inputs are matched. The hypothesis fails if Security of Elliptic Curve Digital Signature does not change with exchange, or if fixing secrecy (read as secrecy of per nonce) removes no part of the effect.\n   Reasoning nodes: consensus 0.7941 across 16 applicable modes (2 n/a); advisory, not a probability.\n6. [UNVERIFIED_HYPOTHESIS] elliptic curve discrete logarithm problem and structure of abelian groups may jointly constrain protocols, so relieving one may shift the bottleneck to the other. (seed, frontier; score 0.73, coverage 1.00)\n   Established premises: 2501-13733-p0001, 1103-4093-p0001.\n   Disproof test: Relieve elliptic curve discrete logarithm problem alone while measuring protocols. The hypothesis fails if protocols keeps improving without structure of abelian groups becoming the binding limit, or if relieving structure of abelian groups alone has no effect.\n7. [UNVERIFIED_HYPOTHESIS] elliptic curve discrete logarithm problem and structure of abelian groups may affect Securing the massive, long-lived data streams through protocols. (downstream_extension, cpu_synthesis; score 0.67, coverage 1.00)\n   Established premises: 2501-13733-p0001, 1103-4093-p0001, 2511-15272-p0001.\n   Speculative step: Downstream consequence on Securing the massive, long-lived data streams through protocols.\n   Disproof test: Hold protocols fixed; the extension fails if Securing the massive, long-lived data streams still responds, or if Securing the massive, long-lived data streams does not respond when protocols changes.\n   Deepen: coverage_gap.\n8. [UNVERIFIED_HYPOTHESIS] elliptic curve discrete logarithm problem and structure of abelian groups may affect total delay of authentication phase through protocols. (downstream_extension, cpu_synthesis; score 0.67, coverage 1.00)\n   Established premises: 2501-13733-p0001, 1103-4093-p0001, 2208-00901-p0001.\n   Speculative step: Downstream consequence on total delay of authentication phase through protocols.\n   Disproof test: Hold protocols fixed; the extension fails if total delay of authentication phase still responds, or if total delay of authentication phase does not respond when protocols changes.\n   Deepen: coverage_gap.\n9. [UNVERIFIED_HYPOTHESIS] deployed cryptocurrencies and privacy protocols may affect blockchain platforms through elliptic curve cryptography. (downstream_extension, cpu_synthesis; score 0.58, coverage 1.00)\n   Established premises: 2601-17785-p0001, 2608-22645-p0001.\n   Speculative step: Downstream consequence on blockchain platforms through elliptic curve cryptography.\n   Disproof test: Hold elliptic curve cryptography fixed; the extension fails if blockchain platforms still responds, or if blockchain platforms does not respond when elliptic curve cryptography changes.\n10. [UNVERIFIED_HYPOTHESIS] blockchain platforms and privacy protocols may affect deployed cryptocurrencies through elliptic curve cryptography. (downstream_extension, cpu_synthesis; score 0.58, coverage 1.00)\n   Established premises: 2601-17785-p0001, 2608-22645-p0001.\n   Speculative step: Downstream consequence on deployed cryptocurrencies through elliptic curve cryptography.\n   Disproof test: Hold elliptic curve cryptography fixed; the extension fails if deployed cryptocurrencies still responds, or if deployed cryptocurrencies does not respond when elliptic curve cryptography changes."
+}
