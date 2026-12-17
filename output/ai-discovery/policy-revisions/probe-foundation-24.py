@@ -76,6 +76,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mode', required=True, choices=['off', 'both'])
     parser.add_argument('--out', required=True, type=Path)
+    parser.add_argument('--format', choices=['original', 'structured'], default='original')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     assert os.environ.get('CPU_LLM_FOUNDATION_MODE') == args.mode
@@ -96,7 +97,7 @@ def main():
     from cpu_llm.access import CallerContext, source_allowed
     from cpu_llm.semantic_foundation import interpret
     source_docs = [SourceDocument(sources[url], tuple(filter(None, map(clean, docs[url]['contents'])))) for url in urls]
-    receipt = {'mode': args.mode, 'protocol': 'native-scoped-fresh-index-not-reviewed-replay',
+    receipt = {'mode': args.mode, 'prompt_format': args.format, 'protocol': 'native-scoped-fresh-index-not-reviewed-replay',
                'git_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
                'archived_input_blobs': FILES, 'checkpoint_sha256': hashlib.sha256(default_checkpoint().read_bytes()).hexdigest(),
                'dependencies': {n: importlib.metadata.version(n) for n in ('cpu-llm','vectorprism','sentence-transformers','torch','spacy')},
@@ -119,14 +120,17 @@ def main():
             # Score only after calls. A fresh immutable namespace permits graph retrieval; explicit as_of disables it.
             p = interpret(message, app.foundation) if app.foundation else None
             hits = app.index.search_allowed(message, scope, top_k=10)
-            result = app.ask(message, caller=caller)
+            submitted = message if args.format == 'original' else f'Context:\n{case["scenario"]}\nQuestions:\n{case["question"]}'
+            result = app.ask(submitted, caller=caller)
             passages = result.get('passages') or []
             assert all(source_allowed(r['document_id'], scope) for r in [*hits, *passages])
             runtime_status = result.get('answer_status')
             emitted = native_label(result)
             # Any storage unavailable/guard block is recorded, never a successful abstention.
             item = {'id':cid, 'expected':label(case), 'label':emitted, 'status':runtime_status,
-                    'label_match':emitted == label(case), 'reply':(result.get('reply') or {}).get('text'),
+                    'label_match':emitted == label(case), 'result_keys':sorted(result), 'reply_keys':sorted(result.get('reply') or {}),
+                    'reply_status':(result.get('reply') or {}).get('answer_status'), 'needs_clarification':result.get('needs_clarification'),
+                    'result_status':result.get('status'), 'request_plan':result.get('request_plan'), 'reply':(result.get('reply') or {}).get('text'),
                     'audit_passed':result.get('audit_passed'),
                     'answer_evidence':result.get('answer_evidence') or [],
                     'top10_ids':[r['document_id'] for r in hits],
@@ -137,7 +141,7 @@ def main():
                     'foundation_profile':p, 'graph_evidence_count':sum(len(r.get('graph_evidence') or []) for r in passages)}
             receipt['cases'].append(item)
             path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
-            print('CONDITIONAL24_CASE=' + json.dumps({k:item[k] for k in ('id','expected','label','status','label_match','gold_in_index','top10_evidence_recall','pipeline_evidence_recall','graph_evidence_count')}, default=str), flush=True)
+            print('CONDITIONAL24_CASE=' + json.dumps({k:item[k] for k in ('id','expected','label','status','label_match','gold_in_index','top10_evidence_recall','pipeline_evidence_recall','graph_evidence_count','reply_status','result_status','needs_clarification')}, default=str), flush=True)
     def mean(key):
         values = [r[key] for r in receipt['cases'] if r[key] is not None]
         return sum(values)/len(values) if values else None

@@ -44,9 +44,9 @@ jobs:
       - name: Run fresh native comparison arm
         run: |
           export RESEARCH_SPACY_MODEL="$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')"
-          python output/ai-discovery/policy-revisions/probe-foundation-24.py --mode "$CPU_LLM_FOUNDATION_MODE" --out build/conditionalqa24
+          python output/ai-discovery/policy-revisions/probe-foundation-24.py --mode "$CPU_LLM_FOUNDATION_MODE" --out build/conditionalqa24 --format structured
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: conditionalqa24-${{ matrix.mode }}
+          name: conditionalqa24-structured-${{ matrix.mode }}
           path: build/conditionalqa24/receipt.json
