@@ -85,11 +85,31 @@ def evaluate_claim(subject, predicate, object_, packet, *, node_get=None, encode
         if links:
             run("causal",{"edges":links,"cause":source,"effect":target},
                 "binary connectivity of explicitly stated causal edges; not effect size or causal proof")
+    # Qualified statements are visible to nodes but cannot be projected as
+    # unconditional premises, weights, defaults or alternative worlds.
+    qualified=[r for r in packet.get("qualified_statements",[]) if r.get("predicate")==pred
+               and _key(r.get("subject")) in sources and _key(r.get("object"))==target
+               and r.get("reasoning_admission") is False]
+    if qualified:
+        dependent={"deductive"}
+        if any(r.get("qualifications") for r in qualified):
+            dependent.add("nonmonotonic")
+        if any(r.get("modality")!="asserted" for r in qualified):
+            dependent.add("modal")
+        if pred=="causes":
+            dependent.add("causal")
+        if pred in {"supports","contradicts"}:
+            dependent.add("argumentation")
+        if pred in {"precedes","follows"}:
+            dependent.add("temporal")
+        for name in dependent:
+            if readings[name]["status"]=="not_applicable":
+                readings[name].update(status="needs_input",reason="qualified source candidate present; requires "+_REQUIREMENTS[name])
     # Other methods require additional validated, method-specific data.
     # No draft seed rules or scores are repurposed as their required inputs.
     return dict(schema="sfg-reasoning-panel-v1",foundation_release=packet.get("foundation_release"),
                 claim_status="UNVERIFIED_HYPOTHESIS",promotion="blocked",index_write=False,
-                source_statements=matching,rule_candidates=packet.get("rule_candidates",[])[:8],
+                source_statements=matching,qualified_candidates=qualified[:24],rule_candidates=packet.get("rule_candidates",[])[:8],
                 coverage=float(bool(matching)),
                 nodes=[readings[n] for n in available()],
                 not_applicable=sum(r["status"]=="not_applicable" for r in readings.values()))
@@ -101,6 +121,7 @@ def packet_for_rows(rows, store, query):
     from cpu_llm.knowledge_graph import extract_facts
     from cpu_llm.semantic_foundation import interpret, relation_context
     profile=interpret(query,store)
+    from cpu_llm.qualified_relations import extract_qualified, relevance
     hits=[]
     terms=set(_key(query).split())-{"a","an","the","of","is","are","and","or","to","in","why","what","who","did"}
     for row in rows or ():
@@ -108,8 +129,9 @@ def packet_for_rows(rows, store, query):
         if not terms.intersection(_key(text).split()):
             continue
         facts=extract_facts(row["document_id"],text,foundation=store)
-        if facts:
-            hits.append(dict(row,graph_evidence=[dict(subject=f.subject,relation=f.relation,
+        qualified=[r for r in extract_qualified(row["document_id"],text,store) if relevance(r,profile.get("qualified",{}))]
+        if facts or qualified:
+            hits.append(dict(row,qualified_evidence=qualified,graph_evidence=[dict(subject=f.subject,relation=f.relation,
                                                 object=f.object,sentence=f.sentence) for f in facts]))
         if len(hits)>=24:
             break

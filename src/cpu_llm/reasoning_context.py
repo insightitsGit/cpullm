@@ -8,9 +8,11 @@ from cpu_llm.reasoning_tools import invoke, list_tools
 from cpu_llm.access import source_allowed
 
 class ReasoningContext:
-    def __init__(self, *, rows=(), facts=(), scope=None, snapshot=None, allowed_tools=None, max_calls=16, relation_context=None):
+    def __init__(self, *, rows=(), facts=(), scope=None, snapshot=None, allowed_tools=None, max_calls=16, relation_context=None, max_qualified=24):
         if type(max_calls) is not int or not 1 <= max_calls <= 64:
             raise ValueError("Invalid reasoning call budget")
+        if type(max_qualified) is not int or not 1<=max_qualified<=64:
+            raise ValueError("Invalid qualified evidence budget")
         self._snapshot = deepcopy(snapshot)
         self._scope = None if scope is None else tuple(scope)
         self._rows = tuple(deepcopy(r) for r in rows if source_allowed(r["document_id"], self._scope))
@@ -27,18 +29,39 @@ class ReasoningContext:
         packet["source_statements"] = [c for c in packet.get("source_statements", [])
             if c.get("document_id") in by_id and c.get("quote") and c["quote"] in by_id[c["document_id"]]
             and c.get("status") == "source_stated"][:24]
+        from cpu_llm.qualified_relations import valid_record
+        packet["qualified_statements"] = [c for c in packet.get("qualified_statements",[])
+            if c.get("document_id") in by_id and valid_record(c,c["document_id"],by_id[c["document_id"]],packet.get("foundation_release"))][:max_qualified]
         self._relation_context = packet
 
     @property
     def relation_context(self):
         return deepcopy(self._relation_context)
 
-    def advise(self, subject, predicate, object_):
+    def advise(self, subject, predicate, object_, *, encode=None, scenario=None):
         if self._remaining <= 0:
             raise RuntimeError("Reasoning call budget exhausted")
         from cpu_llm.foundation_reasoning import evaluate_claim
         self._remaining -= 1
-        return evaluate_claim(subject,predicate,object_,self._relation_context)
+        result=evaluate_claim(subject,predicate,object_,self._relation_context,encode=encode)
+        import os
+        if os.getenv("CPU_LLM_CONDITION_BINDING")=="1" and self._relation_context.get("foundation_release"):
+            from cpu_llm.semantic_atoms import goal_for_claim
+            from cpu_llm.condition_binding import bind_conditions
+            question=goal_for_claim(subject,predicate,object_)
+            if question:
+                # The existing discovery/advisory panel may reuse verified
+                # ground rule math, but is never promoted to a factual answer.
+                result["condition_binding"]=bind_conditions(self._rows,self._relation_context,question,scenario,scope=self._scope)
+        return result
+
+    def bind_conditions(self, question, scenario):
+        """One shared, scoped, query-local semantic proof operation."""
+        if self._remaining <= 0:
+            raise RuntimeError("Reasoning call budget exhausted")
+        from cpu_llm.condition_binding import bind_conditions
+        self._remaining -= 1
+        return bind_conditions(self._rows,self._relation_context,question,scenario,scope=self._scope)
 
     def available(self):
         return tuple(sorted(self._allowed))

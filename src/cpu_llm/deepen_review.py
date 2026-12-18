@@ -350,7 +350,7 @@ def lead_status(verdict, composition, links, incomplete):
         return 'coverage_gap'
     if verdict in {'unsupported', 'partly_supported'}:
         return 'insufficient_evidence'
-    if any(bridge.get('kind') == 'meaning' for bridge in composition.get('bridges', [])):
+    if any(bridge.get('kind') in {'meaning','modifier'} for bridge in composition.get('bridges', [])):
         return 'needs_semantic_resolution'
     if verdict == 'all_links_supported' and composition.get('status') == 'conditional':
         return 'testable'
@@ -363,7 +363,7 @@ def quarantine(plan, status, composition, links):
     if status == 'needs_semantic_resolution':
         seen = set()
         for bridge in composition.get('bridges', []):
-            if bridge.get('kind') != 'meaning':
+            if bridge.get('kind') not in {'meaning','modifier'}:
                 continue
             pair = (bridge['source_term'], bridge['requested'])
             if pair in seen:

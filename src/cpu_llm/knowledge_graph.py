@@ -22,6 +22,10 @@ from cpu_llm.semantic import COLOR_VOCABULARY, POSSESSION_SOURCE_VERBS
 def _delete_document_prefix(conn, prefix: str) -> None:
     from cpu_llm.source_ids import is_source_prefix, matches_prefix
 
+    for row in conn.execute("SELECT DISTINCT document_id FROM foundation_qualified").fetchall():
+        doc = row["document_id"]
+        if matches_prefix(doc,prefix) if is_source_prefix(prefix) else doc.startswith(prefix):
+            conn.execute("DELETE FROM foundation_qualified WHERE document_id=?", (doc,))
     if not is_source_prefix(prefix):
         conn.execute('DELETE FROM foundation_claims WHERE substr(document_id, 1, ?) = ?', (len(prefix), prefix))
         conn.execute('DELETE FROM foundation_documents WHERE substr(document_id, 1, ?) = ?', (len(prefix), prefix))
@@ -79,7 +83,7 @@ _COLOR = "(?:" + "|".join(sorted(COLOR_VOCABULARY, key=len, reverse=True)) + ")"
 def extract_facts(document_id: str, text: str, *, foundation=None) -> list[Fact]:
     facts = []
     for sentence in _sentences(text):
-        if _UNSAFE.search(sentence):
+        if _UNSAFE.search(sentence) or re.search(r"\b(?:only if|except|must|shall|cannot|can not|can't|will)\b",sentence,re.I):
             continue
         if foundation is not None:
             from cpu_llm.semantic_foundation import source_claims
@@ -164,6 +168,7 @@ class KnowledgeGraph:
     def _connect(self):
         conn = sqlite3.connect(self.path)
         conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys=ON")
         try:
             with conn:
                 conn.execute('CREATE TABLE IF NOT EXISTS facts (subject TEXT, relation TEXT, object TEXT, document_id TEXT, sentence TEXT, PRIMARY KEY(subject, relation, object, document_id, sentence))')
@@ -175,6 +180,9 @@ class KnowledgeGraph:
                 conn.execute('CREATE TABLE IF NOT EXISTS foundation_claims (document_id TEXT, subject_key TEXT, predicate TEXT, object_key TEXT, payload TEXT, PRIMARY KEY(document_id,subject_key,predicate,object_key,payload))')
                 conn.execute('CREATE INDEX IF NOT EXISTS foundation_subject_predicate ON foundation_claims(subject_key,predicate,document_id)')
                 conn.execute('CREATE INDEX IF NOT EXISTS foundation_object_predicate ON foundation_claims(object_key,predicate,document_id)')
+                conn.execute("CREATE TABLE IF NOT EXISTS foundation_qualified (id INTEGER PRIMARY KEY, document_id TEXT NOT NULL, predicate TEXT NOT NULL, payload TEXT NOT NULL)")
+                conn.execute("CREATE INDEX IF NOT EXISTS foundation_qualified_doc ON foundation_qualified(document_id)")
+                conn.execute("CREATE TABLE IF NOT EXISTS foundation_qualified_terms (term TEXT NOT NULL, relation_id INTEGER REFERENCES foundation_qualified(id) ON DELETE CASCADE, PRIMARY KEY(term,relation_id))")
                 yield conn
         finally:
             conn.close()
@@ -194,15 +202,17 @@ class KnowledgeGraph:
                 self._open_provider = open_provider(spacy.load(model_path), inherit=True)
             for document_id, text in chunks:
                 candidates[document_id] = self._open_provider([dict(document_id=document_id, chunk_text=text)], timeout=120)
-        return (tuple(chunks), profiles, extracted, candidates)
+        from cpu_llm.qualified_relations import extract_qualified
+        qualified = {doc:extract_qualified(doc,text,self.foundation,self.model_version) for doc,text in chunks} if self.foundation is not None else {}
+        return (tuple(chunks), profiles, extracted, candidates, qualified)
 
     def replace(self, chunks: list[tuple[str, str]], prefix: str | None = None, *, prepared=None):
         from cpu_llm.semantic_foundation import claim_record
-        source, profiles, extracted, candidates = self.prepare(chunks) if prepared is None else prepared
+        source, profiles, extracted, candidates, qualified = self.prepare(chunks) if prepared is None else prepared
         if source != tuple(chunks):
             raise ValueError("Prepared graph data does not match source chunks")
         endpoints = list(dict.fromkeys([value for facts in extracted.values() for fact in facts
-                                       for value in (fact.subject, fact.object)] + [candidate[key] for group in candidates.values() for candidate in group for key in ('subject', 'object')]))
+                                       for value in (fact.subject, fact.object)] + [candidate[key] for group in candidates.values() for candidate in group for key in ('subject', 'object')] + [record[key] for group in qualified.values() for record in group for key in ('subject','object')]))
         tensors = {}
         if self.encode_texts is not None:
             cache = self._endpoint_vectors
@@ -226,6 +236,21 @@ class KnowledgeGraph:
                 conn.execute('DELETE FROM relation_candidates WHERE document_id = ?', (document_id,))
                 conn.execute('DELETE FROM foundation_claims WHERE document_id=?',(document_id,))
                 conn.execute('DELETE FROM foundation_documents WHERE document_id=?',(document_id,))
+                conn.execute('DELETE FROM foundation_qualified WHERE document_id=?',(document_id,))
+                from cpu_llm.qualified_relations import endpoint_terms
+                for record in qualified.get(document_id, []):
+                    edge = Fact(record['subject'],'qualified_candidate',record['object'],document_id,record['quote'])
+                    assessment = evaluate_connection(edge,enabled_channels=self.enabled_channels,
+                        left_tensor=tensors.get(edge.subject),right_tensor=tensors.get(edge.object),
+                        thresholds=self.thresholds,causal_matrix=self.causal_matrix)
+                    assessment['model_version'] = self.model_version
+                    # Six-channel assessment remains candidate metadata only.
+                    assessment['channels']['relational']['candidate_predicate']=record['predicate']
+                    payload=dict(record,channel_assessment=assessment)
+                    cursor=conn.execute('INSERT INTO foundation_qualified(document_id,predicate,payload) VALUES (?,?,?)',
+                        (document_id,record['predicate'],json.dumps(payload,allow_nan=False)))
+                    conn.executemany('INSERT INTO foundation_qualified_terms VALUES (?,?)',
+                        [(term,cursor.lastrowid) for term in endpoint_terms(record['subject']+' '+record['object'])])
                 if self.foundation is not None:
                     conn.execute('INSERT INTO foundation_documents VALUES (?,?)',(document_id,json.dumps(
                         dict(foundation_release=self.foundation.release,concept_hints=profiles[document_id],reasoning_admission=False))))
@@ -254,6 +279,37 @@ class KnowledgeGraph:
                             record['model_version'] = self.model_version
                             conn.execute('INSERT OR IGNORE INTO foundation_claims VALUES (?,?,?,?,?)',
                                          (document_id, normalize(fact.subject), fact.relation, normalize(fact.object), json.dumps(record)))
+
+    def qualified_for_documents(self, document_ids, *, allowed=None, limit=64):
+        """Read compiled sidecar records for already-retrieved authorized chunks.
+        No second embedding or natural-language extraction step.
+        """
+        wanted=list(dict.fromkeys(doc for doc in document_ids if source_allowed(doc,allowed)))[:40]
+        if not wanted or not self.path.exists():
+            return []
+        marks=",".join("?" for _ in wanted)
+        with self._connect() as conn:
+            rows=conn.execute(f"""SELECT payload FROM foundation_qualified
+                WHERE document_id IN ({marks}) AND json_extract(payload,'$.binding.grammar') IS NOT NULL
+                ORDER BY document_id,id LIMIT ?""",(*wanted,min(max(limit,0),64))).fetchall()
+        return [json.loads(row["payload"]) for row in rows]
+
+    def qualified_neighborhood(self, profile, *, allowed=None, limit=12):
+        """Endpoint-token overlap over typed candidates; scope before ranking."""
+        terms=(profile or {}).get("terms",[])[:96]
+        predicates=(profile or {}).get("predicates",[])[:32]
+        if not terms or not predicates or not self.path.exists() or allowed == set() or allowed == frozenset():
+            return []
+        marks=lambda values: ",".join("?" for _ in values)
+        with self._connect() as conn:
+            conn.create_function("in_scope",1,lambda doc:int(source_allowed(doc,allowed)))
+            rows=conn.execute(f"""SELECT q.payload,COUNT(*) AS overlap
+                FROM foundation_qualified_terms t JOIN foundation_qualified q ON q.id=t.relation_id
+                WHERE t.term IN ({marks(terms)}) AND q.predicate IN ({marks(predicates)})
+                AND in_scope(q.document_id)=1 GROUP BY q.id
+                ORDER BY overlap DESC,q.document_id,q.id LIMIT ?""",
+                (*terms,*predicates,min(max(limit,0),24))).fetchall()
+        return [json.loads(row["payload"]) for row in rows]
 
     def foundation_neighborhood(self, request, *, allowed=None, limit=24):
         """Exact typed, scoped sidecar lookup; source text rechecked by caller.

@@ -1009,8 +1009,15 @@ class Appliance:
         if foundation is not None and getattr(self, "foundation_mode", "off") in {"both", "query"}:
             from cpu_llm.foundation_reasoning import packet_for_rows, evaluate_claim
             from cpu_llm.reasoning.aggregate import aggregate
-            packet = packet_for_rows(rows or (), foundation, f"{subject} {relation} {object}")
-            result = evaluate_claim(subject, relation, object, packet, encode=encode)
+            packet=packet_for_rows(rows or (), foundation, f"{subject} {relation} {object}")
+            if os.getenv("CPU_LLM_CONDITION_BINDING")=="1":
+                from cpu_llm.reasoning_context import ReasoningContext as SharedReasoningContext
+                selected={r["document_id"] for r in [*packet["source_statements"],*packet["qualified_statements"]]}
+                selected_rows=[r for r in rows or () if r["document_id"] in selected]
+                ctx=SharedReasoningContext(rows=selected_rows,relation_context=packet,snapshot=as_of,max_calls=1)
+                result=ctx.advise(subject,relation,object,encode=encode)
+            else:
+                result=evaluate_claim(subject,relation,object,packet,encode=encode)
             return dict(result, **aggregate(result["nodes"]))
         return reason_about(subject, relation, object, via=via, premises=premises, rows=rows, encode=encode,
                             combine=combine, contested=contested)
@@ -3536,6 +3543,15 @@ def _with_graph_paragraphs(appliance, message, hits, *, allowed=None, as_of=None
     """
     graph = getattr(appliance, "knowledge_graph", None)
     if graph is None or as_of is not None or not hasattr(appliance.index.db, "get_by_ids"):
+        # Historical lookups may use already time-filtered rows only, never
+        # the current sidecar.
+        if as_of is not None and (intent or {}).get("foundation"):
+            from cpu_llm.foundation_store import bundled_foundation
+            from cpu_llm.qualified_relations import extract_qualified, relevance
+            profile=intent["foundation"].get("qualified") or {}
+            store=bundled_foundation()
+            return [dict(row,qualified_evidence=[r for r in extract_qualified(row["document_id"],str(row.get("chunk_text","")),store)
+                if relevance(r,profile)][:8]) for row in keep_allowed(hits,allowed)]
         return hits
     profile=(intent or {}).get("foundation") or {}
     typed = []
@@ -3543,8 +3559,11 @@ def _with_graph_paragraphs(appliance, message, hits, *, allowed=None, as_of=None
         for request in [profile.get("requested"), *profile.get("lookups",[])[:4]]:
             typed.extend(graph.foundation_neighborhood(request,allowed=allowed,limit=6))
     facts = list(dict.fromkeys([*typed,*graph.neighborhood(message, allowed=allowed, hops=2, limit=24, intent=intent)]))[:24]
+    from cpu_llm.qualified_relations import valid_record
+    qualified = graph.qualified_neighborhood(profile.get("qualified"),allowed=allowed,limit=12) if hasattr(graph,"qualified_neighborhood") else []
     have = {str(hit["document_id"]) for hit in hits}
-    wanted = list(dict.fromkeys(fact.document_id for fact in facts if fact.document_id not in have))[:12]
+    wanted = list(dict.fromkeys([fact.document_id for fact in facts if fact.document_id not in have]+
+                                [record["document_id"] for record in qualified if record["document_id"] not in have]))[:24]
     candidates = list(hits)
     if wanted:
         fetch = getattr(appliance.index,"current_chunks_by_ids",appliance.index.db.get_by_ids)
@@ -3553,11 +3572,12 @@ def _with_graph_paragraphs(appliance, message, hits, *, allowed=None, as_of=None
     for row in candidates:
         text = str(row.get("chunk_text") or "")
         evidence = [fact for fact in facts if fact.document_id == row["document_id"] and fact.sentence in text]
-        if not evidence:
+        candidates_for_row = [r for r in qualified if valid_record(r,row["document_id"],text,profile.get("release"))]
+        if not evidence and not candidates_for_row:
             if row["document_id"] in have:
                 added.append(row)
             continue
-        added.append({**row, "final_score": row.get("final_score", 0.0), "graph_evidence": [
+        added.append({**row, "qualified_evidence":candidates_for_row, "final_score": row.get("final_score", 0.0), "graph_evidence": [
             {"subject": f.subject, "relation": f.relation, "object": f.object, "sentence": f.sentence,
              "channels": sorted(f.channels), "channel_assessment": f.channel_assessment}
             for f in evidence]})
