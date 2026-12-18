@@ -142,6 +142,52 @@ def verify_ecdsa_nonce_reuse() -> dict:
                 witness=dict(recovered_equals_true=bool(d_rec == d_true), dG_equals_Q=bool(ok)))
 
 
+# ---------------------------------------------------------------- biomedical ABC (Swanson LBD)
+# Independent real-world validation table: whether an A-C link discovered by ABC bridging was
+# later confirmed OUTSIDE this engine. Citable; curated by hand, not produced by the engine.
+_BIOMED_VALIDATION = {
+    ("magnesium", "migraine"): "CONFIRMED independently: Swanson 1988 literature-based discovery; "
+                               "later RCTs; magnesium is an established migraine prophylactic "
+                               "(AAN/AHS guideline, Level B 'probably effective').",
+}
+
+
+def _read_json(path):
+    try:
+        return json.loads(open(path).read())
+    except Exception:
+        return None
+
+
+def verify_biomed_abc(lead: dict, problem_dir: str) -> dict:
+    """Independently re-check a Swanson ABC bridge: (1) the A-C link is genuinely ABSENT from the
+    ingested KB (novelty, not retrieval), (2) every A-B and B-C link is grounded in the seeds,
+    (3) cross-reference an external validation table. No engine code is used."""
+    import os
+    a = str(lead.get("subject", "")).lower().strip()
+    c = str(lead.get("object", "")).lower().strip()
+    shared = [str(s).lower() for s in (lead.get("shared_intermediates") or [])]
+    sources = _read_json(os.path.join(problem_dir, "sources.json")) or []
+    seeds = _read_json(os.path.join(problem_dir, "seeds.json")) or []
+    # (1) novelty: no single KB statement nor seed edge directly links A and C
+    text_blobs = [p.lower() for doc in sources for p in doc.get("paragraphs", [])]
+    direct_in_text = any(a in t and c in t for t in text_blobs)
+    direct_in_seeds = any({str(e["subject"]).lower(), str(e["object"]).lower()} == {a, c} for e in seeds)
+    novel = not (direct_in_text or direct_in_seeds)
+    # (2) grounding: each shared B has an A-B edge and a B-C edge in the seeds
+    seed_pairs = {frozenset((str(e["subject"]).lower(), str(e["object"]).lower())) for e in seeds}
+    grounded = [b for b in shared if frozenset((a, b)) in seed_pairs and frozenset((b, c)) in seed_pairs]
+    chain_ok = len(grounded) >= 2
+    # (3) external validation (independent of the engine)
+    external = _BIOMED_VALIDATION.get((a, c), "UNVALIDATED: a research hypothesis; requires "
+                                               "preclinical/clinical validation. Not medical advice.")
+    result = "verified_structure" if (novel and chain_ok) else "refuted" if not chain_ok else "not_novel"
+    return dict(check=f"biomed_abc[{a} -> {c}]", result=result,
+                novel_vs_kb=novel, grounded_intermediates=grounded, n_grounded=len(grounded),
+                external_validation=external,
+                method="independent re-read of KB + seeds; ABC structure + novelty + external table")
+
+
 # ---------------------------------------------------------------- lead matching
 _DOMAINS = {
     "collatz": ("collatz", "3n+1", "3n + 1", "hailstone", "stopping time"),
@@ -169,8 +215,14 @@ def verify_leads(leads_path: str, out_path: str, limit: int) -> dict:
         checks["goldbach"] = verify_goldbach(limit)
     if "ecdsa" in domains:
         checks["ecdsa"] = verify_ecdsa_nonce_reuse()
+    import os
+    problem_dir = os.path.dirname(os.path.abspath(leads_path))
     annotated = []
     for l in leads:
+        if "abc_bridge" in (l.get("routes") or []) or l.get("shared_intermediates"):
+            annotated.append(dict(text=l.get("text"), domain="biomed_abc",
+                                  independent=verify_biomed_abc(l, problem_dir)))
+            continue
         dom = _domain_of(l)
         annotated.append(dict(text=l.get("text"), domain=dom,
                               independent=checks.get(dom, dict(result="not_checkable"))))

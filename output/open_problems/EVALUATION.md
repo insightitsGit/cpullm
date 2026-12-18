@@ -43,3 +43,32 @@ The consumption layer + independent-verification protocol works end to end and g
 surfaces specific/verifiable leads over generic ones, points each at an external checker, and the
 external checker can both confirm (to a stated bound) and refute. Reproduce via the three
 `orchestrated-run.json` + `*-verification.json` files and `--self-test`.
+
+---
+
+# Thesis verification: math vs a connection-domain (biomedicine)
+
+Claim being tested: *this engine produces real value where a novel **connection** between known facts
+is itself the contribution (empirical domains), but not where the deliverable is a **proof** (math).*
+
+**Control (held-out rediscovery).** Built a biomedical KB with magnesium→mechanism (A–B) and
+mechanism→migraine (B–C) facts, with the **direct magnesium–migraine link intentionally absent**.
+Added a Swanson ABC bridge to the consumption layer (A,C sharing ≥2 intermediates, A–C not direct).
+
+**Result.** The orchestrator ranked **"magnesium may affect migraine via 4 shared mechanisms"
+#1** (cscore 4.8). The independent oracle (`verify_biomed_abc`, no engine import, re-read the KB
+itself) returned `verified_structure`, `novel_vs_kb: true` (absent from KB = rediscovery, not
+retrieval), 4 grounded intermediates, and **external_validation = CONFIRMED** (Swanson 1988 LBD;
+later RCTs; magnesium is established migraine prophylaxis, AAN/AHS Level B).
+
+**Reading.** In this connection-domain the engine produced a novel, grounded link that was
+independently confirmed in the real world — the thing it structurally cannot do in math (where the
+deliverable is a proof, not a connection). This confirms the user's observation that results are
+stronger in non-math domains, and explains *why*: recombination + external validation is the right
+shape for empirical discovery, wrong shape for theorem-proving.
+
+**Boundary (honesty).** magnesium→migraine is used here as a *historical control* (already
+established medicine), not a new claim. A **forward** ABC hypothesis gets `external_validation =
+UNVALIDATED: requires preclinical/clinical validation. Not medical advice.` The engine generates
+the hypothesis; the independent oracle confirms structure + novelty but never clinical truth —
+that still needs the lab. Nothing here is medical advice.

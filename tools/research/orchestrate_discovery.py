@@ -117,7 +117,38 @@ def _typed_candidates(topics, seed_edges=None):
     return list(out.values())
 
 
+def _abc_bridges(edges):
+    """Swanson ABC literature-based discovery, in the driver: if A and C share >=2 intermediates B
+    (A-B and C-B both known) but A-C is NOT a direct edge, emit A-C as a novel candidate. This is
+    the move that pays off in connection-domains (biomedicine) and is exactly what math cannot use."""
+    from collections import defaultdict
+    nbr, direct = defaultdict(set), set()
+    for e in edges:
+        s, o = e["subject"], e["object"]
+        if s == o:
+            continue
+        nbr[s].add(o); nbr[o].add(s)
+        direct.add(frozenset((s, o)))
+    nodes, out = sorted(nbr), []
+    for i in range(len(nodes)):
+        for j in range(i + 1, len(nodes)):
+            a, c = nodes[i], nodes[j]
+            if frozenset((a, c)) in direct:
+                continue
+            shared = sorted(nbr[a] & nbr[c])
+            if len(shared) >= 2:
+                out.append(dict(subject=a, relation="may_affect_via", object=c,
+                                text=f"{a} may affect {c} via {len(shared)} shared mechanisms: " + ", ".join(shared),
+                                routes=["abc_bridge"], premises=[], counterevidence=[],
+                                lead_status="testable", novelty=1.0, score=float(len(shared)),
+                                shared_intermediates=shared))
+    return out
+
+
 def _verify(app, claim):
+    if "abc_bridge" in (claim.get("routes") or []):
+        return dict(kind="independent_oracle", status="verifier_available",
+                    tool="independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)")
     """Stage-5 loopback. Bounded: a cheap math/derive check, or a pointer to the HNP verifier."""
     subj = str(claim.get("subject") or "").lower().replace(" ", "_")
     obj = str(claim.get("object") or "").lower().replace(" ", "_")
@@ -145,7 +176,8 @@ def view(c):
                object=c.get("object"), routes=c.get("routes"), novelty=c.get("novelty"),
                lead_status=c.get("lead_status"), stock_score=c.get("score"),
                specificity=_specificity(c), consumption_score=c.get("consumption_score"),
-               n_premises=len(c.get("premises") or []), verification=c.get("verification"))
+               n_premises=len(c.get("premises") or []), verification=c.get("verification"),
+               shared_intermediates=c.get("shared_intermediates"))
 
 
 def main():
@@ -175,6 +207,13 @@ def main():
             key = (str(c["subject"]).casefold(), str(c["relation"]), str(c["object"]).casefold())
             merged.setdefault(key, c)
         print(f"[typed seeds] pool now {len(merged)}")
+        # stage 1-2 (driver): Swanson ABC bridges over seeds + generated edges
+        edges = list(seed_edges) + [dict(subject=c.get("subject"), object=c.get("object"))
+                                    for c in merged.values() if c.get("subject") and c.get("object")]
+        for c in _abc_bridges(edges):
+            key = (str(c["subject"]).casefold(), str(c["relation"]), str(c["object"]).casefold())
+            merged.setdefault(key, c)
+        print(f"[abc bridges] pool now {len(merged)}")
         claims = [c for c in merged.values() if not _is_generic_recombination(c)]  # stage-4 floor
         dropped = len(merged) - len(claims)
         # stage 5: verify testable / specific / typed leads, then stage-4 re-rank with the outcome
