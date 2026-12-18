@@ -4,8 +4,10 @@ Keep the complete original predicate/argument surfaces and qualifications.
 A syntactic candidate is not a validated entailment or a normative rule.
 """
 import re
+import os
 from hashlib import sha256
-from cpu_llm.semantic_atoms import parse_clause, GRAMMAR
+from cpu_llm.semantic_atoms import GRAMMAR
+from cpu_llm.semantic_query_graph import source_clause
 
 # Explicit relation surfaces only; not a benchmark-specific vocabulary.
 _SURFACES = {
@@ -59,7 +61,7 @@ def extract_qualified(document_id, text, store, model_version=None):
         if not quote or len(quote)>1000 or quote.endswith("?") or re.search(r'["“”]|\b(?:claimed|allegedly|reportedly|rumou?r)\b',quote,re.I):
             continue
         start=span.start()+len(span.group())-len(span.group().lstrip())
-        compiled=parse_clause(quote)
+        compiled=source_clause(quote,enhanced=os.getenv("CPU_LLM_SEMANTIC_QUERY_GRAPH")=="1")
         if compiled and store.predicate(compiled["root"]["predicate"]):
             root=compiled["root"]
             # Store the reviewed typed representation alongside the original

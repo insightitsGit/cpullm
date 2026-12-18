@@ -5,6 +5,7 @@ It retrieves with the question AND with the scenario; only indexed sources
 are evidence. Multiple requests and stateful turns retain the usual planner.
 """
 import re
+import os
 from hashlib import sha256
 from cpu_llm.access import keep_allowed
 
@@ -25,7 +26,15 @@ def parse_scenario(message):
         question=first.strip()+"?"
         scenario=scenario.strip()
         if not _SCENARIO.match(scenario):
-            return None
+            if os.getenv("CPU_LLM_SEMANTIC_QUERY_GRAPH")!="1" or scenario:
+                return None
+            from cpu_llm.semantic_query_graph import prompt_graph
+            pieces=re.split(r"(?<=[.!])\s+",question)
+            if len(pieces)<2:
+                return None
+            scenario,question=" ".join(pieces[:-1]),pieces[-1]
+            if prompt_graph(question,scenario)["status"]!="ground_ready":
+                return None
     # A decision question can include a declarative introduction, retained
     # as part of the verbatim question, not dropped into a separate task.
     question_tail=re.split(r"[.!]\s+",question)[-1].strip()
@@ -44,18 +53,33 @@ def execute_scenario(app, original, plan, context, options):
     question=plan["question"]
     # Preserve references and context rather than guessing global entity names.
     full=question+" "+plan["scenario"]
+    enhanced=os.getenv("CPU_LLM_SEMANTIC_QUERY_GRAPH")=="1"
+    graph=getattr(app,"knowledge_graph",None)
+    semantic=None
+    queries=[question,full]
+    if enhanced:
+        from cpu_llm.semantic_query_graph import prompt_graph
+        semantic=prompt_graph(question,plan["scenario"],graph.semantic_parser() if graph is not None and hasattr(graph,"semantic_parser") else None)
+        if semantic["status"]=="ground_ready":
+            canonical=semantic["normalized_question"]+" "+" ".join(a["normalized"]+"." for a in semantic["assumptions"])
+            if canonical not in queries and (semantic["normalized_question"]!=question or any(a["normalized"]!=a["text"] for a in semantic["assumptions"])):
+                queries.append(canonical)
     passages={}
     scores={}
-    for query in (question,full):
+    full_tensor=None
+    for query in queries:
+        tensor=app.index.encode_query(query) if enhanced else None
+        if query==full:
+            full_tensor=tensor
         if allowed is None:
-            rows=app.index.search(query,top_k=10,as_of=as_of)
+            rows=app.index.search(query,top_k=10,as_of=as_of,**({"query_tensor":tensor} if enhanced else {}))
         else:
-            rows=app.index.search_allowed(query,set(allowed),top_k=10,as_of=as_of)
+            rows=app.index.search_allowed(query,set(allowed),top_k=10,as_of=as_of,**({"query_tensor":tensor} if enhanced else {}))
         for rank,row in enumerate(keep_allowed(rows,allowed),1):
             doc=row["document_id"]
             passages.setdefault(doc,row)
             scores[doc]=scores.get(doc,0)+1/(60+rank)
-    intent=app.index.intent_for(full)
+    intent=app.index.intent_for(full,**({"query_tensor":full_tensor} if enhanced else {}))
     base=[passages[doc] for doc in sorted(scores,key=lambda d:(-scores[d],d))[:10]]
     hits=_with_graph_paragraphs(app,full,base,allowed=allowed,as_of=as_of,intent=intent)
     hits=keep_allowed(hits,allowed)
@@ -76,7 +100,14 @@ def execute_scenario(app, original, plan, context, options):
         relation_context=packet,reply=dict(answer_status=status,text=(
             "I retrieved potentially relevant source passages, but cannot establish a decision from the supplied scenario and verified rules."
             if hits else "I could not retrieve relevant source evidence to establish a decision.")))
-    import os
+    if semantic is not None:
+        from cpu_llm.semantic_query_graph import align_candidates
+        stored=graph.semantic_for_documents(hits,allowed=allowed) if graph is not None and hasattr(graph,"semantic_for_documents") and as_of is None else []
+        semantic["stored_source_graphs"]=len(stored)
+        semantic["stored_source_frames"]=sum(len(g["frames"]) for g in stored)
+        semantic["advisory_alignments"]=align_candidates(semantic,stored,graph) if stored else []
+        semantic["retrieval_variants"]=len(queries)
+        result["semantic_query_graph"]=semantic
     if os.getenv("CPU_LLM_CONDITION_BINDING")=="1" and packet.get("foundation_release"):
         from cpu_llm.reasoning_context import ReasoningContext
         from cpu_llm.qualified_relations import valid_record

@@ -161,6 +161,7 @@ class KnowledgeGraph:
         self.model_version = model_version
         self.foundation = foundation
         self._open_provider = None
+        self._semantic_nlp = None
         # Fact endpoints ("catastrophic forgetting") recur across documents; encode each phrase once per process.
         self._endpoint_vectors: dict[str, Any] = {}
 
@@ -187,6 +188,14 @@ class KnowledgeGraph:
         finally:
             conn.close()
 
+    def semantic_parser(self):
+        """Reuse only the already configured dependency model; no download."""
+        model_path=os.environ.get("RESEARCH_SPACY_MODEL")
+        if self._semantic_nlp is None and model_path:
+            import spacy
+            self._semantic_nlp=spacy.load(model_path)
+        return self._semantic_nlp
+
     def prepare(self, chunks: list[tuple[str, str]]):
         from cpu_llm.semantic_foundation import concept_candidates
         profiles = {document_id: concept_candidates(text, self.foundation)
@@ -197,22 +206,25 @@ class KnowledgeGraph:
         model_path = os.environ.get('RESEARCH_SPACY_MODEL')
         if model_path:
             if self._open_provider is None:
-                import spacy
                 from cpu_llm.predicate_open import open_provider
-                self._open_provider = open_provider(spacy.load(model_path), inherit=True)
+                self._open_provider = open_provider(self.semantic_parser(), inherit=True)
             for document_id, text in chunks:
                 candidates[document_id] = self._open_provider([dict(document_id=document_id, chunk_text=text)], timeout=120)
         from cpu_llm.qualified_relations import extract_qualified
         qualified = {doc:extract_qualified(doc,text,self.foundation,self.model_version) for doc,text in chunks} if self.foundation is not None else {}
-        return (tuple(chunks), profiles, extracted, candidates, qualified)
+        semantic_graphs = {}
+        if self.foundation is not None and os.getenv("CPU_LLM_SEMANTIC_QUERY_GRAPH")=="1":
+            from cpu_llm.semantic_query_graph import source_graph
+            semantic_graphs = {doc:source_graph(text,self._semantic_nlp) for doc,text in chunks}
+        return (tuple(chunks), profiles, extracted, candidates, qualified, semantic_graphs)
 
     def replace(self, chunks: list[tuple[str, str]], prefix: str | None = None, *, prepared=None):
         from cpu_llm.semantic_foundation import claim_record
-        source, profiles, extracted, candidates, qualified = self.prepare(chunks) if prepared is None else prepared
+        source, profiles, extracted, candidates, qualified, semantic_graphs = self.prepare(chunks) if prepared is None else prepared
         if source != tuple(chunks):
             raise ValueError("Prepared graph data does not match source chunks")
         endpoints = list(dict.fromkeys([value for facts in extracted.values() for fact in facts
-                                       for value in (fact.subject, fact.object)] + [candidate[key] for group in candidates.values() for candidate in group for key in ('subject', 'object')] + [record[key] for group in qualified.values() for record in group for key in ('subject','object')]))
+                                       for value in (fact.subject, fact.object)] + [candidate[key] for group in candidates.values() for candidate in group for key in ('subject', 'object')] + [record[key] for group in qualified.values() for record in group for key in ('subject','object')] + [frame[key] for graph in semantic_graphs.values() for frame in graph['frames'] for key in ('subject','object') if frame.get(key)]))
         tensors = {}
         if self.encode_texts is not None:
             cache = self._endpoint_vectors
@@ -252,8 +264,13 @@ class KnowledgeGraph:
                     conn.executemany('INSERT INTO foundation_qualified_terms VALUES (?,?)',
                         [(term,cursor.lastrowid) for term in endpoint_terms(record['subject']+' '+record['object'])])
                 if self.foundation is not None:
-                    conn.execute('INSERT INTO foundation_documents VALUES (?,?)',(document_id,json.dumps(
-                        dict(foundation_release=self.foundation.release,concept_hints=profiles[document_id],reasoning_admission=False))))
+                    payload=dict(foundation_release=self.foundation.release,concept_hints=profiles[document_id],reasoning_admission=False)
+                    if document_id in semantic_graphs:
+                        semantic=semantic_graphs[document_id]
+                        phrases={f[k] for f in semantic["frames"] for k in ("subject","object") if f.get(k)}
+                        payload["semantic_graph"]=dict(semantic,model_version=self.model_version,
+                            endpoint_tensors={v:tensors[v].tolist() for v in phrases if v in tensors})
+                    conn.execute('INSERT INTO foundation_documents VALUES (?,?)',(document_id,json.dumps(payload,allow_nan=False)))
                 for candidate in candidates.get(document_id, []):
                     edge = Fact(candidate['subject'], candidate['relation'], candidate['object'], document_id, candidate['source']['text'])
                     assessment = evaluate_connection(edge, enabled_channels=self.enabled_channels,
@@ -279,6 +296,33 @@ class KnowledgeGraph:
                             record['model_version'] = self.model_version
                             conn.execute('INSERT OR IGNORE INTO foundation_claims VALUES (?,?,?,?,?)',
                                          (document_id, normalize(fact.subject), fact.relation, normalize(fact.object), json.dumps(record)))
+
+    def semantic_for_documents(self, rows, *, allowed=None, limit=40):
+        """Read only stored graphs of retrieved, authorized, exact-version chunks."""
+        from hashlib import sha256
+        if not self.path.exists() or self.foundation is None:
+            return []
+        wanted={r["document_id"]:sha256(str(r.get("chunk_text","")).encode()).hexdigest()
+                for r in rows[:40] if source_allowed(r["document_id"],allowed)}
+        if not wanted:
+            return []
+        marks=",".join("?" for _ in wanted)
+        # Read-only: query graphs never mutate persistent graph state.
+        with sqlite3.connect(self.path.resolve().as_uri()+"?mode=ro",uri=True) as conn:
+            try:
+                records=conn.execute(f"SELECT document_id,payload FROM foundation_documents WHERE document_id IN ({marks}) ORDER BY document_id LIMIT ?",
+                                     (*wanted,min(max(limit,0),40))).fetchall()
+            except sqlite3.OperationalError as exc:
+                if "no such table" in str(exc):
+                    return []
+                raise
+        output=[]
+        for doc,raw in records:
+            payload=json.loads(raw)
+            graph=payload.get("semantic_graph")
+            if graph and graph.get("source_sha256")==wanted[doc] and graph.get("model_version")==self.model_version and payload.get("foundation_release")==self.foundation.release:
+                output.append(dict(graph,document_id=doc))
+        return output
 
     def qualified_for_documents(self, document_ids, *, allowed=None, limit=64):
         """Read compiled sidecar records for already-retrieved authorized chunks.

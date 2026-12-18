@@ -4,6 +4,8 @@ Only the exact reviewed ground grammar is admitted. Nodes remain advisory;
 a separate bounded replay validates the selected proof. No index writes.
 """
 from collections import defaultdict
+import os
+from cpu_llm.semantic_query_graph import source_clause, prompt_graph
 from cpu_llm.access import source_allowed
 from cpu_llm.qualified_relations import valid_record
 from cpu_llm.semantic_atoms import GRAMMAR, parse_clause, parse_goal, scenario_atoms, negate
@@ -27,7 +29,7 @@ def _rule(record, rows, release, scope):
     before=rows[doc][:record["start"]].rstrip(" \t\r")
     if before and before[-1] not in ".!?\n":
         return None  # a cropped substring is not a complete source clause
-    compiled=parse_clause(record["quote"])
+    compiled=source_clause(record["quote"],enhanced=os.getenv("CPU_LLM_SEMANTIC_QUERY_GRAPH")=="1")
     stored=record.get("binding")
     if not compiled or not isinstance(stored,dict):
         return None
@@ -117,8 +119,12 @@ def bind_conditions(rows, packet, question, scenario, *, scope=None, node_get=No
     """Use one authorized source's ground rules at a time. Never join distinct
     sources on shared surface labels without verified entity identity.
     """
-    goal=parse_goal(question)
-    assumed=[] if scenario is None else scenario_atoms(scenario)
+    if os.getenv("CPU_LLM_SEMANTIC_QUERY_GRAPH")=="1":
+        interpretation=prompt_graph(question,scenario)
+        goal,assumed=interpretation["goal"],interpretation["assumptions"]
+    else:
+        goal=parse_goal(question)
+        assumed=[] if scenario is None else scenario_atoms(scenario)
     if goal is None or assumed is None:
         return _receipt("unsupported_grammar",reason="goal or complete scenario is outside reviewed ground grammar")
     if goal[4]!="asserted":

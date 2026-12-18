@@ -142,7 +142,7 @@ def main():
                     'gold_evidence_count':len(gold), 'gold_in_index':evidence_coverage([r['chunk_text'] for r in rows],gold),
                     'top10_evidence_recall':evidence_coverage([r['chunk_text'] for r in hits],gold),
                     'pipeline_evidence_recall':evidence_coverage([r['chunk_text'] for r in passages],gold),
-                    'condition_binding':result.get('condition_binding'), 'binding_status':(result.get('condition_binding') or {}).get('status'), 'binding_proved':(result.get('condition_binding') or {}).get('proof_verified',False), 'foundation_profile':p, 'scenario_route':bool(result.get('scenario_context')), 'scenario_retrieval':result.get('scenario_retrieval'), 'qualified_evidence_count':sum(len(r.get('qualified_evidence') or []) for r in passages), 'base_passage_count':len((result.get('scenario_retrieval') or {}).get('base_ids',[])), 'passage_count':len(passages), 'graph_evidence_count':sum(len(r.get('graph_evidence') or []) for r in passages)}
+                    'semantic_query_graph':result.get('semantic_query_graph'), 'condition_binding':result.get('condition_binding'), 'binding_status':(result.get('condition_binding') or {}).get('status'), 'binding_proved':(result.get('condition_binding') or {}).get('proof_verified',False), 'foundation_profile':p, 'scenario_route':bool(result.get('scenario_context')), 'scenario_retrieval':result.get('scenario_retrieval'), 'qualified_evidence_count':sum(len(r.get('qualified_evidence') or []) for r in passages), 'base_passage_count':len((result.get('scenario_retrieval') or {}).get('base_ids',[])), 'passage_count':len(passages), 'graph_evidence_count':sum(len(r.get('graph_evidence') or []) for r in passages)}
             receipt['cases'].append(item)
             path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
             print('CONDITIONAL24_CASE=' + json.dumps({k:item[k] for k in ('id','expected','label','status','label_match','gold_in_index','top10_evidence_recall','pipeline_evidence_recall','graph_evidence_count','qualified_evidence_count','binding_status','binding_proved','scenario_route','passage_count','reply_status','result_status','needs_clarification')}, default=str), flush=True)
@@ -155,6 +155,11 @@ def main():
                           'top10_evidence_recall':mean('top10_evidence_recall'),
                           'pipeline_evidence_recall':mean('pipeline_evidence_recall'), 'gold_in_index':mean('gold_in_index'),
                           'scenario_routes':sum(r['scenario_route'] for r in receipt['cases']),
+                          'shared_graph_routes':sum(bool(r.get('semantic_query_graph')) for r in receipt['cases']),
+                          'shared_graph_ground_ready':sum((r.get('semantic_query_graph') or {}).get('status')=='ground_ready' for r in receipt['cases']),
+                          'shared_graph_query_frames':sum(len((r.get('semantic_query_graph') or {}).get('frames',[])) for r in receipt['cases']),
+                          'shared_graph_source_frames':sum((r.get('semantic_query_graph') or {}).get('stored_source_frames',0) for r in receipt['cases']),
+                          'shared_graph_advisory_alignments':sum(len((r.get('semantic_query_graph') or {}).get('advisory_alignments',[])) for r in receipt['cases']),
                           'binding_verified':sum(r['binding_proved'] for r in receipt['cases']),
                           'binding_statuses':dict(Counter(r['binding_status'] for r in receipt['cases'])),
                           'binding_wrong_decisions':sum(r['binding_proved'] and not r['label_match'] for r in receipt['cases']),

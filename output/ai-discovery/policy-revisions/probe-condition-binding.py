@@ -29,6 +29,19 @@ def main():
         ("spatial","The cartridge is inside the chamber if the latch is secure.","Is the cartridge inside the chamber?","The latch is secure. The casing is intact.","yes"),
         ("contradicted","The bridge supports traffic if the deck is stable.","Does the bridge support traffic?","The deck is not stable. The enclosure is dry.",None),
     ]
+    if os.getenv("CPU_LLM_SEMANTIC_QUERY_GRAPH")=="1":
+        cases += [
+            ("natural-chain","The controller enables transfer if the link is ready and the terminal is active. The link is ready if the link is up. The terminal is active if the terminal is running.","Does that mean the controller enables transfer?","The link is up and the terminal is running.","yes"),
+            ("natural-clause","The regulator enables discharge if the latch is secure and the relay is active.","Does the regulator enable discharge?","The latch is secure and the relay is active.","yes"),
+            ("natural-negation","The monitor doesn't support transfer if the relay is active.","Does the monitor support transfer?","The relay is active and the casing is intact.","no"),
+            ("natural-exception","The pump enables flow unless the seal is damaged.","Does the pump enable flow?","The seal isn't damaged and the casing is intact.","yes"),
+            ("natural-or","The regulator enables discharge if the latch is secure and the relay is active.","Does the regulator enable discharge?","The latch is secure or the relay is active.",None),
+            ("natural-scope","The regulator enables discharge if the latch is secure and the relay is active.","Does the regulator enable discharge?","The latch is secure and the relay is active if the switch is on.",None),
+            ("natural-pronoun","The regulator enables discharge if the latch is secure and the relay is active.","Does the regulator enable discharge?","The latch is secure and it is active.",None),
+            ("natural-modal","The regulator enables discharge if the latch is secure and the relay is active.","Does that mean the regulator may enable discharge?","The latch is secure and the relay is active.",None),
+            ("natural-conflict","The regulator enables discharge if the latch is secure and the relay is active.","Does the regulator enable discharge?","The latch is secure and the relay is active. The relay isn't active.",None),
+            ("natural-alias","The regulator enables discharge if the latch is secure and the relay is active.","Does the regulator enable discharge?","The latch is safe and the relay is active.",None),
+        ]
     assert os.environ["CPU_LLM_FOUNDATION_MODE"]=="both"
     assert os.environ["CPU_LLM_CONDITION_BINDING"]=="1"
     out=Path("build/condition-binding-native")
@@ -46,7 +59,13 @@ def main():
             if decision:
                 assert response["answer_status"]=="derived_inference" and response["answer_evidence"]
                 assert all(source_allowed(r["document_id"],scope) for r in response["answer_evidence"])
+            semantic=response.get("semantic_query_graph") or {}
+            if os.getenv("CPU_LLM_SEMANTIC_QUERY_GRAPH")=="1":
+                assert semantic and not semantic["index_write"] and semantic["stored_source_graphs"]>0
+                assert all(not a["reasoning_admission"] and source_allowed(a["document_id"],scope) for a in semantic["advisory_alignments"])
             case=dict(id=cid,expected=expected,decision=decision,status=binding.get("status"),route=bool(response.get("scenario_context")),
+                      shared_graph_status=semantic.get("status"),shared_graph_frames=len(semantic.get("frames",[])),
+                      shared_graph_source_frames=semantic.get("stored_source_frames"),shared_graph_alignments=len(semantic.get("advisory_alignments",[])),
                       correct=decision==expected,proof_verified=binding.get("proof_verified",False))
             records.append(case)
             print("BINDING_NATIVE_CASE="+json.dumps(case),flush=True)
