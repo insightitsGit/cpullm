@@ -92,3 +92,17 @@ Reuse the existing verified harness rather than trusting the claim:
   push must either (1) ground a focused ECDSA corpus with the foundation, or (2) aim generation at
   an *open* sub-problem (e.g. the unclosed 3-bit HNP floor) where a testable, less-trodden angle
   can be verified with the HNP harness.
+- **2026-12-18** Merged `research/semantic-condition-binding` (condition binding, qualified
+  relations, scenario context; sfg-pilot-0.3 foundation unioned with the crypto layer). 45 tests pass.
+- **2026-12-18** Designed + built the **consumption data flow**
+  (`docs/consumption-dataflow-design.md`, `tools/research/orchestrate_discovery.py`): 6 stages
+  composing existing routes in the driver (no engine edits) — frame → breadth retrieve (incl. TYPED
+  foundation-edge seeds) → multi-generator → panel (condition binding on) → novelty-aware re-rank →
+  **verification loopback** → report. Result on ecdsafacts
+  (`output/ecdsa/hypothesize/orchestrated-run.json`): the top 5 leads are now the specific, typed,
+  *verifiable* attacks (nonce-reuse→key, biased→key via HNP, partial-leak→HNP, HNP→lattice,
+  DFA→key), each pointing at its deterministic verifier; 5 generic recombinations dropped; the
+  "jointly-drive" speculation ranks below. **Consumption lesson:** down-weight the stock consensus
+  score, reward novelty + mechanism-specificity + *verifier availability*, and seed candidates from
+  typed edges — that is what surfaces actionable leads over generic ones. The flow is
+  domain-agnostic; the verifier registry is the only domain-specific binding.

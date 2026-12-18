@@ -1,0 +1,243 @@
+{
+  "namespace": "ecdsafacts",
+  "condition_binding": "1",
+  "foundation_mode": "query",
+  "topics": [
+    "private key recovery",
+    "nonce leakage",
+    "lattice attack"
+  ],
+  "leads": [
+    {
+      "text": "partial_nonce_leakage reduces_to hidden_number_problem (known MSBs give the HNP inequalities)",
+      "subject": "partial_nonce_leakage",
+      "relation": "reduces_to",
+      "object": "hidden_number_problem",
+      "routes": [
+        "typed_foundation"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 1.0,
+      "consumption_score": 3.0,
+      "n_premises": 0,
+      "verification": {
+        "kind": "deterministic_harness",
+        "status": "verifier_available",
+        "tool": "tools/research/ecdsa/hnp_lattice.py"
+      }
+    },
+    {
+      "text": "hidden_number_problem requires lattice_reduction (Boneh-Venkatesan solves HNP by lattice reduction)",
+      "subject": "hidden_number_problem",
+      "relation": "requires",
+      "object": "lattice_reduction",
+      "routes": [
+        "typed_foundation"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 1.0,
+      "consumption_score": 3.0,
+      "n_premises": 0,
+      "verification": {
+        "kind": "deterministic_harness",
+        "status": "verifier_available",
+        "tool": "tools/research/ecdsa/hnp_bootstrap.py"
+      }
+    },
+    {
+      "text": "nonce_reuse enables private_key (shared k across two signatures solves for d linearly)",
+      "subject": "nonce_reuse",
+      "relation": "enables",
+      "object": "private_key",
+      "routes": [
+        "typed_foundation"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 1.0,
+      "consumption_score": 3.0,
+      "n_premises": 0,
+      "verification": {
+        "kind": "deterministic_harness",
+        "status": "verifier_available",
+        "tool": "tools/research/ecdsa/hnp_lattice.py (nonce reuse = direct linear solve)"
+      }
+    },
+    {
+      "text": "biased_nonce enables private_key (via HNP + lattice reduction once enough bits accumulate)",
+      "subject": "biased_nonce",
+      "relation": "enables",
+      "object": "private_key",
+      "routes": [
+        "typed_foundation"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 1.0,
+      "consumption_score": 3.0,
+      "n_premises": 0,
+      "verification": {
+        "kind": "deterministic_harness",
+        "status": "verifier_available",
+        "tool": "tools/research/ecdsa/hnp_floor.py (HNP lattice, verified 4-bit floor)"
+      }
+    },
+    {
+      "text": "differential_fault_analysis enables private_key (compare correct and faulted signatures)",
+      "subject": "differential_fault_analysis",
+      "relation": "enables",
+      "object": "private_key",
+      "routes": [
+        "typed_foundation"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 1.0,
+      "consumption_score": 3.0,
+      "n_premises": 0,
+      "verification": {
+        "kind": "deterministic_harness",
+        "status": "verifier_available",
+        "tool": "tools/research/ecdsa/dfa.py (DFA, verified)"
+      }
+    },
+    {
+      "text": "Deterministic nonces and secret nonce may be separate routes to ECDSA security: if either is refuted, the other may still establish ECDSA security.",
+      "subject": "Deterministic nonces",
+      "relation": "jointly_support",
+      "object": "ECDSA security",
+      "routes": [
+        "frontier"
+      ],
+      "novelty": 0.65,
+      "lead_status": "needs_semantic_resolution",
+      "stock_score": 3.0,
+      "specificity": 0.4,
+      "consumption_score": 2.08,
+      "n_premises": 2,
+      "verification": null
+    },
+    {
+      "text": "Deterministic nonces may reduce solvable linear system through nonce reuse.",
+      "subject": "Deterministic nonces",
+      "relation": "decreases",
+      "object": "solvable linear system",
+      "routes": [
+        "frontier"
+      ],
+      "novelty": 0.538,
+      "lead_status": "testable",
+      "stock_score": 3.0,
+      "specificity": 0.4,
+      "consumption_score": 1.9456,
+      "n_premises": 2,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      }
+    },
+    {
+      "text": "The increase in nonce reuse from Weak random number generators may be offset by Deterministic nonces.",
+      "subject": "Deterministic nonces",
+      "relation": "offset",
+      "object": "nonce reuse",
+      "routes": [
+        "frontier"
+      ],
+      "novelty": 0.517,
+      "lead_status": "testable",
+      "stock_score": 3.0,
+      "specificity": 0.4,
+      "consumption_score": 1.9204,
+      "n_premises": 2,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      }
+    },
+    {
+      "text": "Cache timing leakage and Side channel attacks may jointly drive nonce leakage, and their effects may compound.",
+      "subject": "Cache timing leakage",
+      "relation": "jointly_drive",
+      "object": "nonce leakage",
+      "routes": [
+        "frontier"
+      ],
+      "novelty": 0.714,
+      "lead_status": "testable",
+      "stock_score": 3.0,
+      "specificity": 0.0,
+      "consumption_score": 1.7568,
+      "n_premises": 2,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      }
+    },
+    {
+      "text": "LadderLeak and Side channel attacks may jointly drive nonce leakage, and their effects may compound.",
+      "subject": "LadderLeak",
+      "relation": "jointly_drive",
+      "object": "nonce leakage",
+      "routes": [
+        "frontier"
+      ],
+      "novelty": 0.7,
+      "lead_status": "testable",
+      "stock_score": 3.0,
+      "specificity": 0.0,
+      "consumption_score": 1.74,
+      "n_premises": 2,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      }
+    },
+    {
+      "text": "Invalid curve attacks and signature fault may jointly drive private key recovery, and their effects may compound.",
+      "subject": "Invalid curve attacks",
+      "relation": "jointly_drive",
+      "object": "private key recovery",
+      "routes": [
+        "frontier"
+      ],
+      "novelty": 0.668,
+      "lead_status": "testable",
+      "stock_score": 3.0,
+      "specificity": 0.0,
+      "consumption_score": 1.7016,
+      "n_premises": 2,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      }
+    },
+    {
+      "text": "Fault injection and Invalid curve attacks may jointly drive private key recovery, and their effects may compound.",
+      "subject": "Fault injection",
+      "relation": "jointly_drive",
+      "object": "private key recovery",
+      "routes": [
+        "frontier"
+      ],
+      "novelty": 0.668,
+      "lead_status": "testable",
+      "stock_score": 3.0,
+      "specificity": 0.0,
+      "consumption_score": 1.7016,
+      "n_premises": 2,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      }
+    }
+  ],
+  "dropped_generic": 5
+}
