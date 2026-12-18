@@ -1009,7 +1009,14 @@ class Appliance:
             from cpu_llm.foundation_reasoning import packet_for_rows, evaluate_claim
             from cpu_llm.reasoning.aggregate import aggregate
             packet=packet_for_rows(rows or (), foundation, f"{subject} {relation} {object}")
-            result=evaluate_claim(subject,relation,object,packet,encode=encode)
+            if os.getenv("CPU_LLM_CONDITION_BINDING")=="1":
+                from cpu_llm.reasoning_context import ReasoningContext as SharedReasoningContext
+                selected={r["document_id"] for r in [*packet["source_statements"],*packet["qualified_statements"]]}
+                selected_rows=[r for r in rows or () if r["document_id"] in selected]
+                ctx=SharedReasoningContext(rows=selected_rows,relation_context=packet,snapshot=as_of,max_calls=1)
+                result=ctx.advise(subject,relation,object,encode=encode)
+            else:
+                result=evaluate_claim(subject,relation,object,packet,encode=encode)
             return dict(result, **aggregate(result["nodes"]))
         return reason_about(subject, relation, object, via=via, premises=premises, rows=rows, encode=encode)
 

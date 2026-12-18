@@ -76,6 +76,42 @@ def execute_scenario(app, original, plan, context, options):
         relation_context=packet,reply=dict(answer_status=status,text=(
             "I retrieved potentially relevant source passages, but cannot establish a decision from the supplied scenario and verified rules."
             if hits else "I could not retrieve relevant source evidence to establish a decision.")))
+    import os
+    if os.getenv("CPU_LLM_CONDITION_BINDING")=="1" and packet.get("foundation_release"):
+        from cpu_llm.reasoning_context import ReasoningContext
+        from cpu_llm.qualified_relations import valid_record
+        # Hydrate already-selected chunks, not new passages. This exposes
+        # stored intermediate premises that initial endpoint ranking missed.
+        graph=getattr(app,"knowledge_graph",None)
+        compiled=[]
+        if as_of is None and graph is not None and hasattr(graph,"qualified_for_documents"):
+            compiled=graph.qualified_for_documents([r["document_id"] for r in hits],allowed=allowed)
+        texts={r["document_id"]:str(r.get("chunk_text","")) for r in hits}
+        seen=set()
+        records=[]
+        for r in [*packet.get("qualified_statements",[]),*compiled]:
+            key=(r.get("document_id"),r.get("start"),r.get("end"))
+            if key not in seen and r.get("binding") and r.get("document_id") in texts and valid_record(
+                    r,r["document_id"],texts[r["document_id"]],packet["foundation_release"]):
+                records.append(r)
+                seen.add(key)
+        binding_packet=dict(packet,qualified_statements=records[:64])
+        reasoning=ReasoningContext(rows=hits,scope=allowed,snapshot=as_of,relation_context=binding_packet,max_calls=1,max_qualified=64)
+        binding=reasoning.bind_conditions(question,plan["scenario"])
+        result["condition_binding"]=binding
+        if binding["proof_verified"]:
+            status="derived_inference"
+            answer=("Yes" if binding["decision"]=="yes" else "No")
+            text=f"{answer}, under the supplied scenario and the retrieved source rules."
+            text+="".join(f"\n[{e['document_id']}] {e['quote']}" for e in binding["evidence"])
+            result.update(status=status,answer_status=status,answer=answer,
+                answer_evidence=binding["evidence"],judgment=dict(outcome="verified_under_assumptions",verification="replayed_ground_rule_proof"),
+                reply=dict(text=text,body=text,answer_status=status,answer_evidence=binding["evidence"]))
+        elif binding["status"] in {"conflicting","conflicting_assumptions","conflicting_source_versions"}:
+            result.update(status="conflicting",answer_status="conflicting",
+                reply=dict(answer_status="conflicting",text="The supplied assumptions or retrieved rules conflict; no decision is established."))
+    if result["answer_status"]=="partial":
+        result.update(incomplete=True,stop_reason="condition_binding_unresolved")
     if context is not None:
         result.update(caller_id=context.caller_id,request_id=context.request_id)
     return result

@@ -280,6 +280,20 @@ class KnowledgeGraph:
                             conn.execute('INSERT OR IGNORE INTO foundation_claims VALUES (?,?,?,?,?)',
                                          (document_id, normalize(fact.subject), fact.relation, normalize(fact.object), json.dumps(record)))
 
+    def qualified_for_documents(self, document_ids, *, allowed=None, limit=64):
+        """Read compiled sidecar records for already-retrieved authorized chunks.
+        No second embedding or natural-language extraction step.
+        """
+        wanted=list(dict.fromkeys(doc for doc in document_ids if source_allowed(doc,allowed)))[:40]
+        if not wanted or not self.path.exists():
+            return []
+        marks=",".join("?" for _ in wanted)
+        with self._connect() as conn:
+            rows=conn.execute(f"""SELECT payload FROM foundation_qualified
+                WHERE document_id IN ({marks}) AND json_extract(payload,'$.binding.grammar') IS NOT NULL
+                ORDER BY document_id,id LIMIT ?""",(*wanted,min(max(limit,0),64))).fetchall()
+        return [json.loads(row["payload"]) for row in rows]
+
     def qualified_neighborhood(self, profile, *, allowed=None, limit=12):
         """Endpoint-token overlap over typed candidates; scope before ranking."""
         terms=(profile or {}).get("terms",[])[:96]

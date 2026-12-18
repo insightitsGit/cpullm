@@ -13,7 +13,7 @@ class FoundationTest(unittest.TestCase):
         self.store=bundled_foundation()
 
     def test_seed_rules_are_draft_and_ambiguous_hit_does_not_activate_physics(self):
-        self.assertTrue(self.store.release.startswith("sfg-pilot-0.2:"))
+        self.assertTrue(self.store.release.startswith("sfg-pilot-0.3:"))
         profile=interpret("Why did the box move?",self.store)
         self.assertTrue(profile["variants"])
         self.assertTrue(profile["lookups"])

@@ -5,6 +5,7 @@ A syntactic candidate is not a validated entailment or a normative rule.
 """
 import re
 from hashlib import sha256
+from cpu_llm.semantic_atoms import parse_clause, GRAMMAR
 
 # Explicit relation surfaces only; not a benchmark-specific vocabulary.
 _SURFACES = {
@@ -45,7 +46,7 @@ def query_profile(text, store):
         return {}
     terms=[t for t in endpoint_terms(text) if not any(re.fullmatch(pattern,t,re.I) for pattern in _SURFACES.values())]
     return {"terms":terms[:96],
-            "predicates":[p for p in (*_SURFACES,"obligation","permission","capability") if store.predicate(p)],
+            "predicates":[p for p in (*_SURFACES,"obligation","permission","capability","has_state","is_a","located_in","greater_than") if store.predicate(p)],
             "explicit_predicates":sorted(explicit)}
 
 
@@ -58,6 +59,24 @@ def extract_qualified(document_id, text, store, model_version=None):
         if not quote or len(quote)>1000 or quote.endswith("?") or re.search(r'["“”]|\b(?:claimed|allegedly|reportedly|rumou?r)\b',quote,re.I):
             continue
         start=span.start()+len(span.group())-len(span.group().lstrip())
+        compiled=parse_clause(quote)
+        if compiled and store.predicate(compiled["root"]["predicate"]):
+            root=compiled["root"]
+            # Store the reviewed typed representation alongside the original
+            # source; qualified relation itself stays a candidate.
+            root_meta={k:v for k,v in root.items() if k!="atom"}
+            qualification_text=[]
+            if compiled["marker"]:
+                qualifier=re.search(r"\b(only if|if|unless|except when)\b",quote,re.I)
+                qualification_text=[dict(marker=compiled["marker"],text=quote[qualifier.start():].rstrip("."))]
+            records.append(dict(document_id=document_id,**root_meta,qualifications=qualification_text,
+                quote=quote,start=start,end=start+len(quote),source_sha256=digest,foundation_release=store.release,
+                model_version=model_version,status="qualified_relation_candidate",reasoning_admission=False,
+                binding=dict(grammar=GRAMMAR,head=list(compiled["head"]),premises=[list(a) for a in compiled["premises"]],
+                    exceptions=[list(a) for a in compiled["exceptions"]])))
+            if len(records)>=64:
+                break
+            continue
         body=quote.rstrip(".!").strip()
         qualifications=[]
         leading=_QUALIFIER.match(body)
