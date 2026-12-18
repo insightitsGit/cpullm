@@ -22,7 +22,7 @@ def main():
         ("chain","The turbine causes rotation if the valve is open. The valve is open if the relay is active.","Does the turbine cause rotation?","The relay is active. The casing is intact.","yes"),
         ("direction","The seal prevents leakage.","Does leakage prevent the seal?","The casing is intact. The enclosure is dry.",None),
         ("modal","The clamp may cause vibration.","Does the clamp cause vibration?","The casing is intact. The enclosure is dry.",None),
-        ("possible","The clamp may cause vibration.","May the clamp cause vibration?","The casing is intact. The enclosure is dry.","yes"),
+        ("possible","The clamp may cause vibration.","May the clamp cause vibration?","The casing is intact. The enclosure is dry.",None),
         ("conflict","The fan causes cooling. The fan does not cause cooling.","Does the fan cause cooling?","The casing is intact. The enclosure is dry.",None),
         ("modifier","The high pressure causes vibration.","Does pressure cause vibration?","The casing is intact. The enclosure is dry.",None),
         ("taxonomy","The alloy is a metal if the sample is pure.","Is the alloy a metal?","The sample is pure. The casing is intact.","yes"),

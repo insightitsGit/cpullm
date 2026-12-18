@@ -111,13 +111,13 @@ def parse_clause(quote):
         else:
             main,marker,condition=body,None,None
     root=parse_atom(main)
-    if not root:
-        return None
+    if not root or root["modality"]!="asserted":
+        return None  # modal scope is not a classical positive/negative literal
     conditions=[]
     if marker:
         for part in re.split(r"\s+and\s+",condition,flags=re.I):
             value=parse_atom(part)
-            if value is None:
+            if value is None or value["modality"]!="asserted":
                 return None
             conditions.append(value["atom"])
         if not 1<=len(conditions)<=4:
@@ -175,7 +175,7 @@ def scenario_atoms(text):
     out=[]
     for clause in clauses:
         parsed=parse_atom(clause)
-        if not parsed:
+        if not parsed or parsed["modality"]!="asserted":
             return None
         out.append(dict(atom=parsed["atom"],text=clause,status="user_supplied_assumption"))
     return out

@@ -121,6 +121,8 @@ def bind_conditions(rows, packet, question, scenario, *, scope=None, node_get=No
     assumed=[] if scenario is None else scenario_atoms(scenario)
     if goal is None or assumed is None:
         return _receipt("unsupported_grammar",reason="goal or complete scenario is outside reviewed ground grammar")
+    if goal[4]!="asserted":
+        return _receipt("unsupported_modality",goal=goal,reason="modal negation scope and possible-world inputs require independent validation")
     if node_get is None:
         from cpu_llm.reasoning.registry import get
         node_get=get

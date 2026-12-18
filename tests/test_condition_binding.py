@@ -83,12 +83,16 @@ class BindingMatrix(unittest.TestCase):
                 ]
                 for name,doc,scenario,expected in cases:
                     with self.subTest(form=form,domain=domain[0],pattern=name):
+                        if form[1]=="modal_may":
+                            expected=None  # modality scope cannot use classical negation
                         r=solve([("lab-p0001",doc)],q,scenario)
                         self.assertEqual(r["decision"],expected,r)
                         self.assertEqual(r["proof_verified"],expected is not None,r)
                         self.assertFalse(r["index_write"])
-                        if name=="contradiction":
+                        if name=="contradiction" and form[1]!="modal_may":
                             self.assertEqual(r["status"],"conflicting")
+                        if form[1]=="modal_may":
+                            self.assertEqual(r["status"],"unsupported_modality")
                         if expected is not None:
                             self.assertTrue(r["evidence"])
                             self.assertTrue(r["conditional_on_user_scenario"])
@@ -99,7 +103,7 @@ class BindingMatrix(unittest.TestCase):
         doc=[("lab-p0001","The pump may cause flow. The high pressure causes vibration.")]
         for q in ["Does the pump cause flow?","Can the pump cause flow?","Does flow cause the pump?","Does pressure cause vibration?"]:
             self.assertIsNone(solve(doc,q,"The enclosure is intact.")["decision"])
-        self.assertEqual(solve(doc,"May the pump cause flow?","The enclosure is intact.")["decision"],"yes")
+        self.assertEqual(solve(doc,"May the pump cause flow?","The enclosure is intact.")["status"],"unsupported_modality")
         self.assertEqual(solve(doc,"May the pump cause flow?","The enclosure is intact. It might not be intact.")["status"],"unsupported_grammar")
         self.assertIsNone(parse_goal("Does it cause flow?"))
         self.assertIsNone(parse_atom("All pumps cause flow"))
