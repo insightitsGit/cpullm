@@ -1,0 +1,88 @@
+name: Focused semantic admission diagnostics
+on:
+  push:
+    branches: [research/semantic-admission-diagnostics]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parser-diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install spacy==3.8.7 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+      - name: Trace nominal identities and frozen prompt admission
+        run: |
+          export PYTHONPATH=src
+          export RESEARCH_SPACY_MODEL="$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')"
+          python output/ai-discovery/policy-revisions/probe-compiler-admission.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parser-admission-receipt
+          path: build/semantic-admission/*receipt.json
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: vectorprism
+          POSTGRES_PASSWORD: vectorprism
+          POSTGRES_DB: vectorprism
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd=pg_isready
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      VECTORPRISM_PG_DSN: postgresql://vectorprism:vectorprism@localhost:5433/vectorprism
+      CPU_LLM_FOUNDATION_MODE: 'both'
+      CPU_LLM_SCENARIO_EVIDENCE: '1'
+      CPU_LLM_CONDITION_BINDING: '1'
+      CPU_LLM_SEMANTIC_QUERY_GRAPH: '1'
+      CPU_LLM_LOGICAL_COMPILER: '1'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e . pytest
+      - run: pip install spacy==3.8.7 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+      - name: Regression of compiler and original ground reasoning
+        run: |
+          python -m pytest -o addopts='' -q tests/test_logical_compiler.py tests/test_semantic_query_graph.py tests/test_condition_binding.py
+          export RESEARCH_SPACY_MODEL="$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')"
+          python -m pytest -o addopts='' -q tests/test_logical_compiler.py
+      - name: Native compiler and prior binding replay
+        if: always()
+        run: |
+          export RESEARCH_SPACY_MODEL="$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')"
+          python output/ai-discovery/policy-revisions/probe-condition-binding.py
+          python output/ai-discovery/policy-revisions/probe-logical-compiler.py
+      - name: Frozen 24 with per-stage rejection metrics
+        if: always()
+        run: |
+          export RESEARCH_SPACY_MODEL="$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')"
+          python output/ai-discovery/policy-revisions/probe-foundation-24.py --mode both --out build/conditionalqa24 --format structured
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-admission-receipts
+          path: |
+            build/conditionalqa24/receipt.json
+            build/condition-binding-native/receipt.json
+            build/logical-compiler-native/receipt.json

@@ -1,5 +1,5 @@
 """Scoped bridge from semantic compiler receipts to existing deductive verifier."""
-from collections import defaultdict
+from collections import defaultdict, Counter
 from hashlib import sha256
 from cpu_llm.access import source_allowed
 from cpu_llm.source_ids import prefix_of,is_paragraph_id
@@ -13,11 +13,26 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
     receipts. Semantic alignments are advisory, never premises or identity.
     """
     request=compile_prompt(question,scenario,nlp)
+    # Scope diagnostic metadata too, not just eventual proof rules. Do not
+    # disclose stale or unauthorized source counts before the proof gate.
+    authorized={}
+    for row in rows:
+        doc=row.get("document_id")
+        if doc and source_allowed(doc,scope):
+            authorized.setdefault(doc,set()).add(sha256(str(row.get("chunk_text","")).encode()).hexdigest())
+    stored=[g for g in stored if g.get("document_id") in authorized and source_allowed(g["document_id"],scope)]
+    current=[g for g in stored if authorized[g["document_id"]]=={g.get("source_sha256")}]
+    reasons=Counter()
+    for graph in current:
+        reasons.update((graph.get("logical_compilation") or {}).get("blocked_reasons",{}))
     diagnostics=dict(schema=SCHEMA,goal_status=request.get("goal_status"),
         compiled_assumptions=len(request["assumptions"]),blocked_clauses=request["blocked"],goal_candidate=request.get("goal_candidate"),
-        source_graphs=len(stored),source_rules=0,source_blocked_clauses=0,index_write=False,
-        stored_rule_candidates=sum(len((g.get("logical_compilation") or {}).get("rules",[])) for g in stored),
-        stored_blocked_clauses=sum((g.get("logical_compilation") or {}).get("blocked",0) for g in stored))
+        goal_diagnostic=request.get("goal_diagnostic",{}),candidate_diagnostic=request.get("candidate_diagnostic",{}),
+        scenario_rejection_counts=request.get("scenario_rejection_counts",{}),
+        source_graphs=len(current),source_rules=0,source_blocked_clauses=0,index_write=False,
+        stored_rule_candidates=sum(len((g.get("logical_compilation") or {}).get("rules",[])) for g in current),
+        stored_blocked_clauses=sum((g.get("logical_compilation") or {}).get("blocked",0) for g in current),
+        stored_source_rejection_counts=dict(reasons))
     def receipt(status,**extra):
         return _receipt(status,logical_compiler=diagnostics,**extra)
     goal=request["goal"]

@@ -93,6 +93,24 @@ class LogicalCompilerTest(unittest.TestCase):
                 graph.delete_prefix("lab-p")
                 self.assertFalse(graph.semantic_for_documents(rows,allowed={"lab-p"}))
 
+    def test_nominal_predicate_disambiguation_keeps_original_grammar(self):
+        from cpu_llm.semantic_atoms import entity,parse_atom
+        # The legacy route lacks syntactic roles and stays unchanged.
+        for noun in ("permit","support","cause"):
+            with self.subTest(noun=noun):
+                self.assertIsNone(entity("the "+noun))
+                self.assertEqual(entity("the "+noun,noun_lexemes={noun}),noun)
+                self.assertIsNone(parse_atom("The technician supports the "+noun))
+        self.assertIsNone(entity("the if",noun_lexemes={"if"}))
+        self.assertIsNone(entity("the it",noun_lexemes={"it"}))
+        self.assertIsNone(entity("the permit",noun_lexemes={"support"}))
+        blocked=compile_prompt("Can I enable the transfer?","I am an applicant. I support the project or the proposal.")
+        self.assertEqual(blocked["scenario_rejection_counts"],{"scope_or_coordination_marker":1})
+        r=source_compilation("If you support the project, you are permitted to enable the transfer.")
+        self.assertEqual(sum(r["blocked_reasons"].values()),r["blocked"])
+        # Authorization applies to rejection summaries, too.
+        self.assertEqual(solve(RULE,allowed={"secret-p"})["logical_compiler"]["stored_rule_candidates"],0)
+
     def test_real_dependency_parser(self):
         model=os.getenv("RESEARCH_SPACY_MODEL")
         if not model:self.skipTest("real configured parser available in native CI")
@@ -109,6 +127,16 @@ class LogicalCompilerTest(unittest.TestCase):
         self.assertIsNone(solve("The technician repaired the antenna yesterday.",q,context,nlp=nlp)["decision"])
         open_rule="If an applicant holds the permit, that applicant is permitted to appeal the decision."
         scenario="I am an applicant. I hold the permit."
+        # The regression must preserve noun-vs-verb discrimination for
+        # multiple ordinary role collisions, not a benchmark-specific word.
+        examples=[("I hold the permit.",ACTOR,"hold","permit"),
+                  ("The engineer inspects the support.","engineer","inspect","support"),
+                  ("The analyst identifies the cause.","analyst","identify","cause")]
+        for sentence,actor,verb,noun in examples:
+            detail={}
+            atom=compile_atom(sentence,nlp,request=True,detail=detail)
+            self.assertEqual(atom,(actor,"event:"+verb+":present",noun,False,"asserted"),(sentence,detail))
+            self.assertTrue(detail.get("object_nominal_collision_recovered"),detail)
         result=solve(open_rule,"Am I permitted to appeal the decision?",scenario,nlp=nlp)
         self.assertEqual(result["decision"],"yes",result)
         candidate=compile_prompt("Can I appeal the decision?",scenario,nlp)

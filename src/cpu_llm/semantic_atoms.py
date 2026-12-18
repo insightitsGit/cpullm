@@ -28,14 +28,22 @@ def norm(value):
     return " ".join(value.casefold().split())
 
 
-def entity(value):
+def entity(value, *, noun_lexemes=()):
+    """Normalize a ground endpoint.
+
+    Only the role-checked dependency compiler may supply noun_lexemes. A
+    known relation surface can also be a noun (e.g. a permit); the old
+    string-only grammar still rejects it because it cannot disambiguate.
+    Scope/reserved pronouns and all other lexical checks remain unchanged.
+    """
     value=norm(value)
     value=re.sub(r"^the ","",value)
     words=value.split()
     if not 1<=len(words)<=6 or words[0] in {"a","an"}:
         return None
     reserved={w for pair in VERBS.values() for verb in pair for w in verb.split() if w not in {"on","to"}}
-    if any(w in _BLOCK or w in reserved or not re.fullmatch(_WORD,w) for w in words):
+    licensed={norm(w) for w in noun_lexemes}
+    if any(w in _BLOCK or (w in reserved and w not in licensed) or not re.fullmatch(_WORD,w) for w in words):
         return None
     return value
 

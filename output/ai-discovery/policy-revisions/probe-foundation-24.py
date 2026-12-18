@@ -147,12 +147,28 @@ def main():
                     'pipeline_evidence_recall':evidence_coverage([r['chunk_text'] for r in passages],gold),
                     'semantic_query_graph':result.get('semantic_query_graph'), 'logical_compilation':result.get('logical_compilation'), 'condition_binding':result.get('condition_binding'), 'binding_status':(result.get('condition_binding') or {}).get('status'), 'binding_proved':(result.get('condition_binding') or {}).get('proof_verified',False), 'foundation_profile':p, 'scenario_route':bool(result.get('scenario_context')), 'scenario_retrieval':result.get('scenario_retrieval'), 'qualified_evidence_count':sum(len(r.get('qualified_evidence') or []) for r in passages), 'base_passage_count':len((result.get('scenario_retrieval') or {}).get('base_ids',[])), 'passage_count':len(passages), 'graph_evidence_count':sum(len(r.get('graph_evidence') or []) for r in passages)}
             receipt['cases'].append(item)
+            logical=(item.get('logical_compilation') or {}).get('logical_compiler') or {}
+            if logical:
+                print('LOGICAL_ADMISSION_CASE='+json.dumps(dict(id=cid,goal=logical.get('goal_status'),
+                    goal_reason=logical.get('goal_diagnostic'),candidate_reason=logical.get('candidate_diagnostic'),
+                    assumptions=logical.get('compiled_assumptions'),scenario_rejections=logical.get('scenario_rejection_counts'),
+                    source_rules=logical.get('stored_rule_candidates'),source_rejections=logical.get('stored_source_rejection_counts'),
+                    recall=item['pipeline_evidence_recall']),default=str),flush=True)
             path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
             print('CONDITIONAL24_CASE=' + json.dumps({k:item[k] for k in ('id','expected','label','status','label_match','gold_in_index','top10_evidence_recall','pipeline_evidence_recall','graph_evidence_count','qualified_evidence_count','binding_status','binding_proved','scenario_route','passage_count','reply_status','result_status','needs_clarification')}, default=str), flush=True)
     def mean(key):
         values = [r[key] for r in receipt['cases'] if r[key] is not None]
         return sum(values)/len(values) if values else None
-    receipt['summary'] = {'questions':len(receipt['cases']), 'conservative_label_matches':sum(r['label_match'] for r in receipt['cases']),
+    diagnostics=[(r.get('logical_compilation') or {}).get('logical_compiler') or {} for r in receipt['cases']]
+    def sum_reasons(key):
+        out=Counter()
+        for d in diagnostics: out.update(d.get(key,{}) or {})
+        return dict(out)
+    receipt['summary'] = {'questions':len(receipt['cases']),
+                          'logical_goal_first_rejection_counts':dict(Counter((d.get('goal_diagnostic') or {}).get('reason','none') for d in diagnostics)),
+                          'logical_candidate_first_rejection_counts':dict(Counter((d.get('candidate_diagnostic') or {}).get('reason','none') for d in diagnostics)),
+                          'logical_scenario_rejection_counts':sum_reasons('scenario_rejection_counts'),
+                          'logical_source_rejection_counts':sum_reasons('stored_source_rejection_counts'), 'conservative_label_matches':sum(r['label_match'] for r in receipt['cases']),
                           'unlabeled_replies':sum(r['label'] is None for r in receipt['cases']),
                           'statuses':dict(Counter(r['status'] for r in receipt['cases'])),
                           'top10_evidence_recall':mean('top10_evidence_recall'),
