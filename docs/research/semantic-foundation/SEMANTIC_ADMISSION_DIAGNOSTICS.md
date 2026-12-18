@@ -45,3 +45,25 @@ new traces confirm removal of the nominal collision. General policy QA
 still requires an explicit treatment of unresolved possessives, quantifiers,
 argument structure, modal ambiguity and scope; prioritize observed
 diagnostic counts rather than speculative functionality.
+
+## First real-parser trace (v1.1)
+The existing parser explicitly tagged permit/support/cause NOUN/NN in
+direct-object roles; all three corrected open event atoms compiled.
+The quantified source rule still failed: `quantifier_binding:premise:subject:noun_phrase_unsupported_dependents`.
+Its artificial "semantic bound individual" normalization, not source
+meaning, was the second defect. Bind the verified subject of the actual
+class phrase to the local variable after parsing; reject ambiguous
+same-class object identity. No synthetic subject is sent to the parser.
+
+Frozen parser-only trace (24 unchanged prompts, not proof outcomes):
+first goal rejection = 6 unsupported noun-phrase dependents (3 subject,
+3 object), 6 unresolved modal/aspect, 3 unresolved reference, 3 scope or
+coordination, 3 uncovered dependency roles, 1 unbound generic/existential
+object, 1 multiple sentences, 1 unsupported root. Advisory candidate
+rejections shift six modal cases to uncovered roles (9 total). All 61
+scenario clauses still fail at least one gate. The top scenario first
+rejections are noun-phrase dependents (11), uncovered roles (11), unbound
+generic/existential arguments (10), and unsupported root (10). First
+rejections overlap across the goal/scenario/source stages and are not an
+exhaustive semantic audit. Accordingly this fix targets the measured
+controlled rule failure, not a claim to resolve arbitrary language.

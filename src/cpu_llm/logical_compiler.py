@@ -268,6 +268,20 @@ def compile_prompt(question,scenario,nlp=None):
                 index_write=False)
 
 
+def _bound_atom(text,nlp,*,cls,detail=None):
+    """Compile the real class subject, then bind *only* its verified role.
+
+    Do not ask the dependency model to parse an artificial placeholder.
+    A repeated class description in the object position could denote a
+    distinct individual, so withhold rather than guessing reflexivity.
+    """
+    parsed=compile_atom(text,nlp,detail=detail)
+    if parsed is None:return None
+    if parsed[0]!=cls:return _fail(detail,"variable_subject_role_mismatch")
+    if parsed[2]==cls:return _fail(detail,"variable_object_identity_ambiguous")
+    return (VAR,*parsed[1:])
+
+
 def compile_rule(quote,nlp=None,*,detail=None):
     """Compile a complete source sentence. A single explicitly bound variable
     requires class membership; no bare generic 'you' or existential facts.
@@ -281,7 +295,7 @@ def compile_rule(quote,nlp=None,*,detail=None):
     if quantified:
         cls=entity(quantified[1])
         if not cls or len(cls.split())>4 or _SCOPE.search(cls):return _fail(detail,"quantifier_class_unresolved")
-        body=f"If {VAR_SURFACE} {quantified[2]}, {VAR_SURFACE} {quantified[3]}"
+        body=f"If the {cls} {quantified[2]}, the {cls} {quantified[3]}"
         variable=True
     # Explicit if-a/that-anaphora establishes a rule-local, single binder.
     bound=re.fullmatch(r"If (?:a|an) (.+?), that (.+)",body,re.I)
@@ -296,28 +310,29 @@ def compile_rule(quote,nlp=None,*,detail=None):
             if not entity(kind) or _SCOPE.search(kind):continue
             if not re.match(re.escape(kind)+r"\s+",bound[2],re.I):continue
             left=" ".join(words[width:]);right=bound[2][len(kind):].strip()
+            kind_id=entity(kind)
             left_detail={};right_detail={}
-            a=compile_atom(VAR_SURFACE+" "+left,nlp,variable=True,detail=left_detail)
-            b=compile_atom(VAR_SURFACE+" "+right,nlp,variable=True,detail=right_detail)
+            a=_bound_atom("the "+kind+" "+left,nlp,cls=kind_id,detail=left_detail)
+            b=_bound_atom("the "+kind+" "+right,nlp,cls=kind_id,detail=right_detail)
             if a and b:matches.append((kind,left,right))
             else:attempted.append("premise:"+left_detail.get("reason","unknown") if not a else "head:"+right_detail.get("reason","unknown"))
         if len(matches)!=1:return _fail(detail,"quantifier_binding:"+attempted[0] if len(attempted)==1 and not matches else "quantifier_binding_ambiguous")
         kind,left,right=matches[0]
         cls=entity(kind);variable=True
-        body=f"If {VAR_SURFACE} {left}, {VAR_SURFACE} {right}"
+        body=f"If the {cls} {left}, the {cls} {right}"
     lead=re.fullmatch(r"If (.+?), (.+)",body,re.I)
     trail=None if lead else re.fullmatch(r"(.+?) (only if|if|unless|except when) (.+)",body,re.I)
     if lead: condition,main=lead.groups(); marker="if"
     elif trail: main,marker,condition=trail.groups();marker=norm(marker)
     else: main=body;condition=None;marker=None
     head_detail={}
-    head=compile_atom(main,nlp,variable=variable,detail=head_detail)
+    head=_bound_atom(main,nlp,cls=cls,detail=head_detail) if variable else compile_atom(main,nlp,detail=head_detail)
     if head is None:return _fail(detail,"head:"+head_detail.get("reason","unknown"))
     premises=[];exceptions=[]
     if condition:
         for part in re.split(r"\s+and\s+",condition,flags=re.I):
             premise_detail={}
-            a=compile_atom(part,nlp,variable=variable,detail=premise_detail)
+            a=_bound_atom(part,nlp,cls=cls,detail=premise_detail) if variable else compile_atom(part,nlp,detail=premise_detail)
             if a is None:return _fail(detail,"premise:"+premise_detail.get("reason","unknown"))
             if a[4]!="asserted":return _fail(detail,"premise_modality")
             premises.append(a)
@@ -331,6 +346,7 @@ def compile_rule(quote,nlp=None,*,detail=None):
     if variable:
         if head[0]!=VAR or any(a[0]!=VAR for a in premises):return _fail(detail,"variable_role_scope")
         premises.insert(0,(VAR,"is_a",cls,False,"asserted"))
+    if detail is not None:detail["reason"]="compiled_source_rule"
     return dict(schema=SCHEMA,head=list(head),premises=[list(a) for a in premises],
                 exceptions=[list(a) for a in exceptions],variable=variable,marker=marker)
 

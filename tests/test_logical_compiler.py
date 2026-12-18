@@ -38,6 +38,22 @@ class LogicalCompilerTest(unittest.TestCase):
         self.assertFalse(r["index_write"])
         self.assertEqual(r["goal"][4],"permission")
 
+    def test_explicit_variable_uses_class_not_parser_placeholder(self):
+        from cpu_llm.logical_compiler import compile_rule
+        import cpu_llm.logical_compiler as compiler
+        original=compiler.compile_atom
+        seen=[]
+        def checked(text,*args,**kwargs):
+            seen.append(text)
+            return original(text,*args,**kwargs)
+        with patch.object(compiler,"compile_atom",side_effect=checked):
+            r=compile_rule(RULE)
+        self.assertIsNotNone(r)
+        self.assertTrue(any("the applicant supports" in s for s in seen))
+        self.assertFalse(any("semantic bound individual" in s for s in seen))
+        self.assertIsNone(compile_rule("If an applicant supports the applicant, that applicant is permitted to enable the transfer."))
+        self.assertIsNone(compile_rule("Every applicant who supports the applicant is permitted to enable the transfer."))
+
     def test_conditional_never_claims_missing_premise(self):
         r=solve(RULE,scenario="I am an applicant. The casing is intact.")
         self.assertEqual(r["decision"],"conditional",r)
