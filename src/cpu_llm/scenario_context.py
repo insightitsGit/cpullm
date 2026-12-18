@@ -45,6 +45,18 @@ def parse_scenario(message):
     return dict(question=question,scenario=scenario,scenario_status="user_supplied_unverified",reference_status="preserved_not_resolved")
 
 
+def _condition_text(atom):
+    subject,predicate,obj,negative,modality=atom
+    subject={"@request:individual":"you","@request:group":"your group"}.get(subject,subject)
+    if predicate=="is_a":
+        return f"{subject} {'is not' if negative else 'is'} classified as {obj}"
+    if predicate=="has_state":
+        return f"{subject} {'is not' if negative else 'is'} {obj}"
+    if predicate.startswith("event:"):
+        _,verb,tense=predicate.split(":",2)
+        return f"{subject}: {'not ' if negative else ''}{verb} {'' if obj=='@intransitive' else obj} ({tense})".strip()
+    return f"{subject} {'not ' if negative else ''}{predicate.replace('_',' ')} {obj}"
+
 def execute_scenario(app, original, plan, context, options):
     from cpu_llm.pipeline import _with_graph_paragraphs
     from cpu_llm.semantic_foundation import relation_context
@@ -56,6 +68,7 @@ def execute_scenario(app, original, plan, context, options):
     enhanced=os.getenv("CPU_LLM_SEMANTIC_QUERY_GRAPH")=="1"
     graph=getattr(app,"knowledge_graph",None)
     semantic=None
+    stored=[]
     queries=[question,full]
     if enhanced:
         from cpu_llm.semantic_query_graph import prompt_graph
@@ -129,11 +142,30 @@ def execute_scenario(app, original, plan, context, options):
         binding_packet=dict(packet,qualified_statements=records[:64])
         reasoning=ReasoningContext(rows=hits,scope=allowed,snapshot=as_of,relation_context=binding_packet,max_calls=1,max_qualified=64)
         binding=reasoning.bind_conditions(question,plan["scenario"])
+        if os.getenv("CPU_LLM_LOGICAL_COMPILER")=="1" and enhanced:
+            from cpu_llm.logical_binding import bind_compiled
+            # Keep all old verified/contradictory decisions intact. The new
+            # compiler handles uncovered language; also try unresolved goals
+            # when a new event/permission/variable structure exists in source.
+            new_structure=any(r["rule"]["variable"] or any(a[1].startswith("event:") for a in [r["rule"]["head"],*r["rule"]["premises"]])
+                for g in stored for r in (g.get("logical_compilation") or {}).get("rules",[]))
+            if binding["status"] in {"unsupported_grammar","unsupported_modality"} or (binding["status"]=="unresolved" and new_structure):
+                compiled_binding=bind_compiled(hits,stored,question,plan["scenario"],release=packet["foundation_release"],
+                    scope=allowed,nlp=graph.semantic_parser() if graph is not None and hasattr(graph,"semantic_parser") else None)
+                result["logical_compilation"]=compiled_binding
+                if compiled_binding["proof_verified"] or compiled_binding["status"] in {"conflicting","conflicting_assumptions","conflicting_source_versions"}:
+                    binding=compiled_binding
         result["condition_binding"]=binding
         if binding["proof_verified"]:
             status="derived_inference"
-            answer=("Yes" if binding["decision"]=="yes" else "No")
-            text=f"{answer}, under the supplied scenario and the retrieved source rules."
+            answer={"yes":"Yes","no":"No","conditional":"Conditional"}[binding["decision"]]
+            if binding["decision"]=="conditional":
+                text="Conditional: the retrieved source rules establish the indicated outcome only under the following sufficient, unverified conditions."
+                for branch in binding["branches"]:
+                    conditions=[_condition_text(a) for a in branch["sufficient_conditions"]]
+                    text+="\n"+branch["decision"].capitalize()+" if "+"; ".join(conditions)+"."
+            else:
+                text=f"{answer}, under the supplied scenario and the retrieved source rules."
             text+="".join(f"\n[{e['document_id']}] {e['quote']}" for e in binding["evidence"])
             result.update(status=status,answer_status=status,answer=answer,
                 answer_evidence=binding["evidence"],judgment=dict(outcome="verified_under_assumptions",verification="replayed_ground_rule_proof"),

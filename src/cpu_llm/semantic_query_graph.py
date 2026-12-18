@@ -5,6 +5,7 @@ checked, truth-preserving surface changes can reach the ground proof engine.
 No prompt content is persisted, and no embedding score establishes identity.
 """
 import re
+import os
 from hashlib import sha256
 from cpu_llm.semantic_atoms import parse_atom, parse_clause, parse_goal
 
@@ -80,8 +81,12 @@ def source_graph(text, nlp=None):
         if c:
             frames.append(_frame(c["head"],quote,start,start+len(quote),"source_candidate",
                                  premises=c["premises"],exceptions=c["exceptions"],condition_marker=c["marker"]))
-    return dict(schema=SCHEMA,origin="source_candidate",source_sha256=sha256(text.encode()).hexdigest(),
+    result=dict(schema=SCHEMA,origin="source_candidate",source_sha256=sha256(text.encode()).hexdigest(),
                 frames=(frames+_dependency_frames(text,"source_candidate",nlp))[:MAX_FRAMES],parser="dependency+ground" if nlp is not None else "ground")
+    if os.getenv("CPU_LLM_LOGICAL_COMPILER")=="1":
+        from cpu_llm.logical_compiler import source_compilation
+        result["logical_compilation"]=source_compilation(text,nlp)
+    return result
 
 
 def _scenario(text):
@@ -145,9 +150,10 @@ def prompt_graph(question, scenario=None, nlp=None):
     if scenario is not None:
         frames+=_dependency_frames(scenario,"user_assumption",nlp)
     # Candidates can be useful even when compilation fails. Never partial-assume.
-    return dict(schema=SCHEMA,index_write=False,goal=goal,normalized_question=normalized,
+    result=dict(schema=SCHEMA,index_write=False,goal=goal,normalized_question=normalized,
                 assumptions=assumed,frames=frames[:MAX_FRAMES],parser="dependency+ground" if nlp is not None else "ground",
                 status="ground_ready" if goal is not None and assumed is not None else "unresolved_language")
+    return result
 
 
 def align_candidates(prompt, stored, graph):

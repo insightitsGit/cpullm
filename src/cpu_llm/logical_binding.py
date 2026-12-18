@@ -1,0 +1,119 @@
+"""Scoped bridge from semantic compiler receipts to existing deductive verifier."""
+from collections import defaultdict
+from hashlib import sha256
+from cpu_llm.access import source_allowed
+from cpu_llm.source_ids import prefix_of,is_paragraph_id
+from cpu_llm.semantic_atoms import negate
+from cpu_llm.logical_compiler import SCHEMA,VAR,ACTOR,GROUP,MAX_ENTITIES,MAX_RULES,compile_prompt,source_compilation,instantiate
+from cpu_llm.condition_binding import _receipt,_closure,_relevant,evaluate_bound_groups
+
+
+def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,node_get=None):
+    """Use only the original authorized texts and exact persisted compiler
+    receipts. Semantic alignments are advisory, never premises or identity.
+    """
+    request=compile_prompt(question,scenario,nlp)
+    diagnostics=dict(schema=SCHEMA,goal_status=request.get("goal_status"),
+        compiled_assumptions=len(request["assumptions"]),blocked_clauses=request["blocked"],goal_candidate=request.get("goal_candidate"),
+        source_graphs=len(stored),source_rules=0,source_blocked_clauses=0,index_write=False,
+        stored_rule_candidates=sum(len((g.get("logical_compilation") or {}).get("rules",[])) for g in stored),
+        stored_blocked_clauses=sum((g.get("logical_compilation") or {}).get("blocked",0) for g in stored))
+    def receipt(status,**extra):
+        return _receipt(status,logical_compiler=diagnostics,**extra)
+    goal=request["goal"]
+    assumed=request["assumptions"]
+    if goal is None or request["blocked"]:
+        return receipt("unresolved_language",goal=goal,assumptions=assumed)
+    if not release:return receipt("no_foundation")
+    if node_get is None:
+        from cpu_llm.reasoning.registry import get
+        node_get=get
+    assumptions={r["atom"] for r in assumed}
+    if any(negate(a) in assumptions for a in assumptions):
+        return receipt("conflicting_assumptions",goal=goal,assumptions=assumed)
+    texts={}
+    for row in rows:
+        doc=row.get("document_id")
+        if not doc or not source_allowed(doc,scope):continue
+        text=str(row.get("chunk_text",""))
+        if doc in texts and texts[doc]!=text:return receipt("conflicting_source_versions")
+        texts[doc]=text
+    groups=defaultdict(list)
+    incomplete=set()
+    seen=set()
+    entities={goal[0],*(a[0] for a in assumptions)}-{VAR,GROUP}
+    if len(entities)>MAX_ENTITIES:return receipt("budget_exhausted")
+    # Full authorized source graph receipts, not only a similarity-selected
+    # list: opposite-polarity and intermediate rules must remain visible.
+    for graph in stored:
+        doc=graph.get("document_id")
+        if doc not in texts or not source_allowed(doc,scope) or doc in seen:continue
+        seen.add(doc)
+        text=texts[doc]
+        key=prefix_of(doc) if is_paragraph_id(doc) else doc
+        receipt_data=graph.get("logical_compilation")
+        digest=sha256(text.encode()).hexdigest()
+        if graph.get("source_sha256")!=digest or not receipt_data:
+            incomplete.add(key);continue
+        # Independently recompile the selected exact chunk, including all
+        # sentence boundaries, to detect stale/tampered/omitted rules.
+        replay=source_compilation(text,nlp)
+        if replay!=receipt_data:
+            incomplete.add(key);continue
+        diagnostics["source_rules"]+=len(replay["rules"])
+        diagnostics["source_blocked_clauses"]+=replay["blocked"]
+        if replay["blocked"] or replay["budget_exhausted"]:
+            incomplete.add(key)
+        for record in replay["rules"]:
+            start,end=record["start"],record["end"]
+            if not (0<=start<end<=len(text)) or text[start:end]!=record["quote"]:
+                incomplete.add(key);continue
+            rule=record["rule"]
+            for grounded in instantiate(rule,entities):
+                grounded["source"]=dict(document_id=doc,quote=record["quote"],start=start,end=end,
+                    source_sha256=digest,foundation_release=release,compiler=SCHEMA)
+                grounded["marker"]=rule["marker"]
+                if grounded not in groups[key]:groups[key].append(grounded)
+                if sum(map(len,groups.values()))>MAX_RULES:return receipt("budget_exhausted",goal=goal)
+    for doc in texts:
+        if doc not in seen:incomplete.add(prefix_of(doc) if is_paragraph_id(doc) else doc)
+    diagnostics["incomplete_source_scopes"]=sorted(incomplete)
+    common=dict(goal=goal,assumptions=assumed,candidate_count=diagnostics["source_rules"],
+                admitted_candidate_count=sum(map(len,groups.values())),rejected_candidate_count=0,logical_compiler=diagnostics)
+    if incomplete:
+        # Keep compiled candidate obligations visible, but do not claim a
+        # whole retrieved-scope decision while language may hide a defeater.
+        # This is deliberately stricter than the legacy ground experiment.
+        obligations=[dict(head=r["head"],premises=r["premises"],source=r["source"])
+                     for rules in groups.values() for r in _relevant(rules,goal)][:16]
+        return receipt("unresolved_source_language",goal=goal,assumptions=assumed,candidate_obligations=obligations)
+    direct=evaluate_bound_groups(groups,goal,assumed,node_get,common)
+    if direct["status"]!="unresolved":return direct
+    # Conditional outcome is a verified sufficient condition, not a finding
+    # that the condition holds or that it is necessary. Limit to explicit
+    # source IF rules with unknown (not contradicted) antecedents.
+    branches=[]
+    for rules in groups.values():
+        relevant=_relevant(rules,goal)
+        known,_,exhausted=_closure(assumptions,relevant)
+        if exhausted:continue
+        for r in relevant:
+            if r.get("marker")!="if" or r["head"] not in (goal,negate(goal)):continue
+            missing=[p for p in r["premises"] if p not in known]
+            if not missing or any(negate(p) in known for p in missing):continue
+            hypothetical=assumed+[dict(atom=p,status="hypothetical_condition_not_asserted") for p in missing]
+            checked=evaluate_bound_groups(groups,goal,hypothetical,node_get,dict(common,assumptions=hypothetical))
+            if checked.get("proof_verified"):
+                branch=dict(decision=checked["decision"],sufficient_conditions=missing,proof=checked["proof"],
+                            evidence=checked["evidence"],source_results=checked["source_results"])
+                if branch not in branches:branches.append(branch)
+            if len(branches)>=4:break
+        if len(branches)>=4:break
+    if not branches:return direct
+    evidence=[]
+    for b in branches:
+        for e in b["evidence"]:
+            if e not in evidence:evidence.append(e)
+    return dict(schema="sfg-condition-binding-v1",status="verified_conditional",decision="conditional",
+        proof_verified=True,conditional_implication_only=True,conditional_on_user_scenario=bool(assumed),
+        index_write=False,scope="retrieved_subset",**common,branches=branches,evidence=evidence)

@@ -58,6 +58,9 @@ def native_label(result):
     if proof.get('proof_verified') is True and proof.get('status')=='verified_under_assumptions' and proof.get('decision') in {'yes','no'}:
         assert result.get('answer_status')=='derived_inference' and result.get('answer_evidence') and proof.get('conditional_on_user_scenario') is True
         return proof['decision']
+    if proof.get('proof_verified') is True and proof.get('status')=='verified_conditional' and proof.get('decision')=='conditional':
+        assert proof.get('conditional_implication_only') and proof.get('branches') and result.get('answer_evidence')
+        return 'conditional'
     status = result.get('answer_status')
     reply = (result.get('reply') or {}).get('text', '')
     if status in ('insufficient_evidence', 'unsupported'):
@@ -142,7 +145,7 @@ def main():
                     'gold_evidence_count':len(gold), 'gold_in_index':evidence_coverage([r['chunk_text'] for r in rows],gold),
                     'top10_evidence_recall':evidence_coverage([r['chunk_text'] for r in hits],gold),
                     'pipeline_evidence_recall':evidence_coverage([r['chunk_text'] for r in passages],gold),
-                    'semantic_query_graph':result.get('semantic_query_graph'), 'condition_binding':result.get('condition_binding'), 'binding_status':(result.get('condition_binding') or {}).get('status'), 'binding_proved':(result.get('condition_binding') or {}).get('proof_verified',False), 'foundation_profile':p, 'scenario_route':bool(result.get('scenario_context')), 'scenario_retrieval':result.get('scenario_retrieval'), 'qualified_evidence_count':sum(len(r.get('qualified_evidence') or []) for r in passages), 'base_passage_count':len((result.get('scenario_retrieval') or {}).get('base_ids',[])), 'passage_count':len(passages), 'graph_evidence_count':sum(len(r.get('graph_evidence') or []) for r in passages)}
+                    'semantic_query_graph':result.get('semantic_query_graph'), 'logical_compilation':result.get('logical_compilation'), 'condition_binding':result.get('condition_binding'), 'binding_status':(result.get('condition_binding') or {}).get('status'), 'binding_proved':(result.get('condition_binding') or {}).get('proof_verified',False), 'foundation_profile':p, 'scenario_route':bool(result.get('scenario_context')), 'scenario_retrieval':result.get('scenario_retrieval'), 'qualified_evidence_count':sum(len(r.get('qualified_evidence') or []) for r in passages), 'base_passage_count':len((result.get('scenario_retrieval') or {}).get('base_ids',[])), 'passage_count':len(passages), 'graph_evidence_count':sum(len(r.get('graph_evidence') or []) for r in passages)}
             receipt['cases'].append(item)
             path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
             print('CONDITIONAL24_CASE=' + json.dumps({k:item[k] for k in ('id','expected','label','status','label_match','gold_in_index','top10_evidence_recall','pipeline_evidence_recall','graph_evidence_count','qualified_evidence_count','binding_status','binding_proved','scenario_route','passage_count','reply_status','result_status','needs_clarification')}, default=str), flush=True)
@@ -156,6 +159,12 @@ def main():
                           'pipeline_evidence_recall':mean('pipeline_evidence_recall'), 'gold_in_index':mean('gold_in_index'),
                           'scenario_routes':sum(r['scenario_route'] for r in receipt['cases']),
                           'shared_graph_routes':sum(bool(r.get('semantic_query_graph')) for r in receipt['cases']),
+                          'logical_compiler_routes':sum(bool(r.get('logical_compilation')) for r in receipt['cases']),
+                          'logical_compiler_goal_statuses':dict(Counter((r.get('logical_compilation') or {}).get('logical_compiler',{}).get('goal_status') for r in receipt['cases'])),
+                          'logical_compiler_admitted_assumptions':sum((r.get('logical_compilation') or {}).get('logical_compiler',{}).get('compiled_assumptions',0) for r in receipt['cases']),
+                          'logical_compiler_blocked_clauses':sum(len((r.get('logical_compilation') or {}).get('logical_compiler',{}).get('blocked_clauses',[])) for r in receipt['cases']),
+                          'logical_compiler_stored_rule_candidates':sum((r.get('logical_compilation') or {}).get('logical_compiler',{}).get('stored_rule_candidates',0) for r in receipt['cases']),
+                          'logical_compiler_verified':sum((r.get('logical_compilation') or {}).get('proof_verified',False) for r in receipt['cases']),
                           'shared_graph_ground_ready':sum((r.get('semantic_query_graph') or {}).get('status')=='ground_ready' for r in receipt['cases']),
                           'shared_graph_query_frames':sum(len((r.get('semantic_query_graph') or {}).get('frames',[])) for r in receipt['cases']),
                           'shared_graph_source_frames':sum((r.get('semantic_query_graph') or {}).get('stored_source_frames',0) for r in receipt['cases']),

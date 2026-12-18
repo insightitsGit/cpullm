@@ -164,6 +164,16 @@ def bind_conditions(rows, packet, question, scenario, *, scope=None, node_get=No
             groups[key].append(rule)
     common=dict(goal=goal,assumptions=assumed,candidate_count=len(records),
                 admitted_candidate_count=sum(map(len,groups.values())),rejected_candidate_count=rejected)
+    return evaluate_bound_groups(groups,goal,assumed,node_get,common)
+
+
+def evaluate_bound_groups(groups,goal,assumed,node_get,common):
+    """Existing node/independent replay engine shared by both compilers.
+    Callers must independently validate and scope every input rule.
+    """
+    assumptions={r["atom"] for r in assumed}
+    if any(negate(a) in assumptions for a in assumptions):
+        return _receipt("conflicting_assumptions",**common)
     decisions=[]
     source_results=[]
     conflicts=False
