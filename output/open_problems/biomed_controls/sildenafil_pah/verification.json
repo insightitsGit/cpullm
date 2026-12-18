@@ -1,0 +1,122 @@
+{
+  "source": "/home/user/cpullm/output/open_problems/biomed_controls/sildenafil_pah/orchestrated-run.json",
+  "independent_verifier": "no cpu_llm import",
+  "limit": 2000000,
+  "domain_checks": {},
+  "leads": [
+    {
+      "text": "pulmonary hypertension may affect sildenafil via 3 shared mechanisms: cgmp, pde5, vasodilation",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[pulmonary hypertension -> sildenafil]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "cgmp",
+          "pde5",
+          "vasodilation"
+        ],
+        "n_grounded": 3,
+        "external_validation": "CONFIRMED: approved therapy (sildenafil/Revatio) for pulmonary arterial hypertension via PDE5 inhibition.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "cgmp may affect pde5 via 2 shared mechanisms: pulmonary hypertension, sildenafil",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[cgmp -> pde5]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "pulmonary hypertension",
+          "sildenafil"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "cgmp may affect vasodilation via 2 shared mechanisms: pulmonary hypertension, sildenafil",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[cgmp -> vasodilation]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "pulmonary hypertension",
+          "sildenafil"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "pde5 may affect vasodilation via 2 shared mechanisms: pulmonary hypertension, sildenafil",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[pde5 -> vasodilation]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "pulmonary hypertension",
+          "sildenafil"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "Could the relation 'causes' connect 'pulmonary hypertension' to 'migraine'?",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "sildenafil affects pde5 (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "sildenafil affects cgmp (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "sildenafil affects vasodilation (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "pde5 affects pulmonary hypertension (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "cgmp affects pulmonary hypertension (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "vasodilation affects pulmonary hypertension (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    }
+  ]
+}

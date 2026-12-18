@@ -1,0 +1,115 @@
+{
+  "source": "/home/user/cpullm/output/open_problems/biomed_controls/aspirin_crc/orchestrated-run.json",
+  "independent_verifier": "no cpu_llm import",
+  "limit": 2000000,
+  "domain_checks": {},
+  "leads": [
+    {
+      "text": "aspirin may affect colorectal cancer via 3 shared mechanisms: cox2, inflammation, prostaglandins",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[aspirin -> colorectal cancer]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "cox2",
+          "inflammation",
+          "prostaglandins"
+        ],
+        "n_grounded": 3,
+        "external_validation": "CONFIRMED: strong evidence; aspirin reduces colorectal cancer incidence (USPSTF has recommended it for some adults).",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "cox2 may affect inflammation via 2 shared mechanisms: aspirin, colorectal cancer",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[cox2 -> inflammation]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "aspirin",
+          "colorectal cancer"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "cox2 may affect prostaglandins via 2 shared mechanisms: aspirin, colorectal cancer",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[cox2 -> prostaglandins]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "aspirin",
+          "colorectal cancer"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "inflammation may affect prostaglandins via 2 shared mechanisms: aspirin, colorectal cancer",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[inflammation -> prostaglandins]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "aspirin",
+          "colorectal cancer"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "aspirin affects cox2 (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "aspirin affects inflammation (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "aspirin affects prostaglandins (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "cox2 affects colorectal cancer (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "inflammation affects colorectal cancer (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "prostaglandins affects colorectal cancer (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    }
+  ]
+}

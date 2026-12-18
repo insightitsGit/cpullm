@@ -1,0 +1,229 @@
+{
+  "namespace": "biomed",
+  "condition_binding": "1",
+  "foundation_mode": "query",
+  "topics": [
+    "raynaud",
+    "fish oil"
+  ],
+  "leads": [
+    {
+      "text": "fish oil may affect raynaud via 3 shared mechanisms: blood viscosity, platelet aggregation, vasodilation",
+      "subject": "fish oil",
+      "relation": "may_affect_via",
+      "object": "raynaud",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 3.0,
+      "specificity": 0.4,
+      "consumption_score": 4.5,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "blood viscosity",
+        "platelet aggregation",
+        "vasodilation"
+      ]
+    },
+    {
+      "text": "blood viscosity may affect platelet aggregation via 2 shared mechanisms: fish oil, raynaud",
+      "subject": "blood viscosity",
+      "relation": "may_affect_via",
+      "object": "platelet aggregation",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "fish oil",
+        "raynaud"
+      ]
+    },
+    {
+      "text": "blood viscosity may affect vasodilation via 2 shared mechanisms: fish oil, raynaud",
+      "subject": "blood viscosity",
+      "relation": "may_affect_via",
+      "object": "vasodilation",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "fish oil",
+        "raynaud"
+      ]
+    },
+    {
+      "text": "platelet aggregation may affect vasodilation via 2 shared mechanisms: fish oil, raynaud",
+      "subject": "platelet aggregation",
+      "relation": "may_affect_via",
+      "object": "vasodilation",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "fish oil",
+        "raynaud"
+      ]
+    },
+    {
+      "text": "fish oil affects blood viscosity (A-B)",
+      "subject": "fish oil",
+      "relation": "affects",
+      "object": "blood viscosity",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "fish oil affects platelet aggregation (A-B)",
+      "subject": "fish oil",
+      "relation": "affects",
+      "object": "platelet aggregation",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "fish oil affects vasodilation (A-B)",
+      "subject": "fish oil",
+      "relation": "affects",
+      "object": "vasodilation",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "blood viscosity affects raynaud (B-C)",
+      "subject": "blood viscosity",
+      "relation": "affects",
+      "object": "raynaud",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "platelet aggregation affects raynaud (B-C)",
+      "subject": "platelet aggregation",
+      "relation": "affects",
+      "object": "raynaud",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "vasodilation affects raynaud (B-C)",
+      "subject": "vasodilation",
+      "relation": "affects",
+      "object": "raynaud",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    }
+  ],
+  "dropped_generic": 0
+}

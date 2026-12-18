@@ -1,0 +1,229 @@
+{
+  "namespace": "biomed",
+  "condition_binding": "1",
+  "foundation_mode": "query",
+  "topics": [
+    "colorectal cancer",
+    "aspirin"
+  ],
+  "leads": [
+    {
+      "text": "aspirin may affect colorectal cancer via 3 shared mechanisms: cox2, inflammation, prostaglandins",
+      "subject": "aspirin",
+      "relation": "may_affect_via",
+      "object": "colorectal cancer",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 3.0,
+      "specificity": 0.4,
+      "consumption_score": 4.5,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "cox2",
+        "inflammation",
+        "prostaglandins"
+      ]
+    },
+    {
+      "text": "cox2 may affect inflammation via 2 shared mechanisms: aspirin, colorectal cancer",
+      "subject": "cox2",
+      "relation": "may_affect_via",
+      "object": "inflammation",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "aspirin",
+        "colorectal cancer"
+      ]
+    },
+    {
+      "text": "cox2 may affect prostaglandins via 2 shared mechanisms: aspirin, colorectal cancer",
+      "subject": "cox2",
+      "relation": "may_affect_via",
+      "object": "prostaglandins",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "aspirin",
+        "colorectal cancer"
+      ]
+    },
+    {
+      "text": "inflammation may affect prostaglandins via 2 shared mechanisms: aspirin, colorectal cancer",
+      "subject": "inflammation",
+      "relation": "may_affect_via",
+      "object": "prostaglandins",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "aspirin",
+        "colorectal cancer"
+      ]
+    },
+    {
+      "text": "aspirin affects cox2 (A-B)",
+      "subject": "aspirin",
+      "relation": "affects",
+      "object": "cox2",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "aspirin affects inflammation (A-B)",
+      "subject": "aspirin",
+      "relation": "affects",
+      "object": "inflammation",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "aspirin affects prostaglandins (A-B)",
+      "subject": "aspirin",
+      "relation": "affects",
+      "object": "prostaglandins",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "cox2 affects colorectal cancer (B-C)",
+      "subject": "cox2",
+      "relation": "affects",
+      "object": "colorectal cancer",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "inflammation affects colorectal cancer (B-C)",
+      "subject": "inflammation",
+      "relation": "affects",
+      "object": "colorectal cancer",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "prostaglandins affects colorectal cancer (B-C)",
+      "subject": "prostaglandins",
+      "relation": "affects",
+      "object": "colorectal cancer",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    }
+  ],
+  "dropped_generic": 0
+}

@@ -1,0 +1,157 @@
+{
+  "source": "/home/user/cpullm/output/open_problems/biomed_controls/magnesium_migraine/orchestrated-run.json",
+  "independent_verifier": "no cpu_llm import",
+  "limit": 2000000,
+  "domain_checks": {},
+  "leads": [
+    {
+      "text": "magnesium may affect migraine via 4 shared mechanisms: calcium channel, platelet aggregation, serotonin, vasospasm",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[magnesium -> migraine]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "calcium channel",
+          "platelet aggregation",
+          "serotonin",
+          "vasospasm"
+        ],
+        "n_grounded": 4,
+        "external_validation": "CONFIRMED: Swanson 1988 literature-based discovery; later RCTs; magnesium is an established migraine prophylactic (AAN/AHS Level B).",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "calcium channel may affect platelet aggregation via 2 shared mechanisms: magnesium, migraine",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[calcium channel -> platelet aggregation]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "magnesium",
+          "migraine"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "calcium channel may affect serotonin via 2 shared mechanisms: magnesium, migraine",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[calcium channel -> serotonin]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "magnesium",
+          "migraine"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "calcium channel may affect vasospasm via 2 shared mechanisms: magnesium, migraine",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[calcium channel -> vasospasm]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "magnesium",
+          "migraine"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "platelet aggregation may affect serotonin via 2 shared mechanisms: magnesium, migraine",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[platelet aggregation -> serotonin]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "magnesium",
+          "migraine"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "platelet aggregation may affect vasospasm via 2 shared mechanisms: magnesium, migraine",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[platelet aggregation -> vasospasm]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "magnesium",
+          "migraine"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "serotonin may affect vasospasm via 2 shared mechanisms: magnesium, migraine",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[serotonin -> vasospasm]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "magnesium",
+          "migraine"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "magnesium affects vasospasm (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "magnesium affects platelet aggregation (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "magnesium affects serotonin (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "magnesium affects calcium channel (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "vasospasm affects migraine (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    }
+  ]
+}

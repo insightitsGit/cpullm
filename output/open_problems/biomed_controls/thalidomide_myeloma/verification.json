@@ -1,0 +1,122 @@
+{
+  "source": "/home/user/cpullm/output/open_problems/biomed_controls/thalidomide_myeloma/orchestrated-run.json",
+  "independent_verifier": "no cpu_llm import",
+  "limit": 2000000,
+  "domain_checks": {},
+  "leads": [
+    {
+      "text": "multiple myeloma may affect thalidomide via 3 shared mechanisms: angiogenesis, immune modulation, tnf alpha",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[multiple myeloma -> thalidomide]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "angiogenesis",
+          "immune modulation",
+          "tnf alpha"
+        ],
+        "n_grounded": 3,
+        "external_validation": "CONFIRMED: approved therapy for multiple myeloma (anti-angiogenic / immunomodulatory).",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "angiogenesis may affect immune modulation via 2 shared mechanisms: multiple myeloma, thalidomide",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[angiogenesis -> immune modulation]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "multiple myeloma",
+          "thalidomide"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "angiogenesis may affect tnf alpha via 2 shared mechanisms: multiple myeloma, thalidomide",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[angiogenesis -> tnf alpha]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "multiple myeloma",
+          "thalidomide"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "immune modulation may affect tnf alpha via 2 shared mechanisms: multiple myeloma, thalidomide",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[immune modulation -> tnf alpha]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "multiple myeloma",
+          "thalidomide"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "Could the relation 'causes' connect 'multiple myeloma' to 'migraine'?",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "thalidomide affects angiogenesis (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "thalidomide affects tnf alpha (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "thalidomide affects immune modulation (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "angiogenesis affects multiple myeloma (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "tnf alpha affects multiple myeloma (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "immune modulation affects multiple myeloma (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    }
+  ]
+}

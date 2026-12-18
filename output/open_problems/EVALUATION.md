@@ -72,3 +72,38 @@ established medicine), not a new claim. A **forward** ABC hypothesis gets `exter
 UNVALIDATED: requires preclinical/clinical validation. Not medical advice.` The engine generates
 the hypothesis; the independent oracle confirms structure + novelty but never clinical truth —
 that still needs the lab. Nothing here is medical advice.
+
+---
+
+## Held-out controls sweep — rediscovery rate
+
+To check the single magnesium→migraine control was not a fluke, `tools/research/open_problems/biomed_controls.py`
+runs the **same** consumption layer + independent oracle over a panel of held-out cases. For each case a KB is
+built from A–B and B–C mechanism facts with the **direct A–C link removed**; a positive is "rediscovered" when the
+ABC bridge surfaces A→C as a top lead, and the independent oracle (`verify_biomed_abc`, no engine import) reports
+its real-world status from a reviewed validation table.
+
+| Case | Shared mechanisms | Surfaced | Rank | Oracle | Novel vs KB | Real-world |
+|---|---|---|---|---|---|---|
+| magnesium → migraine | 4 | yes | 1 | verified_structure | yes | CONFIRMED |
+| fish oil → Raynaud's | 3 | yes | 1 | verified_structure | yes | CONFIRMED |
+| sildenafil → pulmonary hypertension | 3 | yes | 1 | verified_structure | yes | CONFIRMED |
+| thalidomide → multiple myeloma | 3 | yes | 1 | verified_structure | yes | CONFIRMED |
+| aspirin → colorectal cancer | 3 | yes | 1 | verified_structure | yes | CONFIRMED |
+| minoxidil → hair loss | 3 | yes | 1 | verified_structure | yes | CONFIRMED |
+| vitamin C → common cold | 3 | yes | 1 | verified_structure | yes | **REFUTED** |
+
+**Rediscovery rate = 6/6 CONFIRMED positives (100%), all ranked #1.** Full tally in
+`output/open_problems/biomed_controls/REDISCOVERY.json`.
+
+**What the negative proves.** Vitamin C → common cold has a real mechanistic KB (immune function, oxidative stress,
+antioxidant capacity), so the bridge *does* fire structurally and ranks #1 — exactly as it should, because the
+structure is there. The independent oracle nonetheless returns **REFUTED** (large RCTs / Cochrane: no reduction in
+cold incidence). This is the specificity probe: **structural rediscovery ≠ clinical truth**, and the engine is
+*not* the arbiter of which is which — a separate, first-principles oracle is. The oracle is not a rubber stamp
+(it also refutes the fabricated "every odd > 5 is a sum of two primes" claim with counterexample 11).
+
+**Caveat.** These seven are *historical controls* (known outcomes), used to measure that the pipeline rediscovers
+links it was not shown and that the oracle grades them correctly — not to make new claims. 100% here reflects a
+clean, curated held-out KB; forward hypotheses on a real, noisy corpus will not rediscover at 100%, and every
+forward A→C lead is emitted as `UNVALIDATED: requires preclinical/clinical validation. Not medical advice.`

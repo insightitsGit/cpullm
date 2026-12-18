@@ -1,0 +1,115 @@
+{
+  "source": "/home/user/cpullm/output/open_problems/biomed_controls/minoxidil_hairloss/orchestrated-run.json",
+  "independent_verifier": "no cpu_llm import",
+  "limit": 2000000,
+  "domain_checks": {},
+  "leads": [
+    {
+      "text": "hair loss may affect minoxidil via 3 shared mechanisms: blood flow, potassium channel, vasodilation",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[hair loss -> minoxidil]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "blood flow",
+          "potassium channel",
+          "vasodilation"
+        ],
+        "n_grounded": 3,
+        "external_validation": "CONFIRMED: approved therapy for androgenetic alopecia (repurposed from antihypertensive).",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "blood flow may affect potassium channel via 2 shared mechanisms: hair loss, minoxidil",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[blood flow -> potassium channel]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "hair loss",
+          "minoxidil"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "blood flow may affect vasodilation via 2 shared mechanisms: hair loss, minoxidil",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[blood flow -> vasodilation]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "hair loss",
+          "minoxidil"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "potassium channel may affect vasodilation via 2 shared mechanisms: hair loss, minoxidil",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[potassium channel -> vasodilation]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "hair loss",
+          "minoxidil"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "minoxidil affects vasodilation (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "minoxidil affects potassium channel (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "minoxidil affects blood flow (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "vasodilation affects hair loss (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "potassium channel affects hair loss (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "blood flow affects hair loss (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    }
+  ]
+}

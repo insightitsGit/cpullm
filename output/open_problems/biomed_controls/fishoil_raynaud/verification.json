@@ -1,0 +1,115 @@
+{
+  "source": "/home/user/cpullm/output/open_problems/biomed_controls/fishoil_raynaud/orchestrated-run.json",
+  "independent_verifier": "no cpu_llm import",
+  "limit": 2000000,
+  "domain_checks": {},
+  "leads": [
+    {
+      "text": "fish oil may affect raynaud via 3 shared mechanisms: blood viscosity, platelet aggregation, vasodilation",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[fish oil -> raynaud]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "blood viscosity",
+          "platelet aggregation",
+          "vasodilation"
+        ],
+        "n_grounded": 3,
+        "external_validation": "CONFIRMED: Swanson 1986 literature-based discovery; dietary fish oil benefit in Raynaud's supported by subsequent trials.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "blood viscosity may affect platelet aggregation via 2 shared mechanisms: fish oil, raynaud",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[blood viscosity -> platelet aggregation]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "fish oil",
+          "raynaud"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "blood viscosity may affect vasodilation via 2 shared mechanisms: fish oil, raynaud",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[blood viscosity -> vasodilation]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "fish oil",
+          "raynaud"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "platelet aggregation may affect vasodilation via 2 shared mechanisms: fish oil, raynaud",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[platelet aggregation -> vasodilation]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "fish oil",
+          "raynaud"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "fish oil affects blood viscosity (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "fish oil affects platelet aggregation (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "fish oil affects vasodilation (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "blood viscosity affects raynaud (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "platelet aggregation affects raynaud (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "vasodilation affects raynaud (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    }
+  ]
+}

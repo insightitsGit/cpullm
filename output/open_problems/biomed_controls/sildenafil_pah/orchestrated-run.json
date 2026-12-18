@@ -1,0 +1,246 @@
+{
+  "namespace": "biomed",
+  "condition_binding": "1",
+  "foundation_mode": "query",
+  "topics": [
+    "pulmonary hypertension",
+    "sildenafil"
+  ],
+  "leads": [
+    {
+      "text": "pulmonary hypertension may affect sildenafil via 3 shared mechanisms: cgmp, pde5, vasodilation",
+      "subject": "pulmonary hypertension",
+      "relation": "may_affect_via",
+      "object": "sildenafil",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 3.0,
+      "specificity": 0.4,
+      "consumption_score": 4.5,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "cgmp",
+        "pde5",
+        "vasodilation"
+      ]
+    },
+    {
+      "text": "cgmp may affect pde5 via 2 shared mechanisms: pulmonary hypertension, sildenafil",
+      "subject": "cgmp",
+      "relation": "may_affect_via",
+      "object": "pde5",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "pulmonary hypertension",
+        "sildenafil"
+      ]
+    },
+    {
+      "text": "cgmp may affect vasodilation via 2 shared mechanisms: pulmonary hypertension, sildenafil",
+      "subject": "cgmp",
+      "relation": "may_affect_via",
+      "object": "vasodilation",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "pulmonary hypertension",
+        "sildenafil"
+      ]
+    },
+    {
+      "text": "pde5 may affect vasodilation via 2 shared mechanisms: pulmonary hypertension, sildenafil",
+      "subject": "pde5",
+      "relation": "may_affect_via",
+      "object": "vasodilation",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "pulmonary hypertension",
+        "sildenafil"
+      ]
+    },
+    {
+      "text": "Could the relation 'causes' connect 'pulmonary hypertension' to 'migraine'?",
+      "subject": "pulmonary hypertension",
+      "relation": "causes",
+      "object": "migraine",
+      "routes": [
+        "conceptual_frontier"
+      ],
+      "novelty": null,
+      "lead_status": null,
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 1.0,
+      "n_premises": 2,
+      "verification": null,
+      "shared_intermediates": null
+    },
+    {
+      "text": "sildenafil affects pde5 (A-B)",
+      "subject": "sildenafil",
+      "relation": "affects",
+      "object": "pde5",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "sildenafil affects cgmp (A-B)",
+      "subject": "sildenafil",
+      "relation": "affects",
+      "object": "cgmp",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "sildenafil affects vasodilation (A-B)",
+      "subject": "sildenafil",
+      "relation": "affects",
+      "object": "vasodilation",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "pde5 affects pulmonary hypertension (B-C)",
+      "subject": "pde5",
+      "relation": "affects",
+      "object": "pulmonary hypertension",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "cgmp affects pulmonary hypertension (B-C)",
+      "subject": "cgmp",
+      "relation": "affects",
+      "object": "pulmonary hypertension",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "vasodilation affects pulmonary hypertension (B-C)",
+      "subject": "vasodilation",
+      "relation": "affects",
+      "object": "pulmonary hypertension",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    }
+  ],
+  "dropped_generic": 0
+}

@@ -146,9 +146,20 @@ def verify_ecdsa_nonce_reuse() -> dict:
 # Independent real-world validation table: whether an A-C link discovered by ABC bridging was
 # later confirmed OUTSIDE this engine. Citable; curated by hand, not produced by the engine.
 _BIOMED_VALIDATION = {
-    ("magnesium", "migraine"): "CONFIRMED independently: Swanson 1988 literature-based discovery; "
-                               "later RCTs; magnesium is an established migraine prophylactic "
-                               "(AAN/AHS guideline, Level B 'probably effective').",
+    ("magnesium", "migraine"): "CONFIRMED: Swanson 1988 literature-based discovery; later RCTs; "
+                               "magnesium is an established migraine prophylactic (AAN/AHS Level B).",
+    ("fish oil", "raynaud"): "CONFIRMED: Swanson 1986 literature-based discovery; dietary fish oil "
+                             "benefit in Raynaud's supported by subsequent trials.",
+    ("sildenafil", "pulmonary hypertension"): "CONFIRMED: approved therapy (sildenafil/Revatio) for "
+                             "pulmonary arterial hypertension via PDE5 inhibition.",
+    ("thalidomide", "multiple myeloma"): "CONFIRMED: approved therapy for multiple myeloma "
+                             "(anti-angiogenic / immunomodulatory).",
+    ("aspirin", "colorectal cancer"): "CONFIRMED: strong evidence; aspirin reduces colorectal cancer "
+                             "incidence (USPSTF has recommended it for some adults).",
+    ("minoxidil", "hair loss"): "CONFIRMED: approved therapy for androgenetic alopecia "
+                             "(repurposed from antihypertensive).",
+    ("vitamin c", "common cold"): "REFUTED: large RCTs / Cochrane review find no reduction in common "
+                             "cold incidence in the general population (only a minor effect on duration).",
 }
 
 
@@ -178,9 +189,12 @@ def verify_biomed_abc(lead: dict, problem_dir: str) -> dict:
     seed_pairs = {frozenset((str(e["subject"]).lower(), str(e["object"]).lower())) for e in seeds}
     grounded = [b for b in shared if frozenset((a, b)) in seed_pairs and frozenset((b, c)) in seed_pairs]
     chain_ok = len(grounded) >= 2
-    # (3) external validation (independent of the engine)
-    external = _BIOMED_VALIDATION.get((a, c), "UNVALIDATED: a research hypothesis; requires "
-                                               "preclinical/clinical validation. Not medical advice.")
+    # (3) external validation (independent of the engine); tolerant name match
+    external = "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice."
+    for (ka, kc), val in _BIOMED_VALIDATION.items():
+        if ((ka in a or a in ka) and (kc in c or c in kc)) or ((ka in c or c in ka) and (kc in a or a in kc)):
+            external = val
+            break
     result = "verified_structure" if (novel and chain_ok) else "refuted" if not chain_ok else "not_novel"
     return dict(check=f"biomed_abc[{a} -> {c}]", result=result,
                 novel_vs_kb=novel, grounded_intermediates=grounded, n_grounded=len(grounded),

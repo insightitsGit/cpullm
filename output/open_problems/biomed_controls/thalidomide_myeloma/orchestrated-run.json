@@ -1,0 +1,246 @@
+{
+  "namespace": "biomed",
+  "condition_binding": "1",
+  "foundation_mode": "query",
+  "topics": [
+    "multiple myeloma",
+    "thalidomide"
+  ],
+  "leads": [
+    {
+      "text": "multiple myeloma may affect thalidomide via 3 shared mechanisms: angiogenesis, immune modulation, tnf alpha",
+      "subject": "multiple myeloma",
+      "relation": "may_affect_via",
+      "object": "thalidomide",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 3.0,
+      "specificity": 0.4,
+      "consumption_score": 4.5,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "angiogenesis",
+        "immune modulation",
+        "tnf alpha"
+      ]
+    },
+    {
+      "text": "angiogenesis may affect immune modulation via 2 shared mechanisms: multiple myeloma, thalidomide",
+      "subject": "angiogenesis",
+      "relation": "may_affect_via",
+      "object": "immune modulation",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "multiple myeloma",
+        "thalidomide"
+      ]
+    },
+    {
+      "text": "angiogenesis may affect tnf alpha via 2 shared mechanisms: multiple myeloma, thalidomide",
+      "subject": "angiogenesis",
+      "relation": "may_affect_via",
+      "object": "tnf alpha",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "multiple myeloma",
+        "thalidomide"
+      ]
+    },
+    {
+      "text": "immune modulation may affect tnf alpha via 2 shared mechanisms: multiple myeloma, thalidomide",
+      "subject": "immune modulation",
+      "relation": "may_affect_via",
+      "object": "tnf alpha",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "multiple myeloma",
+        "thalidomide"
+      ]
+    },
+    {
+      "text": "Could the relation 'causes' connect 'multiple myeloma' to 'migraine'?",
+      "subject": "multiple myeloma",
+      "relation": "causes",
+      "object": "migraine",
+      "routes": [
+        "conceptual_frontier"
+      ],
+      "novelty": null,
+      "lead_status": null,
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 1.0,
+      "n_premises": 2,
+      "verification": null,
+      "shared_intermediates": null
+    },
+    {
+      "text": "thalidomide affects angiogenesis (A-B)",
+      "subject": "thalidomide",
+      "relation": "affects",
+      "object": "angiogenesis",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "thalidomide affects tnf alpha (A-B)",
+      "subject": "thalidomide",
+      "relation": "affects",
+      "object": "tnf alpha",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "thalidomide affects immune modulation (A-B)",
+      "subject": "thalidomide",
+      "relation": "affects",
+      "object": "immune modulation",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "angiogenesis affects multiple myeloma (B-C)",
+      "subject": "angiogenesis",
+      "relation": "affects",
+      "object": "multiple myeloma",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "tnf alpha affects multiple myeloma (B-C)",
+      "subject": "tnf alpha",
+      "relation": "affects",
+      "object": "multiple myeloma",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "immune modulation affects multiple myeloma (B-C)",
+      "subject": "immune modulation",
+      "relation": "affects",
+      "object": "multiple myeloma",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    }
+  ],
+  "dropped_generic": 0
+}

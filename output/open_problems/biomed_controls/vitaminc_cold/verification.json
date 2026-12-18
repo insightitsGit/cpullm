@@ -1,0 +1,115 @@
+{
+  "source": "/home/user/cpullm/output/open_problems/biomed_controls/vitaminc_cold/orchestrated-run.json",
+  "independent_verifier": "no cpu_llm import",
+  "limit": 2000000,
+  "domain_checks": {},
+  "leads": [
+    {
+      "text": "common cold may affect vitamin c via 3 shared mechanisms: antioxidant capacity, immune function, oxidative stress",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[common cold -> vitamin c]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "antioxidant capacity",
+          "immune function",
+          "oxidative stress"
+        ],
+        "n_grounded": 3,
+        "external_validation": "REFUTED: large RCTs / Cochrane review find no reduction in common cold incidence in the general population (only a minor effect on duration).",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "antioxidant capacity may affect immune function via 2 shared mechanisms: common cold, vitamin c",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[antioxidant capacity -> immune function]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "common cold",
+          "vitamin c"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "antioxidant capacity may affect oxidative stress via 2 shared mechanisms: common cold, vitamin c",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[antioxidant capacity -> oxidative stress]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "common cold",
+          "vitamin c"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "immune function may affect oxidative stress via 2 shared mechanisms: common cold, vitamin c",
+      "domain": "biomed_abc",
+      "independent": {
+        "check": "biomed_abc[immune function -> oxidative stress]",
+        "result": "verified_structure",
+        "novel_vs_kb": true,
+        "grounded_intermediates": [
+          "common cold",
+          "vitamin c"
+        ],
+        "n_grounded": 2,
+        "external_validation": "UNVALIDATED: a research hypothesis; requires preclinical/clinical validation. Not medical advice.",
+        "method": "independent re-read of KB + seeds; ABC structure + novelty + external table"
+      }
+    },
+    {
+      "text": "vitamin c affects immune function (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "vitamin c affects oxidative stress (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "vitamin c affects antioxidant capacity (A-B)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "immune function affects common cold (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "oxidative stress affects common cold (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "antioxidant capacity affects common cold (B-C)",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    }
+  ]
+}

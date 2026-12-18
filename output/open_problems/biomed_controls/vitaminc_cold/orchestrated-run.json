@@ -1,0 +1,229 @@
+{
+  "namespace": "biomed",
+  "condition_binding": "1",
+  "foundation_mode": "query",
+  "topics": [
+    "common cold",
+    "vitamin c"
+  ],
+  "leads": [
+    {
+      "text": "common cold may affect vitamin c via 3 shared mechanisms: antioxidant capacity, immune function, oxidative stress",
+      "subject": "common cold",
+      "relation": "may_affect_via",
+      "object": "vitamin c",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 3.0,
+      "specificity": 0.4,
+      "consumption_score": 4.5,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "antioxidant capacity",
+        "immune function",
+        "oxidative stress"
+      ]
+    },
+    {
+      "text": "antioxidant capacity may affect immune function via 2 shared mechanisms: common cold, vitamin c",
+      "subject": "antioxidant capacity",
+      "relation": "may_affect_via",
+      "object": "immune function",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "common cold",
+        "vitamin c"
+      ]
+    },
+    {
+      "text": "antioxidant capacity may affect oxidative stress via 2 shared mechanisms: common cold, vitamin c",
+      "subject": "antioxidant capacity",
+      "relation": "may_affect_via",
+      "object": "oxidative stress",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "common cold",
+        "vitamin c"
+      ]
+    },
+    {
+      "text": "immune function may affect oxidative stress via 2 shared mechanisms: common cold, vitamin c",
+      "subject": "immune function",
+      "relation": "may_affect_via",
+      "object": "oxidative stress",
+      "routes": [
+        "abc_bridge"
+      ],
+      "novelty": 1.0,
+      "lead_status": "testable",
+      "stock_score": 2.0,
+      "specificity": 0.4,
+      "consumption_score": 4.2,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_biomed_abc (chain grounded + A-C novelty + external validation)"
+      },
+      "shared_intermediates": [
+        "common cold",
+        "vitamin c"
+      ]
+    },
+    {
+      "text": "vitamin c affects immune function (A-B)",
+      "subject": "vitamin c",
+      "relation": "affects",
+      "object": "immune function",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "vitamin c affects oxidative stress (A-B)",
+      "subject": "vitamin c",
+      "relation": "affects",
+      "object": "oxidative stress",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "vitamin c affects antioxidant capacity (A-B)",
+      "subject": "vitamin c",
+      "relation": "affects",
+      "object": "antioxidant capacity",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "immune function affects common cold (B-C)",
+      "subject": "immune function",
+      "relation": "affects",
+      "object": "common cold",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "oxidative stress affects common cold (B-C)",
+      "subject": "oxidative stress",
+      "relation": "affects",
+      "object": "common cold",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    },
+    {
+      "text": "antioxidant capacity affects common cold (B-C)",
+      "subject": "antioxidant capacity",
+      "relation": "affects",
+      "object": "common cold",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 0.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "none",
+        "status": "test_plan_available"
+      },
+      "shared_intermediates": null
+    }
+  ],
+  "dropped_generic": 0
+}
