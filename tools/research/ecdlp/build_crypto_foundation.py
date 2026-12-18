@@ -173,11 +173,30 @@ RULES = [
 
 def main():
     data = json.loads(DATA.read_text())
-    for key, items in (("concepts", CONCEPTS), ("predicates", PREDICATES), ("edges", EDGES), ("rules", RULES)):
+    for key, items in (("concepts", CONCEPTS), ("predicates", PREDICATES), ("rules", RULES)):
         kept = [x for x in data.get(key, []) if x.get("domain") != TAG]
-        data[key] = kept + items
-    # Keep the pilot release label; the content sha256 already reflects the crypto block.
-    data["release"] = "sfg-pilot-0.1"
+        by_id = {x["id"]: x for x in kept}
+        appended = []
+        for item in items:
+            existing = by_id.get(item["id"])
+            if existing is None:
+                appended.append(item)
+                continue
+            # Reuse an id another domain already defines (e.g. predicates
+            # "requires"/"enables"). Do not redefine it; only union in the
+            # extraction_templates this crypto layer needs for grounding.
+            merged = sorted(set(existing.get("extraction_templates", []))
+                            | set(item.get("extraction_templates", [])))
+            if merged:
+                existing["extraction_templates"] = merged
+        data[key] = kept + appended
+    # Edges carry no id; key them by (subject, predicate, object) to stay idempotent.
+    kept_edges = [e for e in data.get("edges", []) if e.get("domain") != TAG]
+    seen = {(e["subject"], e["predicate"], e["object"]) for e in kept_edges}
+    data["edges"] = kept_edges + [e for e in EDGES if (e["subject"], e["predicate"], e["object"]) not in seen]
+    # Preserve whatever pilot release label is already in the file; the content sha256
+    # (computed by FoundationStore) already reflects the crypto block.
+    data.setdefault("release", "sfg-pilot-0.1")
     DATA.write_text(json.dumps(data, indent=1))
     # validate by constructing the store (raises on bad edge/rule)
     sys.path.insert(0, str(ROOT / "src"))
