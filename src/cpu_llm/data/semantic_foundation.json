@@ -470,6 +470,151 @@
    "definition": "The 256-bit prime-field curve used by Bitcoin.",
    "domain": "cryptography",
    "status": "research_seed"
+  },
+  {
+   "id": "ecdsa",
+   "aliases": [
+    "ECDSA",
+    "elliptic curve digital signature algorithm",
+    "EC-DSA"
+   ],
+   "definition": "Elliptic-curve digital signature scheme producing an (r,s) pair from a per-message nonce.",
+   "domain": "cryptography",
+   "status": "research_seed"
+  },
+  {
+   "id": "signature",
+   "aliases": [
+    "ECDSA signature",
+    "signature",
+    "(r,s) pair",
+    "r s pair"
+   ],
+   "definition": "An ECDSA (r,s) output over a message hash.",
+   "domain": "cryptography",
+   "status": "research_seed"
+  },
+  {
+   "id": "nonce",
+   "aliases": [
+    "nonce",
+    "ephemeral key",
+    "per-message secret",
+    "per-message nonce",
+    "secret k",
+    "k value"
+   ],
+   "definition": "The one-time secret scalar k used to form a signature; its secrecy is essential.",
+   "domain": "cryptography",
+   "status": "research_seed"
+  },
+  {
+   "id": "biased_nonce",
+   "aliases": [
+    "biased nonce",
+    "biased nonces",
+    "nonce bias",
+    "non-uniform nonce"
+   ],
+   "definition": "A nonce whose distribution deviates from uniform (e.g. fixed high bits), leaking information about k.",
+   "domain": "cryptography",
+   "status": "research_seed"
+  },
+  {
+   "id": "nonce_reuse",
+   "aliases": [
+    "nonce reuse",
+    "repeated nonce",
+    "reused nonce",
+    "reused k",
+    "duplicate nonce"
+   ],
+   "definition": "Signing two messages with the same k, which exposes the key by linear algebra.",
+   "domain": "cryptography",
+   "status": "research_seed"
+  },
+  {
+   "id": "partial_nonce_leakage",
+   "aliases": [
+    "partial nonce leakage",
+    "nonce leakage",
+    "leaked nonce bits",
+    "known nonce bits",
+    "most significant bits of the nonce",
+    "MSB leak",
+    "side-channel nonce leak"
+   ],
+   "definition": "A side channel revealing some bits of each nonce.",
+   "domain": "cryptography",
+   "status": "research_seed"
+  },
+  {
+   "id": "hidden_number_problem",
+   "aliases": [
+    "hidden number problem",
+    "HNP"
+   ],
+   "definition": "Recover a hidden scalar from many noisy modular linear approximations; the reduction target for biased/leaky nonces.",
+   "domain": "cryptography",
+   "status": "research_seed"
+  },
+  {
+   "id": "lattice_reduction",
+   "aliases": [
+    "lattice reduction",
+    "LLL",
+    "BKZ",
+    "lattice attack",
+    "Boneh-Venkatesan",
+    "lattice basis reduction"
+   ],
+   "definition": "Finding short vectors in a lattice; the solver for the HNP form of the nonce-leak attack.",
+   "domain": "cryptography",
+   "status": "research_seed"
+  },
+  {
+   "id": "fault_injection",
+   "aliases": [
+    "fault injection",
+    "fault attack",
+    "glitching"
+   ],
+   "definition": "Inducing a computation fault to leak secret-dependent data.",
+   "domain": "cryptography",
+   "status": "research_seed"
+  },
+  {
+   "id": "differential_fault_analysis",
+   "aliases": [
+    "differential fault analysis",
+    "DFA"
+   ],
+   "definition": "Recovering the key by comparing a correct and a faulted signature.",
+   "domain": "cryptography",
+   "status": "research_seed"
+  },
+  {
+   "id": "invalid_curve_attack",
+   "aliases": [
+    "invalid curve attack",
+    "invalid-curve attack",
+    "small-subgroup curve attack"
+   ],
+   "definition": "Feeding a point from a weak curve so the scalar leaks modulo small factors.",
+   "domain": "cryptography",
+   "status": "research_seed"
+  },
+  {
+   "id": "deterministic_nonce",
+   "aliases": [
+    "deterministic nonce",
+    "RFC 6979",
+    "RFC6979 nonce",
+    "hedged nonce"
+   ],
+   "definition": "A nonce derived deterministically from key and message; a defense against nonce bias and reuse.",
+   "domain": "cryptography",
+   "status": "research_seed"
   }
  ],
  "predicates": [
@@ -753,6 +898,36 @@
    "extraction_templates": [
     "structural_dependency"
    ]
+  },
+  {
+   "id": "enables",
+   "subject": "flaw",
+   "object": "outcome",
+   "inverse": "enabled_by",
+   "aliases": [
+    "enables",
+    "allows",
+    "permits",
+    "leads to",
+    "drives"
+   ],
+   "family": "enablement",
+   "domain": "cryptography",
+   "extraction_templates": []
+  },
+  {
+   "id": "leaks",
+   "subject": "flaw",
+   "object": "information",
+   "inverse": "leaked_by",
+   "aliases": [
+    "leaks",
+    "reveals",
+    "exposes"
+   ],
+   "family": "disclosure",
+   "domain": "cryptography",
+   "extraction_templates": []
   }
  ],
  "edges": [
@@ -944,6 +1119,126 @@
    ],
    "status": "candidate_template",
    "domain": "cryptography"
+  },
+  {
+   "subject": "biased_nonce",
+   "predicate": "leaks",
+   "object": "nonce",
+   "conditions": [
+    "non-uniform k exposes bits of the nonce"
+   ],
+   "status": "candidate_template",
+   "domain": "cryptography"
+  },
+  {
+   "subject": "partial_nonce_leakage",
+   "predicate": "leaks",
+   "object": "nonce",
+   "conditions": [
+    "side channel reveals nonce bits directly"
+   ],
+   "status": "candidate_template",
+   "domain": "cryptography"
+  },
+  {
+   "subject": "biased_nonce",
+   "predicate": "reduces_to",
+   "object": "hidden_number_problem",
+   "conditions": [
+    "each biased signature is an HNP approximation"
+   ],
+   "status": "candidate_template",
+   "domain": "cryptography"
+  },
+  {
+   "subject": "partial_nonce_leakage",
+   "predicate": "reduces_to",
+   "object": "hidden_number_problem",
+   "conditions": [
+    "known MSBs give the HNP inequalities"
+   ],
+   "status": "candidate_template",
+   "domain": "cryptography"
+  },
+  {
+   "subject": "hidden_number_problem",
+   "predicate": "requires",
+   "object": "lattice_reduction",
+   "conditions": [
+    "Boneh-Venkatesan solves HNP by lattice reduction"
+   ],
+   "status": "candidate_template",
+   "domain": "cryptography"
+  },
+  {
+   "subject": "nonce_reuse",
+   "predicate": "enables",
+   "object": "private_key",
+   "conditions": [
+    "shared k across two signatures solves for d linearly"
+   ],
+   "status": "candidate_template",
+   "domain": "cryptography"
+  },
+  {
+   "subject": "biased_nonce",
+   "predicate": "enables",
+   "object": "private_key",
+   "conditions": [
+    "via HNP + lattice reduction once enough bits accumulate"
+   ],
+   "status": "candidate_template",
+   "domain": "cryptography"
+  },
+  {
+   "subject": "partial_nonce_leakage",
+   "predicate": "enables",
+   "object": "private_key",
+   "conditions": [
+    "via HNP once per-signature leak times count exceeds log2 n"
+   ],
+   "status": "candidate_template",
+   "domain": "cryptography"
+  },
+  {
+   "subject": "differential_fault_analysis",
+   "predicate": "enables",
+   "object": "private_key",
+   "conditions": [
+    "compare correct and faulted signatures"
+   ],
+   "status": "candidate_template",
+   "domain": "cryptography"
+  },
+  {
+   "subject": "fault_injection",
+   "predicate": "enables",
+   "object": "private_key",
+   "conditions": [
+    "induced fault makes the signature key-dependent in a solvable way"
+   ],
+   "status": "candidate_template",
+   "domain": "cryptography"
+  },
+  {
+   "subject": "invalid_curve_attack",
+   "predicate": "enables",
+   "object": "private_key",
+   "conditions": [
+    "scalar leaks modulo small-order factors, then CRT"
+   ],
+   "status": "candidate_template",
+   "domain": "cryptography"
+  },
+  {
+   "subject": "deterministic_nonce",
+   "predicate": "resists",
+   "object": "biased_nonce",
+   "conditions": [
+    "RFC 6979 removes the entropy flaw that bias/reuse exploit"
+   ],
+   "status": "candidate_template",
+   "domain": "cryptography"
   }
  ],
  "rules": [
@@ -1115,6 +1410,39 @@
    "formula": "ECDLP reduces to DLP in F_{p^k} via the Weil/Tate pairing when the embedding degree k is small",
    "conditions": [
     "low embedding degree"
+   ],
+   "units": "",
+   "status": "draft_rule",
+   "domain": "cryptography"
+  },
+  {
+   "id": "ecdsa.hnp_lattice_bound",
+   "concepts": [
+    "hidden_number_problem",
+    "lattice_reduction",
+    "biased_nonce",
+    "partial_nonce_leakage"
+   ],
+   "formula": "with l leaked bits per signature over d signatures, the key is lattice-recoverable once l*d exceeds ~log2(n); recentering saves ~1 bit (observed floor dropped 8->4 in this repo)",
+   "conditions": [
+    "Boneh-Venkatesan HNP via LLL/BKZ",
+    "verified empirically for the 4-bit floor"
+   ],
+   "units": "",
+   "status": "draft_rule",
+   "domain": "cryptography"
+  },
+  {
+   "id": "ecdsa.nonce_reuse_linear",
+   "concepts": [
+    "nonce_reuse",
+    "signature",
+    "private_key"
+   ],
+   "formula": "two signatures with the same k give k=(z1-z2)/(s1-s2) mod n and d=(s1*k - z1)/r mod n",
+   "conditions": [
+    "identical nonce across two signatures",
+    "no lattice needed; direct linear solve"
    ],
    "units": "",
    "status": "draft_rule",

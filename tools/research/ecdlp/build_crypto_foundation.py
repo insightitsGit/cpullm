@@ -75,6 +75,30 @@ CONCEPTS = [
     C("pohlig_hellman", ["Pohlig-Hellman", "Pohlig Hellman"], "DLP reduction to prime-power subgroups; needs a smooth group order."),
     C("private_key", ["private key", "secret scalar", "discrete logarithm k"], "The scalar k being recovered."),
     C("secp256k1", ["secp256k1", "Bitcoin curve"], "The 256-bit prime-field curve used by Bitcoin."),
+    # --- ECDSA signature-scheme layer (key recovery from signature flaws) ---
+    C("ecdsa", ["ECDSA", "elliptic curve digital signature algorithm", "EC-DSA"],
+      "Elliptic-curve digital signature scheme producing an (r,s) pair from a per-message nonce."),
+    C("signature", ["ECDSA signature", "signature", "(r,s) pair", "r s pair"], "An ECDSA (r,s) output over a message hash."),
+    C("nonce", ["nonce", "ephemeral key", "per-message secret", "per-message nonce", "secret k", "k value"],
+      "The one-time secret scalar k used to form a signature; its secrecy is essential."),
+    C("biased_nonce", ["biased nonce", "biased nonces", "nonce bias", "non-uniform nonce"],
+      "A nonce whose distribution deviates from uniform (e.g. fixed high bits), leaking information about k."),
+    C("nonce_reuse", ["nonce reuse", "repeated nonce", "reused nonce", "reused k", "duplicate nonce"],
+      "Signing two messages with the same k, which exposes the key by linear algebra."),
+    C("partial_nonce_leakage", ["partial nonce leakage", "nonce leakage", "leaked nonce bits", "known nonce bits",
+                                "most significant bits of the nonce", "MSB leak", "side-channel nonce leak"],
+      "A side channel revealing some bits of each nonce."),
+    C("hidden_number_problem", ["hidden number problem", "HNP"],
+      "Recover a hidden scalar from many noisy modular linear approximations; the reduction target for biased/leaky nonces."),
+    C("lattice_reduction", ["lattice reduction", "LLL", "BKZ", "lattice attack", "Boneh-Venkatesan", "lattice basis reduction"],
+      "Finding short vectors in a lattice; the solver for the HNP form of the nonce-leak attack."),
+    C("fault_injection", ["fault injection", "fault attack", "glitching"], "Inducing a computation fault to leak secret-dependent data."),
+    C("differential_fault_analysis", ["differential fault analysis", "DFA"],
+      "Recovering the key by comparing a correct and a faulted signature."),
+    C("invalid_curve_attack", ["invalid curve attack", "invalid-curve attack", "small-subgroup curve attack"],
+      "Feeding a point from a weak curve so the scalar leaks modulo small factors."),
+    C("deterministic_nonce", ["deterministic nonce", "RFC 6979", "RFC6979 nonce", "hedged nonce"],
+      "A nonce derived deterministically from key and message; a defense against nonce bias and reuse."),
 ]
 
 PREDICATES = [
@@ -87,6 +111,8 @@ PREDICATES = [
       templates=["structural_dependency"]),
     P("reduces_to", "problem", "problem", "reduced_from", ["reduces to", "transfers to", "maps to"], "reduction",
       templates=["structural_dependency"]),
+    P("enables", "flaw", "outcome", "enabled_by", ["enables", "allows", "permits", "leads to", "drives"], "enablement"),
+    P("leaks", "flaw", "information", "leaked_by", ["leaks", "reveals", "exposes"], "disclosure"),
 ]
 
 EDGES = [
@@ -104,6 +130,19 @@ EDGES = [
     E("mov_reduction", "solves", "ecdlp", ["only when the embedding degree is small"]),
     E("mov_reduction", "requires", "embedding_degree", ["low embedding degree for a feasible pairing image"]),
     E("secp256k1", "applies_to_field", "prime_field", ["256-bit prime base field; prime group order; large embedding degree; not anomalous"]),
+    # --- ECDSA key-recovery edges ---
+    E("biased_nonce", "leaks", "nonce", ["non-uniform k exposes bits of the nonce"]),
+    E("partial_nonce_leakage", "leaks", "nonce", ["side channel reveals nonce bits directly"]),
+    E("biased_nonce", "reduces_to", "hidden_number_problem", ["each biased signature is an HNP approximation"]),
+    E("partial_nonce_leakage", "reduces_to", "hidden_number_problem", ["known MSBs give the HNP inequalities"]),
+    E("hidden_number_problem", "requires", "lattice_reduction", ["Boneh-Venkatesan solves HNP by lattice reduction"]),
+    E("nonce_reuse", "enables", "private_key", ["shared k across two signatures solves for d linearly"]),
+    E("biased_nonce", "enables", "private_key", ["via HNP + lattice reduction once enough bits accumulate"]),
+    E("partial_nonce_leakage", "enables", "private_key", ["via HNP once per-signature leak times count exceeds log2 n"]),
+    E("differential_fault_analysis", "enables", "private_key", ["compare correct and faulted signatures"]),
+    E("fault_injection", "enables", "private_key", ["induced fault makes the signature key-dependent in a solvable way"]),
+    E("invalid_curve_attack", "enables", "private_key", ["scalar leaks modulo small-order factors, then CRT"]),
+    E("deterministic_nonce", "resists", "biased_nonce", ["RFC 6979 removes the entropy flaw that bias/reuse exploit"]),
 ]
 
 RULES = [
@@ -122,6 +161,13 @@ RULES = [
     R("ecdlp.mov_reduction", ["mov_reduction", "embedding_degree", "ecdlp"],
       "ECDLP reduces to DLP in F_{p^k} via the Weil/Tate pairing when the embedding degree k is small",
       ["low embedding degree"]),
+    R("ecdsa.hnp_lattice_bound", ["hidden_number_problem", "lattice_reduction", "biased_nonce", "partial_nonce_leakage"],
+      "with l leaked bits per signature over d signatures, the key is lattice-recoverable once l*d exceeds ~log2(n); "
+      "recentering saves ~1 bit (observed floor dropped 8->4 in this repo)",
+      ["Boneh-Venkatesan HNP via LLL/BKZ", "verified empirically for the 4-bit floor"]),
+    R("ecdsa.nonce_reuse_linear", ["nonce_reuse", "signature", "private_key"],
+      "two signatures with the same k give k=(z1-z2)/(s1-s2) mod n and d=(s1*k - z1)/r mod n",
+      ["identical nonce across two signatures", "no lattice needed; direct linear solve"]),
 ]
 
 
