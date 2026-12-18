@@ -82,5 +82,13 @@ Reuse the existing verified harness rather than trusting the claim:
   lattice → private key, and `deterministic_nonce resists biased_nonce`; draft rules
   `ecdsa.hnp_lattice_bound`, `ecdsa.nonce_reuse_linear`). All 35 foundation tests pass.
   Baseline to beat: pre-foundation `hypothesize-ecdsafacts.json` = 8 known-attack recombinations.
-- **next** Re-run `hypothesize` + `Frontier(screen=True)` on the upgraded engine with the ECDSA
-  foundation engaged; triage per step 3; verify any testable lead per step 4.
+- **2026-12-18** Ran `hypothesize` (4 topics) + screened `Frontier` on `ecdsafacts`, foundation in
+  query mode (`generate_hypotheses.py` → `output/ecdsa/hypothesize/foundation-run.json`). Triage in
+  `TRIAGE.md`: typing is clean and the HNP correctly unifies the leak routes, but **every claim is a
+  known-attack recombination** (novelty ≈0.5–0.7 is *lexical*, cites=0, Frontier `shortage`). The
+  engine re-derived our own verified attacks — a good sanity check, not discovery.
+  **Lesson for consuming the engine:** recombining a known-attack KB cannot yield novelty; and
+  typing without *grounding* (sources ingested with the foundation) leaves claims uncited. Next
+  push must either (1) ground a focused ECDSA corpus with the foundation, or (2) aim generation at
+  an *open* sub-problem (e.g. the unclosed 3-bit HNP floor) where a testable, less-trodden angle
+  can be verified with the HNP harness.
