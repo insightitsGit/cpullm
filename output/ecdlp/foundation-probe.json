@@ -1,0 +1,276 @@
+{
+  "state_dir": "/home/user/cpullm/output/ecdlp/state",
+  "foundation_mode": "query",
+  "typed_foundation": {
+    "release": "sfg-pilot-0.1-crypto:613cb178a46e985345b31ed6307ac4f10d153ca7eb45268af1490450dbb1475c",
+    "ecdlp_neighborhood": [
+      {
+        "subject": "anomalous_curve",
+        "predicate": "solves",
+        "object": "ecdlp",
+        "conditions": [
+          "#E(F_p)=p: linear-time p-adic elliptic-log (Smart/SSSA)"
+        ],
+        "status": "candidate_template",
+        "domain": "cryptography"
+      },
+      {
+        "subject": "ecdlp",
+        "predicate": "resists",
+        "object": "index_calculus",
+        "conditions": [
+          "over a prime field no subexponential method is known"
+        ],
+        "status": "candidate_template",
+        "domain": "cryptography"
+      },
+      {
+        "subject": "ecdlp",
+        "predicate": "resists",
+        "object": "weil_descent",
+        "conditions": [
+          "prime-field curve has no useful cover"
+        ],
+        "status": "candidate_template",
+        "domain": "cryptography"
+      },
+      {
+        "subject": "mov_reduction",
+        "predicate": "solves",
+        "object": "ecdlp",
+        "conditions": [
+          "only when the embedding degree is small"
+        ],
+        "status": "candidate_template",
+        "domain": "cryptography"
+      },
+      {
+        "subject": "pohlig_hellman",
+        "predicate": "solves",
+        "object": "ecdlp",
+        "conditions": [
+          "only when the group order is smooth"
+        ],
+        "status": "candidate_template",
+        "domain": "cryptography"
+      },
+      {
+        "subject": "pollard_rho",
+        "predicate": "solves",
+        "object": "ecdlp",
+        "conditions": [
+          "generic, expected O(sqrt n), no curve structure needed"
+        ],
+        "status": "candidate_template",
+        "domain": "cryptography"
+      }
+    ],
+    "index_calculus_chain": [
+      {
+        "subject": "ecdlp",
+        "predicate": "resists",
+        "object": "index_calculus",
+        "conditions": [
+          "over a prime field no subexponential method is known"
+        ],
+        "status": "candidate_template",
+        "domain": "cryptography"
+      },
+      {
+        "subject": "index_calculus",
+        "predicate": "applies_to_field",
+        "object": "extension_field",
+        "conditions": [
+          "subexponential regime mainly for F_{q^n}, n>1"
+        ],
+        "status": "candidate_template",
+        "domain": "cryptography"
+      },
+      {
+        "subject": "index_calculus",
+        "predicate": "requires",
+        "object": "point_decomposition",
+        "conditions": [
+          "each relation is a point decomposition"
+        ],
+        "status": "candidate_template",
+        "domain": "cryptography"
+      },
+      {
+        "subject": "index_calculus",
+        "predicate": "requires",
+        "object": "summation_polynomial",
+        "conditions": [
+          "build relations via Semaev's polynomials"
+        ],
+        "status": "candidate_template",
+        "domain": "cryptography"
+      }
+    ],
+    "field_dependence_rule": [
+      {
+        "id": "ecdlp.index_calculus_field_dependence",
+        "concepts": [
+          "index_calculus",
+          "prime_field",
+          "extension_field",
+          "summation_polynomial",
+          "point_decomposition"
+        ],
+        "formula": "subexponential L_q(1/2) regime arises for F_{q^n} with n>1; over a prime field no subexponential algorithm is known",
+        "conditions": [
+          "relations built from Semaev summation polynomials",
+          "field type decides feasibility"
+        ],
+        "units": "",
+        "status": "draft_rule",
+        "domain": "cryptography"
+      }
+    ],
+    "point_decomposition_rule": [
+      {
+        "id": "ecdlp.index_calculus_field_dependence",
+        "concepts": [
+          "index_calculus",
+          "prime_field",
+          "extension_field",
+          "summation_polynomial",
+          "point_decomposition"
+        ],
+        "formula": "subexponential L_q(1/2) regime arises for F_{q^n} with n>1; over a prime field no subexponential algorithm is known",
+        "conditions": [
+          "relations built from Semaev summation polynomials",
+          "field type decides feasibility"
+        ],
+        "units": "",
+        "status": "draft_rule",
+        "domain": "cryptography"
+      },
+      {
+        "id": "ecdlp.point_decomposition_cost",
+        "concepts": [
+          "point_decomposition",
+          "groebner_basis",
+          "summation_polynomial"
+        ],
+        "formula": "relation-collection cost is governed by the Grobner-basis degree of regularity of the Semaev system",
+        "conditions": [
+          "this is the research bottleneck; lowering it over prime fields is the open lever"
+        ],
+        "units": "",
+        "status": "draft_rule",
+        "domain": "cryptography"
+      }
+    ]
+  },
+  "queries": [
+    {
+      "subject": "index calculus",
+      "relation": "requires",
+      "object": "point decomposition",
+      "verdict": null,
+      "foundation_path": true,
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "coverage": 0.0,
+      "n_source_statements": 0,
+      "rule_candidates": [],
+      "support": {
+        "high": [],
+        "low": [],
+        "spread": 0.0
+      },
+      "n_nodes": 18
+    },
+    {
+      "subject": "point decomposition",
+      "relation": "requires",
+      "object": "Grobner basis",
+      "verdict": null,
+      "foundation_path": true,
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "coverage": 0.0,
+      "n_source_statements": 0,
+      "rule_candidates": [],
+      "support": {
+        "high": [],
+        "low": [],
+        "spread": 0.0
+      },
+      "n_nodes": 18
+    },
+    {
+      "subject": "ECDLP",
+      "relation": "resists",
+      "object": "index calculus",
+      "verdict": null,
+      "foundation_path": true,
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "coverage": 0.0,
+      "n_source_statements": 0,
+      "rule_candidates": [],
+      "support": {
+        "high": [],
+        "low": [],
+        "spread": 0.0
+      },
+      "n_nodes": 18
+    },
+    {
+      "subject": "index calculus",
+      "relation": "applies to",
+      "object": "extension field",
+      "verdict": null,
+      "foundation_path": true,
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "coverage": 0.0,
+      "n_source_statements": 0,
+      "rule_candidates": [],
+      "support": {
+        "high": [],
+        "low": [],
+        "spread": 0.0
+      },
+      "n_nodes": 18
+    },
+    {
+      "subject": "anomalous curve",
+      "relation": "solves",
+      "object": "ECDLP",
+      "verdict": null,
+      "foundation_path": true,
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "coverage": 0.0,
+      "n_source_statements": 0,
+      "rule_candidates": [],
+      "support": {
+        "high": [],
+        "low": [],
+        "spread": 0.0
+      },
+      "n_nodes": 18
+    },
+    {
+      "subject": "secp256k1",
+      "relation": "applies to",
+      "object": "prime field",
+      "verdict": null,
+      "foundation_path": true,
+      "claim_status": "UNVERIFIED_HYPOTHESIS",
+      "promotion": "blocked",
+      "coverage": 0.0,
+      "n_source_statements": 0,
+      "rule_candidates": [],
+      "support": {
+        "high": [],
+        "low": [],
+        "spread": 0.0
+      },
+      "n_nodes": 18
+    }
+  ]
+}
