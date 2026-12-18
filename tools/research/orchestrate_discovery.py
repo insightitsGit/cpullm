@@ -28,11 +28,20 @@ _SPECIFIC_RELATIONS = {"requires", "reduces_to", "enables", "leaks", "applies_to
 
 # stage-5 verifier registry: map a lead's concepts -> an existing deterministic verifier.
 _ECDSA_VERIFIERS = {
-    ("nonce_reuse", "private_key"): "tools/research/ecdsa/hnp_lattice.py (nonce reuse = direct linear solve)",
+    ("nonce_reuse", "private_key"): "independent_verify.py::verify_ecdsa_nonce_reuse (d*G==Q, from scratch)",
     ("biased_nonce", "private_key"): "tools/research/ecdsa/hnp_floor.py (HNP lattice, verified 4-bit floor)",
     ("partial_nonce_leakage", "hidden_number_problem"): "tools/research/ecdsa/hnp_lattice.py",
     ("hidden_number_problem", "lattice_reduction"): "tools/research/ecdsa/hnp_bootstrap.py",
     ("differential_fault_analysis", "private_key"): "tools/research/ecdsa/dfa.py (DFA, verified)",
+}
+# domain-level INDEPENDENT verifier pointers (the authoritative check runs separately, in
+# independent_verify.py, which imports no engine code). Keyword -> pointer.
+_DOMAIN_VERIFIERS = {
+    "collatz": "independent_verify.py::verify_collatz (iterate every n to 1)",
+    "3n+1": "independent_verify.py::verify_collatz",
+    "goldbach": "independent_verify.py::verify_goldbach (sieve + two-prime search)",
+    "sum of two primes": "independent_verify.py::verify_goldbach",
+    "nonce reuse": "independent_verify.py::verify_ecdsa_nonce_reuse",
 }
 
 
@@ -69,10 +78,19 @@ def _is_generic_recombination(claim):
         and len(claim.get("routes") or []) < 2
 
 
-def _typed_candidates(topics):
-    """Stage 1-2 done in the driver: seed candidates from the foundation's TYPED multi-hop edges
-    (structurally-related pairs, not just co-occurrence). These carry the correct concept ids, so
-    they match the stage-5 verifier registry -- the verifiable leads the stock generators miss."""
+def _typed_candidates(topics, seed_edges=None):
+    """Stage 1-2 done in the driver: seed candidates from TYPED multi-hop edges (structurally
+    related pairs, not just co-occurrence). Domain-agnostic: anchor on the concepts the TOPICS
+    resolve to in the foundation, plus any per-domain seed edges supplied for a problem the
+    foundation does not yet cover. These carry concrete relations the independent oracle can check."""
+    out = {}
+    for e in seed_edges or []:
+        k = (e["subject"], e.get("relation", "relates_to"), e["object"])
+        cond = "; ".join(e.get("conditions") or [])
+        out[k] = dict(subject=e["subject"], relation=e.get("relation", "relates_to"), object=e["object"],
+                      text=f'{e["subject"]} {e.get("relation","relates_to")} {e["object"]}' + (f" ({cond})" if cond else ""),
+                      routes=["domain_seed"], premises=[], counterevidence=[],
+                      lead_status="testable", novelty=None, score=0.0)
     from cpu_llm.foundation_store import bundled_foundation
     from cpu_llm.semantic_foundation import concept_candidates
     st = bundled_foundation()
@@ -80,9 +98,7 @@ def _typed_candidates(topics):
     for t in topics:
         for c in concept_candidates(t, st):
             seeds.add(c["id"])
-    # anchor on the ECDSA key-recovery concepts even if a topic word missed them
-    seeds |= {"private_key", "hidden_number_problem", "biased_nonce", "nonce_reuse"}
-    out, seen, frontier = {}, set(), set(seeds)
+    seen, frontier = set(out), set(seeds)
     for _hop in range(2):  # bounded 2-hop walk
         nxt = set()
         for cid in frontier:
@@ -107,7 +123,11 @@ def _verify(app, claim):
     obj = str(claim.get("object") or "").lower().replace(" ", "_")
     for (a, b), tool in _ECDSA_VERIFIERS.items():
         if a in (subj, obj) and b in (subj, obj):
-            return dict(kind="deterministic_harness", status="verifier_available", tool=tool)
+            return dict(kind="independent_oracle", status="verifier_available", tool=tool)
+    blob = f"{claim.get('subject')} {claim.get('relation')} {claim.get('object')} {claim.get('text')}".lower()
+    for kw, tool in _DOMAIN_VERIFIERS.items():
+        if kw in blob:
+            return dict(kind="independent_oracle", status="verifier_available", tool=tool)
     # quantitative sub-claim -> run the engine's own math/derive checker (cheap, exact)
     from cpu_llm.math_node import math_seed
     try:
@@ -129,8 +149,14 @@ def view(c):
 
 
 def main():
-    state, namespace, out = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
-    topics = sys.argv[4:] or ["private key recovery", "nonce leakage"]
+    argv = sys.argv[1:]
+    seed_edges = []
+    if "--seeds" in argv:
+        i = argv.index("--seeds")
+        seed_edges = json.loads(Path(argv[i + 1]).read_text())
+        del argv[i:i + 2]
+    state, namespace, out = Path(argv[0]), argv[1], Path(argv[2])
+    topics = argv[3:] or ["private key recovery", "nonce leakage"]
     from cpu_llm.pipeline import Appliance
     report = dict(namespace=namespace, condition_binding=os.environ["CPU_LLM_CONDITION_BINDING"],
                   foundation_mode=os.environ["CPU_LLM_FOUNDATION_MODE"], topics=topics, leads=[])
@@ -145,7 +171,7 @@ def main():
                     merged[key] = c
             print(f"[generate] {topic}: {len(res.get('claims') or [])} claims")
         # stage 1-2 (driver): add typed-edge seeds so verifiable structural leads enter the pool
-        for c in _typed_candidates(topics):
+        for c in _typed_candidates(topics, seed_edges=seed_edges):
             key = (str(c["subject"]).casefold(), str(c["relation"]), str(c["object"]).casefold())
             merged.setdefault(key, c)
         print(f"[typed seeds] pool now {len(merged)}")

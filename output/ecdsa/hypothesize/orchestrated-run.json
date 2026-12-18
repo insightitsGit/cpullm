@@ -9,6 +9,46 @@
   ],
   "leads": [
     {
+      "text": "Deterministic nonces may reduce solvable linear system through nonce reuse.",
+      "subject": "Deterministic nonces",
+      "relation": "decreases",
+      "object": "solvable linear system",
+      "routes": [
+        "frontier"
+      ],
+      "novelty": 0.538,
+      "lead_status": "testable",
+      "stock_score": 3.0,
+      "specificity": 0.4,
+      "consumption_score": 3.9456,
+      "n_premises": 2,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_ecdsa_nonce_reuse"
+      }
+    },
+    {
+      "text": "The increase in nonce reuse from Weak random number generators may be offset by Deterministic nonces.",
+      "subject": "Deterministic nonces",
+      "relation": "offset",
+      "object": "nonce reuse",
+      "routes": [
+        "frontier"
+      ],
+      "novelty": 0.517,
+      "lead_status": "testable",
+      "stock_score": 3.0,
+      "specificity": 0.4,
+      "consumption_score": 3.9204,
+      "n_premises": 2,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_ecdsa_nonce_reuse"
+      }
+    },
+    {
       "text": "partial_nonce_leakage reduces_to hidden_number_problem (known MSBs give the HNP inequalities)",
       "subject": "partial_nonce_leakage",
       "relation": "reduces_to",
@@ -23,7 +63,7 @@
       "consumption_score": 3.0,
       "n_premises": 0,
       "verification": {
-        "kind": "deterministic_harness",
+        "kind": "independent_oracle",
         "status": "verifier_available",
         "tool": "tools/research/ecdsa/hnp_lattice.py"
       }
@@ -43,29 +83,9 @@
       "consumption_score": 3.0,
       "n_premises": 0,
       "verification": {
-        "kind": "deterministic_harness",
+        "kind": "independent_oracle",
         "status": "verifier_available",
         "tool": "tools/research/ecdsa/hnp_bootstrap.py"
-      }
-    },
-    {
-      "text": "nonce_reuse enables private_key (shared k across two signatures solves for d linearly)",
-      "subject": "nonce_reuse",
-      "relation": "enables",
-      "object": "private_key",
-      "routes": [
-        "typed_foundation"
-      ],
-      "novelty": null,
-      "lead_status": "testable",
-      "stock_score": 0.0,
-      "specificity": 1.0,
-      "consumption_score": 3.0,
-      "n_premises": 0,
-      "verification": {
-        "kind": "deterministic_harness",
-        "status": "verifier_available",
-        "tool": "tools/research/ecdsa/hnp_lattice.py (nonce reuse = direct linear solve)"
       }
     },
     {
@@ -83,7 +103,7 @@
       "consumption_score": 3.0,
       "n_premises": 0,
       "verification": {
-        "kind": "deterministic_harness",
+        "kind": "independent_oracle",
         "status": "verifier_available",
         "tool": "tools/research/ecdsa/hnp_floor.py (HNP lattice, verified 4-bit floor)"
       }
@@ -103,9 +123,29 @@
       "consumption_score": 3.0,
       "n_premises": 0,
       "verification": {
-        "kind": "deterministic_harness",
+        "kind": "independent_oracle",
         "status": "verifier_available",
         "tool": "tools/research/ecdsa/dfa.py (DFA, verified)"
+      }
+    },
+    {
+      "text": "nonce_reuse enables private_key (shared k across two signatures solves for d linearly)",
+      "subject": "nonce_reuse",
+      "relation": "enables",
+      "object": "private_key",
+      "routes": [
+        "typed_foundation"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 1.0,
+      "consumption_score": 3.0,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_ecdsa_nonce_reuse (d*G==Q, from scratch)"
       }
     },
     {
@@ -123,44 +163,6 @@
       "consumption_score": 2.08,
       "n_premises": 2,
       "verification": null
-    },
-    {
-      "text": "Deterministic nonces may reduce solvable linear system through nonce reuse.",
-      "subject": "Deterministic nonces",
-      "relation": "decreases",
-      "object": "solvable linear system",
-      "routes": [
-        "frontier"
-      ],
-      "novelty": 0.538,
-      "lead_status": "testable",
-      "stock_score": 3.0,
-      "specificity": 0.4,
-      "consumption_score": 1.9456,
-      "n_premises": 2,
-      "verification": {
-        "kind": "none",
-        "status": "test_plan_available"
-      }
-    },
-    {
-      "text": "The increase in nonce reuse from Weak random number generators may be offset by Deterministic nonces.",
-      "subject": "Deterministic nonces",
-      "relation": "offset",
-      "object": "nonce reuse",
-      "routes": [
-        "frontier"
-      ],
-      "novelty": 0.517,
-      "lead_status": "testable",
-      "stock_score": 3.0,
-      "specificity": 0.4,
-      "consumption_score": 1.9204,
-      "n_premises": 2,
-      "verification": {
-        "kind": "none",
-        "status": "test_plan_available"
-      }
     },
     {
       "text": "Cache timing leakage and Side channel attacks may jointly drive nonce leakage, and their effects may compound.",

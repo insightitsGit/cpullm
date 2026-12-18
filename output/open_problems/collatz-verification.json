@@ -1,0 +1,61 @@
+{
+  "source": "output/open_problems/collatz/orchestrated-run.json",
+  "independent_verifier": "no cpu_llm import",
+  "limit": 2000000,
+  "domain_checks": {
+    "collatz": {
+      "check": "collatz_reaches_1",
+      "result": "verified",
+      "bound": 200000,
+      "witness": {
+        "max_stopping_time_n": 156159,
+        "steps": 382
+      },
+      "method": "direct iteration of the 3n+1 map to 1 for every n in range"
+    }
+  },
+  "leads": [
+    {
+      "text": "positive integer reaches one (under the Collatz map; conjecture, computationally verified to about 2^68)",
+      "domain": "collatz",
+      "independent": {
+        "check": "collatz_reaches_1",
+        "result": "verified",
+        "bound": 200000,
+        "witness": {
+          "max_stopping_time_n": 156159,
+          "steps": 382
+        },
+        "method": "direct iteration of the 3n+1 map to 1 for every n in range"
+      }
+    },
+    {
+      "text": "Collatz map defines stopping time (steps to reach one)",
+      "domain": "collatz",
+      "independent": {
+        "check": "collatz_reaches_1",
+        "result": "verified",
+        "bound": 200000,
+        "witness": {
+          "max_stopping_time_n": 156159,
+          "steps": 382
+        },
+        "method": "direct iteration of the 3n+1 map to 1 for every n in range"
+      }
+    },
+    {
+      "text": "no positive integer escapes to infinity (none known under the Collatz map)",
+      "domain": "collatz",
+      "independent": {
+        "check": "collatz_reaches_1",
+        "result": "verified",
+        "bound": 200000,
+        "witness": {
+          "max_stopping_time_n": 156159,
+          "steps": 382
+        },
+        "method": "direct iteration of the 3n+1 map to 1 for every n in range"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "namespace": "goldbach",
+  "condition_binding": "1",
+  "foundation_mode": "query",
+  "topics": [
+    "sum of two primes",
+    "even number"
+  ],
+  "leads": [
+    {
+      "text": "even number greater than two is sum of two primes (strong Goldbach; computationally verified to 4*10^18)",
+      "subject": "even number greater than two",
+      "relation": "is",
+      "object": "sum of two primes",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 2.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_goldbach (sieve + two-prime search)"
+      }
+    },
+    {
+      "text": "odd number greater than five is sum of three primes (weak Goldbach; proved by Helfgott 2013)",
+      "subject": "odd number greater than five",
+      "relation": "is",
+      "object": "sum of three primes",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 2.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_goldbach (sieve + two-prime search)"
+      }
+    }
+  ],
+  "dropped_generic": 0
+}

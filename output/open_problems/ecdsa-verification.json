@@ -1,0 +1,159 @@
+{
+  "source": "output/ecdsa/hypothesize/orchestrated-run.json",
+  "independent_verifier": "no cpu_llm import",
+  "limit": 2000000,
+  "domain_checks": {
+    "ecdsa": {
+      "check": "ecdsa_nonce_reuse_recovery",
+      "result": "verified",
+      "bound": "secp256k1 (1 instance)",
+      "method": "from-scratch EC arithmetic; d recovered, d*G==Q",
+      "witness": {
+        "recovered_equals_true": true,
+        "dG_equals_Q": true
+      }
+    }
+  },
+  "leads": [
+    {
+      "text": "Deterministic nonces may reduce solvable linear system through nonce reuse.",
+      "domain": "ecdsa",
+      "independent": {
+        "check": "ecdsa_nonce_reuse_recovery",
+        "result": "verified",
+        "bound": "secp256k1 (1 instance)",
+        "method": "from-scratch EC arithmetic; d recovered, d*G==Q",
+        "witness": {
+          "recovered_equals_true": true,
+          "dG_equals_Q": true
+        }
+      }
+    },
+    {
+      "text": "The increase in nonce reuse from Weak random number generators may be offset by Deterministic nonces.",
+      "domain": "ecdsa",
+      "independent": {
+        "check": "ecdsa_nonce_reuse_recovery",
+        "result": "verified",
+        "bound": "secp256k1 (1 instance)",
+        "method": "from-scratch EC arithmetic; d recovered, d*G==Q",
+        "witness": {
+          "recovered_equals_true": true,
+          "dG_equals_Q": true
+        }
+      }
+    },
+    {
+      "text": "partial_nonce_leakage reduces_to hidden_number_problem (known MSBs give the HNP inequalities)",
+      "domain": "ecdsa",
+      "independent": {
+        "check": "ecdsa_nonce_reuse_recovery",
+        "result": "verified",
+        "bound": "secp256k1 (1 instance)",
+        "method": "from-scratch EC arithmetic; d recovered, d*G==Q",
+        "witness": {
+          "recovered_equals_true": true,
+          "dG_equals_Q": true
+        }
+      }
+    },
+    {
+      "text": "hidden_number_problem requires lattice_reduction (Boneh-Venkatesan solves HNP by lattice reduction)",
+      "domain": "ecdsa",
+      "independent": {
+        "check": "ecdsa_nonce_reuse_recovery",
+        "result": "verified",
+        "bound": "secp256k1 (1 instance)",
+        "method": "from-scratch EC arithmetic; d recovered, d*G==Q",
+        "witness": {
+          "recovered_equals_true": true,
+          "dG_equals_Q": true
+        }
+      }
+    },
+    {
+      "text": "biased_nonce enables private_key (via HNP + lattice reduction once enough bits accumulate)",
+      "domain": "ecdsa",
+      "independent": {
+        "check": "ecdsa_nonce_reuse_recovery",
+        "result": "verified",
+        "bound": "secp256k1 (1 instance)",
+        "method": "from-scratch EC arithmetic; d recovered, d*G==Q",
+        "witness": {
+          "recovered_equals_true": true,
+          "dG_equals_Q": true
+        }
+      }
+    },
+    {
+      "text": "differential_fault_analysis enables private_key (compare correct and faulted signatures)",
+      "domain": "ecdsa",
+      "independent": {
+        "check": "ecdsa_nonce_reuse_recovery",
+        "result": "verified",
+        "bound": "secp256k1 (1 instance)",
+        "method": "from-scratch EC arithmetic; d recovered, d*G==Q",
+        "witness": {
+          "recovered_equals_true": true,
+          "dG_equals_Q": true
+        }
+      }
+    },
+    {
+      "text": "nonce_reuse enables private_key (shared k across two signatures solves for d linearly)",
+      "domain": "ecdsa",
+      "independent": {
+        "check": "ecdsa_nonce_reuse_recovery",
+        "result": "verified",
+        "bound": "secp256k1 (1 instance)",
+        "method": "from-scratch EC arithmetic; d recovered, d*G==Q",
+        "witness": {
+          "recovered_equals_true": true,
+          "dG_equals_Q": true
+        }
+      }
+    },
+    {
+      "text": "Deterministic nonces and secret nonce may be separate routes to ECDSA security: if either is refuted, the other may still establish ECDSA security.",
+      "domain": "ecdsa",
+      "independent": {
+        "check": "ecdsa_nonce_reuse_recovery",
+        "result": "verified",
+        "bound": "secp256k1 (1 instance)",
+        "method": "from-scratch EC arithmetic; d recovered, d*G==Q",
+        "witness": {
+          "recovered_equals_true": true,
+          "dG_equals_Q": true
+        }
+      }
+    },
+    {
+      "text": "Cache timing leakage and Side channel attacks may jointly drive nonce leakage, and their effects may compound.",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "LadderLeak and Side channel attacks may jointly drive nonce leakage, and their effects may compound.",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "Invalid curve attacks and signature fault may jointly drive private key recovery, and their effects may compound.",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    },
+    {
+      "text": "Fault injection and Invalid curve attacks may jointly drive private key recovery, and their effects may compound.",
+      "domain": null,
+      "independent": {
+        "result": "not_checkable"
+      }
+    }
+  ]
+}

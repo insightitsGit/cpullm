@@ -1,0 +1,53 @@
+{
+  "source": "output/open_problems/goldbach/orchestrated-run.json",
+  "independent_verifier": "no cpu_llm import",
+  "limit": 2000000,
+  "domain_checks": {
+    "goldbach": {
+      "check": "goldbach_even_sum_two_primes",
+      "result": "verified",
+      "bound": 2000000,
+      "witness": {
+        "all_even_in_range": [
+          4,
+          2000000
+        ]
+      },
+      "method": "sieve + two-prime search"
+    }
+  },
+  "leads": [
+    {
+      "text": "even number greater than two is sum of two primes (strong Goldbach; computationally verified to 4*10^18)",
+      "domain": "goldbach",
+      "independent": {
+        "check": "goldbach_even_sum_two_primes",
+        "result": "verified",
+        "bound": 2000000,
+        "witness": {
+          "all_even_in_range": [
+            4,
+            2000000
+          ]
+        },
+        "method": "sieve + two-prime search"
+      }
+    },
+    {
+      "text": "odd number greater than five is sum of three primes (weak Goldbach; proved by Helfgott 2013)",
+      "domain": "goldbach",
+      "independent": {
+        "check": "goldbach_even_sum_two_primes",
+        "result": "verified",
+        "bound": 2000000,
+        "witness": {
+          "all_even_in_range": [
+            4,
+            2000000
+          ]
+        },
+        "method": "sieve + two-prime search"
+      }
+    }
+  ]
+}

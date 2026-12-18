@@ -1,0 +1,72 @@
+{
+  "namespace": "collatz",
+  "condition_binding": "1",
+  "foundation_mode": "query",
+  "topics": [
+    "reaching one",
+    "stopping time"
+  ],
+  "leads": [
+    {
+      "text": "positive integer reaches one (under the Collatz map; conjecture, computationally verified to about 2^68)",
+      "subject": "positive integer",
+      "relation": "reaches",
+      "object": "one",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 2.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_collatz (iterate every n to 1)"
+      }
+    },
+    {
+      "text": "Collatz map defines stopping time (steps to reach one)",
+      "subject": "Collatz map",
+      "relation": "defines",
+      "object": "stopping time",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 2.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_collatz (iterate every n to 1)"
+      }
+    },
+    {
+      "text": "no positive integer escapes to infinity (none known under the Collatz map)",
+      "subject": "no positive integer",
+      "relation": "escapes to",
+      "object": "infinity",
+      "routes": [
+        "domain_seed"
+      ],
+      "novelty": null,
+      "lead_status": "testable",
+      "stock_score": 0.0,
+      "specificity": 0.4,
+      "consumption_score": 2.4,
+      "n_premises": 0,
+      "verification": {
+        "kind": "independent_oracle",
+        "status": "verifier_available",
+        "tool": "independent_verify.py::verify_collatz (iterate every n to 1)"
+      }
+    }
+  ],
+  "dropped_generic": 0
+}
