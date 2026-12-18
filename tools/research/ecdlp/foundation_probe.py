@@ -20,15 +20,19 @@ sys.path.insert(0, str(ROOT / "src"))
 
 STATE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "output" / "ecdlp" / "state"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "output" / "ecdlp" / "foundation-probe.json"
+NAMESPACE = sys.argv[3] if len(sys.argv) > 3 else "ecdlp"
 
 # Typed questions aimed at the genuine frontier. Each is (subject, relation, object).
 QUESTIONS = [
     ("index calculus", "requires", "point decomposition"),
     ("point decomposition", "requires", "Grobner basis"),
-    ("ECDLP", "resists", "index calculus"),
-    ("index calculus", "applies to", "extension field"),
+    ("summation polynomial", "requires", "Grobner basis"),
+    ("index calculus", "applies_to_field", "extension field"),
+    ("Pollard rho", "solves", "ECDLP"),
     ("anomalous curve", "solves", "ECDLP"),
-    ("secp256k1", "applies to", "prime field"),
+    ("MOV attack", "requires", "embedding degree"),
+    # control: a TRUE-but-uningested resistance claim stays ungrounded (honest abstention)
+    ("ECDLP", "resists", "index calculus"),
 ]
 
 
@@ -52,10 +56,11 @@ def main():
     from cpu_llm.pipeline import Appliance
     report = {"state_dir": str(STATE), "foundation_mode": os.environ["CPU_LLM_FOUNDATION_MODE"],
               "typed_foundation": typed_view(), "queries": []}
-    with Appliance(namespace="ecdlp", state_dir=str(STATE)) as app:
+    report["namespace"] = NAMESPACE
+    with Appliance(namespace=NAMESPACE, state_dir=str(STATE)) as app:
         for s, r, o in QUESTIONS:
             try:
-                res = app.reason_about(s, r, o)
+                res = app.reason_about(s, r, o, context=True)
             except Exception as e:  # abstention / no rows is a legitimate honest outcome
                 report["queries"].append(dict(subject=s, relation=r, object=o, error=repr(e)))
                 continue
@@ -69,6 +74,9 @@ def main():
                 promotion=res.get("promotion"),           # must stay blocked
                 coverage=res.get("coverage"),             # 1.0 iff a cited source statement matched
                 n_source_statements=len(res.get("source_statements", []) or []),
+                citations=[dict(quote=ss.get("sentence") or ss.get("quote"),
+                                document_id=ss.get("document_id"))
+                           for ss in (res.get("source_statements") or [])],
                 rule_candidates=[rc.get("id") if isinstance(rc, dict) else rc
                                  for rc in (res.get("rule_candidates") or [])],
                 support=res.get("support"),

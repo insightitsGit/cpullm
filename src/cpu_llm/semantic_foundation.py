@@ -82,6 +82,25 @@ def source_claims(document_id, sentence, store):
         if physical["changed"] and entity(physical["changed"]).casefold()==patient.casefold() and store.predicate("changes_state"):
             out.append(dict(subject=patient,relation="changes_state",object="began moving",document_id=document_id,
                             sentence=sentence,template="explicit_motion_change",status="source_stated"))
+    # Explicit positive structural dependency between two KNOWN entities, e.g.
+    # "Index calculus requires point decomposition." Reviewed-in-code template:
+    # both endpoints must resolve to a reviewed foundation concept, and the
+    # predicate must authorize the template. Only affirmative forms match (the
+    # _UNSAFE guard already dropped hedged/negated sentences); no orientation,
+    # consequence, strength or proof is inferred -- it is binary source assertion.
+    structural = re.fullmatch(
+        r"(?P<subject>[A-Za-z][\w '’-]+?) (?P<verb>requires|needs|relies on|applies to|works over|reduces to|solves|recovers) (?:a |an |the )?(?P<object>[A-Za-z][\w '’-]+)",
+        body, re.I)
+    if structural:
+        relation = {"requires":"requires","needs":"requires","relies on":"requires",
+                    "applies to":"applies_to_field","works over":"applies_to_field",
+                    "reduces to":"reduces_to","solves":"solves","recovers":"solves"}[structural["verb"].casefold()]
+        spec = store.predicate(relation)
+        subj, obj = structural["subject"].strip(), structural["object"].strip()
+        if spec and "structural_dependency" in spec.get("extraction_templates", []) \
+                and store.senses(subj.casefold()) and store.senses(obj.casefold()):
+            out.append(dict(subject=subj, relation=relation, object=obj, document_id=document_id,
+                            sentence=sentence, template="structural_dependency", status="source_stated"))
     return out
 
 

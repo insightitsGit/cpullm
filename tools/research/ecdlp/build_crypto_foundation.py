@@ -33,9 +33,12 @@ def C(cid, aliases, definition, context=None):
     return c
 
 
-def P(pid, subject, object_, inverse, aliases, family):
+def P(pid, subject, object_, inverse, aliases, family, templates=()):
+    # extraction_templates authorize a reviewed-in-code regex (see
+    # semantic_foundation.source_claims) to emit source_stated claims for this
+    # predicate; data can never supply the regex itself.
     return dict(id=pid, subject=subject, object=object_, inverse=inverse, aliases=aliases,
-                family=family, domain=TAG)
+                family=family, domain=TAG, extraction_templates=list(templates))
 
 
 def E(s, p, o, conditions):
@@ -75,11 +78,15 @@ CONCEPTS = [
 ]
 
 PREDICATES = [
-    P("requires", "method", "method", "required_by", ["requires", "needs", "depends on", "relies on"], "dependency"),
-    P("applies_to_field", "method", "field", "field_of", ["applies to", "works over", "over the field", "requires field type"], "scope"),
+    P("requires", "method", "method", "required_by", ["requires", "needs", "depends on", "relies on"], "dependency",
+      templates=["structural_dependency"]),
+    P("applies_to_field", "method", "field", "field_of", ["applies to", "works over", "over the field", "requires field type"], "scope",
+      templates=["structural_dependency"]),
     P("resists", "problem", "method", "ineffective_against", ["resists", "is hard against", "secure against", "not vulnerable to"], "resistance"),
-    P("solves", "method", "problem", "solved_by", ["solves", "recovers", "breaks", "computes"], "capability"),
-    P("reduces_to", "problem", "problem", "reduced_from", ["reduces to", "transfers to", "maps to"], "reduction"),
+    P("solves", "method", "problem", "solved_by", ["solves", "recovers", "breaks", "computes"], "capability",
+      templates=["structural_dependency"]),
+    P("reduces_to", "problem", "problem", "reduced_from", ["reduces to", "transfers to", "maps to"], "reduction",
+      templates=["structural_dependency"]),
 ]
 
 EDGES = [
@@ -123,7 +130,8 @@ def main():
     for key, items in (("concepts", CONCEPTS), ("predicates", PREDICATES), ("edges", EDGES), ("rules", RULES)):
         kept = [x for x in data.get(key, []) if x.get("domain") != TAG]
         data[key] = kept + items
-    data["release"] = "sfg-pilot-0.1-crypto"
+    # Keep the pilot release label; the content sha256 already reflects the crypto block.
+    data["release"] = "sfg-pilot-0.1"
     DATA.write_text(json.dumps(data, indent=1))
     # validate by constructing the store (raises on bad edge/rule)
     sys.path.insert(0, str(ROOT / "src"))
