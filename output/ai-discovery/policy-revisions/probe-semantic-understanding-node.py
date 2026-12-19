@@ -32,6 +32,10 @@ def main():
     source_docs = [SourceDocument(sources[u], tuple(filter(None, map(archive.clean, docs[u]['contents'])))) for u in urls]
     rule = 'If an applicant holds the permit, that applicant is permitted to appeal the decision.'
     source_docs.append(SourceDocument('sun-control', (rule,)))
+    chain_rule = 'If an applicant holds the credential, that applicant holds the permit.'
+    source_docs.append(SourceDocument('sun-hop-control', (rule,chain_rule)))
+    source_docs.append(SourceDocument('sun-cause-control', ('The impact causes the compression.',
+                         'The compression causes the deformation.')))
     message = 'Context:\nI am an applicant. I hold the permit.\nQuestions:\nAm I permitted to appeal the decision?'
     assert os.getenv('CPU_LLM_FOUNDATION_MODE') == 'both'
     assert os.getenv('CPU_LLM_SCENARIO_EVIDENCE') == '0'
@@ -89,6 +93,7 @@ def main():
         trace = shadow.get('trace') or {}
         binding = trace.get('condition_binding') or {}
         root = trace.get('semantic_root_profile') or {}
+        hops = trace.get('semantic_hops') or {}
         compiler = (trace.get('logical_compilation') or {}).get('logical_compiler') or {}
         return dict(receipt_status=shadow.get('status', 'not_invoked'),
                     candidate_replayed=shadow.get('verifier_replayed_candidate', False),
@@ -97,6 +102,10 @@ def main():
                     source_count=len(shadow.get('source_ids', [])),
                     root_profile_status=root.get('status'),
                     root_metrics=root.get('metrics', {}),
+                    hop_status=hops.get('status','not_invoked'),
+                    hop_new_sources=len(hops.get('new_sources',[])),
+                    hop_searches=len(hops.get('rounds',[])),
+                    hop_verified=hops.get('verified_candidate',False),
                     binding_status=binding.get('status'),
                     compiler_goal_status=compiler.get('goal_status'),
                     compiler_assumptions=compiler.get('compiled_assumptions'),
@@ -108,7 +117,7 @@ def main():
     try:
         with Appliance(namespace='semantic-understanding-paired',state_dir=out/'state',small_talk=False) as app:
             ingested = app.ingest(source_docs, consolidate='end')
-            assert ingested['documents'] == 18 and ingested['chunks'] > 0
+            assert ingested['documents'] == 20 and ingested['chunks'] > 0
             control = CallerContext.make(app.tenant_id,'sun-control',frozenset({'sun-control-p'}))
             receipt['control'] = pair(app, control, message, 'typed-permission')
             # Independent real provider check, not an app.ask outcome or accuracy count.
@@ -123,6 +132,57 @@ def main():
             print('SUN_PROVIDER_CONTROL='+json.dumps(dict(status=candidate.get('status'),
                   replay=candidate.get('verifier_replayed_candidate'),decision=candidate.get('candidate_decision'))),flush=True)
             assert probe == unresolved and candidate.get('verifier_replayed_candidate') is True and candidate.get('candidate_decision')=='yes',candidate
+            # Held-out multi-chunk control. Start from exactly one authorized
+            # goal rule, then use an explicit rule premise as a retrieval target.
+            # The fixture selects only the starting chunk, never the conclusion.
+            from cpu_llm.semantic_hops import run_semantic_hops
+            from cpu_llm.logical_compiler import compile_prompt, instantiate
+            from cpu_llm.pipeline import _with_graph_paragraphs
+            hop_scope={'sun-hop-control-p'}
+            hop_question='Am I permitted to appeal the decision?'
+            hop_scenario='I am an applicant. I hold the credential.'
+            nlp=app.knowledge_graph.semantic_parser()
+            compiled=compile_prompt(hop_question,hop_scenario,nlp)
+            assert compiled['goal'] and not compiled['blocked'],compiled
+            seed=[r for r in app.index.search_allowed('appeal decision',hop_scope,top_k=4,as_of=None)
+                  if r['document_id']=='sun-hop-control-p0001']
+            assert len(seed)==1,seed
+            graph=app.knowledge_graph.semantic_for_documents(seed,allowed=hop_scope)[0]
+            rules=[g for r in graph['logical_compilation']['rules']
+                   for g in instantiate(r['rule'],{compiled['goal'][0]}) if g['head']==compiled['goal']]
+            assert rules,rules
+            initial=dict(status='unresolved',goal=compiled['goal'],assumptions=compiled['assumptions'],
+                         candidate_obligations=rules)
+            expanded,hop=run_semantic_hops(app,hop_question,hop_scenario,seed,{},initial,
+                                          allowed=hop_scope,expand=_with_graph_paragraphs)
+            receipt['hop_control']=hop
+            save()
+            print('SUN_HOP_CONTROL='+json.dumps(dict(status=hop['status'],verified=hop['verified_candidate'],
+                  new_sources=len(hop['new_sources']),decision=(hop.get('proof') or {}).get('decision'))),flush=True)
+            assert hop['verified_candidate'] and hop['proof']['decision']=='yes',hop
+            assert {e['document_id'] for e in hop['proof']['evidence']}=={'sun-hop-control-p0001','sun-hop-control-p0002'},hop
+            # Explicit directed causal chain: reuse the existing conceptual
+            # causal node as an advisory path diagnostic (not a proof).
+            from cpu_llm.semantic_query_graph import prompt_graph
+            from cpu_llm.semantic_root_profile import build_root_profile
+            cause_scope={'sun-cause-control-p'}
+            cause_question='Does the impact cause the deformation?'
+            cause_scenario='The impact happens during the test.'
+            seed=[r for r in app.index.search_allowed('impact compression',cause_scope,top_k=4,as_of=None)
+                  if r['document_id']=='sun-cause-control-p0001']
+            assert len(seed)==1,seed
+            cause_graph=prompt_graph(cause_question,cause_scenario,nlp)
+            cause_root=build_root_profile(cause_graph,cause_question,cause_scenario,
+                         app.knowledge_graph.semantic_for_documents(seed,allowed=cause_scope),seed,app.foundation,
+                         allowed=cause_scope)
+            _,cause=run_semantic_hops(app,cause_question,cause_scenario,seed,cause_root,{"status":"unresolved"},
+                                      allowed=cause_scope,expand=_with_graph_paragraphs)
+            receipt['causal_control']=cause
+            save()
+            causal=next((x for x in (cause.get('causal_panel') or {}).get('node_readings',[]) if x['node']=='causal'),{})
+            print('SUN_CAUSAL_CONTROL='+json.dumps(dict(status=cause['status'],causal_status=causal.get('status'),
+                  new_sources=len(cause['new_sources'])),default=str),flush=True)
+            assert causal.get('status')=='applied' and not cause['verified_candidate'],cause
             for case in questions:
                 caller = CallerContext.make(app.tenant_id,'sun-paired',frozenset({sources[case['url']]+'-p'}))
                 msg = f'Context:\n{case["scenario"]}\nQuestions:\n{case["question"]}'
@@ -147,6 +207,10 @@ def main():
         independent_provider_statuses=dict(Counter(r['independent_provider']['receipt_status'] for r in rows)),
         independent_goal_statuses=dict(Counter(str(r['independent_provider']['compiler_goal_status']) for r in rows)),
         independent_candidate_replays=sum(r['independent_provider']['candidate_replayed'] for r in rows),
+        hop_statuses=dict(Counter(r['independent_provider']['hop_status'] for r in rows)),
+        hop_cases_with_new_evidence=sum(r['independent_provider']['hop_new_sources']>0 for r in rows),
+        hop_new_sources=sum(r['independent_provider']['hop_new_sources'] for r in rows),
+        hop_verified=sum(r['independent_provider']['hop_verified'] for r in rows),
         root_profile_statuses=dict(Counter(str(r['independent_provider']['root_profile_status']) for r in rows)),
         root_coverage={key:sum(bool(r['independent_provider']['root_metrics'].get(key)) for r in rows)
                        for key in ('query_frames','goal_frames','goal_root_frames','query_root_frames','modal_frames','reference_frames','scope_frames','source_frames','root_alignments')})
@@ -155,6 +219,8 @@ def main():
     assert len(rows)==24 and all(r['equal'] for r in rows) and receipt['control']['equal'], 'baseline regression'
     assert all(r['independent_provider']['root_profile_status']=='advisory_only' for r in rows), 'root projection unavailable'
     assert receipt['summary']['root_coverage']['query_frames'] > 0, 'root projection has no frames'
+    assert all(r['independent_provider']['hop_status']!='unavailable' for r in rows), 'hop layer unavailable'
+    assert all(r['independent_provider']['hop_searches']<=4 and r['independent_provider']['hop_new_sources']<=12 for r in rows), 'hop budget'
 
 
 if __name__ == '__main__':

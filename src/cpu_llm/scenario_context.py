@@ -183,6 +183,21 @@ def execute_scenario(app, original, plan, context, options):
         elif binding["status"] in {"conflicting","conflicting_assumptions","conflicting_source_versions"}:
             result.update(status="conflicting",answer_status="conflicting",
                 reply=dict(answer_status="conflicting",text="The supplied assumptions or retrieved rules conflict; no decision is established."))
+    # Optional knowledge-directed second pass. Keep the first provider result
+    # and every original answer/proof field intact; extra evidence is shadow only.
+    if (os.getenv("CPU_LLM_SEMANTIC_NODE")=="1" and os.getenv("CPU_LLM_SEMANTIC_HOPS")=="1"
+            and as_of is None and enhanced and result["answer_status"] in {"partial","insufficient_evidence"}
+            and result.get("semantic_root_profile",{}).get("status")=="advisory_only"):
+        try:
+            from cpu_llm.semantic_hops import run_semantic_hops
+            hop_rows,hop_receipt=run_semantic_hops(app,question,plan["scenario"],hits,
+                result["semantic_root_profile"],result.get("logical_compilation") or result.get("condition_binding") or {},
+                allowed=allowed,expand=_with_graph_paragraphs)
+            result["semantic_hops"]=hop_receipt
+            result["passages"]=hop_rows
+        except Exception as error:
+            result["semantic_hops"]=dict(status="unavailable",error_kind=type(error).__name__,
+                promotion="blocked",index_write=False,verified_candidate=False)
     if result["answer_status"]=="partial":
         result.update(incomplete=True,stop_reason="condition_binding_unresolved")
     if context is not None:
