@@ -1038,6 +1038,28 @@ or support, contact **Amin Parva** through Insight IT Solutions:
 Pilot scopes include private-credit covenant monitoring, on-premises and sovereign deployments, and regulatory
 workflow adapters. These are integration opportunities, not claims of deployed results or automatic compliance.
 
+## Discovery experiments
+
+The [`experiments/`](experiments/) folder catalogs open-problem discovery runs that use
+the engine's Frontier → Deepen nodes to surface novel, citation-grounded hypotheses from
+primary literature, verify novelty independently, filter by human judgment, and — where
+cheap enough — **test** the hypothesis empirically. The workflow is *machine proposes and
+grounds; human judges; data decide*, and every engine output stays
+`UNVERIFIED_HYPOTHESIS` until tested.
+
+- **[Grokking: Muon × misalignment](experiments/grokking-muon-misalignment/)** — an engine
+  hypothesis that the Muon optimizer and low-loss-region misalignment interact in grokking,
+  then **confirmed empirically** (2×2 + 18 robustness runs): Muon is ~2× more robust to
+  misalignment than AdamW, across weight decays and moduli. Preprint + reproducible code.
+- **[NFAT5: sodium × hyperglycemia](experiments/nfat5-salt-glucose-vsmc-senescence/)** — an
+  unstudied biomedical convergence on vascular-cell senescence, surfaced and grounded with
+  cited sources; an unverified hypothesis for expert triage (not medical advice).
+- Supporting surveys and honest negative results (where the engine does *not* work — crypto,
+  math) are summarized in [`experiments/README.md`](experiments/README.md).
+
+See [`experiments/README.md`](experiments/README.md) for the full catalog and the
+convention for adding new experiments.
+
 ## Documentation map
 
 - **Start here:**

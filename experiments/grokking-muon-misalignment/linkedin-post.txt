@@ -1,0 +1,29 @@
+I had an evidence engine read the grokking literature. It proposed an untested idea. I ran the experiment overnight on a CPU. It held up.
+
+Grokking is one of deep learning's weirder puzzles: a network memorizes its training data, looks done, then — thousands of steps later — suddenly generalizes.
+
+Two recent papers, separately, reported that:
+• grokking happens when the low-loss regions of train and validation are MISALIGNED, and
+• the Muon optimizer ACCELERATES grokking vs AdamW.
+
+Nobody had connected them. A CPU-first evidence engine (not a generative model) read ~120 arXiv abstracts, extracted the cause→effect claims, and surfaced the unoccupied combination as a ranked, citation-grounded hypothesis:
+
+→ Do the optimizer and the misalignment INTERACT — does Muon's benefit depend on how misaligned things are?
+
+So I tested it. A 2×2 (optimizer × misalignment) on modular addition, then 18 more runs to kill the obvious confound. The result:
+
+• Misalignment slows AdamW 6.5–11.7× (across weight decays and two moduli).
+• It slows Muon only 3.5–4.0×.
+• No overlap. Holds at MATCHED weight decay.
+
+Muon is roughly 2× more robust to low-loss-region misalignment than AdamW. Direction solid; magnitude depends on hyperparameters (as the literature predicts). One task family, small models — a bounded finding, not a law.
+
+What I actually want to show isn't the grokking result. It's the workflow:
+
+MACHINE surfaces a grounded, novel hypothesis with real citations (not hallucinated ones) → HUMAN tests it → DATA decide.
+
+The engine never got to call anything "true." It proposed; I ran the experiment; the numbers settled it. That division of labor — and the fact that every premise traced back to a real paper — is the point. It's what a generative LLM can't give you: it'll write a beautiful hypothesis and invent the references to match.
+
+Preprint + full code + all 30 runs attached / in the repo. Critique very welcome, especially from anyone working on grokking or optimizer geometry.
+
+#MachineLearning #DeepLearning #Grokking #AIresearch #Optimization #OpenScience #Muon #ScientificMethod
