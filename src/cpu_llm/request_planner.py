@@ -7,7 +7,6 @@ from __future__ import annotations
 
 from collections import OrderedDict
 import re
-import os
 import threading
 import time
 import uuid
@@ -388,7 +387,8 @@ def dispatch_request(app, message, propositions, options):
         return app._ask_single(message, propositions, **options)
     # Do not intercept explicit specialists, policy/proposed transactions,
     # recovery overrides or established conversational continuations.
-    if os.getenv("CPU_LLM_SCENARIO_EVIDENCE")=="1" and propositions is None and not any(options.get(k) for k in ("discover","imagine","deep","math","finance",
+    from cpu_llm.semantic_understanding_node import legacy_scenario_enabled
+    if legacy_scenario_enabled() and propositions is None and not any(options.get(k) for k in ("discover","imagine","deep","math","finance",
             "payment","authority","objective","hypothesis","causal_graph","session_id","account","grade",
             "child_safety","_retrieval_hint","_retained_hits","_response_budget")) and options.get("realization","deterministic")=="deterministic":
         from cpu_llm.scenario_context import parse_scenario, execute_scenario
