@@ -107,3 +107,26 @@ cold incidence). This is the specificity probe: **structural rediscovery ≠ cli
 links it was not shown and that the oracle grades them correctly — not to make new claims. 100% here reflects a
 clean, curated held-out KB; forward hypotheses on a real, noisy corpus will not rediscover at 100%, and every
 forward A→C lead is emitted as `UNVALIDATED: requires preclinical/clinical validation. Not medical advice.`
+
+---
+
+## Robustness under a noisy, contaminated KB
+
+The clean sweep above could be a clean-room artifact, so `tools/research/open_problems/biomed_noise.py`
+re-runs each positive with the KB **contaminated**: mechanisms wired only to A or only to C (dangling
+distractors), decoy targets sharing one intermediate with A (below the ≥2 threshold), and one planted
+**spurious bridge** — a decoy target reachable from A through two pure-noise mechanisms, so a *false*
+bridge genuinely fires. Pure edge logic + the independent oracle; no engine, no DB.
+
+| Claim | Result |
+|---|---|
+| **R1** true A→C link still surfaces under noise | **6/6** |
+| **R2** true A→C outranks every spurious bridge | **6/6** (true has 3–4 real shared mechanisms; planted decoy has exactly 2 → true ranks #1) |
+| **R3** spurious bridges falsely CONFIRMED by the oracle | **0 of 33** |
+
+**Reading.** Noise does exactly what noise should: it generates *more candidates* (33 spurious bridges
+across the six cases), but (a) the true link stays #1 because mechanistic breadth, not mere connectivity,
+drives the rank, and (b) the independent oracle confirms none of the noise — it returns `UNVALIDATED` for
+every spurious bridge. The engine's job is recall (surface candidates); ranking + the separate oracle
+supply precision. This is the correct division of labour for discovery, and it holds under contamination.
+Full tally: `output/open_problems/biomed_noise/ROBUSTNESS.json`.
