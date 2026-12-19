@@ -88,12 +88,15 @@ def main():
             assert all(source_allowed(doc, caller.allowed_sources) for doc in shadow.get('source_ids', []))
         trace = shadow.get('trace') or {}
         binding = trace.get('condition_binding') or {}
+        root = trace.get('semantic_root_profile') or {}
         compiler = (trace.get('logical_compilation') or {}).get('logical_compiler') or {}
         return dict(receipt_status=shadow.get('status', 'not_invoked'),
                     candidate_replayed=shadow.get('verifier_replayed_candidate', False),
                     candidate_decision=shadow.get('candidate_decision'),
                     foundation_release=shadow.get('foundation_release'),
                     source_count=len(shadow.get('source_ids', [])),
+                    root_profile_status=root.get('status'),
+                    root_metrics=root.get('metrics', {}),
                     binding_status=binding.get('status'),
                     compiler_goal_status=compiler.get('goal_status'),
                     compiler_assumptions=compiler.get('compiled_assumptions'),
@@ -143,11 +146,17 @@ def main():
         eligibility_reasons=dict(Counter(reason for r in rows for reason in r['gate_trace'])),
         independent_provider_statuses=dict(Counter(r['independent_provider']['receipt_status'] for r in rows)),
         independent_goal_statuses=dict(Counter(str(r['independent_provider']['compiler_goal_status']) for r in rows)),
-        independent_candidate_replays=sum(r['independent_provider']['candidate_replayed'] for r in rows))
+        independent_candidate_replays=sum(r['independent_provider']['candidate_replayed'] for r in rows),
+        root_profile_statuses=dict(Counter(str(r['independent_provider']['root_profile_status']) for r in rows)),
+        root_coverage={key:sum(bool(r['independent_provider']['root_metrics'].get(key)) for r in rows)
+                       for key in ('query_frames','goal_frames','goal_root_frames','query_root_frames','modal_frames','reference_frames','scope_frames','source_frames','root_alignments')})
     save()
     print('SUN_SUMMARY='+json.dumps(receipt['summary']),flush=True)
     assert len(rows)==24 and all(r['equal'] for r in rows) and receipt['control']['equal'], 'baseline regression'
+    assert all(r['independent_provider']['root_profile_status']=='advisory_only' for r in rows), 'root projection unavailable'
+    assert receipt['summary']['root_coverage']['query_frames'] > 0, 'root projection has no frames'
 
 
 if __name__ == '__main__':
     main()
+

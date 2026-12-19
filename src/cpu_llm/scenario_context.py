@@ -121,6 +121,16 @@ def execute_scenario(app, original, plan, context, options):
         semantic["advisory_alignments"]=align_candidates(semantic,stored,graph) if stored else []
         semantic["retrieval_variants"]=len(queries)
         result["semantic_query_graph"]=semantic
+    # SUN alone gets the advisory root projection of the already-read graph.
+    # No extra index, model, proof call or modification of legacy retrieval.
+    if enhanced and os.getenv("CPU_LLM_SEMANTIC_NODE")=="1" and getattr(app,"foundation",None) is not None:
+        try:
+            from cpu_llm.semantic_root_profile import build_root_profile
+            result["semantic_root_profile"]=build_root_profile(semantic,question,plan["scenario"],stored,hits,
+                app.foundation,allowed=allowed)
+        except Exception as error:
+            result["semantic_root_profile"]=dict(status="unavailable",error_kind=type(error).__name__,
+                reasoning_admission=False,index_write=False)
     if os.getenv("CPU_LLM_CONDITION_BINDING")=="1" and packet.get("foundation_release"):
         from cpu_llm.reasoning_context import ReasoningContext
         from cpu_llm.qualified_relations import valid_record
@@ -178,3 +188,4 @@ def execute_scenario(app, original, plan, context, options):
     if context is not None:
         result.update(caller_id=context.caller_id,request_id=context.request_id)
     return result
+

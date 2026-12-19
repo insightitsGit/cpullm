@@ -94,12 +94,13 @@ class SemanticNodeTests(unittest.TestCase):
         self.provider.assert_not_called()
 
     def test_scope_and_integrity_fail_closed(self):
-        for mutation in ('foreign_row','foreign_trace','foreign_base','wrong_tenant','wrong_request','bad_hash','bad_span','duplicate_version'):
+        for mutation in ('foreign_row','foreign_trace','foreign_base','foreign_root','wrong_tenant','wrong_request','bad_hash','bad_span','duplicate_version'):
             with self.subTest(mutation=mutation):
                 c=deepcopy(self.candidate)
                 if mutation=='foreign_row':c['passages'].append(dict(document_id='secret-p0001',chunk_text='private'))
                 elif mutation=='foreign_trace':c['semantic_query_graph']['advisory_alignments'].append(dict(document_id='secret-p0001'))
                 elif mutation=='foreign_base':c['scenario_retrieval']['base_ids'].append('secret-p0001')
+                elif mutation=='foreign_root':c['semantic_root_profile']=dict(root_alignments=[dict(document_id='secret-p0001')])
                 elif mutation=='wrong_tenant':c['tenant_id']='other'
                 elif mutation=='wrong_request':c['request_id']='other'
                 elif mutation=='bad_hash':c['answer_evidence'][0]['source_sha256']='bad'
@@ -125,3 +126,4 @@ class SemanticNodeTests(unittest.TestCase):
 
 
 if __name__=='__main__':unittest.main()
+

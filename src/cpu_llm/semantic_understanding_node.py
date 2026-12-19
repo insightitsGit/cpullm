@@ -127,7 +127,7 @@ def _candidate_receipt(candidate, baseline, app, context):
     if _status(candidate) in {'blocked', 'unavailable'}:
         return _receipt('provider_unavailable', baseline)
     selected = {k: candidate[k] for k in ('semantic_query_graph', 'relation_context', 'condition_binding',
-                                         'logical_compilation', 'scenario_retrieval') if k in candidate}
+                                         'logical_compilation', 'scenario_retrieval', 'semantic_root_profile') if k in candidate}
     evidence = candidate.get('answer_evidence') or []
     base_ids = (selected.get('scenario_retrieval') or {}).get('base_ids') or []
     if any(doc not in rows or not source_allowed(doc, scope) for doc in base_ids):
@@ -186,3 +186,4 @@ def attach_semantic_understanding(app, raw_message, message, baseline, *, contex
         # Optional capability must not erase a valid baseline or disclose exception text.
         receipt = _receipt('provider_error', baseline, error_kind=type(error).__name__)
     return dict(baseline, semantic_understanding=receipt)
+
