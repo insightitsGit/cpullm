@@ -1,0 +1,52 @@
+{
+ "factors": {
+  "optimizer": [
+   "adamw",
+   "muon"
+  ],
+  "frac": [
+   0.3,
+   0.5
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "steps": 45000,
+  "opt_cfg": {
+   "adamw": {
+    "lr": 0.001,
+    "wd": 2.0
+   },
+   "muon": {
+    "lr": 0.03,
+    "wd": 0.5
+   }
+  }
+ },
+ "cell_grok_step_mean": {
+  "adamw|0.3": 17516.7,
+  "adamw|0.5": 1583.3,
+  "muon|0.3": 2800,
+  "muon|0.5": 700
+ },
+ "cell_grok_step_sd": {
+  "adamw|0.3": 1311.7,
+  "adamw|0.5": 62.4,
+  "muon|0.3": 40.8,
+  "muon|0.5": 0.0
+ },
+ "cell_nongrok_count": {
+  "adamw|0.3": 0,
+  "adamw|0.5": 0,
+  "muon|0.3": 0,
+  "muon|0.5": 0
+ },
+ "main_effect_optimizer_muon_minus_adamw": -7800.0,
+ "main_effect_misalignment_high_minus_low": -9016.7,
+ "muon_acceleration_at_low_misalignment": 14716.7,
+ "muon_acceleration_at_high_misalignment": 883.3,
+ "interaction_low_minus_high": 13833.3,
+ "reading": "interaction>0 means Muon accelerates grokking MORE under high misalignment (compound/synergy); ~0 means additive (no compounding); <0 means Muon helps more when already aligned."
+}
