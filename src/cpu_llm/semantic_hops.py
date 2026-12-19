@@ -198,6 +198,7 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
                    *edges[1:],*laws[1:],*roots[1:]])
     deadline=monotonic()+MAX_SECONDS
     searches=0
+    trace_enabled=os.getenv("CPU_LLM_SUN_TRACE")=="1"
     for round_no in range(1,MAX_ROUNDS+1):
         fresh=[]
         while pending and searches<min(MAX_SEARCHES,round_no*2) and len(receipt["new_sources"])<MAX_NEW_ROWS:
@@ -251,6 +252,10 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
         if fresh and binding.get("goal") is not None:
             checked=verify(current,stored)
             receipt["proof_status"]=checked.get("status")
+            if trace_enabled:
+                receipt.setdefault("proof_checks",[]).append(dict(round=round_no,status=checked.get('status'),
+                    proof_verified=checked.get('proof_verified',False),compiler=checked.get('logical_compiler',{}),
+                    obligations=checked.get('candidate_obligations',[])))
             if checked.get("status","").startswith("conflicting"):
                 receipt["status"]="conflicting";return current,receipt
             if _proof_valid(checked,current,scope):
@@ -261,6 +266,9 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
             # free-form self-generated conclusions.
             for task in reversed(list(_obligations(checked))):
                 pending.appendleft(task)
+        if trace_enabled and (not fresh or binding.get("goal") is None):
+            receipt.setdefault("proof_checks",[]).append(dict(round=round_no,status="not_invoked",
+                reason="uncompiled_goal" if binding.get("goal") is None else "no_new_evidence"))
         # Dynamic relation composition and existing conceptual nodes can
         # nominate the next missing link, not an asserted premise. The original
         # obligation queue keeps precedence and the same hard search limits.

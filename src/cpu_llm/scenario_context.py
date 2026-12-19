@@ -63,6 +63,11 @@ def execute_scenario(app, original, plan, context, options):
     allowed=None if context is None else context.allowed_sources
     as_of=options.get("as_of")
     question=plan["question"]
+    diagnostics=None
+    if os.getenv("CPU_LLM_SEMANTIC_NODE")=="1" and os.getenv("CPU_LLM_SUN_TRACE")=="1":
+        from cpu_llm.semantic_diagnostics import SemanticDiagnostics,row_refs
+        diagnostics=SemanticDiagnostics()
+        diagnostics.emit("scenario_admission",status="accepted",source_scope="restricted" if allowed is not None else "unrestricted")
     # Preserve references and context rather than guessing global entity names.
     full=question+" "+plan["scenario"]
     enhanced=os.getenv("CPU_LLM_SEMANTIC_QUERY_GRAPH")=="1"
@@ -77,6 +82,8 @@ def execute_scenario(app, original, plan, context, options):
             canonical=semantic["normalized_question"]+" "+" ".join(a["normalized"]+"." for a in semantic["assumptions"])
             if canonical not in queries and (semantic["normalized_question"]!=question or any(a["normalized"]!=a["text"] for a in semantic["assumptions"])):
                 queries.append(canonical)
+    if diagnostics:
+        diagnostics.emit("query_graph",status=(semantic or {}).get("status","disabled"),variants=len(queries),frames=len((semantic or {}).get("frames",[])))
     passages={}
     scores={}
     full_tensor=None
@@ -88,7 +95,11 @@ def execute_scenario(app, original, plan, context, options):
             rows=app.index.search(query,top_k=10,as_of=as_of,**({"query_tensor":tensor} if enhanced else {}))
         else:
             rows=app.index.search_allowed(query,set(allowed),top_k=10,as_of=as_of,**({"query_tensor":tensor} if enhanced else {}))
-        for rank,row in enumerate(keep_allowed(rows,allowed),1):
+        authorized_rows=keep_allowed(rows,allowed)
+        if diagnostics:
+            diagnostics.emit("retrieval",variant=queries.index(query),query_sha256=sha256(query.encode()).hexdigest(),
+                             returned=len(authorized_rows),sources=row_refs(authorized_rows,allowed))
+        for rank,row in enumerate(authorized_rows,1):
             doc=row["document_id"]
             passages.setdefault(doc,row)
             scores[doc]=scores.get(doc,0)+1/(60+rank)
@@ -97,6 +108,9 @@ def execute_scenario(app, original, plan, context, options):
     hits=_with_graph_paragraphs(app,full,base,allowed=allowed,as_of=as_of,intent=intent)
     hits=keep_allowed(hits,allowed)
     packet=relation_context(hits,intent.get("foundation"),allowed)
+    if diagnostics:
+        diagnostics.emit("retrieval_fusion",base=row_refs(base,allowed),expanded=row_refs(hits,allowed),
+                         source_statements=len(packet.get("source_statements",[])),qualified_statements=len(packet.get("qualified_statements",[])))
     # No source passage is promoted to an answer merely because retrieval
     # succeeded. The reviewed policy evaluator remains a separate path.
     status="partial" if hits else "insufficient_evidence"
@@ -121,6 +135,19 @@ def execute_scenario(app, original, plan, context, options):
         semantic["advisory_alignments"]=align_candidates(semantic,stored,graph) if stored else []
         semantic["retrieval_variants"]=len(queries)
         result["semantic_query_graph"]=semantic
+        if diagnostics:
+            from cpu_llm.access import source_allowed
+            by_doc={r['document_id']:sha256(r['chunk_text'].encode()).hexdigest() for r in hits}
+            graphs=[]
+            for g in stored:
+                doc=g.get('document_id')
+                if doc not in by_doc or not source_allowed(doc,allowed):
+                    continue
+                lc=g.get('logical_compilation') or {}
+                graphs.append(dict(document_id=doc,source_sha256=by_doc[doc],current_hash=g.get('source_sha256')==by_doc[doc],
+                                   frames=len(g.get('frames',[])),rule_candidates=len(lc.get('rules',[])),
+                                   blocked=lc.get('blocked'),rejections=lc.get('blocked_reasons',{})))
+            diagnostics.emit("source_graph",graphs=graphs[:40],alignments=len(semantic['advisory_alignments']))
     # SUN alone gets the advisory root projection of the already-read graph.
     # No extra index, model, proof call or modification of legacy retrieval.
     if enhanced and os.getenv("CPU_LLM_SEMANTIC_NODE")=="1" and getattr(app,"foundation",None) is not None:
@@ -131,6 +158,9 @@ def execute_scenario(app, original, plan, context, options):
         except Exception as error:
             result["semantic_root_profile"]=dict(status="unavailable",error_kind=type(error).__name__,
                 reasoning_admission=False,index_write=False)
+    if diagnostics:
+        profile=result.get("semantic_root_profile") or {}
+        diagnostics.emit("root_alignment",status=profile.get("status","not_invoked"),metrics=profile.get("metrics",{}))
     if os.getenv("CPU_LLM_CONDITION_BINDING")=="1" and packet.get("foundation_release"):
         from cpu_llm.reasoning_context import ReasoningContext
         from cpu_llm.qualified_relations import valid_record
@@ -152,6 +182,9 @@ def execute_scenario(app, original, plan, context, options):
         binding_packet=dict(packet,qualified_statements=records[:64])
         reasoning=ReasoningContext(rows=hits,scope=allowed,snapshot=as_of,relation_context=binding_packet,max_calls=1,max_qualified=64)
         binding=reasoning.bind_conditions(question,plan["scenario"])
+        if diagnostics:
+            diagnostics.emit("condition_binding",status=binding.get("status"),qualified_records=len(records),
+                             proof_verified=binding.get("proof_verified",False),decision=binding.get("decision"))
         if os.getenv("CPU_LLM_LOGICAL_COMPILER")=="1" and enhanced:
             from cpu_llm.logical_binding import bind_compiled
             # Keep all old verified/contradictory decisions intact. The new
@@ -159,10 +192,21 @@ def execute_scenario(app, original, plan, context, options):
             # when a new event/permission/variable structure exists in source.
             new_structure=any(r["rule"]["variable"] or any(a[1].startswith("event:") for a in [r["rule"]["head"],*r["rule"]["premises"]])
                 for g in stored for r in (g.get("logical_compilation") or {}).get("rules",[]))
-            if binding["status"] in {"unsupported_grammar","unsupported_modality"} or (binding["status"]=="unresolved" and new_structure):
+            compile_eligible=binding["status"] in {"unsupported_grammar","unsupported_modality"} or (binding["status"]=="unresolved" and new_structure)
+            if diagnostics:
+                diagnostics.emit("compiler_gate",status="eligible" if compile_eligible else "not_invoked",binding_status=binding['status'],new_structure=new_structure)
+            if compile_eligible:
                 compiled_binding=bind_compiled(hits,stored,question,plan["scenario"],release=packet["foundation_release"],
                     scope=allowed,nlp=graph.semantic_parser() if graph is not None and hasattr(graph,"semantic_parser") else None)
                 result["logical_compilation"]=compiled_binding
+                if diagnostics:
+                    comp=compiled_binding.get('logical_compiler') or {}
+                    diagnostics.emit("logical_admission",status=compiled_binding.get('status'),goal_status=comp.get('goal_status'),
+                                     goal_reason=comp.get('goal_diagnostic'),candidate_reason=comp.get('candidate_diagnostic'),
+                                     admitted_assumptions=comp.get('compiled_assumptions'),scenario_rejections=comp.get('scenario_rejection_counts'),
+                                     stored_source_rejections=comp.get('stored_source_rejection_counts'),
+                                     stored_rules=comp.get('stored_rule_candidates'),replayed_rules=comp.get('source_rules'),
+                                     proof_verified=compiled_binding.get('proof_verified',False))
                 if compiled_binding["proof_verified"] or compiled_binding["status"] in {"conflicting","conflicting_assumptions","conflicting_source_versions"}:
                     binding=compiled_binding
         result["condition_binding"]=binding
@@ -198,6 +242,20 @@ def execute_scenario(app, original, plan, context, options):
         except Exception as error:
             result["semantic_hops"]=dict(status="unavailable",error_kind=type(error).__name__,
                 promotion="blocked",index_write=False,verified_candidate=False)
+    if diagnostics:
+        hops=result.get('semantic_hops') or {}
+        diagnostics.emit("hop_summary",status=hops.get('status','not_invoked'),searches=len(hops.get('rounds',[])),
+                         new_sources=len(hops.get('new_sources',[])),chain_statuses=[c.get('status') for c in hops.get('dynamic_chains',[])],
+                         reviews=sum(len(c.get('readings',[])) for c in hops.get('dynamic_chains',[])),proof_verified=hops.get('verified_candidate',False))
+        diagnostics.emit("verification",status=result['answer_status'],proof_verified=(result.get('condition_binding') or {}).get('proof_verified',False),promotion='blocked')
+        # Keep per-query counts, but export only refs in the final authorized
+        # candidate union (initial ranks may have been dropped by fusion).
+        final_ids={r['document_id'] for r in result['passages']}
+        for event in diagnostics.events:
+            for field in ('sources','base','expanded','graphs'):
+                if field in event:
+                    event[field]=[r for r in event[field] if r['document_id'] in final_ids]
+        result['semantic_diagnostics']=diagnostics.public()
     if result["answer_status"]=="partial":
         result.update(incomplete=True,stop_reason="condition_binding_unresolved")
     if context is not None:

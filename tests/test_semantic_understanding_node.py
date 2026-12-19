@@ -144,5 +144,15 @@ class SemanticNodeTests(unittest.TestCase):
         self.assertEqual(self.run_node()['semantic_understanding']['status'],'invalid_candidate')
 
 
+    def test_stage_diagnostic_source_hash_boundary(self):
+        c=deepcopy(self.candidate)
+        ref=dict(document_id=DOC,source_sha256=sha256(TEXT.encode()).hexdigest())
+        c['semantic_diagnostics']=dict(promotion='blocked',index_write=False,events=[dict(stage='retrieval',sources=[ref])])
+        self.provider.return_value=c
+        self.assertEqual(self.run_node()['semantic_understanding']['status'],'candidate_ready')
+        ref['source_sha256']='tampered'
+        self.assertEqual(self.run_node()['semantic_understanding']['status'],'invalid_candidate')
+
+
 if __name__=='__main__':unittest.main()
 

@@ -127,13 +127,23 @@ def _candidate_receipt(candidate, baseline, app, context):
     if _status(candidate) in {'blocked', 'unavailable'}:
         return _receipt('provider_unavailable', baseline)
     selected = {k: candidate[k] for k in ('semantic_query_graph', 'relation_context', 'condition_binding',
-                                         'logical_compilation', 'scenario_retrieval', 'semantic_root_profile', 'semantic_hops') if k in candidate}
+                                         'logical_compilation', 'scenario_retrieval', 'semantic_root_profile', 'semantic_hops', 'semantic_diagnostics') if k in candidate}
     evidence = candidate.get('answer_evidence') or []
     base_ids = (selected.get('scenario_retrieval') or {}).get('base_ids') or []
     if any(doc not in rows or not source_allowed(doc, scope) for doc in base_ids):
         return _receipt('invalid_candidate', baseline)
     if not _scope_ok([selected, evidence], rows, scope):
         return _receipt('invalid_candidate', baseline)
+    diagnostic = selected.get('semantic_diagnostics') or {}
+    if diagnostic:
+        if diagnostic.get('promotion') != 'blocked' or diagnostic.get('index_write') is not False:
+            return _receipt('invalid_candidate', baseline)
+        for event in diagnostic.get('events', []):
+            for key in ('sources','base','expanded','graphs'):
+                for ref in event.get(key, []):
+                    doc=ref.get('document_id')
+                    if doc not in rows or sha256(rows[doc].encode()).hexdigest()!=ref.get('source_sha256'):
+                        return _receipt('invalid_candidate', baseline)
     hop = selected.get('semantic_hops') or {}
     if hop.get('promotion') not in (None, 'blocked') or hop.get('index_write') not in (None, False):
         return _receipt('invalid_candidate', baseline)

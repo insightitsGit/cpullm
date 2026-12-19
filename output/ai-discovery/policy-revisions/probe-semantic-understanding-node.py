@@ -48,6 +48,10 @@ def main():
     assert os.getenv('CPU_LLM_SCENARIO_EVIDENCE') == '0'
     receipt = {'protocol': 'same-native-index-paired-shadow-not-reviewed-policy-replay', 'cases': [], 'control': None}
     path = out/'receipt.json'
+    trace_path=out/'stage-traces.jsonl'
+    trace_path.write_text('',encoding='utf-8')
+    frozen_by_id={r['id']:r for r in ref['cases']}
+    diagnostic_rows=[]
     def save():
         path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
     def contract(r):
@@ -57,7 +61,10 @@ def main():
                     reply={k:(r.get('reply') or {}).get(k) for k in ('text','answer_status','answer_evidence')})
     def pair(app, caller, msg, cid, expected=None):
         os.environ['CPU_LLM_SEMANTIC_NODE'] = '0'
+        from time import monotonic
+        t=monotonic()
         before = app.ask(msg, caller=caller)
+        before_ms=round((monotonic()-t)*1000,3)
         os.environ['CPU_LLM_SEMANTIC_NODE'] = '1'
         # Observe the real post-engine eligibility boundary, including the
         # options and result as seen by SUN. No production gate is bypassed.
@@ -66,8 +73,10 @@ def main():
             gates.append(eligibility_rejection(baseline, options) or 'eligible')
             return attach_semantic_understanding(app_arg, raw, message, baseline,
                                                 context=context, options=options, provider=provider)
+        t=monotonic()
         with patch.object(sun, 'attach_semantic_understanding', side_effect=observed):
             after = app.ask(msg, caller=caller)
+        after_ms=round((monotonic()-t)*1000,3)
         shadow = after.get('semantic_understanding') or {}
         for r in (before, after):
             assert all(source_allowed(p['document_id'], caller.allowed_sources) for p in r.get('passages', []))
@@ -80,8 +89,11 @@ def main():
         item = dict(id=cid, expected=expected, baseline_label=archive.native_label(before),
                     node_label=archive.native_label(after), baseline_status=before.get('answer_status'),
                     equal=a==b, changed_fields=[k for k in a if a[k]!=b[k]],
-                    node_receipt=shadow, gate_trace=gates or ['outer_dispatch_not_reached'])
-        print('SUN_CASE='+json.dumps({k:v for k,v in item.items() if k!='node_receipt'} |
+                    node_receipt=shadow, gate_trace=gates or ['outer_dispatch_not_reached'],
+                    native_contract=dict(before=a,after=b),wall_ms=dict(before=before_ms,after=after_ms),
+                    native_route=dict(before=before.get('routing'),after=after.get('routing')),
+                    native_sources=[p['document_id'] for p in before.get('passages',[])])
+        print('SUN_CASE='+json.dumps({k:v for k,v in item.items() if k not in ('node_receipt','native_contract','native_route','native_sources')} |
               dict(candidate_status=shadow.get('status'), candidate_decision=shadow.get('candidate_decision')),default=str),flush=True)
         return item
 
@@ -102,7 +114,7 @@ def main():
         root = trace.get('semantic_root_profile') or {}
         hops = trace.get('semantic_hops') or {}
         compiler = (trace.get('logical_compilation') or {}).get('logical_compiler') or {}
-        return dict(receipt_status=shadow.get('status', 'not_invoked'),
+        metrics=dict(receipt_status=shadow.get('status', 'not_invoked'),
                     candidate_replayed=shadow.get('verifier_replayed_candidate', False),
                     candidate_decision=shadow.get('candidate_decision'),
                     foundation_release=shadow.get('foundation_release'),
@@ -123,6 +135,44 @@ def main():
                     compiler_blocked_clauses=compiler.get('blocked_clauses'),
                     compiler_goal_diagnostic=compiler.get('goal_diagnostic'),
                     compiler_scenario_rejections=compiler.get('scenario_rejection_counts'))
+        return metrics,shadow
+
+    def write_diagnostic(case,row,shadow):
+        cid=case['id'];historic=frozen_by_id[cid];trace=shadow.get('trace') or {}
+        metrics=row['independent_provider'];hops=trace.get('semantic_hops') or {}
+        compiler=(trace.get('logical_compilation') or {}).get('logical_compiler') or {}
+        chains=hops.get('dynamic_chains',[])
+        chain_rejections=Counter()
+        for chain in chains:
+            chain_rejections.update(chain.get('goal_rejections',{}))
+        if shadow.get('status')!='candidate_ready':
+            first='provider:'+str(shadow.get('status','not_invoked'))
+        elif compiler.get('goal_status') not in (None,'compiled'):
+            first='goal:'+str((compiler.get('goal_diagnostic') or {}).get('reason','unknown'))
+        elif compiler.get('blocked_clauses'):
+            first='scenario:unresolved_clauses'
+        elif metrics.get('hop_verified') or metrics.get('candidate_replayed'):
+            first='verified_shadow_candidate'
+        elif compiler.get('incomplete_source_scopes'):
+            first='source:incomplete_scope'
+        else:
+            first='binding:'+str(metrics.get('binding_status','unknown'))
+        compact=dict(id=cid,expected=historic['expected'],historical_decision=historic['full_decision'],
+                     historical_miss=historic['expected']!=historic['full_decision'],live_gate=row['gate_trace'],
+                     first_observed_blocker=first,goal=compiler.get('goal_diagnostic'),
+                     assumptions=compiler.get('compiled_assumptions'),scenario_rejections=compiler.get('scenario_rejection_counts'),
+                     source_rejections=compiler.get('stored_source_rejection_counts'),stored_rules=compiler.get('stored_rule_candidates'),
+                     new_chunks=metrics['hop_new_sources'],chain_rejections=dict(chain_rejections),
+                     reviews=metrics['dynamic_reviews'],proof_checks=hops.get('proof_checks',[]),
+                     stages=[e['stage'] for e in (trace.get('semantic_diagnostics') or {}).get('events',[])],
+                     verified=bool(metrics['candidate_replayed'] or metrics['hop_verified']))
+        record=dict(schema='sun-benchmark-stage-trace-v1',summary=compact,question=case['question'],scenario=case['scenario'],
+                    archived_reviewed_status=historic['status'],archived_reviewed_reply=historic.get('reply'),
+                    native_pair=row,independent_shadow=shadow)
+        with trace_path.open('a',encoding='utf-8') as f:
+            f.write(json.dumps(record,ensure_ascii=False,default=str)+'\n')
+        diagnostic_rows.append(compact)
+        print('SUN_TRACE_CASE='+json.dumps(compact,default=str),flush=True)
 
     original = os.getenv('CPU_LLM_SEMANTIC_NODE')
     try:
@@ -228,9 +278,10 @@ def main():
                 caller = CallerContext.make(app.tenant_id,'sun-paired',frozenset({sources[case['url']]+'-p'}))
                 msg = f'Context:\n{case["scenario"]}\nQuestions:\n{case["question"]}'
                 row = pair(app, caller, msg, case['id'], archive.label(case))
-                row['independent_provider'] = independent_provider(app, caller, msg)
+                row['independent_provider'],shadow = independent_provider(app, caller, msg)
+                write_diagnostic(case,row,shadow)
                 print('SUN_INDEPENDENT='+json.dumps(dict(id=case['id'], **row['independent_provider']),default=str),flush=True)
-                receipt['cases'].append(row)
+                receipt['cases'].append({k:v for k,v in row.items() if k not in ('native_contract','native_route','native_sources')})
                 save()
     finally:
         if original is None:
@@ -257,6 +308,13 @@ def main():
                        for key in ('query_frames','goal_frames','goal_root_frames','query_root_frames','modal_frames','reference_frames','scope_frames','source_frames','root_alignments')})
     save()
     print('SUN_SUMMARY='+json.dumps(receipt['summary']),flush=True)
+    diagnostic_summary=dict(cases=diagnostic_rows,first_blockers=dict(Counter(r['first_observed_blocker'] for r in diagnostic_rows)),
+                           historical_misses=[r for r in diagnostic_rows if r['historical_miss']])
+    (out/'stage-summary.json').write_text(json.dumps(diagnostic_summary,indent=2,default=str),encoding='utf-8')
+    assert len(diagnostic_rows)==24 and sum(r['historical_miss'] for r in diagnostic_rows)==6
+    if os.getenv('CPU_LLM_SUN_TRACE')=='1':
+        assert all('verification' in r['stages'] for r in diagnostic_rows), 'missing stage telemetry'
+    print('SUN_TRACE_SUMMARY='+json.dumps(dict(cases=len(diagnostic_rows),first_blockers=diagnostic_summary['first_blockers'])),flush=True)
     assert len(rows)==24 and all(r['equal'] for r in rows) and receipt['control']['equal'], 'baseline regression'
     assert all(r['independent_provider']['root_profile_status']=='advisory_only' for r in rows), 'root projection unavailable'
     assert receipt['summary']['root_coverage']['query_frames'] > 0, 'root projection has no frames'

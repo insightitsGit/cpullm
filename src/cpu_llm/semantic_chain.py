@@ -26,18 +26,26 @@ def _focus(value):
     return ' '.join(words[1:] if words and words[0] in {'the','a','an'} else words)
 
 
-def _goal(root):
+def _goal(root,rejections=None):
+    def reject(reason):
+        if rejections is not None:
+            rejections[reason]=rejections.get(reason,0)+1
     for frame in root.get('query_frames', []):
-        if frame.get('origin') != 'query_goal' or frame.get('modal_candidates') or frame.get('scope_candidates'):
+        if frame.get('origin') != 'query_goal':
             continue
+        if frame.get('modal_candidates') or frame.get('scope_candidates'):
+            reject('unresolved_modality_or_scope');continue
         predicates = frame.get('root_predicate_candidates', [])
         if len(predicates) != 1:
-            continue
+            reject('missing_or_ambiguous_root_predicate');continue
         roles = {r['role']:r for r in frame.get('roles', [])}
         subject = roles.get('nsubj')
         obj = roles.get('dobj') or roles.get('obj')
         if subject and obj and all(r.get('text') and r.get('reference_status') != 'unresolved_reference_or_possessive' for r in (subject,obj)):
             return subject['text'], predicates[0], obj['text']
+        reject('missing_or_unresolved_argument_roles')
+    if rejections is not None and not rejections:
+        reject('no_query_goal_frame')
     return None
 
 
@@ -271,7 +279,10 @@ def run_dynamic_chain(rows, root, *, scope, store, deadline, encode=None):
 
     result=dict(schema=SCHEMA,status='unsupported_goal',promotion='blocked',index_write=False,
                 tasks=[],candidates=[],readings=[],domain_mappings=[],mapping_readings=[],search_targets=[])
-    goal=_goal(root)
+    goal_rejections={}
+    goal=_goal(root,goal_rejections)
+    if goal is None:
+        result["goal_rejections"]=goal_rejections
     if goal is None:
         return result
     if monotonic()>=deadline:
