@@ -11,6 +11,7 @@ import os
 from time import monotonic
 
 from cpu_llm.access import source_allowed
+from cpu_llm.semantic_resonance import recall_for_sun, MAX_HOP
 
 SCHEMA = "sun-logic-hops-v1"
 MAX_ROUNDS = 2
@@ -216,6 +217,15 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
             else:
                 hits=app.index.search_allowed(query,set(scope),top_k=TOP_K,as_of=None)
             hits=[r for r in hits if source_allowed(r.get("document_id",""),scope)]
+            # Keep the original question/scenario attached to the target so
+            # ambiguous foundation aliases do not drive context-free activation.
+            activation=" ".join((question, scenario, query))
+            if app.guard.check(activation).decision=="allow":
+                hits,resonance=recall_for_sun(app,activation,hits,allowed=scope,
+                    prior=by_id.values(),limit=min(MAX_HOP,MAX_ROWS-len(by_id),
+                    MAX_NEW_ROWS-len(receipt["new_sources"])))
+            else:
+                resonance=dict(status="guard_blocked",sources=[],index_write=False,promotion="blocked")
             intent=app.index.intent_for(query)
             hits=expand(app,query,hits,allowed=scope,as_of=None,intent=intent)
             new=[]
@@ -235,7 +245,9 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
                 fresh.append(doc)
                 new.append(dict(document_id=doc,source_sha256=sha256(text.encode()).hexdigest()))
                 receipt["new_sources"].append(new[-1])
-            receipt["rounds"].append(dict(round=round_no,task=task,new_sources=new))
+            retained={r["document_id"] for r in new}
+            resonance["sources"]=[r for r in resonance["sources"] if r["document_id"] in retained]
+            receipt["rounds"].append(dict(round=round_no,task=task,new_sources=new,resonance=resonance))
         if not fresh and os.getenv("CPU_LLM_SEMANTIC_CHAIN")!="1":
             if not pending or searches>=MAX_SEARCHES:
                 break

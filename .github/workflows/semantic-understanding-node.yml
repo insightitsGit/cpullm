@@ -19,7 +19,7 @@ jobs:
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e . pytest
       - run: |
-          python -m pytest -o addopts='' -q tests/test_semantic_understanding_node.py tests/test_semantic_root_profile.py tests/test_semantic_hops.py tests/test_semantic_chain.py tests/test_semantic_diagnostics.py tests/test_request_planner.py tests/test_clarification.py
+          python -m pytest -o addopts='' -q tests/test_semantic_understanding_node.py tests/test_semantic_root_profile.py tests/test_semantic_hops.py tests/test_semantic_resonance.py tests/test_semantic_chain.py tests/test_semantic_diagnostics.py tests/test_request_planner.py tests/test_clarification.py
           python -m pytest -o addopts='' -q tests/test_eligible_retrieval.py tests/test_relations.py tests/test_knowledge_graph.py tests/test_semantic_foundation.py tests/test_qualified_relations.py tests/test_reasoning_context.py
           CPU_LLM_LOGICAL_COMPILER=1 CPU_LLM_SEMANTIC_QUERY_GRAPH=1 python -m pytest -o addopts='' -q tests/test_condition_binding.py tests/test_semantic_query_graph.py tests/test_logical_compiler.py
   native:

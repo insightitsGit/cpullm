@@ -27,7 +27,8 @@ hash, validated initial conditions and existing node/checker contracts.
    search targets from missing proof premises, directed foundation edges
    (up to two layers), draft law concept sets and root relation roles.
    Guard every query. Never use benchmark labels or arbitrary external tools.
-4. Use existing scoped VectorPrism search and _with_graph_paragraphs, reusing
+4. Use existing scoped VectorPrism search, original PrismResonance sentence-tag recall,
+   and _with_graph_paragraphs, reusing
    its typed graph neighborhood and exact chunk hydration. Do not rerun
    app.ask, use an additional index, overwrite initial candidate rows or add
    cross-tenant sources. Deduplicate and retain exact hashes.
@@ -74,3 +75,11 @@ The dynamic-node extension is specified in [SUN RCE v0.2](SUN_DYNAMIC_NODE_CHAIN
 It adds bounded deeper paths, diverse alternative mechanisms and cross-KB
 role-aligned analogical review using the existing Synthesis, Compound executor,
 reasoning registry and Foundation, preserving the original four-search shadow budget.
+
+## PrismResonance integration amendment (2026-12-19)
+
+[SUN PrismResonance cycle v0.1](SUN_PRISM_RESONANCE_CYCLE_V0.1.md) supersedes
+the retrieval-only step above. Recall runs before initial graph hydration and
+every guarded dynamic hop; it is not a replacement for VectorPrism or proof
+verification. The default original engine, historical paths and protected gates
+are unchanged.

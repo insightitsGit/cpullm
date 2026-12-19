@@ -105,8 +105,22 @@ def execute_scenario(app, original, plan, context, options):
             scores[doc]=scores.get(doc,0)+1/(60+rank)
     intent=app.index.intent_for(full,**({"query_tensor":full_tensor} if enhanced else {}))
     base=[passages[doc] for doc in sorted(scores,key=lambda d:(-scores[d],d))[:10]]
-    hits=_with_graph_paragraphs(app,full,base,allowed=allowed,as_of=as_of,intent=intent)
+    # SUN must consume original sense-specific recall before graph hydration.
+    # The legacy scenario interceptor stays unchanged; no mutable resonance ranking.
+    initial=base
+    resonance=None
+    if os.getenv("CPU_LLM_SEMANTIC_NODE")=="1":
+        from cpu_llm.semantic_resonance import recall_for_sun
+        initial,resonance=recall_for_sun(app,full,base,allowed=allowed,as_of=as_of)
+    hits=_with_graph_paragraphs(app,full,initial,allowed=allowed,as_of=as_of,intent=intent)
     hits=keep_allowed(hits,allowed)
+    if os.getenv("CPU_LLM_SEMANTIC_NODE")=="1":
+        from cpu_llm.semantic_hops import MAX_ROWS
+        hits=hits[:MAX_ROWS]
+        retained={r["document_id"] for r in hits}
+        resonance["sources"]=[r for r in resonance["sources"] if r["document_id"] in retained]
+        if diagnostics:
+            diagnostics.emit("resonance_recall",**resonance)
     packet=relation_context(hits,intent.get("foundation"),allowed)
     if diagnostics:
         diagnostics.emit("retrieval_fusion",base=row_refs(base,allowed),expanded=row_refs(hits,allowed),
@@ -127,6 +141,8 @@ def execute_scenario(app, original, plan, context, options):
         relation_context=packet,reply=dict(answer_status=status,text=(
             "I retrieved potentially relevant source passages, but cannot establish a decision from the supplied scenario and verified rules."
             if hits else "I could not retrieve relevant source evidence to establish a decision.")))
+    if resonance is not None:
+        result["scenario_retrieval"]["resonance"]=resonance
     if semantic is not None:
         from cpu_llm.semantic_query_graph import align_candidates
         stored=graph.semantic_for_documents(hits,allowed=allowed) if graph is not None and hasattr(graph,"semantic_for_documents") and as_of is None else []

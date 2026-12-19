@@ -134,6 +134,13 @@ def _candidate_receipt(candidate, baseline, app, context):
         return _receipt('invalid_candidate', baseline)
     if not _scope_ok([selected, evidence], rows, scope):
         return _receipt('invalid_candidate', baseline)
+    recall = (selected.get('scenario_retrieval') or {}).get('resonance') or {}
+    if recall and (recall.get('promotion') != 'blocked' or recall.get('index_write') is not False):
+        return _receipt('invalid_candidate', baseline)
+    for ref in recall.get('sources', []):
+        doc=ref.get('document_id')
+        if doc not in rows or sha256(rows[doc].encode()).hexdigest()!=ref.get('source_sha256'):
+            return _receipt('invalid_candidate', baseline)
     diagnostic = selected.get('semantic_diagnostics') or {}
     if diagnostic:
         if diagnostic.get('promotion') != 'blocked' or diagnostic.get('index_write') is not False:
@@ -151,6 +158,14 @@ def _candidate_receipt(candidate, baseline, app, context):
         doc = ref.get('document_id')
         if doc not in rows or sha256(rows[doc].encode()).hexdigest() != ref.get('source_sha256'):
             return _receipt('invalid_candidate', baseline)
+    for round_receipt in hop.get('rounds', []):
+        recall = round_receipt.get('resonance') or {}
+        if recall and (recall.get('promotion') != 'blocked' or recall.get('index_write') is not False):
+            return _receipt('invalid_candidate', baseline)
+        for ref in recall.get('sources', []):
+            doc=ref.get('document_id')
+            if doc not in rows or sha256(rows[doc].encode()).hexdigest()!=ref.get('source_sha256'):
+                return _receipt('invalid_candidate', baseline)
     for chain in hop.get('dynamic_chains', []):
         if chain.get('promotion') != 'blocked' or chain.get('index_write') is not False:
             return _receipt('invalid_candidate', baseline)

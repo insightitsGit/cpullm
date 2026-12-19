@@ -1,5 +1,6 @@
 """Paired native-appliance non-regression check; candidate scores are not answers."""
 import importlib.util
+from hashlib import sha256
 import json
 import os
 import re
@@ -142,6 +143,23 @@ def main():
         metrics=row['independent_provider'];hops=trace.get('semantic_hops') or {}
         compiler=(trace.get('logical_compilation') or {}).get('logical_compiler') or {}
         chains=hops.get('dynamic_chains',[])
+        # Archive annotations are used only here, after the provider returns.
+        gold={sha256(archive.clean(e).encode()).hexdigest() for e in case['evidences']}
+        fusion=next((e for e in (trace.get('semantic_diagnostics') or {}).get('events',[]) if e['stage']=='retrieval_fusion'),{})
+        recall=(trace.get('scenario_retrieval') or {}).get('resonance') or {}
+        hashes=lambda refs: {r['source_sha256'] for r in refs}
+        base_hashes=hashes(fusion.get('base',[]))
+        recall_hashes=hashes(recall.get('sources',[]))
+        expanded_hashes=hashes(fusion.get('expanded',[]))
+        hop_hashes=hashes(hops.get('new_sources',[]))
+        hop_recall_hashes=hashes([ref for r in hops.get('rounds',[]) for ref in r.get('resonance',{}).get('sources',[])])
+        coverage=dict(total=len(gold),base=len(gold&base_hashes),
+            after_initial_resonance=len(gold&(base_hashes|recall_hashes)),
+            expanded=len(gold&expanded_hashes),final=len(gold&(expanded_hashes|hop_hashes)),
+            new_initial_resonance=len(gold&(recall_hashes-base_hashes)),
+            new_hop_resonance=len(gold&(hop_recall_hashes-expanded_hashes)),
+            initial_status=recall.get('status','missing'),
+            hop_statuses=[r.get('resonance',{}).get('status','missing') for r in hops.get('rounds',[])])
         chain_rejections=Counter()
         for chain in chains:
             chain_rejections.update(chain.get('goal_rejections',{}))
@@ -165,7 +183,8 @@ def main():
                      new_chunks=metrics['hop_new_sources'],chain_rejections=dict(chain_rejections),
                      reviews=metrics['dynamic_reviews'],proof_checks=hops.get('proof_checks',[]),
                      stages=[e['stage'] for e in (trace.get('semantic_diagnostics') or {}).get('events',[])],
-                     verified=bool(metrics['candidate_replayed'] or metrics['hop_verified']))
+                     verified=bool(metrics['candidate_replayed'] or metrics['hop_verified']),
+                     evidence_coverage=coverage)
         record=dict(schema='sun-benchmark-stage-trace-v1',summary=compact,question=case['question'],scenario=case['scenario'],
                     archived_reviewed_status=historic['status'],archived_reviewed_reply=historic.get('reply'),
                     native_pair=row,independent_shadow=shadow)
@@ -176,7 +195,7 @@ def main():
 
     original = os.getenv('CPU_LLM_SEMANTIC_NODE')
     try:
-        with Appliance(namespace='semantic-understanding-paired',state_dir=out/'state',small_talk=False) as app:
+        with Appliance(namespace='semantic-understanding-paired',state_dir=out/'state',small_talk=False,resonance_tags=True) as app:
             ingested = app.ingest(source_docs, consolidate='end')
             assert ingested['documents'] == 22 and ingested['chunks'] > 0
             control = CallerContext.make(app.tenant_id,'sun-control',frozenset({'sun-control-p'}))
@@ -314,6 +333,9 @@ def main():
     assert len(diagnostic_rows)==24 and sum(r['historical_miss'] for r in diagnostic_rows)==6
     if os.getenv('CPU_LLM_SUN_TRACE')=='1':
         assert all('verification' in r['stages'] for r in diagnostic_rows), 'missing stage telemetry'
+    assert all(r['evidence_coverage']['initial_status'] in {'recalled','no_new_candidates'} for r in diagnostic_rows), 'missing/configuration error in initial resonance'
+    assert all(status in {'recalled','no_new_candidates','guard_blocked','row_budget'} for r in diagnostic_rows for status in r['evidence_coverage']['hop_statuses']), 'missing/configuration error in hop resonance'
+    print('SUN_RESONANCE_COVERAGE='+json.dumps({key:sum(r['evidence_coverage'][key] for r in diagnostic_rows if r['historical_miss']) for key in ('total','base','after_initial_resonance','expanded','final','new_initial_resonance','new_hop_resonance')}),flush=True)
     print('SUN_TRACE_SUMMARY='+json.dumps(dict(cases=len(diagnostic_rows),first_blockers=diagnostic_summary['first_blockers'])),flush=True)
     assert len(rows)==24 and all(r['equal'] for r in rows) and receipt['control']['equal'], 'baseline regression'
     assert all(r['independent_provider']['root_profile_status']=='advisory_only' for r in rows), 'root projection unavailable'
