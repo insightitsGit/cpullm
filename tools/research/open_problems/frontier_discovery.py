@@ -1,0 +1,133 @@
+"""Drive the REAL engine nodes (Frontier + Deepen) over a real ingested literature corpus.
+
+This is the correct consumption the earlier runs missed: instead of hand-built seed edges and a Python ABC
+bridge, we (1) fetch real PubMed abstracts, (2) ingest each as a cited SourceDocument (PMID = source id),
+(3) run the engine's own `ask("Frontier: <topic>.", frontier={screen, deepen_top})` -- which extracts typed
+relations FROM THE ABSTRACT PROSE, enumerates chain/convergent/divergent relation combinations, filters each
+through abductive -> deductive -> pre-thinker, ranks UNVERIFIED_HYPOTHESIS entries, and runs Deepen (evidence
+for/against, confounders, test plan) on the top entries. Then we independently verify.
+
+The relations come from the papers' own sentences, not from me -- removing the curation bias of the earlier
+runs. Every hypothesis is UNVERIFIED_HYPOTHESIS with promotion=blocked; all leads are research hypotheses for
+expert triage, not medical advice. No user identity/email is sent to NCBI.
+
+usage: python tools/research/open_problems/frontier_discovery.py TOPIC QUERY [N_ABSTRACTS] [--inspect]
+  e.g. python .../frontier_discovery.py "glioblastoma" "glioblastoma temozolomide resistance mechanism" 60
+env:  VECTORPRISM_PG_DSN (default local 5433)
+"""
+from __future__ import annotations
+import json, os, sys, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "tools" / "research" / "open_problems"))
+os.environ.setdefault("VECTORPRISM_PG_DSN", "postgresql://vectorprism:vectorprism@localhost:5433/vectorprism")
+EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+TOOL = "cpullm-research"
+
+
+def esearch(term, retmax):
+    q = urllib.parse.urlencode(dict(db="pubmed", term=term, retmax=retmax, retmode="json", tool=TOOL))
+    with urllib.request.urlopen(f"{EUTILS}/esearch.fcgi?{q}", timeout=40) as r:
+        return json.loads(r.read().decode())["esearchresult"].get("idlist", [])
+
+
+def efetch_abstracts(pmids):
+    out = []
+    for i in range(0, len(pmids), 40):
+        batch = ",".join(pmids[i:i + 40])
+        q = urllib.parse.urlencode(dict(db="pubmed", id=batch, rettype="abstract", retmode="xml", tool=TOOL))
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(f"{EUTILS}/efetch.fcgi?{q}", timeout=60) as r:
+                    root = ET.fromstring(r.read().decode())
+                break
+            except Exception:
+                if attempt == 3:
+                    root = None
+                time.sleep(1.5 * (attempt + 1))
+        if root is None:
+            continue
+        for art in root.findall(".//PubmedArticle"):
+            pmid = art.findtext(".//PMID") or ""
+            title = "".join(art.find(".//ArticleTitle").itertext()) if art.find(".//ArticleTitle") is not None else ""
+            parts = []
+            for ab in art.findall(".//Abstract/AbstractText"):
+                label = ab.get("Label")
+                txt = "".join(ab.itertext()).strip()
+                if txt:
+                    parts.append((f"{label}: {txt}" if label else txt))
+            if pmid and parts:
+                out.append((pmid, title.strip(), parts))
+        time.sleep(0.4)
+    return out
+
+
+def build_corpus(topic, query, n, cache_path):
+    if cache_path.exists() and not os.environ.get("REFRESH"):
+        return json.loads(cache_path.read_text())
+    pmids = esearch(query, n)
+    arts = efetch_abstracts(pmids)
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(json.dumps(arts, indent=1))
+    return arts
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    inspect = "--inspect" in sys.argv
+    topic = args[0] if args else "glioblastoma"
+    query = args[1] if len(args) > 1 else f"{topic} mechanism pathway"
+    n = int(args[2]) if len(args) > 2 else 60
+
+    out = ROOT / "output" / "open_problems" / ("frontier_" + topic.replace(" ", "_")[:40])
+    out.mkdir(parents=True, exist_ok=True)
+    arts = build_corpus(topic, query, n, out / "corpus.json")
+    print(f"corpus: {len(arts)} abstracts for topic '{topic}' (query: {query})")
+    if not arts:
+        print("no abstracts fetched; aborting"); return
+
+    from cpu_llm.pipeline import Appliance
+    from cpu_llm.documents import SourceDocument
+    ns = "frontier_" + topic.replace(" ", "")[:24]
+    state = out / "state"
+    with Appliance(namespace=ns, state_dir=str(state)) as app:
+        for pmid, title, parts in arts:
+            doc = SourceDocument(f"pmid{pmid}", tuple([title, *parts]) if title else tuple(parts))
+            app.ingest(doc)
+        print(f"ingested {len(arts)} docs into namespace {ns}; running Frontier...")
+        reply = app.ask(f"Frontier: {topic}.",
+                        frontier={"screen": True, "deepen_top": 5,
+                                  "limits": {"max_seconds": 90, "max_results": 40, "min_results": 10}})
+
+    data = reply.as_dict() if hasattr(reply, "as_dict") else (reply if isinstance(reply, dict) else getattr(reply, "__dict__", {}))
+    (out / "frontier_raw.json").write_text(json.dumps(data, default=str, indent=1))
+    if inspect:
+        print("TOP-LEVEL KEYS:", list(data.keys()))
+        fr = data.get("frontier") or {}
+        print("FRONTIER KEYS:", list(fr.keys()) if isinstance(fr, dict) else type(fr))
+        hyps = (fr.get("hypotheses") if isinstance(fr, dict) else None) or []
+        print("N HYPOTHESES:", len(hyps))
+        if hyps:
+            print("HYP[0] KEYS:", list(hyps[0].keys()))
+            print(json.dumps(hyps[0], default=str, indent=1)[:1500])
+        print("wrote", out / "frontier_raw.json")
+        return
+
+    fr = data.get("frontier") or {}
+    hyps = (fr.get("hypotheses") if isinstance(fr, dict) else None) or []
+    print(f"\ndiagnostics: status={fr.get('status')} relation_edges={fr.get('relation_edges')} "
+          f"scoped_edges={fr.get('scoped_edges')} candidates={fr.get('candidates_generated')} "
+          f"passed={fr.get('candidates_passed')} rejected={fr.get('candidates_rejected')} "
+          f"parser={fr.get('parser')}")
+    print(f"\nFrontier returned {len(hyps)} UNVERIFIED_HYPOTHESIS entries. Top 10:")
+    for h in hyps[:10]:
+        txt = h.get("text") or h.get("statement") or f"{h.get('subject')} -> {h.get('object')}"
+        cites = h.get("citations") or h.get("documents") or []
+        print(f"  - {txt}   [cites: {', '.join(str(c) for c in cites[:4])}]")
+    print("\nwrote", out / "frontier_raw.json")
+
+
+if __name__ == "__main__":
+    main()
