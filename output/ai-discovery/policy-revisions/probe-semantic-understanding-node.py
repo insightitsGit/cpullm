@@ -36,6 +36,13 @@ def main():
     source_docs.append(SourceDocument('sun-hop-control', (rule,chain_rule)))
     source_docs.append(SourceDocument('sun-cause-control', ('The impact causes the compression.',
                          'The compression causes the deformation.')))
+    # Independent authored multi-axis control; no labels from the policy benchmark.
+    source_docs.append(SourceDocument('physics-sun-expansion', (
+        'The impact causes the compression.','The compression causes the stress.',
+        'The stress causes the strain.','The strain causes the deformation.',
+        'The impact causes the heating.','The heating causes the deformation.',
+        'The corrosion causes the deformation.')))
+    source_docs.append(SourceDocument('biology-sun-expansion', ('The stimulus causes the response.',)))
     message = 'Context:\nI am an applicant. I hold the permit.\nQuestions:\nAm I permitted to appeal the decision?'
     assert os.getenv('CPU_LLM_FOUNDATION_MODE') == 'both'
     assert os.getenv('CPU_LLM_SCENARIO_EVIDENCE') == '0'
@@ -108,6 +115,8 @@ def main():
                     hop_verified=hops.get('verified_candidate',False),
                     dynamic_rounds=len(hops.get('dynamic_chains',[])),
                     dynamic_reviews=sum(len(c.get('readings',[])) for c in hops.get('dynamic_chains',[])),
+                    domain_mappings=sum(len(c.get('domain_mappings',[])) for c in hops.get('dynamic_chains',[])),
+                    expansion_axes=dict(Counter(item.get('expansion_axis') for c in hops.get('dynamic_chains',[]) for item in c.get('candidates',[]))),
                     binding_status=binding.get('status'),
                     compiler_goal_status=compiler.get('goal_status'),
                     compiler_assumptions=compiler.get('compiled_assumptions'),
@@ -119,7 +128,7 @@ def main():
     try:
         with Appliance(namespace='semantic-understanding-paired',state_dir=out/'state',small_talk=False) as app:
             ingested = app.ingest(source_docs, consolidate='end')
-            assert ingested['documents'] == 20 and ingested['chunks'] > 0
+            assert ingested['documents'] == 22 and ingested['chunks'] > 0
             control = CallerContext.make(app.tenant_id,'sun-control',frozenset({'sun-control-p'}))
             receipt['control'] = pair(app, control, message, 'typed-permission')
             # Independent real provider check, not an app.ask outcome or accuracy count.
@@ -194,6 +203,27 @@ def main():
                            for n in r['panel']['nodes']) for r in reviews),chains
                 print('SUN_DYNAMIC_CHAIN='+json.dumps(dict(rounds=len(chains),reviews=len(reviews),
                            candidates=sum(len(c.get('candidates',[])) for c in chains))),flush=True)
+            if os.getenv('CPU_LLM_SEMANTIC_CHAIN')=='1':
+                from cpu_llm.semantic_chain import run_dynamic_chain
+                from cpu_llm.reasoning_recovery import dense_encoder
+                from time import monotonic
+                expansion_scope={'physics-sun-expansion-p','biology-sun-expansion-p'}
+                expansion_rows,_=app.index.strict_source_rows(expansion_scope,max_rows=12)
+                assert len(expansion_rows)==8,expansion_rows
+                expansion=run_dynamic_chain(expansion_rows,cause_root,scope=expansion_scope,
+                              store=app.foundation,deadline=monotonic()+10,encode=dense_encoder(app.index.pipeline))
+                receipt['expansion_control']=expansion
+                save()
+                assert any(len(c['premises'])==4 and c['expansion_axis']=='vertical' for c in expansion['candidates']),expansion
+                assert any(c['expansion_axis']=='horizontal_alternative' for c in expansion['candidates']),expansion
+                assert any(c['expansion_axis']=='horizontal_competing' for c in expansion['candidates']),expansion
+                assert any(m['namespaces']==['physics','biology'] for m in expansion['domain_mappings']),expansion
+                assert any(m['status']=='applied' and m['node']=='analogical' for m in expansion['mapping_readings']),expansion
+                assert all(c['promotion']=='blocked' for c in expansion['candidates']),expansion
+                print('SUN_EXPANSION_CONTROL='+json.dumps(dict(candidates=len(expansion['candidates']),
+                      axes=dict(Counter(c['expansion_axis'] for c in expansion['candidates'])),
+                      analogical_reviews=len(expansion['mapping_readings']),
+                      search_targets=[t['kind'] for t in expansion['search_targets']])),flush=True)
             for case in questions:
                 caller = CallerContext.make(app.tenant_id,'sun-paired',frozenset({sources[case['url']]+'-p'}))
                 msg = f'Context:\n{case["scenario"]}\nQuestions:\n{case["question"]}'

@@ -67,3 +67,10 @@ call). Preserve initial response and candidate status even if hopping fails.
   packs mapped to existing checked mathematical/causal methods, section/list
   scope and independently reviewed promotion. General non-scenario requests
   still use existing engine; expand eligibility only after separate review.
+
+## Relational conceptual expansion (RCE)
+
+The dynamic-node extension is specified in [SUN RCE v0.2](SUN_DYNAMIC_NODE_CHAIN_V0.2.md).
+It adds bounded deeper paths, diverse alternative mechanisms and cross-KB
+role-aligned analogical review using the existing Synthesis, Compound executor,
+reasoning registry and Foundation, preserving the original four-search shadow budget.

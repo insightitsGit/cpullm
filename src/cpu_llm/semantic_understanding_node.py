@@ -144,8 +144,10 @@ def _candidate_receipt(candidate, baseline, app, context):
     for chain in hop.get('dynamic_chains', []):
         if chain.get('promotion') != 'blocked' or chain.get('index_write') is not False:
             return _receipt('invalid_candidate', baseline)
-        for item in chain.get('candidates', []):
+        for item in [*chain.get('candidates', []), *chain.get('domain_mappings', [])]:
             if item.get('promotion') != 'blocked' or item.get('claim_status') != 'UNVERIFIED_HYPOTHESIS':
+                return _receipt('invalid_candidate', baseline)
+            if 'mapping_id' in item and (item.get('reasoning_admission') is not False or item.get('index_write') is not False):
                 return _receipt('invalid_candidate', baseline)
             spans = [dict(p['evidence'], source_sha256=p['evidence'].get('chunk_sha256'))
                      for p in item.get('premises', [])]

@@ -72,3 +72,67 @@ class ChainTests(unittest.TestCase):
     def test_reverse_edge_does_not_make_chain(self):
         result=self.run_chain([self.left,row(2,'The deformation causes the compression.')])
         self.assertFalse(any(c['via'] for c in result['candidates']))
+
+    def test_vertical_horizontal_breadth_and_candidate_specific_review(self):
+        rows=[self.left,row(2,'The compression causes the stress.'),row(3,'The stress causes the strain.'),
+              row(4,'The strain causes the deformation.'),row(5,'The impact causes the heating.'),
+              row(6,'The heating causes the deformation.'),row(7,'The corrosion causes the deformation.'),
+              row(8,'The strain causes the impact.')] # cycle must never appear
+        result=self.run_chain(rows)
+        four=next(c for c in result['candidates'] if len(c['premises'])==4)
+        self.assertEqual(four['via'],['the compression','the stress','the strain'])
+        self.assertEqual(four['expansion_axis'],'vertical')
+        alt=next(c for c in result['candidates'] if c['expansion_axis']=='horizontal_alternative')
+        self.assertEqual(alt['via'],['the heating'])
+        rival=next(c for c in result['candidates'] if c['expansion_axis']=='horizontal_competing')
+        self.assertEqual(rival['subjects'],['The corrosion'])
+        self.assertEqual(rival['operator'],'competing_explanation')
+        self.assertTrue(any(t['kind']=='node_competing_link' for t in result['search_targets']))
+        self.assertTrue(all(c['promotion']=='blocked' and len(c['premises'])<=4 for c in result['candidates']))
+        self.assertEqual(result,self.run_chain(rows))
+        for c in (four,alt,rival):
+            reading=next(r for r in result['readings'] if r['candidate_id']==c['candidate_id'])
+            self.assertEqual(next(n['value'] for n in reading['panel']['nodes'] if n['node']=='causal'),1.0)
+
+    def test_cross_namespace_analogy_reuses_node_with_role_order(self):
+        rows=[row(1,'The impact causes the compression.','physics'),
+              row(1,'The stimulus causes the response.','biology'),
+              row(2,'The stimulus has the response.','biology'),
+              row(3,'The stimulus may cause the outcome.','biology')]
+        calls=[]
+        def encode(values):
+            calls.append(values)
+            return [[0,0],[1,1],[1,0],[2,1]]
+        def run(encoder,scope={'physics-p','biology-p'}):
+            return run_dynamic_chain(rows,root(),scope=scope,store=self.store,deadline=monotonic()+10,encode=encoder)
+        result=run(encode)
+        self.assertEqual(len(result['domain_mappings']),1)
+        m=result['domain_mappings'][0]
+        self.assertEqual(m['namespaces'],['physics','biology'])
+        self.assertEqual(m['roles'],['event','state_change'])
+        self.assertEqual(calls,[['The impact','the compression','The stimulus','the response']])
+        self.assertEqual(result['mapping_readings'][0]['node'],'analogical')
+        self.assertEqual(result['mapping_readings'][0]['value'],1.0)
+        self.assertTrue(any(t['kind']=='node_domain_continuation' for t in result['search_targets']))
+        self.assertFalse(m['reasoning_admission'])
+        self.assertEqual(run(None)['mapping_readings'][0]['status'],'needs_input')
+        self.assertEqual(run(lambda _: [[1,1]]*4)['mapping_readings'][0]['status'],'needs_input')
+        self.assertEqual(run(encode,{'physics-p'})['status'],'invalid_scope')
+        self.assertTrue(all(p['evidence']['chunk_sha256'] for p in m['premises']))
+
+    def test_same_namespace_and_conflicting_revisions_are_not_mapped(self):
+        rows=[row(1,'The impact causes the compression.','physics'),
+              row(2,'The stimulus causes the response.','physics')]
+        result=run_dynamic_chain(rows,root(),scope={'physics-p'},store=self.store,deadline=monotonic()+10)
+        self.assertEqual(result['domain_mappings'],[])
+        rows.append(row(2,'The stimulus causes the outcome.','physics'))
+        result=run_dynamic_chain(rows,root(),scope={'physics-p'},store=self.store,deadline=monotonic()+10)
+        self.assertEqual(result['status'],'conflicting_source_version')
+
+    def test_equal_spelling_does_not_join_namespaces(self):
+        rows=[row(1,'The impact causes the compression.','physics'),
+              row(1,'The compression causes the deformation.','biology')]
+        result=run_dynamic_chain(rows,root(),scope={'physics-p','biology-p'},store=self.store,deadline=monotonic()+10)
+        self.assertFalse(any(c['via'] for c in result['candidates']))
+        self.assertTrue(any(t['kind']=='node_missing_link' for t in result['search_targets']))
+        self.assertEqual(result['domain_mappings'],[])

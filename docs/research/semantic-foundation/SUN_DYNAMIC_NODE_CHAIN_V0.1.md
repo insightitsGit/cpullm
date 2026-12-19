@@ -54,3 +54,8 @@ simultaneous goals, calibrated causality, executable physics rules or cross-doma
 identity mapping. Extend method-specific inputs and independent review before wider
 admission. The earlier 24-case independent automatic goal admission gap persists
 until measured otherwise.
+
+## Successor
+
+The expanded vertical, horizontal and cross-domain implementation and revised
+shadow limits are specified in [RCE v0.2](SUN_DYNAMIC_NODE_CHAIN_V0.2.md).

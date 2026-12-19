@@ -125,5 +125,24 @@ class SemanticNodeTests(unittest.TestCase):
         self.assertFalse(r['verifier_replayed_candidate']);self.assertIsNone(r['candidate_decision'])
 
 
+    def test_domain_mapping_span_and_promotion_boundary(self):
+        c=deepcopy(self.candidate)
+        a=dict(c['answer_evidence'][0]);a['chunk_sha256']=a.pop('source_sha256')
+        mapping=dict(mapping_id='sun-map-0',promotion='blocked',index_write=False,
+                     claim_status='UNVERIFIED_HYPOTHESIS',reasoning_admission=False,
+                     premises=[dict(evidence=a),dict(evidence=deepcopy(a))])
+        c['semantic_hops']=dict(promotion='blocked',index_write=False,
+              dynamic_chains=[dict(promotion='blocked',index_write=False,domain_mappings=[mapping])])
+        self.provider.return_value=c
+        self.assertEqual(self.run_node()['semantic_understanding']['status'],'candidate_ready')
+        for field,value in [('promotion','approved'),('reasoning_admission',True),('index_write',True)]:
+            bad=deepcopy(c);bad['semantic_hops']['dynamic_chains'][0]['domain_mappings'][0][field]=value
+            self.provider.return_value=bad
+            self.assertEqual(self.run_node()['semantic_understanding']['status'],'invalid_candidate')
+        bad=deepcopy(c);bad['semantic_hops']['dynamic_chains'][0]['domain_mappings'][0]['premises'][0]['evidence']['chunk_sha256']='bad'
+        self.provider.return_value=bad
+        self.assertEqual(self.run_node()['semantic_understanding']['status'],'invalid_candidate')
+
+
 if __name__=='__main__':unittest.main()
 

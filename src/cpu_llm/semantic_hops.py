@@ -267,7 +267,14 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
         if os.getenv("CPU_LLM_SEMANTIC_CHAIN")=="1" and monotonic()<deadline:
             try:
                 from cpu_llm.semantic_chain import run_dynamic_chain
-                chain=run_dynamic_chain(current,root,scope=scope,store=app.foundation,deadline=deadline)
+                # Use the appliance's existing dense-core encoder only for
+                # role-aligned source pairs. No external model or extra index.
+                encode=None
+                pipeline=getattr(app.index,"pipeline",None)
+                if pipeline is not None and callable(getattr(pipeline,"encode_texts",None)):
+                    from cpu_llm.reasoning_recovery import dense_encoder
+                    encode=dense_encoder(pipeline)
+                chain=run_dynamic_chain(current,root,scope=scope,store=app.foundation,deadline=deadline,encode=encode)
                 receipt.setdefault("dynamic_chains",[]).append(dict(round=round_no,**chain))
                 obligations=list(_obligations(checked)) if binding.get("goal") is not None else []
                 for target in reversed(chain.get("search_targets",[])):
