@@ -1,0 +1,410 @@
+{
+ "slug": "senolytic_targets",
+ "anchor": "cellular senescence",
+ "deepened": [
+  {
+   "hypothesis": "high sodium and hyperglycemia may jointly drive VSMC senescence, and their effects may compound.",
+   "deepen": {
+    "schema": "deepen-v1",
+    "triggered": true,
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "index_write": false,
+    "potentially_nondeterministic": true,
+    "pattern": "convergent",
+    "terms": {
+     "a": "high sodium",
+     "b": "hyperglycemia",
+     "c": "VSMC senescence"
+    },
+    "path_nodes": null,
+    "links": [
+     {
+      "source": "high sodium",
+      "target": "VSMC senescence",
+      "expected_relation": "increases",
+      "status": "supported",
+      "support": [
+       {
+        "document_id": "src42248278-p0002",
+        "quote": "We found high sodium accelerated vascular aging and VSMC senescence, accompanied by a marked upregulation and nuclear activation of NFAT5.",
+        "start": 828,
+        "end": 966,
+        "chunk_sha256": "997151fcd7347f82efc76e49b4cc2a15820b70e6afc17c096e7baca8e6d7ec8e",
+        "relation": "increases",
+        "subject": "high sodium",
+        "object": "VSMC senescence",
+        "hedged": false,
+        "endpoint_match": "exact"
+       }
+      ],
+      "counter": [],
+      "co_mentions": [
+       {
+        "document_id": "src42248278-p0002",
+        "quote": "We found high sodium accelerated vascular aging and VSMC senescence, accompanied by a marked upregulation and nuclear activation of NFAT5.",
+        "start": 828,
+        "end": 966,
+        "chunk_sha256": "997151fcd7347f82efc76e49b4cc2a15820b70e6afc17c096e7baca8e6d7ec8e"
+       }
+      ],
+      "support_count": 1,
+      "counter_count": 0,
+      "negations": [],
+      "observed_relations": [
+       "increases"
+      ],
+      "exact_observed_relations": [
+       "increases"
+      ]
+     },
+     {
+      "source": "hyperglycemia",
+      "target": "VSMC senescence",
+      "expected_relation": "increases",
+      "status": "supported",
+      "support": [
+       {
+        "document_id": "src43032054-p0002",
+        "quote": "We begin with the pathobiological routes through which hyperglycemia drives VSMC senescence, including oxidative stress, DNA damage, mitochondrial dysfunction, and metabolic reprogramming.",
+        "start": 696,
+        "end": 884,
+        "chunk_sha256": "7f99ef6d766fcb25be06f6293a18619ab42cadf1bc8c65abd69bd3f27ed885fe",
+        "relation": "increases",
+        "subject": "hyperglycemia",
+        "object": "VSMC senescence",
+        "hedged": false,
+        "endpoint_match": "exact"
+       }
+      ],
+      "counter": [],
+      "co_mentions": [
+       {
+        "document_id": "src43032054-p0002",
+        "quote": "We begin with the pathobiological routes through which hyperglycemia drives VSMC senescence, including oxidative stress, DNA damage, mitochondrial dysfunction, and metabolic reprogramming.",
+        "start": 696,
+        "end": 884,
+        "chunk_sha256": "7f99ef6d766fcb25be06f6293a18619ab42cadf1bc8c65abd69bd3f27ed885fe"
+       }
+      ],
+      "support_count": 1,
+      "counter_count": 0,
+      "negations": [],
+      "observed_relations": [
+       "increases"
+      ],
+      "exact_observed_relations": [
+       "increases"
+      ]
+     }
+    ],
+    "expected_relation": "jointly_drive",
+    "direction_check": {
+     "requested": "jointly_drive",
+     "status": "unspecified",
+     "observed": []
+    },
+    "verdict": "all_links_supported",
+    "lead_status": "testable",
+    "predictions": [],
+    "setups": [],
+    "confounders": [
+     {
+      "term": "aberrant activation",
+      "relation": "increases",
+      "citation": {
+       "document_id": "src42518074-p0002",
+       "quote": "Furthermore, aberrant activation of signaling pathways, including p53, FOXO1-Angiopoietin-like 4 (ANGPTL4), and various miRNA-dependent mechanisms, drives senescence in both cardiomyocytes and cardiac progenitor cells under diabetic conditions.",
+       "start": 824,
+       "end": 1068,
+       "chunk_sha256": "92191855bd9a757a34785c8c917f82dc4217a6aad156e536bb4d9eebc0a0fbc7",
+       "relation": "increases",
+       "subject": "aberrant activation",
+       "object": "senescence",
+       "hedged": false
+      },
+      "role": "outcome_predictor",
+      "recommended_action": "Review before adjustment; not an established confounder.",
+      "exposure_evidence": [],
+      "downstream_evidence": []
+     },
+     {
+      "term": "bidirectional metabolic stress",
+      "relation": "increases",
+      "citation": {
+       "document_id": "src42635622-p0002",
+       "quote": "Importantly, the relationship between senescence and metabolic dysfunction is bidirectional - metabolic stress can itself drive senescence, while persistent SASP amplifies tissue dysfunction in a context-dependent manner.",
+       "start": 696,
+       "end": 917,
+       "chunk_sha256": "90cb72c72f95f4a294fe7ded846f8e0a55820341e7be59531a3bfb24639e4fd6",
+       "relation": "increases",
+       "subject": "bidirectional metabolic stress",
+       "object": "senescence",
+       "hedged": true
+      },
+      "role": "outcome_predictor",
+      "recommended_action": "Review before adjustment; not an established confounder.",
+      "exposure_evidence": [],
+      "downstream_evidence": []
+     },
+     {
+      "term": "multiparameter cell type resolved criteria",
+      "relation": "constrains",
+      "citation": {
+       "document_id": "src43032301-p0002",
+       "quote": "Because no single marker is sufficient, senescence in skin requires multiparameter, cell-type-resolved criteria.",
+       "start": 321,
+       "end": 433,
+       "chunk_sha256": "1ba05ed8cae4a3469c251c3f558613b6b549c0d42c1ab7844478e6e789a0af3c",
+       "relation": "constrains",
+       "subject": "multiparameter cell type resolved criteria",
+       "object": "senescence",
+       "hedged": false
+      },
+      "role": "outcome_predictor",
+      "recommended_action": "Review before adjustment; not an established confounder.",
+      "exposure_evidence": [],
+      "downstream_evidence": []
+     }
+    ],
+    "composition": {
+     "status": "conditional",
+     "bridges": [],
+     "qualifications": [],
+     "source_contexts": [],
+     "scope_differences": [],
+     "context_coverage": "not_recorded",
+     "interaction": {
+      "status": "untested",
+      "reason": "Individual effects do not establish a joint interaction."
+     },
+     "assumptions": [
+      "Source terms denote compatible quantities and settings.",
+      "Composed source relationships are not causal identification."
+     ],
+     "scientific_validity": "not_established"
+    },
+    "novelty_review": {
+     "requested": false,
+     "kb_status": "not_requested",
+     "matches": [],
+     "external_status": "not_requested",
+     "external_matches": [],
+     "prior_art_status": "not_checked",
+     "scientific_novelty": "not_established"
+    },
+    "research_actions": [
+     {
+      "id": "8831d1057ac7715a",
+      "kind": "variable",
+      "term": "high sodium",
+      "requirement": "intervention levels",
+      "instruction": "Supply intervention levels for high sodium."
+     },
+     {
+      "id": "a1daebfeb23c2cb9",
+      "kind": "variable",
+      "term": "high sodium",
+      "requirement": "feasible intervention or justified observational design",
+      "instruction": "Supply feasible intervention or justified observational design for high sodium."
+     },
+     {
+      "id": "daebb67a4e72bf9e",
+      "kind": "variable",
+      "term": "hyperglycemia",
+      "requirement": "intervention levels",
+      "instruction": "Supply intervention levels for hyperglycemia."
+     },
+     {
+      "id": "ae69f3cac2d60368",
+      "kind": "variable",
+      "term": "hyperglycemia",
+      "requirement": "feasible intervention or justified observational design",
+      "instruction": "Supply feasible intervention or justified observational design for hyperglycemia."
+     },
+     {
+      "id": "d5277c332e3c2bce",
+      "kind": "variable",
+      "term": "VSMC senescence",
+      "requirement": "measurement procedure",
+      "instruction": "Supply measurement procedure for VSMC senescence."
+     },
+     {
+      "id": "c8a55c7816ef9c51",
+      "kind": "variable",
+      "term": "VSMC senescence",
+      "requirement": "unit or explicit categorical scale",
+      "instruction": "Supply unit or explicit categorical scale for VSMC senescence."
+     },
+     {
+      "id": "40963fd366e5eb1d",
+      "kind": "variable",
+      "term": "VSMC senescence",
+      "requirement": "a measurable outcome (this term is not a metric)",
+      "instruction": "Supply a measurable outcome (this term is not a metric) for VSMC senescence."
+     },
+     {
+      "id": "ed73fcf363a41e96",
+      "kind": "protocol",
+      "requirement": "replicates",
+      "instruction": "Supply replicates."
+     },
+     {
+      "id": "152d768f932c8895",
+      "kind": "protocol",
+      "requirement": "acceptance_criterion",
+      "instruction": "Supply acceptance_criterion."
+     },
+     {
+      "id": "novelty_review",
+      "kind": "novelty",
+      "instruction": "Compare this exact proposal with current literature; inspect overlap candidates and document coverage."
+     },
+     {
+      "id": "execute_reviewed_plan",
+      "kind": "execution",
+      "instruction": "After resolving requirements, execute the reviewed protocol and supply measurements; this node has not run an experiment."
+     }
+    ],
+    "test_plan": {
+     "design": "2x2 factorial",
+     "manipulate": [
+      "high sodium",
+      "hyperglycemia"
+     ],
+     "measure": [
+      "VSMC senescence"
+     ],
+     "mediator": null,
+     "controls": [
+      "aberrant activation",
+      "bidirectional metabolic stress",
+      "multiparameter cell type resolved criteria"
+     ],
+     "steps": [
+      "Run all four combinations of low and high high sodium and hyperglycemia; measure VSMC senescence.",
+      "Review candidate controls (aberrant activation, bidirectional metabolic stress, multiparameter cell type resolved criteria) for timing, feasibility and causal role before adjustment.",
+      "Compare the joint effect with the sum of the separate effects."
+     ],
+     "fails_if": "A precisely measured absence of an interaction challenges compounding in VSMC senescence; it does not refute individual effects of high sodium or hyperglycemia. Predefine a meaningful effect threshold.",
+     "variable_types": {
+      "a": "unknown",
+      "b": "unknown",
+      "c": "unknown"
+     },
+     "design_reason": "Factor types are unknown; confirm both can be manipulated before running a factorial.",
+     "variables": [
+      {
+       "term": "high sodium",
+       "role": "intervention",
+       "definition": {},
+       "missing": [
+        "intervention levels",
+        "feasible intervention or justified observational design"
+       ],
+       "source_hints": [],
+       "provenance": "not_defined"
+      },
+      {
+       "term": "hyperglycemia",
+       "role": "intervention",
+       "definition": {},
+       "missing": [
+        "intervention levels",
+        "feasible intervention or justified observational design"
+       ],
+       "source_hints": [],
+       "provenance": "not_defined"
+      },
+      {
+       "term": "VSMC senescence",
+       "role": "outcome",
+       "definition": {},
+       "missing": [
+        "measurement procedure",
+        "unit or explicit categorical scale",
+        "a measurable outcome (this term is not a metric)"
+       ],
+       "source_hints": [],
+       "provenance": "not_defined"
+      }
+     ],
+     "protocol": {},
+     "missing_requirements": [
+      {
+       "kind": "variable",
+       "term": "high sodium",
+       "requirement": "intervention levels"
+      },
+      {
+       "kind": "variable",
+       "term": "high sodium",
+       "requirement": "feasible intervention or justified observational design"
+      },
+      {
+       "kind": "variable",
+       "term": "hyperglycemia",
+       "requirement": "intervention levels"
+      },
+      {
+       "kind": "variable",
+       "term": "hyperglycemia",
+       "requirement": "feasible intervention or justified observational design"
+      },
+      {
+       "kind": "variable",
+       "term": "VSMC senescence",
+       "requirement": "measurement procedure"
+      },
+      {
+       "kind": "variable",
+       "term": "VSMC senescence",
+       "requirement": "unit or explicit categorical scale"
+      },
+      {
+       "kind": "variable",
+       "term": "VSMC senescence",
+       "requirement": "a measurable outcome (this term is not a metric)"
+      },
+      {
+       "kind": "protocol",
+       "requirement": "replicates"
+      },
+      {
+       "kind": "protocol",
+       "requirement": "acceptance_criterion"
+      }
+     ],
+     "readiness": "needs_input",
+     "executed": false,
+     "control_policy": "Candidate controls require causal review; do not adjust automatically.",
+     "statistical_validity": "not_established",
+     "interaction_test": {
+      "contrast": "Y11 - Y10 - Y01 + Y00",
+      "assumptions": "Additive outcome scale, matched conditions and defined interventions.",
+      "interpretation": "A zero interaction contrast challenges compounding, not the individual effects."
+     },
+     "suggested_procedures": {}
+    },
+    "relation_edges": 195,
+    "bridge_check": "encoder",
+    "encoded_terms": 163,
+    "graph_reused": false,
+    "incomplete": false,
+    "stop_reason": null,
+    "budget_used": {
+     "rounds": 0,
+     "candidates": 0,
+     "edges": 197,
+     "bytes": 98049,
+     "seconds": 0.775
+    },
+    "snapshot": {
+     "as_of": 1797678499,
+     "chunk_count": 248,
+     "fingerprint": "9257ca60f361c56cd8f5a77d8351e1a702affc5b0838df0c59bc0f695b87e9ea"
+    }
+   }
+  }
+ ]
+}
