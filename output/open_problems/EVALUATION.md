@@ -194,3 +194,27 @@ a curated guess. (No user identity/email is sent to NCBI.)
 direction or causality — edges are literature-attested associations with citations for a human to confirm.
 Forward leads stay `UNVALIDATED`. The upgrade is real provenance (PMIDs) + a real novelty metric: the
 engine now points an expert at the *least-trodden* mechanistically-grounded leads first.
+
+---
+
+## (b) Second condition — ALS (domain-generality)
+
+`tools/research/open_problems/pubmed_forward.py` runs the *same* primary-sourced pipeline over a disease
+registry, to show it is domain-general rather than hand-tuned to IPF. Added **amyotrophic lateral
+sclerosis (ALS)** with approved drugs riluzole + edaravone as internal controls.
+
+**ALS — 23 PubMed-attested edges; controls rediscovered 2/2; ceftriaxone negative control does not bridge.**
+
+| Candidate | Shared mechanisms | Papers already co-studying agent + ALS | Status |
+|---|---|---|---|
+| metformin | 3 | 24 | UNVALIDATED |
+| lithium | 3 | 83 | UNVALIDATED |
+| memantine | 2 | 29 | UNVALIDATED |
+| minocycline | 2 | 56 | UNVALIDATED |
+| rapamycin | 2 | 127 | UNVALIDATED |
+
+**Reading.** With no retuning beyond a disease config, the method rediscovered both approved ALS drugs,
+rejected the single-mechanism negative control, and surfaced a shortlist that matches genuine ALS
+repurposing research (lithium, rapamycin/autophagy, minocycline/neuroinflammation, memantine) — ranked by
+literature gap, all `UNVALIDATED`. The same generator + independent oracle works across two unrelated
+conditions. Combined output: `output/open_problems/biomed_pubmed_SUMMARY.json`.

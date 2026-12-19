@@ -165,6 +165,11 @@ _BIOMED_VALIDATION = {
                              "FVC decline) -- an internal positive control for the IPF forward run.",
     ("nintedanib", "pulmonary fibrosis"): "CONFIRMED: approved therapy for IPF (tyrosine-kinase inhibitor "
                              "of PDGFR/FGFR/VEGFR) -- an internal positive control for the IPF forward run.",
+    # --- amyotrophic lateral sclerosis (ALS): internal positive controls for the forward run ---
+    ("riluzole", "amyotrophic lateral sclerosis"): "CONFIRMED: approved ALS therapy (anti-glutamatergic; "
+                             "modest survival benefit) -- an internal positive control for the ALS run.",
+    ("edaravone", "amyotrophic lateral sclerosis"): "CONFIRMED: approved ALS therapy (free-radical "
+                             "scavenger / anti-oxidative) -- an internal positive control for the ALS run.",
 }
 
 
