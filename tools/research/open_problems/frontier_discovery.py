@@ -64,11 +64,38 @@ def efetch_abstracts(pmids):
     return out
 
 
-def build_corpus(topic, query, n, cache_path):
+def fetch_arxiv(query, n):
+    """Fetch arXiv abstracts (Atom feed) as (arxiv_id, title, [abstract]). Only the query is sent."""
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    q = urllib.parse.urlencode(dict(search_query=query, start=0, max_results=n,
+                                    sortBy="relevance", sortOrder="descending"))
+    url = f"http://export.arxiv.org/api/query?{q}"
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                root = ET.fromstring(r.read().decode())
+            break
+        except Exception:
+            if attempt == 3:
+                return []
+            time.sleep(3 * (attempt + 1))
+    out = []
+    for e in root.findall("a:entry", ns):
+        aid = (e.findtext("a:id", default="", namespaces=ns) or "").rsplit("/", 1)[-1]
+        title = " ".join((e.findtext("a:title", default="", namespaces=ns) or "").split())
+        summary = " ".join((e.findtext("a:summary", default="", namespaces=ns) or "").split())
+        if aid and summary:
+            out.append((aid.replace(".", "_"), title, [summary]))
+    return out
+
+
+def build_corpus(topic, query, n, cache_path, source="pubmed"):
     if cache_path.exists() and not os.environ.get("REFRESH"):
         return json.loads(cache_path.read_text())
-    pmids = esearch(query, n)
-    arts = efetch_abstracts(pmids)
+    if source == "arxiv":
+        arts = fetch_arxiv(query, n)
+    else:
+        arts = efetch_abstracts(esearch(query, n))
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(arts, indent=1))
     return arts
@@ -77,14 +104,15 @@ def build_corpus(topic, query, n, cache_path):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     inspect = "--inspect" in sys.argv
+    source = "arxiv" if "--arxiv" in sys.argv else "pubmed"
     topic = args[0] if args else "glioblastoma"
     query = args[1] if len(args) > 1 else f"{topic} mechanism pathway"
     n = int(args[2]) if len(args) > 2 else 60
 
     out = ROOT / "output" / "open_problems" / ("frontier_" + topic.replace(" ", "_")[:40])
     out.mkdir(parents=True, exist_ok=True)
-    arts = build_corpus(topic, query, n, out / "corpus.json")
-    print(f"corpus: {len(arts)} abstracts for topic '{topic}' (query: {query})")
+    arts = build_corpus(topic, query, n, out / "corpus.json", source=source)
+    print(f"corpus: {len(arts)} abstracts for topic '{topic}' (source={source}, query: {query})")
     if not arts:
         print("no abstracts fetched; aborting"); return
 
