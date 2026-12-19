@@ -170,6 +170,9 @@ _BIOMED_VALIDATION = {
                              "modest survival benefit) -- an internal positive control for the ALS run.",
     ("edaravone", "amyotrophic lateral sclerosis"): "CONFIRMED: approved ALS therapy (free-radical "
                              "scavenger / anti-oxidative) -- an internal positive control for the ALS run.",
+    # --- glioblastoma (GBM): no curative therapy; bevacizumab is an approved (palliative) control ---
+    ("bevacizumab", "glioblastoma"): "CONFIRMED: FDA-approved for recurrent glioblastoma (anti-VEGF / "
+                             "anti-angiogenic; improves PFS, not OS) -- an internal positive control.",
 }
 
 

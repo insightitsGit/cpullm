@@ -218,3 +218,40 @@ rejected the single-mechanism negative control, and surfaced a shortlist that ma
 repurposing research (lithium, rapamycin/autophagy, minocycline/neuroinflammation, memantine) — ranked by
 literature gap, all `UNVALIDATED`. The same generator + independent oracle works across two unrelated
 conditions. Combined output: `output/open_problems/biomed_pubmed_SUMMARY.json`.
+
+---
+
+## Novelty hunt on an UNSOLVED disease — glioblastoma (GBM)
+
+Correcting an earlier mis-scope (IPF/ALS both have approved drugs), this run targets a disease with **no
+curative therapy** and explicitly hunts for leads with **near-zero prior literature** (the only honest
+signal of "not yet discovered"): `pubmed_forward.py gbm`, flagging any grounded ≥2-mechanism lead with
+< 5 prior agent+disease papers.
+
+**48 attested edges; bevacizumab control rediscovered 1/1; verapamil negative control does not bridge.**
+Forward candidates ranked by literature gap (fewest existing papers first):
+
+| Candidate | Shared mechanisms | Prior papers (agent + GBM) |
+|---|---|---|
+| captopril | 2 | 10 |
+| niclosamide | 2 | 10 |
+| propranolol | 2 | 10 |
+| itraconazole | 3 | 12 |
+| fluoxetine | 2 | 24 |
+| atorvastatin | 3 | 28 |
+| … | … | … up to metformin 138, valproic acid 141 |
+
+**Under-explored leads (< 5 prior papers): NONE.**
+
+**Key finding (structural, not a bug).** Even on an unsolved disease, the method surfaced *zero*
+genuinely-novel leads — every grounded candidate is already studied (lowest ~10 papers). The reason:
+**"unsolved" ≠ "unexplored."** GBM is intensely researched, so its mechanism graph is already fully walked
+by humans. And the agents in the KB are *well-known* drugs with *well-known* targets — any such drug
+hitting a GBM mechanism has already been tried by someone. **The bottleneck is the knowledge base (curated
+from known drugs), not the ABC bridge.** A mechanism-recombination method cannot out-research a
+heavily-researched field using only famous inputs; it rediscovers, it does not out-discover.
+
+**What genuine novelty would actually require** (honest path, beyond curation-from-memory): invert the
+search — start from a disease mechanism and pull *all* agents that hit it from a real drug–target database
+(DrugBank/ChEMBL), then keep only those with ~0 disease co-occurrence. That needs real structured data, not
+an LLM's recalled drug list, precisely because the LLM's recall is biased toward the already-famous.

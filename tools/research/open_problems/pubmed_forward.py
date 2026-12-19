@@ -51,7 +51,32 @@ DISEASES = {
             "ceftriaxone": ["glutamate excitotoxicity"],   # single shared driver -> negative control
         },
         controls={"riluzole", "edaravone"}),
+    "gbm": dict(
+        disease="glioblastoma",
+        drivers=["angiogenesis", "vegf signaling", "egfr signaling", "pi3k akt mtor signaling",
+                 "oxidative stress", "autophagy", "cancer stem cells", "inflammation",
+                 "cell proliferation", "apoptosis", "invasion", "hypoxia"],
+        agents={
+            "bevacizumab": ["angiogenesis", "vegf signaling"],                                   # control (approved)
+            "metformin": ["pi3k akt mtor signaling", "oxidative stress", "inflammation"],
+            "chloroquine": ["autophagy", "cancer stem cells"],
+            "disulfiram": ["oxidative stress", "cancer stem cells", "apoptosis"],
+            "mebendazole": ["angiogenesis", "cell proliferation"],
+            "itraconazole": ["angiogenesis", "autophagy", "hypoxia"],
+            "celecoxib": ["inflammation", "apoptosis", "angiogenesis"],
+            "valproic acid": ["apoptosis", "cell proliferation"],
+            "atorvastatin": ["oxidative stress", "invasion", "apoptosis"],
+            "propranolol": ["angiogenesis", "invasion"],
+            "captopril": ["angiogenesis", "invasion"],
+            "quercetin": ["autophagy", "oxidative stress", "apoptosis"],
+            "niclosamide": ["pi3k akt mtor signaling", "cancer stem cells", "oxidative stress"],
+            "ivermectin": ["pi3k akt mtor signaling", "angiogenesis"],
+            "fluoxetine": ["autophagy", "apoptosis"],
+            "verapamil": ["invasion"],                                                           # single -> negative control
+        },
+        controls={"bevacizumab"}),
 }
+NOVELTY_MAX = int(os.environ.get("PUBMED_NOVELTY_MAX", "5"))  # agent+disease papers below this = under-explored
 
 
 def esearch(term, cache):
@@ -110,10 +135,12 @@ def run(key, cfg, verify_biomed_abc, abc):
     for b in agent_bridges:
         agent = next(iter({b["subject"], b["object"]} - {disease}))
         v = verify_biomed_abc(dict(b, subject=agent, object=disease), str(out))
+        papers = novelty.get(agent, 0)
         results.append(dict(agent=agent, is_control=agent in cfg["controls"], n_shared=len(b["shared_intermediates"]),
                             shared=b["shared_intermediates"], oracle=v["result"],
                             status="CONFIRMED" if "CONFIRMED" in v["external_validation"] else "UNVALIDATED",
-                            pubmed_agent_disease_papers=novelty.get(agent, 0)))
+                            pubmed_agent_disease_papers=papers,
+                            novel_underexplored=(agent not in cfg["controls"] and papers < NOVELTY_MAX)))
     results.sort(key=lambda r: (r["n_shared"], -r["pubmed_agent_disease_papers"]), reverse=True)
     controls = [r for r in results if r["is_control"]]
     forward = [r for r in results if not r["is_control"]]
@@ -125,6 +152,7 @@ def run(key, cfg, verify_biomed_abc, abc):
                    negative_controls_bridged=[r["agent"] for r in results if r["agent"] in neg],
                    forward_candidates=len(forward),
                    forward_all_unvalidated=all(r["status"] == "UNVALIDATED" for r in forward),
+                   underexplored_leads=[r["agent"] for r in forward if r.get("novel_underexplored")],
                    ranked=results)
     (out / "FORWARD_PUBMED.json").write_text(json.dumps(summary, indent=2))
     return summary
@@ -145,7 +173,10 @@ def main():
         print(f"  controls rediscovered {s['controls_rediscovered']}/{s['controls_total']}; "
               f"negative controls {s['negative_controls']} bridged={s['negative_controls_bridged']} (want [])")
         for r in [r for r in s['ranked'] if not r['is_control']]:
-            print(f"    {r['agent']:16s} shared={r['n_shared']:<2} already_studied={r['pubmed_agent_disease_papers']:<5} [{r['status']}]")
+            flag = "  <-- UNDER-EXPLORED" if r.get("novel_underexplored") else ""
+            print(f"    {r['agent']:16s} shared={r['n_shared']:<2} already_studied={r['pubmed_agent_disease_papers']:<5} [{r['status']}]{flag}")
+        if s.get("underexplored_leads"):
+            print(f"  under-explored (<{NOVELTY_MAX} prior papers, grounded >=2 mechanisms): {s['underexplored_leads']}")
     agg = ROOT / "output" / "open_problems" / "biomed_pubmed_SUMMARY.json"
     agg.write_text(json.dumps(combined, indent=2))
     print("\nwrote", agg)
