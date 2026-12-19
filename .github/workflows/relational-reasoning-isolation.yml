@@ -1,0 +1,52 @@
+name: Relational reasoning stage isolation
+on:
+  push:
+    branches: [research/relational-reasoning-isolation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-isolation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: vectorprism
+          POSTGRES_PASSWORD: vectorprism
+          POSTGRES_DB: vectorprism
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd=pg_isready
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      VECTORPRISM_PG_DSN: postgresql://vectorprism:vectorprism@localhost:5433/vectorprism
+      CPU_LLM_FOUNDATION_MODE: 'both'
+      CPU_LLM_SCENARIO_EVIDENCE: '1'
+      CPU_LLM_CONDITION_BINDING: '1'
+      CPU_LLM_SEMANTIC_QUERY_GRAPH: '1'
+      CPU_LLM_LOGICAL_COMPILER: '1'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e . pytest
+      - run: pip install click==8.5.1 spacy==3.8.7 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+      - name: Evidence-oracle, structural-oracle and foundation cue isolation
+        run: |
+          export RESEARCH_SPACY_MODEL="$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')"
+          python output/ai-discovery/policy-revisions/probe-relational-isolation.py --out build/relational-isolation --native
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relational-isolation-receipts
+          path: build/relational-isolation/*receipt.json
