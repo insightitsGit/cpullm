@@ -7,6 +7,7 @@ This module is request-local and cannot change the original engine response.
 from collections import deque
 from hashlib import sha256
 import re
+import os
 from time import monotonic
 
 from cpu_llm.access import source_allowed
@@ -234,18 +235,20 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
                 new.append(dict(document_id=doc,source_sha256=sha256(text.encode()).hexdigest()))
                 receipt["new_sources"].append(new[-1])
             receipt["rounds"].append(dict(round=round_no,task=task,new_sources=new))
-        if not fresh:
+        if not fresh and os.getenv("CPU_LLM_SEMANTIC_CHAIN")!="1":
             if not pending or searches>=MAX_SEARCHES:
                 break
             continue
         if monotonic()>=deadline:
             receipt["status"]="time_budget";break
         current=list(by_id.values())
-        stored=graph.semantic_for_documents(current,allowed=scope)
+        checked=binding
+        if fresh:
+            stored=graph.semantic_for_documents(current,allowed=scope)
         # Reuse the current proof compiler; it independently replays source
         # spans, checks source-scope completeness and calls existing nodes.
         # No need to recompile an already unparseable question.
-        if binding.get("goal") is not None:
+        if fresh and binding.get("goal") is not None:
             checked=verify(current,stored)
             receipt["proof_status"]=checked.get("status")
             if checked.get("status","").startswith("conflicting"):
@@ -258,7 +261,23 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
             # free-form self-generated conclusions.
             for task in reversed(list(_obligations(checked))):
                 pending.appendleft(task)
-        if searches>=MAX_SEARCHES or len(receipt["new_sources"])>=MAX_NEW_ROWS:
+        # Dynamic relation composition and existing conceptual nodes can
+        # nominate the next missing link, not an asserted premise. The original
+        # obligation queue keeps precedence and the same hard search limits.
+        if os.getenv("CPU_LLM_SEMANTIC_CHAIN")=="1" and monotonic()<deadline:
+            try:
+                from cpu_llm.semantic_chain import run_dynamic_chain
+                chain=run_dynamic_chain(current,root,scope=scope,store=app.foundation,deadline=deadline)
+                receipt.setdefault("dynamic_chains",[]).append(dict(round=round_no,**chain))
+                obligations=list(_obligations(checked)) if binding.get("goal") is not None else []
+                for target in reversed(chain.get("search_targets",[])):
+                    pending.appendleft(target)
+                for target in reversed(obligations):
+                    pending.appendleft(target)
+            except Exception as error:
+                receipt.setdefault("dynamic_chains",[]).append(dict(round=round_no,status="unavailable",
+                    error_kind=type(error).__name__,promotion="blocked",index_write=False))
+        if not pending or searches>=MAX_SEARCHES or len(receipt["new_sources"])>=MAX_NEW_ROWS:
             break
     if receipt["new_sources"] and monotonic()<deadline:
         try:

@@ -106,6 +106,8 @@ def main():
                     hop_new_sources=len(hops.get('new_sources',[])),
                     hop_searches=len(hops.get('rounds',[])),
                     hop_verified=hops.get('verified_candidate',False),
+                    dynamic_rounds=len(hops.get('dynamic_chains',[])),
+                    dynamic_reviews=sum(len(c.get('readings',[])) for c in hops.get('dynamic_chains',[])),
                     binding_status=binding.get('status'),
                     compiler_goal_status=compiler.get('goal_status'),
                     compiler_assumptions=compiler.get('compiled_assumptions'),
@@ -183,6 +185,15 @@ def main():
             print('SUN_CAUSAL_CONTROL='+json.dumps(dict(status=cause['status'],causal_status=causal.get('status'),
                   new_sources=len(cause['new_sources'])),default=str),flush=True)
             assert causal.get('status')=='applied' and not cause['verified_candidate'],cause
+            if os.getenv('CPU_LLM_SEMANTIC_CHAIN')=='1':
+                chains=cause.get('dynamic_chains',[])
+                reviews=[r for c in chains for r in c.get('readings',[])]
+                assert any(c.get('via') and len({p['evidence']['document_id'] for p in c['premises']})>=2
+                           for chain in chains for c in chain.get('candidates',[])),chains
+                assert any(r['candidate_id']!='goal' and any(n['node']=='causal' and n['status']=='applied' and n['value']==1.0
+                           for n in r['panel']['nodes']) for r in reviews),chains
+                print('SUN_DYNAMIC_CHAIN='+json.dumps(dict(rounds=len(chains),reviews=len(reviews),
+                           candidates=sum(len(c.get('candidates',[])) for c in chains))),flush=True)
             for case in questions:
                 caller = CallerContext.make(app.tenant_id,'sun-paired',frozenset({sources[case['url']]+'-p'}))
                 msg = f'Context:\n{case["scenario"]}\nQuestions:\n{case["question"]}'

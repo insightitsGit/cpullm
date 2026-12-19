@@ -141,6 +141,16 @@ def _candidate_receipt(candidate, baseline, app, context):
         doc = ref.get('document_id')
         if doc not in rows or sha256(rows[doc].encode()).hexdigest() != ref.get('source_sha256'):
             return _receipt('invalid_candidate', baseline)
+    for chain in hop.get('dynamic_chains', []):
+        if chain.get('promotion') != 'blocked' or chain.get('index_write') is not False:
+            return _receipt('invalid_candidate', baseline)
+        for item in chain.get('candidates', []):
+            if item.get('promotion') != 'blocked' or item.get('claim_status') != 'UNVERIFIED_HYPOTHESIS':
+                return _receipt('invalid_candidate', baseline)
+            spans = [dict(p['evidence'], source_sha256=p['evidence'].get('chunk_sha256'))
+                     for p in item.get('premises', [])]
+            if not _proof_evidence_ok(spans, rows):
+                return _receipt('invalid_candidate', baseline)
     if hop.get('verified_candidate'):
         hp = hop.get('proof') or {}
         if hp.get('proof_verified') is not True or not _proof_evidence_ok(hp.get('evidence'), rows):
