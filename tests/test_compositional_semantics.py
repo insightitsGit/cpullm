@@ -39,6 +39,47 @@ class CompositionTests(unittest.TestCase):
         self.assertNotEqual(goal,compile_atom("The applicant may have to support the proposal."))
         self.assertIsNone(compile_atom("Will she need to support the proposal?",question=True,request=True))
 
+    def test_parser_rejection_is_not_overridden_by_string_fallback(self):
+        detail={}
+        with patch("cpu_llm.logical_compiler._event",return_value=None) as event:
+            self.assertIsNone(compile_atom("Will the applicant need to support the proposal?",nlp=object(),question=True,request=True,detail=detail))
+        self.assertEqual(detail["reason"],"compositional_modal_unbound_action")
+        self.assertTrue(event.call_args.kwargs["modal_roles"])
+        self.assertEqual(event.call_args.args[0],"the applicant must support the proposal.")
+
+    def test_no_parser_rejects_embedded_action_negation(self):
+        self.assertIsNone(compile_atom("The applicant will have to not support the proposal."))
+        detail={}
+        self.assertIsNone(compile_atom("Will she need to support the proposal?",question=True,request=True,detail=detail))
+        self.assertEqual(detail["argument"]["reason"],"subject:unresolved_reference")
+
+    def test_direction_bundle_with_explicit_dependency_roles(self):
+        from cpu_llm.logical_compiler import _event
+        class Token:
+            def __init__(self,i,text,pos,dep,tag="",lemma=None):
+                self.i,self.text,self.pos_,self.dep_,self.tag_,self.lemma_=i,text,pos,dep,tag,lemma or text
+                self.children=[]
+            @property
+            def subtree(self):
+                return [self]+[v for c in self.children for v in c.subtree]
+        spec=[("The","DET","det"),("sender","NOUN","nsubj"),("must","AUX","aux"),
+              ("send","VERB","ROOT","VB"),("the","DET","det"),("parcel","NOUN","dobj"),
+              ("from","ADP","prep"),("France","PROPN","pobj"),("to","ADP","prep"),("Spain","PROPN","pobj"),(".","PUNCT","punct")]
+        tokens=[Token(i,*x) for i,x in enumerate(spec)]
+        for head,children in [(1,[0]),(3,[1,2,5,6,8,10]),(5,[4]),(6,[7]),(8,[9])]:
+            tokens[head].children=[tokens[j] for j in children]
+        class Sent(list):pass
+        sent=Sent(tokens);sent.root=tokens[3];sent.end=len(sent)
+        nlp=lambda _:SimpleNamespace(sents=[sent])
+        a=_event("The sender must send the parcel from France to Spain.",nlp,action=True,modal_roles=True)
+        self.assertEqual(a[0],"sender")
+        self.assertEqual(a[2],'@roles:v1:{"from":"@name:france","object":"parcel","to":"@name:spain"}')
+        tokens[7].text,tokens[9].text=tokens[9].text,tokens[7].text
+        b=_event("The sender must send the parcel from Spain to France.",nlp,action=True,modal_roles=True)
+        self.assertNotEqual(a,b)
+        tokens[8].text="via"
+        self.assertIsNone(_event("The sender must send the parcel from Spain via France.",nlp,action=True,modal_roles=True))
+
     def test_default_off_and_unresolved_scope(self):
         self.assertIsNone(compile_atom("Will the applicant need to support the proposal if the office closes?",question=True,request=True))
         self.assertIsNone(compile_atom("Can the applicant support the proposal?",question=True,request=True))

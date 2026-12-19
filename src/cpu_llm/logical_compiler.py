@@ -5,6 +5,7 @@ coverage, exact roles, tense, scope and explicit quantification are required;
 embedding proximity never asserts identity. No model is downloaded here.
 """
 import re
+import json
 from collections import Counter
 from hashlib import sha256
 from cpu_llm.semantic_atoms import entity, parse_atom, parse_goal, negate, VERBS, norm
@@ -102,7 +103,7 @@ def _np(token, *, request, variable, detail=None):
     return name,ids
 
 
-def _event(text,nlp,*,question=False,request=False,variable=False,action=False,candidate=False,detail=None):
+def _event(text,nlp,*,question=False,request=False,variable=False,action=False,candidate=False,detail=None,modal_roles=False):
     """Compile a complete single dependency tree (including explicit passive).
 
     action=True parses a synthetic 'the actor must VERB ...' wrapper solely
@@ -155,6 +156,25 @@ def _event(text,nlp,*,question=False,request=False,variable=False,action=False,c
             if detail is not None and target_detail.get("nominal_predicate_collision_recovered"):
                 detail["object_nominal_collision_recovered"]=True
             obj=target[0];used|=target[1]
+        if modal_roles:
+            # Exact directional role bundle; no dropping adjuncts or treating
+            # a textual destination as a spatial-region proposition.
+            preps=[t for t in children if t.dep_=="prep"]
+            if preps:
+                endpoints={}
+                for prep in preps:
+                    role=norm(prep.text)
+                    if role not in {"from","to","into"} or role in endpoints:
+                        return _fail(detail,"modal_direction_role_unsupported",role=role)
+                    targets=[t for t in prep.children if t.dep_=="pobj"]
+                    if len(targets)!=1:return _fail(detail,"modal_direction_endpoint_cardinality",role=role)
+                    endpoint_detail={}
+                    endpoint=_np(targets[0],request=request,variable=variable,detail=endpoint_detail)
+                    if endpoint is None:return _fail(detail,"modal_direction_endpoint_unbound",role=role,argument=endpoint_detail)
+                    endpoints[role]=endpoint[0];used|=endpoint[1]|{prep.i}
+                if not direct or set(endpoints) not in ({"from","to"},{"from","into"}):
+                    return _fail(detail,"modal_direction_pair_incomplete")
+                obj="@roles:v1:"+json.dumps(dict(object=obj,**endpoints),sort_keys=True,separators=(",",":"))
         if action:
             if len(auxiliaries)!=1 or norm(auxiliaries[0].text)!="must" or root.tag_!="VB" or negatives:return _fail(detail,"action_scope")
             tense="action"
@@ -217,19 +237,31 @@ def compile_atom(text,nlp=None,*,question=False,request=False,variable=False,det
     if enabled():
         modal=parse_modal_surface(text,question=question)
         if modal:
-            subject=_identity(modal["subject"],request=request,variable=variable)
-            if subject is not None:
-                action=modal["action"]
-                event=_event("The semantic action actor must "+action+".",nlp,action=True) if nlp is not None else None
-                if event is None:
-                    parsed=parse_atom("The semantic action actor must "+action)
-                    if parsed and parsed["modality"]=="must":
-                        event=(subject,"event:"+VERBS[parsed["predicate"]][0].replace(" ","-")+":action",parsed["atom"][2],False,"asserted")
+            action=modal["action"]
+            action_detail={}
+            if nlp is not None:
+                # Preserve the actual subject surface and parse its nominal
+                # role together with the complete action. The explicit must
+                # wrapper is grammatical scaffolding, never a premise.
+                event=_event(modal["subject"]+" must "+action+".",nlp,
+                             action=True,request=request,variable=variable,
+                             modal_roles=True,detail=action_detail)
                 if event is not None:
-                    mode,negative=atom_mode(modal["operators"])
-                    if detail is not None:detail.update(reason="compiled_compositional_modal",operators=modal["operators"])
-                    return (subject,event[1],event[2],negative,mode)
-            return _fail(detail,"compositional_modal_unbound_action",operators=modal["operators"])
+                    subject=event[0]
+            else:
+                subject=_identity(modal["subject"],request=request,variable=variable)
+                event=None
+                if subject is not None:
+                    parsed=parse_atom("The semantic action actor must "+action)
+                    if parsed and parsed["modality"]=="must" and not parsed["atom"][3]:
+                        event=(subject,"event:"+VERBS[parsed["predicate"]][0].replace(" ","-")+":action",parsed["atom"][2],False,"asserted")
+                    else:action_detail["reason"]="controlled_action_unbound"
+                else:action_detail["reason"]="subject:unresolved_reference"
+            if event is not None:
+                mode,negative=atom_mode(modal["operators"])
+                if detail is not None:detail.update(reason="compiled_compositional_modal",operators=modal["operators"])
+                return (subject,event[1],event[2],negative,mode)
+            return _fail(detail,"compositional_modal_unbound_action",operators=modal["operators"],argument=action_detail)
         # A fully covered future event is not a legal obligation. Reuse the
         # exact dependency compiler's existing candidate path.
         if question and re.match(r"^will\b",text,re.I) and nlp is not None:
@@ -302,7 +334,7 @@ def _bound_atom(text,nlp,*,cls,detail=None):
     parsed=compile_atom(text,nlp,detail=detail)
     if parsed is None:return None
     if parsed[0]!=cls:return _fail(detail,"variable_subject_role_mismatch")
-    if parsed[2]==cls:return _fail(detail,"variable_object_identity_ambiguous")
+    if parsed[2]==cls or parsed[2].startswith("@roles:v1:"):return _fail(detail,"variable_object_identity_ambiguous")
     return (VAR,*parsed[1:])
 
 

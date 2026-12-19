@@ -303,6 +303,18 @@ def main():
                 other=bind_compiled(modal_rows,modal_graph,'Does the applicant have to support the proposal?','',
                                     release=app.foundation.release,scope={modal_id},nlp=nlp)
                 assert not other['proof_verified'],other
+                direction_text='The sender will have to send the parcel from France to Spain.'
+                direction_id='sun-direction-proof-p0001'
+                direction_rows=[dict(document_id=direction_id,chunk_text=direction_text)]
+                direction_graph=[dict(document_id=direction_id,source_sha256=sha256(direction_text.encode()).hexdigest(),
+                                      logical_compilation=source_compilation(direction_text,nlp))]
+                direction_query='Will the sender need to send the parcel from France to Spain?'
+                direction=bind_compiled(direction_rows,direction_graph,direction_query,'',release=app.foundation.release,scope={direction_id},nlp=nlp)
+                assert direction['proof_verified'] and direction['decision']=='yes',direction
+                reversed_direction=bind_compiled(direction_rows,direction_graph,'Will the sender need to send the parcel from Spain to France?','',release=app.foundation.release,scope={direction_id},nlp=nlp)
+                assert not reversed_direction['proof_verified'],reversed_direction
+                assert compile_atom('Will she need to send the parcel from France to Spain?',nlp,question=True,request=True) is None
+                print('SUN_DIRECTION_CONTROL='+json.dumps(dict(proof=direction['proof_verified'],reversed=reversed_direction['proof_verified'])),flush=True)
                 # Actual existing nodes get authored, explicit typed test inputs;
                 # no such world/interval facts are fabricated for raw questions.
                 modal=get('modal').decide(worlds_truth={'w1':True,'w2':False},accessible=['w1','w2']).public()
@@ -310,7 +322,7 @@ def main():
                 assert modal['detail']['possible'] and not modal['detail']['necessary'],modal
                 assert temporal['detail']['relation']=='before',temporal
                 receipt['compositional_control']=dict(proof=proof,distinct_mode=other,
-                    registry=available(),modal=modal,temporal=temporal)
+                    registry=available(),modal=modal,temporal=temporal,direction=direction,reversed_direction=reversed_direction)
                 save()
                 print('SUN_COMPOSITIONAL_CONTROL='+json.dumps(dict(proof=proof['proof_verified'],distinct_mode=other['proof_verified'],nodes=len(available()))),flush=True)
             # Held-out multi-chunk control. Start from exactly one authorized
