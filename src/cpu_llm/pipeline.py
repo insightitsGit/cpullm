@@ -1479,7 +1479,17 @@ class Appliance:
                 and not any((discover, imagine, deep, math, finance))
                 and self.guard.check(raw_message).decision == 'allow'):
             result = fallback.apply(raw_message, result)
-        return finish_invention_response(result)
+        result = finish_invention_response(result)
+        # Optional post-engine specialist: original response, verification and
+        # any authorized fallback have completed. Never replace their answer.
+        if (os.getenv('CPU_LLM_SEMANTIC_NODE') == '1' and recovery is None
+                and not specialist and propositions is None and session_id is None
+                and prefix is None and not any((discover, imagine, deep, math, finance))
+                and not (fallback is not None and fallback.enabled)):
+            from cpu_llm.semantic_understanding_node import attach_semantic_understanding
+            result = attach_semantic_understanding(self, raw_message, content, result,
+                                                   context=inference_context, options=options)
+        return result
 
     def _ask_single(
         self,
