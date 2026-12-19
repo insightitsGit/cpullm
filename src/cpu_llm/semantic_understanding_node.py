@@ -1,0 +1,172 @@
+"""Opt-in post-engine semantic understanding specialist (shadow mode).
+
+The original reply is authoritative. Reuse the experimental scenario provider
+only after the ordinary request is unresolved. The provider may return a
+replayed proof, but this boundary never promotes it or writes knowledge.
+"""
+from copy import deepcopy
+from hashlib import sha256
+import os
+import re
+
+from cpu_llm.access import source_allowed
+
+SCHEMA = 'semantic-understanding-node-v1'
+FLAG = 'CPU_LLM_SEMANTIC_NODE'
+_UNRESOLVED = frozenset({'partial', 'insufficient_evidence', 'unsupported'})
+_SPECIAL = ('discover', 'imagine', 'deep', 'math', 'finance', 'payment',
+            'authority', 'objective', 'hypothesis', 'causal_graph', 'session_id',
+            'account', 'grade', 'child_safety', '_retrieval_hint', '_retained_hits',
+            '_response_budget', 'as_of')
+_PROTECTED = frozenset({'blocked', 'unavailable', 'conflicting', 'contradicted',
+                        'needs_clarification', 'cancelled', 'answered', 'evidence_quote',
+                        'derived_inference', 'computed', 'computed_approximate'})
+
+
+def enabled():
+    return os.getenv(FLAG) == '1'
+
+
+def legacy_scenario_enabled():
+    """The research interceptor is never the primary path in node mode."""
+    return not enabled() and os.getenv('CPU_LLM_SCENARIO_EVIDENCE') == '1'
+
+
+def _status(result):
+    reply = result.get('reply') or {}
+    return result.get('answer_status') or reply.get('answer_status') or result.get('status')
+
+
+def _eligible(result, options):
+    if not isinstance(result, dict) or _status(result) not in _UNRESOLVED:
+        return False
+    if result.get('semantic_understanding') is not None or result.get('task_results') is not None:
+        return False
+    if result.get('needs_clarification') or result.get('answer_evidence') or result.get('access_error'):
+        return False
+    if result.get('guard_decision') not in (None, 'allow') or result.get('proof_verified'):
+        return False
+    if any((result.get(k) or {}).get('proof_verified') for k in ('condition_binding', 'logical_compilation')):
+        return False
+    if any(s in _PROTECTED for s in (result.get('status'), (result.get('reply') or {}).get('answer_status'),
+                                     (result.get('judgment') or {}).get('outcome'))):
+        return False
+    if (result.get('request_plan') or {}).get('status') in {'multi', 'limit_exceeded'}:
+        return False
+    if re.search(r'budget|limit|timeout|deadline|cancel', str(result.get('stop_reason') or ''), re.I):
+        return False
+    if options.get('realization', 'deterministic') != 'deterministic':
+        return False
+    if options.get('as_of') is not None or any(options.get(k) for k in _SPECIAL):
+        return False
+    return True
+
+
+def _receipt(status, baseline, **fields):
+    return dict(schema=SCHEMA, status=status, baseline_status=_status(baseline),
+                mode='shadow', promotion='blocked', index_write=False, **fields)
+
+
+def _scope_ok(value, rows, scope):
+    """Every explicit source reference must be from this same scoped retrieval."""
+    if isinstance(value, dict):
+        if 'document_id' in value:
+            doc = value['document_id']
+            if not isinstance(doc, str) or doc not in rows or not source_allowed(doc, scope):
+                return False
+        return all(_scope_ok(v, rows, scope) for v in value.values())
+    if isinstance(value, (tuple, list)):
+        return all(_scope_ok(v, rows, scope) for v in value)
+    return True
+
+
+def _proof_evidence_ok(evidence, rows):
+    if not isinstance(evidence, list) or not evidence:
+        return False
+    for e in evidence:
+        if not isinstance(e, dict) or e.get('document_id') not in rows:
+            return False
+        text = rows[e['document_id']]
+        start, end = e.get('start'), e.get('end')
+        if type(start) is not int or type(end) is not int or not 0 <= start < end <= len(text):
+            return False
+        if text[start:end] != e.get('quote') or sha256(text.encode()).hexdigest() != e.get('source_sha256'):
+            return False
+    return True
+
+
+def _candidate_receipt(candidate, baseline, app, context):
+    scope = None if context is None else context.allowed_sources
+    if not isinstance(candidate, dict) or candidate.get('tenant_id') != app.tenant_id:
+        return _receipt('invalid_candidate', baseline)
+    if context is not None and (candidate.get('caller_id') != context.caller_id or candidate.get('request_id') != context.request_id):
+        return _receipt('invalid_candidate', baseline)
+    rows = {}
+    for r in candidate.get('passages') or []:
+        doc, text = r.get('document_id'), r.get('chunk_text')
+        if not isinstance(doc, str) or not isinstance(text, str) or not source_allowed(doc, scope):
+            return _receipt('invalid_candidate', baseline)
+        if doc in rows and rows[doc] != text:
+            return _receipt('invalid_candidate', baseline)
+        rows[doc] = text
+    if _status(candidate) in {'blocked', 'unavailable'}:
+        return _receipt('provider_unavailable', baseline)
+    selected = {k: candidate[k] for k in ('semantic_query_graph', 'relation_context', 'condition_binding',
+                                         'logical_compilation', 'scenario_retrieval') if k in candidate}
+    evidence = candidate.get('answer_evidence') or []
+    base_ids = (selected.get('scenario_retrieval') or {}).get('base_ids') or []
+    if any(doc not in rows or not source_allowed(doc, scope) for doc in base_ids):
+        return _receipt('invalid_candidate', baseline)
+    if not _scope_ok([selected, evidence], rows, scope):
+        return _receipt('invalid_candidate', baseline)
+    binding = selected.get('condition_binding') or {}
+    replayed = binding.get('proof_verified') is True
+    if replayed:
+        status, decision = binding.get('status'), binding.get('decision')
+        shaped = (status == 'verified_under_assumptions' and decision in {'yes', 'no'} and bool(binding.get('proof'))
+                  or status == 'verified_conditional' and decision == 'conditional'
+                  and binding.get('conditional_implication_only') is True and bool(binding.get('branches')))
+        if not shaped or _status(candidate) != 'derived_inference' or not _proof_evidence_ok(evidence, rows):
+            return _receipt('invalid_candidate', baseline)
+    return _receipt('candidate_ready' if rows else 'no_evidence', baseline,
+                    source_ids=list(rows), candidate_status=_status(candidate),
+                    verifier_replayed_candidate=replayed,
+                    candidate_decision=binding.get('decision') if replayed else None,
+                    candidate_evidence=deepcopy(evidence) if replayed else [],
+                    trace=deepcopy(selected))
+
+
+def attach_semantic_understanding(app, raw_message, message, baseline, *, context, options, provider=None):
+    """Attach exactly one optional receipt after the existing answer is finalized.
+
+    Call only at the authenticated ordinary API boundary. No result fields are
+    changed, even when the candidate checker verifies a different conclusion.
+    No request-local process environment changes or automatic answer retries.
+    """
+    if not enabled() or not _eligible(baseline, options):
+        return baseline
+    if context is not None and (context.tenant_id != app.tenant_id or not context.allowed_sources):
+        return baseline
+    try:
+        guard = getattr(app, 'guard', None)
+        if guard is None or any(guard.check(s).decision != 'allow' for s in dict.fromkeys((raw_message, message))):
+            return baseline
+        from cpu_llm.scenario_context import parse_scenario, execute_scenario
+        plan = parse_scenario(message)
+        if plan is None:
+            return baseline
+        foundation = getattr(app, 'foundation', None)
+        graph = getattr(app, 'knowledge_graph', None)
+        index_store = getattr(getattr(app, 'index', None), 'foundation', None)
+        graph_store = getattr(graph, 'foundation', None)
+        release = getattr(foundation, 'release', None)
+        if (not release or getattr(index_store, 'release', None) != release
+                or getattr(graph_store, 'release', None) != release
+                or os.getenv('CPU_LLM_SEMANTIC_QUERY_GRAPH') != '1'):
+            return dict(baseline, semantic_understanding=_receipt('not_configured', baseline))
+        candidate = (provider or execute_scenario)(app, raw_message, plan, context, options)
+        receipt = _candidate_receipt(candidate, baseline, app, context)
+    except Exception as error:
+        # Optional capability must not erase a valid baseline or disclose exception text.
+        receipt = _receipt('provider_error', baseline, error_kind=type(error).__name__)
+    return dict(baseline, semantic_understanding=receipt)
