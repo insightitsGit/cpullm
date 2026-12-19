@@ -213,6 +213,30 @@ def compile_atom(text,nlp=None,*,question=False,request=False,variable=False,det
     if not variable and _RESERVED.search(text):return _fail(detail,"reserved_internal_identifier")
     if question and not text.endswith("?"):return _fail(detail,"not_polar_question")
     if not question and text.endswith("."):text=text[:-1].strip()
+    from cpu_llm.compositional_semantics import enabled,parse_modal_surface,atom_mode
+    if enabled():
+        modal=parse_modal_surface(text,question=question)
+        if modal:
+            subject=_identity(modal["subject"],request=request,variable=variable)
+            if subject is not None:
+                action=modal["action"]
+                event=_event("The semantic action actor must "+action+".",nlp,action=True) if nlp is not None else None
+                if event is None:
+                    parsed=parse_atom("The semantic action actor must "+action)
+                    if parsed and parsed["modality"]=="must":
+                        event=(subject,"event:"+VERBS[parsed["predicate"]][0].replace(" ","-")+":action",parsed["atom"][2],False,"asserted")
+                if event is not None:
+                    mode,negative=atom_mode(modal["operators"])
+                    if detail is not None:detail.update(reason="compiled_compositional_modal",operators=modal["operators"])
+                    return (subject,event[1],event[2],negative,mode)
+            return _fail(detail,"compositional_modal_unbound_action",operators=modal["operators"])
+        # A fully covered future event is not a legal obligation. Reuse the
+        # exact dependency compiler's existing candidate path.
+        if question and re.match(r"^will\b",text,re.I) and nlp is not None:
+            event=_event(text,nlp,question=True,request=request,variable=variable,candidate=True)
+            if event and event[4]=="unresolved:will":
+                if detail is not None:detail.update(reason="compiled_future_event",operators=["future"])
+                return (*event[:4],"compositional:v1:future")
     permission=_permission(text,nlp,request=request,variable=variable,question=question)
     if permission:
         if detail is not None:detail["reason"]="compiled_explicit_permission"
@@ -375,3 +399,4 @@ def instantiate(rule,entities):
         return
     for e in sorted(entities):
         yield dict(head=bind(rule["head"],e),premises=tuple(bind(a,e) for a in rule["premises"]),exceptions=tuple(bind(a,e) for a in rule["exceptions"]))
+

@@ -54,3 +54,31 @@ row budgets, and source hash replay. Run existing baseline regressions
 without the feature, native with the feature and compare the full 24 cases.
 Report leaf compilation, source rule counts and exact proof controls
 separately. A passing control does not demonstrate new benchmark accuracy.
+
+## Existing 18-node orchestration
+
+Reuse the registered nodes, with explicit prerequisites, and never synthesize
+a possible world, probability, spatial region, temporal interval or confidence
+just to activate one. Modal and temporal are exercised in authored native
+controls with actual typed world/interval inputs. In raw language interpretation,
+the compositional node reports *compiled leaf coverage*, not truth; deductive
+and nonmonotonic remain in the existing proof/checker pipeline. Causal and
+analogical remain in existing dynamic chain review. The language-plan receipt
+exposes the actual 18-node registry and gated inputs for the remaining nodes:
+fuzzy (membership), probabilistic (calibration), inductive (observations),
+abductive (competing hypotheses), counterfactual (intervention model),
+rough-set (universe/equivalence), evidential (mass assignments), case-based
+(comparable cases), argumentation (attack edges), modal (world truth),
+temporal (intervals/trace), spatial (region sets), possibilistic (distribution).
+Directional roles are ordered textual roles, not RCC-8 region sets.
+
+## First implementation boundary
+
+Implemented shared typed modal parsing (including exact operator atoms for
+role-complete supported actions), source IR sidecar, source qualified polarity
+correction, direction and possessive candidates and bounded initial colon-list
+sibling discovery. The old default is off. Existing full-rule replay remains
+unchanged; no source text or answer is inferred from adjacency. The original
+protected clarification gate, generic actor binding, full possessive/coreference
+resolution, temporal/exception calculus, and list-rule admission still need
+distinct implementation/validation. They are documented, not claimed solved.

@@ -94,7 +94,20 @@ def extract_qualified(document_id, text, store, model_version=None):
             # nested conditions. No attempted logical normalization.
             qualifications.append(dict(marker=trailing[0].casefold(),text=body[trailing.start():].strip()))
             body=body[:trailing.start()].rstrip(" ,;")
+        from cpu_llm.compositional_semantics import enabled,parse_modal_surface
+        modal_ir=parse_modal_surface(body) if enabled() else None
         match=_RELATION.fullmatch(body)
+        if modal_ir and "necessity" in modal_ir["operators"]:
+            subject,obj=modal_ir["subject"],modal_ir["action"]
+            if store.predicate("obligation") and endpoint_terms(subject+" "+obj):
+                ops=modal_ir["operators"]
+                polarity="negative" if ops[0]=="not" else "unresolved" if "not" in ops else "positive"
+                records.append(dict(document_id=document_id,subject=subject,predicate="obligation",object=obj,
+                    predicate_surface=modal_ir["surface"],polarity=polarity,modality=":".join(ops),modal_operators=ops,
+                    qualifications=qualifications,quote=quote,start=start,end=start+len(quote),source_sha256=digest,
+                    foundation_release=store.release,model_version=model_version,status="qualified_relation_candidate",reasoning_admission=False))
+            if len(records)>=64:break
+            continue
         if match:
             predicate=next(p for p in _SURFACES if match[p])
             surface=match["verb"]
@@ -140,3 +153,4 @@ def relevance(record, profile):
     if record.get("predicate") not in profile.get("predicates", ()):
         return 0
     return len(set(profile.get("terms",())).intersection(endpoint_terms(record["subject"]+" "+record["object"])))
+

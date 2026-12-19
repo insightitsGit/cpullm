@@ -83,6 +83,9 @@ def source_graph(text, nlp=None):
                                  premises=c["premises"],exceptions=c["exceptions"],condition_marker=c["marker"]))
     result=dict(schema=SCHEMA,origin="source_candidate",source_sha256=sha256(text.encode()).hexdigest(),
                 frames=(frames+_dependency_frames(text,"source_candidate",nlp))[:MAX_FRAMES],parser="dependency+ground" if nlp is not None else "ground")
+    from cpu_llm.compositional_semantics import enabled,inspect_composition
+    if enabled():
+        result["compositional_ir"]=inspect_composition(text,result["frames"])
     if os.getenv("CPU_LLM_LOGICAL_COMPILER")=="1":
         from cpu_llm.logical_compiler import source_compilation
         result["logical_compilation"]=source_compilation(text,nlp)
@@ -204,3 +207,4 @@ def align_candidates(prompt, stored, graph):
                     exact_roles=exact_roles,same_predicate=same_predicate,channels=signals,reasoning_admission=False)))
     candidates.sort(key=lambda c:c[0],reverse=True)
     return [c[1] for c in candidates[:12]]
+

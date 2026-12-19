@@ -135,11 +135,25 @@ def build_language_plan(question,scenario,semantic,stored,rows,*,scope,nlp=None,
             notes.append(dict(document_id=doc,source_sha256=source["source_sha256"],phrase_masks=masks))
         if len(notes)>=MAX_SOURCE_NOTES:break
     replayable=grammar=="explicit_conjunction" and not context and len(leaves)==2 and all(l["atom"] for l in leaves)
-    return dict(schema=SCHEMA,status="interpreted_candidate",grammar=grammar,lexicon=lex,
+    result=dict(schema=SCHEMA,status="interpreted_candidate",grammar=grammar,lexicon=lex,
         context=context,condition=condition,boundaries=boundaries,leaves=leaves,references=references,
         actions=actions,modal_markers=[_span(question,*m.span()) for m in _MODAL.finditer(question)],
         source_annotations=notes,search_targets=targets[:2],replayable=bool(replayable),
         reasoning_admission=False,promotion="blocked",index_write=False)
+
+    from cpu_llm.compositional_semantics import enabled,inspect_composition,node_plan
+    if enabled():
+        frames=(semantic or {}).get("frames",[])
+        result["compositional_ir"]=inspect_composition(question,[f for f in frames if f.get("origin")=="query_goal"])
+        result["scenario_ir"]=inspect_composition(scenario,[f for f in frames if f.get("origin")=="user_assumption"])
+        result["source_ir_summary"]=[]
+        for source in stored[:40]:
+            doc=source.get("document_id");text=by_id.get(doc);ir=source.get("compositional_ir") or {}
+            if isinstance(text,str) and source.get("source_sha256")==sha256(text.encode()).hexdigest()==ir.get("text_sha256"):
+                result["source_ir_summary"].append(dict(document_id=doc,source_sha256=source["source_sha256"],
+                    modals=len(ir.get("modals",[])),scopes=len(ir.get("scopes",[])),directions=len(ir.get("directions",[]))))
+        result["node_plan"]=node_plan(result["compositional_ir"],result)
+    return result
 
 
 def replay_separable_goals(plan,rows,stored,scenario,*,release,scope,nlp,verify=None):

@@ -109,6 +109,7 @@ def execute_scenario(app, original, plan, context, options):
     # The legacy scenario interceptor stays unchanged; no mutable resonance ranking.
     initial=base
     resonance=None
+    section=None
     if os.getenv("CPU_LLM_SEMANTIC_NODE")=="1":
         from cpu_llm.semantic_resonance import recall_for_sun
         initial,resonance=recall_for_sun(app,full,base,allowed=allowed,as_of=as_of)
@@ -117,6 +118,12 @@ def execute_scenario(app, original, plan, context, options):
     if os.getenv("CPU_LLM_SEMANTIC_NODE")=="1":
         from cpu_llm.semantic_hops import MAX_ROWS
         hits=hits[:MAX_ROWS]
+        from cpu_llm.compositional_semantics import enabled
+        if enabled():
+            from cpu_llm.semantic_section_scope import hydrate_section_candidates
+            hits,section=hydrate_section_candidates(app,hits,allowed=allowed,as_of=as_of,limit=MAX_ROWS-len(hits))
+            if diagnostics:
+                diagnostics.emit("section_scope",**section)
         retained={r["document_id"] for r in hits}
         resonance["sources"]=[r for r in resonance["sources"] if r["document_id"] in retained]
         if diagnostics:
@@ -143,6 +150,8 @@ def execute_scenario(app, original, plan, context, options):
             if hits else "I could not retrieve relevant source evidence to establish a decision.")))
     if resonance is not None:
         result["scenario_retrieval"]["resonance"]=resonance
+    if section is not None:
+        result["scenario_retrieval"]["section_scope"]=section
     if semantic is not None:
         from cpu_llm.semantic_query_graph import align_candidates
         stored=graph.semantic_for_documents(hits,allowed=allowed) if graph is not None and hasattr(graph,"semantic_for_documents") and as_of is None else []

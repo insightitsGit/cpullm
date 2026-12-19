@@ -152,6 +152,18 @@ def _candidate_receipt(candidate, baseline, app, context):
             start,end=mask.get('start'),mask.get('end')
             if type(start) is not int or type(end) is not int or not 0<=start<end<=len(rows[doc]) or rows[doc][start:end]!=mask.get('text'):
                 return _receipt('invalid_candidate', baseline)
+    for note in language.get('source_ir_summary',[]):
+        doc=note.get('document_id')
+        if doc not in rows or sha256(rows[doc].encode()).hexdigest()!=note.get('source_sha256'):
+            return _receipt('invalid_candidate', baseline)
+    section=(selected.get('scenario_retrieval') or {}).get('section_scope') or {}
+    if section and (section.get('promotion')!='blocked' or section.get('index_write') is not False):
+        return _receipt('invalid_candidate', baseline)
+    for ref in section.get('sources',[]):
+        doc=ref.get('document_id');anchor=ref.get('anchor_id')
+        if (doc not in rows or anchor not in rows or not source_allowed(anchor,scope)
+                or sha256(rows[doc].encode()).hexdigest()!=ref.get('source_sha256')):
+            return _receipt('invalid_candidate', baseline)
     diagnostic = selected.get('semantic_diagnostics') or {}
     if diagnostic:
         if diagnostic.get('promotion') != 'blocked' or diagnostic.get('index_write') is not False:

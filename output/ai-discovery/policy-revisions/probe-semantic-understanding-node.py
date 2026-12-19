@@ -147,7 +147,12 @@ def main():
         compiler=(trace.get('logical_compilation') or {}).get('logical_compiler') or {}
         chains=hops.get('dynamic_chains',[])
         language=trace.get('semantic_language_plan') or {}
-        language_summary=dict(status=language.get('status','missing'),grammar=language.get('grammar'),
+        ir=language.get('compositional_ir') or {}
+        language_summary=dict(modal_stacks=len(ir.get('modals',[])),source_ir_rows=len(language.get('source_ir_summary',[])),
+            source_modal_stacks=sum(r.get('modals',0) for r in language.get('source_ir_summary',[])),
+            section_rows=len((trace.get('scenario_retrieval',{}).get('section_scope') or {}).get('sources',[])),
+            node_readings=[dict(node=n.get('node'),status=n.get('status')) for n in (language.get('node_plan') or {}).get('readings',[])],
+            status=language.get('status','missing'),grammar=language.get('grammar'),
             leaves=len(language.get('leaves',[])),compiled_leaves=sum(bool(l.get('atom')) for l in language.get('leaves',[])),
             actions=len(language.get('actions',[])),phrase_masks=len((language.get('lexicon') or {}).get('phrase_masks',[])),
             references=len(language.get('references',[])),targets=[t.get('kind') for t in language.get('search_targets',[])],
@@ -281,6 +286,33 @@ def main():
             receipt['language_control']=dict(plan=language,replays=replays)
             save()
             print('SUN_LANGUAGE_CONTROL='+json.dumps(dict(compiled=len(language['leaves']),replays=replays)),flush=True)
+            # New modal atom proof: authored exact source, no benchmark labels.
+            if os.getenv('CPU_LLM_COMPOSITIONAL_COMPILER')=='1':
+                from cpu_llm.logical_compiler import source_compilation,compile_atom
+                from cpu_llm.logical_binding import bind_compiled
+                from cpu_llm.reasoning.registry import get,available
+                modal_text='The applicant will have to support the proposal.'
+                modal_id='sun-modal-proof-p0001'
+                modal_rows=[dict(document_id=modal_id,chunk_text=modal_text)]
+                modal_graph=[dict(document_id=modal_id,source_sha256=sha256(modal_text.encode()).hexdigest(),
+                                  logical_compilation=source_compilation(modal_text,nlp))]
+                modal_query='Will the applicant need to support the proposal?'
+                proof=bind_compiled(modal_rows,modal_graph,modal_query,'',release=app.foundation.release,scope={modal_id},nlp=nlp)
+                assert proof['proof_verified'] and proof['decision']=='yes',proof
+                # Possibility of necessity cannot imply future necessity.
+                other=bind_compiled(modal_rows,modal_graph,'Does the applicant have to support the proposal?','',
+                                    release=app.foundation.release,scope={modal_id},nlp=nlp)
+                assert not other['proof_verified'],other
+                # Actual existing nodes get authored, explicit typed test inputs;
+                # no such world/interval facts are fabricated for raw questions.
+                modal=get('modal').decide(worlds_truth={'w1':True,'w2':False},accessible=['w1','w2']).public()
+                temporal=get('temporal').decide(interval_a=(0,1),interval_b=(2,3)).public()
+                assert modal['detail']['possible'] and not modal['detail']['necessary'],modal
+                assert temporal['detail']['relation']=='before',temporal
+                receipt['compositional_control']=dict(proof=proof,distinct_mode=other,
+                    registry=available(),modal=modal,temporal=temporal)
+                save()
+                print('SUN_COMPOSITIONAL_CONTROL='+json.dumps(dict(proof=proof['proof_verified'],distinct_mode=other['proof_verified'],nodes=len(available()))),flush=True)
             # Held-out multi-chunk control. Start from exactly one authorized
             # goal rule, then use an explicit rule premise as a retrieval target.
             # The fixture selects only the starting chunk, never the conclusion.
@@ -408,6 +440,9 @@ def main():
     assert all(status in {'recalled','no_new_candidates','no_seed','guard_blocked','not_configured'} for r in diagnostic_rows for status in r['evidence_coverage']['ledger_hop_statuses']), 'hop ledger error'
     assert sum(r['evidence_coverage']['ledger_reads']>0 for r in diagnostic_rows)>2, 'ledger activation has not improved over prior two cases'
     assert all(r['language_plan']['status']=='interpreted_candidate' for r in diagnostic_rows), 'missing language plan'
+    if os.getenv('CPU_LLM_COMPOSITIONAL_COMPILER')=='1':
+        assert all(r['language_plan']['source_ir_rows']>0 for r in diagnostic_rows), 'missing ingestion compositional IR'
+        print('SUN_COMPOSITIONAL_COVERAGE='+json.dumps({k:sum(r['language_plan'][k] for r in diagnostic_rows) for k in ('modal_stacks','source_ir_rows','source_modal_stacks','section_rows')}),flush=True)
     print('SUN_LANGUAGE_SUMMARY='+json.dumps(dict(cases=len(diagnostic_rows),grammars=dict(Counter(r['language_plan']['grammar'] for r in diagnostic_rows)),
         compiled_leaves=sum(r['language_plan']['compiled_leaves'] for r in diagnostic_rows),
         phrase_masks=sum(r['language_plan']['phrase_masks'] for r in diagnostic_rows),
