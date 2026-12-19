@@ -1,0 +1,29 @@
+Can a CPU engine find a research hypothesis no one has written down yet?
+
+I spent the last while testing exactly that — and I want to share both the result and, more importantly, the method, because the method is the real story.
+
+Most people reach for a generative LLM to "brainstorm hypotheses." The problem: a generative model will happily invent a mechanism AND invent the citations to support it. For science, that's worse than useless.
+
+So I used a different kind of tool — CPU-LLM, a CPU-first evidence engine, not a generative model. Here's the pipeline:
+
+🔹 Ingest ~100 real PubMed abstracts on a topic — nothing but primary literature.
+🔹 Frontier node parses the actual prose, extracts cause→effect relationships, and enumerates combinations the sources support but no single paper connects.
+🔹 Deepen node attaches the exact supporting quote to every link, lists confounders pulled from the corpus, and drafts a test plan.
+🔹 An independent oracle (sharing none of the engine's code) checks: has anyone published these terms together? Zero co-occurrence = unstudied.
+🔹 I apply the biological-plausibility filter a machine can't — and kill the bad leads.
+
+That last step matters. The same run also proposed pairing a mammalian enzyme with a crustacean immune gene. Zero co-occurrence — but it's a category error, not a discovery. A human has to catch that. Machine proposes and grounds; human judges; the wet lab decides truth.
+
+What survived is a genuinely unstudied convergence:
+
+👉 High dietary sodium and high blood glucose each drive vascular smooth-muscle-cell aging, and each activates the same osmotic-stress sensor, NFAT5. Nobody has tested whether they compound through that shared hub.
+
+Every piece is published. The combination isn't. There's even an existing inhibitor (KRN5) to test it with a simple 2×2 experiment.
+
+I've written it up as a short preprint — stated honestly as an unverified hypothesis for expert triage, not a finding. If you work on vascular aging, diabetes, or NFAT5/TonEBP biology, I'd genuinely value your critique. 📄 (PDF attached)
+
+The headline isn't "AI discovered X." It's this: evidence-grounded machines can surface real, testable gaps in the literature — with citations you can audit — and leave the judgment where it belongs: with us.
+
+What unstudied convergence is hiding in your field's literature?
+
+#ComputationalBiology #HypothesisGeneration #VascularBiology #NFAT5 #ScientificAI #Senescence #OpenScience #DrugDiscovery #ResearchMethods
