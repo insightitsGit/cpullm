@@ -1,0 +1,61 @@
+{
+  "purpose": "Evaluation-only structured annotations of seven previously full-evidence cases, not reviewed production rules or answer labels. Each goal may be a deliberately narrower proposition. Never use these annotations in ingest, retrieval, generation, or runtime verification.",
+  "cases": [
+    {
+      "id": "dev-136", "goal": ["company", "event:file:action", "two tax returns for dormant and trading periods", false, "obligation"],
+      "scope": "The heading supplies a condition, not an unconditional obligation. Temporal after entails not before for the same registration and reference date.",
+      "assumptions": [{"atom": ["company", "registered_after", "accounting reference date", false, "asserted"], "span": "we registered the company for Corporation Tax after our accounting reference date"}],
+      "rules": [{"head": ["company", "event:file:action", "two tax returns for dormant and trading periods", false, "obligation"], "premises": [["company", "registered_after", "accounting reference date", false, "asserted"]], "source": [{"index": 47, "anchor": "You didn’t register for Corporation Tax before your accounting reference date"}, {"index": 48, "anchor": "You must file 2 tax returns"}], "note": "After is sufficient to satisfy not-before; heading binds the body to that condition."}],
+      "cues": [{"where": "question", "surface": "have to", "candidate": "obligation"}, {"where": "source", "index": 48, "surface": "must", "candidate": "obligation"}],
+      "limitations": ["Temporal comparison normalized by annotator; company identity and section applicability not verified by runtime."]
+    },
+    {
+      "id": "dev-163", "goal": ["applicant", "event:appeal:action", "refused application decision in writing to HMRC within 30 days", false, "permission"],
+      "scope": "Permission is scoped to the refusal section and to the appeal method/deadline. Belief that the decision is wrong is not assumed from the request.",
+      "assumptions": [{"atom": ["application", "has_state", "refused", false, "asserted"], "span": "our application was refused by the HMRC"}],
+      "rules": [{"head": ["applicant", "event:appeal:action", "refused application decision in writing to HMRC within 30 days", false, "permission"], "premises": [["application", "has_state", "refused", false, "asserted"], ["applicant", "believes", "decision wrong", false, "asserted"]], "source": [{"index": 56, "anchor": "If your application is refused"}, {"index": 58, "anchor": "You can appeal in writing to HMRC within 30 days of their decision if you think it’s wrong"}], "note": "Deadline is part of the constrained action; belief is a premise."}],
+      "cues": [{"where": "question", "surface": "can", "candidate": "permission"}, {"where": "source", "index": 58, "surface": "can", "candidate": "permission"}],
+      "limitations": ["Narrow conditional permission only; not an assertion that current deadline is satisfied or applicant believes decision wrong."]
+    },
+    {
+      "id": "dev-4", "goal": ["owner", "event:pay:action", "capital gains tax on sale of current property", false, "obligation"],
+      "scope": "Hypothetical sale; classification of main home and profit are not established. The affirmative rule uses both profit and not-main-home.",
+      "assumptions": [{"atom": ["owner", "event:sell:hypothetical", "current property", false, "asserted"], "span": "if I sell my current home" , "origin": "question_hypothesis"}],
+      "rules": [{"head": ["owner", "event:pay:action", "capital gains tax on sale of current property", true, "obligation"], "premises": [["owner", "event:sell:hypothetical", "current property", false, "asserted"], ["current property", "has_state", "main home", false, "asserted"]], "source": [{"index": 30, "anchor": "You don’t pay Capital Gains Tax when you sell your home."}], "note": "Home interpreted as main home in contrast with the adjacent sentence."}, {"head": ["owner", "event:pay:action", "capital gains tax on sale of current property", false, "obligation"], "premises": [["owner", "event:sell:hypothetical", "current property", false, "asserted"], ["current property", "has_state", "main home", true, "asserted"], ["owner", "makes", "profit on sale", false, "asserted"]], "source": [{"index": 30, "anchor": "You do pay it if you make a profit when you sell a property that isn’t your main home."}], "note": "No profit or main-home status is assumed."}],
+      "cues": [{"where": "question", "surface": "Will", "candidate": "obligation"}, {"where": "source", "index": 30, "surface": "if", "candidate": "condition"}],
+      "limitations": ["Narrow hypothetical; source section and later nomination rule need full applicability analysis before any decision."]
+    },
+    {
+      "id": "dev-95", "goal": ["HMRC", "event:close:future", "employer PAYE scheme", false, "asserted"],
+      "scope": "The source gives a 120-day condition and a new-employer condition. Failure to pay alone does not establish both deadline and no report.",
+      "assumptions": [{"atom": ["employer", "has", "PAYE scheme", false, "asserted"], "span": "I registered for PAYE scheme"}, {"atom": ["employer", "event:pay:past", "HMRC", true, "asserted"], "span": "could not pay HMRC"}],
+      "rules": [{"head": ["HMRC", "event:close:future", "employer PAYE scheme", false, "asserted"], "premises": [["employer", "has_state", "new employer", false, "asserted"], ["employer", "event:report:within_120_days", "HMRC", true, "asserted"], ["employer", "event:pay:within_120_days", "HMRC", true, "asserted"]], "source": [{"index": 20, "anchor": "HMRC will close your PAYE scheme if you’re a new employer and you do not send a report to or pay HMRC in 120 days."}], "note": "Both negative conditions are conservative sufficient conditions; not claiming necessary or exhaustive logical interpretation of the coordination."}],
+      "cues": [{"where": "source", "index": 20, "surface": "if", "candidate": "condition"}],
+      "limitations": ["No elapsed time or reporting status asserted; scope of negated coordination requires validation."]
+    },
+    {
+      "id": "dev-104", "goal": ["boat", "is_a", "passenger ship", false, "asserted"],
+      "scope": "Classification subgoal only. Seats and actual carried passengers are different attributes. Inland safety obligations are independent of this classification.",
+      "assumptions": [{"atom": ["boat", "has", "10 seats", false, "asserted"], "span": "a 10-seat foot passenger ferry"}],
+      "rules": [{"head": ["boat", "is_a", "passenger ship", false, "asserted"], "premises": [["boat", "carries", "more than 12 passengers", false, "asserted"]], "source": [{"index": 79, "anchor": "A passenger ship is a ship of any description that carries more than 12 passengers."}, {"index": 89, "anchor": "A passenger ship is a vessel that carries more than 12 passengers."}], "note": "Only positive definitional direction tested; no converse, seat-count equivalence, or numeric inference assumed."}],
+      "cues": [{"where": "question", "surface": "qualify", "candidate": "is_a"}, {"where": "source", "index": 89, "surface": "is", "candidate": "is_a"}],
+      "limitations": ["No inference from number of seats to actual passengers; separate safety requirements not answered."]
+    },
+    {
+      "id": "dev-17", "goal": ["foster parents", "has", "paid leave for foster care training", false, "asserted"],
+      "scope": "Time off for caring, adoption pay and leave, and paid training leave are distinct. No rule explicitly establishes paid training leave in annotated spans.",
+      "assumptions": [{"atom": ["foster parents", "is_a", "foster parents", false, "asserted"], "span": "are foster parents"}],
+      "rules": [{"head": ["foster parents", "has", "statutory time off for care of foster children", true, "asserted"], "premises": [["foster parents", "is_a", "foster parents", false, "asserted"]], "source": [{"index": 6, "anchor": "You do not have a statutory right to time off work to care for foster children."}], "note": "Not equivalent to paid training leave."}, {"head": ["foster parents", "has", "adoption pay and leave from placement", false, "asserted"], "premises": [["foster parents", "has_state", "fostering for adoption", false, "asserted"]], "source": [{"index": 7, "anchor": "If you’re fostering for adoption you’ll be entitled to adoption pay and leave from when the child comes to live with you."}], "note": "Adoption condition is unknown."}],
+      "cues": [{"where": "question", "surface": "eligible", "candidate": "permission"}, {"where": "source", "index": 7, "surface": "entitled", "candidate": "permission"}],
+      "limitations": ["Purpose mismatch; abstention is a diagnostic result, not a scored benchmark answer."]
+    },
+    {
+      "id": "dev-168", "goal": ["candidate", "event:request:action", "exam result review via school or college", false, "permission"],
+      "scope": "Narrow review-route subgoal, not unrestricted personal appeal to Ofqual. Distinguish actor and procedure.",
+      "assumptions": [{"atom": ["candidate", "has", "A level result", false, "asserted"], "span": "on my A levels"}],
+      "rules": [{"head": ["candidate", "event:request:action", "exam result review via school or college", false, "permission"], "premises": [["candidate", "has", "A level result", false, "asserted"]], "source": [{"index": 16, "anchor": "You can challenge the result of a GCSE, AS level or A level exam."}, {"index": 19, "anchor": "You can ask your school or college to get an exam result looked at again"}], "note": "Direct-self review restriction is preserved by limiting the action to the school/college route; no assumption about private candidate status."}],
+      "cues": [{"where": "question", "surface": "can", "candidate": "permission"}, {"where": "source", "index": 19, "surface": "can", "candidate": "permission"}],
+      "limitations": ["Review differs from appeal; this proves only an allowed review pathway under the annotation."]
+    }
+  ]
+}
