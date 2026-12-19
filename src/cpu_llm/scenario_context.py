@@ -174,6 +174,20 @@ def execute_scenario(app, original, plan, context, options):
         except Exception as error:
             result["semantic_root_profile"]=dict(status="unavailable",error_kind=type(error).__name__,
                 reasoning_admission=False,index_write=False)
+    if enhanced and os.getenv("CPU_LLM_SEMANTIC_NODE")=="1":
+        try:
+            from cpu_llm.semantic_language_plan import build_language_plan
+            language=build_language_plan(question,plan["scenario"],semantic,stored,hits,scope=allowed,
+                nlp=graph.semantic_parser() if graph is not None and hasattr(graph,"semantic_parser") else None)
+            result["semantic_language_plan"]=language
+            if diagnostics:
+                diagnostics.emit("language_plan",status=language["status"],grammar=language["grammar"],
+                    leaves=len(language["leaves"]),compiled_leaves=sum(bool(l["atom"]) for l in language["leaves"]),
+                    phrase_masks=len(language["lexicon"]["phrase_masks"]),reference_candidates=len(language["references"]),
+                    search_targets=len(language["search_targets"]))
+        except Exception as error:
+            result["semantic_language_plan"]=dict(status="unavailable",error_kind=type(error).__name__,
+                reasoning_admission=False,promotion="blocked",index_write=False)
     if diagnostics:
         profile=result.get("semantic_root_profile") or {}
         diagnostics.emit("root_alignment",status=profile.get("status","not_invoked"),metrics=profile.get("metrics",{}))
@@ -225,6 +239,15 @@ def execute_scenario(app, original, plan, context, options):
                                      proof_verified=compiled_binding.get('proof_verified',False))
                 if compiled_binding["proof_verified"] or compiled_binding["status"] in {"conflicting","conflicting_assumptions","conflicting_source_versions"}:
                     binding=compiled_binding
+        language=result.get("semantic_language_plan") or {}
+        if language.get("replayable") and not binding.get("proof_verified") and not binding.get("status","").startswith("conflicting"):
+            try:
+                from cpu_llm.semantic_language_plan import replay_separable_goals
+                language["leaf_replays"]=replay_separable_goals(language,hits,stored,plan["scenario"],
+                    release=packet["foundation_release"],scope=allowed,
+                    nlp=graph.semantic_parser() if graph is not None and hasattr(graph,"semantic_parser") else None)
+            except Exception as error:
+                language["leaf_replays"]=[];language["replay_error_kind"]=type(error).__name__
         result["condition_binding"]=binding
         if binding["proof_verified"]:
             status="derived_inference"
@@ -252,7 +275,7 @@ def execute_scenario(app, original, plan, context, options):
             from cpu_llm.semantic_hops import run_semantic_hops
             hop_rows,hop_receipt=run_semantic_hops(app,question,plan["scenario"],hits,
                 result["semantic_root_profile"],result.get("logical_compilation") or result.get("condition_binding") or {},
-                allowed=allowed,expand=_with_graph_paragraphs)
+                allowed=allowed,expand=_with_graph_paragraphs,language_plan=result.get("semantic_language_plan"))
             result["semantic_hops"]=hop_receipt
             result["passages"]=hop_rows
         except Exception as error:

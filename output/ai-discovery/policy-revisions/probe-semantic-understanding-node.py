@@ -146,6 +146,12 @@ def main():
         metrics=row['independent_provider'];hops=trace.get('semantic_hops') or {}
         compiler=(trace.get('logical_compilation') or {}).get('logical_compiler') or {}
         chains=hops.get('dynamic_chains',[])
+        language=trace.get('semantic_language_plan') or {}
+        language_summary=dict(status=language.get('status','missing'),grammar=language.get('grammar'),
+            leaves=len(language.get('leaves',[])),compiled_leaves=sum(bool(l.get('atom')) for l in language.get('leaves',[])),
+            actions=len(language.get('actions',[])),phrase_masks=len((language.get('lexicon') or {}).get('phrase_masks',[])),
+            references=len(language.get('references',[])),targets=[t.get('kind') for t in language.get('search_targets',[])],
+            leaf_replays=language.get('leaf_replays',[]))
         # Archive annotations are used only here, after the provider returns.
         gold={sha256(archive.clean(e).encode()).hexdigest() for e in case['evidences']}
         fusion=next((e for e in (trace.get('semantic_diagnostics') or {}).get('events',[]) if e['stage']=='retrieval_fusion'),{})
@@ -189,7 +195,7 @@ def main():
                      reviews=metrics['dynamic_reviews'],proof_checks=hops.get('proof_checks',[]),
                      stages=[e['stage'] for e in (trace.get('semantic_diagnostics') or {}).get('events',[])],
                      verified=bool(metrics['candidate_replayed'] or metrics['hop_verified']),
-                     evidence_coverage=coverage)
+                     evidence_coverage=coverage,language_plan=language_summary)
         record=dict(schema='sun-benchmark-stage-trace-v1',summary=compact,question=case['question'],scenario=case['scenario'],
                     archived_reviewed_status=historic['status'],archived_reviewed_reply=historic.get('reply'),
                     native_pair=row,independent_shadow=shadow)
@@ -258,6 +264,23 @@ def main():
             print('SUN_PROVIDER_CONTROL='+json.dumps(dict(status=candidate.get('status'),
                   replay=candidate.get('verifier_replayed_candidate'),decision=candidate.get('candidate_decision'))),flush=True)
             assert probe == unresolved and candidate.get('verifier_replayed_candidate') is True and candidate.get('candidate_decision')=='yes',candidate
+            # Actual dictionary + compiler integration, separate from benchmark labels.
+            from cpu_llm.semantic_language_plan import build_language_plan,replay_separable_goals
+            from cpu_llm.semantic_query_graph import prompt_graph
+            nlp=app.knowledge_graph.semantic_parser()
+            compound='Am I permitted to appeal the decision and am I permitted to appeal the ruling?'
+            scenario='I am an applicant. I hold the permit.'
+            control_rows=app.index.current_chunks_by_ids(['sun-control-p0001'])
+            control_graph=app.knowledge_graph.semantic_for_documents(control_rows,allowed={'sun-control-p'})
+            language=build_language_plan(compound,scenario,prompt_graph(compound,scenario,nlp),
+                control_graph,control_rows,scope={'sun-control-p'},nlp=nlp)
+            assert language['replayable'] and len(language['leaves'])==2,language
+            replays=replay_separable_goals(language,control_rows,control_graph,scenario,
+                                          release=app.foundation.release,scope={'sun-control-p'},nlp=nlp)
+            assert replays[0]['proof_verified'] and not replays[1]['proof_verified'],replays
+            receipt['language_control']=dict(plan=language,replays=replays)
+            save()
+            print('SUN_LANGUAGE_CONTROL='+json.dumps(dict(compiled=len(language['leaves']),replays=replays)),flush=True)
             # Held-out multi-chunk control. Start from exactly one authorized
             # goal rule, then use an explicit rule premise as a retrieval target.
             # The fixture selects only the starting chunk, never the conclusion.
@@ -383,7 +406,12 @@ def main():
     assert all(status in {'recalled','no_new_candidates','guard_blocked','row_budget'} for r in diagnostic_rows for status in r['evidence_coverage']['hop_statuses']), 'missing/configuration error in hop resonance'
     assert all(r['evidence_coverage']['ledger_status'] in {'recalled','no_new_candidates','no_seed'} for r in diagnostic_rows), 'vector ledger not consulted'
     assert all(status in {'recalled','no_new_candidates','no_seed','guard_blocked','not_configured'} for r in diagnostic_rows for status in r['evidence_coverage']['ledger_hop_statuses']), 'hop ledger error'
-    assert sum(r['evidence_coverage']['ledger_reads'] for r in diagnostic_rows)>0, 'no persisted co-activation lookup'
+    assert sum(r['evidence_coverage']['ledger_reads']>0 for r in diagnostic_rows)>2, 'ledger activation has not improved over prior two cases'
+    assert all(r['language_plan']['status']=='interpreted_candidate' for r in diagnostic_rows), 'missing language plan'
+    print('SUN_LANGUAGE_SUMMARY='+json.dumps(dict(cases=len(diagnostic_rows),grammars=dict(Counter(r['language_plan']['grammar'] for r in diagnostic_rows)),
+        compiled_leaves=sum(r['language_plan']['compiled_leaves'] for r in diagnostic_rows),
+        phrase_masks=sum(r['language_plan']['phrase_masks'] for r in diagnostic_rows),
+        references=sum(r['language_plan']['references'] for r in diagnostic_rows))),flush=True)
     print('SUN_LEDGER_READS='+json.dumps(dict(cases=sum(r['evidence_coverage']['ledger_reads']>0 for r in diagnostic_rows),calls=sum(r['evidence_coverage']['ledger_reads'] for r in diagnostic_rows))),flush=True)
     print('SUN_RESONANCE_COVERAGE='+json.dumps({key:sum(r['evidence_coverage'][key] for r in diagnostic_rows if r['historical_miss']) for key in ('total','base','after_initial_resonance','expanded','final','new_initial_resonance','new_hop_resonance')}),flush=True)
     print('SUN_TRACE_SUMMARY='+json.dumps(dict(cases=len(diagnostic_rows),first_blockers=diagnostic_summary['first_blockers'])),flush=True)

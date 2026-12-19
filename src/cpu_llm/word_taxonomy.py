@@ -139,6 +139,7 @@ def recall_document_ids(
     limit: int = _MAX_RECALL,
     skip_words: set[str] | None = None,
     allowed_slugs: set[str] | None = None,
+    respect_title: bool = True,
 ) -> list[str]:
     """Paragraphs the query words were tagged with during training.
 
@@ -147,7 +148,7 @@ def recall_document_ids(
     shortlist are skipped, and a paragraph is kept only when its article is
     already in that shortlist.
     """
-    named = title_slugs(message)
+    named = title_slugs(message) if respect_title else []
     ranked: list[tuple[int, str, str]] = []
     for word in _content_words(message):
         if skip_words and word in skip_words:
@@ -360,3 +361,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

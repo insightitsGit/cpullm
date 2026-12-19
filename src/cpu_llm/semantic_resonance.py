@@ -113,7 +113,7 @@ def _ledger_candidates(app,query,seeds,*,allowed):
     slugs={article_slug(r["document_id"]) for r in scoped}
     if not slugs:
         return [],"no_seed",0
-    found=recall_document_ids(ledger,word_tags,query,limit=LEDGER_LOOKUP,allowed_slugs=slugs)
+    found=recall_document_ids(ledger,word_tags,query,limit=LEDGER_LOOKUP,allowed_slugs=slugs,respect_title=False)
     have={r["document_id"] for r in scoped}
     ordered=list(dict.fromkeys(doc for doc in found if isinstance(doc,str) and source_allowed(doc,allowed)
                                 and article_slug(doc) in slugs))

@@ -127,7 +127,7 @@ def _candidate_receipt(candidate, baseline, app, context):
     if _status(candidate) in {'blocked', 'unavailable'}:
         return _receipt('provider_unavailable', baseline)
     selected = {k: candidate[k] for k in ('semantic_query_graph', 'relation_context', 'condition_binding',
-                                         'logical_compilation', 'scenario_retrieval', 'semantic_root_profile', 'semantic_hops', 'semantic_diagnostics') if k in candidate}
+                                         'logical_compilation', 'scenario_retrieval', 'semantic_root_profile', 'semantic_hops', 'semantic_diagnostics', 'semantic_language_plan') if k in candidate}
     evidence = candidate.get('answer_evidence') or []
     base_ids = (selected.get('scenario_retrieval') or {}).get('base_ids') or []
     if any(doc not in rows or not source_allowed(doc, scope) for doc in base_ids):
@@ -141,6 +141,17 @@ def _candidate_receipt(candidate, baseline, app, context):
         doc=ref.get('document_id')
         if doc not in rows or sha256(rows[doc].encode()).hexdigest()!=ref.get('source_sha256'):
             return _receipt('invalid_candidate', baseline)
+    language = selected.get('semantic_language_plan') or {}
+    if language and (language.get('promotion') != 'blocked' or language.get('reasoning_admission') is not False or language.get('index_write') is not False):
+        return _receipt('invalid_candidate', baseline)
+    for note in language.get('source_annotations', []):
+        doc=note.get('document_id')
+        if doc not in rows or sha256(rows[doc].encode()).hexdigest()!=note.get('source_sha256'):
+            return _receipt('invalid_candidate', baseline)
+        for mask in note.get('phrase_masks',[]):
+            start,end=mask.get('start'),mask.get('end')
+            if type(start) is not int or type(end) is not int or not 0<=start<end<=len(rows[doc]) or rows[doc][start:end]!=mask.get('text'):
+                return _receipt('invalid_candidate', baseline)
     diagnostic = selected.get('semantic_diagnostics') or {}
     if diagnostic:
         if diagnostic.get('promotion') != 'blocked' or diagnostic.get('index_write') is not False:

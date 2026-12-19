@@ -157,7 +157,7 @@ def _causal_panel(root, rows, scope, store):
     return None
 
 
-def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, expand, verify=None):
+def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, expand, verify=None, language_plan=None):
     """Use existing VectorPrism, graph hydration, and logical binding.
 
     `expand` is the existing graph-aware retrieval helper; `verify` defaults
@@ -195,7 +195,10 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
     roots=list(_root_tasks(root))
     # Reserve opportunities for law and root-relation searches, not just
     # every neighboring edge. Verified obligations always have priority.
-    pending=deque([*_obligations(binding),*edges[:1],*laws[:1],*roots[:1],
+    language_targets=(language_plan or {}).get("search_targets",[])[:2]
+    # Explicit contextual language targets precede ambiguous free-standing
+    # foundation law aliases. Proof obligations remain highest priority.
+    pending=deque([*_obligations(binding),*language_targets,*edges[:1],*laws[:1],*roots[:1],
                    *edges[1:],*laws[1:],*roots[1:]])
     deadline=monotonic()+MAX_SECONDS
     searches=0
