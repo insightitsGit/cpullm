@@ -167,3 +167,30 @@ both approved drugs and (b) overlaps directions under genuine investigation for 
 signal, *not* validation. The oracle stamps every forward lead `UNVALIDATED`: the engine proposes and
 ranks; certification would require preclinical/clinical work it never performs. Full output:
 `output/open_problems/biomed_forward/FORWARD.json`.
+
+---
+
+## (a) Primary-sourced corpus — PubMed-attested IPF KB with provenance
+
+`tools/research/open_problems/pubmed_kb.py` replaces the illustrative KB with one where **every edge is
+attested by a real PubMed query and carries its top PMIDs** (`provenance.json`), and each agent→disease
+pair is scored by how much it is **already co-studied** in the literature — a genuine novelty signal, not
+a curated guess. (No user identity/email is sent to NCBI.)
+
+- **35 literature-attested edges** (each ≥3 papers, title/abstract co-occurrence).
+- Controls **rediscovered 2/2** (pirfenidone, nintedanib); NAC negative control still does not bridge.
+- Forward candidates ranked by *literature gap* (fewest existing agent+IPF papers = most open):
+
+| Candidate | Shared mechanisms | Papers already co-studying agent + IPF | Status |
+|---|---|---|---|
+| spironolactone | 2 | 7 | UNVALIDATED |
+| simvastatin | 3 | 20 | UNVALIDATED |
+| losartan | 3 | 24 | UNVALIDATED |
+| metformin | 3 | 71 | UNVALIDATED |
+| quercetin | 3 | 95 | UNVALIDATED |
+| rapamycin | 3 | 158 | UNVALIDATED |
+
+**Honesty.** A PubMed co-occurrence attests that two concepts are *discussed together*; it does not prove
+direction or causality — edges are literature-attested associations with citations for a human to confirm.
+Forward leads stay `UNVALIDATED`. The upgrade is real provenance (PMIDs) + a real novelty metric: the
+engine now points an expert at the *least-trodden* mechanistically-grounded leads first.
