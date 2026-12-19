@@ -1,0 +1,83 @@
+name: Semantic understanding node - baseline preservation
+on:
+  push:
+    branches: [research/semantic-understanding-node]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e . pytest
+      - run: |
+          python -m pytest -o addopts='' -q tests/test_semantic_understanding_node.py tests/test_request_planner.py tests/test_clarification.py
+          python -m pytest -o addopts='' -q tests/test_eligible_retrieval.py tests/test_relations.py tests/test_knowledge_graph.py tests/test_semantic_foundation.py tests/test_qualified_relations.py tests/test_reasoning_context.py
+          CPU_LLM_LOGICAL_COMPILER=1 CPU_LLM_SEMANTIC_QUERY_GRAPH=1 python -m pytest -o addopts='' -q tests/test_condition_binding.py tests/test_semantic_query_graph.py tests/test_logical_compiler.py
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: vectorprism
+          POSTGRES_PASSWORD: vectorprism
+          POSTGRES_DB: vectorprism
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd=pg_isready
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      VECTORPRISM_PG_DSN: postgresql://vectorprism:vectorprism@localhost:5433/vectorprism
+      CPU_LLM_FOUNDATION_MODE: 'both'
+      CPU_LLM_SEMANTIC_NODE: '0'
+      CPU_LLM_SCENARIO_EVIDENCE: '0'
+      CPU_LLM_CONDITION_BINDING: '1'
+      CPU_LLM_SEMANTIC_QUERY_GRAPH: '1'
+      CPU_LLM_LOGICAL_COMPILER: '1'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e . pytest
+      - run: pip install click==8.5.1 spacy==3.8.7 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+      - name: Configure existing parser
+        run: |
+          echo "RESEARCH_SPACY_MODEL=$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')" >> "$GITHUB_ENV"
+      - name: Paired native baseline and shadow node
+        run: python output/ai-discovery/policy-revisions/probe-semantic-understanding-node.py
+      - name: Replay original controlled condition binding
+        if: always()
+        env:
+          CPU_LLM_SCENARIO_EVIDENCE: '1'
+        run: python output/ai-discovery/policy-revisions/probe-condition-binding.py
+      - name: Replay original controlled semantic compiler
+        if: always()
+        env:
+          CPU_LLM_SCENARIO_EVIDENCE: '1'
+        run: python output/ai-discovery/policy-revisions/probe-logical-compiler.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semantic-understanding-node-receipts
+          path: |
+            build/semantic-understanding-node/receipt.json
+            build/condition-binding-native/receipt.json
+            build/logical-compiler-native/receipt.json
