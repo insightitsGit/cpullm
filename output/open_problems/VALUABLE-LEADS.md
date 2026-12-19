@@ -2,6 +2,29 @@
 
 **Status: UNVERIFIED RESEARCH HYPOTHESES for expert triage. Not findings. Not medical advice.**
 
+> **Web-verification pass (2026-12-19) — read this first.**
+> A manual web/literature check was run on the two leads after the automated
+> novelty score. Result:
+> - **Lead 1 (PARP10 + IgLec) is REJECTED.** The engine's "IgLec variants" is the
+>   **arthropod/decapod** (crab & crayfish) immunoglobulin-lectin family (PMID
+>   42801657), acting via non-coding RNA; PARP10 (PMID 42934229) is a **mammalian**
+>   enzyme. The zero co-occurrence is a *false novelty* — the terms don't co-occur
+>   because they belong to different organisms, so the proposed single-system 2×2 is
+>   biologically incoherent. Not publishable.
+> - **Lead 2 (high sodium + hyperglycemia → NFAT5 → VSMC senescence) SURVIVES** as a
+>   hypothesis/perspective. Each arm is established in the literature (high-salt→NFAT5→
+>   VSMC senescence: *Cell. Signal.* 2026 + a 2025 replication, KRN5 probe; high
+>   glucose activates NFAT5/TonEBP; hyperglycemia→VSMC senescence in diabetic
+>   atherosclerosis), but **no published study tests the combined salt+glucose
+>   senescence model or glucose→NFAT5→senescence directly** (confirmed by an extended
+>   web search). Coherent, unstudied convergence; ready probe (KRN5). Publishable as a
+>   hypothesis, NOT a discovery claim.
+>
+> **Lesson:** zero-co-occurrence novelty is necessary but not sufficient. The engine
+> cannot distinguish "unstudied because nobody connected two real same-system things"
+> (lead 2) from "unstudied because the pairing is a cross-organism category error"
+> (lead 1). A human plausibility filter is required, and was applied here.
+
 Every lead below was produced by the CPU-LLM engine's own discovery nodes
 (**Frontier** → **Deepen**) running over a real primary-sourced literature corpus
 (PubMed abstracts fetched per topic, ~100 each). No hand-written seed edges, no
