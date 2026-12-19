@@ -37,29 +37,44 @@ def _status(result):
     return result.get('answer_status') or reply.get('answer_status') or result.get('status')
 
 
-def _eligible(result, options):
+def eligibility_rejection(result, options):
+    """First stable post-engine eligibility rejection; no retrieval or mutation.
+
+    Useful for paired research diagnostics. Never relax a gate based on this
+    code and never expose the original request or source data in a rejection.
+    """
     if not isinstance(result, dict) or _status(result) not in _UNRESOLVED:
-        return False
+        return 'protected_or_complete_status'
     if result.get('semantic_understanding') is not None or result.get('task_results') is not None:
-        return False
-    if result.get('needs_clarification') or result.get('answer_evidence') or result.get('access_error'):
-        return False
+        return 'existing_receipt_or_compound'
+    if result.get('needs_clarification'):
+        return 'clarification'
+    if result.get('answer_evidence'):
+        return 'existing_answer_evidence'
+    if result.get('access_error'):
+        return 'access_error'
     if result.get('guard_decision') not in (None, 'allow') or result.get('proof_verified'):
-        return False
+        return 'guard_or_existing_proof'
     if any((result.get(k) or {}).get('proof_verified') for k in ('condition_binding', 'logical_compilation')):
-        return False
+        return 'existing_verified_binding'
     if any(s in _PROTECTED for s in (result.get('status'), (result.get('reply') or {}).get('answer_status'),
                                      (result.get('judgment') or {}).get('outcome'))):
-        return False
+        return 'protected_secondary_status'
     if (result.get('request_plan') or {}).get('status') in {'multi', 'limit_exceeded'}:
-        return False
+        return 'compound_or_plan_limit'
     if re.search(r'budget|limit|timeout|deadline|cancel', str(result.get('stop_reason') or ''), re.I):
-        return False
+        return 'budget_or_cancel'
     if options.get('realization', 'deterministic') != 'deterministic':
-        return False
+        return 'non_deterministic_realization'
+    if options.get('strict_evidence'):
+        return 'strict_evidence'
     if options.get('as_of') is not None or any(options.get(k) for k in _SPECIAL):
-        return False
-    return True
+        return 'specialist_or_stateful_option'
+    return None
+
+
+def _eligible(result, options):
+    return eligibility_rejection(result, options) is None
 
 
 def _receipt(status, baseline, **fields):
@@ -129,7 +144,8 @@ def _candidate_receipt(candidate, baseline, app, context):
         if not shaped or _status(candidate) != 'derived_inference' or not _proof_evidence_ok(evidence, rows):
             return _receipt('invalid_candidate', baseline)
     return _receipt('candidate_ready' if rows else 'no_evidence', baseline,
-                    source_ids=list(rows), candidate_status=_status(candidate),
+                    source_ids=list(rows), foundation_release=app.foundation.release,
+                    candidate_status=_status(candidate),
                     verifier_replayed_candidate=replayed,
                     candidate_decision=binding.get('decision') if replayed else None,
                     candidate_evidence=deepcopy(evidence) if replayed else [],

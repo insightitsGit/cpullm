@@ -5,13 +5,15 @@ import os
 import re
 from collections import Counter
 from pathlib import Path
+from unittest.mock import patch
 
 
 def main():
     from cpu_llm.access import CallerContext, source_allowed
     from cpu_llm.documents import SourceDocument
     from cpu_llm.pipeline import Appliance
-    from cpu_llm.semantic_understanding_node import attach_semantic_understanding
+    from cpu_llm import semantic_understanding_node as sun
+    from cpu_llm.semantic_understanding_node import attach_semantic_understanding, eligibility_rejection
     spec = importlib.util.spec_from_file_location('frozen24', Path(__file__).with_name('probe-foundation-24.py'))
     archive = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(archive)
@@ -46,7 +48,15 @@ def main():
         os.environ['CPU_LLM_SEMANTIC_NODE'] = '0'
         before = app.ask(msg, caller=caller)
         os.environ['CPU_LLM_SEMANTIC_NODE'] = '1'
-        after = app.ask(msg, caller=caller)
+        # Observe the real post-engine eligibility boundary, including the
+        # options and result as seen by SUN. No production gate is bypassed.
+        gates = []
+        def observed(app_arg, raw, message, baseline, *, context, options, provider=None):
+            gates.append(eligibility_rejection(baseline, options) or 'eligible')
+            return attach_semantic_understanding(app_arg, raw, message, baseline,
+                                                context=context, options=options, provider=provider)
+        with patch.object(sun, 'attach_semantic_understanding', side_effect=observed):
+            after = app.ask(msg, caller=caller)
         shadow = after.get('semantic_understanding') or {}
         for r in (before, after):
             assert all(source_allowed(p['document_id'], caller.allowed_sources) for p in r.get('passages', []))
@@ -59,10 +69,38 @@ def main():
         item = dict(id=cid, expected=expected, baseline_label=archive.native_label(before),
                     node_label=archive.native_label(after), baseline_status=before.get('answer_status'),
                     equal=a==b, changed_fields=[k for k in a if a[k]!=b[k]],
-                    node_receipt=shadow)
+                    node_receipt=shadow, gate_trace=gates or ['outer_dispatch_not_reached'])
         print('SUN_CASE='+json.dumps({k:v for k,v in item.items() if k!='node_receipt'} |
               dict(candidate_status=shadow.get('status'), candidate_decision=shadow.get('candidate_decision')),default=str),flush=True)
         return item
+
+    def independent_provider(app, caller, msg):
+        # Evaluation only: same native index, parser, source scope and existing
+        # checker. This is not a retry of the API response or a promotion.
+        unresolved = dict(answer_status='insufficient_evidence', answer=None, answer_evidence=[],
+                          reply=dict(text='Independent provider diagnostic only.'))
+        probe = attach_semantic_understanding(app, msg, msg, unresolved, context=caller,
+                                             options={'realization':'deterministic'})
+        shadow = probe.pop('semantic_understanding', {})
+        assert probe == unresolved
+        if shadow:
+            assert shadow['promotion'] == 'blocked' and shadow['index_write'] is False
+            assert all(source_allowed(doc, caller.allowed_sources) for doc in shadow.get('source_ids', []))
+        trace = shadow.get('trace') or {}
+        binding = trace.get('condition_binding') or {}
+        compiler = (trace.get('logical_compilation') or {}).get('logical_compiler') or {}
+        return dict(receipt_status=shadow.get('status', 'not_invoked'),
+                    candidate_replayed=shadow.get('verifier_replayed_candidate', False),
+                    candidate_decision=shadow.get('candidate_decision'),
+                    foundation_release=shadow.get('foundation_release'),
+                    source_count=len(shadow.get('source_ids', [])),
+                    binding_status=binding.get('status'),
+                    compiler_goal_status=compiler.get('goal_status'),
+                    compiler_assumptions=compiler.get('compiled_assumptions'),
+                    compiler_blocked_clauses=compiler.get('blocked_clauses'),
+                    compiler_goal_diagnostic=compiler.get('goal_diagnostic'),
+                    compiler_scenario_rejections=compiler.get('scenario_rejection_counts'))
+
     original = os.getenv('CPU_LLM_SEMANTIC_NODE')
     try:
         with Appliance(namespace='semantic-understanding-paired',state_dir=out/'state',small_talk=False) as app:
@@ -85,7 +123,10 @@ def main():
             for case in questions:
                 caller = CallerContext.make(app.tenant_id,'sun-paired',frozenset({sources[case['url']]+'-p'}))
                 msg = f'Context:\n{case["scenario"]}\nQuestions:\n{case["question"]}'
-                receipt['cases'].append(pair(app, caller, msg, case['id'], archive.label(case)))
+                row = pair(app, caller, msg, case['id'], archive.label(case))
+                row['independent_provider'] = independent_provider(app, caller, msg)
+                print('SUN_INDEPENDENT='+json.dumps(dict(id=case['id'], **row['independent_provider']),default=str),flush=True)
+                receipt['cases'].append(row)
                 save()
     finally:
         if original is None:
@@ -98,7 +139,11 @@ def main():
         node_exact=sum(r['node_label']==r['expected'] for r in rows),
         candidate_receipts=dict(Counter(r['node_receipt'].get('status','not_invoked') for r in rows)),
         candidate_replays=sum(bool(r['node_receipt'].get('verifier_replayed_candidate')) for r in rows),
-        control_unchanged=receipt['control']['equal'])
+        control_unchanged=receipt['control']['equal'],
+        eligibility_reasons=dict(Counter(reason for r in rows for reason in r['gate_trace'])),
+        independent_provider_statuses=dict(Counter(r['independent_provider']['receipt_status'] for r in rows)),
+        independent_goal_statuses=dict(Counter(str(r['independent_provider']['compiler_goal_status']) for r in rows)),
+        independent_candidate_replays=sum(r['independent_provider']['candidate_replayed'] for r in rows))
     save()
     print('SUN_SUMMARY='+json.dumps(receipt['summary']),flush=True)
     assert len(rows)==24 and all(r['equal'] for r in rows) and receipt['control']['equal'], 'baseline regression'

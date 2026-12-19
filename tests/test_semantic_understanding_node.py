@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch, Mock
 
 from cpu_llm.access import CallerContext
-from cpu_llm.semantic_understanding_node import attach_semantic_understanding, legacy_scenario_enabled
+from cpu_llm.semantic_understanding_node import attach_semantic_understanding, legacy_scenario_enabled, eligibility_rejection
 
 MESSAGE = 'Context:\nI am an applicant. I hold the permit.\nQuestions:\nAm I permitted to appeal the decision?'
 TEXT = 'If an applicant holds the permit, that applicant is permitted to appeal the decision.'
@@ -41,6 +41,23 @@ class SemanticNodeTests(unittest.TestCase):
             self.assertIs(self.run_node(),self.baseline)
         self.assertFalse(legacy_scenario_enabled());self.provider.assert_not_called()
 
+    def test_eligibility_diagnostics_preserve_safety(self):
+        for fields, reason in [
+            ({'answer_status':'needs_clarification'}, 'protected_or_complete_status'),
+            ({'needs_clarification':True}, 'clarification'),
+            ({'answer_evidence':[{}]}, 'existing_answer_evidence'),
+            ({'stop_reason':'budget_exhausted'}, 'budget_or_cancel'),
+            ({'request_plan':{'status':'multi'}}, 'compound_or_plan_limit'),
+        ]:
+            with self.subTest(reason=reason):
+                baseline=dict(self.baseline, **fields)
+                self.assertEqual(eligibility_rejection(baseline, {}), reason)
+                self.assertIs(self.run_node(baseline), baseline)
+        self.assertIsNone(eligibility_rejection(self.baseline, {}))
+        self.assertEqual(eligibility_rejection(self.baseline, {'strict_evidence':True}), 'strict_evidence')
+        self.assertIs(self.run_node(options={'strict_evidence':True}), self.baseline)
+        self.provider.assert_not_called()
+
     def test_candidate_replay_never_promoted_and_deeply_separate(self):
         baseline=deepcopy(self.baseline);candidate=deepcopy(self.candidate)
         result=self.run_node();self.provider.assert_called_once()
@@ -48,6 +65,7 @@ class SemanticNodeTests(unittest.TestCase):
         self.assertEqual(self.baseline,baseline);self.assertEqual(self.candidate,candidate)
         self.assertEqual(receipt['status'],'candidate_ready')
         self.assertTrue(receipt['verifier_replayed_candidate']);self.assertEqual(receipt['candidate_decision'],'yes')
+        self.assertEqual(receipt['foundation_release'],'seed:hash')
         self.assertFalse(receipt['index_write']);self.assertEqual(receipt['promotion'],'blocked')
         receipt['trace']['condition_binding']['decision']='no';self.assertEqual(self.candidate,candidate)
 
