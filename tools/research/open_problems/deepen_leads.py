@@ -19,11 +19,22 @@ os.environ.setdefault("VECTORPRISM_PG_DSN", "postgresql://vectorprism:vectorpris
 
 
 def main():
-    slug = sys.argv[1]
-    keyword = sys.argv[2].lower() if len(sys.argv) > 2 else None
-    d = ROOT / "output" / "open_problems" / "survey50" / slug
-    arts = json.loads((d / "corpus.json").read_text())
-    anchor = json.loads((d / "SUMMARY.json").read_text()).get("anchor", slug)
+    # Two modes:
+    #   survey50 slug:  python deepen_leads.py <slug> [keyword]
+    #   direct dir:     python deepen_leads.py --dir <path> --anchor "<anchor>" [--kw <keyword>]
+    args = sys.argv[1:]
+    if "--dir" in args:
+        d = Path(args[args.index("--dir") + 1])
+        anchor = args[args.index("--anchor") + 1] if "--anchor" in args else d.name
+        keyword = args[args.index("--kw") + 1].lower() if "--kw" in args else None
+        slug = d.name
+        arts = json.loads((d / "corpus.json").read_text())
+    else:
+        slug = args[0]
+        keyword = args[1].lower() if len(args) > 1 else None
+        d = ROOT / "output" / "open_problems" / "survey50" / slug
+        arts = json.loads((d / "corpus.json").read_text())
+        anchor = json.loads((d / "SUMMARY.json").read_text()).get("anchor", slug)
 
     from cpu_llm.pipeline import Appliance
     from cpu_llm.documents import SourceDocument
