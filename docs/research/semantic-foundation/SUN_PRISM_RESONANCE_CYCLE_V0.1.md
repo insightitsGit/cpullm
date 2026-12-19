@@ -62,3 +62,31 @@ laws, and handle missing goals, scoped sections/lists and proof obligations.
   retained original paired API contracts, existing proof controls, and
   offline annotation coverage (base, resonance, graph, hops). Compare output
   and wall time before any promotion. No labels are used for retrieval.
+
+## Ingestion-to-retrieval continuity amendment (2026-12-20)
+
+The original ingestion pathway already registers each chunk's normalized
+1024-dimensional resonance amplitude against its document ID and article
+group, registers word markers, and records the word-to-document co-activation
+edges via `IngestTaxonomyIndexer` and `bind_word_taxonomy`. With
+`resonance_tags=True`, it additionally stores every eligible sentence and its
+word postings in the existing tag store. Preserve the original VectorPrism
+tensor; adding a word marker does not overwrite its trained dense coordinates.
+The in-memory relational stamp is not a persisted change to the vector.
+
+SUN now also consumes the original vector/word co-activation lookup
+(`recall_document_ids` / `most_related`) after sentence spreading activation,
+both initially and in each guarded hop. Source slugs derive only from authorized
+seed rows; exact IDs are filtered before current-vector hydration. The current
+text must match a query content word. Up to two additional ledger candidates
+per call are appended after sentence recall, within the existing combined
+40-row and 12-hop-row ceilings. Distinguish sentence and vector-word discovery
+in the receipt and report the ledger overlap and availability. No new vector
+encoding, mutation of stored tensors, or calls to mutable resonance rankers.
+
+Native CI now captures actual ingestion method calls, checks all current chunk
+amplitudes match the stored dense cores, verifies the expected word-marker
+co-activation edges and sentence tags, confirms retrieval calls the original
+co-activation lookup, and forbids ingestion, linking and consolidation during
+independent shadow retrieval. This is coverage/continuity testing, not proof
+that every additional passage is relevant or a new answer is correct.

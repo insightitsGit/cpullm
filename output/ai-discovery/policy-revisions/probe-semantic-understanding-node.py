@@ -103,8 +103,11 @@ def main():
         # checker. This is not a retry of the API response or a promotion.
         unresolved = dict(answer_status='insufficient_evidence', answer=None, answer_evidence=[],
                           reply=dict(text='Independent provider diagnostic only.'))
-        probe = attach_semantic_understanding(app, msg, msg, unresolved, context=caller,
-                                             options={'realization':'deterministic'})
+        with patch.object(app.resonance,'ingest',side_effect=AssertionError('shadow resonance write')) as write,              patch.object(app.resonance,'record_co_activation',side_effect=AssertionError('shadow link write')) as link,              patch.object(app.resonance,'sleep',side_effect=AssertionError('shadow consolidation')) as sleep,              patch.object(app.resonance,'most_related',wraps=app.resonance.most_related) as read:
+            probe = attach_semantic_understanding(app, msg, msg, unresolved, context=caller,
+                                                 options={'realization':'deterministic'})
+            assert not (write.called or link.called or sleep.called), 'shadow resonance mutation'
+            ledger_reads=read.call_count
         shadow = probe.pop('semantic_understanding', {})
         assert probe == unresolved
         if shadow:
@@ -115,7 +118,7 @@ def main():
         root = trace.get('semantic_root_profile') or {}
         hops = trace.get('semantic_hops') or {}
         compiler = (trace.get('logical_compilation') or {}).get('logical_compiler') or {}
-        metrics=dict(receipt_status=shadow.get('status', 'not_invoked'),
+        metrics=dict(ledger_reads=ledger_reads,receipt_status=shadow.get('status', 'not_invoked'),
                     candidate_replayed=shadow.get('verifier_replayed_candidate', False),
                     candidate_decision=shadow.get('candidate_decision'),
                     foundation_release=shadow.get('foundation_release'),
@@ -158,7 +161,9 @@ def main():
             expanded=len(gold&expanded_hashes),final=len(gold&(expanded_hashes|hop_hashes)),
             new_initial_resonance=len(gold&(recall_hashes-base_hashes)),
             new_hop_resonance=len(gold&(hop_recall_hashes-expanded_hashes)),
-            initial_status=recall.get('status','missing'),
+            initial_status=recall.get('status','missing'), ledger_status=recall.get('ledger_status','missing'),
+            ledger_reads=metrics['ledger_reads'],
+            ledger_hop_statuses=[r.get('resonance',{}).get('ledger_status','guard_blocked') for r in hops.get('rounds',[])],
             hop_statuses=[r.get('resonance',{}).get('status','missing') for r in hops.get('rounds',[])])
         chain_rejections=Counter()
         for chain in chains:
@@ -193,10 +198,51 @@ def main():
         diagnostic_rows.append(compact)
         print('SUN_TRACE_CASE='+json.dumps(compact,default=str),flush=True)
 
+    def ingest_with_resonance_audit(app):
+        # Observe real existing methods, never replace registration behavior.
+        import numpy as np
+        from cpu_llm.documents import chunks_for
+        from cpu_llm.pipeline import resonance_amplitude
+        from cpu_llm.word_taxonomy import word_index, tag_id
+        from cpu_llm.resonance_groups import split_sentences, content_words
+        expected={doc:text for source in source_docs for doc,text in chunks_for(source)}
+        amplitudes={}; markers=set(); edges=set()
+        actual_ingest=app.resonance.ingest
+        actual_link=app.resonance.record_co_activation
+        def observe_ingest(key,amplitude,*args,**kwargs):
+            result=actual_ingest(key,amplitude,*args,**kwargs)
+            markers.add(key)
+            if key in expected:
+                amplitudes[key]=np.asarray(amplitude,dtype=np.float32).copy()
+            return result
+        def observe_link(tag,doc,*args,**kwargs):
+            result=actual_link(tag,doc,*args,**kwargs)
+            edges.add((tag,doc))
+            return result
+        with patch.object(app.resonance,'ingest',side_effect=observe_ingest), patch.object(app.resonance,'record_co_activation',side_effect=observe_link):
+            ingested=app.ingest(source_docs,consolidate='end')
+        assert set(ingested['ids'])==set(expected)==set(amplitudes), 'unregistered chunk amplitude'
+        ids=sorted(expected)
+        vector_rows=[row for i in range(0,len(ids),128) for row in app.index.current_chunks_by_ids(ids[i:i+128])]
+        assert {r['document_id'] for r in vector_rows}==set(expected), 'missing current vector'
+        for row in vector_rows:
+            assert np.allclose(amplitudes[row['document_id']],resonance_amplitude(row['tensor_1024d']),rtol=1e-6,atol=1e-7), 'registered amplitude does not match stored dense core'
+        expected_edges={(tag_id(slug,word),doc) for word,slugs in word_index(list(expected.items())).items()
+                        for slug,docs in slugs.items() for doc in docs}
+        assert expected_edges<=edges and {tag for tag,doc in expected_edges}<=markers, 'missing registered word/vector associations'
+        expected_units={(doc,i,sentence) for doc,text in expected.items() for i,sentence in enumerate(split_sentences(text)) if content_words(sentence)}
+        actual_units={(u['doc_id'],u['ord'],u['text']) for u in app.resonance_tags._load(None)}
+        assert expected_units==actual_units, 'sentence resonance tags missing or stale'
+        audit=dict(chunks=len(ids),vector_amplitudes=len(amplitudes),word_coactivations=len(expected_edges),
+                   sentence_tags=len(expected_units),dense_core_match=True)
+        receipt['ingestion_resonance']=audit
+        print('SUN_INGEST_RESONANCE='+json.dumps(audit),flush=True)
+        return ingested
+
     original = os.getenv('CPU_LLM_SEMANTIC_NODE')
     try:
         with Appliance(namespace='semantic-understanding-paired',state_dir=out/'state',small_talk=False,resonance_tags=True) as app:
-            ingested = app.ingest(source_docs, consolidate='end')
+            ingested = ingest_with_resonance_audit(app)
             assert ingested['documents'] == 22 and ingested['chunks'] > 0
             control = CallerContext.make(app.tenant_id,'sun-control',frozenset({'sun-control-p'}))
             receipt['control'] = pair(app, control, message, 'typed-permission')
@@ -335,6 +381,10 @@ def main():
         assert all('verification' in r['stages'] for r in diagnostic_rows), 'missing stage telemetry'
     assert all(r['evidence_coverage']['initial_status'] in {'recalled','no_new_candidates'} for r in diagnostic_rows), 'missing/configuration error in initial resonance'
     assert all(status in {'recalled','no_new_candidates','guard_blocked','row_budget'} for r in diagnostic_rows for status in r['evidence_coverage']['hop_statuses']), 'missing/configuration error in hop resonance'
+    assert all(r['evidence_coverage']['ledger_status'] in {'recalled','no_new_candidates','no_seed'} for r in diagnostic_rows), 'vector ledger not consulted'
+    assert all(status in {'recalled','no_new_candidates','no_seed','guard_blocked','not_configured'} for r in diagnostic_rows for status in r['evidence_coverage']['ledger_hop_statuses']), 'hop ledger error'
+    assert sum(r['evidence_coverage']['ledger_reads'] for r in diagnostic_rows)>0, 'no persisted co-activation lookup'
+    print('SUN_LEDGER_READS='+json.dumps(dict(cases=sum(r['evidence_coverage']['ledger_reads']>0 for r in diagnostic_rows),calls=sum(r['evidence_coverage']['ledger_reads'] for r in diagnostic_rows))),flush=True)
     print('SUN_RESONANCE_COVERAGE='+json.dumps({key:sum(r['evidence_coverage'][key] for r in diagnostic_rows if r['historical_miss']) for key in ('total','base','after_initial_resonance','expanded','final','new_initial_resonance','new_hop_resonance')}),flush=True)
     print('SUN_TRACE_SUMMARY='+json.dumps(dict(cases=len(diagnostic_rows),first_blockers=diagnostic_summary['first_blockers'])),flush=True)
     assert len(rows)==24 and all(r['equal'] for r in rows) and receipt['control']['equal'], 'baseline regression'

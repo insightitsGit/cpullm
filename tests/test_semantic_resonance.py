@@ -33,6 +33,21 @@ class SemanticResonanceTests(unittest.TestCase):
         self.assertNotIn("private",str(report))
         self.assertNotIn("source 3",str(report))
 
+    def test_vector_ledger_lane_adds_scoped_rows_after_sentence_recall(self):
+        def sentence(app,q,rows,allowed):
+            return [*rows,row(2)]
+        def ledger(app,q,rows,allowed):
+            self.assertEqual([r["document_id"] for r in rows],["public-p0001","public-p0002"])
+            return [row(3,"private"),row(2),row(3),row(4),row(5)],"recalled",1
+        rows,report=recall_for_sun(self.app,"test",[self.base],allowed={"public-p"},
+                                  recall=sentence,ledger_recall=ledger)
+        self.assertEqual(rows,[self.base,row(2),row(3),row(4)])
+        self.assertEqual(report["ledger_status"],"recalled")
+        self.assertEqual(report["ledger_overlap"],1)
+        self.assertEqual([r["kind"] for r in report["sources"]],
+                         ["sentence_resonance","vector_word_coactivation","vector_word_coactivation"])
+        self.assertNotIn("private",str(report))
+
     def test_disabled_historical_and_error(self):
         def fail(*args,**kw):
             raise RuntimeError("secret")

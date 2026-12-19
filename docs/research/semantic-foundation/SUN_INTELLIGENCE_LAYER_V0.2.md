@@ -83,3 +83,7 @@ the retrieval-only step above. Recall runs before initial graph hydration and
 every guarded dynamic hop; it is not a replacement for VectorPrism or proof
 verification. The default original engine, historical paths and protected gates
 are unchanged.
+
+Ingestion and retrieval continuity now includes the original vector-word
+co-activation ledger as well as sentence-level resonance; see the amendment
+in SUN_PRISM_RESONANCE_CYCLE_V0.1.md.
