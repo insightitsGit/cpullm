@@ -1,0 +1,163 @@
+{
+ "schema": "conceptual-frontier-v1",
+ "topic": "disease progression",
+ "claim_status": "UNVERIFIED_HYPOTHESIS",
+ "promotion": "blocked",
+ "index_write": false,
+ "candidates": [
+  {
+   "question": "Could the relation 'causes' connect 'disease progression' to 'poor adherence'?",
+   "subject": "disease progression",
+   "relation": "causes",
+   "object": "poor adherence",
+   "status": "candidate",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "evidence": [
+    {
+     "document_id": "src40143876-p0002",
+     "quote": "Moreover, long-term regimen and severe side effects often lead to poor adherence and treatment abandonment.",
+     "start": 256,
+     "end": 363,
+     "chunk_sha256": "a693b698ab0aeeb0e052418fea03877d758afea10b141818e7e86a62043513b3"
+    },
+    {
+     "document_id": "src40143876-p0002",
+     "quote": "Moreover, long-term regimen and severe side effects often lead to poor adherence and treatment abandonment.",
+     "start": 256,
+     "end": 363,
+     "chunk_sha256": "a693b698ab0aeeb0e052418fea03877d758afea10b141818e7e86a62043513b3"
+    }
+   ],
+   "counterevidence": [],
+   "rotation": 0
+  },
+  {
+   "question": "Could the relation 'constrains' connect 'disease progression' to 'Previous efforts'?",
+   "subject": "disease progression",
+   "relation": "constrains",
+   "object": "Previous efforts",
+   "status": "candidate",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "evidence": [
+    {
+     "document_id": "src21525397-p0002",
+     "quote": "Previous efforts to build such a comprehensive collection have been limited by the complexities, redundancies, and semantic inconsistencies of drug naming within and among regulatory agencies worldwide; a lack of clear conceptualization of what constitutes a drug; and a lack of access to physical samples.",
+     "start": 467,
+     "end": 773,
+     "chunk_sha256": "3e4344b186419cdc7b0a211c19899a9f668efd116d39551bad5bda7e4a30cef9"
+    },
+    {
+     "document_id": "src21525397-p0002",
+     "quote": "Previous efforts to build such a comprehensive collection have been limited by the complexities, redundancies, and semantic inconsistencies of drug naming within and among regulatory agencies worldwide; a lack of clear conceptualization of what constitutes a drug; and a lack of access to physical samples.",
+     "start": 467,
+     "end": 773,
+     "chunk_sha256": "3e4344b186419cdc7b0a211c19899a9f668efd116d39551bad5bda7e4a30cef9"
+    }
+   ],
+   "counterevidence": [],
+   "rotation": 1
+  }
+ ],
+ "rotations": [
+  {
+   "rotation": [
+    "analogical",
+    "abductive",
+    "argumentation"
+   ],
+   "mapping": {
+    "source_subject": "long term regimen",
+    "source_object": "poor adherence",
+    "target_subject": "disease progression",
+    "target_object": "poor adherence",
+    "relation": "causes",
+    "premise_ids": [
+     "7f8c483a1abdf41f",
+     "c4a81c95876ed1ed"
+    ],
+    "alignment": 0.7827797769234366
+   },
+   "relative_fit": 1.0,
+   "argumentation": {
+    "accepted": [
+     "proposal"
+    ],
+    "rejected": [],
+    "query": "proposal",
+    "query_accepted": true
+   }
+  },
+  {
+   "rotation": [
+    "analogical",
+    "abductive",
+    "argumentation"
+   ],
+   "mapping": {
+    "source_subject": "semantic inconsistencies of drug naming",
+    "source_object": "Previous efforts",
+    "target_subject": "disease progression",
+    "target_object": "Previous efforts",
+    "relation": "constrains",
+    "premise_ids": [
+     "00ab309c2334662d",
+     "729382273aedfb4e"
+    ],
+    "alignment": 0.7807758293582678
+   },
+   "relative_fit": 1.0,
+   "argumentation": {
+    "accepted": [
+     "proposal"
+    ],
+    "rejected": [],
+    "query": "proposal",
+    "query_accepted": true
+   }
+  }
+ ],
+ "status": "completed",
+ "stop_reason": "rotation_complete",
+ "budget_usage": {
+  "rounds": 0,
+  "candidates": 64,
+  "edges": 16,
+  "bytes": 9900
+ },
+ "diagnostics": {
+  "source_rows": 24,
+  "relation_edges": 16,
+  "alignments_checked": 46,
+  "best_alignment": 0.7827797769234366,
+  "minimum_alignment": 0.75,
+  "accepted_mappings": 6
+ },
+ "target_concept": "disease progression",
+ "snapshot": 1797667462,
+ "retrieved_chunk_ids": [
+  "src43049016-p0004",
+  "src43049016-p0006",
+  "src38338378-p0001",
+  "src25685324-p0002",
+  "src43106562-p0003",
+  "src31025031-p0001",
+  "src43088242-p0002",
+  "src36592711-p0001",
+  "src31025031-p0002",
+  "src40143876-p0002",
+  "src33906951-p0001",
+  "src43106562-p0004",
+  "src36592711-p0002",
+  "src38338378-p0002",
+  "src41471029-p0001",
+  "src43088242-p0001",
+  "src43106562-p0002",
+  "src35843171-p0005",
+  "src38295025-p0001",
+  "src38393119-p0002",
+  "src35215969-p0002",
+  "src21525397-p0002",
+  "src38186640-p0002",
+  "src35215969-p0001"
+ ]
+}

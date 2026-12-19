@@ -1,0 +1,236 @@
+{
+ "message": "Frontier: disease progression.",
+ "tenant_id": "s50repurposeneglected",
+ "status": "insufficient_evidence",
+ "answer_status": "insufficient_evidence",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [],
+ "reply": {
+  "text": "Frontier hypotheses for disease progression. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 1. Passed abductive check: 1; deductive check: 1; pre-thinker validation: 0.\nScreened: 0 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\nOnly 0 hypotheses survived the filters (target at least 8). The list is not padded.\nNo candidate survived the filters.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for disease progression. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 1. Passed abductive check: 1; deductive check: 1; pre-thinker validation: 0.\nScreened: 0 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\nOnly 0 hypotheses survived the filters (target at least 8). The list is not padded.\nNo candidate survived the filters.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "insufficient_evidence",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "disease progression",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 45.0,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 8
+  },
+  "topic_terms": [
+   "disease",
+   "progression"
+  ],
+  "focus_terms": [
+   "disease",
+   "progression"
+  ],
+  "chunk_count": 133,
+  "candidate_search_complete": true,
+  "deepened": 0,
+  "leading_check": {
+   "requested": 0,
+   "checked": 0,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 0,
+  "folded_pairs": 0,
+  "hub_deferred": 0,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 0,
+   "dropped_ids": [],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "disease",
+    "progression"
+   ],
+   "matched_chunks": 59,
+   "on_topic_share": null,
+   "drift_warning": null
+  },
+  "status": "insufficient_evidence",
+  "hypotheses": [],
+  "survivors": 0,
+  "candidates_generated": 1,
+  "candidates_passed": {
+   "abductive": 1,
+   "deductive": 1,
+   "pre_thinker": 0
+  },
+  "candidates_rejected": {
+   "pre_thinker:single_source": 1
+  },
+  "relation_edges": 49,
+  "scoped_edges": 6,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 1,
+   "edges": 49,
+   "bytes": 23434,
+   "seconds": 2.268
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 0,
+   "target_min": 8,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1797667459,
+   "chunk_count": 133
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "disease progression",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [
+    {
+     "question": "Could the relation 'constrains' connect 'disease progression' to 'Previous efforts'?",
+     "subject": "disease progression",
+     "relation": "constrains",
+     "object": "Previous efforts",
+     "status": "candidate",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "evidence": [
+      {
+       "document_id": "src21525397-p0002",
+       "quote": "Previous efforts to build such a comprehensive collection have been limited by the complexities, redundancies, and semantic inconsistencies of drug naming within and among regulatory agencies worldwide; a lack of clear conceptualization of what constitutes a drug; and a lack of access to physical samples.",
+       "start": 467,
+       "end": 773,
+       "chunk_sha256": "3e4344b186419cdc7b0a211c19899a9f668efd116d39551bad5bda7e4a30cef9"
+      },
+      {
+       "document_id": "src21525397-p0002",
+       "quote": "Previous efforts to build such a comprehensive collection have been limited by the complexities, redundancies, and semantic inconsistencies of drug naming within and among regulatory agencies worldwide; a lack of clear conceptualization of what constitutes a drug; and a lack of access to physical samples.",
+       "start": 467,
+       "end": 773,
+       "chunk_sha256": "3e4344b186419cdc7b0a211c19899a9f668efd116d39551bad5bda7e4a30cef9"
+      }
+     ],
+     "counterevidence": [],
+     "rotation": 0
+    }
+   ],
+   "rotations": [
+    {
+     "rotation": [
+      "analogical",
+      "abductive",
+      "argumentation"
+     ],
+     "mapping": {
+      "source_subject": "semantic inconsistencies of drug naming",
+      "source_object": "Previous efforts",
+      "target_subject": "disease progression",
+      "target_object": "Previous efforts",
+      "relation": "constrains",
+      "premise_ids": [
+       "00ab309c2334662d",
+       "729382273aedfb4e"
+      ],
+      "alignment": 0.7807758293582678
+     },
+     "relative_fit": 1.0,
+     "argumentation": {
+      "accepted": [
+       "proposal"
+      ],
+      "rejected": [],
+      "query": "proposal",
+      "query_accepted": true
+     }
+    }
+   ],
+   "status": "completed",
+   "stop_reason": "rotation_complete",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 29,
+    "edges": 11,
+    "bytes": 7124
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 11,
+    "alignments_checked": 16,
+    "best_alignment": 0.7807758293582678,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 4
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 0,
+   "flagged_chunks": 0,
+   "flagged_hypotheses": 0,
+   "by_issue": {}
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: disease progression.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ }
+}
