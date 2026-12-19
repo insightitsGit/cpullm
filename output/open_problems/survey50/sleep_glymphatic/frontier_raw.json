@@ -1,0 +1,1059 @@
+{
+ "message": "Frontier: glymphatic clearance.",
+ "tenant_id": "s50sleepglymphatic",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "src43016269-p0002",
+   "quote": "In AD, impaired glymphatic function, exacerbated by aging and sleep disturbances, accelerates the buildup of amyloid-beta and tau, driving neurodegeneration.",
+   "start": 923,
+   "end": 1080,
+   "chunk_sha256": "f75a38af2e1d50a468aec5647662c0f11bb3ed5bc9ca014bb1357d761cfd0ff7",
+   "relation": "increases",
+   "subject": "impaired glymphatic function",
+   "object": "driving neurodegeneration",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src39317268-p0002",
+   "quote": "Specifically, it examines how the disruption of sleep homeostasis in individuals without dementia could contribute to the pathogenesis of AD, and conversely, how neurodegeneration in individuals with Alzheimer's Disease might lead to dysregulation of the sleep-wake cycle.",
+   "start": 460,
+   "end": 732,
+   "chunk_sha256": "92b7f12e4eaaacd56d7703657b38c2bb954e03b8d9f370199e7c96b3bf523018",
+   "relation": "causes",
+   "subject": "neurodegeneration",
+   "object": "dysregulation of sleep wake cycle",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src41152198-p0002",
+   "quote": "HIGHLIGHTS: Glymphatic dysfunction drives Alzheimer's disease (AD) pathogenesis.",
+   "start": 1098,
+   "end": 1178,
+   "chunk_sha256": "7aaa3d33e3a1034f571e6e580cf341bc7ab5dd2931864134e914002165674a6e",
+   "relation": "increases",
+   "subject": "Glymphatic dysfunction",
+   "object": "Alzheimer disease AD pathogenesis",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src36361716-p0001",
+   "quote": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+   "start": 0,
+   "end": 126,
+   "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb",
+   "relation": "causes",
+   "subject": "Glymphatic System Dysfunction",
+   "object": "Pathogenesis of Parkinson Disease",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src41152198-p0002",
+   "quote": "HIGHLIGHTS: Glymphatic dysfunction drives Alzheimer's disease (AD) pathogenesis.",
+   "start": 1098,
+   "end": 1178,
+   "chunk_sha256": "7aaa3d33e3a1034f571e6e580cf341bc7ab5dd2931864134e914002165674a6e",
+   "relation": "increases",
+   "subject": "Glymphatic dysfunction",
+   "object": "Alzheimer disease AD pathogenesis",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src36361716-p0001",
+   "quote": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+   "start": 0,
+   "end": 126,
+   "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb",
+   "relation": "causes",
+   "subject": "Glymphatic System Dysfunction",
+   "object": "Pathogenesis of Parkinson Disease",
+   "hedged": true,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for glymphatic clearance. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 68. Passed abductive check: 41; deductive check: 41; pre-thinker validation: 27.\nScreened: 21 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. impaired glymphatic function may increase dysregulation of sleep wake cycle through driving neurodegeneration (read as neurodegeneration).\n[src43016269-p0002] In AD, impaired glymphatic function, exacerbated by aging and sleep disturbances, accelerates the buildup of amyloid-beta and tau, driving neurodegeneration.\n[src39317268-p0002] Specifically, it examines how the disruption of sleep homeostasis in individuals without dementia could contribute to the pathogenesis of AD, and conversely, how neurodegeneration in individuals with Alzheimer's Disease might lead to dysregulation of the sleep-wake cycle.\nFalsification test: Compare settings where impaired glymphatic function differs while other inputs are matched. The hypothesis fails if dysregulation of sleep wake cycle does not rise with impaired glymphatic function, or if fixing driving neurodegeneration (read as neurodegeneration) removes no part of the effect.\nDeepen check: all links supported (impaired glymphatic function -> driving neurodegeneration: supported, driving neurodegeneration -> dysregulation of sleep wake cycle: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.63, novelty 0.60.\n\n2. Alzheimer disease AD pathogenesis and Pathogenesis of Parkinson Disease may move together because both depend on Glymphatic dysfunction.\n[src41152198-p0002] HIGHLIGHTS: Glymphatic dysfunction drives Alzheimer's disease (AD) pathogenesis.\n[src36361716-p0001] Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.\nFalsification test: Track Alzheimer disease AD pathogenesis and Pathogenesis of Parkinson Disease across periods where Glymphatic dysfunction changes and where it does not. The hypothesis fails if they co-vary just as strongly when Glymphatic dysfunction is held fixed.\nDeepen check: all links supported (Glymphatic dysfunction -> Alzheimer disease AD pathogenesis: supported, Glymphatic dysfunction -> Pathogenesis of Parkinson Disease: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.51, novelty 0.53.\n\n3. Glymphatic dysfunction and Glymphatic System Dysfunction may jointly drive Alzheimer disease AD pathogenesis, and their effects may compound.\n[src41152198-p0002] HIGHLIGHTS: Glymphatic dysfunction drives Alzheimer's disease (AD) pathogenesis.\n[src36361716-p0001] Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.\nFalsification test: Vary Glymphatic dysfunction and Glymphatic System Dysfunction separately and together. The hypothesis fails if the joint change in Alzheimer disease AD pathogenesis equals the sum of the separate changes.\nDeepen check: all links supported (Glymphatic dysfunction -> Alzheimer disease AD pathogenesis: supported, Glymphatic System Dysfunction -> Alzheimer disease AD pathogenesis: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.49, novelty 0.48.\n\nOnly 3 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for glymphatic clearance. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 68. Passed abductive check: 41; deductive check: 41; pre-thinker validation: 27.\nScreened: 21 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. impaired glymphatic function may increase dysregulation of sleep wake cycle through driving neurodegeneration (read as neurodegeneration).\n[src43016269-p0002] In AD, impaired glymphatic function, exacerbated by aging and sleep disturbances, accelerates the buildup of amyloid-beta and tau, driving neurodegeneration.\n[src39317268-p0002] Specifically, it examines how the disruption of sleep homeostasis in individuals without dementia could contribute to the pathogenesis of AD, and conversely, how neurodegeneration in individuals with Alzheimer's Disease might lead to dysregulation of the sleep-wake cycle.\nFalsification test: Compare settings where impaired glymphatic function differs while other inputs are matched. The hypothesis fails if dysregulation of sleep wake cycle does not rise with impaired glymphatic function, or if fixing driving neurodegeneration (read as neurodegeneration) removes no part of the effect.\nDeepen check: all links supported (impaired glymphatic function -> driving neurodegeneration: supported, driving neurodegeneration -> dysregulation of sleep wake cycle: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.63, novelty 0.60.\n\n2. Alzheimer disease AD pathogenesis and Pathogenesis of Parkinson Disease may move together because both depend on Glymphatic dysfunction.\n[src41152198-p0002] HIGHLIGHTS: Glymphatic dysfunction drives Alzheimer's disease (AD) pathogenesis.\n[src36361716-p0001] Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.\nFalsification test: Track Alzheimer disease AD pathogenesis and Pathogenesis of Parkinson Disease across periods where Glymphatic dysfunction changes and where it does not. The hypothesis fails if they co-vary just as strongly when Glymphatic dysfunction is held fixed.\nDeepen check: all links supported (Glymphatic dysfunction -> Alzheimer disease AD pathogenesis: supported, Glymphatic dysfunction -> Pathogenesis of Parkinson Disease: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.51, novelty 0.53.\n\n3. Glymphatic dysfunction and Glymphatic System Dysfunction may jointly drive Alzheimer disease AD pathogenesis, and their effects may compound.\n[src41152198-p0002] HIGHLIGHTS: Glymphatic dysfunction drives Alzheimer's disease (AD) pathogenesis.\n[src36361716-p0001] Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.\nFalsification test: Vary Glymphatic dysfunction and Glymphatic System Dysfunction separately and together. The hypothesis fails if the joint change in Alzheimer disease AD pathogenesis equals the sum of the separate changes.\nDeepen check: all links supported (Glymphatic dysfunction -> Alzheimer disease AD pathogenesis: supported, Glymphatic System Dysfunction -> Alzheimer disease AD pathogenesis: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.49, novelty 0.48.\n\nOnly 3 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "glymphatic clearance",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 45.0,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 8
+  },
+  "topic_terms": [
+   "glymphatic",
+   "clearance"
+  ],
+  "focus_terms": [
+   "glymphatic",
+   "clearance"
+  ],
+  "chunk_count": 135,
+  "candidate_search_complete": true,
+  "deepened": 3,
+  "leading_check": {
+   "requested": 3,
+   "checked": 3,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 24,
+  "folded_pairs": 3,
+  "hub_deferred": 3,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 21,
+   "dropped_ids": [
+    "d3bbd0bae0cd",
+    "6a127ab691da",
+    "c6edef841d31",
+    "f604cf936932",
+    "767f6b2524f5",
+    "7869f04bf03b",
+    "4ee11170590f",
+    "eaad266f91f2",
+    "9d9ae0bc9e2b",
+    "01d2f9f27c11",
+    "d31e4f317451",
+    "0414cdfeacc1",
+    "2749a18ddfbe",
+    "da8fa0740805",
+    "440d4595b871",
+    "2767bcbb7619",
+    "23975c38910d",
+    "74960a82e97d",
+    "08c97f000ad7",
+    "a0aee84840d5",
+    "c60cf537d127"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "clearance",
+    "glymphatic"
+   ],
+   "matched_chunks": 107,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "83b315667300",
+    "text": "impaired glymphatic function may increase dysregulation of sleep wake cycle through driving neurodegeneration (read as neurodegeneration).",
+    "pattern": "chain",
+    "relation": "increases",
+    "anchors": [
+     "impaired glymphatic function",
+     "dysregulation of sleep wake cycle"
+    ],
+    "via": [
+     "driving neurodegeneration (read as neurodegeneration)"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src43016269-p0002",
+     "src39317268-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src43016269-p0002",
+      "quote": "In AD, impaired glymphatic function, exacerbated by aging and sleep disturbances, accelerates the buildup of amyloid-beta and tau, driving neurodegeneration.",
+      "start": 923,
+      "end": 1080,
+      "chunk_sha256": "f75a38af2e1d50a468aec5647662c0f11bb3ed5bc9ca014bb1357d761cfd0ff7",
+      "relation": "increases",
+      "subject": "impaired glymphatic function",
+      "object": "driving neurodegeneration",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src39317268-p0002",
+      "quote": "Specifically, it examines how the disruption of sleep homeostasis in individuals without dementia could contribute to the pathogenesis of AD, and conversely, how neurodegeneration in individuals with Alzheimer's Disease might lead to dysregulation of the sleep-wake cycle.",
+      "start": 460,
+      "end": 732,
+      "chunk_sha256": "92b7f12e4eaaacd56d7703657b38c2bb954e03b8d9f370199e7c96b3bf523018",
+      "relation": "causes",
+      "subject": "neurodegeneration",
+      "object": "dysregulation of sleep wake cycle",
+      "hedged": true,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.63,
+     "novelty": 0.6
+    },
+    "falsification_test": "Compare settings where impaired glymphatic function differs while other inputs are matched. The hypothesis fails if dysregulation of sleep wake cycle does not rise with impaired glymphatic function, or if fixing driving neurodegeneration (read as neurodegeneration) removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "driving neurodegeneration",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "increases",
+      "status": "consistent",
+      "observed": [
+       "increases"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "driving neurodegeneration",
+        "source_term": "neurodegeneration",
+        "citation": {
+         "document_id": "src39317268-p0002",
+         "quote": "Specifically, it examines how the disruption of sleep homeostasis in individuals without dementia could contribute to the pathogenesis of AD, and conversely, how neurodegeneration in individuals with Alzheimer's Disease might lead to dysregulation of the sleep-wake cycle.",
+         "start": 460,
+         "end": 732,
+         "chunk_sha256": "92b7f12e4eaaacd56d7703657b38c2bb954e03b8d9f370199e7c96b3bf523018",
+         "relation": "causes",
+         "subject": "neurodegeneration",
+         "object": "dysregulation of sleep wake cycle",
+         "hedged": true,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 1,
+        "citation": {
+         "document_id": "src39317268-p0002",
+         "quote": "Specifically, it examines how the disruption of sleep homeostasis in individuals without dementia could contribute to the pathogenesis of AD, and conversely, how neurodegeneration in individuals with Alzheimer's Disease might lead to dysregulation of the sleep-wake cycle.",
+         "start": 460,
+         "end": 732,
+         "chunk_sha256": "92b7f12e4eaaacd56d7703657b38c2bb954e03b8d9f370199e7c96b3bf523018",
+         "relation": "causes",
+         "subject": "neurodegeneration",
+         "object": "dysregulation of sleep wake cycle",
+         "hedged": true,
+         "endpoint_match": "contained"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "impaired glymphatic function",
+       "target": "driving neurodegeneration",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "driving neurodegeneration",
+       "target": "dysregulation of sleep wake cycle",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 1.0,
+     "chain_strength": 1.0,
+     "not_applicable": 3,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no parallel single-link chain to map against"
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "applied",
+       "value": 0.8159,
+       "label": "nearest prior candidate by outcome",
+       "detail": {
+        "like": "Alzheimer disease AD pathogenesis and Pathogenesis of Parkinson Disease may move together because both depend on Glymphatic dysfunction."
+       }
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 1.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "normalised twin-network response"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 0.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 1.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 1.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.6,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 2
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 3
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 1.0,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 1
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.8499,
+     "by_family": {
+      "logic": {
+       "mean": 0.8,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.9333,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.7873,
+       "n": 4
+      }
+     },
+     "applied": 15,
+     "support": {
+      "high": [
+       "abductive",
+       "argumentation",
+       "case_based",
+       "causal",
+       "compositional",
+       "evidential",
+       "fuzzy",
+       "modal",
+       "nonmonotonic",
+       "possibilistic",
+       "probabilistic",
+       "rough_set"
+      ],
+      "low": [
+       "counterfactual",
+       "deductive"
+      ],
+      "spread": 1.0
+     },
+     "conflict": true,
+     "rationale": "supported by abductive, argumentation, case_based, causal, compositional, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic, rough_set; but weak on counterfactual, deductive; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.80, uncertainty 0.93, structural 0.79.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    }
+   },
+   {
+    "id": "2de5fb39c9d6",
+    "text": "Alzheimer disease AD pathogenesis and Pathogenesis of Parkinson Disease may move together because both depend on Glymphatic dysfunction.",
+    "pattern": "divergent",
+    "relation": "common_driver",
+    "anchors": [
+     "Alzheimer disease AD pathogenesis",
+     "Pathogenesis of Parkinson Disease",
+     "Glymphatic dysfunction"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src41152198-p0002",
+     "src36361716-p0001"
+    ],
+    "citations": [
+     {
+      "document_id": "src41152198-p0002",
+      "quote": "HIGHLIGHTS: Glymphatic dysfunction drives Alzheimer's disease (AD) pathogenesis.",
+      "start": 1098,
+      "end": 1178,
+      "chunk_sha256": "7aaa3d33e3a1034f571e6e580cf341bc7ab5dd2931864134e914002165674a6e",
+      "relation": "increases",
+      "subject": "Glymphatic dysfunction",
+      "object": "Alzheimer disease AD pathogenesis",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src36361716-p0001",
+      "quote": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+      "start": 0,
+      "end": 126,
+      "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb",
+      "relation": "causes",
+      "subject": "Glymphatic System Dysfunction",
+      "object": "Pathogenesis of Parkinson Disease",
+      "hedged": true,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.51,
+     "novelty": 0.527
+    },
+    "falsification_test": "Track Alzheimer disease AD pathogenesis and Pathogenesis of Parkinson Disease across periods where Glymphatic dysfunction changes and where it does not. The hypothesis fails if they co-vary just as strongly when Glymphatic dysfunction is held fixed.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "glymphatic dysfunction",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "common_driver",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 0,
+        "requested": "Glymphatic dysfunction",
+        "source_term": "Glymphatic System Dysfunction",
+        "citation": {
+         "document_id": "src36361716-p0001",
+         "quote": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+         "start": 0,
+         "end": 126,
+         "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb",
+         "relation": "causes",
+         "subject": "Glymphatic System Dysfunction",
+         "object": "Pathogenesis of Parkinson Disease",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       },
+       {
+        "link": 0,
+        "requested": "Alzheimer disease AD pathogenesis",
+        "source_term": "Pathogenesis of Parkinson Disease",
+        "citation": {
+         "document_id": "src36361716-p0001",
+         "quote": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+         "start": 0,
+         "end": 126,
+         "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb",
+         "relation": "causes",
+         "subject": "Glymphatic System Dysfunction",
+         "object": "Pathogenesis of Parkinson Disease",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       },
+       {
+        "link": 1,
+        "requested": "Glymphatic dysfunction",
+        "source_term": "Glymphatic System Dysfunction",
+        "citation": {
+         "document_id": "src36361716-p0001",
+         "quote": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+         "start": 0,
+         "end": 126,
+         "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb",
+         "relation": "causes",
+         "subject": "Glymphatic System Dysfunction",
+         "object": "Pathogenesis of Parkinson Disease",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       },
+       {
+        "link": 1,
+        "requested": "Pathogenesis of Parkinson Disease",
+        "source_term": "Alzheimer disease AD pathogenesis",
+        "citation": {
+         "document_id": "src41152198-p0002",
+         "quote": "HIGHLIGHTS: Glymphatic dysfunction drives Alzheimer's disease (AD) pathogenesis.",
+         "start": 1098,
+         "end": 1178,
+         "chunk_sha256": "7aaa3d33e3a1034f571e6e580cf341bc7ab5dd2931864134e914002165674a6e",
+         "relation": "increases",
+         "subject": "Glymphatic dysfunction",
+         "object": "Alzheimer disease AD pathogenesis",
+         "hedged": false,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "src36361716-p0001",
+         "quote": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+         "start": 0,
+         "end": 126,
+         "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb",
+         "relation": "causes",
+         "subject": "Glymphatic System Dysfunction",
+         "object": "Pathogenesis of Parkinson Disease",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       },
+       {
+        "link": 1,
+        "citation": {
+         "document_id": "src36361716-p0001",
+         "quote": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+         "start": 0,
+         "end": 126,
+         "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb",
+         "relation": "causes",
+         "subject": "Glymphatic System Dysfunction",
+         "object": "Pathogenesis of Parkinson Disease",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "Glymphatic dysfunction",
+       "target": "Alzheimer disease AD pathogenesis",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "Glymphatic dysfunction",
+       "target": "Pathogenesis of Parkinson Disease",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   },
+   {
+    "id": "d68f5a8dcaef",
+    "text": "Glymphatic dysfunction and Glymphatic System Dysfunction may jointly drive Alzheimer disease AD pathogenesis, and their effects may compound.",
+    "pattern": "convergent",
+    "relation": "jointly_drive",
+    "anchors": [
+     "Glymphatic dysfunction",
+     "Glymphatic System Dysfunction",
+     "Alzheimer disease AD pathogenesis"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src41152198-p0002",
+     "src36361716-p0001"
+    ],
+    "citations": [
+     {
+      "document_id": "src41152198-p0002",
+      "quote": "HIGHLIGHTS: Glymphatic dysfunction drives Alzheimer's disease (AD) pathogenesis.",
+      "start": 1098,
+      "end": 1178,
+      "chunk_sha256": "7aaa3d33e3a1034f571e6e580cf341bc7ab5dd2931864134e914002165674a6e",
+      "relation": "increases",
+      "subject": "Glymphatic dysfunction",
+      "object": "Alzheimer disease AD pathogenesis",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src36361716-p0001",
+      "quote": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+      "start": 0,
+      "end": 126,
+      "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb",
+      "relation": "causes",
+      "subject": "Glymphatic System Dysfunction",
+      "object": "Pathogenesis of Parkinson Disease",
+      "hedged": true,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.494,
+     "novelty": 0.482
+    },
+    "falsification_test": "Vary Glymphatic dysfunction and Glymphatic System Dysfunction separately and together. The hypothesis fails if the joint change in Alzheimer disease AD pathogenesis equals the sum of the separate changes.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "alzheimer disease ad pathogenesis",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "jointly_drive",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 0,
+        "requested": "Glymphatic dysfunction",
+        "source_term": "Glymphatic System Dysfunction",
+        "citation": {
+         "document_id": "src36361716-p0001",
+         "quote": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+         "start": 0,
+         "end": 126,
+         "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb",
+         "relation": "causes",
+         "subject": "Glymphatic System Dysfunction",
+         "object": "Pathogenesis of Parkinson Disease",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       },
+       {
+        "link": 0,
+        "requested": "Alzheimer disease AD pathogenesis",
+        "source_term": "Pathogenesis of Parkinson Disease",
+        "citation": {
+         "document_id": "src36361716-p0001",
+         "quote": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+         "start": 0,
+         "end": 126,
+         "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb",
+         "relation": "causes",
+         "subject": "Glymphatic System Dysfunction",
+         "object": "Pathogenesis of Parkinson Disease",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       },
+       {
+        "link": 1,
+        "requested": "Alzheimer disease AD pathogenesis",
+        "source_term": "Pathogenesis of Parkinson Disease",
+        "citation": {
+         "document_id": "src36361716-p0001",
+         "quote": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+         "start": 0,
+         "end": 126,
+         "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb",
+         "relation": "causes",
+         "subject": "Glymphatic System Dysfunction",
+         "object": "Pathogenesis of Parkinson Disease",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       },
+       {
+        "link": 1,
+        "requested": "Glymphatic System Dysfunction",
+        "source_term": "Glymphatic dysfunction",
+        "citation": {
+         "document_id": "src41152198-p0002",
+         "quote": "HIGHLIGHTS: Glymphatic dysfunction drives Alzheimer's disease (AD) pathogenesis.",
+         "start": 1098,
+         "end": 1178,
+         "chunk_sha256": "7aaa3d33e3a1034f571e6e580cf341bc7ab5dd2931864134e914002165674a6e",
+         "relation": "increases",
+         "subject": "Glymphatic dysfunction",
+         "object": "Alzheimer disease AD pathogenesis",
+         "hedged": false,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "src36361716-p0001",
+         "quote": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+         "start": 0,
+         "end": 126,
+         "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb",
+         "relation": "causes",
+         "subject": "Glymphatic System Dysfunction",
+         "object": "Pathogenesis of Parkinson Disease",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       },
+       {
+        "link": 1,
+        "citation": {
+         "document_id": "src36361716-p0001",
+         "quote": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+         "start": 0,
+         "end": 126,
+         "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb",
+         "relation": "causes",
+         "subject": "Glymphatic System Dysfunction",
+         "object": "Pathogenesis of Parkinson Disease",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "untested",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "Glymphatic dysfunction",
+       "target": "Alzheimer disease AD pathogenesis",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "Glymphatic System Dysfunction",
+       "target": "Alzheimer disease AD pathogenesis",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   }
+  ],
+  "survivors": 24,
+  "candidates_generated": 68,
+  "candidates_passed": {
+   "abductive": 41,
+   "deductive": 41,
+   "pre_thinker": 27
+  },
+  "candidates_rejected": {
+   "abductive:unrelated_bridge": 27,
+   "pre_thinker:single_source": 14
+  },
+  "relation_edges": 87,
+  "scoped_edges": 44,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 68,
+   "edges": 89,
+   "bytes": 70624,
+   "seconds": 1.09
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 3,
+   "target_min": 8,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1797667855,
+   "chunk_count": 135
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "glymphatic clearance",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [],
+   "rotations": [],
+   "status": "insufficient_evidence",
+   "stop_reason": "no_structural_mapping",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 121,
+    "edges": 17,
+    "bytes": 10111
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 17,
+    "alignments_checked": 72,
+    "best_alignment": 0.6521300606809327,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 0
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 4,
+   "flagged_chunks": 0,
+   "flagged_hypotheses": 0,
+   "by_issue": {}
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: glymphatic clearance.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "src43016269-p0002",
+    "excerpt": "In AD, impaired glymphatic function, exacerbated by aging and sleep disturbances, accelerates the buildup of amyloid-beta and tau, driving neurodegeneration.",
+    "role": "answer",
+    "start": 923,
+    "end": 1080,
+    "chunk_sha256": "f75a38af2e1d50a468aec5647662c0f11bb3ed5bc9ca014bb1357d761cfd0ff7"
+   },
+   {
+    "document_id": "src39317268-p0002",
+    "excerpt": "Specifically, it examines how the disruption of sleep homeostasis in individuals without dementia could contribute to the pathogenesis of AD, and conversely, how neurodegeneration in individuals with Alzheimer's Disease might lead to dysregulation of the sleep-wake cycle.",
+    "role": "answer",
+    "start": 460,
+    "end": 732,
+    "chunk_sha256": "92b7f12e4eaaacd56d7703657b38c2bb954e03b8d9f370199e7c96b3bf523018"
+   },
+   {
+    "document_id": "src41152198-p0002",
+    "excerpt": "HIGHLIGHTS: Glymphatic dysfunction drives Alzheimer's disease (AD) pathogenesis.",
+    "role": "answer",
+    "start": 1098,
+    "end": 1178,
+    "chunk_sha256": "7aaa3d33e3a1034f571e6e580cf341bc7ab5dd2931864134e914002165674a6e"
+   },
+   {
+    "document_id": "src36361716-p0001",
+    "excerpt": "Glymphatic System Dysfunction and Sleep Disturbance May Contribute to the Pathogenesis and Progression of Parkinson's Disease.",
+    "role": "answer",
+    "start": 0,
+    "end": 126,
+    "chunk_sha256": "7788e31baa3e82cf562e87d664ecc11f0e04ebb677c378b003f5a9371063ceeb"
+   }
+  ],
+  "calculations": []
+ }
+}

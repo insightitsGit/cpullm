@@ -1,0 +1,1128 @@
+{
+ "message": "Frontier: model performance.",
+ "tenant_id": "s50datacapability",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "src2503-21023v1-p0002",
+   "quote": "Careful curation of data sources can significantly improve the performance of LLM pre-training, but predominant approaches rely heavily on intuition or costly trial-and-error, making them difficult to generalize across different data domains and downstream tasks.",
+   "start": 0,
+   "end": 263,
+   "chunk_sha256": "b0061ca120fda99c01499ed4f0359ae202a11d4fe34fec499a02adaadad7c58d",
+   "relation": "increases",
+   "subject": "Careful curation of data sources",
+   "object": "performance of LLM pre",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src2412-05434v1-p0002",
+   "quote": "Our findings challenge the common assumption that more data alone leads to better performance and suggest that targeted data curation focused on diversity can substantially reduce the need for large-scale datasets in FSRC.",
+   "start": 830,
+   "end": 1052,
+   "chunk_sha256": "d2df7dddbce5b17c35d5f50203ba096bce33ae2d02ce9b39e72b83ed105beeb9",
+   "relation": "decreases",
+   "subject": "targeted data curation",
+   "object": "need for large scale datasets",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src2510-03313v2-p0002",
+   "quote": "Through synthetic experiments in neural machine translation and autoregressive modeling -- where we systematically control data quality via multiple levels of noise injection variation -- we show that loss scales predictably with data quality and that higher-quality data can substantially reduce model size and hence compute requirements.",
+   "start": 787,
+   "end": 1126,
+   "chunk_sha256": "86ec36daf0fb415e535a17e078da13869c8c2a9e2e69442772f5c51a03d3c0a2",
+   "relation": "decreases",
+   "subject": "higher quality data",
+   "object": "model size",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src2508-14828v3-p0002",
+   "quote": "We find that scaling reasoning model size improves multilingual task performance in En-CoT, but Target-CoT performance lags behind.",
+   "start": 685,
+   "end": 816,
+   "chunk_sha256": "375ae5e013eb9fc1973b334b366606b2e71e36ff02ec5cb31b28674d600b6057",
+   "relation": "increases",
+   "subject": "scaling reasoning model size",
+   "object": "multilingual task performance",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src2603-07779v1-p0002",
+   "quote": "These results validate that difficulty-aware data curation improves model performance on challenging tasks, providing multiple insights for dataset creation in code generation.",
+   "start": 1291,
+   "end": 1467,
+   "chunk_sha256": "1df05bd11cb1dabb14274122b4b880adb6e74168f7b38f3bba0a05d9ccb10606",
+   "relation": "increases",
+   "subject": "difficulty aware data curation",
+   "object": "model performance",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src2412-05434v1-p0002",
+   "quote": "Our findings challenge the common assumption that more data alone leads to better performance and suggest that targeted data curation focused on diversity can substantially reduce the need for large-scale datasets in FSRC.",
+   "start": 830,
+   "end": 1052,
+   "chunk_sha256": "d2df7dddbce5b17c35d5f50203ba096bce33ae2d02ce9b39e72b83ed105beeb9",
+   "relation": "decreases",
+   "subject": "targeted data curation",
+   "object": "need for large scale datasets",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src2503-21023v1-p0002",
+   "quote": "Careful curation of data sources can significantly improve the performance of LLM pre-training, but predominant approaches rely heavily on intuition or costly trial-and-error, making them difficult to generalize across different data domains and downstream tasks.",
+   "start": 0,
+   "end": 263,
+   "chunk_sha256": "b0061ca120fda99c01499ed4f0359ae202a11d4fe34fec499a02adaadad7c58d",
+   "relation": "increases",
+   "subject": "Careful curation of data sources",
+   "object": "performance of LLM pre",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src2603-07779v1-p0002",
+   "quote": "These results validate that difficulty-aware data curation improves model performance on challenging tasks, providing multiple insights for dataset creation in code generation.",
+   "start": 1291,
+   "end": 1467,
+   "chunk_sha256": "1df05bd11cb1dabb14274122b4b880adb6e74168f7b38f3bba0a05d9ccb10606",
+   "relation": "increases",
+   "subject": "difficulty aware data curation",
+   "object": "model performance",
+   "hedged": false,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for model performance. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 221. Passed abductive check: 21; deductive check: 21; pre-thinker validation: 5.\nScreened: 1 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. performance of LLM pre and need for large scale datasets may move together because both depend on Careful curation of data sources.\n[src2503-21023v1-p0002] Careful curation of data sources can significantly improve the performance of LLM pre-training, but predominant approaches rely heavily on intuition or costly trial-and-error, making them difficult to generalize across different data domains and downstream tasks.\n[src2412-05434v1-p0002] Our findings challenge the common assumption that more data alone leads to better performance and suggest that targeted data curation focused on diversity can substantially reduce the need for large-scale datasets in FSRC.\nFalsification test: Track performance of LLM pre and need for large scale datasets across periods where Careful curation of data sources changes and where it does not. The hypothesis fails if they co-vary just as strongly when Careful curation of data sources is held fixed.\nDeepen check: all links supported (Careful curation of data sources -> performance of LLM pre: supported, Careful curation of data sources -> need for large scale datasets: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.86, novelty 0.65.\n\n2. higher quality data may reduce multilingual task performance through model size (read as scaling reasoning model size).\n[src2510-03313v2-p0002] Through synthetic experiments in neural machine translation and autoregressive modeling -- where we systematically control data quality via multiple levels of noise injection variation -- we show that loss scales predictably with data quality and that higher-quality data can substantially reduce model size and hence compute requirements.\n[src2508-14828v3-p0002] We find that scaling reasoning model size improves multilingual task performance in En-CoT, but Target-CoT performance lags behind.\nFalsification test: Compare settings where higher quality data differs while other inputs are matched. The hypothesis fails if multilingual task performance does not fall with higher quality data, or if fixing model size (read as scaling reasoning model size) removes no part of the effect.\nDeepen check: all links supported (higher quality data -> model size: supported, model size -> multilingual task performance: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.91, novelty 0.58.\n\n3. model performance and need for large scale datasets may move together because both depend on difficulty aware data curation.\n[src2603-07779v1-p0002] These results validate that difficulty-aware data curation improves model performance on challenging tasks, providing multiple insights for dataset creation in code generation.\n[src2412-05434v1-p0002] Our findings challenge the common assumption that more data alone leads to better performance and suggest that targeted data curation focused on diversity can substantially reduce the need for large-scale datasets in FSRC.\nFalsification test: Track model performance and need for large scale datasets across periods where difficulty aware data curation changes and where it does not. The hypothesis fails if they co-vary just as strongly when difficulty aware data curation is held fixed.\nDeepen check: all links supported (difficulty aware data curation -> model performance: supported, difficulty aware data curation -> need for large scale datasets: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.79, novelty 0.67.\n\n4. performance of LLM pre and model performance may move together because both depend on Careful curation of data sources.\n[src2503-21023v1-p0002] Careful curation of data sources can significantly improve the performance of LLM pre-training, but predominant approaches rely heavily on intuition or costly trial-and-error, making them difficult to generalize across different data domains and downstream tasks.\n[src2603-07779v1-p0002] These results validate that difficulty-aware data curation improves model performance on challenging tasks, providing multiple insights for dataset creation in code generation.\nFalsification test: Track performance of LLM pre and model performance across periods where Careful curation of data sources changes and where it does not. The hypothesis fails if they co-vary just as strongly when Careful curation of data sources is held fixed.\nDeepen check: all links supported (Careful curation of data sources -> performance of LLM pre: supported, Careful curation of data sources -> model performance: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.77, novelty 0.60.\n\nOnly 4 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for model performance. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 221. Passed abductive check: 21; deductive check: 21; pre-thinker validation: 5.\nScreened: 1 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. performance of LLM pre and need for large scale datasets may move together because both depend on Careful curation of data sources.\n[src2503-21023v1-p0002] Careful curation of data sources can significantly improve the performance of LLM pre-training, but predominant approaches rely heavily on intuition or costly trial-and-error, making them difficult to generalize across different data domains and downstream tasks.\n[src2412-05434v1-p0002] Our findings challenge the common assumption that more data alone leads to better performance and suggest that targeted data curation focused on diversity can substantially reduce the need for large-scale datasets in FSRC.\nFalsification test: Track performance of LLM pre and need for large scale datasets across periods where Careful curation of data sources changes and where it does not. The hypothesis fails if they co-vary just as strongly when Careful curation of data sources is held fixed.\nDeepen check: all links supported (Careful curation of data sources -> performance of LLM pre: supported, Careful curation of data sources -> need for large scale datasets: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.86, novelty 0.65.\n\n2. higher quality data may reduce multilingual task performance through model size (read as scaling reasoning model size).\n[src2510-03313v2-p0002] Through synthetic experiments in neural machine translation and autoregressive modeling -- where we systematically control data quality via multiple levels of noise injection variation -- we show that loss scales predictably with data quality and that higher-quality data can substantially reduce model size and hence compute requirements.\n[src2508-14828v3-p0002] We find that scaling reasoning model size improves multilingual task performance in En-CoT, but Target-CoT performance lags behind.\nFalsification test: Compare settings where higher quality data differs while other inputs are matched. The hypothesis fails if multilingual task performance does not fall with higher quality data, or if fixing model size (read as scaling reasoning model size) removes no part of the effect.\nDeepen check: all links supported (higher quality data -> model size: supported, model size -> multilingual task performance: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.91, novelty 0.58.\n\n3. model performance and need for large scale datasets may move together because both depend on difficulty aware data curation.\n[src2603-07779v1-p0002] These results validate that difficulty-aware data curation improves model performance on challenging tasks, providing multiple insights for dataset creation in code generation.\n[src2412-05434v1-p0002] Our findings challenge the common assumption that more data alone leads to better performance and suggest that targeted data curation focused on diversity can substantially reduce the need for large-scale datasets in FSRC.\nFalsification test: Track model performance and need for large scale datasets across periods where difficulty aware data curation changes and where it does not. The hypothesis fails if they co-vary just as strongly when difficulty aware data curation is held fixed.\nDeepen check: all links supported (difficulty aware data curation -> model performance: supported, difficulty aware data curation -> need for large scale datasets: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.79, novelty 0.67.\n\n4. performance of LLM pre and model performance may move together because both depend on Careful curation of data sources.\n[src2503-21023v1-p0002] Careful curation of data sources can significantly improve the performance of LLM pre-training, but predominant approaches rely heavily on intuition or costly trial-and-error, making them difficult to generalize across different data domains and downstream tasks.\n[src2603-07779v1-p0002] These results validate that difficulty-aware data curation improves model performance on challenging tasks, providing multiple insights for dataset creation in code generation.\nFalsification test: Track performance of LLM pre and model performance across periods where Careful curation of data sources changes and where it does not. The hypothesis fails if they co-vary just as strongly when Careful curation of data sources is held fixed.\nDeepen check: all links supported (Careful curation of data sources -> performance of LLM pre: supported, Careful curation of data sources -> model performance: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.77, novelty 0.60.\n\nOnly 4 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "model performance",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 45.0,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 8
+  },
+  "topic_terms": [
+   "model",
+   "performance"
+  ],
+  "focus_terms": [
+   "performance"
+  ],
+  "chunk_count": 200,
+  "candidate_search_complete": true,
+  "deepened": 4,
+  "leading_check": {
+   "requested": 4,
+   "checked": 4,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 33,
+  "folded_pairs": 0,
+  "hub_deferred": 0,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 1,
+   "dropped_ids": [
+    "7f145dad3651"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "performance"
+   ],
+   "matched_chunks": 74,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "d1ad76d4ecb5",
+    "text": "performance of LLM pre and need for large scale datasets may move together because both depend on Careful curation of data sources.",
+    "pattern": "divergent",
+    "relation": "common_driver",
+    "anchors": [
+     "performance of LLM pre",
+     "need for large scale datasets",
+     "Careful curation of data sources"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src2503-21023v1-p0002",
+     "src2412-05434v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src2503-21023v1-p0002",
+      "quote": "Careful curation of data sources can significantly improve the performance of LLM pre-training, but predominant approaches rely heavily on intuition or costly trial-and-error, making them difficult to generalize across different data domains and downstream tasks.",
+      "start": 0,
+      "end": 263,
+      "chunk_sha256": "b0061ca120fda99c01499ed4f0359ae202a11d4fe34fec499a02adaadad7c58d",
+      "relation": "increases",
+      "subject": "Careful curation of data sources",
+      "object": "performance of LLM pre",
+      "hedged": true,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src2412-05434v1-p0002",
+      "quote": "Our findings challenge the common assumption that more data alone leads to better performance and suggest that targeted data curation focused on diversity can substantially reduce the need for large-scale datasets in FSRC.",
+      "start": 830,
+      "end": 1052,
+      "chunk_sha256": "d2df7dddbce5b17c35d5f50203ba096bce33ae2d02ce9b39e72b83ed105beeb9",
+      "relation": "decreases",
+      "subject": "targeted data curation",
+      "object": "need for large scale datasets",
+      "hedged": true,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.865,
+     "novelty": 0.65
+    },
+    "falsification_test": "Track performance of LLM pre and need for large scale datasets across periods where Careful curation of data sources changes and where it does not. The hypothesis fails if they co-vary just as strongly when Careful curation of data sources is held fixed.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "careful curation of data source",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "common_driver",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "Careful curation of data sources",
+        "source_term": "targeted data curation",
+        "citation": {
+         "document_id": "src2412-05434v1-p0002",
+         "quote": "Our findings challenge the common assumption that more data alone leads to better performance and suggest that targeted data curation focused on diversity can substantially reduce the need for large-scale datasets in FSRC.",
+         "start": 830,
+         "end": 1052,
+         "chunk_sha256": "d2df7dddbce5b17c35d5f50203ba096bce33ae2d02ce9b39e72b83ed105beeb9",
+         "relation": "decreases",
+         "subject": "targeted data curation",
+         "object": "need for large scale datasets",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "src2503-21023v1-p0002",
+         "quote": "Careful curation of data sources can significantly improve the performance of LLM pre-training, but predominant approaches rely heavily on intuition or costly trial-and-error, making them difficult to generalize across different data domains and downstream tasks.",
+         "start": 0,
+         "end": 263,
+         "chunk_sha256": "b0061ca120fda99c01499ed4f0359ae202a11d4fe34fec499a02adaadad7c58d",
+         "relation": "increases",
+         "subject": "Careful curation of data sources",
+         "object": "performance of LLM pre",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       },
+       {
+        "link": 1,
+        "citation": {
+         "document_id": "src2412-05434v1-p0002",
+         "quote": "Our findings challenge the common assumption that more data alone leads to better performance and suggest that targeted data curation focused on diversity can substantially reduce the need for large-scale datasets in FSRC.",
+         "start": 830,
+         "end": 1052,
+         "chunk_sha256": "d2df7dddbce5b17c35d5f50203ba096bce33ae2d02ce9b39e72b83ed105beeb9",
+         "relation": "decreases",
+         "subject": "targeted data curation",
+         "object": "need for large scale datasets",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "Careful curation of data sources",
+       "target": "performance of LLM pre",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "Careful curation of data sources",
+       "target": "need for large scale datasets",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 0.0,
+     "chain_strength": 0.0,
+     "not_applicable": 4,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no parallel single-link chain to map against"
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "applied",
+       "value": 1.0,
+       "label": "nearest prior candidate by outcome",
+       "detail": {
+        "like": "performance of LLM pre and model performance may move together because both depend on Careful curation of data sources."
+       }
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 0.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 0.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "needs a single driver to intervene on"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 0.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 0.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 0.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 0
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 0.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 1
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 0.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 0.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 0.5,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 2
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.3452,
+     "by_family": {
+      "logic": {
+       "mean": 0.4,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.2222,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.5,
+       "n": 3
+      }
+     },
+     "applied": 14,
+     "support": {
+      "high": [
+       "abductive",
+       "argumentation",
+       "case_based",
+       "nonmonotonic"
+      ],
+      "low": [
+       "causal",
+       "compositional",
+       "deductive",
+       "evidential",
+       "fuzzy",
+       "inductive",
+       "modal",
+       "possibilistic",
+       "probabilistic"
+      ],
+      "spread": 1.0
+     },
+     "conflict": true,
+     "rationale": "supported by abductive, argumentation, case_based, nonmonotonic; but weak on causal, compositional, deductive, evidential, fuzzy, inductive, modal, possibilistic, probabilistic; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.40, uncertainty 0.22, structural 0.50.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    }
+   },
+   {
+    "id": "ab36d89bd50b",
+    "text": "higher quality data may reduce multilingual task performance through model size (read as scaling reasoning model size).",
+    "pattern": "chain",
+    "relation": "decreases",
+    "anchors": [
+     "higher quality data",
+     "multilingual task performance"
+    ],
+    "via": [
+     "model size (read as scaling reasoning model size)"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src2510-03313v2-p0002",
+     "src2508-14828v3-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src2510-03313v2-p0002",
+      "quote": "Through synthetic experiments in neural machine translation and autoregressive modeling -- where we systematically control data quality via multiple levels of noise injection variation -- we show that loss scales predictably with data quality and that higher-quality data can substantially reduce model size and hence compute requirements.",
+      "start": 787,
+      "end": 1126,
+      "chunk_sha256": "86ec36daf0fb415e535a17e078da13869c8c2a9e2e69442772f5c51a03d3c0a2",
+      "relation": "decreases",
+      "subject": "higher quality data",
+      "object": "model size",
+      "hedged": true,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src2508-14828v3-p0002",
+      "quote": "We find that scaling reasoning model size improves multilingual task performance in En-CoT, but Target-CoT performance lags behind.",
+      "start": 685,
+      "end": 816,
+      "chunk_sha256": "375ae5e013eb9fc1973b334b366606b2e71e36ff02ec5cb31b28674d600b6057",
+      "relation": "increases",
+      "subject": "scaling reasoning model size",
+      "object": "multilingual task performance",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.909,
+     "novelty": 0.581
+    },
+    "falsification_test": "Compare settings where higher quality data differs while other inputs are matched. The hypothesis fails if multilingual task performance does not fall with higher quality data, or if fixing model size (read as scaling reasoning model size) removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "model size",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "decreases",
+      "status": "consistent",
+      "observed": [
+       "decreases"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "model size",
+        "source_term": "scaling reasoning model size",
+        "citation": {
+         "document_id": "src2508-14828v3-p0002",
+         "quote": "We find that scaling reasoning model size improves multilingual task performance in En-CoT, but Target-CoT performance lags behind.",
+         "start": 685,
+         "end": 816,
+         "chunk_sha256": "375ae5e013eb9fc1973b334b366606b2e71e36ff02ec5cb31b28674d600b6057",
+         "relation": "increases",
+         "subject": "scaling reasoning model size",
+         "object": "multilingual task performance",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "src2510-03313v2-p0002",
+         "quote": "Through synthetic experiments in neural machine translation and autoregressive modeling -- where we systematically control data quality via multiple levels of noise injection variation -- we show that loss scales predictably with data quality and that higher-quality data can substantially reduce model size and hence compute requirements.",
+         "start": 787,
+         "end": 1126,
+         "chunk_sha256": "86ec36daf0fb415e535a17e078da13869c8c2a9e2e69442772f5c51a03d3c0a2",
+         "relation": "decreases",
+         "subject": "higher quality data",
+         "object": "model size",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "higher quality data",
+       "target": "model size",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "model size",
+       "target": "multilingual task performance",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   },
+   {
+    "id": "72606d1b7c07",
+    "text": "model performance and need for large scale datasets may move together because both depend on difficulty aware data curation.",
+    "pattern": "divergent",
+    "relation": "common_driver",
+    "anchors": [
+     "model performance",
+     "need for large scale datasets",
+     "difficulty aware data curation"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src2603-07779v1-p0002",
+     "src2412-05434v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src2603-07779v1-p0002",
+      "quote": "These results validate that difficulty-aware data curation improves model performance on challenging tasks, providing multiple insights for dataset creation in code generation.",
+      "start": 1291,
+      "end": 1467,
+      "chunk_sha256": "1df05bd11cb1dabb14274122b4b880adb6e74168f7b38f3bba0a05d9ccb10606",
+      "relation": "increases",
+      "subject": "difficulty aware data curation",
+      "object": "model performance",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src2412-05434v1-p0002",
+      "quote": "Our findings challenge the common assumption that more data alone leads to better performance and suggest that targeted data curation focused on diversity can substantially reduce the need for large-scale datasets in FSRC.",
+      "start": 830,
+      "end": 1052,
+      "chunk_sha256": "d2df7dddbce5b17c35d5f50203ba096bce33ae2d02ce9b39e72b83ed105beeb9",
+      "relation": "decreases",
+      "subject": "targeted data curation",
+      "object": "need for large scale datasets",
+      "hedged": true,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.785,
+     "novelty": 0.671
+    },
+    "falsification_test": "Track model performance and need for large scale datasets across periods where difficulty aware data curation changes and where it does not. The hypothesis fails if they co-vary just as strongly when difficulty aware data curation is held fixed.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "difficulty aware data curation",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "common_driver",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "difficulty aware data curation",
+        "source_term": "targeted data curation",
+        "citation": {
+         "document_id": "src2412-05434v1-p0002",
+         "quote": "Our findings challenge the common assumption that more data alone leads to better performance and suggest that targeted data curation focused on diversity can substantially reduce the need for large-scale datasets in FSRC.",
+         "start": 830,
+         "end": 1052,
+         "chunk_sha256": "d2df7dddbce5b17c35d5f50203ba096bce33ae2d02ce9b39e72b83ed105beeb9",
+         "relation": "decreases",
+         "subject": "targeted data curation",
+         "object": "need for large scale datasets",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 1,
+        "citation": {
+         "document_id": "src2412-05434v1-p0002",
+         "quote": "Our findings challenge the common assumption that more data alone leads to better performance and suggest that targeted data curation focused on diversity can substantially reduce the need for large-scale datasets in FSRC.",
+         "start": 830,
+         "end": 1052,
+         "chunk_sha256": "d2df7dddbce5b17c35d5f50203ba096bce33ae2d02ce9b39e72b83ed105beeb9",
+         "relation": "decreases",
+         "subject": "targeted data curation",
+         "object": "need for large scale datasets",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "difficulty aware data curation",
+       "target": "model performance",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "difficulty aware data curation",
+       "target": "need for large scale datasets",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   },
+   {
+    "id": "f68e24d39acf",
+    "text": "performance of LLM pre and model performance may move together because both depend on Careful curation of data sources.",
+    "pattern": "divergent",
+    "relation": "common_driver",
+    "anchors": [
+     "performance of LLM pre",
+     "model performance",
+     "Careful curation of data sources"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src2503-21023v1-p0002",
+     "src2603-07779v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src2503-21023v1-p0002",
+      "quote": "Careful curation of data sources can significantly improve the performance of LLM pre-training, but predominant approaches rely heavily on intuition or costly trial-and-error, making them difficult to generalize across different data domains and downstream tasks.",
+      "start": 0,
+      "end": 263,
+      "chunk_sha256": "b0061ca120fda99c01499ed4f0359ae202a11d4fe34fec499a02adaadad7c58d",
+      "relation": "increases",
+      "subject": "Careful curation of data sources",
+      "object": "performance of LLM pre",
+      "hedged": true,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src2603-07779v1-p0002",
+      "quote": "These results validate that difficulty-aware data curation improves model performance on challenging tasks, providing multiple insights for dataset creation in code generation.",
+      "start": 1291,
+      "end": 1467,
+      "chunk_sha256": "1df05bd11cb1dabb14274122b4b880adb6e74168f7b38f3bba0a05d9ccb10606",
+      "relation": "increases",
+      "subject": "difficulty aware data curation",
+      "object": "model performance",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.77,
+     "novelty": 0.6
+    },
+    "falsification_test": "Track performance of LLM pre and model performance across periods where Careful curation of data sources changes and where it does not. The hypothesis fails if they co-vary just as strongly when Careful curation of data sources is held fixed.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "careful curation of data source",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "common_driver",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "Careful curation of data sources",
+        "source_term": "difficulty aware data curation",
+        "citation": {
+         "document_id": "src2603-07779v1-p0002",
+         "quote": "These results validate that difficulty-aware data curation improves model performance on challenging tasks, providing multiple insights for dataset creation in code generation.",
+         "start": 1291,
+         "end": 1467,
+         "chunk_sha256": "1df05bd11cb1dabb14274122b4b880adb6e74168f7b38f3bba0a05d9ccb10606",
+         "relation": "increases",
+         "subject": "difficulty aware data curation",
+         "object": "model performance",
+         "hedged": false,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "src2503-21023v1-p0002",
+         "quote": "Careful curation of data sources can significantly improve the performance of LLM pre-training, but predominant approaches rely heavily on intuition or costly trial-and-error, making them difficult to generalize across different data domains and downstream tasks.",
+         "start": 0,
+         "end": 263,
+         "chunk_sha256": "b0061ca120fda99c01499ed4f0359ae202a11d4fe34fec499a02adaadad7c58d",
+         "relation": "increases",
+         "subject": "Careful curation of data sources",
+         "object": "performance of LLM pre",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "Careful curation of data sources",
+       "target": "performance of LLM pre",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "Careful curation of data sources",
+       "target": "model performance",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   }
+  ],
+  "survivors": 5,
+  "candidates_generated": 221,
+  "candidates_passed": {
+   "abductive": 21,
+   "deductive": 21,
+   "pre_thinker": 5
+  },
+  "candidates_rejected": {
+   "abductive:polysemous_hub": 25,
+   "abductive:unrelated_bridge": 175,
+   "pre_thinker:generic_term": 2,
+   "pre_thinker:malformed": 9,
+   "pre_thinker:restates_source": 1,
+   "pre_thinker:single_source": 4
+  },
+  "relation_edges": 113,
+  "scoped_edges": 44,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 221,
+   "edges": 114,
+   "bytes": 61029,
+   "seconds": 1.874
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 4,
+   "target_min": 8,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1797668903,
+   "chunk_count": 200
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "model performance",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [
+    {
+     "question": "Could the relation 'constrains' connect 'model performance' to 'works'?",
+     "subject": "model performance",
+     "relation": "constrains",
+     "object": "works",
+     "status": "candidate",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "evidence": [
+      {
+       "document_id": "src2311-14736v3-p0002",
+       "quote": "However, creating such datasets is difficult and most works rely on manual curation or proprietary language models.",
+       "start": 160,
+       "end": 275,
+       "chunk_sha256": "8a41bd0809e779d5d04b8a1b22cf4aa8609967e9f11baf9964126c6ae578d47c"
+      },
+      {
+       "document_id": "src2311-14736v3-p0002",
+       "quote": "However, creating such datasets is difficult and most works rely on manual curation or proprietary language models.",
+       "start": 160,
+       "end": 275,
+       "chunk_sha256": "8a41bd0809e779d5d04b8a1b22cf4aa8609967e9f11baf9964126c6ae578d47c"
+      }
+     ],
+     "counterevidence": [],
+     "rotation": 0
+    }
+   ],
+   "rotations": [
+    {
+     "rotation": [
+      "analogical",
+      "abductive",
+      "argumentation"
+     ],
+     "mapping": {
+      "source_subject": "proprietary language models",
+      "source_object": "works",
+      "target_subject": "model performance",
+      "target_object": "works",
+      "relation": "constrains",
+      "premise_ids": [
+       "09507493e9ea92a8",
+       "7e6a281972189e6d"
+      ],
+      "alignment": 0.7766138209218272
+     },
+     "relative_fit": 1.0,
+     "argumentation": {
+      "accepted": [
+       "proposal"
+      ],
+      "rejected": [],
+      "query": "proposal",
+      "query_accepted": true
+     }
+    }
+   ],
+   "status": "completed",
+   "stop_reason": "rotation_complete",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 14,
+    "edges": 7,
+    "bytes": 3885
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 7,
+    "alignments_checked": 6,
+    "best_alignment": 0.7766138209218272,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 2
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 5,
+   "flagged_chunks": 0,
+   "flagged_hypotheses": 0,
+   "by_issue": {}
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: model performance.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "src2503-21023v1-p0002",
+    "excerpt": "Careful curation of data sources can significantly improve the performance of LLM pre-training, but predominant approaches rely heavily on intuition or costly trial-and-error, making them difficult to generalize across different data domains and downstream tasks.",
+    "role": "answer",
+    "start": 0,
+    "end": 263,
+    "chunk_sha256": "b0061ca120fda99c01499ed4f0359ae202a11d4fe34fec499a02adaadad7c58d"
+   },
+   {
+    "document_id": "src2412-05434v1-p0002",
+    "excerpt": "Our findings challenge the common assumption that more data alone leads to better performance and suggest that targeted data curation focused on diversity can substantially reduce the need for large-scale datasets in FSRC.",
+    "role": "answer",
+    "start": 830,
+    "end": 1052,
+    "chunk_sha256": "d2df7dddbce5b17c35d5f50203ba096bce33ae2d02ce9b39e72b83ed105beeb9"
+   },
+   {
+    "document_id": "src2510-03313v2-p0002",
+    "excerpt": "Through synthetic experiments in neural machine translation and autoregressive modeling -- where we systematically control data quality via multiple levels of noise injection variation -- we show that loss scales predictably with data quality and that higher-quality data can substantially reduce model size and hence compute requirements.",
+    "role": "answer",
+    "start": 787,
+    "end": 1126,
+    "chunk_sha256": "86ec36daf0fb415e535a17e078da13869c8c2a9e2e69442772f5c51a03d3c0a2"
+   },
+   {
+    "document_id": "src2508-14828v3-p0002",
+    "excerpt": "We find that scaling reasoning model size improves multilingual task performance in En-CoT, but Target-CoT performance lags behind.",
+    "role": "answer",
+    "start": 685,
+    "end": 816,
+    "chunk_sha256": "375ae5e013eb9fc1973b334b366606b2e71e36ff02ec5cb31b28674d600b6057"
+   },
+   {
+    "document_id": "src2603-07779v1-p0002",
+    "excerpt": "These results validate that difficulty-aware data curation improves model performance on challenging tasks, providing multiple insights for dataset creation in code generation.",
+    "role": "answer",
+    "start": 1291,
+    "end": 1467,
+    "chunk_sha256": "1df05bd11cb1dabb14274122b4b880adb6e74168f7b38f3bba0a05d9ccb10606"
+   }
+  ],
+  "calculations": []
+ }
+}

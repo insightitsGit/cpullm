@@ -1,0 +1,217 @@
+{
+ "schema": "conceptual-frontier-v1",
+ "topic": "drought tolerance",
+ "claim_status": "UNVERIFIED_HYPOTHESIS",
+ "promotion": "blocked",
+ "index_write": false,
+ "candidates": [
+  {
+   "question": "Could the relation 'constrains' connect 'drought tolerance' to 'plant growth'?",
+   "subject": "drought tolerance",
+   "relation": "constrains",
+   "object": "plant growth",
+   "status": "candidate",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "evidence": [
+    {
+     "document_id": "src41398116-p0002",
+     "quote": "Drought and high salinity severely constrain plant growth.",
+     "start": 172,
+     "end": 230,
+     "chunk_sha256": "24b0506b209feeb9790c921066657904341d06efc239c3fb5f90444b21400f95"
+    },
+    {
+     "document_id": "src41398116-p0002",
+     "quote": "Drought and high salinity severely constrain plant growth.",
+     "start": 172,
+     "end": 230,
+     "chunk_sha256": "24b0506b209feeb9790c921066657904341d06efc239c3fb5f90444b21400f95"
+    }
+   ],
+   "counterevidence": [],
+   "rotation": 0
+  },
+  {
+   "question": "Could the relation 'constrains' connect 'drought tolerance' to 'plant stress adaptation'?",
+   "subject": "drought tolerance",
+   "relation": "constrains",
+   "object": "plant stress adaptation",
+   "status": "candidate",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "evidence": [
+    {
+     "document_id": "src41398116-p0002",
+     "quote": "Drought and high salinity severely constrain plant growth.",
+     "start": 172,
+     "end": 230,
+     "chunk_sha256": "24b0506b209feeb9790c921066657904341d06efc239c3fb5f90444b21400f95"
+    },
+    {
+     "document_id": "src40850538-p0002",
+     "quote": "Overall, our review emphasizes that plant stress adaptation relies on complex genetic, physiological, and biochemical mechanisms that support the development of resilient crop varieties and sustainable farming practices.",
+     "start": 1220,
+     "end": 1440,
+     "chunk_sha256": "c91c3866f3cf8d96e0f40fd9df538e0b55bd9fd3d7808f5a17665a24f1fa6edf"
+    }
+   ],
+   "counterevidence": [],
+   "rotation": 1
+  },
+  {
+   "question": "Could the relation 'decreases' connect 'drought tolerance' to 'potato'?",
+   "subject": "drought tolerance",
+   "relation": "decreases",
+   "object": "potato",
+   "status": "candidate",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "evidence": [
+    {
+     "document_id": "src40299051-p0002",
+     "quote": "Drought and salinity have severely impeded potato (Solanum tuberosum L.) growth and development, significantly reducing global potato production.",
+     "start": 236,
+     "end": 381,
+     "chunk_sha256": "832cc28b1df8894d9a855ee5bdecd63b686a3dc8fca6e4b083a2dcafe20b64b3"
+    },
+    {
+     "document_id": "src40299051-p0002",
+     "quote": "Drought and salinity have severely impeded potato (Solanum tuberosum L.) growth and development, significantly reducing global potato production.",
+     "start": 236,
+     "end": 381,
+     "chunk_sha256": "832cc28b1df8894d9a855ee5bdecd63b686a3dc8fca6e4b083a2dcafe20b64b3"
+    }
+   ],
+   "counterevidence": [],
+   "rotation": 2
+  }
+ ],
+ "rotations": [
+  {
+   "rotation": [
+    "analogical",
+    "abductive",
+    "argumentation"
+   ],
+   "mapping": {
+    "source_subject": "Drought",
+    "source_object": "plant growth",
+    "target_subject": "drought tolerance",
+    "target_object": "plant growth",
+    "relation": "constrains",
+    "premise_ids": [
+     "67fad59d7d34fb75",
+     "cc8322b0c22768a2"
+    ],
+    "alignment": 0.9033113875703331
+   },
+   "relative_fit": 0.7035,
+   "argumentation": {
+    "accepted": [
+     "proposal"
+    ],
+    "rejected": [],
+    "query": "proposal",
+    "query_accepted": true
+   }
+  },
+  {
+   "rotation": [
+    "analogical",
+    "abductive",
+    "argumentation"
+   ],
+   "mapping": {
+    "source_subject": "Drought",
+    "source_object": "plant growth",
+    "target_subject": "drought tolerance",
+    "target_object": "plant stress adaptation",
+    "relation": "constrains",
+    "premise_ids": [
+     "67fad59d7d34fb75",
+     "ac39c43f8bbc1a8b"
+    ],
+    "alignment": 0.7614866552898759
+   },
+   "relative_fit": 0.2965,
+   "argumentation": {
+    "accepted": [
+     "proposal"
+    ],
+    "rejected": [],
+    "query": "proposal",
+    "query_accepted": true
+   }
+  },
+  {
+   "rotation": [
+    "analogical",
+    "abductive",
+    "argumentation"
+   ],
+   "mapping": {
+    "source_subject": "Drought",
+    "source_object": "potato",
+    "target_subject": "drought tolerance",
+    "target_object": "potato",
+    "relation": "decreases",
+    "premise_ids": [
+     "200380bdf4e15b21",
+     "0a6a40ee53442684"
+    ],
+    "alignment": 0.905549424839643
+   },
+   "relative_fit": 1.0,
+   "argumentation": {
+    "accepted": [
+     "proposal"
+    ],
+    "rejected": [],
+    "query": "proposal",
+    "query_accepted": true
+   }
+  }
+ ],
+ "status": "completed",
+ "stop_reason": "rotation_complete",
+ "budget_usage": {
+  "rounds": 0,
+  "candidates": 78,
+  "edges": 19,
+  "bytes": 9953
+ },
+ "diagnostics": {
+  "source_rows": 24,
+  "relation_edges": 19,
+  "alignments_checked": 56,
+  "best_alignment": 0.905549424839643,
+  "minimum_alignment": 0.75,
+  "accepted_mappings": 5
+ },
+ "target_concept": "drought tolerance",
+ "snapshot": 1797668572,
+ "retrieved_chunk_ids": [
+  "src41398116-p0001",
+  "src40404991-p0001",
+  "src42601501-p0001",
+  "src41781860-p0001",
+  "src40510809-p0003",
+  "src41707299-p0001",
+  "src42601501-p0002",
+  "src40051869-p0005",
+  "src40902772-p0001",
+  "src40243927-p0002",
+  "src41883188-p0002",
+  "src39987079-p0002",
+  "src42675667-p0002",
+  "src41483172-p0001",
+  "src41531374-p0002",
+  "src39708962-p0003",
+  "src41398116-p0002",
+  "src43111769-p0002",
+  "src41825643-p0002",
+  "src40850538-p0002",
+  "src40404991-p0002",
+  "src41754292-p0002",
+  "src40510809-p0002",
+  "src40299051-p0002"
+ ]
+}

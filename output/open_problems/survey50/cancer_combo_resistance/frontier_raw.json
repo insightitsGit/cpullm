@@ -1,0 +1,975 @@
+{
+ "message": "Frontier: drug resistance.",
+ "tenant_id": "s50cancercomboresistance",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "src43026898-p0002",
+   "quote": "Future progress will likely require CNS-active inhibitors, rational combination therapies, functional biomarker selection, and early confirmation of adequate tumor drug exposure and pathway suppression.",
+   "start": 1071,
+   "end": 1273,
+   "chunk_sha256": "686c51ffaf1940681650743bc83a10eeec02c545b6690b53711260cc137376c9",
+   "relation": "constrains",
+   "subject": "confirmation of adequate tumor drug exposure",
+   "object": "Future progress",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src43094124-p0002",
+   "quote": "Future progress depends on biomarker-guided therapy, pharmacogenetic dosing, optimized formulations, and rational combination strategies.",
+   "start": 701,
+   "end": 838,
+   "chunk_sha256": "46b37ef1f1da2c3bb2e15a06c2423f795e6846c1ea2d87999d3023775333957e",
+   "relation": "constrains",
+   "subject": "pharmacogenetic dosing optimized formulations",
+   "object": "Future progress",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src43094124-p0002",
+   "quote": "Future progress depends on biomarker-guided therapy, pharmacogenetic dosing, optimized formulations, and rational combination strategies.",
+   "start": 701,
+   "end": 838,
+   "chunk_sha256": "46b37ef1f1da2c3bb2e15a06c2423f795e6846c1ea2d87999d3023775333957e",
+   "relation": "constrains",
+   "subject": "biomarker guided therapy",
+   "object": "Future progress",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src43026898-p0002",
+   "quote": "Future progress will likely require CNS-active inhibitors, rational combination therapies, functional biomarker selection, and early confirmation of adequate tumor drug exposure and pathway suppression.",
+   "start": 1071,
+   "end": 1273,
+   "chunk_sha256": "686c51ffaf1940681650743bc83a10eeec02c545b6690b53711260cc137376c9",
+   "relation": "constrains",
+   "subject": "confirmation of adequate tumor drug exposure",
+   "object": "Future progress",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src43054729-p0002",
+   "quote": "This review examines how CAF-driven ECM remodeling contributes to drug resistance and immune evasion in bladder cancer.",
+   "start": 446,
+   "end": 565,
+   "chunk_sha256": "78721059129dcf881e2a9563cbb9704b9ed37658b5693c2ef13085a1da14d5e8",
+   "relation": "causes",
+   "subject": "CAF driven ECM remodeling",
+   "object": "drug resistance",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src43011505-p0002",
+   "quote": "Current regimens, including surgery, targeted therapy and immune checkpoint inhibitors (ICIs), are limited by low response rates, drug resistance, prominent toxicities and high costs, so safe and effective combination strategies are urgently needed.",
+   "start": 120,
+   "end": 369,
+   "chunk_sha256": "fb917a4e6b8ef0a9f14e0261eca180036d7452ddea8938db00ce985bd888d86e",
+   "relation": "constrains",
+   "subject": "drug resistance",
+   "object": "regimens",
+   "hedged": false,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for drug resistance. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 37. Passed abductive check: 36; deductive check: 36; pre-thinker validation: 14.\nScreened: 3 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. confirmation of adequate tumor drug exposure and pharmacogenetic dosing optimized formulations may jointly constrain Future progress, so relieving one may shift the bottleneck to the other.\n[src43026898-p0002] Future progress will likely require CNS-active inhibitors, rational combination therapies, functional biomarker selection, and early confirmation of adequate tumor drug exposure and pathway suppression.\n[src43094124-p0002] Future progress depends on biomarker-guided therapy, pharmacogenetic dosing, optimized formulations, and rational combination strategies.\nFalsification test: Relieve confirmation of adequate tumor drug exposure alone while measuring Future progress. The hypothesis fails if Future progress keeps improving without pharmacogenetic dosing optimized formulations becoming the binding limit, or if relieving pharmacogenetic dosing optimized formulations alone has no effect.\nDeepen check: all links supported (confirmation of adequate tumor drug exposure -> Future progress: supported, pharmacogenetic dosing optimized formulations -> Future progress: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.87, novelty 0.64.\n\n2. biomarker guided therapy and confirmation of adequate tumor drug exposure may jointly constrain Future progress, so relieving one may shift the bottleneck to the other.\n[src43094124-p0002] Future progress depends on biomarker-guided therapy, pharmacogenetic dosing, optimized formulations, and rational combination strategies.\n[src43026898-p0002] Future progress will likely require CNS-active inhibitors, rational combination therapies, functional biomarker selection, and early confirmation of adequate tumor drug exposure and pathway suppression.\nFalsification test: Relieve biomarker guided therapy alone while measuring Future progress. The hypothesis fails if Future progress keeps improving without confirmation of adequate tumor drug exposure becoming the binding limit, or if relieving confirmation of adequate tumor drug exposure alone has no effect.\nDeepen check: all links supported (biomarker guided therapy -> Future progress: supported, confirmation of adequate tumor drug exposure -> Future progress: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.87, novelty 0.57.\n\n3. CAF driven ECM remodeling may affect regimens through drug resistance.\n[src43054729-p0002] This review examines how CAF-driven ECM remodeling contributes to drug resistance and immune evasion in bladder cancer.\n[src43011505-p0002] Current regimens, including surgery, targeted therapy and immune checkpoint inhibitors (ICIs), are limited by low response rates, drug resistance, prominent toxicities and high costs, so safe and effective combination strategies are urgently needed.\nFalsification test: Compare settings where CAF driven ECM remodeling differs while other inputs are matched. The hypothesis fails if regimens does not change with CAF driven ECM remodeling, or if fixing drug resistance removes no part of the effect.\nDeepen check: all links supported (CAF driven ECM remodeling -> drug resistance: supported, drug resistance -> regimens: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.77, novelty 0.63.\n\nOnly 3 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for drug resistance. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 37. Passed abductive check: 36; deductive check: 36; pre-thinker validation: 14.\nScreened: 3 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. confirmation of adequate tumor drug exposure and pharmacogenetic dosing optimized formulations may jointly constrain Future progress, so relieving one may shift the bottleneck to the other.\n[src43026898-p0002] Future progress will likely require CNS-active inhibitors, rational combination therapies, functional biomarker selection, and early confirmation of adequate tumor drug exposure and pathway suppression.\n[src43094124-p0002] Future progress depends on biomarker-guided therapy, pharmacogenetic dosing, optimized formulations, and rational combination strategies.\nFalsification test: Relieve confirmation of adequate tumor drug exposure alone while measuring Future progress. The hypothesis fails if Future progress keeps improving without pharmacogenetic dosing optimized formulations becoming the binding limit, or if relieving pharmacogenetic dosing optimized formulations alone has no effect.\nDeepen check: all links supported (confirmation of adequate tumor drug exposure -> Future progress: supported, pharmacogenetic dosing optimized formulations -> Future progress: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.87, novelty 0.64.\n\n2. biomarker guided therapy and confirmation of adequate tumor drug exposure may jointly constrain Future progress, so relieving one may shift the bottleneck to the other.\n[src43094124-p0002] Future progress depends on biomarker-guided therapy, pharmacogenetic dosing, optimized formulations, and rational combination strategies.\n[src43026898-p0002] Future progress will likely require CNS-active inhibitors, rational combination therapies, functional biomarker selection, and early confirmation of adequate tumor drug exposure and pathway suppression.\nFalsification test: Relieve biomarker guided therapy alone while measuring Future progress. The hypothesis fails if Future progress keeps improving without confirmation of adequate tumor drug exposure becoming the binding limit, or if relieving confirmation of adequate tumor drug exposure alone has no effect.\nDeepen check: all links supported (biomarker guided therapy -> Future progress: supported, confirmation of adequate tumor drug exposure -> Future progress: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.87, novelty 0.57.\n\n3. CAF driven ECM remodeling may affect regimens through drug resistance.\n[src43054729-p0002] This review examines how CAF-driven ECM remodeling contributes to drug resistance and immune evasion in bladder cancer.\n[src43011505-p0002] Current regimens, including surgery, targeted therapy and immune checkpoint inhibitors (ICIs), are limited by low response rates, drug resistance, prominent toxicities and high costs, so safe and effective combination strategies are urgently needed.\nFalsification test: Compare settings where CAF driven ECM remodeling differs while other inputs are matched. The hypothesis fails if regimens does not change with CAF driven ECM remodeling, or if fixing drug resistance removes no part of the effect.\nDeepen check: all links supported (CAF driven ECM remodeling -> drug resistance: supported, drug resistance -> regimens: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.77, novelty 0.63.\n\nOnly 3 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "drug resistance",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 45.0,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 8
+  },
+  "topic_terms": [
+   "drug",
+   "resistance"
+  ],
+  "focus_terms": [
+   "drug"
+  ],
+  "chunk_count": 258,
+  "candidate_search_complete": true,
+  "deepened": 3,
+  "leading_check": {
+   "requested": 3,
+   "checked": 3,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 3,
+  "folded_pairs": 8,
+  "hub_deferred": 0,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 3,
+   "dropped_ids": [
+    "d0c7ed182a94",
+    "26def4ecfb03",
+    "bdd4f04231a7"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "drug"
+   ],
+   "matched_chunks": 48,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "20c20c028c90",
+    "text": "confirmation of adequate tumor drug exposure and pharmacogenetic dosing optimized formulations may jointly constrain Future progress, so relieving one may shift the bottleneck to the other.",
+    "pattern": "convergent",
+    "relation": "co_constrain",
+    "anchors": [
+     "confirmation of adequate tumor drug exposure",
+     "pharmacogenetic dosing optimized formulations",
+     "Future progress"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src43026898-p0002",
+     "src43094124-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src43026898-p0002",
+      "quote": "Future progress will likely require CNS-active inhibitors, rational combination therapies, functional biomarker selection, and early confirmation of adequate tumor drug exposure and pathway suppression.",
+      "start": 1071,
+      "end": 1273,
+      "chunk_sha256": "686c51ffaf1940681650743bc83a10eeec02c545b6690b53711260cc137376c9",
+      "relation": "constrains",
+      "subject": "confirmation of adequate tumor drug exposure",
+      "object": "Future progress",
+      "hedged": true,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src43094124-p0002",
+      "quote": "Future progress depends on biomarker-guided therapy, pharmacogenetic dosing, optimized formulations, and rational combination strategies.",
+      "start": 701,
+      "end": 838,
+      "chunk_sha256": "46b37ef1f1da2c3bb2e15a06c2423f795e6846c1ea2d87999d3023775333957e",
+      "relation": "constrains",
+      "subject": "pharmacogenetic dosing optimized formulations",
+      "object": "Future progress",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.874,
+     "novelty": 0.644
+    },
+    "falsification_test": "Relieve confirmation of adequate tumor drug exposure alone while measuring Future progress. The hypothesis fails if Future progress keeps improving without pharmacogenetic dosing optimized formulations becoming the binding limit, or if relieving pharmacogenetic dosing optimized formulations alone has no effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "future progress",
+    "similar_pairs": [
+     {
+      "id": "6cf16ecaf648",
+      "anchors": [
+       "confirmation of adequate tumor drug exposure",
+       "rational combination strategies",
+       "Future progress"
+      ],
+      "text": "confirmation of adequate tumor drug exposure and rational combination strategies may jointly constrain Future progress, so relieving one may shift the bottleneck to the other."
+     },
+     {
+      "id": "118e812781d0",
+      "anchors": [
+       "biomarker guided therapy",
+       "CNS active inhibitors",
+       "Future progress"
+      ],
+      "text": "biomarker guided therapy and CNS active inhibitors may jointly constrain Future progress, so relieving one may shift the bottleneck to the other."
+     },
+     {
+      "id": "b430b59fd5a2",
+      "anchors": [
+       "CNS active inhibitors",
+       "pharmacogenetic dosing optimized formulations",
+       "Future progress"
+      ],
+      "text": "CNS active inhibitors and pharmacogenetic dosing optimized formulations may jointly constrain Future progress, so relieving one may shift the bottleneck to the other."
+     },
+     {
+      "id": "2c5478170237",
+      "anchors": [
+       "functional biomarker selection",
+       "pharmacogenetic dosing optimized formulations",
+       "Future progress"
+      ],
+      "text": "functional biomarker selection and pharmacogenetic dosing optimized formulations may jointly constrain Future progress, so relieving one may shift the bottleneck to the other."
+     },
+     {
+      "id": "136c789a0107",
+      "anchors": [
+       "biomarker guided therapy",
+       "functional biomarker selection",
+       "Future progress"
+      ],
+      "text": "biomarker guided therapy and functional biomarker selection may jointly constrain Future progress, so relieving one may shift the bottleneck to the other."
+     },
+     {
+      "id": "372a8dd142c1",
+      "anchors": [
+       "CNS active inhibitors",
+       "rational combination strategies",
+       "Future progress"
+      ],
+      "text": "CNS active inhibitors and rational combination strategies may jointly constrain Future progress, so relieving one may shift the bottleneck to the other."
+     },
+     {
+      "id": "e23a971f0794",
+      "anchors": [
+       "biomarker guided therapy",
+       "rational combination therapies",
+       "Future progress"
+      ],
+      "text": "biomarker guided therapy and rational combination therapies may jointly constrain Future progress, so relieving one may shift the bottleneck to the other."
+     },
+     {
+      "id": "2e26cd34cdbf",
+      "anchors": [
+       "functional biomarker selection",
+       "rational combination strategies",
+       "Future progress"
+      ],
+      "text": "functional biomarker selection and rational combination strategies may jointly constrain Future progress, so relieving one may shift the bottleneck to the other."
+     }
+    ],
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_review",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "co_constrain",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "src43026898-p0002",
+         "quote": "Future progress will likely require CNS-active inhibitors, rational combination therapies, functional biomarker selection, and early confirmation of adequate tumor drug exposure and pathway suppression.",
+         "start": 1071,
+         "end": 1273,
+         "chunk_sha256": "686c51ffaf1940681650743bc83a10eeec02c545b6690b53711260cc137376c9",
+         "relation": "constrains",
+         "subject": "confirmation of adequate tumor drug exposure",
+         "object": "Future progress",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "untested",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "2x2 factorial",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "confirmation of adequate tumor drug exposure",
+       "target": "Future progress",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "pharmacogenetic dosing optimized formulations",
+       "target": "Future progress",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 1.0,
+     "chain_strength": 1.0,
+     "not_applicable": 4,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no parallel single-link chain to map against"
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "applied",
+       "value": 1.0,
+       "label": "nearest prior candidate by outcome",
+       "detail": {
+        "like": "biomarker guided therapy and confirmation of adequate tumor drug exposure may jointly constrain Future progress, so relieving one may shift the bottleneck to the other."
+       }
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 1.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "needs a single driver to intervene on"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 1.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 1.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.6,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 2
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 3
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 0.5,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 2
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.9357,
+     "by_family": {
+      "logic": {
+       "mean": 1.0,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.9333,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.8333,
+       "n": 3
+      }
+     },
+     "applied": 14,
+     "support": {
+      "high": [
+       "abductive",
+       "argumentation",
+       "case_based",
+       "causal",
+       "compositional",
+       "deductive",
+       "evidential",
+       "fuzzy",
+       "modal",
+       "nonmonotonic",
+       "possibilistic",
+       "probabilistic"
+      ],
+      "low": [],
+      "spread": 0.5
+     },
+     "conflict": false,
+     "rationale": "supported by abductive, argumentation, case_based, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; the applicable modes agree; by family: logic 1.00, uncertainty 0.93, structural 0.83.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    }
+   },
+   {
+    "id": "fc6e7feca01d",
+    "text": "biomarker guided therapy and confirmation of adequate tumor drug exposure may jointly constrain Future progress, so relieving one may shift the bottleneck to the other.",
+    "pattern": "convergent",
+    "relation": "co_constrain",
+    "anchors": [
+     "biomarker guided therapy",
+     "confirmation of adequate tumor drug exposure",
+     "Future progress"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src43094124-p0002",
+     "src43026898-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src43094124-p0002",
+      "quote": "Future progress depends on biomarker-guided therapy, pharmacogenetic dosing, optimized formulations, and rational combination strategies.",
+      "start": 701,
+      "end": 838,
+      "chunk_sha256": "46b37ef1f1da2c3bb2e15a06c2423f795e6846c1ea2d87999d3023775333957e",
+      "relation": "constrains",
+      "subject": "biomarker guided therapy",
+      "object": "Future progress",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src43026898-p0002",
+      "quote": "Future progress will likely require CNS-active inhibitors, rational combination therapies, functional biomarker selection, and early confirmation of adequate tumor drug exposure and pathway suppression.",
+      "start": 1071,
+      "end": 1273,
+      "chunk_sha256": "686c51ffaf1940681650743bc83a10eeec02c545b6690b53711260cc137376c9",
+      "relation": "constrains",
+      "subject": "confirmation of adequate tumor drug exposure",
+      "object": "Future progress",
+      "hedged": true,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.874,
+     "novelty": 0.569
+    },
+    "falsification_test": "Relieve biomarker guided therapy alone while measuring Future progress. The hypothesis fails if Future progress keeps improving without confirmation of adequate tumor drug exposure becoming the binding limit, or if relieving confirmation of adequate tumor drug exposure alone has no effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "future progress",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "co_constrain",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 0,
+        "requested": "biomarker guided therapy",
+        "source_term": "rational combination therapies",
+        "citation": {
+         "document_id": "src43026898-p0002",
+         "quote": "Future progress will likely require CNS-active inhibitors, rational combination therapies, functional biomarker selection, and early confirmation of adequate tumor drug exposure and pathway suppression.",
+         "start": 1071,
+         "end": 1273,
+         "chunk_sha256": "686c51ffaf1940681650743bc83a10eeec02c545b6690b53711260cc137376c9",
+         "relation": "constrains",
+         "subject": "rational combination therapies",
+         "object": "Future progress",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "src43026898-p0002",
+         "quote": "Future progress will likely require CNS-active inhibitors, rational combination therapies, functional biomarker selection, and early confirmation of adequate tumor drug exposure and pathway suppression.",
+         "start": 1071,
+         "end": 1273,
+         "chunk_sha256": "686c51ffaf1940681650743bc83a10eeec02c545b6690b53711260cc137376c9",
+         "relation": "constrains",
+         "subject": "rational combination therapies",
+         "object": "Future progress",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       },
+       {
+        "link": 1,
+        "citation": {
+         "document_id": "src43026898-p0002",
+         "quote": "Future progress will likely require CNS-active inhibitors, rational combination therapies, functional biomarker selection, and early confirmation of adequate tumor drug exposure and pathway suppression.",
+         "start": 1071,
+         "end": 1273,
+         "chunk_sha256": "686c51ffaf1940681650743bc83a10eeec02c545b6690b53711260cc137376c9",
+         "relation": "constrains",
+         "subject": "confirmation of adequate tumor drug exposure",
+         "object": "Future progress",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "untested",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "biomarker guided therapy",
+       "target": "Future progress",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "confirmation of adequate tumor drug exposure",
+       "target": "Future progress",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   },
+   {
+    "id": "9fca1a64cb54",
+    "text": "CAF driven ECM remodeling may affect regimens through drug resistance.",
+    "pattern": "chain",
+    "relation": "affects",
+    "anchors": [
+     "CAF driven ECM remodeling",
+     "regimens"
+    ],
+    "via": [
+     "drug resistance"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src43054729-p0002",
+     "src43011505-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src43054729-p0002",
+      "quote": "This review examines how CAF-driven ECM remodeling contributes to drug resistance and immune evasion in bladder cancer.",
+      "start": 446,
+      "end": 565,
+      "chunk_sha256": "78721059129dcf881e2a9563cbb9704b9ed37658b5693c2ef13085a1da14d5e8",
+      "relation": "causes",
+      "subject": "CAF driven ECM remodeling",
+      "object": "drug resistance",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src43011505-p0002",
+      "quote": "Current regimens, including surgery, targeted therapy and immune checkpoint inhibitors (ICIs), are limited by low response rates, drug resistance, prominent toxicities and high costs, so safe and effective combination strategies are urgently needed.",
+      "start": 120,
+      "end": 369,
+      "chunk_sha256": "fb917a4e6b8ef0a9f14e0261eca180036d7452ddea8938db00ce985bd888d86e",
+      "relation": "constrains",
+      "subject": "drug resistance",
+      "object": "regimens",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.769,
+     "novelty": 0.628
+    },
+    "falsification_test": "Compare settings where CAF driven ECM remodeling differs while other inputs are matched. The hypothesis fails if regimens does not change with CAF driven ECM remodeling, or if fixing drug resistance removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "drug resistance",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "affects",
+      "status": "consistent",
+      "observed": [
+       "affects"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 0,
+        "requested": "CAF driven ECM remodeling",
+        "source_term": "pathogen mediated immune remodeling",
+        "citation": {
+         "document_id": "src43079610-p0002",
+         "quote": "Importantly, we discuss how pathogen-mediated immune remodeling may contribute to resistance or attenuated responses to immunotherapy.",
+         "start": 1358,
+         "end": 1492,
+         "chunk_sha256": "c2aff526e21d09747bb10789d31ea09a857a9d7d800ad3e8797ce1658dcb5b2e",
+         "relation": "causes",
+         "subject": "pathogen mediated immune remodeling",
+         "object": "resistance",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       },
+       {
+        "link": 0,
+        "requested": "drug resistance",
+        "source_term": "resistance",
+        "citation": {
+         "document_id": "src43079610-p0002",
+         "quote": "Importantly, we discuss how pathogen-mediated immune remodeling may contribute to resistance or attenuated responses to immunotherapy.",
+         "start": 1358,
+         "end": 1492,
+         "chunk_sha256": "c2aff526e21d09747bb10789d31ea09a857a9d7d800ad3e8797ce1658dcb5b2e",
+         "relation": "causes",
+         "subject": "pathogen mediated immune remodeling",
+         "object": "resistance",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "src43079610-p0002",
+         "quote": "Importantly, we discuss how pathogen-mediated immune remodeling may contribute to resistance or attenuated responses to immunotherapy.",
+         "start": 1358,
+         "end": 1492,
+         "chunk_sha256": "c2aff526e21d09747bb10789d31ea09a857a9d7d800ad3e8797ce1658dcb5b2e",
+         "relation": "causes",
+         "subject": "pathogen mediated immune remodeling",
+         "object": "resistance",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "CAF driven ECM remodeling",
+       "target": "drug resistance",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "drug resistance",
+       "target": "regimens",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   }
+  ],
+  "survivors": 6,
+  "candidates_generated": 37,
+  "candidates_passed": {
+   "abductive": 36,
+   "deductive": 36,
+   "pre_thinker": 14
+  },
+  "candidates_rejected": {
+   "abductive:unrelated_bridge": 1,
+   "pre_thinker:malformed": 1,
+   "pre_thinker:restates_source": 2,
+   "pre_thinker:single_source": 19
+  },
+  "relation_edges": 182,
+  "scoped_edges": 22,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 37,
+   "edges": 184,
+   "bytes": 103669,
+   "seconds": 2.197
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 3,
+   "target_min": 8,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1797667534,
+   "chunk_count": 258
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "drug resistance",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [],
+   "rotations": [],
+   "status": "insufficient_evidence",
+   "stop_reason": "no_structural_mapping",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 85,
+    "edges": 18,
+    "bytes": 8947
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 18,
+    "alignments_checked": 47,
+    "best_alignment": 0.6615035740252102,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 0
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 4,
+   "flagged_chunks": 0,
+   "flagged_hypotheses": 0,
+   "by_issue": {}
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: drug resistance.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "src43026898-p0002",
+    "excerpt": "Future progress will likely require CNS-active inhibitors, rational combination therapies, functional biomarker selection, and early confirmation of adequate tumor drug exposure and pathway suppression.",
+    "role": "answer",
+    "start": 1071,
+    "end": 1273,
+    "chunk_sha256": "686c51ffaf1940681650743bc83a10eeec02c545b6690b53711260cc137376c9"
+   },
+   {
+    "document_id": "src43094124-p0002",
+    "excerpt": "Future progress depends on biomarker-guided therapy, pharmacogenetic dosing, optimized formulations, and rational combination strategies.",
+    "role": "answer",
+    "start": 701,
+    "end": 838,
+    "chunk_sha256": "46b37ef1f1da2c3bb2e15a06c2423f795e6846c1ea2d87999d3023775333957e"
+   },
+   {
+    "document_id": "src43054729-p0002",
+    "excerpt": "This review examines how CAF-driven ECM remodeling contributes to drug resistance and immune evasion in bladder cancer.",
+    "role": "answer",
+    "start": 446,
+    "end": 565,
+    "chunk_sha256": "78721059129dcf881e2a9563cbb9704b9ed37658b5693c2ef13085a1da14d5e8"
+   },
+   {
+    "document_id": "src43011505-p0002",
+    "excerpt": "Current regimens, including surgery, targeted therapy and immune checkpoint inhibitors (ICIs), are limited by low response rates, drug resistance, prominent toxicities and high costs, so safe and effective combination strategies are urgently needed.",
+    "role": "answer",
+    "start": 120,
+    "end": 369,
+    "chunk_sha256": "fb917a4e6b8ef0a9f14e0261eca180036d7452ddea8938db00ce985bd888d86e"
+   }
+  ],
+  "calculations": []
+ }
+}

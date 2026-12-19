@@ -1,0 +1,775 @@
+{
+ "message": "Frontier: failure.",
+ "tenant_id": "s50predictivemaintenance",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "src2601-11154v1-p0002",
+   "quote": "Unplanned engine failures in helicopters can lead to severe operational disruptions, safety hazards, and costly repairs.",
+   "start": 0,
+   "end": 120,
+   "chunk_sha256": "4107a2517f5ca9f1dc98d3671f6c03c3928d4c7e8496b03071870c42252e2101",
+   "relation": "causes",
+   "subject": "Unplanned engine failures",
+   "object": "safety hazards",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src2511-01320v1-p0002",
+   "quote": "Accurate and timely prediction of tool conditions is critical for intelligent manufacturing systems, where unplanned tool failures can lead to quality degradation and production downtime.",
+   "start": 0,
+   "end": 187,
+   "chunk_sha256": "5f7a179dbe1c2141bd0c81de11362dadb2693224d3804d060f1646e19c4ebbc7",
+   "relation": "causes",
+   "subject": "unplanned tool failures",
+   "object": "production downtime",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src2601-11154v1-p0002",
+   "quote": "Unplanned engine failures in helicopters can lead to severe operational disruptions, safety hazards, and costly repairs.",
+   "start": 0,
+   "end": 120,
+   "chunk_sha256": "4107a2517f5ca9f1dc98d3671f6c03c3928d4c7e8496b03071870c42252e2101",
+   "relation": "causes",
+   "subject": "Unplanned engine failures",
+   "object": "severe operational disruptions",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src2511-01320v1-p0002",
+   "quote": "Accurate and timely prediction of tool conditions is critical for intelligent manufacturing systems, where unplanned tool failures can lead to quality degradation and production downtime.",
+   "start": 0,
+   "end": 187,
+   "chunk_sha256": "5f7a179dbe1c2141bd0c81de11362dadb2693224d3804d060f1646e19c4ebbc7",
+   "relation": "causes",
+   "subject": "unplanned tool failures",
+   "object": "production downtime",
+   "hedged": true,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for failure. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 18. Passed abductive check: 12; deductive check: 12; pre-thinker validation: 8.\nScreened: 2 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. safety hazards and production downtime may move together because both depend on Unplanned engine failures.\n[src2601-11154v1-p0002] Unplanned engine failures in helicopters can lead to severe operational disruptions, safety hazards, and costly repairs.\n[src2511-01320v1-p0002] Accurate and timely prediction of tool conditions is critical for intelligent manufacturing systems, where unplanned tool failures can lead to quality degradation and production downtime.\nFalsification test: Track safety hazards and production downtime across periods where Unplanned engine failures changes and where it does not. The hypothesis fails if they co-vary just as strongly when Unplanned engine failures is held fixed.\nDeepen check: all links supported (Unplanned engine failures -> safety hazards: supported, Unplanned engine failures -> production downtime: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.82, novelty 0.62.\n\n2. severe operational disruptions and production downtime may move together because both depend on Unplanned engine failures.\n[src2601-11154v1-p0002] Unplanned engine failures in helicopters can lead to severe operational disruptions, safety hazards, and costly repairs.\n[src2511-01320v1-p0002] Accurate and timely prediction of tool conditions is critical for intelligent manufacturing systems, where unplanned tool failures can lead to quality degradation and production downtime.\nFalsification test: Track severe operational disruptions and production downtime across periods where Unplanned engine failures changes and where it does not. The hypothesis fails if they co-vary just as strongly when Unplanned engine failures is held fixed.\nDeepen check: all links supported (Unplanned engine failures -> severe operational disruptions: supported, Unplanned engine failures -> production downtime: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.82, novelty 0.60.\n\nOnly 2 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for failure. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 18. Passed abductive check: 12; deductive check: 12; pre-thinker validation: 8.\nScreened: 2 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. safety hazards and production downtime may move together because both depend on Unplanned engine failures.\n[src2601-11154v1-p0002] Unplanned engine failures in helicopters can lead to severe operational disruptions, safety hazards, and costly repairs.\n[src2511-01320v1-p0002] Accurate and timely prediction of tool conditions is critical for intelligent manufacturing systems, where unplanned tool failures can lead to quality degradation and production downtime.\nFalsification test: Track safety hazards and production downtime across periods where Unplanned engine failures changes and where it does not. The hypothesis fails if they co-vary just as strongly when Unplanned engine failures is held fixed.\nDeepen check: all links supported (Unplanned engine failures -> safety hazards: supported, Unplanned engine failures -> production downtime: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.82, novelty 0.62.\n\n2. severe operational disruptions and production downtime may move together because both depend on Unplanned engine failures.\n[src2601-11154v1-p0002] Unplanned engine failures in helicopters can lead to severe operational disruptions, safety hazards, and costly repairs.\n[src2511-01320v1-p0002] Accurate and timely prediction of tool conditions is critical for intelligent manufacturing systems, where unplanned tool failures can lead to quality degradation and production downtime.\nFalsification test: Track severe operational disruptions and production downtime across periods where Unplanned engine failures changes and where it does not. The hypothesis fails if they co-vary just as strongly when Unplanned engine failures is held fixed.\nDeepen check: all links supported (Unplanned engine failures -> severe operational disruptions: supported, Unplanned engine failures -> production downtime: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.82, novelty 0.60.\n\nOnly 2 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "failure",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 45.0,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 8
+  },
+  "topic_terms": [
+   "failure"
+  ],
+  "focus_terms": [
+   "failure"
+  ],
+  "chunk_count": 200,
+  "candidate_search_complete": true,
+  "deepened": 2,
+  "leading_check": {
+   "requested": 2,
+   "checked": 2,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 6,
+  "folded_pairs": 4,
+  "hub_deferred": 0,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 2,
+   "dropped_ids": [
+    "22420006cce1",
+    "e854b75b69ec"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "failure"
+   ],
+   "matched_chunks": 34,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "446b5d4999e4",
+    "text": "safety hazards and production downtime may move together because both depend on Unplanned engine failures.",
+    "pattern": "divergent",
+    "relation": "common_driver",
+    "anchors": [
+     "safety hazards",
+     "production downtime",
+     "Unplanned engine failures"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src2601-11154v1-p0002",
+     "src2511-01320v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src2601-11154v1-p0002",
+      "quote": "Unplanned engine failures in helicopters can lead to severe operational disruptions, safety hazards, and costly repairs.",
+      "start": 0,
+      "end": 120,
+      "chunk_sha256": "4107a2517f5ca9f1dc98d3671f6c03c3928d4c7e8496b03071870c42252e2101",
+      "relation": "causes",
+      "subject": "Unplanned engine failures",
+      "object": "safety hazards",
+      "hedged": true,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src2511-01320v1-p0002",
+      "quote": "Accurate and timely prediction of tool conditions is critical for intelligent manufacturing systems, where unplanned tool failures can lead to quality degradation and production downtime.",
+      "start": 0,
+      "end": 187,
+      "chunk_sha256": "5f7a179dbe1c2141bd0c81de11362dadb2693224d3804d060f1646e19c4ebbc7",
+      "relation": "causes",
+      "subject": "unplanned tool failures",
+      "object": "production downtime",
+      "hedged": true,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.816,
+     "novelty": 0.623
+    },
+    "falsification_test": "Track safety hazards and production downtime across periods where Unplanned engine failures changes and where it does not. The hypothesis fails if they co-vary just as strongly when Unplanned engine failures is held fixed.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "unplanned engine failure",
+    "similar_pairs": [
+     {
+      "id": "3b60d2184df4",
+      "anchors": [
+       "safety hazards",
+       "quality degradation",
+       "Unplanned engine failures"
+      ],
+      "text": "safety hazards and quality degradation may move together because both depend on Unplanned engine failures."
+     },
+     {
+      "id": "817c08155e9e",
+      "anchors": [
+       "severe operational disruptions",
+       "quality degradation",
+       "Unplanned engine failures"
+      ],
+      "text": "severe operational disruptions and quality degradation may move together because both depend on Unplanned engine failures."
+     },
+     {
+      "id": "46a80b48be99",
+      "anchors": [
+       "repairs",
+       "production downtime",
+       "Unplanned engine failures"
+      ],
+      "text": "repairs and production downtime may move together because both depend on Unplanned engine failures."
+     },
+     {
+      "id": "16cfe6dbde3a",
+      "anchors": [
+       "repairs",
+       "quality degradation",
+       "Unplanned engine failures"
+      ],
+      "text": "repairs and quality degradation may move together because both depend on Unplanned engine failures."
+     }
+    ],
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "common_driver",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "Unplanned engine failures",
+        "source_term": "unplanned tool failures",
+        "citation": {
+         "document_id": "src2511-01320v1-p0002",
+         "quote": "Accurate and timely prediction of tool conditions is critical for intelligent manufacturing systems, where unplanned tool failures can lead to quality degradation and production downtime.",
+         "start": 0,
+         "end": 187,
+         "chunk_sha256": "5f7a179dbe1c2141bd0c81de11362dadb2693224d3804d060f1646e19c4ebbc7",
+         "relation": "causes",
+         "subject": "unplanned tool failures",
+         "object": "production downtime",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "src2601-11154v1-p0002",
+         "quote": "Unplanned engine failures in helicopters can lead to severe operational disruptions, safety hazards, and costly repairs.",
+         "start": 0,
+         "end": 120,
+         "chunk_sha256": "4107a2517f5ca9f1dc98d3671f6c03c3928d4c7e8496b03071870c42252e2101",
+         "relation": "causes",
+         "subject": "Unplanned engine failures",
+         "object": "safety hazards",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       },
+       {
+        "link": 1,
+        "citation": {
+         "document_id": "src2511-01320v1-p0002",
+         "quote": "Accurate and timely prediction of tool conditions is critical for intelligent manufacturing systems, where unplanned tool failures can lead to quality degradation and production downtime.",
+         "start": 0,
+         "end": 187,
+         "chunk_sha256": "5f7a179dbe1c2141bd0c81de11362dadb2693224d3804d060f1646e19c4ebbc7",
+         "relation": "causes",
+         "subject": "unplanned tool failures",
+         "object": "production downtime",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "Unplanned engine failures",
+       "target": "safety hazards",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "Unplanned engine failures",
+       "target": "production downtime",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 0.0,
+     "chain_strength": 0.0,
+     "not_applicable": 4,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no parallel single-link chain to map against"
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "applied",
+       "value": 1.0,
+       "label": "nearest prior candidate by outcome",
+       "detail": {
+        "like": "severe operational disruptions and production downtime may move together because both depend on Unplanned engine failures."
+       }
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 0.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 0.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "needs a single driver to intervene on"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 0.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 0.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 0.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 0
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 0.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 1
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 0.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 0.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 1.0,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 1
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.381,
+     "by_family": {
+      "logic": {
+       "mean": 0.4,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.2222,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.6667,
+       "n": 3
+      }
+     },
+     "applied": 14,
+     "support": {
+      "high": [
+       "abductive",
+       "argumentation",
+       "case_based",
+       "nonmonotonic",
+       "rough_set"
+      ],
+      "low": [
+       "causal",
+       "compositional",
+       "deductive",
+       "evidential",
+       "fuzzy",
+       "inductive",
+       "modal",
+       "possibilistic",
+       "probabilistic"
+      ],
+      "spread": 1.0
+     },
+     "conflict": true,
+     "rationale": "supported by abductive, argumentation, case_based, nonmonotonic, rough_set; but weak on causal, compositional, deductive, evidential, fuzzy, inductive, modal, possibilistic, probabilistic; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.40, uncertainty 0.22, structural 0.67.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    }
+   },
+   {
+    "id": "f8cdd4d9463d",
+    "text": "severe operational disruptions and production downtime may move together because both depend on Unplanned engine failures.",
+    "pattern": "divergent",
+    "relation": "common_driver",
+    "anchors": [
+     "severe operational disruptions",
+     "production downtime",
+     "Unplanned engine failures"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src2601-11154v1-p0002",
+     "src2511-01320v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src2601-11154v1-p0002",
+      "quote": "Unplanned engine failures in helicopters can lead to severe operational disruptions, safety hazards, and costly repairs.",
+      "start": 0,
+      "end": 120,
+      "chunk_sha256": "4107a2517f5ca9f1dc98d3671f6c03c3928d4c7e8496b03071870c42252e2101",
+      "relation": "causes",
+      "subject": "Unplanned engine failures",
+      "object": "severe operational disruptions",
+      "hedged": true,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src2511-01320v1-p0002",
+      "quote": "Accurate and timely prediction of tool conditions is critical for intelligent manufacturing systems, where unplanned tool failures can lead to quality degradation and production downtime.",
+      "start": 0,
+      "end": 187,
+      "chunk_sha256": "5f7a179dbe1c2141bd0c81de11362dadb2693224d3804d060f1646e19c4ebbc7",
+      "relation": "causes",
+      "subject": "unplanned tool failures",
+      "object": "production downtime",
+      "hedged": true,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.816,
+     "novelty": 0.6
+    },
+    "falsification_test": "Track severe operational disruptions and production downtime across periods where Unplanned engine failures changes and where it does not. The hypothesis fails if they co-vary just as strongly when Unplanned engine failures is held fixed.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "unplanned engine failure",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "common_driver",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "Unplanned engine failures",
+        "source_term": "unplanned tool failures",
+        "citation": {
+         "document_id": "src2511-01320v1-p0002",
+         "quote": "Accurate and timely prediction of tool conditions is critical for intelligent manufacturing systems, where unplanned tool failures can lead to quality degradation and production downtime.",
+         "start": 0,
+         "end": 187,
+         "chunk_sha256": "5f7a179dbe1c2141bd0c81de11362dadb2693224d3804d060f1646e19c4ebbc7",
+         "relation": "causes",
+         "subject": "unplanned tool failures",
+         "object": "production downtime",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "src2601-11154v1-p0002",
+         "quote": "Unplanned engine failures in helicopters can lead to severe operational disruptions, safety hazards, and costly repairs.",
+         "start": 0,
+         "end": 120,
+         "chunk_sha256": "4107a2517f5ca9f1dc98d3671f6c03c3928d4c7e8496b03071870c42252e2101",
+         "relation": "causes",
+         "subject": "Unplanned engine failures",
+         "object": "severe operational disruptions",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       },
+       {
+        "link": 1,
+        "citation": {
+         "document_id": "src2511-01320v1-p0002",
+         "quote": "Accurate and timely prediction of tool conditions is critical for intelligent manufacturing systems, where unplanned tool failures can lead to quality degradation and production downtime.",
+         "start": 0,
+         "end": 187,
+         "chunk_sha256": "5f7a179dbe1c2141bd0c81de11362dadb2693224d3804d060f1646e19c4ebbc7",
+         "relation": "causes",
+         "subject": "unplanned tool failures",
+         "object": "production downtime",
+         "hedged": true,
+         "endpoint_match": "similar"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "Unplanned engine failures",
+       "target": "severe operational disruptions",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "Unplanned engine failures",
+       "target": "production downtime",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   }
+  ],
+  "survivors": 4,
+  "candidates_generated": 18,
+  "candidates_passed": {
+   "abductive": 12,
+   "deductive": 12,
+   "pre_thinker": 8
+  },
+  "candidates_rejected": {
+   "abductive:unrelated_bridge": 6,
+   "pre_thinker:single_source": 4
+  },
+  "relation_edges": 84,
+  "scoped_edges": 9,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 18,
+   "edges": 86,
+   "bytes": 47190,
+   "seconds": 1.33
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 2,
+   "target_min": 8,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1797669101,
+   "chunk_count": 200
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "failure",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [],
+   "rotations": [],
+   "status": "insufficient_evidence",
+   "stop_reason": "no_structural_mapping",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 13,
+    "edges": 8,
+    "bytes": 3741
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 7,
+    "alignments_checked": 6,
+    "best_alignment": 0.6252465928287524,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 0
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 2,
+   "flagged_chunks": 0,
+   "flagged_hypotheses": 0,
+   "by_issue": {}
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: failure.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "src2601-11154v1-p0002",
+    "excerpt": "Unplanned engine failures in helicopters can lead to severe operational disruptions, safety hazards, and costly repairs.",
+    "role": "answer",
+    "start": 0,
+    "end": 120,
+    "chunk_sha256": "4107a2517f5ca9f1dc98d3671f6c03c3928d4c7e8496b03071870c42252e2101"
+   },
+   {
+    "document_id": "src2511-01320v1-p0002",
+    "excerpt": "Accurate and timely prediction of tool conditions is critical for intelligent manufacturing systems, where unplanned tool failures can lead to quality degradation and production downtime.",
+    "role": "answer",
+    "start": 0,
+    "end": 187,
+    "chunk_sha256": "5f7a179dbe1c2141bd0c81de11362dadb2693224d3804d060f1646e19c4ebbc7"
+   }
+  ],
+  "calculations": []
+ }
+}

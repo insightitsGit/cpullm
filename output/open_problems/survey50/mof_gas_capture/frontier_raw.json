@@ -1,0 +1,849 @@
+{
+ "message": "Frontier: gas adsorption.",
+ "tenant_id": "s50mofgascapture",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "src2211-03370v2-p0002",
+   "quote": "We discover that the transition is hindered by the entropic and energetic effects which become asymmetric in adsorption process and desorption process, leading to the strong hysteretic nature of the transition.",
+   "start": 783,
+   "end": 993,
+   "chunk_sha256": "ff485cf5c550f4f156770a6f1d6829e51b328bd1478d158b5181b6b3ac62075d",
+   "relation": "decreases",
+   "subject": "entropic effects",
+   "object": "transition",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src1311-3035v2-p0002",
+   "quote": "Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.",
+   "start": 474,
+   "end": 709,
+   "chunk_sha256": "8c9cdcd31a07650b0225c7bb4dd474aad0f4295a7315debc35cb56c7a4550741",
+   "relation": "increases",
+   "subject": "1D metal insulator transitions",
+   "object": "Charge transfer mediated adsorption of electron",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src1311-3035v2-p0002",
+   "quote": "Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.",
+   "start": 474,
+   "end": 709,
+   "chunk_sha256": "8c9cdcd31a07650b0225c7bb4dd474aad0f4295a7315debc35cb56c7a4550741",
+   "relation": "increases",
+   "subject": "1D metal insulator transitions",
+   "object": "Charge transfer mediated adsorption of electron",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src2612-07433v1-p0002",
+   "quote": "Using azobenzene-infiltrated Zn2(BDC)2(DABCO) as a model, we uncover a two-step pathway: adsorption drives an open-pore to large-pore transition, followed by a thermally activated, vacuum-assisted contraction to a narrow-pore phase.",
+   "start": 550,
+   "end": 782,
+   "chunk_sha256": "72aaeba78fc5e560eb8e6e25d3eb7510588aebaba0fce66aa54299e642b63a9a",
+   "relation": "increases",
+   "subject": "adsorption",
+   "object": "open pore",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src2612-07433v1-p0002",
+   "quote": "This transition is governed by cooperative reorganization of confined azobenzene, establishing collective molecular ordering as the key determinant of phase selection.",
+   "start": 783,
+   "end": 950,
+   "chunk_sha256": "72aaeba78fc5e560eb8e6e25d3eb7510588aebaba0fce66aa54299e642b63a9a",
+   "relation": "constrains",
+   "subject": "cooperative reorganization of confined azobenzene",
+   "object": "transition",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src1311-3035v2-p0002",
+   "quote": "Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.",
+   "start": 474,
+   "end": 709,
+   "chunk_sha256": "8c9cdcd31a07650b0225c7bb4dd474aad0f4295a7315debc35cb56c7a4550741",
+   "relation": "increases",
+   "subject": "1D metal insulator transitions",
+   "object": "Charge transfer mediated adsorption of electron",
+   "hedged": false,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for gas adsorption. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 11. Passed abductive check: 9; deductive check: 9; pre-thinker validation: 4.\nScreened: 1 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. entropic effects may reduce Charge transfer mediated adsorption of electron through transition (read as 1D metal insulator transitions).\n[src2211-03370v2-p0002] We discover that the transition is hindered by the entropic and energetic effects which become asymmetric in adsorption process and desorption process, leading to the strong hysteretic nature of the transition.\n[src1311-3035v2-p0002] Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.\nFalsification test: Compare settings where entropic effects differs while other inputs are matched. The hypothesis fails if Charge transfer mediated adsorption of electron does not fall with entropic effects, or if fixing transition (read as 1D metal insulator transitions) removes no part of the effect.\nDeepen check: all links supported (entropic effects -> transition: supported, transition -> Charge transfer mediated adsorption of electron: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.69, novelty 0.53.\n\n2. 1D metal insulator transitions may increase open pore through Charge transfer mediated adsorption of electron (read as adsorption).\n[src1311-3035v2-p0002] Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.\n[src2612-07433v1-p0002] Using azobenzene-infiltrated Zn2(BDC)2(DABCO) as a model, we uncover a two-step pathway: adsorption drives an open-pore to large-pore transition, followed by a thermally activated, vacuum-assisted contraction to a narrow-pore phase.\nFalsification test: Compare settings where 1D metal insulator transitions differs while other inputs are matched. The hypothesis fails if open pore does not rise with 1D metal insulator transitions, or if fixing Charge transfer mediated adsorption of electron (read as adsorption) removes no part of the effect.\nDeepen check: all links supported (1D metal insulator transitions -> Charge transfer mediated adsorption of electron: supported, Charge transfer mediated adsorption of electron -> open pore: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.66, novelty 0.53.\n\n3. cooperative reorganization of confined azobenzene may constrain Charge transfer mediated adsorption of electron through transition (read as 1D metal insulator transitions).\n[src2612-07433v1-p0002] This transition is governed by cooperative reorganization of confined azobenzene, establishing collective molecular ordering as the key determinant of phase selection.\n[src1311-3035v2-p0002] Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.\nFalsification test: Compare settings where cooperative reorganization of confined azobenzene differs while other inputs are matched. The hypothesis fails if Charge transfer mediated adsorption of electron does not stay bounded with cooperative reorganization of confined azobenzene, or if fixing transition (read as 1D metal insulator transitions) removes no part of the effect.\nDeepen check: all links supported (cooperative reorganization of confined azobenzene -> transition: supported, transition -> Charge transfer mediated adsorption of electron: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.62, novelty 0.57.\n\nOnly 3 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for gas adsorption. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 11. Passed abductive check: 9; deductive check: 9; pre-thinker validation: 4.\nScreened: 1 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. entropic effects may reduce Charge transfer mediated adsorption of electron through transition (read as 1D metal insulator transitions).\n[src2211-03370v2-p0002] We discover that the transition is hindered by the entropic and energetic effects which become asymmetric in adsorption process and desorption process, leading to the strong hysteretic nature of the transition.\n[src1311-3035v2-p0002] Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.\nFalsification test: Compare settings where entropic effects differs while other inputs are matched. The hypothesis fails if Charge transfer mediated adsorption of electron does not fall with entropic effects, or if fixing transition (read as 1D metal insulator transitions) removes no part of the effect.\nDeepen check: all links supported (entropic effects -> transition: supported, transition -> Charge transfer mediated adsorption of electron: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.69, novelty 0.53.\n\n2. 1D metal insulator transitions may increase open pore through Charge transfer mediated adsorption of electron (read as adsorption).\n[src1311-3035v2-p0002] Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.\n[src2612-07433v1-p0002] Using azobenzene-infiltrated Zn2(BDC)2(DABCO) as a model, we uncover a two-step pathway: adsorption drives an open-pore to large-pore transition, followed by a thermally activated, vacuum-assisted contraction to a narrow-pore phase.\nFalsification test: Compare settings where 1D metal insulator transitions differs while other inputs are matched. The hypothesis fails if open pore does not rise with 1D metal insulator transitions, or if fixing Charge transfer mediated adsorption of electron (read as adsorption) removes no part of the effect.\nDeepen check: all links supported (1D metal insulator transitions -> Charge transfer mediated adsorption of electron: supported, Charge transfer mediated adsorption of electron -> open pore: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.66, novelty 0.53.\n\n3. cooperative reorganization of confined azobenzene may constrain Charge transfer mediated adsorption of electron through transition (read as 1D metal insulator transitions).\n[src2612-07433v1-p0002] This transition is governed by cooperative reorganization of confined azobenzene, establishing collective molecular ordering as the key determinant of phase selection.\n[src1311-3035v2-p0002] Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.\nFalsification test: Compare settings where cooperative reorganization of confined azobenzene differs while other inputs are matched. The hypothesis fails if Charge transfer mediated adsorption of electron does not stay bounded with cooperative reorganization of confined azobenzene, or if fixing transition (read as 1D metal insulator transitions) removes no part of the effect.\nDeepen check: all links supported (cooperative reorganization of confined azobenzene -> transition: supported, transition -> Charge transfer mediated adsorption of electron: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.62, novelty 0.57.\n\nOnly 3 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "gas adsorption",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 45.0,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 8
+  },
+  "topic_terms": [
+   "gas",
+   "adsorption"
+  ],
+  "focus_terms": [
+   "gas",
+   "adsorption"
+  ],
+  "chunk_count": 200,
+  "candidate_search_complete": true,
+  "deepened": 3,
+  "leading_check": {
+   "requested": 3,
+   "checked": 3,
+   "complete": true,
+   "stop_reason": null
+  },
+  "focus_fallback": true,
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 7,
+  "folded_pairs": 0,
+  "hub_deferred": 0,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 1,
+   "dropped_ids": [
+    "e61ef4a38fb6"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "adsorption",
+    "gas"
+   ],
+   "matched_chunks": 108,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "1f0436e92f16",
+    "text": "entropic effects may reduce Charge transfer mediated adsorption of electron through transition (read as 1D metal insulator transitions).",
+    "pattern": "chain",
+    "relation": "decreases",
+    "anchors": [
+     "entropic effects",
+     "Charge transfer mediated adsorption of electron"
+    ],
+    "via": [
+     "transition (read as 1D metal insulator transitions)"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src2211-03370v2-p0002",
+     "src1311-3035v2-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src2211-03370v2-p0002",
+      "quote": "We discover that the transition is hindered by the entropic and energetic effects which become asymmetric in adsorption process and desorption process, leading to the strong hysteretic nature of the transition.",
+      "start": 783,
+      "end": 993,
+      "chunk_sha256": "ff485cf5c550f4f156770a6f1d6829e51b328bd1478d158b5181b6b3ac62075d",
+      "relation": "decreases",
+      "subject": "entropic effects",
+      "object": "transition",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src1311-3035v2-p0002",
+      "quote": "Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.",
+      "start": 474,
+      "end": 709,
+      "chunk_sha256": "8c9cdcd31a07650b0225c7bb4dd474aad0f4295a7315debc35cb56c7a4550741",
+      "relation": "increases",
+      "subject": "1D metal insulator transitions",
+      "object": "Charge transfer mediated adsorption of electron",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.687,
+     "novelty": 0.529
+    },
+    "falsification_test": "Compare settings where entropic effects differs while other inputs are matched. The hypothesis fails if Charge transfer mediated adsorption of electron does not fall with entropic effects, or if fixing transition (read as 1D metal insulator transitions) removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "transition",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "decreases",
+      "status": "consistent",
+      "observed": [
+       "decreases"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "transition",
+        "source_term": "1D metal insulator transitions",
+        "citation": {
+         "document_id": "src1311-3035v2-p0002",
+         "quote": "Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.",
+         "start": 474,
+         "end": 709,
+         "chunk_sha256": "8c9cdcd31a07650b0225c7bb4dd474aad0f4295a7315debc35cb56c7a4550741",
+         "relation": "increases",
+         "subject": "1D metal insulator transitions",
+         "object": "Charge transfer mediated adsorption of electron",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "entropic effects",
+       "target": "transition",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "transition",
+       "target": "Charge transfer mediated adsorption of electron",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 1.0,
+     "chain_strength": 1.0,
+     "not_applicable": 2,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 0.6667,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 1
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "applied",
+       "value": 0.7133,
+       "label": "best relation-parallel chain in the population",
+       "detail": {
+        "like": "cooperative reorganization of confined azobenzene may constrain Charge transfer mediated adsorption of electron through transition (read as 1D metal insulator transitions)."
+       }
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "applied",
+       "value": 1.0,
+       "label": "nearest prior candidate by outcome",
+       "detail": {
+        "like": "cooperative reorganization of confined azobenzene may constrain Charge transfer mediated adsorption of electron through transition (read as 1D metal insulator transitions)."
+       }
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 1.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "normalised twin-network response"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 0.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 1.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 1.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.6,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 2
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 3
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 3
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.7904,
+     "by_family": {
+      "logic": {
+       "mean": 0.8,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.8778,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.676,
+       "n": 5
+      }
+     },
+     "applied": 16,
+     "support": {
+      "high": [
+       "analogical",
+       "argumentation",
+       "case_based",
+       "causal",
+       "compositional",
+       "evidential",
+       "fuzzy",
+       "modal",
+       "nonmonotonic",
+       "possibilistic",
+       "probabilistic"
+      ],
+      "low": [
+       "counterfactual",
+       "deductive",
+       "rough_set"
+      ],
+      "spread": 1.0
+     },
+     "conflict": true,
+     "rationale": "supported by analogical, argumentation, case_based, causal, compositional, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual, deductive, rough_set; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.80, uncertainty 0.88, structural 0.68.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    }
+   },
+   {
+    "id": "929f492037f4",
+    "text": "1D metal insulator transitions may increase open pore through Charge transfer mediated adsorption of electron (read as adsorption).",
+    "pattern": "chain",
+    "relation": "increases",
+    "anchors": [
+     "1D metal insulator transitions",
+     "open pore"
+    ],
+    "via": [
+     "Charge transfer mediated adsorption of electron (read as adsorption)"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src1311-3035v2-p0002",
+     "src2612-07433v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src1311-3035v2-p0002",
+      "quote": "Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.",
+      "start": 474,
+      "end": 709,
+      "chunk_sha256": "8c9cdcd31a07650b0225c7bb4dd474aad0f4295a7315debc35cb56c7a4550741",
+      "relation": "increases",
+      "subject": "1D metal insulator transitions",
+      "object": "Charge transfer mediated adsorption of electron",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src2612-07433v1-p0002",
+      "quote": "Using azobenzene-infiltrated Zn2(BDC)2(DABCO) as a model, we uncover a two-step pathway: adsorption drives an open-pore to large-pore transition, followed by a thermally activated, vacuum-assisted contraction to a narrow-pore phase.",
+      "start": 550,
+      "end": 782,
+      "chunk_sha256": "72aaeba78fc5e560eb8e6e25d3eb7510588aebaba0fce66aa54299e642b63a9a",
+      "relation": "increases",
+      "subject": "adsorption",
+      "object": "open pore",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.662,
+     "novelty": 0.529
+    },
+    "falsification_test": "Compare settings where 1D metal insulator transitions differs while other inputs are matched. The hypothesis fails if open pore does not rise with 1D metal insulator transitions, or if fixing Charge transfer mediated adsorption of electron (read as adsorption) removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "charge transfer mediated adsorption of electron",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "increases",
+      "status": "consistent",
+      "observed": [
+       "increases"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "Charge transfer mediated adsorption of electron",
+        "source_term": "adsorption",
+        "citation": {
+         "document_id": "src2612-07433v1-p0002",
+         "quote": "Using azobenzene-infiltrated Zn2(BDC)2(DABCO) as a model, we uncover a two-step pathway: adsorption drives an open-pore to large-pore transition, followed by a thermally activated, vacuum-assisted contraction to a narrow-pore phase.",
+         "start": 550,
+         "end": 782,
+         "chunk_sha256": "72aaeba78fc5e560eb8e6e25d3eb7510588aebaba0fce66aa54299e642b63a9a",
+         "relation": "increases",
+         "subject": "adsorption",
+         "object": "open pore",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "1D metal insulator transitions",
+       "target": "Charge transfer mediated adsorption of electron",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "Charge transfer mediated adsorption of electron",
+       "target": "open pore",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   },
+   {
+    "id": "fd6c685dd907",
+    "text": "cooperative reorganization of confined azobenzene may constrain Charge transfer mediated adsorption of electron through transition (read as 1D metal insulator transitions).",
+    "pattern": "chain",
+    "relation": "constrains",
+    "anchors": [
+     "cooperative reorganization of confined azobenzene",
+     "Charge transfer mediated adsorption of electron"
+    ],
+    "via": [
+     "transition (read as 1D metal insulator transitions)"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src2612-07433v1-p0002",
+     "src1311-3035v2-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src2612-07433v1-p0002",
+      "quote": "This transition is governed by cooperative reorganization of confined azobenzene, establishing collective molecular ordering as the key determinant of phase selection.",
+      "start": 783,
+      "end": 950,
+      "chunk_sha256": "72aaeba78fc5e560eb8e6e25d3eb7510588aebaba0fce66aa54299e642b63a9a",
+      "relation": "constrains",
+      "subject": "cooperative reorganization of confined azobenzene",
+      "object": "transition",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src1311-3035v2-p0002",
+      "quote": "Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.",
+      "start": 474,
+      "end": 709,
+      "chunk_sha256": "8c9cdcd31a07650b0225c7bb4dd474aad0f4295a7315debc35cb56c7a4550741",
+      "relation": "increases",
+      "subject": "1D metal insulator transitions",
+      "object": "Charge transfer mediated adsorption of electron",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.619,
+     "novelty": 0.569
+    },
+    "falsification_test": "Compare settings where cooperative reorganization of confined azobenzene differs while other inputs are matched. The hypothesis fails if Charge transfer mediated adsorption of electron does not stay bounded with cooperative reorganization of confined azobenzene, or if fixing transition (read as 1D metal insulator transitions) removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": "INSUFFICIENT_SUPPORT",
+    "hub": "transition",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "constrains",
+      "status": "consistent",
+      "observed": [
+       "constrains"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "transition",
+        "source_term": "1D metal insulator transitions",
+        "citation": {
+         "document_id": "src1311-3035v2-p0002",
+         "quote": "Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.",
+         "start": 474,
+         "end": 709,
+         "chunk_sha256": "8c9cdcd31a07650b0225c7bb4dd474aad0f4295a7315debc35cb56c7a4550741",
+         "relation": "increases",
+         "subject": "1D metal insulator transitions",
+         "object": "Charge transfer mediated adsorption of electron",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "cooperative reorganization of confined azobenzene",
+       "target": "transition",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "transition",
+       "target": "Charge transfer mediated adsorption of electron",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   }
+  ],
+  "survivors": 4,
+  "candidates_generated": 11,
+  "candidates_passed": {
+   "abductive": 9,
+   "deductive": 9,
+   "pre_thinker": 4
+  },
+  "candidates_rejected": {
+   "abductive:unrelated_bridge": 2,
+   "pre_thinker:malformed": 3,
+   "pre_thinker:single_source": 2
+  },
+  "relation_edges": 59,
+  "scoped_edges": 19,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 11,
+   "edges": 60,
+   "bytes": 33616,
+   "seconds": 1.424
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 3,
+   "target_min": 8,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1797668355,
+   "chunk_count": 200
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "gas adsorption",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [],
+   "rotations": [],
+   "status": "insufficient_evidence",
+   "stop_reason": "no_structural_mapping",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 1,
+    "edges": 1,
+    "bytes": 568
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 1,
+    "alignments_checked": 0,
+    "best_alignment": null,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 0
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 3,
+   "flagged_chunks": 0,
+   "flagged_hypotheses": 0,
+   "by_issue": {}
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: gas adsorption.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "src2211-03370v2-p0002",
+    "excerpt": "We discover that the transition is hindered by the entropic and energetic effects which become asymmetric in adsorption process and desorption process, leading to the strong hysteretic nature of the transition.",
+    "role": "answer",
+    "start": 783,
+    "end": 993,
+    "chunk_sha256": "ff485cf5c550f4f156770a6f1d6829e51b328bd1478d158b5181b6b3ac62075d"
+   },
+   {
+    "document_id": "src1311-3035v2-p0002",
+    "excerpt": "Charge transfer mediated adsorption of an electron acceptor O2 in a quasi one dimensional (1D) electron donor semiconductor Fe2(DOBDC) drives and is driven by 1D metal insulator transitions that localize or delocalize the 1D electrons.",
+    "role": "answer",
+    "start": 474,
+    "end": 709,
+    "chunk_sha256": "8c9cdcd31a07650b0225c7bb4dd474aad0f4295a7315debc35cb56c7a4550741"
+   },
+   {
+    "document_id": "src2612-07433v1-p0002",
+    "excerpt": "Using azobenzene-infiltrated Zn2(BDC)2(DABCO) as a model, we uncover a two-step pathway: adsorption drives an open-pore to large-pore transition, followed by a thermally activated, vacuum-assisted contraction to a narrow-pore phase.",
+    "role": "answer",
+    "start": 550,
+    "end": 782,
+    "chunk_sha256": "72aaeba78fc5e560eb8e6e25d3eb7510588aebaba0fce66aa54299e642b63a9a"
+   },
+   {
+    "document_id": "src2612-07433v1-p0002",
+    "excerpt": "This transition is governed by cooperative reorganization of confined azobenzene, establishing collective molecular ordering as the key determinant of phase selection.",
+    "role": "answer",
+    "start": 783,
+    "end": 950,
+    "chunk_sha256": "72aaeba78fc5e560eb8e6e25d3eb7510588aebaba0fce66aa54299e642b63a9a"
+   }
+  ],
+  "calculations": []
+ }
+}

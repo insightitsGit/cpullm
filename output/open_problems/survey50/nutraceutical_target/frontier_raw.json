@@ -1,0 +1,521 @@
+{
+ "message": "Frontier: oxidative stress.",
+ "tenant_id": "s50nutraceuticaltarget",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "src42450050-p0002",
+   "quote": "Preclinical models indicate that CM-EVs can mitigate oxidative stress, enhance intestinal barrier integrity, and modulate gut microbiota, thereby contributing to the reduction in colonic injury and inflammation.",
+   "start": 750,
+   "end": 961,
+   "chunk_sha256": "e03025914f4f83dd5ab361d9c537c3e79381991ee5a32da0db761f0575059d7c",
+   "relation": "decreases",
+   "subject": "CM EVs",
+   "object": "oxidative stress",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src42285006-p0002",
+   "quote": "Furthermore, XSWD mitigated hepatic inflammation and oxidative stress by suppressing macrophage infiltration and pro-inflammatory cytokine expression.",
+   "start": 972,
+   "end": 1122,
+   "chunk_sha256": "76dacb1b95b6f176abdb116059bc6df6203f269d28f13b695a9ee7415717e1c6",
+   "relation": "decreases",
+   "subject": "XSWD",
+   "object": "oxidative stress",
+   "hedged": false,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for oxidative stress. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 15. Passed abductive check: 14; deductive check: 14; pre-thinker validation: 2.\nScreened: 1 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. CM EVs and XSWD may both reduce oxidative stress, and their gains may overlap rather than add up.\n[src42450050-p0002] Preclinical models indicate that CM-EVs can mitigate oxidative stress, enhance intestinal barrier integrity, and modulate gut microbiota, thereby contributing to the reduction in colonic injury and inflammation.\n[src42285006-p0002] Furthermore, XSWD mitigated hepatic inflammation and oxidative stress by suppressing macrophage infiltration and pro-inflammatory cytokine expression.\nFalsification test: Measure oxidative stress under CM EVs alone, XSWD alone and both together. The hypothesis fails if the combined reduction equals the sum of the separate reductions.\nDeepen check: all links supported (CM EVs -> oxidative stress: supported, XSWD -> oxidative stress: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.72, novelty 0.70.\n\nOnly 1 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for oxidative stress. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 15. Passed abductive check: 14; deductive check: 14; pre-thinker validation: 2.\nScreened: 1 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. CM EVs and XSWD may both reduce oxidative stress, and their gains may overlap rather than add up.\n[src42450050-p0002] Preclinical models indicate that CM-EVs can mitigate oxidative stress, enhance intestinal barrier integrity, and modulate gut microbiota, thereby contributing to the reduction in colonic injury and inflammation.\n[src42285006-p0002] Furthermore, XSWD mitigated hepatic inflammation and oxidative stress by suppressing macrophage infiltration and pro-inflammatory cytokine expression.\nFalsification test: Measure oxidative stress under CM EVs alone, XSWD alone and both together. The hypothesis fails if the combined reduction equals the sum of the separate reductions.\nDeepen check: all links supported (CM EVs -> oxidative stress: supported, XSWD -> oxidative stress: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.72, novelty 0.70.\n\nOnly 1 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "oxidative stress",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 45.0,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 8
+  },
+  "topic_terms": [
+   "oxidative",
+   "stress"
+  ],
+  "focus_terms": [
+   "oxidative",
+   "stress"
+  ],
+  "chunk_count": 324,
+  "candidate_search_complete": true,
+  "deepened": 1,
+  "leading_check": {
+   "requested": 1,
+   "checked": 1,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 2,
+  "folded_pairs": 0,
+  "hub_deferred": 0,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 1,
+   "dropped_ids": [
+    "d113dfaea84c"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "oxidative",
+    "stress"
+   ],
+   "matched_chunks": 52,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "c3b0ed153c74",
+    "text": "CM EVs and XSWD may both reduce oxidative stress, and their gains may overlap rather than add up.",
+    "pattern": "convergent",
+    "relation": "jointly_reduce",
+    "anchors": [
+     "CM EVs",
+     "XSWD",
+     "oxidative stress"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src42450050-p0002",
+     "src42285006-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src42450050-p0002",
+      "quote": "Preclinical models indicate that CM-EVs can mitigate oxidative stress, enhance intestinal barrier integrity, and modulate gut microbiota, thereby contributing to the reduction in colonic injury and inflammation.",
+      "start": 750,
+      "end": 961,
+      "chunk_sha256": "e03025914f4f83dd5ab361d9c537c3e79381991ee5a32da0db761f0575059d7c",
+      "relation": "decreases",
+      "subject": "CM EVs",
+      "object": "oxidative stress",
+      "hedged": true,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src42285006-p0002",
+      "quote": "Furthermore, XSWD mitigated hepatic inflammation and oxidative stress by suppressing macrophage infiltration and pro-inflammatory cytokine expression.",
+      "start": 972,
+      "end": 1122,
+      "chunk_sha256": "76dacb1b95b6f176abdb116059bc6df6203f269d28f13b695a9ee7415717e1c6",
+      "relation": "decreases",
+      "subject": "XSWD",
+      "object": "oxidative stress",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.716,
+     "novelty": 0.7
+    },
+    "falsification_test": "Measure oxidative stress under CM EVs alone, XSWD alone and both together. The hypothesis fails if the combined reduction equals the sum of the separate reductions.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "oxidative stress",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_review",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "jointly_reduce",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "src42450050-p0002",
+         "quote": "Preclinical models indicate that CM-EVs can mitigate oxidative stress, enhance intestinal barrier integrity, and modulate gut microbiota, thereby contributing to the reduction in colonic injury and inflammation.",
+         "start": 750,
+         "end": 961,
+         "chunk_sha256": "e03025914f4f83dd5ab361d9c537c3e79381991ee5a32da0db761f0575059d7c",
+         "relation": "decreases",
+         "subject": "CM EVs",
+         "object": "oxidative stress",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "untested",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "2x2 factorial",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "CM EVs",
+       "target": "oxidative stress",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "XSWD",
+       "target": "oxidative stress",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 1.0,
+     "chain_strength": 1.0,
+     "not_applicable": 5,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no parallel single-link chain to map against"
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no prior candidates to compare"
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 1.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "needs a single driver to intervene on"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 1.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 1.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.6,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 2
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 3
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 0.5,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 2
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.9308,
+     "by_family": {
+      "logic": {
+       "mean": 1.0,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.9333,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.75,
+       "n": 2
+      }
+     },
+     "applied": 13,
+     "support": {
+      "high": [
+       "abductive",
+       "argumentation",
+       "causal",
+       "compositional",
+       "deductive",
+       "evidential",
+       "fuzzy",
+       "modal",
+       "nonmonotonic",
+       "possibilistic",
+       "probabilistic"
+      ],
+      "low": [],
+      "spread": 0.5
+     },
+     "conflict": false,
+     "rationale": "supported by abductive, argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; the applicable modes agree; by family: logic 1.00, uncertainty 0.93, structural 0.75.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    }
+   }
+  ],
+  "survivors": 2,
+  "candidates_generated": 15,
+  "candidates_passed": {
+   "abductive": 14,
+   "deductive": 14,
+   "pre_thinker": 2
+  },
+  "candidates_rejected": {
+   "abductive:unrelated_bridge": 1,
+   "pre_thinker:artefact": 2,
+   "pre_thinker:malformed": 3,
+   "pre_thinker:single_source": 7
+  },
+  "relation_edges": 169,
+  "scoped_edges": 18,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 15,
+   "edges": 169,
+   "bytes": 79557,
+   "seconds": 1.839
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 1,
+   "target_min": 8,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1797667741,
+   "chunk_count": 324
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "oxidative stress",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [],
+   "rotations": [],
+   "status": "insufficient_evidence",
+   "stop_reason": "no_structural_mapping",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 0,
+    "edges": 2,
+    "bytes": 1295
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 2,
+    "alignments_checked": 0,
+    "best_alignment": null,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 0
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 2,
+   "flagged_chunks": 0,
+   "flagged_hypotheses": 0,
+   "by_issue": {}
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: oxidative stress.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "src42450050-p0002",
+    "excerpt": "Preclinical models indicate that CM-EVs can mitigate oxidative stress, enhance intestinal barrier integrity, and modulate gut microbiota, thereby contributing to the reduction in colonic injury and inflammation.",
+    "role": "answer",
+    "start": 750,
+    "end": 961,
+    "chunk_sha256": "e03025914f4f83dd5ab361d9c537c3e79381991ee5a32da0db761f0575059d7c"
+   },
+   {
+    "document_id": "src42285006-p0002",
+    "excerpt": "Furthermore, XSWD mitigated hepatic inflammation and oxidative stress by suppressing macrophage infiltration and pro-inflammatory cytokine expression.",
+    "role": "answer",
+    "start": 972,
+    "end": 1122,
+    "chunk_sha256": "76dacb1b95b6f176abdb116059bc6df6203f269d28f13b695a9ee7415717e1c6"
+   }
+  ],
+  "calculations": []
+ }
+}

@@ -1,0 +1,231 @@
+{
+ "message": "Frontier: inflammation.",
+ "tenant_id": "s50comorbiditymechanism",
+ "status": "insufficient_evidence",
+ "answer_status": "insufficient_evidence",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [],
+ "reply": {
+  "text": "Frontier hypotheses for inflammation. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 0. Passed abductive check: 0; deductive check: 0; pre-thinker validation: 0.\nScreened: 0 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\nOnly 0 hypotheses survived the filters (target at least 8). The list is not padded.\nNo candidate survived the filters.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for inflammation. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 0. Passed abductive check: 0; deductive check: 0; pre-thinker validation: 0.\nScreened: 0 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\nOnly 0 hypotheses survived the filters (target at least 8). The list is not padded.\nNo candidate survived the filters.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "insufficient_evidence",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "inflammation",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 45.0,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 8
+  },
+  "topic_terms": [
+   "inflammation"
+  ],
+  "focus_terms": [
+   "inflammation"
+  ],
+  "chunk_count": 13,
+  "candidate_search_complete": true,
+  "deepened": 0,
+  "leading_check": {
+   "requested": 0,
+   "checked": 0,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 0,
+  "folded_pairs": 0,
+  "hub_deferred": 0,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 0,
+   "dropped_ids": [],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "inflammation"
+   ],
+   "matched_chunks": 5,
+   "on_topic_share": null,
+   "drift_warning": null
+  },
+  "status": "insufficient_evidence",
+  "hypotheses": [],
+  "survivors": 0,
+  "candidates_generated": 0,
+  "candidates_passed": {
+   "abductive": 0,
+   "deductive": 0,
+   "pre_thinker": 0
+  },
+  "candidates_rejected": {},
+  "relation_edges": 18,
+  "scoped_edges": 0,
+  "budget_used": {
+   "rounds": 0,
+   "candidates": 0,
+   "edges": 18,
+   "bytes": 9068,
+   "seconds": 0.06
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 0,
+   "target_min": 8,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1797667748,
+   "chunk_count": 13
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "inflammation",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [
+    {
+     "question": "Could the relation 'decreases' connect 'inflammation' to 'quality of life'?",
+     "subject": "inflammation",
+     "relation": "decreases",
+     "object": "quality of life",
+     "status": "candidate",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "evidence": [
+      {
+       "document_id": "src42502529-p0002",
+       "quote": "Psychiatric disorders and cardiometabolic disease (CMD) frequently coexist and contribute to substantial morbidity, premature mortality, and reduced quality of life.",
+       "start": 0,
+       "end": 165,
+       "chunk_sha256": "528521f3a8c79d0f442d1b7e1d4ec524ce98b86b53129d31d1715104c1d8f2df"
+      },
+      {
+       "document_id": "src42502529-p0002",
+       "quote": "Psychiatric disorders and cardiometabolic disease (CMD) frequently coexist and contribute to substantial morbidity, premature mortality, and reduced quality of life.",
+       "start": 0,
+       "end": 165,
+       "chunk_sha256": "528521f3a8c79d0f442d1b7e1d4ec524ce98b86b53129d31d1715104c1d8f2df"
+      }
+     ],
+     "counterevidence": [],
+     "rotation": 0
+    }
+   ],
+   "rotations": [
+    {
+     "rotation": [
+      "analogical",
+      "abductive",
+      "argumentation"
+     ],
+     "mapping": {
+      "source_subject": "cardiometabolic disease",
+      "source_object": "quality of life",
+      "target_subject": "inflammation",
+      "target_object": "quality of life",
+      "relation": "decreases",
+      "premise_ids": [
+       "795c20eb1c211818",
+       "fa6820dca14ccd64"
+      ],
+      "alignment": 0.7530433809528383
+     },
+     "relative_fit": 1.0,
+     "argumentation": {
+      "accepted": [
+       "proposal"
+      ],
+      "rejected": [],
+      "query": "proposal",
+      "query_accepted": true
+     }
+    }
+   ],
+   "status": "completed",
+   "stop_reason": "rotation_complete",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 74,
+    "edges": 18,
+    "bytes": 9430
+   },
+   "diagnostics": {
+    "source_rows": 13,
+    "relation_edges": 18,
+    "alignments_checked": 42,
+    "best_alignment": 0.7530433809528383,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 1
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 0,
+   "flagged_chunks": 0,
+   "flagged_hypotheses": 0,
+   "by_issue": {}
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: inflammation.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ }
+}

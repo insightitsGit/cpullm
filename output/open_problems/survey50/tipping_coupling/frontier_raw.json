@@ -1,0 +1,653 @@
+{
+ "message": "Frontier: climate feedback.",
+ "tenant_id": "s50tippingcoupling",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "src1110-1365v3-p0002",
+   "quote": "Yet fossil fuel extraction is expanding, including highly carbon-intensive sources that can push the climate system beyond tipping points such that amplifying feedbacks drive further climate change that is practically out of humanity's control.",
+   "start": 528,
+   "end": 772,
+   "chunk_sha256": "5bf0cb66eb826abeb152a7e37f2343e465a5503f5054301d5101149db8a84432",
+   "relation": "increases",
+   "subject": "amplifying feedbacks",
+   "object": "climate change",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src1601-06286v1-p0002",
+   "quote": "These changes are robust to the nature and origin of climate variability in the models and hardly depend on the balance of feedbacks.",
+   "start": 1174,
+   "end": 1307,
+   "chunk_sha256": "3dedcc35455178f4c207f0f7980f59314f1d27ef647abd7d1a4a16361729731c",
+   "relation": "constrains",
+   "subject": "balance of feedbacks",
+   "object": "changes",
+   "hedged": false,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for climate feedback. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 10. Passed abductive check: 7; deductive check: 7; pre-thinker validation: 3.\nScreened: 2 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. amplifying feedbacks and balance of feedbacks may interact in their effect on climate change.\n[src1110-1365v3-p0002] Yet fossil fuel extraction is expanding, including highly carbon-intensive sources that can push the climate system beyond tipping points such that amplifying feedbacks drive further climate change that is practically out of humanity's control.\n[src1601-06286v1-p0002] These changes are robust to the nature and origin of climate variability in the models and hardly depend on the balance of feedbacks.\nFalsification test: Vary amplifying feedbacks and balance of feedbacks separately and together. The hypothesis fails if the joint change in climate change equals the sum of the separate changes.\nDeepen check: all links supported (amplifying feedbacks -> climate change: supported, balance of feedbacks -> climate change: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.67, novelty 0.51.\n\nOnly 1 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for climate feedback. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 10. Passed abductive check: 7; deductive check: 7; pre-thinker validation: 3.\nScreened: 2 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. amplifying feedbacks and balance of feedbacks may interact in their effect on climate change.\n[src1110-1365v3-p0002] Yet fossil fuel extraction is expanding, including highly carbon-intensive sources that can push the climate system beyond tipping points such that amplifying feedbacks drive further climate change that is practically out of humanity's control.\n[src1601-06286v1-p0002] These changes are robust to the nature and origin of climate variability in the models and hardly depend on the balance of feedbacks.\nFalsification test: Vary amplifying feedbacks and balance of feedbacks separately and together. The hypothesis fails if the joint change in climate change equals the sum of the separate changes.\nDeepen check: all links supported (amplifying feedbacks -> climate change: supported, balance of feedbacks -> climate change: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.67, novelty 0.51.\n\nOnly 1 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "climate feedback",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 45.0,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 8
+  },
+  "topic_terms": [
+   "climate",
+   "feedback"
+  ],
+  "focus_terms": [
+   "climate",
+   "feedback"
+  ],
+  "chunk_count": 88,
+  "candidate_search_complete": true,
+  "deepened": 1,
+  "leading_check": {
+   "requested": 1,
+   "checked": 1,
+   "complete": true,
+   "stop_reason": null
+  },
+  "focus_fallback": true,
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 4,
+  "folded_pairs": 0,
+  "hub_deferred": 0,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 2,
+   "dropped_ids": [
+    "e77d04ee9c49",
+    "0731aafecc15"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "climate",
+    "feedback"
+   ],
+   "matched_chunks": 60,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "6a358c2a951b",
+    "text": "amplifying feedbacks and balance of feedbacks may interact in their effect on climate change.",
+    "pattern": "convergent",
+    "relation": "jointly_affect",
+    "anchors": [
+     "amplifying feedbacks",
+     "balance of feedbacks",
+     "climate change"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src1110-1365v3-p0002",
+     "src1601-06286v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src1110-1365v3-p0002",
+      "quote": "Yet fossil fuel extraction is expanding, including highly carbon-intensive sources that can push the climate system beyond tipping points such that amplifying feedbacks drive further climate change that is practically out of humanity's control.",
+      "start": 528,
+      "end": 772,
+      "chunk_sha256": "5bf0cb66eb826abeb152a7e37f2343e465a5503f5054301d5101149db8a84432",
+      "relation": "increases",
+      "subject": "amplifying feedbacks",
+      "object": "climate change",
+      "hedged": true,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src1601-06286v1-p0002",
+      "quote": "These changes are robust to the nature and origin of climate variability in the models and hardly depend on the balance of feedbacks.",
+      "start": 1174,
+      "end": 1307,
+      "chunk_sha256": "3dedcc35455178f4c207f0f7980f59314f1d27ef647abd7d1a4a16361729731c",
+      "relation": "constrains",
+      "subject": "balance of feedbacks",
+      "object": "changes",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.673,
+     "novelty": 0.514
+    },
+    "falsification_test": "Vary amplifying feedbacks and balance of feedbacks separately and together. The hypothesis fails if the joint change in climate change equals the sum of the separate changes.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "climate change",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "jointly_affect",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "climate change",
+        "source_term": "changes",
+        "citation": {
+         "document_id": "src1601-06286v1-p0002",
+         "quote": "These changes are robust to the nature and origin of climate variability in the models and hardly depend on the balance of feedbacks.",
+         "start": 1174,
+         "end": 1307,
+         "chunk_sha256": "3dedcc35455178f4c207f0f7980f59314f1d27ef647abd7d1a4a16361729731c",
+         "relation": "constrains",
+         "subject": "balance of feedbacks",
+         "object": "changes",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "src1110-1365v3-p0002",
+         "quote": "Yet fossil fuel extraction is expanding, including highly carbon-intensive sources that can push the climate system beyond tipping points such that amplifying feedbacks drive further climate change that is practically out of humanity's control.",
+         "start": 528,
+         "end": 772,
+         "chunk_sha256": "5bf0cb66eb826abeb152a7e37f2343e465a5503f5054301d5101149db8a84432",
+         "relation": "increases",
+         "subject": "amplifying feedbacks",
+         "object": "climate change",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "untested",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "amplifying feedbacks",
+       "target": "climate change",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "balance of feedbacks",
+       "target": "climate change",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 1.0,
+     "chain_strength": 1.0,
+     "not_applicable": 5,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no parallel single-link chain to map against"
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no prior candidates to compare"
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 1.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "needs a single driver to intervene on"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 1.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 1.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.6,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 2
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 3
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 0.5,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 2
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.9308,
+     "by_family": {
+      "logic": {
+       "mean": 1.0,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.9333,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.75,
+       "n": 2
+      }
+     },
+     "applied": 13,
+     "support": {
+      "high": [
+       "abductive",
+       "argumentation",
+       "causal",
+       "compositional",
+       "deductive",
+       "evidential",
+       "fuzzy",
+       "modal",
+       "nonmonotonic",
+       "possibilistic",
+       "probabilistic"
+      ],
+      "low": [],
+      "spread": 0.5
+     },
+     "conflict": false,
+     "rationale": "supported by abductive, argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; the applicable modes agree; by family: logic 1.00, uncertainty 0.93, structural 0.75.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    }
+   }
+  ],
+  "survivors": 3,
+  "candidates_generated": 10,
+  "candidates_passed": {
+   "abductive": 7,
+   "deductive": 7,
+   "pre_thinker": 3
+  },
+  "candidates_rejected": {
+   "abductive:unrelated_bridge": 3,
+   "pre_thinker:restates_source": 1,
+   "pre_thinker:single_source": 3
+  },
+  "relation_edges": 53,
+  "scoped_edges": 17,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 10,
+   "edges": 54,
+   "bytes": 29126,
+   "seconds": 0.731
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 1,
+   "target_min": 8,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1797668502,
+   "chunk_count": 88
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "climate feedback",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [
+    {
+     "question": "Could the relation 'causes' connect 'climate feedback' to 'concepts'?",
+     "subject": "climate feedback",
+     "relation": "causes",
+     "object": "concepts",
+     "status": "candidate",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "evidence": [
+      {
+       "document_id": "src2009-04918v1-p0002",
+       "quote": "During the past years, the emergence and evolution of Earth system science has attracted much attention and produced new concepts and frameworks.",
+       "start": 391,
+       "end": 536,
+       "chunk_sha256": "5697c874d74c3f59ae7b50462dd903af2bfb3722e8ed7aa8d767f77cafa63214"
+      },
+      {
+       "document_id": "src2009-04918v1-p0002",
+       "quote": "During the past years, the emergence and evolution of Earth system science has attracted much attention and produced new concepts and frameworks.",
+       "start": 391,
+       "end": 536,
+       "chunk_sha256": "5697c874d74c3f59ae7b50462dd903af2bfb3722e8ed7aa8d767f77cafa63214"
+      }
+     ],
+     "counterevidence": [],
+     "rotation": 0
+    },
+    {
+     "question": "Could the relation 'causes' connect 'climate feedback' to 'frameworks'?",
+     "subject": "climate feedback",
+     "relation": "causes",
+     "object": "frameworks",
+     "status": "candidate",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "evidence": [
+      {
+       "document_id": "src2009-04918v1-p0002",
+       "quote": "During the past years, the emergence and evolution of Earth system science has attracted much attention and produced new concepts and frameworks.",
+       "start": 391,
+       "end": 536,
+       "chunk_sha256": "5697c874d74c3f59ae7b50462dd903af2bfb3722e8ed7aa8d767f77cafa63214"
+      },
+      {
+       "document_id": "src2009-04918v1-p0002",
+       "quote": "During the past years, the emergence and evolution of Earth system science has attracted much attention and produced new concepts and frameworks.",
+       "start": 391,
+       "end": 536,
+       "chunk_sha256": "5697c874d74c3f59ae7b50462dd903af2bfb3722e8ed7aa8d767f77cafa63214"
+      }
+     ],
+     "counterevidence": [],
+     "rotation": 1
+    }
+   ],
+   "rotations": [
+    {
+     "rotation": [
+      "analogical",
+      "abductive",
+      "argumentation"
+     ],
+     "mapping": {
+      "source_subject": "emergence of Earth system science",
+      "source_object": "concepts",
+      "target_subject": "climate feedback",
+      "target_object": "concepts",
+      "relation": "causes",
+      "premise_ids": [
+       "330b2966496c46d9",
+       "9e502cdb821070f1"
+      ],
+      "alignment": 0.8260129503311149
+     },
+     "relative_fit": 0.5043,
+     "argumentation": {
+      "accepted": [
+       "proposal"
+      ],
+      "rejected": [],
+      "query": "proposal",
+      "query_accepted": true
+     }
+    },
+    {
+     "rotation": [
+      "analogical",
+      "abductive",
+      "argumentation"
+     ],
+     "mapping": {
+      "source_subject": "emergence of Earth system science",
+      "source_object": "frameworks",
+      "target_subject": "climate feedback",
+      "target_object": "frameworks",
+      "relation": "causes",
+      "premise_ids": [
+       "a2edef2776673692",
+       "a8603abdc974102a"
+      ],
+      "alignment": 0.8120489476747675
+     },
+     "relative_fit": 0.4957,
+     "argumentation": {
+      "accepted": [
+       "proposal"
+      ],
+      "rejected": [],
+      "query": "proposal",
+      "query_accepted": true
+     }
+    }
+   ],
+   "status": "completed",
+   "stop_reason": "rotation_complete",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 36,
+    "edges": 15,
+    "bytes": 7410
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 14,
+    "alignments_checked": 14,
+    "best_alignment": 0.8260129503311149,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 2
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 2,
+   "flagged_chunks": 0,
+   "flagged_hypotheses": 0,
+   "by_issue": {}
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: climate feedback.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "src1110-1365v3-p0002",
+    "excerpt": "Yet fossil fuel extraction is expanding, including highly carbon-intensive sources that can push the climate system beyond tipping points such that amplifying feedbacks drive further climate change that is practically out of humanity's control.",
+    "role": "answer",
+    "start": 528,
+    "end": 772,
+    "chunk_sha256": "5bf0cb66eb826abeb152a7e37f2343e465a5503f5054301d5101149db8a84432"
+   },
+   {
+    "document_id": "src1601-06286v1-p0002",
+    "excerpt": "These changes are robust to the nature and origin of climate variability in the models and hardly depend on the balance of feedbacks.",
+    "role": "answer",
+    "start": 1174,
+    "end": 1307,
+    "chunk_sha256": "3dedcc35455178f4c207f0f7980f59314f1d27ef647abd7d1a4a16361729731c"
+   }
+  ],
+  "calculations": []
+ }
+}

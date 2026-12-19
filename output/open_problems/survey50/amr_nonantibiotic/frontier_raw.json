@@ -1,0 +1,706 @@
+{
+ "message": "Frontier: bacterial growth.",
+ "tenant_id": "s50amrnonantibiotic",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "src41065374-p0002",
+   "quote": "In the mouse pneumonia model, we confirmed that the combined treatment significantly reduced bacterial colonization in the lungs.",
+   "start": 960,
+   "end": 1089,
+   "chunk_sha256": "6ea31a63c4e970224193cdd6cdfa7924942948160503887d57c28d66501b0c1d",
+   "relation": "decreases",
+   "subject": "combined treatment",
+   "object": "bacterial colonization",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src40513999-p0002",
+   "quote": "Treatment with anti-rFilF serum significantly reduced bacterial viability in both strains, associated with increased macrophage phagocytic activity.",
+   "start": 1140,
+   "end": 1288,
+   "chunk_sha256": "9c9befe15a5fcde37df3f4027a1bc5aac823554a594da126af5a9d38ab4b5738",
+   "relation": "decreases",
+   "subject": "Treatment",
+   "object": "bacterial viability",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src42560666-p0002",
+   "quote": "Bacterial infections, particularly those caused by multidrug-resistant pathogens and biofilm formation, have significantly undermined the efficacy of conventional antibiotics, highlighting the urgent need for novel antibacterial strategies.",
+   "start": 0,
+   "end": 240,
+   "chunk_sha256": "33959ab1b5713bb6545e6e54c9c12910f86737d0939c4753fabf592b2824e973",
+   "relation": "undermines",
+   "subject": "Bacterial infections",
+   "object": "efficacy of conventional antibiotics",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "src42251921-p0002",
+   "quote": "Membrane targeting improves efficacy against both Gram-positive and Gram-negative pathogens, including multidrug-resistant strains, and supports treatment of infected wounds in vivo with good biocompatibility.",
+   "start": 2722,
+   "end": 2931,
+   "chunk_sha256": "9f218c5fd444fffe8c90dcf2ca1f007ccc4581b71e827f6837e5b6f455a5e1ce",
+   "relation": "increases",
+   "subject": "Membrane targeting",
+   "object": "efficacy",
+   "hedged": false,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for bacterial growth. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 74. Passed abductive check: 56; deductive check: 56; pre-thinker validation: 24.\nScreened: 10 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. bacterial colonization and bacterial viability may move together because both depend on combined treatment.\n[src41065374-p0002] In the mouse pneumonia model, we confirmed that the combined treatment significantly reduced bacterial colonization in the lungs.\n[src40513999-p0002] Treatment with anti-rFilF serum significantly reduced bacterial viability in both strains, associated with increased macrophage phagocytic activity.\nFalsification test: Track bacterial colonization and bacterial viability across periods where combined treatment changes and where it does not. The hypothesis fails if they co-vary just as strongly when combined treatment is held fixed.\nDeepen check: all links supported (combined treatment -> bacterial colonization: supported, combined treatment -> bacterial viability: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.55, novelty 0.63.\n\n2. The support that Membrane targeting gives efficacy of conventional antibiotics may be cancelled by Bacterial infections.\n[src42560666-p0002] Bacterial infections, particularly those caused by multidrug-resistant pathogens and biofilm formation, have significantly undermined the efficacy of conventional antibiotics, highlighting the urgent need for novel antibacterial strategies.\n[src42251921-p0002] Membrane targeting improves efficacy against both Gram-positive and Gram-negative pathogens, including multidrug-resistant strains, and supports treatment of infected wounds in vivo with good biocompatibility.\nFalsification test: Assess efficacy of conventional antibiotics against Bacterial infections alone, Membrane targeting alone, and both together. The hypothesis fails if the combined case adds nothing to the stronger single case.\nDeepen check: all links supported (Bacterial infections -> efficacy of conventional antibiotics: supported, Membrane targeting -> efficacy of conventional antibiotics: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.44, novelty 0.55.\n\nOnly 2 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for bacterial growth. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 74. Passed abductive check: 56; deductive check: 56; pre-thinker validation: 24.\nScreened: 10 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. bacterial colonization and bacterial viability may move together because both depend on combined treatment.\n[src41065374-p0002] In the mouse pneumonia model, we confirmed that the combined treatment significantly reduced bacterial colonization in the lungs.\n[src40513999-p0002] Treatment with anti-rFilF serum significantly reduced bacterial viability in both strains, associated with increased macrophage phagocytic activity.\nFalsification test: Track bacterial colonization and bacterial viability across periods where combined treatment changes and where it does not. The hypothesis fails if they co-vary just as strongly when combined treatment is held fixed.\nDeepen check: all links supported (combined treatment -> bacterial colonization: supported, combined treatment -> bacterial viability: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.55, novelty 0.63.\n\n2. The support that Membrane targeting gives efficacy of conventional antibiotics may be cancelled by Bacterial infections.\n[src42560666-p0002] Bacterial infections, particularly those caused by multidrug-resistant pathogens and biofilm formation, have significantly undermined the efficacy of conventional antibiotics, highlighting the urgent need for novel antibacterial strategies.\n[src42251921-p0002] Membrane targeting improves efficacy against both Gram-positive and Gram-negative pathogens, including multidrug-resistant strains, and supports treatment of infected wounds in vivo with good biocompatibility.\nFalsification test: Assess efficacy of conventional antibiotics against Bacterial infections alone, Membrane targeting alone, and both together. The hypothesis fails if the combined case adds nothing to the stronger single case.\nDeepen check: all links supported (Bacterial infections -> efficacy of conventional antibiotics: supported, Membrane targeting -> efficacy of conventional antibiotics: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.44, novelty 0.55.\n\nOnly 2 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "bacterial growth",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 45.0,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 8
+  },
+  "topic_terms": [
+   "bacterial",
+   "growth"
+  ],
+  "focus_terms": [
+   "bacterial",
+   "growth"
+  ],
+  "chunk_count": 231,
+  "candidate_search_complete": true,
+  "deepened": 2,
+  "leading_check": {
+   "requested": 2,
+   "checked": 2,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 18,
+  "folded_pairs": 12,
+  "hub_deferred": 5,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 10,
+   "dropped_ids": [
+    "8bfb77b7a75f",
+    "33693edc8acd",
+    "134f7925a8fa",
+    "e0c65a614232",
+    "a1d753315752",
+    "f8a0bb637c71",
+    "c896079004e5",
+    "b1c01ea6d1ac",
+    "80fdcc4851f0",
+    "65aaa5d33ef5"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "bacterial",
+    "growth"
+   ],
+   "matched_chunks": 78,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "0556fdf4c4a8",
+    "text": "bacterial colonization and bacterial viability may move together because both depend on combined treatment.",
+    "pattern": "divergent",
+    "relation": "common_driver",
+    "anchors": [
+     "bacterial colonization",
+     "bacterial viability",
+     "combined treatment"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src41065374-p0002",
+     "src40513999-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src41065374-p0002",
+      "quote": "In the mouse pneumonia model, we confirmed that the combined treatment significantly reduced bacterial colonization in the lungs.",
+      "start": 960,
+      "end": 1089,
+      "chunk_sha256": "6ea31a63c4e970224193cdd6cdfa7924942948160503887d57c28d66501b0c1d",
+      "relation": "decreases",
+      "subject": "combined treatment",
+      "object": "bacterial colonization",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src40513999-p0002",
+      "quote": "Treatment with anti-rFilF serum significantly reduced bacterial viability in both strains, associated with increased macrophage phagocytic activity.",
+      "start": 1140,
+      "end": 1288,
+      "chunk_sha256": "9c9befe15a5fcde37df3f4027a1bc5aac823554a594da126af5a9d38ab4b5738",
+      "relation": "decreases",
+      "subject": "Treatment",
+      "object": "bacterial viability",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.547,
+     "novelty": 0.628
+    },
+    "falsification_test": "Track bacterial colonization and bacterial viability across periods where combined treatment changes and where it does not. The hypothesis fails if they co-vary just as strongly when combined treatment is held fixed.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "combined treatment",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "common_driver",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "combined treatment",
+        "source_term": "Treatment",
+        "citation": {
+         "document_id": "src40513999-p0002",
+         "quote": "Treatment with anti-rFilF serum significantly reduced bacterial viability in both strains, associated with increased macrophage phagocytic activity.",
+         "start": 1140,
+         "end": 1288,
+         "chunk_sha256": "9c9befe15a5fcde37df3f4027a1bc5aac823554a594da126af5a9d38ab4b5738",
+         "relation": "decreases",
+         "subject": "Treatment",
+         "object": "bacterial viability",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "combined treatment",
+       "target": "bacterial colonization",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "combined treatment",
+       "target": "bacterial viability",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 0.0,
+     "chain_strength": 0.0,
+     "not_applicable": 4,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no parallel single-link chain to map against"
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "applied",
+       "value": 0.8107,
+       "label": "nearest prior candidate by outcome",
+       "detail": {
+        "like": "The support that Membrane targeting gives efficacy of conventional antibiotics may be cancelled by Bacterial infections."
+       }
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 0.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 0.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "needs a single driver to intervene on"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 0.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 0.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 0.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 0
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 0.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 1
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 0.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 0.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 0.5,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 2
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.3317,
+     "by_family": {
+      "logic": {
+       "mean": 0.4,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.2222,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.4369,
+       "n": 3
+      }
+     },
+     "applied": 14,
+     "support": {
+      "high": [
+       "abductive",
+       "argumentation",
+       "case_based",
+       "nonmonotonic"
+      ],
+      "low": [
+       "causal",
+       "compositional",
+       "deductive",
+       "evidential",
+       "fuzzy",
+       "inductive",
+       "modal",
+       "possibilistic",
+       "probabilistic"
+      ],
+      "spread": 1.0
+     },
+     "conflict": true,
+     "rationale": "supported by abductive, argumentation, case_based, nonmonotonic; but weak on causal, compositional, deductive, evidential, fuzzy, inductive, modal, possibilistic, probabilistic; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.40, uncertainty 0.22, structural 0.44.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    },
+    "source_warnings": [
+     "src41065374-p0002: merged_words"
+    ]
+   },
+   {
+    "id": "df8bf57ffe0e",
+    "text": "The support that Membrane targeting gives efficacy of conventional antibiotics may be cancelled by Bacterial infections.",
+    "pattern": "convergent",
+    "relation": "contested",
+    "anchors": [
+     "Bacterial infections",
+     "Membrane targeting",
+     "efficacy of conventional antibiotics"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "src42560666-p0002",
+     "src42251921-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "src42560666-p0002",
+      "quote": "Bacterial infections, particularly those caused by multidrug-resistant pathogens and biofilm formation, have significantly undermined the efficacy of conventional antibiotics, highlighting the urgent need for novel antibacterial strategies.",
+      "start": 0,
+      "end": 240,
+      "chunk_sha256": "33959ab1b5713bb6545e6e54c9c12910f86737d0939c4753fabf592b2824e973",
+      "relation": "undermines",
+      "subject": "Bacterial infections",
+      "object": "efficacy of conventional antibiotics",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "src42251921-p0002",
+      "quote": "Membrane targeting improves efficacy against both Gram-positive and Gram-negative pathogens, including multidrug-resistant strains, and supports treatment of infected wounds in vivo with good biocompatibility.",
+      "start": 2722,
+      "end": 2931,
+      "chunk_sha256": "9f218c5fd444fffe8c90dcf2ca1f007ccc4581b71e827f6837e5b6f455a5e1ce",
+      "relation": "increases",
+      "subject": "Membrane targeting",
+      "object": "efficacy",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.439,
+     "novelty": 0.55
+    },
+    "falsification_test": "Assess efficacy of conventional antibiotics against Bacterial infections alone, Membrane targeting alone, and both together. The hypothesis fails if the combined case adds nothing to the stronger single case.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "efficacy of conventional antibiotics",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "contested",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "efficacy of conventional antibiotics",
+        "source_term": "efficacy",
+        "citation": {
+         "document_id": "src42251921-p0002",
+         "quote": "Membrane targeting improves efficacy against both Gram-positive and Gram-negative pathogens, including multidrug-resistant strains, and supports treatment of infected wounds in vivo with good biocompatibility.",
+         "start": 2722,
+         "end": 2931,
+         "chunk_sha256": "9f218c5fd444fffe8c90dcf2ca1f007ccc4581b71e827f6837e5b6f455a5e1ce",
+         "relation": "increases",
+         "subject": "Membrane targeting",
+         "object": "efficacy",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "untested",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "Bacterial infections",
+       "target": "efficacy of conventional antibiotics",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "Membrane targeting",
+       "target": "efficacy of conventional antibiotics",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   }
+  ],
+  "survivors": 12,
+  "candidates_generated": 74,
+  "candidates_passed": {
+   "abductive": 56,
+   "deductive": 56,
+   "pre_thinker": 24
+  },
+  "candidates_rejected": {
+   "abductive:incoherent_composition": 11,
+   "abductive:unrelated_bridge": 7,
+   "pre_thinker:artefact": 2,
+   "pre_thinker:malformed": 8,
+   "pre_thinker:restates_source": 1,
+   "pre_thinker:single_source": 21
+  },
+  "relation_edges": 167,
+  "scoped_edges": 44,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 74,
+   "edges": 167,
+   "bytes": 104562,
+   "seconds": 1.671
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 2,
+   "target_min": 8,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1797667667,
+   "chunk_count": 231
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "bacterial growth",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [],
+   "rotations": [],
+   "status": "insufficient_evidence",
+   "stop_reason": "no_structural_mapping",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 253,
+    "edges": 34,
+    "bytes": 17345
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 34,
+    "alignments_checked": 190,
+    "best_alignment": 0.7171591199704003,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 0
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 4,
+   "flagged_chunks": 1,
+   "flagged_hypotheses": 1,
+   "by_issue": {
+    "merged_words": 1
+   }
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: bacterial growth.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "src41065374-p0002",
+    "excerpt": "In the mouse pneumonia model, we confirmed that the combined treatment significantly reduced bacterial colonization in the lungs.",
+    "role": "answer",
+    "start": 960,
+    "end": 1089,
+    "chunk_sha256": "6ea31a63c4e970224193cdd6cdfa7924942948160503887d57c28d66501b0c1d"
+   },
+   {
+    "document_id": "src40513999-p0002",
+    "excerpt": "Treatment with anti-rFilF serum significantly reduced bacterial viability in both strains, associated with increased macrophage phagocytic activity.",
+    "role": "answer",
+    "start": 1140,
+    "end": 1288,
+    "chunk_sha256": "9c9befe15a5fcde37df3f4027a1bc5aac823554a594da126af5a9d38ab4b5738"
+   },
+   {
+    "document_id": "src42560666-p0002",
+    "excerpt": "Bacterial infections, particularly those caused by multidrug-resistant pathogens and biofilm formation, have significantly undermined the efficacy of conventional antibiotics, highlighting the urgent need for novel antibacterial strategies.",
+    "role": "answer",
+    "start": 0,
+    "end": 240,
+    "chunk_sha256": "33959ab1b5713bb6545e6e54c9c12910f86737d0939c4753fabf592b2824e973"
+   },
+   {
+    "document_id": "src42251921-p0002",
+    "excerpt": "Membrane targeting improves efficacy against both Gram-positive and Gram-negative pathogens, including multidrug-resistant strains, and supports treatment of infected wounds in vivo with good biocompatibility.",
+    "role": "answer",
+    "start": 2722,
+    "end": 2931,
+    "chunk_sha256": "9f218c5fd444fffe8c90dcf2ca1f007ccc4581b71e827f6837e5b6f455a5e1ce"
+   }
+  ],
+  "calculations": []
+ }
+}
