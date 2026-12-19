@@ -130,3 +130,40 @@ drives the rank, and (b) the independent oracle confirms none of the noise — i
 every spurious bridge. The engine's job is recall (surface candidates); ranking + the separate oracle
 supply precision. This is the correct division of labour for discovery, and it holds under contamination.
 Full tally: `output/open_problems/biomed_noise/ROBUSTNESS.json`.
+
+---
+
+## Forward run — repurposing hypotheses for idiopathic pulmonary fibrosis (IPF)
+
+The controls measured *rediscovery* of known answers. This is a genuine **forward** use:
+`tools/research/open_problems/biomed_forward.py` states agent→mechanism and mechanism→IPF facts but **no
+agent→IPF link**, and the ABC bridge proposes agent→IPF repurposing candidates. The two approved IPF
+drugs are left in as **internal positive controls**.
+
+**KB provenance (honesty).** The IPF KB is a *curated, illustrative* set of standard pathobiology and
+general pharmacology mechanism associations, for a **methodology demonstration** — not primary-sourced,
+not exhaustive. Every forward candidate is an `UNVALIDATED` research hypothesis for expert triage against
+primary literature. Nothing here is medical advice or a treatment recommendation.
+
+**Internal checks.**
+- Positive controls **rediscovered 2/2** — pirfenidone (4 shared mechanisms) and nintedanib (3) both
+  bridge and the oracle returns CONFIRMED. The method works on this disease's KB.
+- Negative control **n-acetylcysteine did NOT bridge** (shares only oxidative stress → below the ≥2
+  threshold), so the threshold suppresses single-mechanism coincidences.
+
+**Forward shortlist (all `UNVALIDATED`, ranked by shared mechanisms):**
+
+| Candidate | Shared mechanisms with IPF |
+|---|---|
+| losartan | collagen deposition, inflammation, TGF-β signaling |
+| metformin | fibroblast proliferation, oxidative stress, TGF-β signaling |
+| quercetin | cellular senescence, inflammation, oxidative stress |
+| rapamycin | autophagy, cellular senescence, fibroblast proliferation |
+| simvastatin | EMT, inflammation, oxidative stress |
+| spironolactone | collagen deposition, inflammation |
+
+**Reading.** With no agent→IPF link in the KB, the bridge reconstructed a shortlist that (a) rediscovers
+both approved drugs and (b) overlaps directions under genuine investigation for fibrosis — a plausibility
+signal, *not* validation. The oracle stamps every forward lead `UNVALIDATED`: the engine proposes and
+ranks; certification would require preclinical/clinical work it never performs. Full output:
+`output/open_problems/biomed_forward/FORWARD.json`.

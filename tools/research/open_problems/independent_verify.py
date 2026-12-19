@@ -160,6 +160,11 @@ _BIOMED_VALIDATION = {
                              "(repurposed from antihypertensive).",
     ("vitamin c", "common cold"): "REFUTED: large RCTs / Cochrane review find no reduction in common "
                              "cold incidence in the general population (only a minor effect on duration).",
+    # --- idiopathic pulmonary fibrosis (IPF): internal positive controls for the forward run ---
+    ("pirfenidone", "pulmonary fibrosis"): "CONFIRMED: approved therapy for IPF (anti-fibrotic; reduces "
+                             "FVC decline) -- an internal positive control for the IPF forward run.",
+    ("nintedanib", "pulmonary fibrosis"): "CONFIRMED: approved therapy for IPF (tyrosine-kinase inhibitor "
+                             "of PDGFR/FGFR/VEGFR) -- an internal positive control for the IPF forward run.",
 }
 
 
