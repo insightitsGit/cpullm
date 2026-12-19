@@ -255,3 +255,30 @@ heavily-researched field using only famous inputs; it rediscovers, it does not o
 search — start from a disease mechanism and pull *all* agents that hit it from a real drug–target database
 (DrugBank/ChEMBL), then keep only those with ~0 disease co-occurrence. That needs real structured data, not
 an LLM's recalled drug list, precisely because the LLM's recall is biased toward the already-famous.
+
+---
+
+## (real) Inverted, data-driven search — ChEMBL × glioblastoma
+
+To remove the famous-drug bias of a hand-curated KB, `tools/research/open_problems/chembl_invert.py`
+inverts the search: fix established GBM driver **targets** (EGFR, VEGFR2, PDGFRA, MET, mTOR, PI3Kα, CDK4),
+pull **every approved drug with a ChEMBL mechanism-of-action against each** (the drug list is a database
+fact, not an LLM recall), keep approved drugs hitting ≥2 targets, rank by PubMed novelty, grade with the
+independent oracle.
+
+**3 approved drugs hit ≥2 of 7 targets:** amivantamab (EGFR, MET; **1** GBM paper), cabozantinib
+(MET, VEGFR2; 19), sunitinib (PDGFRA, VEGFR2; 75).
+
+**Top hit — amivantamab (EGFR×MET bispecific).** Honest novelty check: amivantamab+glioblastoma = 1 paper,
+but EGFR+glioblastoma = **2,887** papers and EGFR+MET co-targeting in GBM is a known strategy. So the lead
+is novel only at the **narrow string level** (this specific drug is barely written about in GBM), not at
+the **concept level**. And the decisive caveat: amivantamab is a large **bispecific antibody**, which the
+**blood–brain barrier** excludes from brain tumors — almost certainly why it is unstudied here. Full
+write-up: `output/open_problems/chembl_gbm/LEAD_DOSSIER.md`.
+
+**What this settles.** Inverting over a real drug–target database *did* surface a specific, grounded,
+not-yet-reported repurposing instance — the honest best case for mechanism recombination. But it is a
+*specific instance of a known idea* with an obvious expert objection, not a new idea and not a validated
+finding. Confirmed conclusion: this class of engine **rediscovers and recombines known biology and can
+flag under-reported specific instances**; it does not produce breakthroughs, and every lead needs
+independent, domain-expert validation. All leads remain UNVALIDATED; nothing here is medical advice.

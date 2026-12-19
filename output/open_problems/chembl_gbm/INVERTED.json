@@ -1,0 +1,54 @@
+{
+  "disease": "glioblastoma",
+  "targets": {
+    "EGFR": "CHEMBL203",
+    "VEGFR2": "CHEMBL279",
+    "PDGFRA": "CHEMBL2007",
+    "MET": "CHEMBL3717",
+    "mTOR": "CHEMBL2842",
+    "PI3Ka": "CHEMBL4005",
+    "CDK4": "CHEMBL331"
+  },
+  "approved_multitarget_drugs": 3,
+  "under_explored_grounded_leads": 1,
+  "novelty_threshold": 5,
+  "ranked": [
+    {
+      "drug": "amivantamab",
+      "targets": [
+        "EGFR",
+        "MET"
+      ],
+      "n_targets": 2,
+      "gbm_papers": 1,
+      "oracle": "verified_structure",
+      "grounded": 2,
+      "under_explored": true
+    },
+    {
+      "drug": "cabozantinib",
+      "targets": [
+        "MET",
+        "VEGFR2"
+      ],
+      "n_targets": 2,
+      "gbm_papers": 19,
+      "oracle": "verified_structure",
+      "grounded": 2,
+      "under_explored": false
+    },
+    {
+      "drug": "sunitinib",
+      "targets": [
+        "PDGFRA",
+        "VEGFR2"
+      ],
+      "n_targets": 2,
+      "gbm_papers": 75,
+      "oracle": "verified_structure",
+      "grounded": 2,
+      "under_explored": false
+    }
+  ],
+  "disclaimer": "drug->target = ChEMBL in-vitro/pharmacological MoA; target->GBM = established driver biology. Hitting a target != reaching a brain tumor (BBB is a separate gate). Leads are UNVALIDATED research hypotheses, not medical advice."
+}
