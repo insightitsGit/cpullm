@@ -5,6 +5,7 @@ coverage, exact roles, tense, scope and explicit quantification are required;
 embedding proximity never asserts identity. No model is downloaded here.
 """
 import re
+import os
 import json
 from collections import Counter
 from hashlib import sha256
@@ -312,10 +313,55 @@ def _sentences(text,nlp):
             for m in re.finditer(r"[^\n.!?]+(?:[.!?]+|$|(?=\n))",text) if m.group().strip()]
 
 
+def structured_query_enabled():
+    # Shadow provider only; ordinary or legacy compiler contracts stay intact.
+    return (os.getenv("CPU_LLM_STRUCTURED_QUERY")=="1"
+            and os.getenv("CPU_LLM_SEMANTIC_NODE")=="1"
+            and os.getenv("CPU_LLM_LOGICAL_COMPILER")=="1")
+
+
+def compile_conditional_query(question,nlp=None):
+    """One explicit IF, independent polar goal and asserted-form antecedent.
+
+    The antecedent is a hypothetical local premise, not an asserted fact.
+    Exact component coverage is replayed by the existing atom compiler.
+    """
+    if not structured_query_enabled() or not isinstance(question,str) or len(question)>500:
+        return None
+    if not re.fullmatch(r'[^.!?;:"“”\n,]+\?',question) or _RESERVED.search(question):
+        return None
+    markers=list(re.finditer(r"\bif\b",question,re.I))
+    if len(markers)!=1:return None
+    marker=markers[0]
+    def span(a,b):
+        while a<b and question[a].isspace():a+=1
+        while b>a and question[b-1].isspace():b-=1
+        return dict(start=a,end=b,text=question[a:b])
+    lhs=span(0,marker.start());rhs=span(marker.end(),len(question)-1)
+    if not lhs["text"] or not rhs["text"] or any(_SCOPE.search(v["text"]) or re.search(r"\band\b",v["text"],re.I) for v in (lhs,rhs)):
+        return None
+    if not re.match(r"^(?:am|is|are|do|does|did|can|could|may|must|should|will|would|has|have)\b",lhs["text"],re.I):
+        return None
+    goal_detail={};condition_detail={}
+    goal=compile_atom(lhs["text"]+"?",nlp,question=True,request=True,detail=goal_detail)
+    condition=compile_atom(rhs["text"]+".",nlp,request=True,detail=condition_detail)
+    if goal is None or condition is None or condition[4]!="asserted":
+        return None
+    return dict(schema="sun-explicit-if-v1",operator="if",marker=span(*marker.span()),
+                goal=dict(lhs,atom=goal,diagnostic=goal_detail),
+                condition=dict(rhs,atom=condition,diagnostic=condition_detail,
+                               status="hypothetical_condition_not_asserted"),
+                reasoning_admission=False,index_write=False)
+
+
 def compile_prompt(question,scenario,nlp=None):
     """Retain blocked clauses individually; never drop them from a proof."""
     goal_detail={};candidate_detail={}
     goal=compile_atom(question,nlp,question=True,request=True,detail=goal_detail)
+    conditional=compile_conditional_query(question,nlp) if goal is None else None
+    if conditional is not None:
+        goal=conditional["goal"]["atom"]
+        goal_detail=dict(reason="compiled_explicit_conditional",structure=conditional)
     candidate=_event(question,nlp,question=True,request=True,candidate=True,detail=candidate_detail) if goal is None and not _RESERVED.search(question) else None
     clauses=[]
     if scenario:
@@ -330,10 +376,12 @@ def compile_prompt(question,scenario,nlp=None):
             clauses.append(dict(atom=atom,text=quote,start=start,end=end,status="user_supplied_assumption" if atom else "unresolved_clause",diagnostic=clause_detail))
     assumed=[c for c in clauses if c["atom"] is not None]
     blocked=[c for c in clauses if c["atom"] is None]
-    return dict(schema=SCHEMA,goal=goal,goal_candidate=candidate,assumptions=assumed,blocked=blocked,goal_diagnostic=goal_detail,candidate_diagnostic=candidate_detail,scenario_rejection_counts=dict(Counter(c["diagnostic"].get("reason","unknown") for c in blocked)),
+    result=dict(schema=SCHEMA,goal=goal,goal_candidate=candidate,assumptions=assumed,blocked=blocked,goal_diagnostic=goal_detail,candidate_diagnostic=candidate_detail,scenario_rejection_counts=dict(Counter(c["diagnostic"].get("reason","unknown") for c in blocked)),
                 goal_status="compiled" if goal else "ambiguous_modality" if candidate and candidate[4].startswith("unresolved:") else "unresolved_goal",
                 status="ground_ready" if goal is not None and not blocked else "unresolved_language",
                 index_write=False)
+    if conditional is not None:result["conditional_query"]=conditional
+    return result
 
 
 def _bound_atom(text,nlp,*,cls,detail=None):

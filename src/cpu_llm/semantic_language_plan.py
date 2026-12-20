@@ -141,6 +141,12 @@ def build_language_plan(question,scenario,semantic,stored,rows,*,scope,nlp=None,
         source_annotations=notes,search_targets=targets[:2],replayable=bool(replayable),
         reasoning_admission=False,promotion="blocked",index_write=False)
 
+    # Same exact constructor as the proof compiler. The verifier independently
+    # replays the original question, never trusts this advisory receipt.
+    if grammar=="conditional":
+        from cpu_llm.logical_compiler import compile_conditional_query
+        conditional=compile_conditional_query(question,nlp)
+        if conditional is not None:result["conditional_query"]=conditional
     from cpu_llm.query_dictionary import lexical_binding_enabled,frame_action_senses
     if lexical_binding_enabled():
         frames=(semantic or {}).get("frames",[])

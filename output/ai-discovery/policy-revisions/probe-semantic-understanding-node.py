@@ -299,6 +299,22 @@ def main():
             receipt['language_control']=dict(plan=language,replays=replays)
             save()
             print('SUN_LANGUAGE_CONTROL='+json.dumps(dict(compiled=len(language['leaves']),replays=replays)),flush=True)
+            if os.getenv('CPU_LLM_STRUCTURED_QUERY')=='1':
+                # Authored conditional question against actual persisted control
+                # source; exercise the real specialist boundary, not a mock.
+                conditional_msg='Context:\nI am an applicant. I am registered.\nQuestions:\nAm I permitted to appeal the decision if I hold the permit?'
+                conditional_probe=attach_semantic_understanding(app,conditional_msg,conditional_msg,unresolved,
+                    context=control,options={'realization':'deterministic'})
+                conditional_receipt=conditional_probe.pop('semantic_understanding',{})
+                assert conditional_probe==unresolved,conditional_probe
+                assert conditional_receipt.get('verifier_replayed_candidate') is True and conditional_receipt.get('candidate_decision')=='conditional',conditional_receipt
+                conditional_trace=conditional_receipt['trace']
+                conditional_binding=conditional_trace['condition_binding']
+                assert conditional_binding['conditional_implication_only'] and conditional_binding['branches'][0]['decision']=='yes'
+                assert conditional_trace['semantic_language_plan']['conditional_query']['condition']['status']=='hypothetical_condition_not_asserted'
+                receipt['structured_query_control']=conditional_receipt
+                save()
+                print('SUN_STRUCTURED_QUERY_CONTROL='+json.dumps(dict(proof=True,decision='conditional',baseline_unchanged=True)),flush=True)
             # New modal atom proof: authored exact source, no benchmark labels.
             if os.getenv('CPU_LLM_COMPOSITIONAL_COMPILER')=='1':
                 from cpu_llm.logical_compiler import source_compilation,compile_atom

@@ -43,6 +43,11 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
     if node_get is None:
         from cpu_llm.reasoning.registry import get
         node_get=get
+    conditional=request.get("conditional_query")
+    # Keep query hypotheses distinct from the user scenario and from B.
+    if conditional is not None:
+        diagnostics["conditional_query"]=conditional
+        assumed=[*assumed,dict(conditional["condition"],origin="query_condition")]
     assumptions={r["atom"] for r in assumed}
     if any(negate(a) in assumptions for a in assumptions):
         return receipt("conflicting_assumptions",goal=goal,assumptions=assumed)
@@ -103,6 +108,16 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
                      for rules in groups.values() for r in _relevant(rules,goal)][:16]
         return receipt("unresolved_source_language",goal=goal,assumptions=assumed,candidate_obligations=obligations)
     direct=evaluate_bound_groups(groups,goal,assumed,node_get,common)
+    if conditional is not None:
+        # Only the exact asked antecedent is tested; never add a guessed
+        # condition or present this implication as an unconditional decision.
+        if not direct.get("proof_verified"):return direct
+        branch=dict(decision=direct["decision"],sufficient_conditions=[conditional["condition"]["atom"]],
+                    proof=direct["proof"],evidence=direct["evidence"],source_results=direct["source_results"])
+        return dict(schema="sfg-condition-binding-v1",status="verified_conditional",decision="conditional",
+                    proof_verified=True,conditional_implication_only=True,
+                    conditional_on_user_scenario=bool(request["assumptions"]),index_write=False,
+                    scope="retrieved_subset",**common,branches=[branch],evidence=direct["evidence"])
     if direct["status"]!="unresolved":return direct
     # Conditional outcome is a verified sufficient condition, not a finding
     # that the condition holds or that it is necessary. Limit to explicit
@@ -132,3 +147,4 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
     return dict(schema="sfg-condition-binding-v1",status="verified_conditional",decision="conditional",
         proof_verified=True,conditional_implication_only=True,conditional_on_user_scenario=bool(assumed),
         index_write=False,scope="retrieved_subset",**common,branches=branches,evidence=evidence)
+

@@ -241,7 +241,8 @@ def execute_scenario(app, original, plan, context, options):
             # when a new event/permission/variable structure exists in source.
             new_structure=any(r["rule"]["variable"] or any(a[1].startswith("event:") for a in [r["rule"]["head"],*r["rule"]["premises"]])
                 for g in stored for r in (g.get("logical_compilation") or {}).get("rules",[]))
-            compile_eligible=binding["status"] in {"unsupported_grammar","unsupported_modality"} or (binding["status"]=="unresolved" and new_structure)
+            structured=bool((result.get("semantic_language_plan") or {}).get("conditional_query"))
+            compile_eligible=binding["status"] in {"unsupported_grammar","unsupported_modality"} or (binding["status"]=="unresolved" and (new_structure or structured))
             if diagnostics:
                 diagnostics.emit("compiler_gate",status="eligible" if compile_eligible else "not_invoked",binding_status=binding['status'],new_structure=new_structure)
             if compile_eligible:
