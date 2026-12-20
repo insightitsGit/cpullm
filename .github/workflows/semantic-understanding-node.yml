@@ -19,7 +19,7 @@ jobs:
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e . pytest
       - run: |
-          python -m pytest -o addopts='' -q tests/test_sun_relation_compiler.py tests/test_semantic_contract.py tests/test_semantic_understanding_node.py tests/test_semantic_root_profile.py tests/test_semantic_hops.py tests/test_semantic_resonance.py tests/test_semantic_language_plan.py tests/test_structured_query.py tests/test_prism_wisdom.py tests/test_contextual_logic_binding.py tests/test_sun_contextual_rules.py tests/test_sun_standalone.py tests/test_sun_grounding.py tests/test_compositional_semantics.py tests/test_semantic_chain.py tests/test_semantic_diagnostics.py tests/test_request_planner.py tests/test_clarification.py
+          python -m pytest -o addopts='' -q tests/test_sun_structural_compiler.py tests/test_sun_relation_compiler.py tests/test_semantic_contract.py tests/test_semantic_understanding_node.py tests/test_semantic_root_profile.py tests/test_semantic_hops.py tests/test_semantic_resonance.py tests/test_semantic_language_plan.py tests/test_structured_query.py tests/test_prism_wisdom.py tests/test_contextual_logic_binding.py tests/test_sun_contextual_rules.py tests/test_sun_standalone.py tests/test_sun_grounding.py tests/test_compositional_semantics.py tests/test_semantic_chain.py tests/test_semantic_diagnostics.py tests/test_request_planner.py tests/test_clarification.py
           python -m pytest -o addopts='' -q tests/test_eligible_retrieval.py tests/test_relations.py tests/test_knowledge_graph.py tests/test_semantic_foundation.py tests/test_qualified_relations.py tests/test_reasoning_context.py
           CPU_LLM_LOGICAL_COMPILER=1 CPU_LLM_SEMANTIC_QUERY_GRAPH=1 python -m pytest -o addopts='' -q tests/test_condition_binding.py tests/test_semantic_query_graph.py tests/test_logical_compiler.py
   native:
@@ -48,6 +48,7 @@ jobs:
       CPU_LLM_SUN_DEEP_TRACE: '1'
       CPU_LLM_SUN_RELATION_TRACE: '1'
       CPU_LLM_SUN_RELATION_COMPILER: '1'
+      CPU_LLM_SUN_STRUCTURAL_COMPILER: '1'
       CPU_LLM_SUN_TRACE_WORDS: '1'
       CPU_LLM_SCENARIO_EVIDENCE: '0'
       CPU_LLM_CONDITION_BINDING: '1'
@@ -80,7 +81,7 @@ jobs:
         run: |
           echo "RESEARCH_SPACY_MODEL=$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')" >> "$GITHUB_ENV"
       - name: Native relation compiler controls
-        run: python -m pytest -o addopts='' -q tests/test_sun_relation_compiler.py
+        run: python -m pytest -o addopts='' -q tests/test_sun_structural_compiler.py tests/test_sun_relation_compiler.py
       - name: Paired native baseline and shadow node
         run: python output/ai-discovery/policy-revisions/probe-semantic-understanding-node.py
       - name: Replay original controlled condition binding
@@ -89,6 +90,7 @@ jobs:
           CPU_LLM_STIR_CONTRACT: '0'
           CPU_LLM_SUN_RELATION_TRACE: '0'
           CPU_LLM_SUN_RELATION_COMPILER: '0'
+          CPU_LLM_SUN_STRUCTURAL_COMPILER: '0'
           CPU_LLM_SCENARIO_EVIDENCE: '1'
           CPU_LLM_COMPOSITIONAL_COMPILER: '0'
           CPU_LLM_LEXICAL_BINDING: '0'
@@ -107,6 +109,7 @@ jobs:
           CPU_LLM_STIR_CONTRACT: '0'
           CPU_LLM_SUN_RELATION_TRACE: '0'
           CPU_LLM_SUN_RELATION_COMPILER: '0'
+          CPU_LLM_SUN_STRUCTURAL_COMPILER: '0'
           CPU_LLM_SCENARIO_EVIDENCE: '1'
           CPU_LLM_COMPOSITIONAL_COMPILER: '0'
           CPU_LLM_LEXICAL_BINDING: '0'

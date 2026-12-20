@@ -70,7 +70,8 @@ def trace_contract(contract,phase):
         question_frames=[frame(f) for f in a["question_frames"]],scenario_frames=[frame(f) for f in a["scenario_frames"]],
         references=[dict(span=[r["start"],r["end"]],status=r["status"],**trace.word(r["text"])) for r in a["references"]],
         action_senses=summary(a["action_senses"]),blockers=contract["blockers"],
-        targets=[trace.word(t["query"]) for t in contract["search_targets"]],nodes=contract["registered_nodes"])
+        targets=[trace.word(t["query"]) for t in contract["search_targets"]],nodes=contract["registered_nodes"],
+        **({"identity_observations":[dict(kind=x["kind"],origin=x["origin"],span=[x["start"],x["end"]],**trace.word(x["text"])) for x in a["identity_observations"]]} if "identity_observations" in a else {}))
     for source in contract["group_b"]:
         doc=source["document_id"]
         if not source_allowed(doc,trace.scope):continue
@@ -81,7 +82,8 @@ def trace_contract(contract,phase):
         trace.emit("contract_group_b",phase=phase,contract_sha256=contract["contract_sha256"],
             document_sha256=key[0],source_sha256=key[1],frames=[frame(f) for f in source["frames"]],
             qualified=[dict(status=r["status"],span=[r["start"],r["end"]],
-                subject=trace.word(r["subject"]),predicate=trace.word(r["predicate_surface"])) for r in source["qualified_audit"]])
+                subject=trace.word(r["subject"]),predicate=trace.word(r["predicate_surface"])) for r in source["qualified_audit"]],
+            **({"source_structure":dict(kind=source["source_structure"]["kind"],parent_candidate=bool(source["source_structure"].get("candidate_parent")))} if "source_structure" in source else {}))
 
 
 def trace_source_clauses(rows,stored,phase):

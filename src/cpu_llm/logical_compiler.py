@@ -524,7 +524,7 @@ def compile_prompt(question,scenario,nlp=None):
             goal=role["goal"]
             clauses=role["clauses"]
             candidate=None
-            goal_detail=dict(reason="compiled_typed_family_reference",structure=role["reference"])
+            goal_detail=dict(reason="compiled_typed_named_reference" if role["reference"]["kind"]=="explicit_named_subject" else "compiled_typed_family_reference",structure=role["reference"])
     if len(clauses)>MAX_CLAUSES:
         return dict(schema=SCHEMA,goal=goal,assumptions=[],blocked=[dict(reason="clause_budget")],
                     goal_status="compiled" if goal else "unresolved_goal",status="unresolved_language",index_write=False)
@@ -731,6 +731,9 @@ def compile_rule(quote,nlp=None,*,detail=None):
 
 def compile_rules(quote,nlp=None,*,detail=None):
     """Same full-quote replay for ingestion, logical binding and Wisdom."""
+    from cpu_llm.sun_source_structure import enabled,list_candidate,compile_list
+    if enabled() and list_candidate(quote):
+        return compile_list(quote,compile_rule,nlp,detail)
     rule=compile_rule(quote,nlp,detail=detail)
     if rule is not None:return [rule]
     if not quote.endswith("."):return []
@@ -743,7 +746,12 @@ def compile_rules(quote,nlp=None,*,detail=None):
 def source_compilation(text,nlp=None,*,observations=None):
     records=[];blocked=0;rejections=Counter()
     # Retain exact source spans and the complete original clause.
-    for start,end,quote in _sentences(text,nlp):
+    from cpu_llm.sun_source_structure import enabled,list_candidate
+    if enabled() and list_candidate(text):
+        quote=text.strip();start=len(text)-len(text.lstrip())
+        segments=[(start,start+len(quote),quote)]
+    else:segments=_sentences(text,nlp)
+    for start,end,quote in segments:
         detail={}
         rules=compile_rules(quote,nlp,detail=detail)
         if observations is not None:

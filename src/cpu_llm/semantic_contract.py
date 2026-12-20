@@ -195,6 +195,9 @@ def build(question,scenario,semantic,stored,rows,*,scope,language=None,qualified
     decorate(qframes);decorate(sframes)
     senses=frame_action_senses(question,qframes)
     refs=_references(question,scenario,language)
+    from cpu_llm.sun_source_structure import enabled as structure_enabled,observation,identity_observations
+    structural=structure_enabled()
+    structure_rows={k:v for k,v in current.items() if k not in conflicts} if structural else {}
     sources=[];seen=set();count=0
     for g in sorted(stored[:MAX_SOURCES],key=lambda x:str(x.get("document_id",""))):
         doc=g.get("document_id");text=current.get(doc)
@@ -206,6 +209,8 @@ def build(question,scenario,semantic,stored,rows,*,scope,language=None,qualified
         sources.append(dict(document_id=doc,source_sha256=_hash(text),frames=fs,
                             qualified_audit=_qualified_audit(text,fs,qualified,doc),
                             reasoning_admission=False))
+        if structural:
+            sources[-1]["source_structure"]=observation(doc,text,structure_rows)
     goals=[dict(predicate=f["predicate"],span=[f["predicate_start"],f["predicate_end"]],
                 roles=f["roles"],modality=f["modality"],reasoning_admission=False)
            for f in qframes if f["representation"]=="dependency_candidate" and f["predicate_dependency"]=="ROOT"]
@@ -225,6 +230,10 @@ def build(question,scenario,semantic,stored,rows,*,scope,language=None,qualified
                 scenario_frames=len(sframes),sources=len(sources),source_frames=count,
                 qualified_statuses=dict(Counter(a["status"] for s in sources for a in s["qualified_audit"]))),
              status="candidate_only",reasoning_admission=False,promotion="blocked",index_write=False)
+    if structural:
+        out["group_a"]["identity_observations"]=identity_observations(question,scenario)
+        out["metrics"]["source_structure_kinds"]=dict(Counter(s["source_structure"]["kind"] for s in sources))
+        out["metrics"]["named_witnesses"]=sum(x["kind"]=="named_possessive_witness" for x in out["group_a"]["identity_observations"])
     out["contract_sha256"]=_digest(out)
     return out
 
@@ -241,7 +250,11 @@ def _validate(contract,question,scenario,rows,scope):
     if not isinstance(contract,dict) or contract.get("schema")!=SCHEMA or contract.get("reasoning_admission") is not False or contract.get("promotion")!="blocked" or contract.get("index_write") is not False:return False
     if contract.get("question_sha256")!=_hash(question) or contract.get("scenario_sha256")!=_hash(scenario):return False
     if contract.get("contract_sha256")!=_digest({k:v for k,v in contract.items() if k!="contract_sha256"}):return False
+    from cpu_llm.sun_source_structure import enabled as structure_enabled,observation,identity_observations
+    structural=structure_enabled()
     a=contract.get("group_a",{})
+    if structural and a.get("identity_observations")!=identity_observations(question,scenario):return False
+    if not structural and "identity_observations" in a:return False
     for text,key,origin in ((question,"question_frames","query_goal"),(scenario,"scenario_frames","user_assumption")):
         for f in a.get(key,[]):
             if _checked_frame(text,f,origin) is None:return False
@@ -263,9 +276,12 @@ def _validate(contract,question,scenario,rows,scope):
         if not isinstance(doc,str) or not isinstance(t,str) or not source_allowed(doc,scope):continue
         if doc in current and current[doc]!=t:return False
         current[doc]=t
+    structure_rows={r["document_id"]:r["chunk_text"] for r in rows[:MAX_SOURCES] if r.get("document_id") in current} if structural else {}
     for s in contract.get("group_b",[]):
         doc=s.get("document_id");text=current.get(doc)
         if text is None or s.get("source_sha256")!=_hash(text) or s.get("reasoning_admission") is not False:return False
+        if structural and s.get("source_structure")!=observation(doc,text,structure_rows):return False
+        if not structural and "source_structure" in s:return False
         for f in s.get("frames",[]):
             if _checked_frame(text,f,"source_candidate") is None:return False
         for r in s.get("qualified_audit",[]):

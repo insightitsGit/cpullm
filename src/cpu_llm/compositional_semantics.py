@@ -38,6 +38,9 @@ FORMS={
 }
 _ALT="|".join(re.escape(v) for v in sorted(FORMS,key=lambda x:(-len(x),x)))
 _STATEMENT=re.compile(r"^(?P<subject>.+?)\s+(?P<modal>"+_ALT+r")\s+(?P<action>.+)$",re.I)
+_INTENT_FORMS={"would like to":("desire",),"want to":("desire",),"wants to":("desire",),
+               "intend to":("intention",),"intends to":("intention",),"plan to":("intention",),"plans to":("intention",)}
+_INTENT=re.compile(r"^(?P<subject>.+?)\s+(?P<modal>"+"|".join(_INTENT_FORMS)+r")\s+(?P<action>.+)$",re.I)
 _QUESTION=re.compile(r"^(?P<prefix>will|does|do|is|are|am)\s+(?P<subject>.+?)\s+(?P<tail>not have to|not need to|have to|need to|not required to|required to)\s+(?P<action>.+)\?$",re.I)
 _SCOPE=re.compile(r"\b(?:only if|except when|if|when|unless|except|before|after|while|until|and|or)\b",re.I)
 _POSSESSIVE=re.compile(r"\b(?:my|our|your|his|her|their|its)\s+[\w-]+(?:\s+[\w-]+){0,2}",re.I)
@@ -80,8 +83,11 @@ def parse_modal_surface(text,*,question=False):
     else:
         body=text.rstrip(".!").rstrip()
         m=_STATEMENT.fullmatch(body)
+        from cpu_llm.sun_source_structure import enabled as structural_enabled
+        if not m and structural_enabled():m=_INTENT.fullmatch(body)
         if not m:return None
-        ops=FORMS[m["modal"].casefold()]
+        surface_key=m["modal"].casefold()
+        ops=FORMS.get(surface_key) or _INTENT_FORMS[surface_key]
         modal_spans=[list(m.span("modal"))]
         surface=m["modal"]
     return dict(subject=m["subject"],action=m["action"],operators=list(ops),surface=surface,

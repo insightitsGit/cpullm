@@ -259,6 +259,9 @@ def main():
                     scenario_clauses=scenario_events,source_clauses=len(clauses),source_blocked=dict(source_reasons),
                     source_compiled=sum(r["status"]=="compiled" for r in clauses),source_chunks=counts.get("source_clause_compilation",0),
                     new_relation_chunks=counts.get("contract_group_b",0),admission=admission,post_gate=post.get("events",[]),
+                    source_structure_kinds=dict(Counter(e["source_structure"]["kind"] for e in events if e["stage"]=="contract_group_b" and "source_structure" in e)),
+                    explicit_list_observations=sum(r["diagnostic"].get("reason")=="compiled_explicit_all_list" for r in clauses),
+                    identity_observations=next((e.get("identity_observations",[]) for e in events if e["stage"]=="contract_group_a"),[]),
                     omitted=deep["omitted_events"])
                 if compact["historical_miss"]:
                     examples=[];seen_reasons=set()

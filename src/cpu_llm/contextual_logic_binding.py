@@ -6,6 +6,7 @@ replayed, type-guarded B rules can contribute executable conclusions.
 """
 import os
 import re
+from hashlib import sha256
 from cpu_llm.semantic_atoms import negate
 
 FLAG = "CPU_LLM_CONTEXTUAL_LOGIC_BINDING"
@@ -17,6 +18,11 @@ _SUBJECT = re.compile(r"^(?P<ref>my "+_KIN+r")\s+", re.I)
 _QUESTION = re.compile(r"^(?:is|does|do|can|may|must|should|could|will|would)\s+(?P<ref>my "+_KIN+r")\s+", re.I)
 _MENTION = re.compile(r"\bmy\s+"+_KIN+r"\b", re.I)
 _PLACEHOLDER = "the contextual referent"
+_PERSON_PREFIX = "@request:person:"
+from cpu_llm.sun_source_structure import _NAME,enabled as structure_enabled
+_NAMED_SUBJECT=re.compile("^"+_NAME.pattern+r"\s+")
+_NAMED_QUESTION=re.compile(r"^(?i:is|does|do|can|may|must|should|could|will|would)\s+"+_NAME.pattern+r"\s+")
+
 
 
 def enabled():
@@ -25,7 +31,7 @@ def enabled():
 
 
 def family_id(atom):
-    return bool(atom and isinstance(atom[0], str) and atom[0].startswith(_PREFIX))
+    return bool(atom and isinstance(atom[0], str) and atom[0].startswith((_PREFIX,_PERSON_PREFIX)))
 
 
 def _reference(text, match):
@@ -33,21 +39,22 @@ def _reference(text, match):
     return dict(start=a,end=b,text=text[a:b])
 
 
-def _compile(text, match, compiler, nlp, *, question):
+def _compile(text, match, compiler, nlp, *, question,named=False):
     """Replace only the exact subject span, then replay the complete clause.
 
     The synthetic subject is never a B entity or source fact. Keep it out of
     the user input and verify no object/role contains the placeholder.
     """
     a,b=match.span("ref")
-    if _PLACEHOLDER in text.casefold() or len(list(_MENTION.finditer(text))) != 1:
+    if _PLACEHOLDER in text.casefold() or len(list((_NAME if named else _MENTION).finditer(text))) != 1:
         return None
     canonical=text[:a]+_PLACEHOLDER+text[b:]
     detail={}
     atom=compiler(canonical,nlp,question=question,request=True,detail=detail)
     if not atom or atom[0]!="contextual referent" or "contextual referent" in atom[2]:
         return None
-    return (_PREFIX+match["ref"].casefold().split()[-1],*atom[1:])
+    key=(_PERSON_PREFIX+match["relationship"].casefold()+":"+sha256(match["name"].encode()).hexdigest() if named else _PREFIX+match["ref"].casefold().split()[-1])
+    return (key,*atom[1:])
 
 
 def compile_reference(question, scenario, segments, compiler, nlp):
@@ -59,19 +66,20 @@ def compile_reference(question, scenario, segments, compiler, nlp):
     """
     if not enabled() or not scenario or len(question)>500 or len(scenario)>8000:
         return None
-    qmatch=_QUESTION.match(question)
+    named=structure_enabled() and _NAMED_QUESTION.match(question) is not None
+    qmatch=(_NAMED_QUESTION if named else _QUESTION).match(question)
     if not qmatch or _PLACEHOLDER in scenario.casefold():
         return None
-    goal=_compile(question,qmatch,compiler,nlp,question=True)
+    goal=_compile(question,qmatch,compiler,nlp,question=True,named=named)
     if goal is None:
         return None
     clauses=[];witnesses=[];type_witnesses=[]
     for start,end,quote in segments:
         if scenario[start:end]!=quote:return None
-        match=_SUBJECT.match(quote)
+        match=(_NAMED_SUBJECT if named else _SUBJECT).match(quote)
         detail={}
         if match:
-            atom=_compile(quote,match,compiler,nlp,question=False)
+            atom=_compile(quote,match,compiler,nlp,question=False,named=named)
             if not atom or atom[0]!=goal[0]:return None
             # Initial scenario grammar does not interpret event intention or
             # broad relational descriptions as family-identity assertions.
@@ -81,17 +89,18 @@ def compile_reference(question, scenario, segments, compiler, nlp):
             witnesses.append(witness)
             if atom[1]=="is_a" and not atom[3]:
                 type_witnesses.append(dict(atom=atom,start=start,end=end,text=quote))
-            detail["reason"]="compiled_local_family_subject"
+            detail["reason"]="compiled_local_named_subject" if named else "compiled_local_family_subject"
         else:
-            if _MENTION.search(quote):return None
+            if _MENTION.search(quote) or (named and _NAME.search(quote)):return None
             atom=compiler(quote,nlp,request=True,detail=detail)
             if atom is None:return None
         clauses.append(dict(atom=atom,text=quote,start=start,end=end,
                             status="user_supplied_assumption",diagnostic=detail))
     if not type_witnesses:return None
+    if named and len({x["atom"][2] for x in type_witnesses})!=1:return None
     if any(negate(c["atom"]) in {x["atom"] for x in clauses} for c in type_witnesses):
         return None
-    ref=dict(schema=SCHEMA,kind="explicit_family_subject",query_span=_reference(question,qmatch),
+    ref=dict(schema=SCHEMA,kind="explicit_named_subject" if named else "explicit_family_subject",query_span=_reference(question,qmatch),
              antecedents=witnesses,type_witnesses=type_witnesses,atom=goal,
              status="request_local_binding",reasoning_admission=False,index_write=False)
     return dict(goal=goal,clauses=clauses,reference=ref)

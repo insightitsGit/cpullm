@@ -218,6 +218,11 @@ class KnowledgeGraph:
         if self.foundation is not None and os.getenv("CPU_LLM_SEMANTIC_QUERY_GRAPH")=="1":
             from cpu_llm.semantic_query_graph import source_graph
             semantic_graphs = {doc:source_graph(text,self._semantic_nlp) for doc,text in chunks}
+            from cpu_llm.sun_source_structure import enabled as structure_enabled,observation
+            if structure_enabled():
+                current=dict(chunks)
+                for doc,text in chunks:
+                    semantic_graphs[doc]["source_structure"]=observation(doc,text,current)
         return (tuple(chunks), profiles, extracted, candidates, qualified, semantic_graphs)
 
     def replace(self, chunks: list[tuple[str, str]], prefix: str | None = None, *, prepared=None):
