@@ -117,6 +117,44 @@ open tensions. The method is a *selective* surfacer of testable mechanisms, and 
 is now a cheap pre-flight check that separates "corpus too thin" from "genuinely only
 tensions here".
 
+### Reframe: convergent re-derivations are engine-validity WINS, not failures
+
+When we web-search a surfaced hypothesis and find it already exists in the literature,
+that is **not** a failure of the engine — it is evidence the engine works. Working only
+from ingested abstract prose, with no generative model, it independently re-derived a
+*real published result*. Several of the "not novel" leads are exactly this:
+
+- neural collapse → relative flatness → generalization  ⇒ NeurIPS 2025, arXiv:2509.17738
+- superposition → universal power-law training dynamics  ⇒ arXiv:2602.01045
+- superposition → adversarial vulnerability  ⇒ Elhage 2022 (2209.10652), arXiv:2508.17456
+- optimal regularization mitigates double descent  ⇒ Nakkiran et al.
+
+These are logged as **CONVERGENT ✓** in `experiments/HYPOTHESIS-LEDGER.md` and counted on
+the engine-validity scoreboard. Two independent axes, never conflated: *convergent* (did
+it re-derive real science? — a soundness check the engine keeps passing) vs *novel* (is it
+unpublished? — the publishable prize). The coverage gate speaks to neither; it only
+predicts whether the node will emit anything at all.
+
+### Unscreened re-check of the empty topics
+
+The two topics that produced nothing were re-checked with `screen=False` and wide limits
+(up to 50) to rule out the conservative screen hiding a lead:
+
+| topic | unscreened result | verdict |
+|---|---|---|
+| polysemantic | `insufficient_evidence`, `no_structural_mapping`, 4 scoped edges, 1 candidate | true empty |
+| within-class variability | `insufficient_evidence`, `no_structural_mapping`, **0 scoped edges, 0 candidates** | true empty |
+
+So neither is a screen artifact — those anchors simply form no chainable structure in their
+corpora. (Probe: `tools/research/open_problems/probe_unscreened.py`; receipts
+`output/open_problems/frontier_{polysemantic_v3,within-class_variability}/unscreened_raw.json`.)
+
+**Tally.** Of the four re-run sibling phenomena, three cleared the gate and produced
+hypotheses (superposition 8, neural collapse 2, edge of stability 2); only the
+low-density `polysemanticity` anchor stayed empty — and unscreening confirms that is real,
+not the screen. "Coverage" and "has a chainable structure" are distinct: a corpus can be
+fully on-topic (within-class variability) yet still form no causal chain.
+
 ## Artifacts
 Raw Frontier receipts (corpus + hypotheses with citations) under
 `output/open_problems/frontier_{double_descent,neural_collapse,edge_of_stability,superposition,sharpness,within-class_variability,polysemanticity}/`

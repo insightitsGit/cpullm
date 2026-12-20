@@ -64,6 +64,14 @@ Calibration from the diagnosis (do not treat relation count as the signal — it
 > stems {edge, stability}) coverage can be lenient, so also read Frontier's `scoped_edges`
 > from the receipt: < ~15 scoped edges means the corpus is still too thin to chain.
 
+> **What the gate is and is NOT.** The gate is a *retrieval pre-flight* — it predicts only
+> whether Frontier will produce output from this corpus. It says **nothing** about whether
+> a produced hypothesis is true or novel. Never treat a gate PASS as validation of a lead;
+> validation happens only at Steps 5–6 (independent novelty search + prototype). A gate
+> FAIL is also not proof a topic is barren: before abandoning it, re-run Frontier
+> **unscreened** (`screen=False`, wide limits — see `probe_unscreened.py`) to confirm
+> nothing was merely hidden by the conservative screen.
+
 ### Step 3 — Frontier diagnostics (from the receipt)
 Read `output/open_problems/frontier_<anchor>/frontier_raw.json`. Record:
 `status, relation_edges, scoped_edges, candidates, passed, rejected`, and the top
