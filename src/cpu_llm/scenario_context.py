@@ -57,7 +57,7 @@ def _condition_text(atom):
         return f"{subject}: {'not ' if negative else ''}{verb} {'' if obj=='@intransitive' else obj} ({tense})".strip()
     return f"{subject} {'not ' if negative else ''}{predicate.replace('_',' ')} {obj}"
 
-from cpu_llm.sun_deep_trace import traced_scenario,lookup,event
+from cpu_llm.sun_deep_trace import traced_scenario,lookup,event as trace_event
 
 @traced_scenario
 def execute_scenario(app, original, plan, context, options):
@@ -92,7 +92,7 @@ def execute_scenario(app, original, plan, context, options):
     full_tensor=None
     for query in queries:
         tensor=app.index.encode_query(query) if enhanced else None
-        if enhanced:event("encode_query",variant=queries.index(query),status="returned")
+        if enhanced:trace_event("encode_query",variant=queries.index(query),status="returned")
         if query==full:
             full_tensor=tensor
         if allowed is None:
@@ -109,7 +109,7 @@ def execute_scenario(app, original, plan, context, options):
             passages.setdefault(doc,row)
             scores[doc]=scores.get(doc,0)+1/(60+rank)
     intent=app.index.intent_for(full,**({"query_tensor":full_tensor} if enhanced else {}))
-    event("intent_call",status="returned",foundation_present=bool(intent.get("foundation")))
+    trace_event("intent_call",status="returned",foundation_present=bool(intent.get("foundation")))
     base=[passages[doc] for doc in sorted(scores,key=lambda d:(-scores[d],d))[:10]]
     # SUN must consume original sense-specific recall before graph hydration.
     # The legacy scenario interceptor stays unchanged; no mutable resonance ranking.
@@ -163,7 +163,7 @@ def execute_scenario(app, original, plan, context, options):
     if semantic is not None:
         from cpu_llm.semantic_query_graph import align_candidates
         stored=graph.semantic_for_documents(hits,allowed=allowed) if graph is not None and hasattr(graph,"semantic_for_documents") and as_of is None else []
-        event("source_graph_call",status="returned",graphs=len(stored))
+        trace_event("source_graph_call",status="returned",graphs=len(stored))
         semantic["stored_source_graphs"]=len(stored)
         semantic["stored_source_frames"]=sum(len(g["frames"]) for g in stored)
         semantic["advisory_alignments"]=align_candidates(semantic,stored,graph) if stored else []
@@ -230,7 +230,7 @@ def execute_scenario(app, original, plan, context, options):
         binding_packet=dict(packet,qualified_statements=records[:64])
         reasoning=ReasoningContext(rows=hits,scope=allowed,snapshot=as_of,relation_context=binding_packet,max_calls=1,max_qualified=64)
         binding=reasoning.bind_conditions(question,plan["scenario"])
-        event("condition_binding_call",status=binding.get("status"),proof_verified=binding.get("proof_verified",False))
+        trace_event("condition_binding_call",status=binding.get("status"),proof_verified=binding.get("proof_verified",False))
         if diagnostics:
             diagnostics.emit("condition_binding",status=binding.get("status"),qualified_records=len(records),
                              proof_verified=binding.get("proof_verified",False),decision=binding.get("decision"))
@@ -248,7 +248,7 @@ def execute_scenario(app, original, plan, context, options):
                 compiled_binding=bind_compiled(hits,stored,question,plan["scenario"],release=packet["foundation_release"],
                     scope=allowed,nlp=graph.semantic_parser() if graph is not None and hasattr(graph,"semantic_parser") else None)
                 result["logical_compilation"]=compiled_binding
-                event("compiler_call",status=compiled_binding.get("status"),goal_status=(compiled_binding.get("logical_compiler") or {}).get("goal_status"),reason=(compiled_binding.get("logical_compiler") or {}).get("goal_diagnostic",{}).get("reason"))
+                trace_event("compiler_call",status=compiled_binding.get("status"),goal_status=(compiled_binding.get("logical_compiler") or {}).get("goal_status"),reason=(compiled_binding.get("logical_compiler") or {}).get("goal_diagnostic",{}).get("reason"))
                 if diagnostics:
                     comp=compiled_binding.get('logical_compiler') or {}
                     diagnostics.emit("logical_admission",status=compiled_binding.get('status'),goal_status=comp.get('goal_status'),

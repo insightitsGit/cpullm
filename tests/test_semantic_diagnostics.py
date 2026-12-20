@@ -72,3 +72,48 @@ class DeepTraceTests(unittest.TestCase):
         with patch.dict(os.environ,{'CPU_LLM_SEMANTIC_NODE':'1','CPU_LLM_SUN_DEEP_TRACE':'1'}):
             with self.assertRaises(ValueError):run(None,'',{},None,{})
         self.assertIsNone(active())
+
+    def test_scenario_route_preserved_with_trace_on_and_off(self):
+        """Exercise real execute_scenario, not merely its trace decorator.
+
+        Stub storage/graph boundaries only: enhanced encoding, authorized
+        retrieval, fusion, final stage receipt, and trace cleanup all run.
+        """
+        import os,sys
+        from types import SimpleNamespace
+        from unittest.mock import patch,Mock
+        from cpu_llm.scenario_context import execute_scenario
+        from cpu_llm.sun_deep_trace import active,digest
+        from cpu_llm.access import CallerContext
+        rows=[dict(document_id='public-p0001',chunk_text='The glass window breaks.'),
+              dict(document_id='private-p0001',chunk_text='private material')]
+        index=SimpleNamespace(encode_query=Mock(return_value='tensor'),
+                              search_allowed=Mock(return_value=rows),
+                              intent_for=Mock(return_value={}))
+        app=SimpleNamespace(tenant_id='test',index=index,knowledge_graph=None)
+        context=CallerContext.make('test','reader',{'public-p'},request_id='scenario-test')
+        plan=dict(question='Does the glass window break?',scenario='I hit the glass window yesterday.')
+        pipeline=SimpleNamespace(_with_graph_paragraphs=lambda app,q,rows,**kw:rows)
+        foundation=SimpleNamespace(relation_context=lambda *a,**kw:{})
+        graph=SimpleNamespace(prompt_graph=lambda *a,**kw:dict(status='unresolved',frames=[]),align_candidates=lambda *a:[])
+        env=dict(CPU_LLM_SEMANTIC_QUERY_GRAPH='1',CPU_LLM_CONDITION_BINDING='0',CPU_LLM_SEMANTIC_HOPS='0',CPU_LLM_COMPOSITIONAL_COMPILER='0',CPU_LLM_SUN_TRACE='1',CPU_LLM_SUN_TRACE_WORDS='0')
+        with patch.dict(sys.modules,{'cpu_llm.pipeline':pipeline,'cpu_llm.semantic_foundation':foundation,'cpu_llm.semantic_query_graph':graph}),patch.dict(os.environ,env):
+            with patch.dict(os.environ,{'CPU_LLM_SEMANTIC_NODE':'0','CPU_LLM_SUN_DEEP_TRACE':'0'}):
+                legacy=execute_scenario(app,'question',plan,context,{})
+            with patch.dict(os.environ,{'CPU_LLM_SEMANTIC_NODE':'1','CPU_LLM_SUN_DEEP_TRACE':'0'}):
+                off=execute_scenario(app,'question',plan,context,{})
+            with patch.dict(os.environ,{'CPU_LLM_SEMANTIC_NODE':'1','CPU_LLM_SUN_DEEP_TRACE':'1'}):
+                on=execute_scenario(app,'question',plan,context,{})
+        for field in ('answer_status','answer','reply','passages','answer_evidence'):
+            self.assertEqual(legacy[field],off[field]);self.assertEqual(off[field],on[field])
+        self.assertNotIn('semantic_diagnostics',legacy)
+        self.assertNotIn('deep_trace',off['semantic_diagnostics'])
+        deep=on['semantic_diagnostics']['deep_trace'];events=deep['events']
+        stages=[e['stage'] for e in events]
+        self.assertEqual(stages.count('encode_query'),2)
+        self.assertEqual(stages.count('base_search'),2)
+        self.assertIn('verification',[e['stage'] for e in on['semantic_diagnostics']['events']])
+        self.assertEqual(stages[-1],'response_gate')
+        self.assertNotIn(digest('private-p0001'),str(deep))
+        self.assertEqual(index.search_allowed.call_count,6)
+        self.assertIsNone(active())
