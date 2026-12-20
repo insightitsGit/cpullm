@@ -34,8 +34,8 @@ def _lex(text,interpret):
 
 def build_language_plan(question,scenario,semantic,stored,rows,*,scope,nlp=None,interpret=None,compile_leaf=None):
     if interpret is None:
-        from cpu_llm.query_dictionary import interpret_prompt
-        interpret=interpret_prompt
+        from cpu_llm.query_dictionary import interpret_prompt,lexical_binding_enabled
+        interpret=lambda text:interpret_prompt(text,extended=lexical_binding_enabled())
     if compile_leaf is None:
         from cpu_llm.logical_compiler import compile_atom
         compile_leaf=lambda text:compile_atom(text,nlp,question=True,request=True)
@@ -141,6 +141,12 @@ def build_language_plan(question,scenario,semantic,stored,rows,*,scope,nlp=None,
         source_annotations=notes,search_targets=targets[:2],replayable=bool(replayable),
         reasoning_admission=False,promotion="blocked",index_write=False)
 
+    from cpu_llm.query_dictionary import lexical_binding_enabled,frame_action_senses
+    if lexical_binding_enabled():
+        frames=(semantic or {}).get("frames",[])
+        result["lexical_action_senses"]=frame_action_senses(question,[f for f in frames if f.get("origin")=="query_goal"])
+        result["scenario_lexical_action_senses"]=frame_action_senses(scenario,[f for f in frames if f.get("origin")=="user_assumption"])
+        result["source_lexical_sense_summary"]=[dict(document_id=g["document_id"],source_sha256=g["source_sha256"],senses=len(frame_action_senses(by_id[g["document_id"]],g.get("frames",[])))) for g in stored[:40] if g.get("document_id") in by_id and g.get("source_sha256")==sha256(by_id[g["document_id"]].encode()).hexdigest()]
     from cpu_llm.compositional_semantics import enabled,inspect_composition,node_plan
     if enabled():
         frames=(semantic or {}).get("frames",[])

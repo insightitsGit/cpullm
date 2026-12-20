@@ -152,7 +152,7 @@ def _candidate_receipt(candidate, baseline, app, context):
             start,end=mask.get('start'),mask.get('end')
             if type(start) is not int or type(end) is not int or not 0<=start<end<=len(rows[doc]) or rows[doc][start:end]!=mask.get('text'):
                 return _receipt('invalid_candidate', baseline)
-    for note in language.get('source_ir_summary',[]):
+    for note in [*language.get('source_ir_summary',[]),*language.get('source_lexical_sense_summary',[])]:
         doc=note.get('document_id')
         if doc not in rows or sha256(rows[doc].encode()).hexdigest()!=note.get('source_sha256'):
             return _receipt('invalid_candidate', baseline)

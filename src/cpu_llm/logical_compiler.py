@@ -129,6 +129,7 @@ def _event(text,nlp,*,question=False,request=False,variable=False,action=False,c
     if subject is None:return _fail(detail,"subject:"+subject_detail.get("reason","unknown"),argument=subject_detail)
     if detail is not None and subject_detail.get("nominal_predicate_collision_recovered"):
         detail["subject_nominal_collision_recovered"]=True
+    lemma=root.lemma_.casefold()
     used={root.i}|subject[1]
     sub=subject[0]; obj="@intransitive"
     auxiliaries=[t for t in children if t.dep_ in {"aux","auxpass"}]
@@ -160,6 +161,13 @@ def _event(text,nlp,*,question=False,request=False,variable=False,action=False,c
             if detail is not None and target_detail.get("nominal_predicate_collision_recovered"):
                 detail["object_nominal_collision_recovered"]=True
             obj=target[0];used|=target[1]
+        from cpu_llm.query_dictionary import lexical_binding_enabled,resolve_particle_action
+        particles=sorted((t for t in children if t.dep_=="prt"),key=lambda t:t.i)
+        if particles and lexical_binding_enabled():
+            mapped=resolve_particle_action(lemma,[t.text.casefold() for t in particles],direct[0].lemma_.casefold() if len(direct)==1 else None)
+            if mapped is None:return _fail(detail,"lexical_particle_sense_unresolved")
+            lemma=mapped;used.update(t.i for t in particles)
+            if detail is not None:detail["reviewed_lexical_mapping"]=mapped
         if modal_roles:
             # Exact directional role bundle; no dropping adjuncts or treating
             # a textual destination as a spatial-region proposition.
@@ -203,7 +211,7 @@ def _event(text,nlp,*,question=False,request=False,variable=False,action=False,c
     if question and (not auxiliaries or auxiliaries[0].i>=subjects[0].i or negatives):
         return _fail(detail,"polar_question_scope")
     if detail is not None:detail.update(reason="compiled_event",modality=modality)
-    return (sub,"event:"+root.lemma_.casefold()+":"+tense,obj,bool(negatives),modality)
+    return (sub,"event:"+lemma+":"+tense,obj,bool(negatives),modality)
 
 
 def _permission(text,nlp,*,request,variable,question):

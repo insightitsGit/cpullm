@@ -332,6 +332,17 @@ def main():
                 assert not reversed_direction['proof_verified'],reversed_direction
                 assert compile_atom('Will she need to send the parcel from France to Spain?',nlp,question=True,request=True) is None
                 print('SUN_DIRECTION_CONTROL='+json.dumps(dict(proof=direction['proof_verified'],reversed=reversed_direction['proof_verified'])),flush=True)
+                if os.getenv('CPU_LLM_LEXICAL_BINDING')=='1':
+                    lexical_text='The applicant will have to repay the loan.'
+                    lexical_id='sun-lexical-proof-p0001'
+                    lexical_rows=[dict(document_id=lexical_id,chunk_text=lexical_text)]
+                    lexical_graph=[dict(document_id=lexical_id,source_sha256=sha256(lexical_text.encode()).hexdigest(),logical_compilation=source_compilation(lexical_text,nlp))]
+                    lexical_query='Will the applicant need to pay the loan back?'
+                    lexical=bind_compiled(lexical_rows,lexical_graph,lexical_query,'',release=app.foundation.release,scope={lexical_id},nlp=nlp)
+                    assert lexical['proof_verified'] and lexical['decision']=='yes',lexical
+                    assert not bind_compiled(lexical_rows,lexical_graph,'Will the applicant need to pay the person back?','',release=app.foundation.release,scope={lexical_id},nlp=nlp)['proof_verified']
+                    receipt['lexical_control']=lexical
+                    print('SUN_LEXICAL_CONTROL='+json.dumps(dict(proof=lexical['proof_verified'],goal=lexical['goal'])),flush=True)
                 # Actual existing nodes get authored, explicit typed test inputs;
                 # no such world/interval facts are fabricated for raw questions.
                 modal=get('modal').decide(worlds_truth={'w1':True,'w2':False},accessible=['w1','w2']).public()

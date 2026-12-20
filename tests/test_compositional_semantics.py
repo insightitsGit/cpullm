@@ -136,3 +136,41 @@ class CompositionTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+class LexicalBindingTests(unittest.TestCase):
+    def test_dictionary_reviewed_mapping_and_ambiguous_senses(self):
+        from cpu_llm.query_dictionary import resolve_particle_action,interpret_prompt,frame_action_senses
+        self.assertEqual(resolve_particle_action('pay',['back'],'loan'),'repay')
+        self.assertIsNone(resolve_particle_action('pay',['back'],'person'))
+        self.assertIsNone(resolve_particle_action('take',['over'],'company'))
+        q='I wanna pay the loan back.'
+        self.assertNotIn('wanna',[m['id'] for m in interpret_prompt(q)['phrase_masks']])
+        self.assertIn('wanna',[m['id'] for m in interpret_prompt(q,extended=True)['phrase_masks']])
+        a=q.index('pay');b=q.index('back')
+        frames=[dict(representation='dependency_candidate',predicate='pay',predicate_start=a,predicate_end=a+3,roles=[dict(role='prt',text='back',start=b,end=b+4)])]
+        got=frame_action_senses(q,frames)
+        self.assertEqual(got[0]['predicate'],'pay');self.assertEqual(got[0]['particles'][0]['text'],'back')
+        self.assertFalse(got[0]['reasoning_admission'])
+
+    def test_split_particle_exact_compiler_contract(self):
+        from cpu_llm.logical_compiler import _event
+        class Token:
+            def __init__(self,i,text,pos,dep,tag='',lemma=None):
+                self.i,self.text,self.pos_,self.dep_,self.tag_,self.lemma_=i,text,pos,dep,tag,lemma or text
+                self.children=[]
+            @property
+            def subtree(self):return [self]+[v for c in self.children for v in c.subtree]
+        spec=[('The','DET','det'),('applicant','NOUN','nsubj'),('must','AUX','aux'),('pay','VERB','ROOT','VB'),('the','DET','det'),('loan','NOUN','dobj'),('back','ADP','prt'),('.','PUNCT','punct')]
+        tokens=[Token(i,*x) for i,x in enumerate(spec)]
+        for head,children in [(1,[0]),(3,[1,2,5,6,7]),(5,[4])]:tokens[head].children=[tokens[j] for j in children]
+        class Sent(list):pass
+        sent=Sent(tokens);sent.root=tokens[3];sent.end=len(sent)
+        nlp=lambda _:SimpleNamespace(sents=[sent])
+        q='The applicant must pay the loan back.'
+        with patch.dict(os.environ,{'CPU_LLM_LEXICAL_BINDING':'1'}):
+            self.assertEqual(_event(q,nlp,action=True),('applicant','event:repay:action','loan',False,'asserted'))
+            tokens[5].text=tokens[5].lemma_='person'
+            self.assertIsNone(_event(q,nlp,action=True))
+        with patch.dict(os.environ,{'CPU_LLM_LEXICAL_BINDING':'0'}):
+            tokens[5].text=tokens[5].lemma_='loan'
+            self.assertIsNone(_event(q,nlp,action=True))

@@ -39,6 +39,8 @@ def _frame(atom, text, start, end, origin, **extra):
 def _dependency_frames(text, origin, nlp):
     if nlp is None:
         return []
+    from cpu_llm.query_dictionary import lexical_binding_enabled
+    lexical=lexical_binding_enabled()
     doc=nlp(text)
     noun_spans={c.root.i:c for c in doc.noun_chunks}
     frames=[]
@@ -54,6 +56,8 @@ def _dependency_frames(text, origin, nlp):
             for token in children:
                 if token.dep_ in {"nsubj","nsubjpass","csubj","csubjpass","dobj","obj","attr","acomp","oprd","dative"}:
                     roles.append(dict(role=token.dep_,**endpoint(token)))
+                elif lexical and token.dep_=="prt":
+                    roles.append(dict(role="prt",text=token.text,start=token.idx,end=token.idx+len(token.text)))
                 elif token.dep_ in {"prep","agent"}:
                     roles.extend(dict(role=token.dep_+":"+token.lemma_,**endpoint(t)) for t in token.children if t.dep_ in {"pobj","pcomp"})
             subjects=[r["text"] for r in roles if r["role"]=="nsubj"]
@@ -86,6 +90,9 @@ def source_graph(text, nlp=None):
     from cpu_llm.compositional_semantics import enabled,inspect_composition
     if enabled():
         result["compositional_ir"]=inspect_composition(text,result["frames"])
+    from cpu_llm.query_dictionary import lexical_binding_enabled,frame_action_senses
+    if lexical_binding_enabled():
+        result["lexical_action_senses"]=frame_action_senses(text,result["frames"])
     if os.getenv("CPU_LLM_LOGICAL_COMPILER")=="1":
         from cpu_llm.logical_compiler import source_compilation
         result["logical_compilation"]=source_compilation(text,nlp)
