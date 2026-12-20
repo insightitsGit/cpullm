@@ -36,6 +36,7 @@ links to its code (in `tools/research/open_problems/`) and raw run-data (in
 |---|---|---|---|
 | [grokking-muon-misalignment](grokking-muon-misalignment/) | AI / training dynamics | **Empirical finding** — Muon ~2× more robust to misalignment than AdamW; confirmed + robustness-tested (30 runs) | PDF + LinkedIn |
 | [nfat5-salt-glucose-vsmc-senescence](nfat5-salt-glucose-vsmc-senescence/) | Biomedicine | **Unverified hypothesis** — salt × hyperglycemia may compound on VSMC senescence via NFAT5; novelty survived web check | PDF + LinkedIn |
+| [ai-training-dynamics-scan](ai-training-dynamics-scan/) | AI / training dynamics | **Honest negative** — double descent, neural collapse, edge of stability, superposition (+re-anchors) produced no grokking-quality testable lead | README |
 
 ### Supporting runs & negative results (raw data in `output/open_problems/`)
 These earned their keep by mapping where the engine works and where it does not:

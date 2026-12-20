@@ -1,0 +1,701 @@
+{
+ "message": "Frontier: sharpness.",
+ "tenant_id": "frontier_sharpness",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "pmid2605-10183v1-p0002",
+   "quote": "SAM and its variants mainly rely on a first-order linearized surrogate, while flat minima are inherently a second-order (curvature) notion.We revisit this mismatch and propose Loss-Equated SAM (LE-SAM), which inverts the traditional SAM mechanism that fixed perturbation radius with a fixed loss-space budget,effectively removing gradient-norm-dominated learning signals and shifting optimization toward curvature-dominated terms.",
+   "start": 145,
+   "end": 575,
+   "chunk_sha256": "5e7f354265c9760b1d8266073a4ba5a0b49b0bda1298894feefb950fb5de5958",
+   "relation": "constrains",
+   "subject": "first order linearized surrogate",
+   "object": "SAM",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "pmid2508-19564v2-p0002",
+   "quote": "However, we find that directly applying SAM to LoRA parameters limits the sharpness optimization to a restricted subspace, hindering its effectiveness.",
+   "start": 438,
+   "end": 589,
+   "chunk_sha256": "d6cc2fea56265857b7bb1017c86c461eb8173903ddba361c302f913e7254fe35",
+   "relation": "constrains",
+   "subject": "applying SAM to LoRA",
+   "object": "sharpness optimization",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "pmid2501-12666v1-p0001",
+   "quote": "Explicit Eigenvalue Regularization Improves Sharpness-Aware Minimization",
+   "start": 0,
+   "end": 72,
+   "chunk_sha256": "82d3eee8f5a21c6a3b8f73c464db0abd534380b95bcfbfcfdca7c0c377313160",
+   "relation": "increases",
+   "subject": "Explicit Eigenvalue Regularization",
+   "object": "Sharpness Aware Minimization",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "pmid2510-03763v1-p0002",
+   "quote": "Sharpness-Aware Minimization (SAM) improves model generalization but doubles the computational cost of Stochastic Gradient Descent (SGD) by requiring twice the gradient calculations per optimization step.",
+   "start": 0,
+   "end": 204,
+   "chunk_sha256": "110281bce169c468631bde840b968d740473bc9a0decd154259001ccc85bbff6",
+   "relation": "increases",
+   "subject": "Sharpness Aware Minimization",
+   "object": "computational cost of Stochastic Gradient Descent",
+   "hedged": false,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for sharpness. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 86. Passed abductive check: 74; deductive check: 74; pre-thinker validation: 38.\nScreened: 17 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. first order linearized surrogate may constrain sharpness optimization through SAM (read as applying SAM to LoRA).\n[pmid2605-10183v1-p0002] SAM and its variants mainly rely on a first-order linearized surrogate, while flat minima are inherently a second-order (curvature) notion.We revisit this mismatch and propose Loss-Equated SAM (LE-SAM), which inverts the traditional SAM mechanism that fixed perturbation radius with a fixed loss-space budget,effectively removing gradient-norm-dominated learning signals and shifting optimization toward curvature-dominated terms.\n[pmid2508-19564v2-p0002] However, we find that directly applying SAM to LoRA parameters limits the sharpness optimization to a restricted subspace, hindering its effectiveness.\nFalsification test: Compare settings where first order linearized surrogate differs while other inputs are matched. The hypothesis fails if sharpness optimization does not stay bounded with first order linearized surrogate, or if fixing SAM (read as applying SAM to LoRA) removes no part of the effect.\nDeepen check: all links supported (first order linearized surrogate -> SAM: supported, SAM -> sharpness optimization: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.86, novelty 0.64.\n\n2. Explicit Eigenvalue Regularization may increase computational cost of Stochastic Gradient Descent through Sharpness Aware Minimization.\n[pmid2501-12666v1-p0001] Explicit Eigenvalue Regularization Improves Sharpness-Aware Minimization\n[pmid2510-03763v1-p0002] Sharpness-Aware Minimization (SAM) improves model generalization but doubles the computational cost of Stochastic Gradient Descent (SGD) by requiring twice the gradient calculations per optimization step.\nFalsification test: Compare settings where Explicit Eigenvalue Regularization differs while other inputs are matched. The hypothesis fails if computational cost of Stochastic Gradient Descent does not rise with Explicit Eigenvalue Regularization, or if fixing Sharpness Aware Minimization removes no part of the effect.\nDeepen check: all links supported (Explicit Eigenvalue Regularization -> Sharpness Aware Minimization: supported, Sharpness Aware Minimization -> computational cost of Stochastic Gradient Descent: supported).\nLead status: testable.\nComposition: conditional; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.65, novelty 0.62.\n\nOnly 2 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for sharpness. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 86. Passed abductive check: 74; deductive check: 74; pre-thinker validation: 38.\nScreened: 17 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. first order linearized surrogate may constrain sharpness optimization through SAM (read as applying SAM to LoRA).\n[pmid2605-10183v1-p0002] SAM and its variants mainly rely on a first-order linearized surrogate, while flat minima are inherently a second-order (curvature) notion.We revisit this mismatch and propose Loss-Equated SAM (LE-SAM), which inverts the traditional SAM mechanism that fixed perturbation radius with a fixed loss-space budget,effectively removing gradient-norm-dominated learning signals and shifting optimization toward curvature-dominated terms.\n[pmid2508-19564v2-p0002] However, we find that directly applying SAM to LoRA parameters limits the sharpness optimization to a restricted subspace, hindering its effectiveness.\nFalsification test: Compare settings where first order linearized surrogate differs while other inputs are matched. The hypothesis fails if sharpness optimization does not stay bounded with first order linearized surrogate, or if fixing SAM (read as applying SAM to LoRA) removes no part of the effect.\nDeepen check: all links supported (first order linearized surrogate -> SAM: supported, SAM -> sharpness optimization: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.86, novelty 0.64.\n\n2. Explicit Eigenvalue Regularization may increase computational cost of Stochastic Gradient Descent through Sharpness Aware Minimization.\n[pmid2501-12666v1-p0001] Explicit Eigenvalue Regularization Improves Sharpness-Aware Minimization\n[pmid2510-03763v1-p0002] Sharpness-Aware Minimization (SAM) improves model generalization but doubles the computational cost of Stochastic Gradient Descent (SGD) by requiring twice the gradient calculations per optimization step.\nFalsification test: Compare settings where Explicit Eigenvalue Regularization differs while other inputs are matched. The hypothesis fails if computational cost of Stochastic Gradient Descent does not rise with Explicit Eigenvalue Regularization, or if fixing Sharpness Aware Minimization removes no part of the effect.\nDeepen check: all links supported (Explicit Eigenvalue Regularization -> Sharpness Aware Minimization: supported, Sharpness Aware Minimization -> computational cost of Stochastic Gradient Descent: supported).\nLead status: testable.\nComposition: conditional; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.65, novelty 0.62.\n\nOnly 2 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "sharpness",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 90,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 10
+  },
+  "topic_terms": [
+   "sharpness"
+  ],
+  "focus_terms": [
+   "sharpness"
+  ],
+  "chunk_count": 260,
+  "candidate_search_complete": true,
+  "deepened": 2,
+  "leading_check": {
+   "requested": 2,
+   "checked": 2,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 19,
+  "folded_pairs": 10,
+  "hub_deferred": 10,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 17,
+   "dropped_ids": [
+    "3ab4bbea2945",
+    "b46181b004b0",
+    "3094b110dee3",
+    "499e6bb4a853",
+    "d8323df718f6",
+    "99b2b6753b6f",
+    "80dc79144502",
+    "0192e69d0c08",
+    "19a7e0d9bd85",
+    "5b0c0ecaca5a",
+    "2636b38e20a8",
+    "8d9fb616e5da",
+    "2c58a96b8f7a",
+    "64480962f0bb",
+    "f41c53d7efac",
+    "b6f05e37be5c",
+    "5a01a18f4d32"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "sharpness"
+   ],
+   "matched_chunks": 65,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "4ec08cd59a24",
+    "text": "first order linearized surrogate may constrain sharpness optimization through SAM (read as applying SAM to LoRA).",
+    "pattern": "chain",
+    "relation": "constrains",
+    "anchors": [
+     "first order linearized surrogate",
+     "sharpness optimization"
+    ],
+    "via": [
+     "SAM (read as applying SAM to LoRA)"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "pmid2605-10183v1-p0002",
+     "pmid2508-19564v2-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "pmid2605-10183v1-p0002",
+      "quote": "SAM and its variants mainly rely on a first-order linearized surrogate, while flat minima are inherently a second-order (curvature) notion.We revisit this mismatch and propose Loss-Equated SAM (LE-SAM), which inverts the traditional SAM mechanism that fixed perturbation radius with a fixed loss-space budget,effectively removing gradient-norm-dominated learning signals and shifting optimization toward curvature-dominated terms.",
+      "start": 145,
+      "end": 575,
+      "chunk_sha256": "5e7f354265c9760b1d8266073a4ba5a0b49b0bda1298894feefb950fb5de5958",
+      "relation": "constrains",
+      "subject": "first order linearized surrogate",
+      "object": "SAM",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "pmid2508-19564v2-p0002",
+      "quote": "However, we find that directly applying SAM to LoRA parameters limits the sharpness optimization to a restricted subspace, hindering its effectiveness.",
+      "start": 438,
+      "end": 589,
+      "chunk_sha256": "d6cc2fea56265857b7bb1017c86c461eb8173903ddba361c302f913e7254fe35",
+      "relation": "constrains",
+      "subject": "applying SAM to LoRA",
+      "object": "sharpness optimization",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.865,
+     "novelty": 0.642
+    },
+    "falsification_test": "Compare settings where first order linearized surrogate differs while other inputs are matched. The hypothesis fails if sharpness optimization does not stay bounded with first order linearized surrogate, or if fixing SAM (read as applying SAM to LoRA) removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": "INSUFFICIENT_SUPPORT",
+    "hub": "sam",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "constrains",
+      "status": "consistent",
+      "observed": [
+       "constrains"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "SAM",
+        "source_term": "applying SAM to LoRA",
+        "citation": {
+         "document_id": "pmid2508-19564v2-p0002",
+         "quote": "However, we find that directly applying SAM to LoRA parameters limits the sharpness optimization to a restricted subspace, hindering its effectiveness.",
+         "start": 438,
+         "end": 589,
+         "chunk_sha256": "d6cc2fea56265857b7bb1017c86c461eb8173903ddba361c302f913e7254fe35",
+         "relation": "constrains",
+         "subject": "applying SAM to LoRA",
+         "object": "sharpness optimization",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "first order linearized surrogate",
+       "target": "SAM",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "SAM",
+       "target": "sharpness optimization",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 1.0,
+     "chain_strength": 1.0,
+     "not_applicable": 2,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "applied",
+       "value": 0.4924,
+       "label": "best relation-parallel chain in the population",
+       "detail": {
+        "like": "Explicit Eigenvalue Regularization may increase computational cost of Stochastic Gradient Descent through Sharpness Aware Minimization."
+       }
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "applied",
+       "value": 0.7552,
+       "label": "nearest prior candidate by outcome",
+       "detail": {
+        "like": "Explicit Eigenvalue Regularization may increase computational cost of Stochastic Gradient Descent through Sharpness Aware Minimization."
+       }
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 1.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "normalised twin-network response"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 0.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 1.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 1.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.6,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 2
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 3
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 0.5,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 2
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.7926,
+     "by_family": {
+      "logic": {
+       "mean": 0.8,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.9333,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.6162,
+       "n": 5
+      }
+     },
+     "applied": 16,
+     "support": {
+      "high": [
+       "abductive",
+       "argumentation",
+       "case_based",
+       "causal",
+       "compositional",
+       "evidential",
+       "fuzzy",
+       "modal",
+       "nonmonotonic",
+       "possibilistic",
+       "probabilistic"
+      ],
+      "low": [
+       "counterfactual",
+       "deductive"
+      ],
+      "spread": 1.0
+     },
+     "conflict": true,
+     "rationale": "supported by abductive, argumentation, case_based, causal, compositional, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual, deductive; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.80, uncertainty 0.93, structural 0.62.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    }
+   },
+   {
+    "id": "eb957cc850a1",
+    "text": "Explicit Eigenvalue Regularization may increase computational cost of Stochastic Gradient Descent through Sharpness Aware Minimization.",
+    "pattern": "chain",
+    "relation": "increases",
+    "anchors": [
+     "Explicit Eigenvalue Regularization",
+     "computational cost of Stochastic Gradient Descent"
+    ],
+    "via": [
+     "Sharpness Aware Minimization"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "pmid2501-12666v1-p0001",
+     "pmid2510-03763v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "pmid2501-12666v1-p0001",
+      "quote": "Explicit Eigenvalue Regularization Improves Sharpness-Aware Minimization",
+      "start": 0,
+      "end": 72,
+      "chunk_sha256": "82d3eee8f5a21c6a3b8f73c464db0abd534380b95bcfbfcfdca7c0c377313160",
+      "relation": "increases",
+      "subject": "Explicit Eigenvalue Regularization",
+      "object": "Sharpness Aware Minimization",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "pmid2510-03763v1-p0002",
+      "quote": "Sharpness-Aware Minimization (SAM) improves model generalization but doubles the computational cost of Stochastic Gradient Descent (SGD) by requiring twice the gradient calculations per optimization step.",
+      "start": 0,
+      "end": 204,
+      "chunk_sha256": "110281bce169c468631bde840b968d740473bc9a0decd154259001ccc85bbff6",
+      "relation": "increases",
+      "subject": "Sharpness Aware Minimization",
+      "object": "computational cost of Stochastic Gradient Descent",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.645,
+     "novelty": 0.619
+    },
+    "falsification_test": "Compare settings where Explicit Eigenvalue Regularization differs while other inputs are matched. The hypothesis fails if computational cost of Stochastic Gradient Descent does not rise with Explicit Eigenvalue Regularization, or if fixing Sharpness Aware Minimization removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "sharpness aware minimization",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "testable",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "increases",
+      "status": "consistent",
+      "observed": [
+       "increases"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "conditional",
+      "bridges": [],
+      "qualifications": [],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "mediation",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "Explicit Eigenvalue Regularization",
+       "target": "Sharpness Aware Minimization",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "Sharpness Aware Minimization",
+       "target": "computational cost of Stochastic Gradient Descent",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "source_warnings": [
+     "pmid2501-12666v1-p0001: too_short"
+    ]
+   }
+  ],
+  "survivors": 19,
+  "candidates_generated": 86,
+  "candidates_passed": {
+   "abductive": 74,
+   "deductive": 74,
+   "pre_thinker": 38
+  },
+  "candidates_rejected": {
+   "abductive:polysemous_hub": 1,
+   "abductive:unrelated_bridge": 11,
+   "pre_thinker:artefact": 5,
+   "pre_thinker:circular": 13,
+   "pre_thinker:malformed": 13,
+   "pre_thinker:restates_source": 1,
+   "pre_thinker:single_source": 4
+  },
+  "relation_edges": 101,
+  "scoped_edges": 36,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 86,
+   "edges": 108,
+   "bytes": 80310,
+   "seconds": 3.836
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 2,
+   "target_min": 10,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1797750499,
+   "chunk_count": 260
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "sharpness",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [],
+   "rotations": [],
+   "status": "insufficient_evidence",
+   "stop_reason": "no_structural_mapping",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 14,
+    "edges": 7,
+    "bytes": 3386
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 6,
+    "alignments_checked": 6,
+    "best_alignment": 0.5435369546720206,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 0
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 4,
+   "flagged_chunks": 1,
+   "flagged_hypotheses": 1,
+   "by_issue": {
+    "too_short": 1
+   }
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: sharpness.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "pmid2605-10183v1-p0002",
+    "excerpt": "SAM and its variants mainly rely on a first-order linearized surrogate, while flat minima are inherently a second-order (curvature) notion.We revisit this mismatch and propose Loss-Equated SAM (LE-SAM), which inverts the traditional SAM mechanism that fixed perturbation radius with a fixed loss-space budget,effectively removing gradient-norm-dominated learning signals and shifting optimization toward curvature-dominated terms.",
+    "role": "answer",
+    "start": 145,
+    "end": 575,
+    "chunk_sha256": "5e7f354265c9760b1d8266073a4ba5a0b49b0bda1298894feefb950fb5de5958"
+   },
+   {
+    "document_id": "pmid2508-19564v2-p0002",
+    "excerpt": "However, we find that directly applying SAM to LoRA parameters limits the sharpness optimization to a restricted subspace, hindering its effectiveness.",
+    "role": "answer",
+    "start": 438,
+    "end": 589,
+    "chunk_sha256": "d6cc2fea56265857b7bb1017c86c461eb8173903ddba361c302f913e7254fe35"
+   },
+   {
+    "document_id": "pmid2501-12666v1-p0001",
+    "excerpt": "Explicit Eigenvalue Regularization Improves Sharpness-Aware Minimization",
+    "role": "answer",
+    "start": 0,
+    "end": 72,
+    "chunk_sha256": "82d3eee8f5a21c6a3b8f73c464db0abd534380b95bcfbfcfdca7c0c377313160"
+   },
+   {
+    "document_id": "pmid2510-03763v1-p0002",
+    "excerpt": "Sharpness-Aware Minimization (SAM) improves model generalization but doubles the computational cost of Stochastic Gradient Descent (SGD) by requiring twice the gradient calculations per optimization step.",
+    "role": "answer",
+    "start": 0,
+    "end": 204,
+    "chunk_sha256": "110281bce169c468631bde840b968d740473bc9a0decd154259001ccc85bbff6"
+   }
+  ],
+  "calculations": []
+ }
+}

@@ -1,0 +1,912 @@
+[
+ [
+  "2603_23805v1",
+  "Deep Neural Regression Collapse",
+  [
+   "Neural Collapse is a phenomenon that helps identify sparse and low rank structures in deep classifiers. Recent work has extended the definition of neural collapse to regression problems, albeit only measuring the phenomenon at the last layer. In this paper, we establish that Neural Regression Collapse (NRC) also occurs below the last layer across different types of models. We show that in the collapsed layers of neural regression models, features lie in a subspace that corresponds to the target dimension, the feature covariance aligns with the target covariance, the input subspace of the layer weights aligns with the feature subspace, and the linear prediction error of the features is close to the overall prediction error of the model. In addition to establishing Deep NRC, we also show that models that exhibit Deep NRC learn the intrinsic dimension of low rank targets and explore the necessity of weight decay in inducing Deep NRC. This paper provides a more complete picture of the simple structure learned by deep networks in the context of regression."
+  ]
+ ],
+ [
+  "1701_08300v2",
+  "Collapse. What else?",
+  [
+   "We present the quantum measurement problem as a serious physics problem. Serious because without a resolution, quantum theory is not complete, as it does not tell how one should - in principle - perform measurements. It is physical in the sense that the solution will bring new physics, i.e. new testable predictions, hence it is not merely a matter of interpretation of a frozen formalism. I argue that the two popular ways around the measurement problem, many-worlds and Bohmian-like mechanics, do, de facto, introduce effective collapses when \"I\" interact with the quantum system. Hence, surprisingly, in many-worlds and Bohmian mechanics, the \"I\" plays a more active role than in alternative models, like e.g. collapse models. Finally, I argue that either there are several kinds of stuffs out there, i.e. physical dualism, some stuff that respects the superposition principle and some that doesn't, or there are special configurations of atoms and photons for which the superposition principle breaks down. Or, and this I argue is the most promising, the dynamics has to be modified, i.e. in the form of a stochastic Schr\u00f6dinger equation."
+  ]
+ ],
+ [
+  "2509_20829v3",
+  "Explaining Grokking and Information Bottleneck through Neural Collapse Emergence",
+  [
+   "The training dynamics of deep neural networks often defy expectations, even as these models form the foundation of modern machine learning. Two prominent examples are grokking, where test performance improves abruptly long after the training loss has plateaued, and the information bottleneck principle, where models progressively discard input information irrelevant to the prediction task as training proceeds. However, the mechanisms underlying these phenomena and their relations remain poorly understood. In this work, we present a unified explanation of such late-phase phenomena through the lens of neural collapse, which characterizes the geometry of learned representations. We show that the contraction of population within-class variance is a key factor underlying both grokking and information bottleneck, and relate this measure to the neural collapse measure defined on the training set. By analyzing the dynamics of neural collapse, we show that distinct time scales between fitting the training set and the progression of neural collapse account for the behavior of the late-phase phenomena. Finally, we validate our theoretical findings on multiple datasets and architectures."
+  ]
+ ],
+ [
+  "2106_02073v4",
+  "Neural Collapse Under MSE Loss: Proximity to and Dynamics on the Central Path",
+  [
+   "The recently discovered Neural Collapse (NC) phenomenon occurs pervasively in today's deep net training paradigm of driving cross-entropy (CE) loss towards zero. During NC, last-layer features collapse to their class-means, both classifiers and class-means collapse to the same Simplex Equiangular Tight Frame, and classifier behavior collapses to the nearest-class-mean decision rule. Recent works demonstrated that deep nets trained with mean squared error (MSE) loss perform comparably to those trained with CE. As a preliminary, we empirically establish that NC emerges in such MSE-trained deep nets as well through experiments on three canonical networks and five benchmark datasets. We provide, in a Google Colab notebook, PyTorch code for reproducing MSE-NC and CE-NC: at https://colab.research.google.com/github/neuralcollapse/neuralcollapse/blob/main/neuralcollapse.ipynb. The analytically-tractable MSE loss offers more mathematical opportunities than the hard-to-analyze CE loss, inspiring us to leverage MSE loss towards the theoretical investigation of NC. We develop three main contributions: (I) We show a new decomposition of the MSE loss into (A) terms directly interpretable through the lens of NC and which assume the last-layer classifier is exactly the least-squares classifier; and (B) a term capturing the deviation from this least-squares classifier. (II) We exhibit experiments on canonical datasets and networks demonstrating that term-(B) is negligible during training. This motivates us to introduce a new theoretical construct: the central path, where the linear classifier stays MSE-optimal for feature activations throughout the dynamics. (III) By studying renormalized gradient flow along the central path, we derive exact dynamics that predict NC."
+  ]
+ ],
+ [
+  "1807_08791v3",
+  "Stronger Tests of the Collapse Locality Loophole in Bell Experiments",
+  [
+   "Several versions of quantum theory assume some form of localized collapse. If measurement outcomes are indeed defined by localized collapses, then a loophole-free demonstration of Bell non-locality needs to ensure space-like separated collapses associated with the measurements of the entangled systems. This collapse locality loophole remains largely untested, with one significant exception probing Diosi's and Penrose's gravitationally induced collapse hypotheses. I describe here techniques that allow much stronger experimental tests. These apply to all the well known types of collapse postulate, including gravitationally induced collapse, spontaneous localization models and Wigner's consciousness-induced collapse."
+  ]
+ ],
+ [
+  "2306_03440v1",
+  "Quantifying the Variability Collapse of Neural Networks",
+  [
+   "Recent studies empirically demonstrate the positive relationship between the transferability of neural networks and the within-class variation of the last layer features. The recently discovered Neural Collapse (NC) phenomenon provides a new perspective of understanding such last layer geometry of neural networks. In this paper, we propose a novel metric, named Variability Collapse Index (VCI), to quantify the variability collapse phenomenon in the NC paradigm. The VCI metric is well-motivated and intrinsically related to the linear probing loss on the last layer features. Moreover, it enjoys desired theoretical and empirical properties, including invariance under invertible linear transformations and numerical stability, that distinguishes it from previous metrics. Our experiments verify that VCI is indicative of the variability collapse and the transferability of pretrained neural networks."
+  ]
+ ],
+ [
+  "2401_02058v2",
+  "Neural Collapse for Cross-entropy Class-Imbalanced Learning with Unconstrained ReLU Feature Model",
+  [
+   "The current paradigm of training deep neural networks for classification tasks includes minimizing the empirical risk that pushes the training loss value towards zero, even after the training error has been vanished. In this terminal phase of training, it has been observed that the last-layer features collapse to their class-means and these class-means converge to the vertices of a simplex Equiangular Tight Frame (ETF). This phenomenon is termed as Neural Collapse (NC). To theoretically understand this phenomenon, recent works employ a simplified unconstrained feature model to prove that NC emerges at the global solutions of the training problem. However, when the training dataset is class-imbalanced, some NC properties will no longer be true. For example, the class-means geometry will skew away from the simplex ETF when the loss converges. In this paper, we generalize NC to imbalanced regime for cross-entropy loss under the unconstrained ReLU feature model. We prove that, while the within-class features collapse property still holds in this setting, the class-means will converge to a structure consisting of orthogonal vectors with different lengths. Furthermore, we find that the classifier weights are aligned to the scaled and centered class-means with scaling factors depend on the number of training samples of each class, which generalizes NC in the class-balanced setting. We empirically prove our results through experiments on practical architectures and dataset."
+  ]
+ ],
+ [
+  "0508062v2",
+  "Critical Collapse of an Ultrarelativistic Fluid in the $\u0393\\to 1$ Limit",
+  [
+   "In this paper we investigate the critical collapse of an ultrarelativistic perfect fluid with the equation of state $P=(\u0393-1)\u03c1$ in the limit of $\u0393\\to 1$. We calculate the limiting continuously self similar (CSS) solution and the limiting scaling exponent by exploiting self-similarity of the solution. We also solve the complete set of equations governing the gravitational collapse numerically for $(\u0393-1) = 10^{-2},...,10^{-6}$ and compare them with the CSS solutions. We also investigate the supercritical regime and discuss the hypothesis of naked singularity formation in a generic gravitational collapse. The numerical calculations make use of advanced methods such as high resolution shock capturing evolution scheme for the matter evolution, adaptive mesh refinement, and quadruple precision arithmetic. The treatment of vacuum is also non standard. We were able to tune the critical parameter up to 30 significant digits and to calculate the scaling exponents accurately. The numerical results agree very well with those calculated using the CSS ansatz. The analysis of the collapse in the supercritical regime supports the hypothesis of the existence of naked singularities formed during a generic gravitational collapse."
+  ]
+ ],
+ [
+  "1612_09470v1",
+  "Collapse models and spacetime symmetries",
+  [
+   "A picture of dynamical collapse of the wave function which is relativistic and time symmetric is presented. The part of the model which exhibits these features is the set of collapse outcomes. These play the role of matter distributed in space and time. It is argued that the dynamically collapsing quantum state, which is both foliation dependent and follows a time-asymmetric dynamics, is not fundamental: it represents a state of information about the past matter distribution for the purpose of estimating the future matter distribution. It is also argued from the point of view of collapse models that both special and general relativistic considerations point towards a discrete spacetime structure and that gravity may not need to be quantised to give a theory that is consistent with quantum matter."
+  ]
+ ],
+ [
+  "2410_04887v1",
+  "Wide Neural Networks Trained with Weight Decay Provably Exhibit Neural Collapse",
+  [
+   "Deep neural networks (DNNs) at convergence consistently represent the training data in the last layer via a highly symmetric geometric structure referred to as neural collapse. This empirical evidence has spurred a line of theoretical research aimed at proving the emergence of neural collapse, mostly focusing on the unconstrained features model. Here, the features of the penultimate layer are free variables, which makes the model data-agnostic and, hence, puts into question its ability to capture DNN training. Our work addresses the issue, moving away from unconstrained features and studying DNNs that end with at least two linear layers. We first prove generic guarantees on neural collapse that assume (i) low training error and balancedness of the linear layers (for within-class variability collapse), and (ii) bounded conditioning of the features before the linear part (for orthogonality of class-means, as well as their alignment with weight matrices). We then show that such assumptions hold for gradient descent training with weight decay: (i) for networks with a wide first layer, we prove low training error and balancedness, and (ii) for solutions that are either nearly optimal or stable under large learning rates, we additionally prove the bounded conditioning. Taken together, our results are the first to show neural collapse in the end-to-end training of DNNs."
+  ]
+ ],
+ [
+  "0001059v2",
+  "Similarity Solutions and Collapse in the Attractive Gross-Pitaevskii Equation",
+  [
+   "We analyse a generalised Gross-Pitaevskii equation involving a paraboloidal trap potential in $D$ space dimensions and generalised to a nonlinearity of order $2n+1$. For {\\em attractive} coupling constants collapse of the particle density occurs for $Dn\\ge 2$ and typically to a $\u03b4$-function centered at the origin of the trap. By introducing a new dynamical variable for the spherically symmetric solutions we show that all such solutions are self-similar close to the center of the trap. Exact self-similar solutions occur if, and only if, $Dn=2$, and for this case of $Dn=2$ we exhibit an exact but rather special D=1 analytical self-similar solution collapsing to a $\u03b4$-function which however recovers and collapses periodically, while the ordinary G-P equation in 2 space dimensions also has a special solution with periodic $\u03b4$-function collapses and revivals of the density. The relevance of these various results to attractive Bose-Einstein condensation in spherically symmetric traps is discussed."
+  ]
+ ],
+ [
+  "2505_14750v2",
+  "Complementarity of Gravitational Collapse (I) Origin of the Bekenstein-Hawking Entropy",
+  [
+   "Through two exact solution families to Einstein equation and one-to-one correspondence between their free parameters, we show that the ensemble of collapsars with arbitrarily close-to-implementing horizon in the Schwarzschild time definition and the over-cross-oscillatory solid-ball ergodically experiencing all possible modes in the Lema\u00eetre time definition constitute two complementary description for the inner structure of black holes formed through gravitational collapse. As a support for this complementarity, we prove that the area law formula of Bekenstein-Hawking entropy by counting the degeneracy of collapsing material's wave functional directly. In two companion works, observational signals of this inner structure picture will be reported independently."
+  ]
+ ],
+ [
+  "9808058v2",
+  "Dephasing and collapse in continuous measurement of a single system",
+  [
+   "We show that long standing debates on the collapse and the role of the observer in quantum mechanics can be resolved experimentally via a nondistructive continuous monitoring of a single quantum system. An example of such a system, coupled with the point-contact detector is presented. The detailed quantum mechanical analysis of the entire system (including the detector) shows that under certain conditions the measurement collapse would generate distinctive effects in the detector behavior, which can be experimentally investigated."
+  ]
+ ],
+ [
+  "2505_14749v2",
+  "Complementarity of Gravitation Collapse (II) XOB and the Damping Gravitational Waveform as Evidences",
+  [
+   "This is the second paper of our working series on the complementarity of gravitational collapse. In this paper we prove that dynamics of XOB (an eXact One-Body Method) under the weak-field-low-speed expansion matches with the post-newtonian series to all orders for the conservative part of binary dynamics in general relativity. Using XOB and an inner-structure modulated quadrupole formula, we generate gravitational waveforms for the black hole binary merger process agreeing with numeric relativity to 99\\% degree. Basing on this agreement, we argue that black holes in numerical relativities have inner structures we propose in the complementarity of gravitational collapse."
+  ]
+ ],
+ [
+  "0211609v1",
+  "Stellar collapse and gravitational waves",
+  [
+   "The new generation of gravitational wave (GW) detectors have the potential to open a novel window onto the violent dynamics of core collapse. Although it is certain that core collapse events generate gravitational radiation, understanding the characteristics of the radiation -- whether it can be measured with these detectors, and the best way to go about doing so -- is a challenging problem. In this chapter we review the promise of GWs as observational probes, including a discussion of the current state of GW detectors, and discuss the status of work to understand the waves generated by stellar core collapse."
+  ]
+ ],
+ [
+  "2604_24970v1",
+  "Core Collapse Supernova Modeling: The Next Ten Years",
+  [
+   "Core collapse supernova modeling has advanced considerably since the first numerical simulations were performed sixty years ago. In particular, the last decade has brought us sophisticated three-dimensional models with significant predictive capabilities -- e.g., for core collapse supernova gravitational wave emission. The six decades of modeling have shown us the importance of individual components of these general relativistic neutrino radiation magnetohydrodynamics events -- specifically, the importance of neutrino kinetics, fluid instabilities, magnetic fields, strong gravity, and the nuclear equation of state and neutrino--matter interactions calculated in a manner consistent with the equation of state. They have also shown us that simulation outcomes are sensitive to variations in the treatment of these ingredients, demanding a level of rigor that has not yet been consistently met by modelers. The efficacy of the neutrino shock reheating mechanism for core collapse supernovae has been demonstrated. The models now require an improved quantitative predictive capability, which will be achieved through increased sophistication in the treatment of model components, both macroscopic (e.g., strong-field gravity) and microscopic (e.g., neutrino--matter interactions). Advancement of core collapse supernova theory will also require the cooperation of modelers in other fields, especially stellar evolution and nuclear theory, to meet the level of rigor required to make the most of the eventuality of a Galactic core collapse supernova and its multimessenger emissions."
+  ]
+ ],
+ [
+  "2409_04180v2",
+  "The Prevalence of Neural Collapse in Neural Multivariate Regression",
+  [
+   "Recently it has been observed that neural networks exhibit Neural Collapse (NC) during the final stage of training for the classification problem. We empirically show that multivariate regression, as employed in imitation learning and other applications, exhibits Neural Regression Collapse (NRC), a new form of neural collapse: (NRC1) The last-layer feature vectors collapse to the subspace spanned by the $n$ principal components of the feature vectors, where $n$ is the dimension of the targets (for univariate regression, $n=1$); (NRC2) The last-layer feature vectors also collapse to the subspace spanned by the last-layer weight vectors; (NRC3) The Gram matrix for the weight vectors converges to a specific functional form that depends on the covariance matrix of the targets. After empirically establishing the prevalence of (NRC1)-(NRC3) for a variety of datasets and network architectures, we provide an explanation of these phenomena by modeling the regression task in the context of the Unconstrained Feature Model (UFM), in which the last layer feature vectors are treated as free variables when minimizing the loss function. We show that when the regularization parameters in the UFM model are strictly positive, then (NRC1)-(NRC3) also emerge as solutions in the UFM optimization problem. We also show that if the regularization parameters are equal to zero, then there is no collapse. To our knowledge, this is the first empirical and theoretical study of neural collapse in the context of regression. This extension is significant not only because it broadens the applicability of neural collapse to a new category of problems but also because it suggests that the phenomena of neural collapse could be a universal behavior in deep learning."
+  ]
+ ],
+ [
+  "1610_00671v1",
+  "Dynamical collapse for photons",
+  [
+   "I suggest a simple alteration of my CSL (Continuous Spontaneous Localization) theory, replacing the mass density collapse-generating operators by relativistic energy density operators. Some consequences of the density matrix evolution equation are explored. First, the expression for the mean energy increase of free particles is calculated (which, in the non-relativistic limit, agrees with the usual result). Then, the density matrix evolution is applied to photons. The mean rate of loss of photon number from a laser beam pulse, the momentum distribution of the photons \"excited\" out of the laser beam pulse, and the alteration of the cosmic blackbody spectrum are all treated to first order in the collapse rate parameter $\u03bb$. Associated possible experimental limits on $\u03bb$ are discussed."
+  ]
+ ],
+ [
+  "2102_11370v4",
+  "Wave Function Collapse, Correlating Interactions, and Conservation Laws",
+  [
+   "The assumption that wave function collapse is induced by correlating interactions of the kind that constitute measurements leads to a stochastic collapse equation that does not require the introduction of any new physical constants and that is consistent with conservation laws. The collapse operator is based on the interaction (potential) energy, with a variable timing parameter related to the rate at which individual interactions generate the correlations. The approximate localization of physical systems follows from the distance-dependent nature of the interaction potentials. The equation is consistent with strict conservation of momentum and orbital angular momentum, and it is also consistent with energy conservation within the accuracy allowed by the limited forms of energy that can be described within nonrelativistic theory. The possibility of extending the proposal to a fully relativistic version is discussed."
+  ]
+ ],
+ [
+  "2105_02375v1",
+  "A Geometric Analysis of Neural Collapse with Unconstrained Features",
+  [
+   "We provide the first global optimization landscape analysis of $Neural\\;Collapse$ -- an intriguing empirical phenomenon that arises in the last-layer classifiers and features of neural networks during the terminal phase of training. As recently reported by Papyan et al., this phenomenon implies that ($i$) the class means and the last-layer classifiers all collapse to the vertices of a Simplex Equiangular Tight Frame (ETF) up to scaling, and ($ii$) cross-example within-class variability of last-layer activations collapses to zero. We study the problem based on a simplified $unconstrained\\;feature\\;model$, which isolates the topmost layers from the classifier of the neural network. In this context, we show that the classical cross-entropy loss with weight decay has a benign global landscape, in the sense that the only global minimizers are the Simplex ETFs while all other critical points are strict saddles whose Hessian exhibit negative curvature directions. In contrast to existing landscape analysis for deep neural networks which is often disconnected from practice, our analysis of the simplified model not only does it explain what kind of features are learned in the last layer, but it also shows why they can be efficiently optimized in the simplified settings, matching the empirical observations in practical deep network architectures. These findings could have profound implications for optimization, generalization, and robustness of broad interests. For example, our experiments demonstrate that one may set the feature dimension equal to the number of classes and fix the last-layer classifier to be a Simplex ETF for network training, which reduces memory cost by over $20\\%$ on ResNet18 without sacrificing the generalization performance."
+  ]
+ ],
+ [
+  "2209_09211v2",
+  "Neural Collapse with Normalized Features: A Geometric Analysis over the Riemannian Manifold",
+  [
+   "When training overparameterized deep networks for classification tasks, it has been widely observed that the learned features exhibit a so-called \"neural collapse\" phenomenon. More specifically, for the output features of the penultimate layer, for each class the within-class features converge to their means, and the means of different classes exhibit a certain tight frame structure, which is also aligned with the last layer's classifier. As feature normalization in the last layer becomes a common practice in modern representation learning, in this work we theoretically justify the neural collapse phenomenon for normalized features. Based on an unconstrained feature model, we simplify the empirical loss function in a multi-class classification task into a nonconvex optimization problem over the Riemannian manifold by constraining all features and classifiers over the sphere. In this context, we analyze the nonconvex landscape of the Riemannian optimization problem over the product of spheres, showing a benign global landscape in the sense that the only global minimizers are the neural collapse solutions while all other critical points are strict saddles with negative curvature. Experimental results on practical deep networks corroborate our theory and demonstrate that better representations can be learned faster via feature normalization."
+  ]
+ ],
+ [
+  "2008_08186v2",
+  "Prevalence of Neural Collapse during the terminal phase of deep learning training",
+  [
+   "Modern practice for training classification deepnets involves a Terminal Phase of Training (TPT), which begins at the epoch where training error first vanishes; During TPT, the training error stays effectively zero while training loss is pushed towards zero. Direct measurements of TPT, for three prototypical deepnet architectures and across seven canonical classification datasets, expose a pervasive inductive bias we call Neural Collapse, involving four deeply interconnected phenomena: (NC1) Cross-example within-class variability of last-layer training activations collapses to zero, as the individual activations themselves collapse to their class-means; (NC2) The class-means collapse to the vertices of a Simplex Equiangular Tight Frame (ETF); (NC3) Up to rescaling, the last-layer classifiers collapse to the class-means, or in other words to the Simplex ETF, i.e. to a self-dual configuration; (NC4) For a given activation, the classifier's decision collapses to simply choosing whichever class has the closest train class-mean, i.e. the Nearest Class Center (NCC) decision rule. The symmetric and very simple geometry induced by the TPT confers important benefits, including better generalization performance, better robustness, and better interpretability."
+  ]
+ ],
+ [
+  "2112_07628v3",
+  "Training Multi-Layer Over-Parametrized Neural Network in Subquadratic Time",
+  [
+   "We consider the problem of training the last layer of a multi-layer over-parametrized neural network to minimize the empirical risk induced by a loss function. In the typical setting of over-parametrization, the network width $m$ is much larger than the data dimension $d$ and the number of training samples $n$ ($m=\\mathrm{poly}(n,d)$), which induces a prohibitively large weight matrix $W\\in\\mathbb{R}^{m\\times m}$ per layer above the first. Naively, when the layer inputs are dense, one has to pay $O(m^2)$ time to read the weight matrix and evaluate the neural network function in both forward and backward computation. To reduce the training cost per iteration, we propose a framework that uses $O(m^2nL)$ time in the initialization phase and achieves a truly subquadratic amortized cost per iteration in terms of $m$, i.e., $m^{2-\u03a9(1)}$ per iteration. The speedup comes from a sparse activation, a shifted ReLU whose threshold at each layer is proportional to the norm of the layer input. With this threshold every layer is positively homogeneous, so our convergence proof needs a width only polynomial in the depth $L$, in $n$ and in the inverse smallest kernel eigenvalues. The inputs of the trained layer are fixed and sparse. In this setting, simpler algorithms without a data structure reach the same cost per iteration, and maintaining the products of the last layer with its inputs lowers it to $mn^{\u03c9-1+o(1)}$, where $\u03c9$ is the matrix multiplication exponent. Our result can be viewed as an idealized model of maintaining a small amount of state on top of a frozen pre-trained model to speed up fine-tuning, a core procedure to deploy large language models (LLMs). Our guarantees assume that the frozen layers are random, and for a pre-trained model only the cost per iteration of maintaining these products carries over."
+  ]
+ ],
+ [
+  "2206_04041v2",
+  "Neural Collapse: A Review on Modelling Principles and Generalization",
+  [
+   "Deep classifier neural networks enter the terminal phase of training (TPT) when training error reaches zero and tend to exhibit intriguing Neural Collapse (NC) properties. Neural collapse essentially represents a state at which the within-class variability of final hidden layer outputs is infinitesimally small and their class means form a simplex equiangular tight frame. This simplifies the last layer behaviour to that of a nearest-class center decision rule. Despite the simplicity of this state, the dynamics and implications of reaching it are yet to be fully understood. In this work, we review the principles which aid in modelling neural collapse, followed by the implications of this state on generalization and transfer learning capabilities of neural networks. Finally, we conclude by discussing potential avenues and directions for future research."
+  ]
+ ],
+ [
+  "1102_5767v2",
+  "Paradoxes and Primitive Ontology in Collapse Theories of Quantum Mechanics",
+  [
+   "Collapse theories are versions of quantum mechanics according to which the collapse of the wave function is a real physical process. They propose precise mathematical laws to govern this process and to replace the vague conventional prescription that a collapse occurs whenever an \"observer\" makes a \"measurement.\" The \"primitive ontology\" of a theory (more or less what Bell called the \"local beables\") are the variables in the theory that represent matter in space-time. There is no consensus about whether collapse theories need to introduce a primitive ontology as part of their definition. I make some remarks on this question and point out that certain paradoxes about collapse theories are absent if a primitive ontology is introduced."
+  ]
+ ],
+ [
+  "1807_08499v1",
+  "Primordial Gas Collapse in The Presence of Radiation: Direct Collapse Black Hole or Population III star?",
+  [
+   "The first billion years in the evolution of the Universe mark the formation of the first stars, black holes and galaxies. The radiation from the first galaxies plays an important role in determining the final state of primordial gas collapsing in a neighboring halo. This is due to the fact that the primary coolant for primordial gas is molecular hydrogen, which can be dissociated into atomic hydrogen by Lyman-Werner photons in the energy range $11.2 - 13.6$~eV. While cooling by molecular hydrogen leads to Pop. III star formation, cooling by atomic hydrogen can lead to the formation of a supermassive star (or quasi-star) which results in the formation of a massive $10^{4-5} M_\\odot$ black hole, or a direct collapse black hole. The spectrum of this radiation field is critical in order to determine whether a primordial gas cloud forms a Pop. III star or a very massive black hole. We will in the following explore this scenario and discuss how the radiation spectrum influences the outcome of the collapse."
+  ]
+ ],
+ [
+  "1701_09132v1",
+  "Wave function collapse, non-locality, and space-time structure",
+  [
+   "Collapse models possibly suggest the need for a better understanding of the structure of space-time. We argue that physical space, and space-time, are emergent features of the Universe, which arise as a result of dynamical collapse of the wave function. The starting point for this argument is the observation that classical time is external to quantum theory, and there ought to exist an equivalent reformulation which does not refer to classical time. We propose such a reformulation, based on a non-commutative special relativity. In the spirit of Trace Dynamics, the reformulation is arrived at, as a statistical thermodynamics of an underlying classical dynamics in which matter and non-commuting space-time degrees of freedom are matrices obeying arbitrary commutation relations. Inevitable statistical fluctuations around equilibrium can explain the emergence of classical matter fields and classical space-time, in the limit in which the universe is dominated by macroscopic objects. The underlying non-commutative structure of space-time also helps understand better the peculiar nature of quantum non-locality, where the effect of wave-function collapse in entangled systems is felt across space-like separations."
+  ]
+ ],
+ [
+  "2307_01951v2",
+  "A Neural Collapse Perspective on Feature Evolution in Graph Neural Networks",
+  [
+   "Graph neural networks (GNNs) have become increasingly popular for classification tasks on graph-structured data. Yet, the interplay between graph topology and feature evolution in GNNs is not well understood. In this paper, we focus on node-wise classification, illustrated with community detection on stochastic block model graphs, and explore the feature evolution through the lens of the \"Neural Collapse\" (NC) phenomenon. When training instance-wise deep classifiers (e.g. for image classification) beyond the zero training error point, NC demonstrates a reduction in the deepest features' within-class variability and an increased alignment of their class means to certain symmetric structures. We start with an empirical study that shows that a decrease in within-class variability is also prevalent in the node-wise classification setting, however, not to the extent observed in the instance-wise case. Then, we theoretically study this distinction. Specifically, we show that even an \"optimistic\" mathematical model requires that the graphs obey a strict structural condition in order to possess a minimizer with exact collapse. Interestingly, this condition is viable also for heterophilic graphs and relates to recent empirical studies on settings with improved GNNs' generalization. Furthermore, by studying the gradient dynamics of the theoretical model, we provide reasoning for the partial collapse observed empirically. Finally, we present a study on the evolution of within- and between-class feature variability across layers of a well-trained GNN and contrast the behavior with spectral methods."
+  ]
+ ],
+ [
+  "2209_11406v2",
+  "Semi-classical dust collapse and regular black holes",
+  [
+   "Semi-classical corrections at large curvature are employed in toy models of spherically symmetric gravitational collapse in order to avoid the formation of singularities. The resulting spacetimes may produce bounces, compact remnants or regular black holes in place of the usual Schwarzschild black hole. Within these models, a whole class of collapse scenarios leading to the formation of regular black holes may be obtained from General Relativity coupled to some theory of non-linear electrodynamics. In the present chapter we provide a thorough exposition of semi-classical dust collapse with particular attention to the conditions for the formation of regular black holes as the endstate of collapse."
+  ]
+ ],
+ [
+  "2606_00344v1",
+  "The role of class encoding in neural collapse",
+  [
+   "Neural collapse is a structural property of the last-hidden-layer activations in neural network classification models, when trained beyond a zero classification error. In this work, we explore the role of label encoding in neural collapse by relying on the unrestricted feature model with mean squared error training loss. We demonstrate that, for one-hot encoded labels and balanced data, the uncentered mean features associated with each class transition from a simplex equiangular tight frame to an orthogonal frame when increasing the bias regularization coefficient associated with the final classifier. These structures are reminiscent of the orthogonal frame structure of one-hot encoded labels. For any arbitrary encoding, we also show that the final classifier's bias aims at centering the labels, compensating for the discrepancy between the global mean of the labels and the origin. We further discuss the role of the encoding in other neural collapse properties."
+  ]
+ ],
+ [
+  "2210_16658v2",
+  "Perturbation Analysis of Neural Collapse",
+  [
+   "Training deep neural networks for classification often includes minimizing the training loss beyond the zero training error point. In this phase of training, a \"neural collapse\" behavior has been observed: the variability of features (outputs of the penultimate layer) of within-class samples decreases and the mean features of different classes approach a certain tight frame structure. Recent works analyze this behavior via idealized unconstrained features models where all the minimizers exhibit exact collapse. However, with practical networks and datasets, the features typically do not reach exact collapse, e.g., because deep layers cannot arbitrarily modify intermediate features that are far from being collapsed. In this paper, we propose a richer model that can capture this phenomenon by forcing the features to stay in the vicinity of a predefined features matrix (e.g., intermediate features). We explore the model in the small vicinity case via perturbation analysis and establish results that cannot be obtained by the previously studied models. For example, we prove reduction in the within-class variability of the optimized features compared to the predefined input features (via analyzing gradient flow on the \"central-path\" with minimal assumptions), analyze the minimizers in the near-collapse regime, and provide insights on the effect of regularization hyperparameters on the closeness to collapse. We support our theory with experiments in practical deep learning settings."
+  ]
+ ],
+ [
+  "0212089v3",
+  "Gravitational collapse of an infinite dust cylinder",
+  [
+   "We examine the gravitational collapse of an infinite cylindrical distribution of time like dust. In order to simplify the calculation we make an assumption that the axial and azimuthal metric functions are equal. It is shown that the resulting solution describes homogeneous collapse. We show that the interior metric can be matched to a time dependent exterior. We also discuss the nature of the singularity in the matter region and show that it is covered."
+  ]
+ ],
+ [
+  "2401_15110v2",
+  "Collapse of wave functions in Schroedinger's wave mechanics",
+  [
+   "We show that inelastic scattering leads to a collapse of the wave function within standard evolution through the Schroedinger equation, whereas elastic scattering will not collapse the wave function. Specifically, we find that the initial width of the emerging wave function in inelastic scattering is primarily determined by the size of the participating scattering center, but not by the width of the incoming wave function. This implies that dynamical collapse of the wave function through inelastic scattering, together with energy quantization in bound quantum systems, can explain the emergence of particle-like signals without the need to invoke the Born rule."
+  ]
+ ],
+ [
+  "2203_01238v2",
+  "On the Optimization Landscape of Neural Collapse under MSE Loss: Global Optimality with Unconstrained Features",
+  [
+   "When training deep neural networks for classification tasks, an intriguing empirical phenomenon has been widely observed in the last-layer classifiers and features, where (i) the class means and the last-layer classifiers all collapse to the vertices of a Simplex Equiangular Tight Frame (ETF) up to scaling, and (ii) cross-example within-class variability of last-layer activations collapses to zero. This phenomenon is called Neural Collapse (NC), which seems to take place regardless of the choice of loss functions. In this work, we justify NC under the mean squared error (MSE) loss, where recent empirical evidence shows that it performs comparably or even better than the de-facto cross-entropy loss. Under a simplified unconstrained feature model, we provide the first global landscape analysis for vanilla nonconvex MSE loss and show that the (only!) global minimizers are neural collapse solutions, while all other critical points are strict saddles whose Hessian exhibit negative curvature directions. Furthermore, we justify the usage of rescaled MSE loss by probing the optimization landscape around the NC solutions, showing that the landscape can be improved by tuning the rescaling hyperparameters. Finally, our theoretical findings are experimentally verified on practical network architectures."
+  ]
+ ],
+ [
+  "0211404v1",
+  "Neutrino-Matter Interaction Rates in Supernovae: The Essential Microphysics of Core Collapse",
+  [
+   "Neutrino-matter interaction rates are central to the core collapse phenomenon and, perhaps, to the viability of the mechanism of core-collapse supernova explosions. In this paper we catalog and discuss the major neutrino scattering, absorption, and production processes that together influence the outcome of core collapse and the cooling of protoneutron stars. These are the essential inputs into the codes used to simulate the supernova phenomenon and an understanding of these processes is a prerequisite to continuing progress in supernova theory."
+  ]
+ ],
+ [
+  "2212_07350v1",
+  "A Fast Geometric Regularizer to Mitigate Event Collapse in the Contrast Maximization Framework",
+  [
+   "Event cameras are emerging vision sensors and their advantages are suitable for various applications such as autonomous robots. Contrast maximization (CMax), which provides state-of-the-art accuracy on motion estimation using events, may suffer from an overfitting problem called event collapse. Prior works are computationally expensive or cannot alleviate the overfitting, which undermines the benefits of the CMax framework. We propose a novel, computationally efficient regularizer based on geometric principles to mitigate event collapse. The experiments show that the proposed regularizer achieves state-of-the-art accuracy results, while its reduced computational complexity makes it two to four times faster than previous approaches. To the best of our knowledge, our regularizer is the only effective solution for event collapse without trading off runtime. We hope our work opens the door for future applications that unlocks the advantages of event cameras."
+  ]
+ ],
+ [
+  "2401_00909v2",
+  "Taming Mode Collapse in Score Distillation for Text-to-3D Generation",
+  [
+   "Despite the remarkable performance of score distillation in text-to-3D generation, such techniques notoriously suffer from view inconsistency issues, also known as \"Janus\" artifact, where the generated objects fake each view with multiple front faces. Although empirically effective methods have approached this problem via score debiasing or prompt engineering, a more rigorous perspective to explain and tackle this problem remains elusive. In this paper, we reveal that the existing score distillation-based text-to-3D generation frameworks degenerate to maximal likelihood seeking on each view independently and thus suffer from the mode collapse problem, manifesting as the Janus artifact in practice. To tame mode collapse, we improve score distillation by re-establishing the entropy term in the corresponding variational objective, which is applied to the distribution of rendered images. Maximizing the entropy encourages diversity among different views in generated 3D assets, thereby mitigating the Janus problem. Based on this new objective, we derive a new update rule for 3D score distillation, dubbed Entropic Score Distillation (ESD). We theoretically reveal that ESD can be simplified and implemented by just adopting the classifier-free guidance trick upon variational score distillation. Although embarrassingly straightforward, our extensive experiments successfully demonstrate that ESD can be an effective treatment for Janus artifacts in score distillation."
+  ]
+ ],
+ [
+  "0301006v1",
+  "Review on the Observed and Physical Properties of Core Collapse Supernovae",
+  [
+   "This paper summarizes observed and physical properties of all types of core collapse supernovae. Despite the great diversity displayed by these objects, several regularities emerge which suggest that 1) there is a continuum in the properties of these objects, 2) the mass of the envelope is one of the driving parameters of the explosion, or it is correlated with some other property of the core, with the latter determining the outcome of the explosion, and 3) the physics of the core and explosion mechanism of all core collapse supernovae are not be fundamentally different, regardless of the external appearance of the supernova. Far above in energy scale and 56Ni production lies SN 1998bw, the only supernova firmly associated with a gamma-ray burst."
+  ]
+ ],
+ [
+  "2302_03004v1",
+  "Neural Collapse Inspired Feature-Classifier Alignment for Few-Shot Class Incremental Learning",
+  [
+   "Few-shot class-incremental learning (FSCIL) has been a challenging problem as only a few training samples are accessible for each novel class in the new sessions. Finetuning the backbone or adjusting the classifier prototypes trained in the prior sessions would inevitably cause a misalignment between the feature and classifier of old classes, which explains the well-known catastrophic forgetting problem. In this paper, we deal with this misalignment dilemma in FSCIL inspired by the recently discovered phenomenon named neural collapse, which reveals that the last-layer features of the same class will collapse into a vertex, and the vertices of all classes are aligned with the classifier prototypes, which are formed as a simplex equiangular tight frame (ETF). It corresponds to an optimal geometric structure for classification due to the maximized Fisher Discriminant Ratio. We propose a neural collapse inspired framework for FSCIL. A group of classifier prototypes are pre-assigned as a simplex ETF for the whole label space, including the base session and all the incremental sessions. During training, the classifier prototypes are not learnable, and we adopt a novel loss function that drives the features into their corresponding prototypes. Theoretical analysis shows that our method holds the neural collapse optimality and does not break the feature-classifier alignment in an incremental fashion. Experiments on the miniImageNet, CUB-200, and CIFAR-100 datasets demonstrate that our proposed framework outperforms the state-of-the-art performances. Code address: https://github.com/NeuralCollapseApplications/FSCIL"
+  ]
+ ],
+ [
+  "1710_02814v2",
+  "How to teach and think about spontaneous wave function collapse theories: not like before",
+  [
+   "A simple and natural introduction to the concept and formalism of spontaneous wave function collapse can and should be based on textbook knowledge of standard quantum state collapse and monitoring. This approach explains the origin of noise driving the paradigmatic stochastic Schr\u00f6dinger equations of spontaneous localization of the wave function $\u03a8$. It reveals, on the other hand, that these equations are empirically redundant and the master equations of the noise-averaged state $\\hat\u03c1$ are the only empirically testable dynamics in current spontaneous collapse theories."
+  ]
+ ],
+ [
+  "0412382v1",
+  "Magnetic Fields in Core Collapse Supernovae: Possibilities and Gaps",
+  [
+   "Spectropolarimetry of core collapse supernovae has shown that they are asymmetric and often, but not universally, bi-polar. The Type IIb SN1993J and similar events showed large scatter in the Stokes parameter plane. Observational programs clearly have much more to teach us about the complexity of asymmetric supernovae and the physics involved in the asymmetry. Jet-induced supernova models give a typical jet/torus structure that is reminiscent of some objects like the Crab nebula, SN1987A and perhaps Cas A. Jets, in turn, may arise from the intrinsic rotation and magnetic fields that are expected to accompany core collapse. We summarize the potential importance of the magneto-rotational instability for the core collapse problem and sketch some of the effects that large magnetic fields, ~10^{15} G, may have on the physics of the supernova explosion. Open issues in the problem of multi-dimensional magnetic core collapse are summarized and a critique is given of some recent MHD collapse calculations."
+  ]
+ ],
+ [
+  "2305_16427v2",
+  "Neural (Tangent Kernel) Collapse",
+  [
+   "This work bridges two important concepts: the Neural Tangent Kernel (NTK), which captures the evolution of deep neural networks (DNNs) during training, and the Neural Collapse (NC) phenomenon, which refers to the emergence of symmetry and structure in the last-layer features of well-trained classification DNNs. We adopt the natural assumption that the empirical NTK develops a block structure aligned with the class labels, i.e., samples within the same class have stronger correlations than samples from different classes. Under this assumption, we derive the dynamics of DNNs trained with mean squared (MSE) loss and break them into interpretable phases. Moreover, we identify an invariant that captures the essence of the dynamics, and use it to prove the emergence of NC in DNNs with block-structured NTK. We provide large-scale numerical experiments on three common DNN architectures and three benchmark datasets to support our theory."
+  ]
+ ],
+ [
+  "2310_05351v3",
+  "Generalized Neural Collapse for a Large Number of Classes",
+  [
+   "Neural collapse provides an elegant mathematical characterization of learned last layer representations (a.k.a. features) and classifier weights in deep classification models. Such results not only provide insights but also motivate new techniques for improving practical deep models. However, most of the existing empirical and theoretical studies in neural collapse focus on the case that the number of classes is small relative to the dimension of the feature space. This paper extends neural collapse to cases where the number of classes are much larger than the dimension of feature space, which broadly occur for language models, retrieval systems, and face recognition applications. We show that the features and classifier exhibit a generalized neural collapse phenomenon, where the minimum one-vs-rest margins is maximized.We provide empirical study to verify the occurrence of generalized neural collapse in practical deep neural networks. Moreover, we provide theoretical study to show that the generalized neural collapse provably occurs under unconstrained feature model with spherical constraint, under certain technical conditions on feature dimension and number of classes."
+  ]
+ ],
+ [
+  "2610_21820v2",
+  "A Closed Form Depth-Width Law for Neural Collapse in Deep Linear Networks",
+  [
+   "How the depth and width of neural networks shape learned representations is difficult to predict from the data and architecture. We use neural collapse (NC) as a probe of the representation geometry and express its first three properties, within-class variability collapse (NC1), simplex class means (NC2) and classifier alignment (NC3), through the learned feature kernel, extending a known identity for NC1 to NC2 and NC3. For deep linear networks with an exchangeable input kernel, the kernel equations yield a geometric law, exact within this theory, for the layerwise decrease of NC1. At large width $N$ the accumulated decrease becomes a function of the depth-to-width ratio $L/N$, with its rate determined self-consistently by the data and architecture, yielding a scaling law for representation geometry."
+  ]
+ ],
+ [
+  "0909_3474v2",
+  "Relativistic Fluids and the Physics of Gravitational Collapse",
+  [
+   "We present a discussion on some physical aspects of gravitational collapse which is based on a list of questions related to relevant issues in the study of that phenomenon. Providing answers to those questions we bring out the role played by different physical processes in the dynamics of spherical collapse."
+  ]
+ ],
+ [
+  "2308_02760v1",
+  "Neural Collapse in the Intermediate Hidden Layers of Classification Neural Networks",
+  [
+   "Neural Collapse (NC) gives a precise description of the representations of classes in the final hidden layer of classification neural networks. This description provides insights into how these networks learn features and generalize well when trained past zero training error. However, to date, (NC) has only been studied in the final layer of these networks. In the present paper, we provide the first comprehensive empirical analysis of the emergence of (NC) in the intermediate hidden layers of these classifiers. We examine a variety of network architectures, activations, and datasets, and demonstrate that some degree of (NC) emerges in most of the intermediate hidden layers of the network, where the degree of collapse in any given layer is typically positively correlated with the depth of that layer in the neural network. Moreover, we remark that: (1) almost all of the reduction in intra-class variance in the samples occurs in the shallower layers of the networks, (2) the angular separation between class means increases consistently with hidden layer depth, and (3) simple datasets require only the shallower layers of the networks to fully learn them, whereas more difficult ones require the entire network. Ultimately, these results provide granular insights into the structural propagation of features through classification neural networks."
+  ]
+ ],
+ [
+  "2609_18834v2",
+  "Collapsed Finite Time Singularities of the K\u00e4hler-Ricci Flow on Complex Surfaces are of Type I",
+  [
+   "We prove that any finite-time collapsing K\u00e4hler-Ricci flow on compact K\u00e4hler surfaces develops a Type I singularity. Together with the previous results, this implies that any finite time singularity of the K\u00e4hler-Ricci flow on compact K\u00e4hler surfaces is of Type I."
+  ]
+ ],
+ [
+  "0401504v2",
+  "On the spherical collapse model in dark energy cosmologies",
+  [
+   "We study the spherical collapse model in dark energy cosmologies, in which dark energy is modelled as a minimally coupled scalar field. We first follow the standard assumption that dark energy does not cluster on the scales of interest. Investigating four different popular potentials in detail, we show that the predictions of the spherical collapse model depend on the potential used. We also investigate the dependence on the initial conditions. Secondly, we investigate in how far perturbations in the quintessence field affect the predictions of the spherical collapse model. In doing so, we assume that the field collapses along with the dark matter. Although the field is still subdominant at the time of virialisation, the predictions are different from the case of a homogeneous dark energy component. This will in particular be true if the field is non--minimally coupled. We conclude that a better understanding of the evolution of dark energy in the highly non--linear regime is needed in order to make predictions using the spherical collapse model in models with dark energy."
+  ]
+ ],
+ [
+  "2307_01796v1",
+  "Gravitational collapse of a spherical scalar field",
+  [
+   "Examining the relativistic collapse of a spherical spacetime where gravity is coupled with a scalar field, this review provides a thorough analysis of some of the most relevant studies from both analytical and numerical perspectives. The discussion includes achievements made in this field, with a focus on those related to cosmic censorship, as well as recent perspectives on the topic."
+  ]
+ ],
+ [
+  "1411_1792v1",
+  "How transferable are features in deep neural networks?",
+  [
+   "Many deep neural networks trained on natural images exhibit a curious phenomenon in common: on the first layer they learn features similar to Gabor filters and color blobs. Such first-layer features appear not to be specific to a particular dataset or task, but general in that they are applicable to many datasets and tasks. Features must eventually transition from general to specific by the last layer of the network, but this transition has not been studied extensively. In this paper we experimentally quantify the generality versus specificity of neurons in each layer of a deep convolutional neural network and report a few surprising results. Transferability is negatively affected by two distinct issues: (1) the specialization of higher layer neurons to their original task at the expense of performance on the target task, which was expected, and (2) optimization difficulties related to splitting networks between co-adapted neurons, which was not expected. In an example network trained on ImageNet, we demonstrate that either of these two issues may dominate, depending on whether features are transferred from the bottom, middle, or top of the network. We also document that the transferability of features decreases as the distance between the base task and target task increases, but that transferring features even from distant tasks can be better than using random features. A final surprising result is that initializing a network with transferred features from almost any number of layers can produce a boost to generalization that lingers even after fine-tuning to the target dataset."
+  ]
+ ],
+ [
+  "2404_12243v3",
+  "Cosmic inflation prevents singularity formation in collapse into a Hayward black hole",
+  [
+   "We construct a (quantum mechanically) modified model for the Oppenheimer-Snyder collapse scenario where the exterior of the collapsing dust ball is a Hayward black hole spacetime and the interior is a dust Friedmann-Robertson-Walker cosmology. This interior cosmology is entirely determined by the junction conditions with the exterior black hole. It turns out to be non-singular, displaying a power-law contraction which precedes a de Sitter phase or, reversely, a power-law expansion followed by a de Sitter era. We demonstrate that cosmic inflation in the collapse setting is a mechanism that decelerates collapsing matter, thereby preventing singularity formation. We also analyse the global causal structure and the viability of the model."
+  ]
+ ],
+ [
+  "2011_11619v1",
+  "Neural collapse with unconstrained features",
+  [
+   "Neural collapse is an emergent phenomenon in deep learning that was recently discovered by Papyan, Han and Donoho. We propose a simple \"unconstrained features model\" in which neural collapse also emerges empirically. By studying this model, we provide some explanation for the emergence of neural collapse in terms of the landscape of empirical risk."
+  ]
+ ],
+ [
+  "2501_19104v2",
+  "Neural Collapse Beyond the Unconstrained Features Model: Landscape, Dynamics, and Generalization in the Mean-Field Regime",
+  [
+   "Neural Collapse is a phenomenon where the last-layer representations of a well-trained neural network converge to a highly structured geometry. In this paper, we focus on its first (and most basic) property, known as NC1: the within-class variability vanishes. While prior theoretical studies establish the occurrence of NC1 via the data-agnostic unconstrained features model, our work adopts a data-specific perspective, analyzing NC1 in a three-layer neural network, with the first two layers operating in the mean-field regime and followed by a linear layer. In particular, we establish a fundamental connection between NC1 and the loss landscape: we prove that points with small empirical loss and gradient norm (thus, close to being stationary) approximately satisfy NC1, and the closeness to NC1 is controlled by the residual loss and gradient norm. We then show that (i) gradient flow on the mean squared error converges to NC1 solutions with small empirical loss, and (ii) for well-separated data distributions, both NC1 and vanishing test loss are achieved simultaneously. This aligns with the empirical observation that NC1 emerges during training while models attain near-zero test error. Overall, our results demonstrate that NC1 arises from gradient training due to the properties of the loss landscape, and they show the co-occurrence of NC1 and small test error for certain data distributions."
+  ]
+ ],
+ [
+  "2506_05801v2",
+  "Neural Collapse in Cumulative Link Models for Ordinal Regression: An Analysis with Unconstrained Feature Model",
+  [
+   "A phenomenon known as ''Neural Collapse (NC)'' in deep classification tasks, in which the penultimate-layer features and the final classifiers exhibit an extremely simple geometric structure, has recently attracted considerable attention, with the expectation that it can deepen our understanding of how deep neural networks behave. The Unconstrained Feature Model (UFM) has been proposed to explain NC theoretically, and there emerges a growing body of work that extends NC to tasks other than classification and leverages it for practical applications. In this study, we investigate whether a similar phenomenon arises in deep Ordinal Regression (OR) tasks, via combining the cumulative link model for OR and UFM. We show that a phenomenon we call Ordinal Neural Collapse (ONC) indeed emerges and is characterized by the following three properties: (ONC1) all optimal features in the same class collapse to their within-class mean when regularization is applied; (ONC2) these class means align with the classifier, meaning that they collapse onto a one-dimensional subspace; (ONC3) the optimal latent variables (corresponding to logits or preactivations in classification tasks) are aligned according to the class order, and in particular, in the zero-regularization limit, a highly local and simple geometric relationship emerges between the latent variables and the threshold values. We prove these properties analytically within the UFM framework with fixed threshold values and corroborate them empirically across a variety of datasets. We also discuss how these insights can be leveraged in OR, highlighting the use of fixed thresholds."
+  ]
+ ],
+ [
+  "2511_05535v1",
+  "Future of AI Models: A Computational perspective on Model collapse",
+  [
+   "Artificial Intelligence, especially Large Language Models (LLMs), has transformed domains such as software engineering, journalism, creative writing, academia, and media (Naveed et al. 2025; arXiv:2307.06435). Diffusion models like Stable Diffusion generate high-quality images and videos from text. Evidence shows rapid expansion: 74.2% of newly published webpages now contain AI-generated material (Ryan Law 2025), 30-40% of the active web corpus is synthetic (Spennemann 2025; arXiv:2504.08755), 52% of U.S. adults use LLMs for writing, coding, or research (Staff 2025), and audits find AI involvement in 18% of financial complaints and 24% of press releases (Liang et al. 2025). The underlying neural architectures, including Transformers (Vaswani et al. 2023; arXiv:1706.03762), RNNs, LSTMs, GANs, and diffusion networks, depend on large, diverse, human-authored datasets (Shi & Iyengar 2019). As synthetic content dominates, recursive training risks eroding linguistic and semantic diversity, producing Model Collapse (Shumailov et al. 2024; arXiv:2307.15043; Dohmatob et al. 2024; arXiv:2402.07712). This study quantifies and forecasts collapse onset by examining year-wise semantic similarity in English-language Wikipedia (filtered Common Crawl) from 2013 to 2025 using Transformer embeddings and cosine similarity metrics. Results reveal a steady rise in similarity before public LLM adoption, likely driven by early RNN/LSTM translation and text-normalization pipelines, though modest due to a smaller scale. Observed fluctuations reflect irreducible linguistic diversity, variable corpus size across years, finite sampling error, and an exponential rise in similarity after the public adoption of LLM models. These findings provide a data-driven estimate of when recursive AI contamination may significantly threaten data richness and model generalization."
+  ]
+ ],
+ [
+  "2603_08843v2",
+  "Matter- and magnetically-driven flavor conversion of neutrinos in magnetorotational collapses",
+  [
+   "The magnetorotational collapse of massive stars copiously emits neutrinos of all flavors, with a prominent hierarchy between the non-electron and electron flavor average energies. Relying on a three-dimensional neutrino-magnetohydrodynamic simulation of a $13 M_\\odot$ progenitor, we investigate flavor conversion in matter. We find that, in addition to resonant flavor conversion of neutrinos and antineutrinos in matter, (anti)neutrinos experience chirality-flipping interactions due to their non-zero magnetic moment ($\u03bc\\lesssim 10^{-12} \u03bc_B$) and large magnetic field in the source ($B \\simeq 10^{15}$ G). For Majorana neutrinos, this leads to resonant flavor-changing neutrino-antineutrino mixing. The event rate expected from a Galactic collapse at current and next-generation neutrino telescopes, such as IceCube and Hyper-Kamiokande, strongly depends on the orientation of the magnetorotational collapse with respect to the observer direction and flavor conversion scenario. The event rate is expected to be larger for an observer facing head on the jet launched during the stellar collapse and peaks around $400$-$600$ ms after bounce. Our work highlights that understanding the rich phenomenology of flavor conversion in magnetorotational collapses is essential to take full advantage of the joint detection of neutrinos and gravitational waves from these sources."
+  ]
+ ],
+ [
+  "2309_09725v2",
+  "Neural Collapse for Unconstrained Feature Model under Cross-entropy Loss with Imbalanced Data",
+  [
+   "Recent years have witnessed the huge success of deep neural networks (DNNs) in various tasks of computer vision and text processing. Interestingly, these DNNs with massive number of parameters share similar structural properties on their feature representation and last-layer classifier at terminal phase of training (TPT). Specifically, if the training data are balanced (each class shares the same number of samples), it is observed that the feature vectors of samples from the same class converge to their corresponding in-class mean features and their pairwise angles are the same. This fascinating phenomenon is known as Neural Collapse (N C), first termed by Papyan, Han, and Donoho in 2019. Many recent works manage to theoretically explain this phenomenon by adopting so-called unconstrained feature model (UFM). In this paper, we study the extension of N C phenomenon to the imbalanced data under cross-entropy loss function in the context of unconstrained feature model. Our contribution is multi-fold compared with the state-of-the-art results: (a) we show that the feature vectors exhibit collapse phenomenon, i.e., the features within the same class collapse to the same mean vector; (b) the mean feature vectors no longer form an equiangular tight frame. Instead, their pairwise angles depend on the sample size; (c) we also precisely characterize the sharp threshold on which the minority collapse (the feature vectors of the minority groups collapse to one single vector) will take place; (d) finally, we argue that the effect of the imbalance in datasize diminishes as the sample size grows. Our results provide a complete picture of the N C under the cross-entropy loss for the imbalanced data. Numerical experiments confirm our theoretical analysis."
+  ]
+ ],
+ [
+  "2110_02796v2",
+  "An Unconstrained Layer-Peeled Perspective on Neural Collapse",
+  [
+   "Neural collapse is a highly symmetric geometric pattern of neural networks that emerges during the terminal phase of training, with profound implications on the generalization performance and robustness of the trained networks. To understand how the last-layer features and classifiers exhibit this recently discovered implicit bias, in this paper, we introduce a surrogate model called the unconstrained layer-peeled model (ULPM). We prove that gradient flow on this model converges to critical points of a minimum-norm separation problem exhibiting neural collapse in its global minimizer. Moreover, we show that the ULPM with the cross-entropy loss has a benign global landscape for its loss function, which allows us to prove that all the critical points are strict saddle points except the global minimizers that exhibit the neural collapse phenomenon. Empirically, we show that our results also hold during the training of neural networks in real-world tasks when explicit regularization or weight decay is not used."
+  ]
+ ],
+ [
+  "0809_0695v2",
+  "The Gravitational Wave Signature of Core-Collapse Supernovae",
+  [
+   "We review the ensemble of anticipated gravitational-wave (GW) emission processes in stellar core collapse and postbounce core-collapse supernova evolution. We discuss recent progress in the modeling of these processes and summarize most recent GW signal estimates. In addition, we present new results on the GW emission from postbounce convective overturn and protoneutron star g-mode pulsations based on axisymmetric radiation-hydrodynamic calculations. Galactic core-collapse supernovae are very rare events, but within 3-5 Mpc from Earth, the rate jumps to 1 in ~2 years. Using the set of currently available theoretical gravitational waveforms, we compute upper-limit optimal signal-to-noise ratios based on current and advanced LIGO/GEO600/VIRGO noise curves for the recent SN 2008bk which exploded at ~3.9 Mpc. While initial LIGOs cannot detect GWs emitted by core-collapse events at such a distance, we find that advanced LIGO-class detectors could put significant upper limits on the GW emission strength for such events. We study the potential occurrence of the various GW emission processes in particular supernova explosion scenarios and argue that the GW signatures of neutrino-driven, magneto-rotational, and acoustically-driven core-collapse SNe may be mutually exclusive. We suggest that even initial LIGOs could distinguish these explosion mechanisms based on the detection (or non-detection) of GWs from a galactic core-collapse supernova."
+  ]
+ ],
+ [
+  "2202_08087v3",
+  "Extended Unconstrained Features Model for Exploring Deep Neural Collapse",
+  [
+   "The modern strategy for training deep neural networks for classification tasks includes optimizing the network's weights even after the training error vanishes to further push the training loss toward zero. Recently, a phenomenon termed \"neural collapse\" (NC) has been empirically observed in this training procedure. Specifically, it has been shown that the learned features (the output of the penultimate layer) of within-class samples converge to their mean, and the means of different classes exhibit a certain tight frame structure, which is also aligned with the last layer's weights. Recent papers have shown that minimizers with this structure emerge when optimizing a simplified \"unconstrained features model\" (UFM) with a regularized cross-entropy loss. In this paper, we further analyze and extend the UFM. First, we study the UFM for the regularized MSE loss, and show that the minimizers' features can have a more delicate structure than in the cross-entropy case. This affects also the structure of the weights. Then, we extend the UFM by adding another layer of weights as well as ReLU nonlinearity to the model and generalize our previous results. Finally, we empirically demonstrate the usefulness of our nonlinear extended UFM in modeling the NC phenomenon that occurs with practical networks."
+  ]
+ ],
+ [
+  "1002_4219v5",
+  "Does a measurement really collapse the wave function?",
+  [
+   "A single-particle multi-branched wave-function is studied. Usual which-path tests show that if the detector placed on one branch clicks, the detectors on the other branches remain silent. By the collapse postulate, after this click, the state of the particle is reduced to a single branch, the branch on which the detector clicked. The present article challenges the collapse postulate, claiming that when one branch of the wave-function produces a click in a detector, the other branches don't disappear. They can't produce clicks in detectors, but they are still there. An experiment different from which-path test is proposed, which shows that detectors are responsible for strongly decohering the wave-function, but not for making parts of it disappear. Moreover, one of the branches supposed to disappear may produce an interference pattern with a wave-packet of another particle."
+  ]
+ ],
+ [
+  "2610_36460v2",
+  "Full Collapse Is Suboptimal: Controlled Partial Neural Collapse for Long-Tailed Recognition",
+  [
+   "Recent long-tailed recognition (LTR) methods incorporate neural collapse (NC) and align features to a fixed Equiangular Tight Frame (ETF) as a uniform target for all classes. However, forcing tail classes to fully collapse over-contracts their samples and weakens generalization. To address this, we propose a controlled partial neural collapse, realized through two coordinated controls on a backbone: the Class-Adaptive Sparse Activation (CASA) classifier and the ETF-constrained adaptive margin (ETF-AM) loss. Rather than forcing a uniform full collapse, this regime allows head classes to collapse along the ETF while tail classes retain within-class diversity. This prevents the tail from being forced into full collapse, which is suboptimal under imbalance. To set the dimensionality of collapse, CASA induces class-related node specialization through feature-conditioned gating so that tail classes occupy their own feature directions. For the clearance axis, ETF-AM applies a frequency-adaptive margin, with smaller margins for head classes and larger for tail classes. On CIFAR100-LT, ImageNet-LT, Places-LT, and iNaturalist-2018, our method achieves the best overall accuracy over prior methods. In the empirical analysis, within-class spread increases monotonically from head to tail classes, consistent with tail classes retaining variability rather than fully collapsing."
+  ]
+ ],
+ [
+  "2305_13165v1",
+  "Deep Neural Collapse Is Provably Optimal for the Deep Unconstrained Features Model",
+  [
+   "Neural collapse (NC) refers to the surprising structure of the last layer of deep neural networks in the terminal phase of gradient descent training. Recently, an increasing amount of experimental evidence has pointed to the propagation of NC to earlier layers of neural networks. However, while the NC in the last layer is well studied theoretically, much less is known about its multi-layered counterpart - deep neural collapse (DNC). In particular, existing work focuses either on linear layers or only on the last two layers at the price of an extra assumption. Our paper fills this gap by generalizing the established analytical framework for NC - the unconstrained features model - to multiple non-linear layers. Our key technical contribution is to show that, in a deep unconstrained features model, the unique global optimum for binary classification exhibits all the properties typical of DNC. This explains the existing experimental evidence of DNC. We also empirically show that (i) by optimizing deep unconstrained features models via gradient descent, the resulting solution agrees well with our theory, and (ii) trained networks recover the unconstrained features suitable for the occurrence of DNC, thus supporting the validity of this modeling principle."
+  ]
+ ],
+ [
+  "2307_00089v1",
+  "Collapse of Straight Soft Growing Inflated Beam Robots Under Their Own Weight",
+  [
+   "Soft, growing inflated beam robots, also known as everting vine robots, have previously been shown to navigate confined spaces with ease. Less is known about their ability to navigate three-dimensional open spaces where they have the potential to collapse under their own weight as they attempt to move through a space. Previous work has studied collapse of inflated beams and vine robots due to purely transverse or purely axial external loads. Here, we extend previous models to predict the length at which straight vine robots will collapse under their own weight at arbitrary launch angle relative to gravity, inflated diameter, and internal pressure. Our model successfully predicts the general trends of collapse behavior of straight vine robots. We find that collapse length increases non-linearly with the robot's launch angle magnitude, linearly with the robot's diameter, and with the square root of the robot's internal pressure. We also demonstrate the use of our model to determine the robot parameters required to grow a vine robot across a gap in the floor. This work forms the foundation of an approach for modeling the collapse of vine robots and inflated beams in arbitrary shapes."
+  ]
+ ],
+ [
+  "2101_12699v3",
+  "Exploring Deep Neural Networks via Layer-Peeled Model: Minority Collapse in Imbalanced Training",
+  [
+   "In this paper, we introduce the \\textit{Layer-Peeled Model}, a nonconvex yet analytically tractable optimization program, in a quest to better understand deep neural networks that are trained for a sufficiently long time. As the name suggests, this new model is derived by isolating the topmost layer from the remainder of the neural network, followed by imposing certain constraints separately on the two parts of the network. We demonstrate that the Layer-Peeled Model, albeit simple, inherits many characteristics of well-trained neural networks, thereby offering an effective tool for explaining and predicting common empirical patterns of deep learning training. First, when working on class-balanced datasets, we prove that any solution to this model forms a simplex equiangular tight frame, which in part explains the recently discovered phenomenon of neural collapse \\cite{papyan2020prevalence}. More importantly, when moving to the imbalanced case, our analysis of the Layer-Peeled Model reveals a hitherto unknown phenomenon that we term \\textit{Minority Collapse}, which fundamentally limits the performance of deep learning models on the minority classes. In addition, we use the Layer-Peeled Model to gain insights into how to mitigate Minority Collapse. Interestingly, this phenomenon is first predicted by the Layer-Peeled Model before being confirmed by our computational experiments."
+  ]
+ ],
+ [
+  "2405_00985v1",
+  "Progressive Feedforward Collapse of ResNet Training",
+  [
+   "Neural collapse (NC) is a simple and symmetric phenomenon for deep neural networks (DNNs) at the terminal phase of training, where the last-layer features collapse to their class means and form a simplex equiangular tight frame aligning with the classifier vectors. However, the relationship of the last-layer features to the data and intermediate layers during training remains unexplored. To this end, we characterize the geometry of intermediate layers of ResNet and propose a novel conjecture, progressive feedforward collapse (PFC), claiming the degree of collapse increases during the forward propagation of DNNs. We derive a transparent model for the well-trained ResNet according to that ResNet with weight decay approximates the geodesic curve in Wasserstein space at the terminal phase. The metrics of PFC indeed monotonically decrease across depth on various datasets. We propose a new surrogate model, multilayer unconstrained feature model (MUFM), connecting intermediate layers by an optimal transport regularizer. The optimal solution of MUFM is inconsistent with NC but is more concentrated relative to the input data. Overall, this study extends NC to PFC to model the collapse phenomenon of intermediate layers and its dependence on the input data, shedding light on the theoretical understanding of ResNet in classification problems."
+  ]
+ ],
+ [
+  "2202_08384v1",
+  "Limitations of Neural Collapse for Understanding Generalization in Deep Learning",
+  [
+   "The recent work of Papyan, Han, & Donoho (2020) presented an intriguing \"Neural Collapse\" phenomenon, showing a structural property of interpolating classifiers in the late stage of training. This opened a rich area of exploration studying this phenomenon. Our motivation is to study the upper limits of this research program: How far will understanding Neural Collapse take us in understanding deep learning? First, we investigate its role in generalization. We refine the Neural Collapse conjecture into two separate conjectures: collapse on the train set (an optimization property) and collapse on the test distribution (a generalization property). We find that while Neural Collapse often occurs on the train set, it does not occur on the test set. We thus conclude that Neural Collapse is primarily an optimization phenomenon, with as-yet-unclear connections to generalization. Second, we investigate the role of Neural Collapse in feature learning. We show simple, realistic experiments where training longer leads to worse last-layer features, as measured by transfer-performance on a downstream task. This suggests that neural collapse is not always desirable for representation learning, as previously claimed. Finally, we give preliminary evidence of a \"cascading collapse\" phenomenon, wherein some form of Neural Collapse occurs not only for the last layer, but in earlier layers as well. We hope our work encourages the community to continue the rich line of Neural Collapse research, while also considering its inherent limitations."
+  ]
+ ],
+ [
+  "2608_07578v4",
+  "Demodalising G\u00f6del's God? Ultrafilters, Rigidity and Modal Collapse Revisited",
+  [
+   "G\u00f6del's ontological argument is modal by design. Possibility and necessity are among its central concerns, and connected interpretation decisions -- extensions or intensions for the positive properties, constant or varying quantifier domains, the choice of modal logic, etc. -- subtly shape the argument and, in particular, whether the modal collapse is implied or not. It is tempting to abstract the modality away and to read the positive properties as merely forming an ultrafilter -- which, however, may replace G\u00f6del's argument with a perhaps more manageable alternative that may have little to do with G\u00f6del's original intention. In this spirit, Odifreddi and Gomes argue that modal collapse is an intrinsic structural feature of any theory that characterises positive properties as an ultrafilter and identifies God as its principal generator. This comment shows that the structural claim is false. There is an explicit S5 model, with constant domains, in which positivity is at every world a modal ultrafilter principally generated by a unique and necessarily existing Godlike individual, and in which the modal collapse nevertheless fails -- already for an atomic formula. What drives the collapse is not the ultrafilter structure but the rigidity of positivity -- itself a thoroughly modal condition: given only that positivity is a modal ultrafilter, modal collapse and rigidity are equivalent. Rigidity is thus exactly what the collapse adds to the ultrafilter structure, and the disagreement is whether it is to be counted part of that structure at all. Two further claims of Odifreddi and Gomes are clarified: one on the derivability of G\u00f6del's Theorem IV, one on the extensionality of positivity. All results are machine-checked in Isabelle/HOL, which distinguishes kernel-checked proofs from model-finder output."
+  ]
+ ],
+ [
+  "1710_01282v2",
+  "Turbulence in Core-Collapse Supernovae",
+  [
+   "Multidimensional simulations show that non-radial, turbulent, fluid motion is a fundamental component of the core-collapse supernova (CCSN) explosion mechanism. Neutrino-driven convection, the standing accretion shock instability, and relic-perturbations from advanced stages of nuclear burning can all impact the outcome of core collapse in a qualitative and quantitative way. Here, we review the current understanding of these phenomena and their role in the explosion of massive stars. We also discuss the role of protoneutron star convection and of magnetic fields in the context of the delayed neutrino mechanism."
+  ]
+ ],
+ [
+  "2605_18925v1",
+  "Candidacy and Trigger: A Two-Phase Empirical Model of Hierarchical Collapse",
+  [
+   "We test a dynamic ODE model of hierarchical asymmetry on a panel of 260 countries over 1960-2023, drawing on World Bank, Penn World Table, V-Dem and World Inequality Database sources. In cross-section the model holds partially: trade openness and bottom-of-distribution health suppress within-country asymmetry. The annual time-evolution equation fails, with out-of-sample R^2 at or below zero across five functional forms. The same state vector, augmented with market, debt and trajectory features, is much more successful as a discriminator: a four-layer leave-one-collapse-out classifier separates 29 historical collapses from 60 stable controls at a nested cross-validated AUC of 0.91. The signal splits into a chronic risk profile visible a decade before the event and an acute inflection three to five years before. Three independent tests reject the endogenous-drift reading of collapse. What remains is a candidacy-and-trigger picture in which structural variables identify the high-risk countries while collapse timing is set by shocks outside the modelled system. A separate strand documents a lagged co-movement between global fertility and global asymmetry on a single n=63 aggregate series; taken alone this would suggest a selection-pool channel. The same pattern is then tested within countries, within demographic strata, inside a two-way fixed-effects panel and through a migration-mediated cross-country interaction model, and the directional reading fails in each. The aggregate co-movement is a compositional effect rather than a causal channel. A global event-study on 7,316 peer-event observations confirms regional spillover in asymmetry and a novel post-collapse degradation of bottom-of-distribution health in regional neighbours. A pre-registered forward-look produces a top-20 / bottom-20 ranking to be evaluated over 2026-2036."
+  ]
+ ],
+ [
+  "2310_15903v4",
+  "Neural Collapse in Multi-label Learning with Pick-all-label Loss",
+  [
+   "We study deep neural networks for the multi-label classification (MLab) task through the lens of neural collapse (NC). Previous works have been restricted to the multi-class classification setting and discovered a prevalent NC phenomenon comprising of the following properties for the last-layer features: (i) the variability of features within every class collapses to zero, (ii) the set of feature means form an equi-angular tight frame (ETF), and (iii) the last layer classifiers collapse to the feature mean upon some scaling. We generalize the study to multi-label learning, and prove for the first time that a generalized NC phenomenon holds with the \"pick-all-label\" formulation, which we term as MLab NC. While the ETF geometry remains consistent for features with a single label, multi-label scenarios introduce a unique combinatorial aspect we term the \"tag-wise average\" property, where the means of features with multiple labels are the scaled averages of means for single-label instances. Theoretically, under proper assumptions on the features, we establish that the only global optimizer of the pick-all-label cross-entropy loss satisfy the multi-label NC. In practice, we demonstrate that our findings can lead to better test performance with more efficient training techniques for MLab learning."
+  ]
+ ],
+ [
+  "1706_03487v4",
+  "A core-halo pattern of entropy creation in gravitational collapse",
+  [
+   "This paper presents a kinetic theory model of gravitational collapse due to a small perturbation. Solving the relevant equations yields a pattern of entropy destruction in a spherical core around the perturbation, and entropy creation in a surrounding halo. This indicates collisional \"de-relaxation\" in the core, and collisional relaxation in the halo. Core-halo patterns are ubiquitous in the astrophysics of gravitational collapse, and are found here without any of the prior assumptions of such a pattern usually made in analytical models. Motivated by this analysis, the paper outlines a possible scheme for identifying structure formation in a set of observations or a simulation. This scheme involves a choice of coarse-graining scale appropriate to the structure under consideration, and might aid exploration of hierarchical structure formation, supplementing the usual density-based methods for highlighting astrophysical and cosmological structure at various scales."
+  ]
+ ],
+ [
+  "2605_14413v2",
+  "MahaVar: OOD Detection via Class-wise Mahalanobis Distance Variance under Neural Collapse",
+  [
+   "Out-of-distribution (OOD) detection is a critical component for ensuring the reliability of deep neural networks in safety-critical applications. In this work, we present a key empirical observation: for in-distribution (ID) samples, class-wise Mahalanobis distances exhibit a pronounced sharp minimum structure, where the distance to the nearest class is small while distances to all other classes remain large, resulting in high variance across classes. In contrast, OOD samples tend to exhibit a less pronounced sharp minimum structure, producing comparatively lower variance across classes. We further provide a theoretical analysis grounding this observation in Neural Collapse geometry: under relaxed Neural Collapse assumptions on within-class compactness and inter-class separation, ID samples are shown to structurally exhibit high class-wise distance variance, offering a theoretical basis for its use as an OOD score. Motivated by this observation and its theoretical backing, we propose MahaVar, a simple and effective post-hoc OOD detector that augments the Mahalanobis distance with a class-wise distance variance term. Following the OpenOOD v1.5 benchmark protocol, MahaVar achieves state-of-the-art performance on CIFAR-100 and ImageNet, with consistent improvements in both AUROC and FPR@95 over existing Mahalanobis-based methods across all benchmarks."
+  ]
+ ],
+ [
+  "2409_01832v2",
+  "Beyond Unconstrained Features: Neural Collapse for Shallow Neural Networks with General Data",
+  [
+   "Neural collapse (NC) is a phenomenon that emerges at the terminal phase of the training (TPT) of deep neural networks (DNNs). The features of the data in the same class collapse to their respective sample means and the sample means exhibit a simplex equiangular tight frame (ETF). In the past few years, there has been a surge of works that focus on explaining why the NC occurs and how it affects generalization. Since the DNNs are notoriously difficult to analyze, most works mainly focus on the unconstrained feature model (UFM). While the UFM explains the NC to some extent, it fails to provide a complete picture of how the network architecture and the dataset affect NC. In this work, we focus on shallow ReLU neural networks and try to understand how the width, depth, data dimension, and statistical property of the training dataset influence the neural collapse. We provide a complete characterization of when the NC occurs for two or three-layer neural networks. For two-layer ReLU neural networks, a sufficient condition on when the global minimizer of the regularized empirical risk function exhibits the NC configuration depends on the data dimension, sample size, and the signal-to-noise ratio in the data instead of the network width. For three-layer neural networks, we show that the NC occurs as long as the first layer is sufficiently wide. Regarding the connection between NC and generalization, we show the generalization heavily depends on the SNR (signal-to-noise ratio) in the data: even if the NC occurs, the generalization can still be bad provided that the SNR in the data is too low. Our results significantly extend the state-of-the-art theoretical analysis of the N C under the UFM by characterizing the emergence of the N C under shallow nonlinear networks and showing how it depends on data properties and network architecture."
+  ]
+ ],
+ [
+  "2211_02053v3",
+  "Renormalization group and UV completion of cosmological perturbations: Gravitational collapse as a critical phenomenon",
+  [
+   "Cosmological perturbation theory is known to converge poorly for predicting the spherical collapse and void evolution of collisionless matter. Using the exact parametric solution as a testing ground, we develop two asymptotic methods in spherical symmetry that resolve the gravitational evolution to much higher accuracy than Lagrangian perturbation theory (LPT), which is the current gold standard in the literature. One of the methods selects a stable fixed-point solution of the renormalization-group flow equation, thereby predicting already at the leading order the critical exponent of the phase transition to collapsed structures. The other method completes the truncated LPT series far into the UV regime, by adding a non-analytic term that captures the critical nature of the gravitational collapse. We find that the UV method most accurately resolves the evolution of the nonlinear density as well as its one-point probability distribution function. Similarly accurate predictions are achieved with the renormalization-group method, especially when paired with Pad\u00e9 approximants. Further, our results yield new, very accurate, formulas to relate linear and nonlinear density contrasts. Finally, we chart possible ways on how to adapt our methods to the case of cosmological random field initial conditions."
+  ]
+ ],
+ [
+  "1910_11134v4",
+  "On Wavefunction Collapse, the Einstein-Poldolsky-Rosen Paradox and Measurement in Quantum Mechanics and Field Theory",
+  [
+   "We first consider the Einstein-Podolsky-Rosen (EPR) paradox for the system of two particles with spin 1/2 with entangled spins in first-quantized quantum mechanics (QM). If measurement is governed by wavefunction collapse, then gedanken experiments show that a number of fundamental principles including conservation of angular momentum and the Heisenberg uncertainty principle can be violated. We conclude that the collapse of the spin part of the wavefunction cannot happen and therefore an EPR paradox does not arise for this system. QM unitarity alone is sufficient to rule out \"spooky\" action at a distance. The absence of spin wavefunction collapse leads to several interesting conclusions about how measurement works in QM: When wavefunction collapse does not happen, (i) a signal from a macroscopic measuring device indicating that a system is in a state S does not necessarily mean that it is or was in S and (ii) the uncertainty in QM at the microscopic level is transmitted to uncertainty in signals for the macroscopic measuring device. We derive two general results on how quantum measurement works and illustrate them in a spin-1/2 measurement. In contrast to first-quantized QM, in quantum field theory we are unable to fully rule out the possibility of wavefunction collapse. However, when we insist on unitarity (thereby excluding the possibility of wavefunction collapse) and additionally take into account in the wavefunction all degrees of freedom involved in the measurement (including those of the equipment, experimentalists, etc.), a consistant acceptable understanding of the Bell-inequality-type experiments involving entangled photon polarizations emerges including the absence of an EPR paradox. The ability of an experimentalist to be aware of his perceptions but unable to be conscious of other components of a generalized Schrodinger Cat plays a role in resolving the Measurement Problem."
+  ]
+ ],
+ [
+  "2310_05754v1",
+  "Unleashing the power of Neural Collapse for Transferability Estimation",
+  [
+   "Transferability estimation aims to provide heuristics for quantifying how suitable a pre-trained model is for a specific downstream task, without fine-tuning them all. Prior studies have revealed that well-trained models exhibit the phenomenon of Neural Collapse. Based on a widely used neural collapse metric in existing literature, we observe a strong correlation between the neural collapse of pre-trained models and their corresponding fine-tuned models. Inspired by this observation, we propose a novel method termed Fair Collapse (FaCe) for transferability estimation by comprehensively measuring the degree of neural collapse in the pre-trained model. Typically, FaCe comprises two different terms: the variance collapse term, which assesses the class separation and within-class compactness, and the class fairness term, which quantifies the fairness of the pre-trained model towards each class. We investigate FaCe on a variety of pre-trained classification models across different network architectures, source datasets, and training loss functions. Results show that FaCe yields state-of-the-art performance on different tasks including image classification, semantic segmentation, and text classification, which demonstrate the effectiveness and generalization of our method."
+  ]
+ ],
+ [
+  "2607_07603v1",
+  "Operational Collapse Region in Repeaterless Loss-Dephasing Quantum Channels",
+  [
+   "The distribution of entangled photon pairs over standard optical fiber is a fundamental requirement for the realization of the quantum internet. However, real-world deployment is severely bottlenecked by the interplay of amplitude damping (photon loss) and phase noise (birefringence). In this paper, we numerically investigate the degradation of dual-rail polarization entanglement in telecom C-band fiber links. We demonstrate a critical disparity between the physical survival of quantum correlations and their practical utility in standard communication protocols. By evaluating the unconditional logarithmic negativity against the post-selected teleportation fidelity, we identify a distinct ``operational collapse region'' -- a distance window where the channel retains true quantum entanglement, yet standard coincidence-based detection architectures fail to provide any advantage over classical strategies. Furthermore, we reveal that the width of this inaccessible region exhibits a non-monotonic dependence on the phase noise rate, implying that simply minimizing fiber dephasing does not necessarily optimize the operational efficiency of the network. These findings provide vital guidelines for the design of practical quantum communication links."
+  ]
+ ],
+ [
+  "2606_04528v1",
+  "Optical-Guided Neural Collapse for SAR Few-Shot Class Incremental Learning",
+  [
+   "Few-shot class-incremental learning (FSCIL) in synthetic aperture radar imagery presents unique challenges due to severe data scarcity and SAR-specific variability. In particular, strong azimuth sensitivity in SAR induces large intra-class variation and inter-class confusion, and FSCIL sequential updates further lead to catastrophic forgetting of previously learned classes. Inspired by neural collapse, we propose an optical-guided SAR FSCIL framework, which derives orthogonal feature subspaces from a data-rich optical ATR dataset and uses them as geometric priors to guide SAR feature learning. SAR features are projected onto these orthogonal subspaces via principal angle constraints, effectively transferring discriminative structure from the optical to the SAR domain. Specifically, our projection loss and the classifier loss optimized with a frozen simplex-ETF geometry jointly induce neural collapse by concentrating features around class means while maintaining large inter-class angles. We evaluate the approach on a benchmark comprising an optical ATR dataset and a SAR ATR dataset with 24 target classes, organized into a base training session and seven incremental sessions. Compared with recent FSCIL methods including NCFSCIL and so on, our method achieves the highest final accuracy and a favorable trade-off between final performance and performance degradation. Moreover, neural collapse metrics show improved intra-class compactness and inter-class separability, indicating that the learned features more closely approximate the ideal simplex-ETF geometry."
+  ]
+ ],
+ [
+  "2305_16536v2",
+  "Which Features are Learnt by Contrastive Learning? On the Role of Simplicity Bias in Class Collapse and Feature Suppression",
+  [
+   "Contrastive learning (CL) has emerged as a powerful technique for representation learning, with or without label supervision. However, supervised CL is prone to collapsing representations of subclasses within a class by not capturing all their features, and unsupervised CL may suppress harder class-relevant features by focusing on learning easy class-irrelevant features; both significantly compromise representation quality. Yet, there is no theoretical understanding of \\textit{class collapse} or \\textit{feature suppression} at \\textit{test} time. We provide the first unified theoretically rigorous framework to determine \\textit{which} features are learnt by CL. Our analysis indicate that, perhaps surprisingly, bias of (stochastic) gradient descent towards finding simpler solutions is a key factor in collapsing subclass representations and suppressing harder class-relevant features. Moreover, we present increasing embedding dimensionality and improving the quality of data augmentations as two theoretically motivated solutions to {feature suppression}. We also provide the first theoretical explanation for why employing supervised and unsupervised CL together yields higher-quality representations, even when using commonly-used stochastic gradient methods."
+  ]
+ ],
+ [
+  "2302_00028v1",
+  "Singularity-free gravitational collapse: From regular black holes to horizonless objects",
+  [
+   "Penrose's singularity theorem implies that if a trapped region forms in a gravitational collapse, then a singularity must form as well within such region. However, it is widely expected that singularities should be generically avoided by quantum gravitational effects. Here we shall explore both the minimum requirements to avoid singularities in a gravitational collapse as well as discuss, without relying on a specific quantum gravity model, the possible regular spacetimes associated to such regularization of the spacetime fabric. In particular, we shall expose the intimate and quite subtle relationship between regular black holes, black bounces and their corresponding horizonless object limits. In doing so, we shall devote specific attention to those critical (extremal) black hole configurations lying at the boundary between horizonful and horizonless geometries. While these studies are carried out in stationary configurations, the presence of generic instabilities strongly suggest the need for considering more realistic time-dependent dynamical spacetimes. Missing specific dynamical models, much less rigorous statements can be made for evolving geometries. We shall nonetheless summarize here their present understanding and discuss their implications for future phenomenological studies."
+  ]
+ ],
+ [
+  "2405_14468v2",
+  "Neural Collapse versus Low-rank Bias: Is Deep Neural Collapse Really Optimal?",
+  [
+   "Deep neural networks (DNNs) exhibit a surprising structure in their final layer known as neural collapse (NC), and a growing body of works has currently investigated the propagation of neural collapse to earlier layers of DNNs -- a phenomenon called deep neural collapse (DNC). However, existing theoretical results are restricted to special cases: linear models, only two layers or binary classification. In contrast, we focus on non-linear models of arbitrary depth in multi-class classification and reveal a surprising qualitative shift. As soon as we go beyond two layers or two classes, DNC stops being optimal for the deep unconstrained features model (DUFM) -- the standard theoretical framework for the analysis of collapse. The main culprit is a low-rank bias of multi-layer regularization schemes: this bias leads to optimal solutions of even lower rank than the neural collapse. We support our theoretical findings with experiments on both DUFM and real data, which show the emergence of the low-rank structure in the solution found by gradient descent."
+  ]
+ ],
+ [
+  "2303_05689v2",
+  "Inducing Neural Collapse to a Fixed Hierarchy-Aware Frame for Reducing Mistake Severity",
+  [
+   "There is a recently discovered and intriguing phenomenon called Neural Collapse: at the terminal phase of training a deep neural network for classification, the within-class penultimate feature means and the associated classifier vectors of all flat classes collapse to the vertices of a simplex Equiangular Tight Frame (ETF). Recent work has tried to exploit this phenomenon by fixing the related classifier weights to a pre-computed ETF to induce neural collapse and maximize the separation of the learned features when training with imbalanced data. In this work, we propose to fix the linear classifier of a deep neural network to a Hierarchy-Aware Frame (HAFrame), instead of an ETF, and use a cosine similarity-based auxiliary loss to learn hierarchy-aware penultimate features that collapse to the HAFrame. We demonstrate that our approach reduces the mistake severity of the model's predictions while maintaining its top-1 accuracy on several datasets of varying scales with hierarchies of heights ranging from 3 to 12. Code: https://github.com/ltong1130ztr/HAFrame"
+  ]
+ ],
+ [
+  "2307_13249v1",
+  "Regular Black Holes: Towards a New Paradigm of Gravitational Collapse",
+  [
+   "Black holes are one of the most fascinating predictions of general relativity. They are the natural product of the complete gravitational collapse of matter and today we have a body of observational evidence supporting the existence of black holes in the Universe. However, general relativity predicts that at the center of black holes there are spacetime singularities, where predictability is lost and standard physics breaks down. It is widely believed that spacetime singularities are a symptom of the limitations of general relativity and must be solved within a theory of quantum gravity. Since we do not have yet any mature and reliable candidate for a quantum gravity theory, researchers have studied toy-models of singularity-free black holes and of singularity-free gravitational collapses in order to explore possible implications of the yet unknown theory of quantum gravity. This book reviews all main models of regular black holes and non-singular gravitational collapses proposed in the literature, and discuss the theoretical and observational implications of these scenarios."
+  ]
+ ],
+ [
+  "2201_06578v2",
+  "Collapse by Conditioning: Training Class-conditional GANs with Limited Data",
+  [
+   "Class-conditioning offers a direct means to control a Generative Adversarial Network (GAN) based on a discrete input variable. While necessary in many applications, the additional information provided by the class labels could even be expected to benefit the training of the GAN itself. On the contrary, we observe that class-conditioning causes mode collapse in limited data settings, where unconditional learning leads to satisfactory generative ability. Motivated by this observation, we propose a training strategy for class-conditional GANs (cGANs) that effectively prevents the observed mode-collapse by leveraging unconditional learning. Our training strategy starts with an unconditional GAN and gradually injects the class conditioning into the generator and the objective function. The proposed method for training cGANs with limited data results not only in stable training but also in generating high-quality images, thanks to the early-stage exploitation of the shared information across classes. We analyze the observed mode collapse problem in comprehensive experiments on four datasets. Our approach demonstrates outstanding results compared with state-of-the-art methods and established baselines. The code is available at https://github.com/mshahbazi72/transitional-cGAN"
+  ]
+ ],
+ [
+  "0506178v1",
+  "Advances in Multi-Dimensional Simulation of Core-Collapse Supernovae",
+  [
+   "We discuss recent advances in the radiative-hydrodynamic modeling of core collapse supernovae in multi-dimensions. A number of earlier attempts at fully radiation-hydrodynamic models utilized either the grey approximation to describe the neutrino distribution or utilized more sophisticated multigroup transport methods restricted to radial rays. In both cases these models have also neglected the O(v/c) terms that couple the radiation and matter strongly in the optically thick regions of the collapsed core. In this paper we present some recent advances that resolve some shortcomings of earlier models."
+  ]
+ ],
+ [
+  "2301_01100v1",
+  "Understanding Imbalanced Semantic Segmentation Through Neural Collapse",
+  [
+   "A recent study has shown a phenomenon called neural collapse in that the within-class means of features and the classifier weight vectors converge to the vertices of a simplex equiangular tight frame at the terminal phase of training for classification. In this paper, we explore the corresponding structures of the last-layer feature centers and classifiers in semantic segmentation. Based on our empirical and theoretical analysis, we point out that semantic segmentation naturally brings contextual correlation and imbalanced distribution among classes, which breaks the equiangular and maximally separated structure of neural collapse for both feature centers and classifiers. However, such a symmetric structure is beneficial to discrimination for the minor classes. To preserve these advantages, we introduce a regularizer on feature centers to encourage the network to learn features closer to the appealing structure in imbalanced semantic segmentation. Experimental results show that our method can bring significant improvements on both 2D and 3D semantic segmentation benchmarks. Moreover, our method ranks 1st and sets a new record (+6.8% mIoU) on the ScanNet200 test leaderboard. Code will be available at https://github.com/dvlab-research/Imbalanced-Learning."
+  ]
+ ],
+ [
+  "9810038v4",
+  "Non-occurrence of Trapped Surfaces and Black Holes in Spherical Gravitational Collapse",
+  [
+   "We point out that although the pioneering work of Oppenheimer and Snyder (OS), technically, indicated the formation of an event horizon for a collapsing homogeneous dust ball of mass $M_b$ and radius $R_b$, the Eqs. (32) and (36) of their paper actually demand that no trapped surface is formed $ 2GM_b/ R_b c^2 \\le 1$, and $M_b \\equiv 0$! Anybody may verify it. Further, by analyzing the general inhomogeneous dust solutions of Tolman in a proper physical perspective, we show that, all dust solutions are characterized by $M_b=0$. Next, for a collapsing fluid endowed with radiation pressure, we discover that the collapse equations obey the same Global Constraint $2GM /R c^2 \\le 1$ and which specifically shows that, contrary to the traditional intuitive Newtonian idea, which equates the gravitational mass ($M_b$) with the fixed baryonic mass ($M_0$), the trapped surfaces are not allowed in general theory of relativity (GTR). For continued collapse, the final gravitational mss $M_f \\to 0$ as $R\\to 0$. Thus we confirm Einstein's and Rosen's idea that Event Horizons and Schwarzschild Singularities are unphysical and can not occur in Nature. This, in turn, implies that, if there would be any continued collapse, the initial gravitational mass energy of the fluid must be radiated away $Q\\to M_i c^2$. This also implies that, gravitational collapse of massive stars should give rise to Ultra Compact Objects and emission of energy much more than what is obtained in Supernova Events"
+  ]
+ ],
+ [
+  "2001_10696v5",
+  "Spiking Inception Module for Multi-layer Unsupervised Spiking Neural Networks",
+  [
+   "Spiking Neural Network (SNN), as a brain-inspired approach, is attracting attention due to its potential to produce ultra-high-energy-efficient hardware. Competitive learning based on Spike-Timing-Dependent Plasticity (STDP) is a popular method to train an unsupervised SNN. However, previous unsupervised SNNs trained through this method are limited to a shallow network with only one learnable layer and cannot achieve satisfactory results when compared with multi-layer SNNs. In this paper, we eased this limitation by: 1)We proposed a Spiking Inception (Sp-Inception) module, inspired by the Inception module in the Artificial Neural Network (ANN) literature. This module is trained through STDP-based competitive learning and outperforms the baseline modules on learning capability, learning efficiency, and robustness. 2)We proposed a Pooling-Reshape-Activate (PRA) layer to make the Sp-Inception module stackable. 3)We stacked multiple Sp-Inception modules to construct multi-layer SNNs. Our algorithm outperforms the baseline algorithms on the hand-written digit classification task, and reaches state-of-the-art results on the MNIST dataset among the existing unsupervised SNNs."
+  ]
+ ],
+ [
+  "2307_05639v2",
+  "Learning Active Subspaces and Discovering Important Features with Gaussian Radial Basis Functions Neural Networks",
+  [
+   "Providing a model that achieves a strong predictive performance and is simultaneously interpretable by humans is one of the most difficult challenges in machine learning research due to the conflicting nature of these two objectives. To address this challenge, we propose a modification of the radial basis function neural network model by equipping its Gaussian kernel with a learnable precision matrix. We show that precious information is contained in the spectrum of the precision matrix that can be extracted once the training of the model is completed. In particular, the eigenvectors explain the directions of maximum sensitivity of the model revealing the active subspace and suggesting potential applications for supervised dimensionality reduction. At the same time, the eigenvectors highlight the relationship in terms of absolute variation between the input and the latent variables, thereby allowing us to extract a ranking of the input variables based on their importance to the prediction task enhancing the model interpretability. We conducted numerical experiments for regression, classification, and feature selection tasks, comparing our model against popular machine learning models, the state-of-the-art deep learning-based embedding feature selection techniques, and a transformer model for tabular data. Our results demonstrate that the proposed model does not only yield an attractive prediction performance compared to the competitors but also provides meaningful and interpretable results that potentially could assist the decision-making process in real-world applications. A PyTorch implementation of the model is available on GitHub at the following link. https://github.com/dannyzx/Gaussian-RBFNN"
+  ]
+ ],
+ [
+  "2611_28894v1",
+  "Topological Neural Collapse",
+  [
+   "Neural collapse (NC) predicts that, late in training, last-layer class features concentrate at their means and the means form a simplex equiangular tight frame (ETF). We ask whether NC also leaves a signature in the functional connectome of each layer: the graph of Pearson correlations between hidden-unit activations, built per class and summarized by persistent graph homology. Using deep MLPs, we observe two topological phenomena that co-occur with the well-studied geometric NC in the final layers during the terminal phase. Contrary to NC1, the split-half variability of a class connectome increases (TNC1). The mean pairwise $H_0$ distance $\\bar{D}$ between class connectomes also rises (TNC2), but unevenly across class pairs, unlike the equidistance of NC2. We find that 24-56% of last-layer units become dead for some classes yet stay active for others, which inflates $\\bar{D}$. After correcting for these units, both signatures remain elevated. These results from MNIST, Fashion-MNIST, CIFAR-10, and CIFAR-100 provide preliminary evidence that a topological mechanism may accompany the geometric signatures of NC."
+  ]
+ ],
+ [
+  "2210_02192v2",
+  "Are All Losses Created Equal: A Neural Collapse Perspective",
+  [
+   "While cross entropy (CE) is the most commonly used loss to train deep neural networks for classification tasks, many alternative losses have been developed to obtain better empirical performance. Among them, which one is the best to use is still a mystery, because there seem to be multiple factors affecting the answer, such as properties of the dataset, the choice of network architecture, and so on. This paper studies the choice of loss function by examining the last-layer features of deep networks, drawing inspiration from a recent line work showing that the global optimal solution of CE and mean-square-error (MSE) losses exhibits a Neural Collapse phenomenon. That is, for sufficiently large networks trained until convergence, (i) all features of the same class collapse to the corresponding class mean and (ii) the means associated with different classes are in a configuration where their pairwise distances are all equal and maximized. We extend such results and show through global solution and landscape analyses that a broad family of loss functions including commonly used label smoothing (LS) and focal loss (FL) exhibits Neural Collapse. Hence, all relevant losses(i.e., CE, LS, FL, MSE) produce equivalent features on training data. Based on the unconstrained feature model assumption, we provide either the global landscape analysis for LS loss or the local landscape analysis for FL loss and show that the (only!) global minimizers are neural collapse solutions, while all other critical points are strict saddles whose Hessian exhibit negative curvature directions either in the global scope for LS loss or in the local scope for FL loss near the optimal solution. The experiments further show that Neural Collapse features obtained from all relevant losses lead to largely identical performance on test data as well, provided that the network is sufficiently large and trained until convergence."
+  ]
+ ],
+ [
+  "2212_12206v4",
+  "Understanding and Improving Transfer Learning of Deep Models via Neural Collapse",
+  [
+   "With the ever-increasing complexity of large-scale pre-trained models coupled with a shortage of labeled data for downstream training, transfer learning has become the primary approach in many fields, including natural language processing, computer vision, and multi-modal learning. Despite recent progress, the fine-tuning process for large-scale pre-trained models in vision still mostly relies on trial and error. This work investigates the relationship between neural collapse (NC) and transfer learning for classification problems. NC is an intriguing while prevalent phenomenon that has been recently discovered in terms of the final-layer features and linear classifiers of trained neural networks. Specifically, during the terminal phase of training, NC implies that the variability of the features within each class diminishes to zero, while the means of features between classes are maximally and equally distanced. In this work, we examine the NC attributes of pre-trained models on both downstream and source data for transfer learning, and we find strong correlation between feature collapse and downstream performance. In particular, we discovered a systematic pattern that emerges when linear probing pre-trained models on downstream training data: the more feature collapse of pre-trained models on downstream training data, the higher the transfer accuracy. Additionally, we also studied the relationship between NC and transfer accuracy on the source data. Moreover, these findings allow us to develop a principled, parameter-efficient fine-tuning method that employs skip-connection to induce the last-layer feature collapse on downstream data. Our proposed fine-tuning methods deliver good performances while reducing fine-tuning parameters by at least 90% and mitigating overfitting in situations especially when the downstream data is scarce."
+  ]
+ ],
+ [
+  "1512_00242v1",
+  "Towards Dropout Training for Convolutional Neural Networks",
+  [
+   "Recently, dropout has seen increasing use in deep learning. For deep convolutional neural networks, dropout is known to work well in fully-connected layers. However, its effect in convolutional and pooling layers is still not clear. This paper demonstrates that max-pooling dropout is equivalent to randomly picking activation based on a multinomial distribution at training time. In light of this insight, we advocate employing our proposed probabilistic weighted pooling, instead of commonly used max-pooling, to act as model averaging at test time. Empirical evidence validates the superiority of probabilistic weighted pooling. We also empirically show that the effect of convolutional dropout is not trivial, despite the dramatically reduced possibility of over-fitting due to the convolutional architecture. Elaborately designing dropout training simultaneously in max-pooling and fully-connected layers, we achieve state-of-the-art performance on MNIST, and very competitive results on CIFAR-10 and CIFAR-100, relative to other approaches without data augmentation. Finally, we compare max-pooling dropout and stochastic pooling, both of which introduce stochasticity based on multinomial distributions at pooling stage."
+  ]
+ ],
+ [
+  "2402_03426v3",
+  "Primordial Black Holes from Axion Domain Wall Collapse",
+  [
+   "The QCD axion can solve the Strong CP Problem and be the dark matter of our universe. If the PQ symmetry breaking scale associated with the axion is below the inflationary reheating temperature, axion strings and domain walls populate the universe. Most of these strings and walls decay away into axion dark matter, but a small subset of the walls will be self-enclosed surfaces that are not attached to any strings. These enclosed walls can collapse in on themselves, compressing a large amount of energy into a small volume and potentially forming primordial black holes (PBHs). We study the number density and dynamics of these self-enclosed walls, taking into account their size distribution, Hubble expansion, asphericities, and all stages of domain wall dynamics using a combination of semi-analytic and numerical approaches. We find that axion models with a high axion decay constant $f_a$, such as those of interest in early matter-dominated cosmologies, yield a PBH abundance potentially observable by future gravitational lensing surveys. We note that the formalism developed here is also useful for predicting relic PBH abundances in other models that exhibit unstable domain walls."
+  ]
+ ],
+ [
+  "1905_05095v3",
+  "Do Kernel and Neural Embeddings Help in Training and Generalization?",
+  [
+   "Recent results on optimization and generalization properties of neural networks showed that in a simple two-layer network, the alignment of the labels to the eigenvectors of the corresponding Gram matrix determines the convergence of the optimization during training. Such analyses also provide upper bounds on the generalization error. We experimentally investigate the implications of these results to deeper networks via embeddings. We regard the layers preceding the final hidden layer as producing different representations of the input data which are then fed to the two-layer model. We show that these representations improve both optimization and generalization. In particular, we investigate three kernel representations when fed to the final hidden layer: the Gaussian kernel and its approximation by random Fourier features, kernels designed to imitate representations produced by neural networks and finally an optimal kernel designed to align the data with target labels. The approximated representations induced by these kernels are fed to the neural network and the optimization and generalization properties of the final model are evaluated and compared."
+  ]
+ ],
+ [
+  "2310_00451v2",
+  "On the Role of Neural Collapse in Meta Learning Models for Few-shot Learning",
+  [
+   "Meta-learning frameworks for few-shot learning aims to learn models that can learn new skills or adapt to new environments rapidly with a few training examples. This has led to the generalizability of the developed model towards new classes with just a few labelled samples. However these networks are seen as black-box models and understanding the representations learnt under different learning scenarios is crucial. Neural collapse ($\\mathcal{NC}$) is a recently discovered phenomenon which showcases unique properties at the network proceeds towards zero loss. The input features collapse to their respective class means, the class means form a Simplex equiangular tight frame (ETF) where the class means are maximally distant and linearly separable, and the classifier acts as a simple nearest neighbor classifier. While these phenomena have been observed in simple classification networks, this study is the first to explore and understand the properties of neural collapse in meta learning frameworks for few-shot learning. We perform studies on the Omniglot dataset in the few-shot setting and study the neural collapse phenomenon. We observe that the learnt features indeed have the trend of neural collapse, especially as model size grows, but to do not necessarily showcase the complete collapse as measured by the $\\mathcal{NC}$ properties."
+  ]
+ ],
+ [
+  "2512_21845v1",
+  "Scalable Class-Incremental Learning Based on Parametric Neural Collapse",
+  [
+   "Incremental learning often encounter challenges such as overfitting to new data and catastrophic forgetting of old data. Existing methods can effectively extend the model for new tasks while freezing the parameters of the old model, but ignore the necessity of structural efficiency to lead to the feature difference between modules and the class misalignment due to evolving class distributions. To address these issues, we propose scalable class-incremental learning based on parametric neural collapse (SCL-PNC) that enables demand-driven, minimal-cost backbone expansion by adapt-layer and refines the static into a dynamic parametric Equiangular Tight Frame (ETF) framework according to incremental class. This method can efficiently handle the model expansion question with the increasing number of categories in real-world scenarios. Additionally, to counteract feature drift in serial expansion models, the parallel expansion framework is presented with a knowledge distillation algorithm to align features across expansion modules. Therefore, SCL-PNC can not only design a dynamic and extensible ETF classifier to address class misalignment due to evolving class distributions, but also ensure feature consistency by an adapt-layer with knowledge distillation between extended modules. By leveraging neural collapse, SCL-PNC induces the convergence of the incremental expansion model through a structured combination of the expandable backbone, adapt-layer, and the parametric ETF classifier. Experiments on standard benchmarks demonstrate the effectiveness and efficiency of our proposed method. Our code is available at https://github.com/zhangchuangxin71-cyber/dynamic_ ETF2. Keywords: Class incremental learning; Catastrophic forgetting; Neural collapse;Knowledge distillation; Expanded model."
+  ]
+ ],
+ [
+  "2405_17816v2",
+  "Pursuing Feature Separation based on Neural Collapse for Out-of-Distribution Detection",
+  [
+   "In the open world, detecting out-of-distribution (OOD) data, whose labels are disjoint with those of in-distribution (ID) samples, is important for reliable deep neural networks (DNNs). To achieve better detection performance, one type of approach proposes to fine-tune the model with auxiliary OOD datasets to amplify the difference between ID and OOD data through a separation loss defined on model outputs. However, none of these studies consider enlarging the feature disparity, which should be more effective compared to outputs. The main difficulty lies in the diversity of OOD samples, which makes it hard to describe their feature distribution, let alone design losses to separate them from ID features. In this paper, we neatly fence off the problem based on an aggregation property of ID features named Neural Collapse (NC). NC means that the penultimate features of ID samples within a class are nearly identical to the last layer weight of the corresponding class. Based on this property, we propose a simple but effective loss called Separation Loss, which binds the features of OOD data in a subspace orthogonal to the principal subspace of ID features formed by NC. In this way, the features of ID and OOD samples are separated by different dimensions. By optimizing the feature separation loss rather than purely enlarging output differences, our detection achieves SOTA performance on CIFAR10, CIFAR100 and ImageNet benchmarks without any additional data augmentation or sampling, demonstrating the importance of feature separation in OOD detection. Code is available at https://github.com/Wuyingwen/Pursuing-Feature-Separation-for-OOD-Detection."
+  ]
+ ],
+ [
+  "1506_08473v3",
+  "Beating the Perils of Non-Convexity: Guaranteed Training of Neural Networks using Tensor Methods",
+  [
+   "Training neural networks is a challenging non-convex optimization problem, and backpropagation or gradient descent can get stuck in spurious local optima. We propose a novel algorithm based on tensor decomposition for guaranteed training of two-layer neural networks. We provide risk bounds for our proposed method, with a polynomial sample complexity in the relevant parameters, such as input dimension and number of neurons. While learning arbitrary target functions is NP-hard, we provide transparent conditions on the function and the input for learnability. Our training method is based on tensor decomposition, which provably converges to the global optimum, under a set of mild non-degeneracy conditions. It consists of simple embarrassingly parallel linear and multi-linear operations, and is competitive with standard stochastic gradient descent (SGD), in terms of computational complexity. Thus, we propose a computationally efficient method with guaranteed risk bounds for training neural networks with one hidden layer."
+  ]
+ ],
+ [
+  "1806_00393v1",
+  "Core collapse with magnetic fields and rotation",
+  [
+   "We study the effects of magnetic fields and rotation on the core collapse of a star of an initial mass of M = 20 solar masses using axisymmetric simulations coupling special relativistic magnetohydrodynamics, an approximately relativistic gravitational potential, and spectral neutrino transport. We compare models of the same core with different, artificially added profiles of rotation and magnetic field. A model with weak field and slow rotation does not produce an explosion, while stronger fields and fast rotation open the possibility of explosions. Whereas the neutrino luminosities of the exploding models are the same as or even less than those of the non-exploding model, magnetic fields locally in equipartition with the gas pressure provide a strong contribution to the shock revival and the acceleration of bipolar outflows. Among the amplification processes generating such strong fields, we find the magneto-rotational instability. However, our limited grid resolution allows us to find it only in limited regions of the model with the strongest pre-collapse field ($10^{11}$ G) and fastest rotation."
+  ]
+ ],
+ [
+  "0506313v1",
+  "Issues with Core-Collapse Supernova Progenitor Models",
+  [
+   "The status of core collapse supernoova progenitor models is reviewed with a focus on some of the current uncertainties arising from the difficulties of modeling important macrophysics and microphysics. In particular, I look at issues concerned with modeling convection, the implications of the still uncertain 12C(alpha,gamma)16O reaction rate, the uncertainties involved with the incorporation of mass loss, rotation, and magnetic fields in the stellar models, and the possible generation of global instabilities in stellar models at the late evolutionary stages."
+  ]
+ ],
+ [
+  "2311_07444v2",
+  "On the Robustness of Neural Collapse and the Neural Collapse of Robustness",
+  [
+   "Neural Collapse refers to the curious phenomenon in the end of training of a neural network, where feature vectors and classification weights converge to a very simple geometrical arrangement (a simplex). While it has been observed empirically in various cases and has been theoretically motivated, its connection with crucial properties of neural networks, like their generalization and robustness, remains unclear. In this work, we study the stability properties of these simplices. We find that the simplex structure disappears under small adversarial attacks, and that perturbed examples \"leap\" between simplex vertices. We further analyze the geometry of networks that are optimized to be robust against adversarial perturbations of the input, and find that Neural Collapse is a pervasive phenomenon in these cases as well, with clean and perturbed representations forming aligned simplices, and giving rise to a robust simple nearest-neighbor classifier. By studying the propagation of the amount of collapse inside the network, we identify novel properties of both robust and non-robust machine learning models, and show that earlier, unlike later layers maintain reliable simplices on perturbed data. Our code is available at https://github.com/JingtongSu/robust_neural_collapse ."
+  ]
+ ],
+ [
+  "2603_20587v1",
+  "Neural collapse in the orthoplex regime",
+  [
+   "When training a neural network for classification, the feature vectors of the training set are known to collapse to the vertices of a regular simplex, provided the dimension $d$ of the feature space and the number $n$ of classes satisfies $n\\leq d+1$. This phenomenon is known as neural collapse. For other applications like language models, one instead takes $n\\gg d$. Here, the neural collapse phenomenon still occurs, but with different emergent geometric figures. We characterize these geometric figures in the orthoplex regime where $d+2\\leq n\\leq 2d$. The techniques in our analysis primarily involve Radon's theorem and convexity."
+  ]
+ ],
+ [
+  "2411_17278v1",
+  "The Exploration of Neural Collapse under Imbalanced Data",
+  [
+   "Neural collapse, a newly identified characteristic, describes a property of solutions during model training. In this paper, we explore neural collapse in the context of imbalanced data. We consider the $L$-extended unconstrained feature model with a bias term and provide a theoretical analysis of global minimizer. Our findings include: (1) Features within the same class converge to their class mean, similar to both the balanced case and the imbalanced case without bias. (2) The geometric structure is mainly on the left orthonormal transformation of the product of $L$ linear classifiers and the right transformation of the class-mean matrix. (3) Some rows of the left orthonormal transformation of the product of $L$ linear classifiers collapse to zeros and others are orthogonal, which relies on the singular values of $\\hat Y=(I_K-1/N\\mathbf{n}1^\\top_K)D$, where $K$ is class size, $\\mathbf{n}$ is the vector of sample size for each class, $D$ is the diagonal matrix whose diagonal entries are given by $\\sqrt{\\mathbf{n}}$. Similar results are for the columns of the right orthonormal transformation of the product of class-mean matrix and $D$. (4) The $i$-th row of the left orthonormal transformation of the product of $L$ linear classifiers aligns with the $i$-th column of the right orthonormal transformation of the product of class-mean matrix and $D$. (5) We provide the estimation of singular values about $\\hat Y$. Our numerical experiments support these theoretical findings."
+  ]
+ ],
+ [
+  "2307_12190v1",
+  "Gravitational Collapse with Torsion and Universe in a Black Hole",
+  [
+   "We consider gravitational collapse of a sphere of a fluid with torsion generated by spin, which forms a black hole. We use the Tolman metric and the Einstein$-$Cartan field equations with a relativistic spin fluid as a source. We show that gravitational repulsion of torsion prevents a singularity, replacing it with a nonsingular bounce. Quantum particle creation during contraction prevents shear from overcoming torsion. Particle creation during expansion can generate a finite period of inflation and produce large amounts of matter. The resulting closed universe on the other side of the event horizon may have several bounces. Such a universe is oscillatory, with each cycle larger than the preceding cycle, until it reaches a size at which dark energy dominates and expands indefinitely. Our universe might have therefore originated from a black hole existing in another universe."
+  ]
+ ],
+ [
+  "2604_00230v3",
+  "Neural Collapse Dynamics: Depth, Activation, Regularisation, and Feature Norm Threshold",
+  [
+   "Neural collapse (NC) -- the convergence of penultimate-layer features to a simplex equiangular tight frame -- is well understood at equilibrium, but the dynamics governing its onset remain poorly characterised. We identify a simple and predictive regularity: NC occurs when the mean feature norm reaches a model-dataset-specific critical value, fn*, that is largely invariant to training conditions. This value concentrates tightly within each (model, dataset) pair (CV < 8%); training dynamics primarily affect the rate at which fn approaches fn*, rather than the value itself. In standard training trajectories, the crossing of fn below fn* consistently precedes NC onset, providing a practical predictor with a mean lead time of 62 epochs (MAE 24 epochs). A direct intervention experiment confirms fn* is a stable attractor of the gradient flow -- perturbations to feature scale are self-corrected during training, with convergence to the same value regardless of direction (p>0.2). Completing the (architecture)x(dataset) grid reveals the paper's strongest result: ResNet-20 on MNIST gives fn* = 5.867 -- a +458% architecture effect versus only +68% on CIFAR-10. The grid is strongly non-additive; fn* cannot be decomposed into independent architecture and dataset contributions. Four structural regularities emerge: (1) depth has a non-monotonic effect on collapse speed; (2) activation jointly determines both collapse speed and fn*; (3) weight decay defines a three-regime phase diagram -- too little slows, an optimal range is fastest, and too much prevents collapse; (4) width monotonically accelerates collapse while shifting fn* by at most 13%. These results establish feature-norm dynamics as an actionable diagnostic for predicting NC timing, suggesting that norm-threshold behaviour is a general mechanism underlying delayed representational reorganisation in deep networks."
+  ]
+ ],
+ [
+  "2611_38571v1",
+  "SLAI T-Rex-V2: Full-Stack Post-Training, RL Infrastructure, and Agentic Modeling for Operations Research on Ascend SuperPOD",
+  [
+   "Solving practical operations research (OR) problems requires translating ambiguous natural-language descriptions into exact mathematical formulations and executable solver code. We present SLAI T-Rex-V2, an OR modeling system built on DeepSeek-V4-Flash and Huawei Ascend SuperPOD. Guided by failure modes surfaced through repeated base-model sampling, we construct a solver-verified data synthesis pipeline and post-train SLAI T-Rex-V2 via cold-start SFT and multi-stage reinforcement learning. On our expert-curated SLAI-OR-Bench and SLAI-OR-Bench-Hard benchmarks, single-turn accuracy improves from 38.26% to 50.86% (+5.82 and +6.59 points over GPT-6.1-Sol and Claude Opus 5.5) and from 26.88% to 35.89%, slightly surpassing single-draw frontier baselines. Beyond single-turn generation, pairing the base model with a lightweight solver-in-the-loop agent harness lifts SLAI-OR-Bench-Hard accuracy to 40.86%, reaching 49.46% with reusable general OR skills and 55.48% with benchmark-tailored priors. To sustain efficient and stable MoE reinforcement learning on Ascend, we further prevent training-inference numerical drift from triggering RL collapse, cut rollout token generation by 82.5% through calibrated trajectory reuse, accelerate low-concurrency OR serving with native multi-token prediction, and scale agentic RL for NPU kernel optimization."
+  ]
+ ],
+ [
+  "1806_04175v1",
+  "Global Comparison of Core-Collapse Supernova Simulations in Spherical Symmetry",
+  [
+   "We present a comparison between several simulation codes designed to study the core-collapse supernova mechanism. We pay close attention to controlling the initial conditions and input physics in order to ensure a meaningful and informative comparison. Our goal is three-fold. First, we aim to demonstrate the current level of agreement between various groups studying the core-collapse supernova central engine. Second, we desire to form a strong basis for future simulation codes and methods to compare to. Lastly, we want this work to be a stepping stone for future work exploring more complex simulations of core-collapse supernovae, i.e., simulations in multiple dimensions and simulations with modern neutrino and nuclear physics. We compare the early (first ~500ms after core bounce) spherically-symmetric evolution of a 20 solar mass progenitor star from six different core-collapse supernovae codes: 3DnSNe-IDSA, AGILE-BOLTZTRAN, FLASH, F{\\sc{ornax}}, GR1D, and PROMETHEUS-VERTEX. Given the diversity of neutrino transport and hydrodynamic methods employed, we find excellent agreement in many critical quantities, including the shock radius evolution and the amount of neutrino heating. Our results provide an excellent starting point from which to extend this comparison to higher dimensions and compare the development of hydrodynamic instabilities that are crucial to the supernova explosion mechanism, such as turbulence and convection."
+  ]
+ ],
+ [
+  "2306_14753v1",
+  "The Deep Arbitrary Polynomial Chaos Neural Network or how Deep Artificial Neural Networks could benefit from Data-Driven Homogeneous Chaos Theory",
+  [
+   "Artificial Intelligence and Machine learning have been widely used in various fields of mathematical computing, physical modeling, computational science, communication science, and stochastic analysis. Approaches based on Deep Artificial Neural Networks (DANN) are very popular in our days. Depending on the learning task, the exact form of DANNs is determined via their multi-layer architecture, activation functions and the so-called loss function. However, for a majority of deep learning approaches based on DANNs, the kernel structure of neural signal processing remains the same, where the node response is encoded as a linear superposition of neural activity, while the non-linearity is triggered by the activation functions. In the current paper, we suggest to analyze the neural signal processing in DANNs from the point of view of homogeneous chaos theory as known from polynomial chaos expansion (PCE). From the PCE perspective, the (linear) response on each node of a DANN could be seen as a $1^{st}$ degree multi-variate polynomial of single neurons from the previous layer, i.e. linear weighted sum of monomials. From this point of view, the conventional DANN structure relies implicitly (but erroneously) on a Gaussian distribution of neural signals. Additionally, this view revels that by design DANNs do not necessarily fulfill any orthogonality or orthonormality condition for a majority of data-driven applications. Therefore, the prevailing handling of neural signals in DANNs could lead to redundant representation as any neural signal could contain some partial information from other neural signals. To tackle that challenge, we suggest to employ the data-driven generalization of PCE theory known as arbitrary polynomial chaos (aPC) to construct a corresponding multi-variate orthonormal representations on each node of a DANN to obtain Deep arbitrary polynomial chaos neural networks."
+  ]
+ ],
+ [
+  "2402_13728v6",
+  "Average gradient outer product as a mechanism for deep neural collapse",
+  [
+   "Deep Neural Collapse (DNC) refers to the surprisingly rigid structure of the data representations in the final layers of Deep Neural Networks (DNNs). Though the phenomenon has been measured in a variety of settings, its emergence is typically explained via data-agnostic approaches, such as the unconstrained features model. In this work, we introduce a data-dependent setting where DNC forms due to feature learning through the average gradient outer product (AGOP). The AGOP is defined with respect to a learned predictor and is equal to the uncentered covariance matrix of its input-output gradients averaged over the training dataset. The Deep Recursive Feature Machine (Deep RFM) is a method that constructs a neural network by iteratively mapping the data with the AGOP and applying an untrained random feature map. We demonstrate empirically that DNC occurs in Deep RFM across standard settings as a consequence of the projection with the AGOP matrix computed at each layer. Further, we theoretically explain DNC in Deep RFM in an asymptotic setting and as a result of kernel learning. We then provide evidence that this mechanism holds for neural networks more generally. In particular, we show that the right singular vectors and values of the weights can be responsible for the majority of within-class variability collapse for DNNs trained in the feature learning regime. As observed in recent work, this singular structure is highly correlated with that of the AGOP."
+  ]
+ ],
+ [
+  "2305_16162v1",
+  "Feature Collapse",
+  [
+   "We formalize and study a phenomenon called feature collapse that makes precise the intuitive idea that entities playing a similar role in a learning task receive similar representations. As feature collapse requires a notion of task, we leverage a simple but prototypical NLP task to study it. We start by showing experimentally that feature collapse goes hand in hand with generalization. We then prove that, in the large sample limit, distinct words that play identical roles in this NLP task receive identical local feature representations in a neural network. This analysis reveals the crucial role that normalization mechanisms, such as LayerNorm, play in feature collapse and in generalization."
+  ]
+ ],
+ [
+  "2412_00884v1",
+  "Leveraging Intermediate Neural Collapse with Simplex ETFs for Efficient Deep Neural Networks",
+  [
+   "Neural collapse is a phenomenon observed during the terminal phase of neural network training, characterized by the convergence of network activations, class means, and linear classifier weights to a simplex equiangular tight frame (ETF), a configuration of vectors that maximizes mutual distance within a subspace. This phenomenon has been linked to improved interpretability, robustness, and generalization in neural networks. However, its potential to guide neural network training and regularization remains underexplored. Previous research has demonstrated that constraining the final layer of a neural network to a simplex ETF can reduce the number of trainable parameters without sacrificing model accuracy. Furthermore, deep fully connected networks exhibit neural collapse not only in the final layer but across all layers beyond a specific effective depth. Using these insights, we propose two novel training approaches: Adaptive-ETF, a generalized framework that enforces simplex ETF constraints on all layers beyond the effective depth, and ETF-Transformer, which applies simplex ETF constraints to the feedforward layers within transformer blocks. We show that these approaches achieve training and testing performance comparable to those of their baseline counterparts while significantly reducing the number of learnable parameters."
+  ]
+ ],
+ [
+  "2012_04128v1",
+  "Direct Numerical Simulation of the Moist Stably Stratified Surface Layer: Turbulence and Fog Formation",
+  [
+   "We investigate the effects of condensation and liquid water loading on the stably stratified surface layer, with an eye towards understanding the influence of turbulent mixing on fog formation. Direct numerical simulations (DNS) of dry and moist open channel flows are conducted, where in both a constant cooling rate is applied at the ground to mimic longwave radiative cooling. Depending on the cooling rate, it can lead to either turbulent (weakly stable) or laminar (very stable) flows. Compared to the completely dry case, the condensation of liquid water in the moist case enables slightly higher cooling rates to be achieved before leading to turbulence collapse. In the very stable cases, runaway cooling leads to the substantial condensation of liquid water close to the ground and fog (visibility less than 1 km) results over much of the domain. In the weakly stable cases, turbulent mixing narrowly yields visibilities of 1 km close to the ground over a similar time period. However, despite the idealized nature of the system, the present results suggest that turbulence impedes, although will not necessarily inhibit, fog formation. A possible mechanism for fog formation within turbulent flows is identified, wherein regions of increased liquid water content form within the low-speed streaks of the near-wall cycle. These streaks are energized in the moist cases due to reduced dissipation of turbulence kinetic energy compared to the dry case, although in both cases the streaks are less energetic and persistent than in neutrally stratified flow."
+  ]
+ ],
+ [
+  "2611_06022v2",
+  "Who Pays for the Knowledge Models Copy? Model Collapse as Lossy Transmission and Rogers' Paradox",
+  [
+   "Generative models trained on the output of earlier models lose knowledge across generations, rare knowledge first. The remedies that work all bring in information from outside the loop, such as fresh human data, verifiers, or curators, and the theory of model collapse treats that supply as given. We argue that cultural evolution has a theory of the supply, and that it distinguishes two ways copying loses knowledge. In a fixed world, copies are lossy, as in Henrich's account of skill loss in small populations. In a changing world, even perfect copies go stale, which is Rogers' paradox. We write both as one chain with separately measurable parameters and test it on lineages of language models (word trigrams and a character transformer on two books, and OPT-125m on wikitext-2, on arXiv abstracts written after its pretraining, and on a world of 2,000 fictional facts that change at a set rate). In a fixed world, neutral drift on word frequencies predicts, with no free parameter, the rare-word coverage of every trigram lineage to within 0.03. In the fact world, the model's accuracy falls and its outdated answers rise with the rate of change; the chain calibrated on the static world predicts both for mid- and low-frequency facts to within 0.03 on average, with the rate of change set, not fitted. Models that inherit their weights keep more in a static world and carry more outdated facts in a changing one, as Rogers' theory says of individual memory. Finally we close the loop with the people who write the data. When they can ask the model instead of finding out, the model ends up exactly as reliable as finding out is costly, and in both regimes someone must keep paying to learn; we give the share in closed form, extend it to lossy copying, heterogeneous costs, aggregating models, and users who check, and show when checking is a stable way out."
+  ]
+ ],
+ [
+  "2104_00035v1",
+  "Strengthening the Training of Convolutional Neural Networks By Using Walsh Matrix",
+  [
+   "DNN structures are continuously developing and achieving high performances in classification problems. Also, it is observed that success rates obtained with DNNs are higher than those obtained with traditional neural networks. In addition, one of the advantages of DNNs is that there is no need to spend an extra effort to determine the features; the CNN automatically extracts the features from the dataset during the training. Besides their benefits, the DNNs have the following three major drawbacks among the others: (i) Researchers have struggled with over-fitting and under-fitting issues in the training of DNNs, (ii) determination of even a coarse structure for the DNN may take days, and (iii) most of the time, the proposed network structure is too large to be too bulky to be used in real time applications. We have modified the training and structure of DNN to increase the classification performance, to decrease the number of nodes in the structure, and to be used with less number of hyper parameters. A minimum distance network (MDN) following the last layer of the convolutional neural network (CNN) is used as the classifier instead of a fully connected neural network (FCNN). In order to strengthen the training of the CNN, we suggest employing Walsh function. We tested the performances of the proposed DNN (named as DivFE) on the classification of ECG, EEG, heart sound, detection pneumonia in X-ray chest images, detection of BGA solder defects, and patterns of benchmark datasets (MNIST, IRIS, CIFAR10 and CIFAR20). In different areas, it has been observed that a higher classification performance was obtained by using the DivFE with less number of nodes."
+  ]
+ ],
+ [
+  "1609_04846v1",
+  "A Tutorial about Random Neural Networks in Supervised Learning",
+  [
+   "Random Neural Networks (RNNs) are a class of Neural Networks (NNs) that can also be seen as a specific type of queuing network. They have been successfully used in several domains during the last 25 years, as queuing networks to analyze the performance of resource sharing in many engineering areas, as learning tools and in combinatorial optimization, where they are seen as neural systems, and also as models of neurological aspects of living beings. In this article we focus on their learning capabilities, and more specifically, we present a practical guide for using the RNN to solve supervised learning problems. We give a general description of these models using almost indistinctly the terminology of Queuing Theory and the neural one. We present the standard learning procedures used by RNNs, adapted from similar well-established improvements in the standard NN field. We describe in particular a set of learning algorithms covering techniques based on the use of first order and, then, of second order derivatives. We also discuss some issues related to these objects and present new perspectives about their use in supervised learning problems. The tutorial describes their most relevant applications, and also provides a large bibliography."
+  ]
+ ],
+ [
+  "2308_01746v1",
+  "Neural Collapse Terminus: A Unified Solution for Class Incremental Learning and Its Variants",
+  [
+   "How to enable learnability for new classes while keeping the capability well on old classes has been a crucial challenge for class incremental learning. Beyond the normal case, long-tail class incremental learning and few-shot class incremental learning are also proposed to consider the data imbalance and data scarcity, respectively, which are common in real-world implementations and further exacerbate the well-known problem of catastrophic forgetting. Existing methods are specifically proposed for one of the three tasks. In this paper, we offer a unified solution to the misalignment dilemma in the three tasks. Concretely, we propose neural collapse terminus that is a fixed structure with the maximal equiangular inter-class separation for the whole label space. It serves as a consistent target throughout the incremental training to avoid dividing the feature space incrementally. For CIL and LTCIL, we further propose a prototype evolving scheme to drive the backbone features into our neural collapse terminus smoothly. Our method also works for FSCIL with only minor adaptations. Theoretical analysis indicates that our method holds the neural collapse optimality in an incremental fashion regardless of data imbalance or data scarcity. We also design a generalized case where we do not know the total number of classes and whether the data distribution is normal, long-tail, or few-shot for each coming session, to test the generalizability of our method. Extensive experiments with multiple datasets are conducted to demonstrate the effectiveness of our unified solution to all the three tasks and the generalized case."
+  ]
+ ],
+ [
+  "2405_05587v2",
+  "Navigate Beyond Shortcuts: Debiased Learning through the Lens of Neural Collapse",
+  [
+   "Recent studies have noted an intriguing phenomenon termed Neural Collapse, that is, when the neural networks establish the right correlation between feature spaces and the training targets, their last-layer features, together with the classifier weights, will collapse into a stable and symmetric structure. In this paper, we extend the investigation of Neural Collapse to the biased datasets with imbalanced attributes. We observe that models will easily fall into the pitfall of shortcut learning and form a biased, non-collapsed feature space at the early period of training, which is hard to reverse and limits the generalization capability. To tackle the root cause of biased classification, we follow the recent inspiration of prime training, and propose an avoid-shortcut learning framework without additional training complexity. With well-designed shortcut primes based on Neural Collapse structure, the models are encouraged to skip the pursuit of simple shortcuts and naturally capture the intrinsic correlations. Experimental results demonstrate that our method induces better convergence properties during training, and achieves state-of-the-art generalization performance on both synthetic and real-world biased datasets. Our code is available at https://github.com/RachelWolowitz/Navigate-beyond-Shortcuts/tree/main."
+  ]
+ ],
+ [
+  "2504_18437v1",
+  "Enhancing Pre-Trained Model-Based Class-Incremental Learning through Neural Collapse",
+  [
+   "Class-Incremental Learning (CIL) is a critical capability for real-world applications, enabling learning systems to adapt to new tasks while retaining knowledge from previous ones. Recent advancements in pre-trained models (PTMs) have significantly advanced the field of CIL, demonstrating superior performance over traditional methods. However, understanding how features evolve and are distributed across incremental tasks remains an open challenge. In this paper, we propose a novel approach to modeling feature evolution in PTM-based CIL through the lens of neural collapse (NC), a striking phenomenon observed in the final phase of training, which leads to a well-separated, equiangular feature space. We explore the connection between NC and CIL effectiveness, showing that aligning feature distributions with the NC geometry enhances the ability to capture the dynamic behavior of continual learning. Based on this insight, we introduce Neural Collapse-inspired Pre-Trained Model-based CIL (NCPTM-CIL), a method that dynamically adjusts the feature space to conform to the elegant NC structure, thereby enhancing the continual learning process. Extensive experiments demonstrate that NCPTM-CIL outperforms state-of-the-art methods across four benchmark datasets. Notably, when initialized with ViT-B/16-IN1K, NCPTM-CIL surpasses the runner-up method by 6.73% on VTAB, 1.25% on CIFAR-100, and 2.5% on OmniBenchmark."
+  ]
+ ],
+ [
+  "2301_00537v1",
+  "Posterior Collapse and Latent Variable Non-identifiability",
+  [
+   "Variational autoencoders model high-dimensional data by positing low-dimensional latent variables that are mapped through a flexible distribution parametrized by a neural network. Unfortunately, variational autoencoders often suffer from posterior collapse: the posterior of the latent variables is equal to its prior, rendering the variational autoencoder useless as a means to produce meaningful representations. Existing approaches to posterior collapse often attribute it to the use of neural networks or optimization issues due to variational approximation. In this paper, we consider posterior collapse as a problem of latent variable non-identifiability. We prove that the posterior collapses if and only if the latent variables are non-identifiable in the generative model. This fact implies that posterior collapse is not a phenomenon specific to the use of flexible distributions or approximate inference. Rather, it can occur in classical probabilistic models even with exact inference, which we also demonstrate. Based on these results, we propose a class of latent-identifiable variational autoencoders, deep generative models which enforce identifiability without sacrificing flexibility. This model class resolves the problem of latent variable non-identifiability by leveraging bijective Brenier maps and parameterizing them with input convex neural networks, without special variational inference objectives or optimization tricks. Across synthetic and real datasets, latent-identifiable variational autoencoders outperform existing methods in mitigating posterior collapse and providing meaningful representations of the data."
+  ]
+ ],
+ [
+  "2011_06220v3",
+  "Artificial Neural Variability for Deep Learning: On Overfitting, Noise Memorization, and Catastrophic Forgetting",
+  [
+   "Deep learning is often criticized by two serious issues which rarely exist in natural nervous systems: overfitting and catastrophic forgetting. It can even memorize randomly labelled data, which has little knowledge behind the instance-label pairs. When a deep network continually learns over time by accommodating new tasks, it usually quickly overwrites the knowledge learned from previous tasks. Referred to as the {\\it neural variability}, it is well-known in neuroscience that human brain reactions exhibit substantial variability even in response to the same stimulus. This mechanism balances accuracy and plasticity/flexibility in the motor learning of natural nervous systems. Thus it motivates us to design a similar mechanism named {\\it artificial neural variability} (ANV), which helps artificial neural networks learn some advantages from ``natural'' neural networks. We rigorously prove that ANV plays as an implicit regularizer of the mutual information between the training data and the learned model. This result theoretically guarantees ANV a strictly improved generalizability, robustness to label noise, and robustness to catastrophic forgetting. We then devise a {\\it neural variable risk minimization} (NVRM) framework and {\\it neural variable optimizers} to achieve ANV for conventional network architectures in practice. The empirical studies demonstrate that NVRM can effectively relieve overfitting, label noise memorization, and catastrophic forgetting at negligible costs. \\footnote{Code: \\url{https://github.com/zeke-xie/artificial-neural-variability-for-deep-learning}."
+  ]
+ ],
+ [
+  "2203_09081v3",
+  "Inducing Neural Collapse in Imbalanced Learning: Do We Really Need a Learnable Classifier at the End of Deep Neural Network?",
+  [
+   "Modern deep neural networks for classification usually jointly learn a backbone for representation and a linear classifier to output the logit of each class. A recent study has shown a phenomenon called neural collapse that the within-class means of features and the classifier vectors converge to the vertices of a simplex equiangular tight frame (ETF) at the terminal phase of training on a balanced dataset. Since the ETF geometric structure maximally separates the pair-wise angles of all classes in the classifier, it is natural to raise the question, why do we spend an effort to learn a classifier when we know its optimal geometric structure? In this paper, we study the potential of learning a neural network for classification with the classifier randomly initialized as an ETF and fixed during training. Our analytical work based on the layer-peeled model indicates that the feature learning with a fixed ETF classifier naturally leads to the neural collapse state even when the dataset is imbalanced among classes. We further show that in this case the cross entropy (CE) loss is not necessary and can be replaced by a simple squared loss that shares the same global optimality but enjoys a better convergence property. Our experimental results show that our method is able to bring significant improvements with faster convergence on multiple imbalanced datasets."
+  ]
+ ],
+ [
+  "2409_16767v2",
+  "Exploring Information-Theoretic Metrics Associated with Neural Collapse in Supervised Training",
+  [
+   "In this paper, we introduce matrix entropy as an analytical tool for studying supervised learning, investigating the information content of data representations and classification head vectors, as well as the dynamic interactions between them during the supervised learning process. Our experimental results reveal that matrix entropy effectively captures the variations in information content of data representations and classification head vectors as neural networks approach Neural Collapse during supervised training, while also serving as a robust metric for measuring similarity among data samples. Leveraging this property, we propose Cross-Model Alignment (CMA) loss to optimize the fine-tuning of pretrained models. To characterize the dynamics of neural networks nearing the Neural Collapse state, we introduce two novel metrics: the Matrix Mutual Information Ratio (MIR) and the Matrix Entropy Difference Ratio (HDR), which quantitatively assess the interactions between data representations and classification heads in supervised learning, with theoretical optimal values derived under the Neural Collapse state. Our experiments demonstrate that MIR and HDR effectively explain various phenomena in neural networks, including the dynamics of standard supervised training, linear mode connectivity. Moreover, we use MIR and HDR to analyze the dynamics of grokking, which is a fascinating phenomenon in supervised learning where a model unexpectedly exhibits generalization long after achieving training data fit."
+  ]
+ ],
+ [
+  "2604_26984v1",
+  "Monitoring Neural Training with Topology: A Footprint-Predictable Collapse Index",
+  [
+   "Representational collapse, where embeddings become anisotropic and lose multi-scale structure, can erode downstream performance long before performance metrics react. We propose an online, topology-aware monitor for evolving neural representations that couples Modular Morse Homology Maintenance (MMHM) with a composite Collapse Index (CI). Instead of rebuilding complexes each epoch, we apply sparse edits at a fixed scale and maintain a discrete Morse matching, yielding fast, incremental updates. Across LLM fine-tuning and temporal KGE training, CI provides a low-latency early-warning signal suitable for in-training interventions. Code and experimental scripts will be released publicly"
+  ]
+ ],
+ [
+  "2309_04644v3",
+  "Towards Understanding Neural Collapse: The Effects of Batch Normalization and Weight Decay",
+  [
+   "Neural Collapse (NC) is a geometric structure recently observed at the terminal phase of training deep neural networks, which states that last-layer feature vectors for the same class would \"collapse\" to a single point, while features of different classes become equally separated. We demonstrate that batch normalization (BN) and weight decay (WD) critically influence the emergence of NC. In the near-optimal loss regime, we establish an asymptotic lower bound on the emergence of NC that depends only on the WD value, training loss, and the presence of last-layer BN. Our experiments substantiate theoretical insights by showing that models demonstrate a stronger presence of NC with BN, appropriate WD values, lower loss, and lower last-layer feature norm. Our findings offer a novel perspective in studying the role of BN and WD in shaping neural network features."
+  ]
+ ],
+ [
+  "2412_11788v1",
+  "Neural Collapse Inspired Knowledge Distillation",
+  [
+   "Existing knowledge distillation (KD) methods have demonstrated their ability in achieving student network performance on par with their teachers. However, the knowledge gap between the teacher and student remains significant and may hinder the effectiveness of the distillation process. In this work, we introduce the structure of Neural Collapse (NC) into the KD framework. NC typically occurs in the final phase of training, resulting in a graceful geometric structure where the last-layer features form a simplex equiangular tight frame. Such phenomenon has improved the generalization of deep network training. We hypothesize that NC can also alleviate the knowledge gap in distillation, thereby enhancing student performance. This paper begins with an empirical analysis to bridge the connection between knowledge distillation and neural collapse. Through this analysis, we establish that transferring the teacher's NC structure to the student benefits the distillation process. Therefore, instead of merely transferring instance-level logits or features, as done by existing distillation methods, we encourage students to learn the teacher's NC structure. Thereby, we propose a new distillation paradigm termed Neural Collapse-inspired Knowledge Distillation (NCKD). Comprehensive experiments demonstrate that NCKD is simple yet effective, improving the generalization of all distilled student models and achieving state-of-the-art accuracy performance."
+  ]
+ ],
+ [
+  "2306_17105v1",
+  "Are Neurons Actually Collapsed? On the Fine-Grained Structure in Neural Representations",
+  [
+   "Recent work has observed an intriguing ''Neural Collapse'' phenomenon in well-trained neural networks, where the last-layer representations of training samples with the same label collapse into each other. This appears to suggest that the last-layer representations are completely determined by the labels, and do not depend on the intrinsic structure of input distribution. We provide evidence that this is not a complete description, and that the apparent collapse hides important fine-grained structure in the representations. Specifically, even when representations apparently collapse, the small amount of remaining variation can still faithfully and accurately captures the intrinsic structure of input distribution. As an example, if we train on CIFAR-10 using only 5 coarse-grained labels (by combining two classes into one super-class) until convergence, we can reconstruct the original 10-class labels from the learned representations via unsupervised clustering. The reconstructed labels achieve $93\\%$ accuracy on the CIFAR-10 test set, nearly matching the normal CIFAR-10 accuracy for the same architecture. We also provide an initial theoretical result showing the fine-grained representation structure in a simplified synthetic setting. Our results show concretely how the structure of input data can play a significant role in determining the fine-grained structure of neural representations, going beyond what Neural Collapse predicts."
+  ]
+ ],
+ [
+  "2405_17767v3",
+  "Linguistic Collapse: Neural Collapse in (Large) Language Models",
+  [
+   "Neural collapse ($\\mathcal{NC}$) is a phenomenon observed in classification tasks where top-layer representations collapse into their class means, which become equinorm, equiangular and aligned with the classifiers. These behaviours -- associated with generalization and robustness -- would manifest under specific conditions: models are trained towards zero loss, with noise-free labels belonging to balanced classes, which do not outnumber the model's hidden dimension. Recent studies have explored $\\mathcal{NC}$ in the absence of one or more of these conditions to extend and capitalize on the associated benefits of ideal geometries. Language modelling presents a curious frontier, as \\textit{training by token prediction} constitutes a classification task where none of the conditions exist: the vocabulary is imbalanced and exceeds the embedding dimension; different tokens might correspond to similar contextual embeddings; and large language models (LLMs) in particular are typically only trained for a few epochs. This paper empirically investigates the impact of scaling the architectures and training of causal language models (CLMs) on their progression towards $\\mathcal{NC}$. We find that $\\mathcal{NC}$ properties that develop with scale (and regularization) are linked to generalization. Moreover, there is evidence of some relationship between $\\mathcal{NC}$ and generalization independent of scale. Our work thereby underscores the generality of $\\mathcal{NC}$ as it extends to the novel and more challenging setting of language modelling. Downstream, we seek to inspire further research on the phenomenon to deepen our understanding of LLMs -- and neural networks at large -- and improve existing architectures based on $\\mathcal{NC}$-related properties. Our code is hosted on GitHub at https://github.com/rhubarbwu/linguistic-collapse ."
+  ]
+ ],
+ [
+  "2305_11957v2",
+  "Towards understanding neural collapse in supervised contrastive learning with the information bottleneck method",
+  [
+   "Neural collapse describes the geometry of activation in the final layer of a deep neural network when it is trained beyond performance plateaus. Open questions include whether neural collapse leads to better generalization and, if so, why and how training beyond the plateau helps. We model neural collapse as an information bottleneck (IB) problem in order to investigate whether such a compact representation exists and discover its connection to generalization. We demonstrate that neural collapse leads to good generalization specifically when it approaches an optimal IB solution of the classification problem. Recent research has shown that two deep neural networks independently trained with the same contrastive loss objective are linearly identifiable, meaning that the resulting representations are equivalent up to a matrix transformation. We leverage linear identifiability to approximate an analytical solution of the IB problem. This approximation demonstrates that when class means exhibit $K$-simplex Equiangular Tight Frame (ETF) behavior (e.g., $K$=10 for CIFAR10 and $K$=100 for CIFAR100), they coincide with the critical phase transitions of the corresponding IB problem. The performance plateau occurs once the optimal solution for the IB problem includes all of these phase transitions. We also show that the resulting $K$-simplex ETF can be packed into a $K$-dimensional Gaussian distribution using supervised contrastive learning with a ResNet50 backbone. This geometry suggests that the $K$-simplex ETF learned by supervised contrastive learning approximates the optimal features for source coding. Hence, there is a direct correspondence between optimal IB solutions and generalization in contrastive learning."
+  ]
+ ]
+]

@@ -1,0 +1,954 @@
+{
+ "message": "Frontier: double descent.",
+ "tenant_id": "frontier_doubledescent",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "pmid2107-12685v1-p0002",
+   "quote": "In particular, we find that in case of noiseless regression, double descent is explained solely by optimization-related quantities, which was missed in studies focusing on the Moore-Penrose pseudoinverse solution.",
+   "start": 1074,
+   "end": 1287,
+   "chunk_sha256": "e5c6a251051cde4b5e84cda1e2de771c99e4ef4ad910b478d2e7b2e9c7e5f3b1",
+   "relation": "supports",
+   "subject": "optimization related quantities",
+   "object": "double descent",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "pmid2206-08684v1-p0002",
+   "quote": "While recent studies focused on the deep double descent with respect to model overparameterization, they failed to recognize that sparsity may also cause double descent.",
+   "start": 544,
+   "end": 713,
+   "chunk_sha256": "9b70a7d3d02e5c7e4c8259d0e7d0a78916e54016d67ca6d387b201a74e5c7b15",
+   "relation": "causes",
+   "subject": "sparsity",
+   "object": "double descent",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "pmid2003-01897v2-p0001",
+   "quote": "Optimal Regularization Can Mitigate Double Descent",
+   "start": 0,
+   "end": 50,
+   "chunk_sha256": "968b790a98dbc3ff5818af0f897b9bd119ca7df0dbfac052dfa212de75820293",
+   "relation": "decreases",
+   "subject": "Optimal Regularization",
+   "object": "Double Descent",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "pmid2107-12685v1-p0002",
+   "quote": "In particular, we find that in case of noiseless regression, double descent is explained solely by optimization-related quantities, which was missed in studies focusing on the Moore-Penrose pseudoinverse solution.",
+   "start": 1074,
+   "end": 1287,
+   "chunk_sha256": "e5c6a251051cde4b5e84cda1e2de771c99e4ef4ad910b478d2e7b2e9c7e5f3b1",
+   "relation": "supports",
+   "subject": "optimization related quantities",
+   "object": "double descent",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "pmid2003-01897v2-p0001",
+   "quote": "Optimal Regularization Can Mitigate Double Descent",
+   "start": 0,
+   "end": 50,
+   "chunk_sha256": "968b790a98dbc3ff5818af0f897b9bd119ca7df0dbfac052dfa212de75820293",
+   "relation": "decreases",
+   "subject": "Optimal Regularization",
+   "object": "Double Descent",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "pmid2206-08684v1-p0002",
+   "quote": "While recent studies focused on the deep double descent with respect to model overparameterization, they failed to recognize that sparsity may also cause double descent.",
+   "start": 544,
+   "end": 713,
+   "chunk_sha256": "9b70a7d3d02e5c7e4c8259d0e7d0a78916e54016d67ca6d387b201a74e5c7b15",
+   "relation": "causes",
+   "subject": "sparsity",
+   "object": "double descent",
+   "hedged": true,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for double descent. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 24. Passed abductive check: 13; deductive check: 13; pre-thinker validation: 10.\nScreened: 7 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. optimization related quantities and sparsity may be separate routes to double descent: if either is refuted, the other may still establish double descent.\n[pmid2107-12685v1-p0002] In particular, we find that in case of noiseless regression, double descent is explained solely by optimization-related quantities, which was missed in studies focusing on the Moore-Penrose pseudoinverse solution.\n[pmid2206-08684v1-p0002] While recent studies focused on the deep double descent with respect to model overparameterization, they failed to recognize that sparsity may also cause double descent.\nFalsification test: Assess double descent against optimization related quantities alone, sparsity alone, and both together. The hypothesis fails if the combined case adds nothing to the stronger single case.\nDeepen check: all links supported (optimization related quantities -> double descent: supported, sparsity -> double descent: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.68, novelty 0.71.\n\n2. The support that optimization related quantities gives Double Descent may be cancelled by Optimal Regularization.\n[pmid2003-01897v2-p0001] Optimal Regularization Can Mitigate Double Descent\n[pmid2107-12685v1-p0002] In particular, we find that in case of noiseless regression, double descent is explained solely by optimization-related quantities, which was missed in studies focusing on the Moore-Penrose pseudoinverse solution.\nFalsification test: Assess Double Descent against Optimal Regularization alone, optimization related quantities alone, and both together. The hypothesis fails if the combined case adds nothing to the stronger single case.\nDeepen check: all links supported (Optimal Regularization -> Double Descent: supported, optimization related quantities -> Double Descent: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.67, novelty 0.65.\n\n3. The increase in Double Descent from sparsity may be offset by Optimal Regularization.\n[pmid2003-01897v2-p0001] Optimal Regularization Can Mitigate Double Descent\n[pmid2206-08684v1-p0002] While recent studies focused on the deep double descent with respect to model overparameterization, they failed to recognize that sparsity may also cause double descent.\nFalsification test: Measure Double Descent where both Optimal Regularization and sparsity vary independently. The hypothesis fails if the effect of one does not shrink when the other is present.\nDeepen check: all links supported (Optimal Regularization -> Double Descent: supported, sparsity -> Double Descent: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.73, novelty 0.51.\n\nOnly 3 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for double descent. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 24. Passed abductive check: 13; deductive check: 13; pre-thinker validation: 10.\nScreened: 7 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. optimization related quantities and sparsity may be separate routes to double descent: if either is refuted, the other may still establish double descent.\n[pmid2107-12685v1-p0002] In particular, we find that in case of noiseless regression, double descent is explained solely by optimization-related quantities, which was missed in studies focusing on the Moore-Penrose pseudoinverse solution.\n[pmid2206-08684v1-p0002] While recent studies focused on the deep double descent with respect to model overparameterization, they failed to recognize that sparsity may also cause double descent.\nFalsification test: Assess double descent against optimization related quantities alone, sparsity alone, and both together. The hypothesis fails if the combined case adds nothing to the stronger single case.\nDeepen check: all links supported (optimization related quantities -> double descent: supported, sparsity -> double descent: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.68, novelty 0.71.\n\n2. The support that optimization related quantities gives Double Descent may be cancelled by Optimal Regularization.\n[pmid2003-01897v2-p0001] Optimal Regularization Can Mitigate Double Descent\n[pmid2107-12685v1-p0002] In particular, we find that in case of noiseless regression, double descent is explained solely by optimization-related quantities, which was missed in studies focusing on the Moore-Penrose pseudoinverse solution.\nFalsification test: Assess Double Descent against Optimal Regularization alone, optimization related quantities alone, and both together. The hypothesis fails if the combined case adds nothing to the stronger single case.\nDeepen check: all links supported (Optimal Regularization -> Double Descent: supported, optimization related quantities -> Double Descent: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.67, novelty 0.65.\n\n3. The increase in Double Descent from sparsity may be offset by Optimal Regularization.\n[pmid2003-01897v2-p0001] Optimal Regularization Can Mitigate Double Descent\n[pmid2206-08684v1-p0002] While recent studies focused on the deep double descent with respect to model overparameterization, they failed to recognize that sparsity may also cause double descent.\nFalsification test: Measure Double Descent where both Optimal Regularization and sparsity vary independently. The hypothesis fails if the effect of one does not shrink when the other is present.\nDeepen check: all links supported (Optimal Regularization -> Double Descent: supported, sparsity -> Double Descent: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.73, novelty 0.51.\n\nOnly 3 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "double descent",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 90,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 10
+  },
+  "topic_terms": [
+   "double",
+   "descent"
+  ],
+  "focus_terms": [
+   "double"
+  ],
+  "chunk_count": 260,
+  "candidate_search_complete": true,
+  "deepened": 3,
+  "leading_check": {
+   "requested": 3,
+   "checked": 3,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 7,
+  "folded_pairs": 0,
+  "hub_deferred": 3,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 7,
+   "dropped_ids": [
+    "95f9c9780bb4",
+    "c599fd94bfbc",
+    "30771261cb69",
+    "1acc341dfb8d",
+    "d24d49c83b0d",
+    "230899913912",
+    "81ba4a319d4a"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "double"
+   ],
+   "matched_chunks": 106,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "6d5bc46a77c3",
+    "text": "optimization related quantities and sparsity may be separate routes to double descent: if either is refuted, the other may still establish double descent.",
+    "pattern": "convergent",
+    "relation": "jointly_support",
+    "anchors": [
+     "optimization related quantities",
+     "sparsity",
+     "double descent"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "pmid2107-12685v1-p0002",
+     "pmid2206-08684v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "pmid2107-12685v1-p0002",
+      "quote": "In particular, we find that in case of noiseless regression, double descent is explained solely by optimization-related quantities, which was missed in studies focusing on the Moore-Penrose pseudoinverse solution.",
+      "start": 1074,
+      "end": 1287,
+      "chunk_sha256": "e5c6a251051cde4b5e84cda1e2de771c99e4ef4ad910b478d2e7b2e9c7e5f3b1",
+      "relation": "supports",
+      "subject": "optimization related quantities",
+      "object": "double descent",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "pmid2206-08684v1-p0002",
+      "quote": "While recent studies focused on the deep double descent with respect to model overparameterization, they failed to recognize that sparsity may also cause double descent.",
+      "start": 544,
+      "end": 713,
+      "chunk_sha256": "9b70a7d3d02e5c7e4c8259d0e7d0a78916e54016d67ca6d387b201a74e5c7b15",
+      "relation": "causes",
+      "subject": "sparsity",
+      "object": "double descent",
+      "hedged": true,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.676,
+     "novelty": 0.714
+    },
+    "falsification_test": "Assess double descent against optimization related quantities alone, sparsity alone, and both together. The hypothesis fails if the combined case adds nothing to the stronger single case.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "double descent",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_review",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "jointly_support",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [],
+      "qualifications": [
+       {
+        "link": 1,
+        "citation": {
+         "document_id": "pmid2206-08684v1-p0002",
+         "quote": "While recent studies focused on the deep double descent with respect to model overparameterization, they failed to recognize that sparsity may also cause double descent.",
+         "start": 544,
+         "end": 713,
+         "chunk_sha256": "9b70a7d3d02e5c7e4c8259d0e7d0a78916e54016d67ca6d387b201a74e5c7b15",
+         "relation": "causes",
+         "subject": "sparsity",
+         "object": "double descent",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "untested",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "stratified",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "optimization related quantities",
+       "target": "double descent",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "sparsity",
+       "target": "double descent",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 1.0,
+     "chain_strength": 1.0,
+     "not_applicable": 4,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no parallel single-link chain to map against"
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "applied",
+       "value": 1.0,
+       "label": "nearest prior candidate by outcome",
+       "detail": {
+        "like": "The support that optimization related quantities gives Double Descent may be cancelled by Optimal Regularization."
+       }
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 1.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "needs a single driver to intervene on"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 1.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 1.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.6,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 2
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 3
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 0.5,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 2
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.9357,
+     "by_family": {
+      "logic": {
+       "mean": 1.0,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.9333,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.8333,
+       "n": 3
+      }
+     },
+     "applied": 14,
+     "support": {
+      "high": [
+       "abductive",
+       "argumentation",
+       "case_based",
+       "causal",
+       "compositional",
+       "deductive",
+       "evidential",
+       "fuzzy",
+       "modal",
+       "nonmonotonic",
+       "possibilistic",
+       "probabilistic"
+      ],
+      "low": [],
+      "spread": 0.5
+     },
+     "conflict": false,
+     "rationale": "supported by abductive, argumentation, case_based, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; the applicable modes agree; by family: logic 1.00, uncertainty 0.93, structural 0.83.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    }
+   },
+   {
+    "id": "74992b8a3955",
+    "text": "The support that optimization related quantities gives Double Descent may be cancelled by Optimal Regularization.",
+    "pattern": "convergent",
+    "relation": "contested",
+    "anchors": [
+     "Optimal Regularization",
+     "optimization related quantities",
+     "Double Descent"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "pmid2003-01897v2-p0001",
+     "pmid2107-12685v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "pmid2003-01897v2-p0001",
+      "quote": "Optimal Regularization Can Mitigate Double Descent",
+      "start": 0,
+      "end": 50,
+      "chunk_sha256": "968b790a98dbc3ff5818af0f897b9bd119ca7df0dbfac052dfa212de75820293",
+      "relation": "decreases",
+      "subject": "Optimal Regularization",
+      "object": "Double Descent",
+      "hedged": true,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "pmid2107-12685v1-p0002",
+      "quote": "In particular, we find that in case of noiseless regression, double descent is explained solely by optimization-related quantities, which was missed in studies focusing on the Moore-Penrose pseudoinverse solution.",
+      "start": 1074,
+      "end": 1287,
+      "chunk_sha256": "e5c6a251051cde4b5e84cda1e2de771c99e4ef4ad910b478d2e7b2e9c7e5f3b1",
+      "relation": "supports",
+      "subject": "optimization related quantities",
+      "object": "double descent",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.667,
+     "novelty": 0.65
+    },
+    "falsification_test": "Assess Double Descent against Optimal Regularization alone, optimization related quantities alone, and both together. The hypothesis fails if the combined case adds nothing to the stronger single case.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "double descent",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "contested",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 0,
+        "requested": "Optimal Regularization",
+        "source_term": "regularization",
+        "citation": {
+         "document_id": "pmid2003-01897v2-p0002",
+         "quote": "We also demonstrate empirically that optimally-tuned $\\ell_2$ regularization can mitigate double descent for more general models, including neural networks.",
+         "start": 724,
+         "end": 880,
+         "chunk_sha256": "ae22ef7f221f486b8abb3afd79819606b5de0d2d0e39bc63903ec44cb2b859af",
+         "relation": "decreases",
+         "subject": "regularization",
+         "object": "double descent for general models",
+         "hedged": true,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       },
+       {
+        "link": 0,
+        "requested": "Double Descent",
+        "source_term": "double descent for general models",
+        "citation": {
+         "document_id": "pmid2003-01897v2-p0002",
+         "quote": "We also demonstrate empirically that optimally-tuned $\\ell_2$ regularization can mitigate double descent for more general models, including neural networks.",
+         "start": 724,
+         "end": 880,
+         "chunk_sha256": "ae22ef7f221f486b8abb3afd79819606b5de0d2d0e39bc63903ec44cb2b859af",
+         "relation": "decreases",
+         "subject": "regularization",
+         "object": "double descent for general models",
+         "hedged": true,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "pmid2003-01897v2-p0001",
+         "quote": "Optimal Regularization Can Mitigate Double Descent",
+         "start": 0,
+         "end": 50,
+         "chunk_sha256": "968b790a98dbc3ff5818af0f897b9bd119ca7df0dbfac052dfa212de75820293",
+         "relation": "decreases",
+         "subject": "Optimal Regularization",
+         "object": "Double Descent",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       },
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "pmid2003-01897v2-p0002",
+         "quote": "We also demonstrate empirically that optimally-tuned $\\ell_2$ regularization can mitigate double descent for more general models, including neural networks.",
+         "start": 724,
+         "end": 880,
+         "chunk_sha256": "ae22ef7f221f486b8abb3afd79819606b5de0d2d0e39bc63903ec44cb2b859af",
+         "relation": "decreases",
+         "subject": "regularization",
+         "object": "double descent for general models",
+         "hedged": true,
+         "endpoint_match": "contained"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "untested",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "Optimal Regularization",
+       "target": "Double Descent",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "optimization related quantities",
+       "target": "Double Descent",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "source_warnings": [
+     "pmid2003-01897v2-p0001: too_short"
+    ]
+   },
+   {
+    "id": "ec6cdaeaf4a5",
+    "text": "The increase in Double Descent from sparsity may be offset by Optimal Regularization.",
+    "pattern": "convergent",
+    "relation": "offset",
+    "anchors": [
+     "Optimal Regularization",
+     "sparsity",
+     "Double Descent"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "pmid2003-01897v2-p0001",
+     "pmid2206-08684v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "pmid2003-01897v2-p0001",
+      "quote": "Optimal Regularization Can Mitigate Double Descent",
+      "start": 0,
+      "end": 50,
+      "chunk_sha256": "968b790a98dbc3ff5818af0f897b9bd119ca7df0dbfac052dfa212de75820293",
+      "relation": "decreases",
+      "subject": "Optimal Regularization",
+      "object": "Double Descent",
+      "hedged": true,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "pmid2206-08684v1-p0002",
+      "quote": "While recent studies focused on the deep double descent with respect to model overparameterization, they failed to recognize that sparsity may also cause double descent.",
+      "start": 544,
+      "end": 713,
+      "chunk_sha256": "9b70a7d3d02e5c7e4c8259d0e7d0a78916e54016d67ca6d387b201a74e5c7b15",
+      "relation": "causes",
+      "subject": "sparsity",
+      "object": "double descent",
+      "hedged": true,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.728,
+     "novelty": 0.514
+    },
+    "falsification_test": "Measure Double Descent where both Optimal Regularization and sparsity vary independently. The hypothesis fails if the effect of one does not shrink when the other is present.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "double descent",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "offset",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 0,
+        "requested": "Optimal Regularization",
+        "source_term": "regularization",
+        "citation": {
+         "document_id": "pmid2003-01897v2-p0002",
+         "quote": "We also demonstrate empirically that optimally-tuned $\\ell_2$ regularization can mitigate double descent for more general models, including neural networks.",
+         "start": 724,
+         "end": 880,
+         "chunk_sha256": "ae22ef7f221f486b8abb3afd79819606b5de0d2d0e39bc63903ec44cb2b859af",
+         "relation": "decreases",
+         "subject": "regularization",
+         "object": "double descent for general models",
+         "hedged": true,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       },
+       {
+        "link": 0,
+        "requested": "Double Descent",
+        "source_term": "double descent for general models",
+        "citation": {
+         "document_id": "pmid2003-01897v2-p0002",
+         "quote": "We also demonstrate empirically that optimally-tuned $\\ell_2$ regularization can mitigate double descent for more general models, including neural networks.",
+         "start": 724,
+         "end": 880,
+         "chunk_sha256": "ae22ef7f221f486b8abb3afd79819606b5de0d2d0e39bc63903ec44cb2b859af",
+         "relation": "decreases",
+         "subject": "regularization",
+         "object": "double descent for general models",
+         "hedged": true,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "pmid2003-01897v2-p0001",
+         "quote": "Optimal Regularization Can Mitigate Double Descent",
+         "start": 0,
+         "end": 50,
+         "chunk_sha256": "968b790a98dbc3ff5818af0f897b9bd119ca7df0dbfac052dfa212de75820293",
+         "relation": "decreases",
+         "subject": "Optimal Regularization",
+         "object": "Double Descent",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       },
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "pmid2003-01897v2-p0002",
+         "quote": "We also demonstrate empirically that optimally-tuned $\\ell_2$ regularization can mitigate double descent for more general models, including neural networks.",
+         "start": 724,
+         "end": 880,
+         "chunk_sha256": "ae22ef7f221f486b8abb3afd79819606b5de0d2d0e39bc63903ec44cb2b859af",
+         "relation": "decreases",
+         "subject": "regularization",
+         "object": "double descent for general models",
+         "hedged": true,
+         "endpoint_match": "contained"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       },
+       {
+        "link": 1,
+        "citation": {
+         "document_id": "pmid2206-08684v1-p0002",
+         "quote": "While recent studies focused on the deep double descent with respect to model overparameterization, they failed to recognize that sparsity may also cause double descent.",
+         "start": 544,
+         "end": 713,
+         "chunk_sha256": "9b70a7d3d02e5c7e4c8259d0e7d0a78916e54016d67ca6d387b201a74e5c7b15",
+         "relation": "causes",
+         "subject": "sparsity",
+         "object": "double descent",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "untested",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "Optimal Regularization",
+       "target": "Double Descent",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "sparsity",
+       "target": "Double Descent",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "source_warnings": [
+     "pmid2003-01897v2-p0001: too_short"
+    ]
+   }
+  ],
+  "survivors": 10,
+  "candidates_generated": 24,
+  "candidates_passed": {
+   "abductive": 13,
+   "deductive": 13,
+   "pre_thinker": 10
+  },
+  "candidates_rejected": {
+   "abductive:incoherent_composition": 6,
+   "abductive:no_explanatory_relation": 1,
+   "abductive:unrelated_bridge": 4,
+   "pre_thinker:circular": 1,
+   "pre_thinker:malformed": 2
+  },
+  "relation_edges": 89,
+  "scoped_edges": 17,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 24,
+   "edges": 91,
+   "bytes": 52166,
+   "seconds": 22.257
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 3,
+   "target_min": 10,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1797750082,
+   "chunk_count": 260
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "double descent",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [],
+   "rotations": [],
+   "status": "insufficient_evidence",
+   "stop_reason": "no_structural_mapping",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 20,
+    "edges": 6,
+    "bytes": 3199
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 6,
+    "alignments_checked": 14,
+    "best_alignment": 0.6672274945335868,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 0
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 3,
+   "flagged_chunks": 1,
+   "flagged_hypotheses": 2,
+   "by_issue": {
+    "too_short": 1
+   }
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: double descent.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "pmid2107-12685v1-p0002",
+    "excerpt": "In particular, we find that in case of noiseless regression, double descent is explained solely by optimization-related quantities, which was missed in studies focusing on the Moore-Penrose pseudoinverse solution.",
+    "role": "answer",
+    "start": 1074,
+    "end": 1287,
+    "chunk_sha256": "e5c6a251051cde4b5e84cda1e2de771c99e4ef4ad910b478d2e7b2e9c7e5f3b1"
+   },
+   {
+    "document_id": "pmid2206-08684v1-p0002",
+    "excerpt": "While recent studies focused on the deep double descent with respect to model overparameterization, they failed to recognize that sparsity may also cause double descent.",
+    "role": "answer",
+    "start": 544,
+    "end": 713,
+    "chunk_sha256": "9b70a7d3d02e5c7e4c8259d0e7d0a78916e54016d67ca6d387b201a74e5c7b15"
+   },
+   {
+    "document_id": "pmid2003-01897v2-p0001",
+    "excerpt": "Optimal Regularization Can Mitigate Double Descent",
+    "role": "answer",
+    "start": 0,
+    "end": 50,
+    "chunk_sha256": "968b790a98dbc3ff5818af0f897b9bd119ca7df0dbfac052dfa212de75820293"
+   }
+  ],
+  "calculations": []
+ }
+}
