@@ -1,0 +1,52 @@
+{
+ "headline": "Two behavioral protections (awareness-driven transmission reduction x adaptive contact rewiring) interact SYNERGISTICALLY on epidemic burden: together they suppress prevalence MORE than the sum of their separate effects. At the strong corner (alpha=0.8, w=0.25): awareness alone -0.174, rewiring alone -0.125 (sum -0.299), but BOTH -0.436 -- excess synergy +0.137 (95% CI [0.110,0.180]). 2x2 interaction on prevalence -0.137 (95% CI [-0.180,-0.110]); on the log scale -1.798 (95% CI [-4.243,-0.544]). Synergy holds on both additive and multiplicative scales.",
+ "surface": {
+  "a=0.0": {
+   "w=0.0": 0.6126151111111111,
+   "w=0.1": 0.5751188888888888,
+   "w=0.25": 0.48791222222222225
+  },
+  "a=0.4": {
+   "w=0.0": 0.5284495555555556,
+   "w=0.1": 0.4646244444444444,
+   "w=0.25": 0.2863071111111112
+  },
+  "a=0.8": {
+   "w=0.0": 0.43870488888888887,
+   "w=0.1": 0.36580511111111114,
+   "w=0.25": 0.17663822222222222
+  }
+ },
+ "strong_corner": {
+  "alpha": 0.8,
+  "w": 0.25,
+  "reduction_awareness_only": 0.17391022222222227,
+  "reduction_rewiring_only": 0.12470288888888888,
+  "reduction_both": 0.43597688888888897,
+  "excess_synergy": 0.13736377777777775,
+  "excess_ci": [
+   0.10965571111111112,
+   0.1800534944444444
+  ]
+ },
+ "interaction_additive": {
+  "mean": -0.13736377777777775,
+  "ci": [
+   -0.18047251111111104,
+   -0.10973557222222223
+  ],
+  "synergy": true
+ },
+ "interaction_log": {
+  "mean": -1.7979894541546613,
+  "ci": [
+   -4.243437692282739,
+   -0.5438375466685408
+  ],
+  "synergy": true
+ },
+ "both_knobs_monotone_protective": true,
+ "H1_nonadditive_supported": true,
+ "direction": "SYNERGY (compound) -- resolves the corpus split toward #6/#29/#38, against #16",
+ "caveats": "Single model (adaptive-SIS on Erdos-Renyi), outcome = stationary prevalence. Interaction sign is defined on the observable; we therefore report it on both additive and multiplicative scales and it is negative (synergy) on both. Prevalence is a saturating function of effective transmission, so part of the synergy is the nonlinearity of burden vs transmission -- which is exactly the policy-relevant observable (people infected). Threshold-scale check is a planned next step. UNVERIFIED_HYPOTHESIS, scope-limited."
+}
