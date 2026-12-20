@@ -157,7 +157,7 @@ def _causal_panel(root, rows, scope, store):
     return None
 
 
-def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, expand, verify=None, language_plan=None):
+def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, expand, verify=None, language_plan=None, semantic=None):
     """Use existing VectorPrism, graph hydration, and logical binding.
 
     `expand` is the existing graph-aware retrieval helper; `verify` defaults
@@ -199,7 +199,13 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
     language_targets=(language_plan or {}).get("search_targets",[])[:2]
     # Explicit contextual language targets precede ambiguous free-standing
     # foundation law aliases. Proof obligations remain highest priority.
-    pending=deque([*_obligations(binding),*language_targets,*edges[:1],*laws[:1],*roots[:1],
+    from cpu_llm.kb_lexicon_index import enabled as lexical_index_enabled,terms as lexical_terms
+    lexical_query=" ".join(lexical_terms(question+" "+scenario)) if lexical_index_enabled() else ""
+    lexical_task=([dict(kind="kb_lexicon_lookup",query=lexical_query,reasoning_admission=False)]
+                  if lexical_query and callable(getattr(graph,"lexicon_candidates",None))
+                  and callable(getattr(app.index,"current_chunks_by_ids",None)) else [])
+    relation_targets=(language_plan or {}).get("relation_grounding",{}).get("search_targets",[])[:2]
+    pending=deque([*_obligations(binding),*language_targets,*relation_targets,*lexical_task,*edges[:1],*laws[:1],*roots[:1],
                    *edges[1:],*laws[1:],*roots[1:]])
     deadline=monotonic()+MAX_SECONDS
     searches=0
@@ -212,11 +218,19 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
             task=pending.popleft()
             query=task["query"]
             key=" ".join(query.casefold().split())
+            if task["kind"]=="kb_lexicon_lookup":key="kb-lexicon:"+key
             if not key or len(query)>500 or key in used or app.guard.check(query).decision!="allow":
                 continue
             used.add(key)
             searches+=1
-            if scope is None:
+            if task["kind"]=="kb_lexicon_lookup":
+                refs=graph.lexicon_candidates(query,allowed=scope,limit=TOP_K)
+                expected={r["document_id"]:r["source_sha256"] for r in refs
+                          if source_allowed(r["document_id"],scope)}
+                hydrated=app.index.current_chunks_by_ids(list(expected)) if expected else []
+                hits=[r for r in hydrated if r.get("document_id") in expected and
+                      isinstance(r.get("chunk_text"),str) and sha256(r["chunk_text"].encode()).hexdigest()==expected[r["document_id"]]]
+            elif scope is None:
                 hits=app.index.search(query,top_k=TOP_K,as_of=None)
             else:
                 hits=app.index.search_allowed(query,set(scope),top_k=TOP_K,as_of=None)
@@ -266,6 +280,13 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
         if fresh:
             stored=graph.semantic_for_documents(current,allowed=scope)
             trace_event("hop_source_graph_call",round=round_no,graphs=len(stored))
+            from cpu_llm.semantic_relation_grounding import enabled as grounding_enabled,build as ground
+            if grounding_enabled() and semantic is not None:
+                refreshed=ground(question,scenario,semantic,stored,current,scope=scope)
+                receipt.setdefault("relation_rebindings",[]).append(dict(round=round_no,**refreshed))
+                for target in reversed(refreshed["search_targets"]):
+                    pending.appendleft(target)
+                trace_event("hop_relation_rebinding",round=round_no,candidates=len(refreshed["candidates"]))
         # Reuse the current proof compiler; it independently replays source
         # spans, checks source-scope completeness and calls existing nodes.
         # No need to recompile an already unparseable question.

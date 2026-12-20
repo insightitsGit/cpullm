@@ -83,6 +83,22 @@ class HopTests(unittest.TestCase):
         _,rec=self.execute(lambda *_:self.fail("proof"),rows=[row(1,"private","private")])
         self.assertEqual(rec["status"],"invalid_seed_scope")
         self.assertEqual(self.calls,[])
+    def test_scoped_lexicon_hop_uses_existing_budget_and_exact_hydration(self):
+        import os
+        from unittest.mock import patch,Mock
+        self.graph.lexicon_candidates=Mock(return_value=[
+            dict(document_id=self.mid["document_id"],source_sha256=sha256(self.mid["chunk_text"].encode()).hexdigest()),
+            dict(document_id=self.end["document_id"],source_sha256="stale"),
+            dict(document_id="private-p0001",source_sha256="secret")])
+        self.app.index.current_chunks_by_ids=Mock(return_value=[self.mid,self.end,row(4,"secret","private")])
+        self.app.index.search_allowed=lambda *a,**kw:[]
+        with patch.dict(os.environ,{"CPU_LLM_KB_LEXICON_INDEX":"1","CPU_LLM_SEMANTIC_CHAIN":"0"}):
+            rows,rec=self.execute(lambda *_:dict(status="unresolved"),binding={})
+        self.assertEqual(rec["rounds"][0]["task"]["kind"],"kb_lexicon_lookup")
+        self.assertEqual(rec["rounds"][0]["new_sources"],[dict(document_id=self.mid["document_id"],source_sha256=sha256(self.mid["chunk_text"].encode()).hexdigest())])
+        self.assertNotIn("private-p0001",self.app.index.current_chunks_by_ids.call_args.args[0])
+        self.assertLessEqual(len(rec["rounds"]),4)
+
     def test_search_budget(self):
         _,rec=self.execute(lambda *_:dict(status="unresolved"))
         self.assertLessEqual(len(self.calls),4)

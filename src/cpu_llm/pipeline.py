@@ -903,6 +903,16 @@ class Appliance:
         from cpu_llm.reasoning import describe
         return describe()
 
+    def semantic_understanding(self, message, *, caller):
+        """Run SUN independently on a trusted scoped caller, without app.ask.
+
+        This specialist returns a read-only shadow receipt, not a production
+        answer. Authentication is the host's responsibility, just as for ask.
+        """
+        from cpu_llm.semantic_understanding_node import run_semantic_understanding
+        context = _caller_for(self, caller)
+        return run_semantic_understanding(self, message, context=context)
+
     def conceptual_frontier(self, topic, *, caller=None, as_of=None, limits=None, strict_evidence=False):
         """Generate advisory hypotheses from a bounded scoped retrieval snapshot."""
         from time import time

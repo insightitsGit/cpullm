@@ -178,6 +178,8 @@ class KnowledgeGraph:
                     conn.execute("ALTER TABLE facts ADD COLUMN channel_data TEXT NOT NULL DEFAULT ''")
                 conn.execute('CREATE TABLE IF NOT EXISTS relation_candidates (document_id TEXT, payload TEXT, PRIMARY KEY(document_id, payload))')
                 conn.execute('CREATE TABLE IF NOT EXISTS foundation_documents (document_id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
+                from cpu_llm.kb_lexicon_index import enabled,ensure
+                if enabled():ensure(conn)
                 conn.execute('CREATE TABLE IF NOT EXISTS foundation_claims (document_id TEXT, subject_key TEXT, predicate TEXT, object_key TEXT, payload TEXT, PRIMARY KEY(document_id,subject_key,predicate,object_key,payload))')
                 conn.execute('CREATE INDEX IF NOT EXISTS foundation_subject_predicate ON foundation_claims(subject_key,predicate,document_id)')
                 conn.execute('CREATE INDEX IF NOT EXISTS foundation_object_predicate ON foundation_claims(object_key,predicate,document_id)')
@@ -271,6 +273,9 @@ class KnowledgeGraph:
                         payload["semantic_graph"]=dict(semantic,model_version=self.model_version,
                             endpoint_tensors={v:tensors[v].tolist() for v in phrases if v in tensors})
                     conn.execute('INSERT INTO foundation_documents VALUES (?,?)',(document_id,json.dumps(payload,allow_nan=False)))
+                    from cpu_llm.kb_lexicon_index import enabled,insert
+                    if enabled() and document_id in semantic_graphs:
+                        insert(conn,document_id,semantic_graphs[document_id],self.foundation.release,self.model_version)
                 for candidate in candidates.get(document_id, []):
                     edge = Fact(candidate['subject'], candidate['relation'], candidate['object'], document_id, candidate['source']['text'])
                     assessment = evaluate_connection(edge, enabled_channels=self.enabled_channels,
@@ -296,6 +301,14 @@ class KnowledgeGraph:
                             record['model_version'] = self.model_version
                             conn.execute('INSERT OR IGNORE INTO foundation_claims VALUES (?,?,?,?,?)',
                                          (document_id, normalize(fact.subject), fact.relation, normalize(fact.object), json.dumps(record)))
+
+    def lexicon_candidates(self, query, *, allowed, limit=4):
+        """Read only scoped lexical postings; callers must hydrate exact chunks."""
+        from cpu_llm.kb_lexicon_index import enabled,lookup
+        if not enabled() or self.foundation is None or not self.path.exists():return []
+        with sqlite3.connect(self.path.resolve().as_uri()+"?mode=ro",uri=True) as conn:
+            return lookup(conn,query,allowed=allowed,release=self.foundation.release,
+                          model=self.model_version,limit=limit)
 
     def semantic_for_documents(self, rows, *, allowed=None, limit=40):
         """Read only stored graphs of retrieved, authorized, exact-version chunks."""
@@ -481,4 +494,5 @@ class KnowledgeGraph:
                            document_id=f.document_id, sentence=f.sentence)
                        for f in facts if name in f.channels]
                 for name in ('dense', 'relational', 'disentangled', 'hyperbolic', 'identity', 'causal')}
+
 

@@ -282,6 +282,19 @@ def main():
             print('SUN_PROVIDER_CONTROL='+json.dumps(dict(status=candidate.get('status'),
                   replay=candidate.get('verifier_replayed_candidate'),decision=candidate.get('candidate_decision'))),flush=True)
             assert probe == unresolved and candidate.get('verifier_replayed_candidate') is True and candidate.get('candidate_decision')=='yes',candidate
+            standalone=app.semantic_understanding(message,caller=control)
+            assert standalone.get('execution_mode')=='standalone' and standalone.get('candidate_decision')=='yes',standalone
+            assert standalone.get('promotion')=='blocked' and standalone.get('index_write') is False
+            denied=app.semantic_understanding(message,caller=CallerContext.make(app.tenant_id,'empty',frozenset()))
+            assert denied.get('status')=='access_denied',denied
+            receipt['standalone_control']=standalone
+            if os.getenv('CPU_LLM_KB_LEXICON_INDEX')=='1':
+                refs=app.knowledge_graph.lexicon_candidates('credential',allowed={'sun-hop-control-p'})
+                assert any(r['document_id']=='sun-hop-control-p0002' for r in refs),refs
+                assert not app.knowledge_graph.lexicon_candidates('credential',allowed={'sun-control-p'})
+                print('SUN_KB_WIDE_LEXICON_CONTROL='+json.dumps(dict(scoped_matches=len(refs))),flush=True)
+            print('SUN_STANDALONE_CONTROL='+json.dumps(dict(proof=True,decision='yes',promotion='blocked')),flush=True)
+            save()
             # Actual dictionary + compiler integration, separate from benchmark labels.
             from cpu_llm.semantic_language_plan import build_language_plan,replay_separable_goals
             from cpu_llm.semantic_query_graph import prompt_graph

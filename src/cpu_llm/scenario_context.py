@@ -45,6 +45,20 @@ def parse_scenario(message):
     return dict(question=question,scenario=scenario,scenario_status="user_supplied_unverified",reference_status="preserved_not_resolved")
 
 
+def parse_standalone(message):
+    """Reuse scenario parsing, additionally accept one complete polar query."""
+    plan=parse_scenario(message)
+    if plan is not None:
+        return dict(plan,execution_mode="standalone")
+    if not isinstance(message,str):return None
+    q=message.strip()
+    if (len(q)>1000 or not _POLAR.match(q) or not re.fullmatch(r"[^.!?;:\n]+\?",q)
+            or _REQUEST.search(q) or "```" in q):
+        return None
+    return dict(question=q,scenario="",scenario_status="absent",
+                reference_status="preserved_not_resolved",execution_mode="standalone")
+
+
 def _condition_text(atom):
     subject,predicate,obj,negative,modality=atom
     subject={"@request:individual":"you","@request:group":"your group"}.get(subject,subject)
@@ -72,12 +86,12 @@ def execute_scenario(app, original, plan, context, options):
         diagnostics=SemanticDiagnostics()
         diagnostics.emit("scenario_admission",status="accepted",source_scope="restricted" if allowed is not None else "unrestricted")
     # Preserve references and context rather than guessing global entity names.
-    full=question+" "+plan["scenario"]
+    full=question+" "+plan["scenario"] if plan["scenario"] or plan.get("execution_mode")!="standalone" else question
     enhanced=os.getenv("CPU_LLM_SEMANTIC_QUERY_GRAPH")=="1"
     graph=getattr(app,"knowledge_graph",None)
     semantic=None
     stored=[]
-    queries=[question,full]
+    queries=[question] if full==question else [question,full]
     if enhanced:
         from cpu_llm.semantic_query_graph import prompt_graph
         semantic=prompt_graph(question,plan["scenario"],graph.semantic_parser() if graph is not None and hasattr(graph,"semantic_parser") else None)
@@ -296,7 +310,7 @@ def execute_scenario(app, original, plan, context, options):
             from cpu_llm.semantic_hops import run_semantic_hops
             hop_rows,hop_receipt=run_semantic_hops(app,question,plan["scenario"],hits,
                 result["semantic_root_profile"],result.get("logical_compilation") or result.get("condition_binding") or {},
-                allowed=allowed,expand=_with_graph_paragraphs,language_plan=result.get("semantic_language_plan"))
+                allowed=allowed,expand=_with_graph_paragraphs,language_plan=result.get("semantic_language_plan"),semantic=semantic)
             result["semantic_hops"]=hop_receipt
             result["passages"]=hop_rows
         except Exception as error:

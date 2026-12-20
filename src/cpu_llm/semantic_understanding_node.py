@@ -199,6 +199,15 @@ def _candidate_receipt(candidate, baseline, app, context):
             doc=ref.get('document_id')
             if doc not in rows or sha256(rows[doc].encode()).hexdigest()!=ref.get('source_sha256'):
                 return _receipt('invalid_candidate', baseline)
+    for grounding in [language.get('relation_grounding'),*hop.get('relation_rebindings',[])]:
+        if grounding is None:continue
+        if grounding.get('promotion')!='blocked' or grounding.get('index_write') is not False or grounding.get('reasoning_admission') is not False:
+            return _receipt('invalid_candidate', baseline)
+        for ref in grounding.get('candidates',[]):
+            if ref.get('reasoning_admission') is not False or not _proof_evidence_ok([ref],rows):
+                return _receipt('invalid_candidate', baseline)
+        if any(t.get('reasoning_admission') is not False for t in grounding.get('search_targets',[])):
+            return _receipt('invalid_candidate', baseline)
     for chain in hop.get('dynamic_chains', []):
         if chain.get('promotion') != 'blocked' or chain.get('index_write') is not False:
             return _receipt('invalid_candidate', baseline)
@@ -233,25 +242,17 @@ def _candidate_receipt(candidate, baseline, app, context):
                     trace=deepcopy(selected))
 
 
-def attach_semantic_understanding(app, raw_message, message, baseline, *, context, options, provider=None):
-    """Attach exactly one optional receipt after the existing answer is finalized.
-
-    Call only at the authenticated ordinary API boundary. No result fields are
-    changed, even when the candidate checker verifies a different conclusion.
-    No request-local process environment changes or automatic answer retries.
-    """
-    if not enabled() or not _eligible(baseline, options):
-        return baseline
-    if context is not None and (context.tenant_id != app.tenant_id or not context.allowed_sources):
-        return baseline
+def _execute_receipt(app, raw_message, message, baseline, *, context, options,
+                     provider=None, standalone=False):
+    """Single execution implementation for both trusted entry points."""
     try:
         guard = getattr(app, 'guard', None)
         if guard is None or any(guard.check(s).decision != 'allow' for s in dict.fromkeys((raw_message, message))):
-            return baseline
-        from cpu_llm.scenario_context import parse_scenario, execute_scenario
-        plan = parse_scenario(message)
+            return _receipt('guard_blocked', baseline) if standalone else None
+        from cpu_llm.scenario_context import parse_scenario, execute_scenario, parse_standalone
+        plan = (parse_standalone if standalone else parse_scenario)(message)
         if plan is None:
-            return baseline
+            return _receipt('unsupported_request', baseline) if standalone else None
         foundation = getattr(app, 'foundation', None)
         graph = getattr(app, 'knowledge_graph', None)
         index_store = getattr(getattr(app, 'index', None), 'foundation', None)
@@ -260,11 +261,42 @@ def attach_semantic_understanding(app, raw_message, message, baseline, *, contex
         if (not release or getattr(index_store, 'release', None) != release
                 or getattr(graph_store, 'release', None) != release
                 or os.getenv('CPU_LLM_SEMANTIC_QUERY_GRAPH') != '1'):
-            return dict(baseline, semantic_understanding=_receipt('not_configured', baseline))
+            return _receipt('not_configured', baseline)
         candidate = (provider or execute_scenario)(app, raw_message, plan, context, options)
-        receipt = _candidate_receipt(candidate, baseline, app, context)
+        return _candidate_receipt(candidate, baseline, app, context)
     except Exception as error:
-        # Optional capability must not erase a valid baseline or disclose exception text.
-        receipt = _receipt('provider_error', baseline, error_kind=type(error).__name__)
-    return dict(baseline, semantic_understanding=receipt)
+        return _receipt('provider_error', baseline, error_kind=type(error).__name__)
 
+
+def run_semantic_understanding(app, message, *, context, provider=None):
+    """Explicit trusted in-process specialist, never an app.ask retry.
+
+    A real CallerContext from the host is mandatory. The caller cannot select
+    source scope through prompt text. No process flag changes or promotion.
+    """
+    from cpu_llm.access import CallerContext
+    from cpu_llm.strict_evidence import requested
+    baseline = {'answer_status':'standalone'}
+    def outcome(status):
+        return dict(_receipt(status, baseline), execution_mode='standalone')
+    if not enabled():
+        return outcome('disabled')
+    if not isinstance(context, CallerContext) or context.tenant_id != app.tenant_id or not context.allowed_sources:
+        return outcome('access_denied')
+    if not isinstance(message, str) or not message.strip() or len(message)>8000:
+        return outcome('unsupported_request')
+    if requested(message, bool(getattr(app,'strict_evidence',False)))[0]:
+        return outcome('strict_evidence')
+    receipt=_execute_receipt(app,message,message,baseline,context=context,
+                             options={'realization':'deterministic'},provider=provider,standalone=True)
+    return dict(receipt,execution_mode='standalone')
+
+
+def attach_semantic_understanding(app, raw_message, message, baseline, *, context, options, provider=None):
+    """Attach one shadow receipt after the authenticated original finalization."""
+    if not enabled() or not _eligible(baseline, options):
+        return baseline
+    if context is not None and (context.tenant_id != app.tenant_id or not context.allowed_sources):
+        return baseline
+    receipt = _execute_receipt(app,raw_message,message,baseline,context=context,options=options,provider=provider)
+    return dict(baseline, semantic_understanding=receipt) if receipt is not None else baseline

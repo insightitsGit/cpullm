@@ -196,3 +196,71 @@ combined rows and cooperative ten seconds between backend calls. This is not
 a whole-request hard timeout. All new capabilities remain shadow and default
 off until independent tests and separate promotion approval. The complete
 design target is not a claim that every transition is implemented.
+
+## 8. Standalone specialist and relation-first lexical fallback (v0.5 amendment)
+
+There are two supported invocation modes with the same execution and receipt
+validator, not two separate engines:
+
+- Automatic: original app.ask -> existing post-finalization eligibility gate ->
+  shared SUN execution -> validated receipt attached, original answer unchanged.
+- Explicit: app.semantic_understanding(message, caller=trusted_context) ->
+  CallerContext tenant/source validation, strict-evidence refusal, feature
+  flag, guard, supported request grammar and configuration -> shared SUN
+  execution -> standalone read-only receipt (execution_mode=standalone,
+  baseline_status=standalone, promotion=blocked). No app.ask or synthetic answer,
+  no process-wide flag changes, no storage writes. This is a trusted in-process
+  method, not an unauthenticated network endpoint. A caller is mandatory. Accept
+  existing explicit scenario format and a single polar question without context;
+  WH/multi-intent and broader grammar remain unsupported. Public API and
+  automatic eligibility are unchanged.
+
+Example, with the existing configured appliance and an authenticated scope
+provided by the host:
+
+```python
+receipt = app.semantic_understanding(
+    "Is the applicant eligible if the applicant is registered?",
+    caller=trusted_context,
+)
+# candidate_decision and candidate_evidence only if the existing verifier
+# independently replayed a direct proof. Hop proof remains separately labeled.
+```
+
+**KB-wide lexical lookup.** CPU_LLM_KB_LEXICON_INDEX=1 creates derived
+foundation_kb_lexicon postings inside the existing tenant graph database
+during ingestion (requires existing KB lexicon/semantic graph flags for
+observations). Exact token and action-lemma keys; no synonym admission.
+Foreign-key cascade follows foundation_documents deletion/replacement, including
+with the flag switched off. Current release/model and source hashes are
+carried; read-only SQL lookup filters exact source ACL before ranking, limits
+to 16 distinct non-stop query terms and four candidates, and interrupts after
+a bounded SQLite instruction budget. Existing KBs require re-ingestion to
+populate the new postings; no background migration or prompt learning.
+Source IDs are only leads. Current vector-index chunks must be hydrated,
+source-scope filtered and hash checked before use. The lexical call is one of
+the existing four guarded hop searches, after proof/language/relation targets,
+and still uses the existing PrismResonance and graph hydration. It can be
+starved by higher-priority proof tasks and does not change primary retrieval.
+
+**Contextual A/B relation fallback.** CPU_LLM_RELATION_GROUNDING=1 compares
+same predicate/particle, representation and compatible known polarity/modality
+before comparing exact role values or role-local keyword intersections.
+Reverse subject/object matches, different predicate, stale/foreign source
+graphs and duplicate chunk versions are excluded. The candidate receipt
+contains A span, source quote/hash, exact/missing roles and matched keywords.
+A partial match may nominate a query using only the actual A values; B mismatched
+roles never establish identity or rewrite an atom. An exact whole-role candidate
+suppresses keyword fallback. Initial language plan and every changed hop union
+rebuild candidates; receipts are scope/hash/span checked at the existing boundary.
+Existing proof obligations retain priority. The current compiler still cannot
+admit contextual identity bindings automatically: unresolved syntax remains
+unresolved; an alignment is not sufficient to replay a proof. Next: independently
+replayable exact reference binding and richer source-side grammar.
+
+Both additions default off. Native tests exercise the standalone method,
+empty-scope refusal, persisted scoped lexical lookup and original response
+preservation. Targeted unit tests exercise standalone denial/no app.ask,
+postings deletion/ACL/version, relation-role filtering and exact lexical hop
+hydration. Larger-scale latency/storage and independent accuracy testing remain
+necessary before enabling or promoting. No claim of solving all 24 goals.
