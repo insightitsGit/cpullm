@@ -210,8 +210,18 @@ def _event(text,nlp,*,question=False,request=False,variable=False,action=False,c
             # Exact directional role bundle; no dropping adjuncts or treating
             # a textual destination as a spatial-region proposition.
             preps=[t for t in children if t.dep_=="prep"]
-            if preps:
-                endpoints={}
+            endpoints={}
+            datives=[t for t in children if t.dep_=="dative"]
+            if datives and os.getenv("CPU_LLM_SUN_BLUEPRINT_REFERENCES")=="1":
+                from cpu_llm.semantic_blueprint_references import dative_enabled
+                if dative_enabled():
+                    if not action or len(datives)!=1 or not direct or lemma not in {"send","give","lend","show","offer"}:
+                        return _fail(detail,"dative_role_unsupported")
+                    recipient_detail={}
+                    recipient=_np(datives[0],request=request,variable=variable,detail=recipient_detail)
+                    if recipient is None:return _fail(detail,"dative_recipient_unbound",argument=recipient_detail)
+                    endpoints["recipient"]=recipient[0];used|=recipient[1]
+            if preps or endpoints:
                 for prep in preps:
                     role=norm(prep.text)
                     permitted={"from","to","into"}
@@ -232,6 +242,8 @@ def _event(text,nlp,*,question=False,request=False,variable=False,action=False,c
                         return _fail(detail,"modal_direction_pair_incomplete")
                     if "to" in endpoints and "into" in endpoints:
                         return _fail(detail,"modal_direction_pair_ambiguous")
+                    if "recipient" in endpoints and "to" in endpoints and endpoints["to"]==endpoints["recipient"]:
+                        return _fail(detail,"duplicate_recipient_role")
                 elif not direct or set(endpoints) not in ({"from","to"},{"from","into"}):
                     return _fail(detail,"modal_direction_pair_incomplete")
                 obj="@roles:v1:"+json.dumps(dict(object=obj,**endpoints),sort_keys=True,separators=(",",":"))
@@ -533,6 +545,13 @@ def compile_prompt(question,scenario,nlp=None):
             clauses=role["clauses"]
             candidate=None
             goal_detail=dict(reason="compiled_typed_named_reference" if role["reference"]["kind"]=="explicit_named_subject" else "compiled_typed_family_reference",structure=role["reference"])
+    if scenario and not question_context and conditional is None and os.getenv("CPU_LLM_SUN_BLUEPRINT_REFERENCES")=="1":
+        from cpu_llm.semantic_blueprint_references import enabled as references_enabled,resolve
+        if references_enabled() and (goal is None or any(c["atom"] is None for c in clauses)):
+            discourse=resolve(question,scenario,segments,compile_atom,nlp,existing_goal=goal)
+            if discourse is not None:
+                goal=discourse["goal"];clauses=discourse["clauses"];candidate=None;role=discourse
+                goal_detail=dict(reason="compiled_validated_discourse",structure=role["reference"])
     if len(clauses)>MAX_CLAUSES:
         return dict(schema=SCHEMA,goal=goal,assumptions=[],blocked=[dict(reason="clause_budget")],
                     goal_status="compiled" if goal else "unresolved_goal",status="unresolved_language",index_write=False)

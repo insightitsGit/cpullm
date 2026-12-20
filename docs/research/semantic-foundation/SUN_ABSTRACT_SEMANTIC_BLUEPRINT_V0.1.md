@@ -409,3 +409,63 @@ controls. These are intentionally narrow initial P3 controls; arbitrary
 unmarked policy fragments, conditional coordination, explicit coreference
 and open-domain multi-span proof remain unresolved. No new real-case
 accuracy claim until the native benchmark runs successfully.
+
+## 10. Request-local discourse and exact recipient roles (P3)
+
+CI #40 completed both jobs using the unchanged native CPU embedding model.
+Native compiler controls: 27 passed; original controlled condition replay:
+26/26 expected outcomes (11 verified); original controlled logical replay:
+16/16 expected outcomes (7 verified). The paired real-case probe returned
+24/24 unchanged, 0/24 exact in both paths, 0 node admissions, 23 unresolved
+independent goals, 0 independent proof replays. All 24 hops expanded the
+evidence set (232 new sources total), none verified. The 15 protected or
+complete-status cases and 9 existing-receipt/compound cases were not
+admitted to the shadow node. These are benchmark diagnostics, not a
+reproduction of the historical 18/24 baseline or a performance improvement.
+Reconcile the historical benchmark configuration and admission/status
+extraction before making an accuracy comparison. Do not weaken safety gates
+to obtain a better score.
+
+New default-off CPU_LLM_SUN_BLUEPRINT_REFERENCES (requires blueprint and
+logical compiler; request resolution additionally requires semantic node
+and contextual logic binding):
+- A projection may observe person-type possessive mentions and exact
+  third-person pronoun roles, keeping bounded candidate antecedent mention
+  IDs from earlier A spans. They are not identity facts, rankings or B
+  assertions. The contract independently recomputes the candidate projection.
+- A controlled compiler independently validates one explicit typed
+  antecedent in the first scenario clause. Example: "My mother is an
+  applicant. She is registered." + "Is she eligible?" binds both occurrences
+  of she to a request-local identifier. The lexical kinship reference is
+  not a gender assertion. A named friend requires a prior explicit
+  declaration, e.g. "She refers to my friend Annita." The declaration is
+  request metadata, never a knowledge-base premise. Explicit declarations
+  override the conventional kinship pronoun. No guessing from a name,
+  B matches, nearest person, or embedding similarity.
+- All scenario clauses must independently compile; mixed subjects,
+  conflicting assumptions, incomplete/ambiguous references and unsupported
+  clauses fail closed. The exact source class guard (e.g. "Every applicant
+  who is registered is eligible.") still controls deduction. Group A is a
+  set of assumptions, not evidence; group B is authorized replayed evidence.
+  Existing verifier and PrismWisdom reconstruct from original A/B.
+- Initial recipient-role slice retains parser-confirmed dative recipient
+  for send/give/lend/show/offer in fully covered compositional modal actions.
+  Example "I intend to send her the parcel." retains actor, action, object,
+  local recipient and intention as distinct fields. No actual shipment,
+  destination or legal entitlement is inferred from intention or recipient.
+  Source dative parsing is flag-gated; source pronouns cannot become
+  request identities. Source receipts require same-flag independent replay
+  and reingestion for changed grammar. No global identity merge.
+- Deep trace includes exact antecedent and pronoun span offsets, role,
+  binding basis and declaration count, no new raw words in ordinary trace.
+  Contract handoff reports local binding count, no candidate promotion.
+  Original engine and legacy replays keep the flag off.
+
+Tests cover exact local subject proof, Wisdom replay, named declaration,
+unclear name, incompatible referent, competing subjects, contradictory
+assumptions, unknown clause, flag off, source pronoun abstention, and
+recipient-role preservation. Native parser verification is part of CI;
+local environments without the native parser skip that control. Arbitrary
+pronouns, plural references, multiple antecedents with disambiguating
+relations, object reference in arbitrary event shapes, cross-sentence
+source coreference and open-domain rule compilation remain out of scope.

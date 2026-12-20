@@ -256,6 +256,23 @@ def contract_projection(question,scenario,qframes,sframes,sources,current,store)
     query=q["occurrences"]+a["occurrences"]
     targets=lookup_targets(q["occurrences"])
     targets+= [x for x in lookup_targets(a["occurrences"]) if x not in targets][:max(0,2-len(targets))]
+    references={}
+    if os.getenv("CPU_LLM_SUN_BLUEPRINT_REFERENCES")=="1":
+        # Candidate observations only: compare A mention spans, never choose
+        # a referent from B or let a projected type license an executable atom.
+        kin=[r for f in a["occurrences"] for r in f["bindings"]
+             if _KIN.fullmatch(norm(r["text"]))]
+        observations={}
+        for projection in (a,q):
+            for f in projection["occurrences"]:
+                for r in f["bindings"]:
+                    if norm(r["text"]) not in {"he","she","her","him"}:continue
+                    candidates=sorted({k["mention_id"] for k in kin
+                        if projection is q or k["end"]<=r["start"]})
+                    observations[r["mention_id"]]=dict(mention_id=r["mention_id"],origin=f["origin"],
+                        span=[r["start"],r["end"]],role=r["slot"],antecedent_candidates=candidates[:16],
+                        status="candidate_only",reasoning_admission=False)
+        references["reference_observations"]=list(observations.values())[:16]
     return dict(schema=SCHEMA,question=q,scenario=a,sources=b,alignments=align(query,b_records),
-                search_targets=targets,
+                search_targets=targets,**references,
                 reasoning_admission=False,promotion="blocked",index_write=False)

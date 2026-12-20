@@ -312,7 +312,11 @@ def compiler_handoff(contract,request,question,scenario,rows,scope):
     """Join verified replay status and candidate context; no candidate becomes an atom."""
     if not validate(contract,question,scenario,rows,scope):
         return dict(status="invalid_contract",reasoning_admission=False)
-    return dict(status="existing_compiler_replayed",contract_sha256=contract["contract_sha256"],
+    reference=request.get("reference_binding") or {}
+    local_reference=({"reference_binding":dict(status="request_local_binding",
+        bindings=len(reference.get("reference_bindings",[])),reasoning_admission=False)}
+        if reference.get("schema")=="sun-blueprint-reference-v1" else {})
+    return dict(status="existing_compiler_replayed",contract_sha256=contract["contract_sha256"],**local_reference,
                 observed_goals=len(contract["group_a"]["goals"]),observed_references=len(contract["group_a"]["references"]),
                 observed_scenario_frames=contract["metrics"]["scenario_frames"],
                 compiled_goal=request.get("goal") is not None,compiled_assumptions=len(request.get("assumptions",[])),

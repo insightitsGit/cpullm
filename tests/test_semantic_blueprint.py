@@ -77,6 +77,21 @@ class BlueprintTests(unittest.TestCase):
         self.assertEqual(by_slot["origin"]["text"],"UK")
         self.assertEqual(by_slot["destination"]["text"],"Germany")
         self.assertFalse(r["reasoning_admission"])
+    def test_reference_observations_stay_candidate_only(self):
+        from cpu_llm.semantic_blueprint import contract_projection
+        question="Does she reside in Germany?"
+        scenario="My mother lives in Germany."
+        qf=residence(question,"reside","she","Germany","query_goal")
+        sf=residence(scenario,"lives","My mother","Germany","user_assumption")
+        with patch.dict(os.environ,{"CPU_LLM_SUN_BLUEPRINT_REFERENCES":"1"}):
+            p=contract_projection(question,scenario,[qf],[sf],[],{},self.store)
+            self.assertEqual(len(p["reference_observations"]),1)
+            r=p["reference_observations"][0]
+            self.assertEqual(question[slice(*r["span"])],"she")
+            self.assertEqual(len(r["antecedent_candidates"]),1)
+            self.assertFalse(r["reasoning_admission"])
+            self.assertEqual(p["promotion"],"blocked")
+
     def test_local_type_hints_grow_from_explicit_source(self):
         from cpu_llm.semantic_query_graph import source_graph
         text="The technician is a person. The technician lives in Germany."

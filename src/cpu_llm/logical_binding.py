@@ -24,6 +24,13 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
         for c in [*request["assumptions"],*request["blocked"]]:
             trace.emit("compiler_scenario_clause",origin=c.get("origin","scenario"),span=[c.get("start"),c.get("end")],
                 status=c.get("status","blocked"),diagnostic=diagnostic(c.get("diagnostic")),atom=summary(c.get("atom")))
+        reference=request.get("reference_binding") or {}
+        if reference.get("schema")=="sun-blueprint-reference-v1":
+            trace.emit("blueprint_reference_binding",status=reference["status"],
+                antecedent_spans=[[x["start"],x["end"]] for x in reference["antecedents"]],
+                bindings=[dict(origin=x["origin"],role=x["role"],basis=x["basis"],
+                    span=[x["span"]["start"],x["span"]["end"]]) for x in reference["reference_bindings"]],
+                declarations=len(reference["declarations"]),reasoning_admission=False,index_write=False)
         trace_source_clauses(rows,stored,"compiler_input")
     # Scope diagnostic metadata too, not just eventual proof rules. Do not
     # disclose stale or unauthorized source counts before the proof gate.
