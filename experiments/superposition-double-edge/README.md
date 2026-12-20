@@ -1,7 +1,8 @@
 # Superposition is a double-edged knob: faster training ↔ higher adversarial vulnerability
 
-**Status:** Empirical finding (prototype-confirmed) · **Domain:** AI / mechanistic interpretability
+**Status:** Empirical finding (prototype-confirmed; real-network check partial) · **Domain:** AI / mechanistic interpretability
 **Date:** 2026-12-20 · **Engine lead:** `superposition_v2 #3/#7` (Frontier)
+**Published:** LinkedIn (2026-12-20), with the preprint PDF (`linkedin-post.txt`).
 
 ## The hypothesis (engine-surfaced, then validated)
 Running the CPU-LLM Frontier node over 130 on-topic arXiv abstracts, the engine bridged
