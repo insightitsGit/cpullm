@@ -127,13 +127,20 @@ def _candidate_receipt(candidate, baseline, app, context):
     if _status(candidate) in {'blocked', 'unavailable'}:
         return _receipt('provider_unavailable', baseline)
     selected = {k: candidate[k] for k in ('semantic_query_graph', 'relation_context', 'condition_binding',
-                                         'logical_compilation', 'scenario_retrieval', 'semantic_root_profile', 'semantic_hops', 'semantic_diagnostics', 'semantic_language_plan') if k in candidate}
+                                         'logical_compilation', 'scenario_retrieval', 'semantic_root_profile', 'semantic_hops', 'semantic_diagnostics', 'semantic_language_plan', 'semantic_contract') if k in candidate}
     evidence = candidate.get('answer_evidence') or []
     base_ids = (selected.get('scenario_retrieval') or {}).get('base_ids') or []
     if any(doc not in rows or not source_allowed(doc, scope) for doc in base_ids):
         return _receipt('invalid_candidate', baseline)
     if not _scope_ok([selected, evidence], rows, scope):
         return _receipt('invalid_candidate', baseline)
+    contract=selected.get("semantic_contract")
+    if contract is not None:
+        from cpu_llm.semantic_contract import validate
+        plan=candidate.get("scenario_context") or {}
+        q,sc=plan.get("question"),plan.get("scenario")
+        if not isinstance(q,str) or not isinstance(sc,str) or not validate(contract,q,sc,candidate.get("passages",[]),scope):
+            return _receipt("invalid_candidate",baseline)
     recall = (selected.get('scenario_retrieval') or {}).get('resonance') or {}
     if recall and (recall.get('promotion') != 'blocked' or recall.get('index_write') is not False):
         return _receipt('invalid_candidate', baseline)

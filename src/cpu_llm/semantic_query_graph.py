@@ -72,6 +72,10 @@ def _dependency_frames(text, origin, nlp):
                 text=sent.text,start=sent.start_char,end=sent.end_char,predicate_start=verb.idx,
                 predicate_end=verb.idx+len(verb.text),origin=origin,representation="dependency_candidate",
                 reasoning_admission=False))
+            # Extra parser-observed attachment metadata only for the research contract.
+            if os.getenv("CPU_LLM_STIR_CONTRACT")=="1":
+                frames[-1].update(predicate_dependency=verb.dep_,predicate_pos=verb.pos_,
+                                  predicate_head_start=verb.head.idx)
             if len(frames)>=MAX_FRAMES:
                 return frames
     return frames

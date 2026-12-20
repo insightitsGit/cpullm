@@ -203,6 +203,16 @@ def assess(candidate,validated,*,question,scenario,scope,request_id,release,nlp=
         tasks=_unknown_tasks(logical or direct,rows,release,question,scenario,nlp,deadline)
         result=_receipt("incomplete" if any(b.get("status") in _INCOMPLETE for b in (direct,logical,hops)) else "unknown",
                         **base,stop_reason="no_verified_conclusion")
+        # Request-local semantic gaps can guide additional research; no new
+        # conclusion, no new search, no missing premise asserted as true.
+        contract=trace.get("semantic_contract") or {}
+        from cpu_llm.semantic_contract import validate
+        targets=contract.get("search_targets",[]) if validate(contract,question,scenario,[dict(document_id=d,chunk_text=t) for d,t in rows.items()],scope) else []
+        for target in targets:
+            if len(tasks)>=MAX_TASKS:break
+            if target.get("reasoning_admission") is False:
+                tasks.append(dict(kind="semantic_goal_research",query=target["query"],
+                    authority="retrieval_only",status="unresolved"))
         result["research_tasks"]=tasks
         return result
     conditional=binding.get("status")=="verified_conditional"

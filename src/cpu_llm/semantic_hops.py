@@ -160,7 +160,7 @@ def _causal_panel(root, rows, scope, store):
     return None
 
 
-def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, expand, verify=None, language_plan=None, semantic=None):
+def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, expand, verify=None, language_plan=None, semantic=None, semantic_contract=None):
     """Use existing VectorPrism, graph hydration, and logical binding.
 
     `expand` is the existing graph-aware retrieval helper; `verify` defaults
@@ -187,11 +187,16 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
             receipt["status"]="conflicting_seed";return base,receipt
         by_id[doc]=row
     graph=app.knowledge_graph
+    current_contract=semantic_contract
+    if current_contract is not None:
+        from cpu_llm.semantic_contract import validate
+        if not validate(current_contract,question,scenario,base,scope):
+            current_contract=None
     if verify is None:
         from cpu_llm.logical_binding import bind_compiled
         def verify(current,stored):
             return bind_compiled(current,stored,question,scenario,release=app.foundation.release,
-                                 scope=scope,nlp=graph.semantic_parser())
+                                 scope=scope,nlp=graph.semantic_parser(),**({"semantic_contract":current_contract} if current_contract is not None else {}))
     used={" ".join(question.casefold().split())," ".join((question+" "+scenario).casefold().split())}
     foundation=list(_foundation_tasks(root,app.foundation))
     edges=[t for t in foundation if t["kind"]=="foundation_edge"]
@@ -208,7 +213,8 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
                   if lexical_query and callable(getattr(graph,"lexicon_candidates",None))
                   and callable(getattr(app.index,"current_chunks_by_ids",None)) else [])
     relation_targets=(language_plan or {}).get("relation_grounding",{}).get("search_targets",[])[:2]
-    pending=deque([*_obligations(binding),*language_targets,*relation_targets,*lexical_task,*edges[:1],*laws[:1],*roots[:1],
+    contract_targets=(current_contract or {}).get("search_targets",[])[:2]
+    pending=deque([*_obligations(binding),*contract_targets,*language_targets,*relation_targets,*lexical_task,*edges[:1],*laws[:1],*roots[:1],
                    *edges[1:],*laws[1:],*roots[1:]])
     deadline=monotonic()+MAX_SECONDS
     searches=0
@@ -283,6 +289,20 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
         if fresh:
             stored=graph.semantic_for_documents(current,allowed=scope)
             trace_event("hop_source_graph_call",round=round_no,graphs=len(stored))
+            if current_contract is not None:
+                from cpu_llm.semantic_contract import build
+                try:
+                    qualified=[r for source in current_contract["group_b"] for r in source["qualified_audit"]]
+                    current_contract=build(question,scenario,semantic,stored,current,scope=scope,language=language_plan,
+                                           qualified=qualified,store=app.foundation)
+                    receipt["refreshed_semantic_contract"]=current_contract
+                    receipt.setdefault("contract_rebindings",[]).append(dict(round=round_no,contract_sha256=current_contract["contract_sha256"],
+                        metrics=current_contract["metrics"],blockers=current_contract["blockers"],reasoning_admission=False))
+                    trace_event("hop_contract_rebinding",round=round_no,sources=current_contract["metrics"]["sources"])
+                except Exception as error:
+                    current_contract=None
+                    receipt.setdefault("contract_rebindings",[]).append(dict(round=round_no,status="unavailable",
+                        error_kind=type(error).__name__,reasoning_admission=False))
             from cpu_llm.semantic_relation_grounding import enabled as grounding_enabled,build as ground
             if grounding_enabled() and semantic is not None:
                 refreshed=ground(question,scenario,semantic,stored,current,scope=scope)

@@ -220,6 +220,21 @@ def execute_scenario(app, original, plan, context, options):
         except Exception as error:
             result["semantic_language_plan"]=dict(status="unavailable",error_kind=type(error).__name__,
                 reasoning_admission=False,promotion="blocked",index_write=False)
+    contract=None
+    if enhanced and os.getenv("CPU_LLM_SEMANTIC_NODE")=="1" and os.getenv("CPU_LLM_STIR_CONTRACT")=="1":
+        try:
+            from cpu_llm.semantic_contract import build
+            contract=build(question,plan["scenario"],semantic,stored,hits,scope=allowed,
+                           language=result.get("semantic_language_plan"),qualified=packet.get("qualified_statements",[]),
+                           store=getattr(app,"foundation",None))
+            result["semantic_contract"]=contract
+            if diagnostics:
+                diagnostics.emit("semantic_contract",status=contract["status"],metrics=contract["metrics"],
+                                 blockers=contract["blockers"],search_targets=len(contract["search_targets"]))
+        except Exception as error:
+            contract=None
+            if diagnostics:
+                diagnostics.emit("semantic_contract",status="unavailable",error_kind=type(error).__name__)
     if diagnostics:
         profile=result.get("semantic_root_profile") or {}
         diagnostics.emit("root_alignment",status=profile.get("status","not_invoked"),metrics=profile.get("metrics",{}))
@@ -261,7 +276,8 @@ def execute_scenario(app, original, plan, context, options):
                 diagnostics.emit("compiler_gate",status="eligible" if compile_eligible else "not_invoked",binding_status=binding['status'],new_structure=new_structure)
             if compile_eligible:
                 compiled_binding=bind_compiled(hits,stored,question,plan["scenario"],release=packet["foundation_release"],
-                    scope=allowed,nlp=graph.semantic_parser() if graph is not None and hasattr(graph,"semantic_parser") else None)
+                    scope=allowed,nlp=graph.semantic_parser() if graph is not None and hasattr(graph,"semantic_parser") else None,
+                    **({"semantic_contract":contract} if contract is not None else {}))
                 result["logical_compilation"]=compiled_binding
                 trace_event("compiler_call",status=compiled_binding.get("status"),goal_status=(compiled_binding.get("logical_compiler") or {}).get("goal_status"),reason=(compiled_binding.get("logical_compiler") or {}).get("goal_diagnostic",{}).get("reason"))
                 if diagnostics:
@@ -310,7 +326,11 @@ def execute_scenario(app, original, plan, context, options):
             from cpu_llm.semantic_hops import run_semantic_hops
             hop_rows,hop_receipt=run_semantic_hops(app,question,plan["scenario"],hits,
                 result["semantic_root_profile"],result.get("logical_compilation") or result.get("condition_binding") or {},
-                allowed=allowed,expand=_with_graph_paragraphs,language_plan=result.get("semantic_language_plan"),semantic=semantic)
+                allowed=allowed,expand=_with_graph_paragraphs,language_plan=result.get("semantic_language_plan"),semantic=semantic,
+                **({"semantic_contract":contract} if contract is not None else {}))
+            refreshed=hop_receipt.pop("refreshed_semantic_contract",None)
+            if refreshed is not None:
+                result["semantic_contract"]=refreshed
             result["semantic_hops"]=hop_receipt
             result["passages"]=hop_rows
         except Exception as error:

@@ -19,7 +19,7 @@ jobs:
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e . pytest
       - run: |
-          python -m pytest -o addopts='' -q tests/test_semantic_understanding_node.py tests/test_semantic_root_profile.py tests/test_semantic_hops.py tests/test_semantic_resonance.py tests/test_semantic_language_plan.py tests/test_structured_query.py tests/test_prism_wisdom.py tests/test_contextual_logic_binding.py tests/test_sun_contextual_rules.py tests/test_sun_standalone.py tests/test_sun_grounding.py tests/test_compositional_semantics.py tests/test_semantic_chain.py tests/test_semantic_diagnostics.py tests/test_request_planner.py tests/test_clarification.py
+          python -m pytest -o addopts='' -q tests/test_semantic_contract.py tests/test_semantic_understanding_node.py tests/test_semantic_root_profile.py tests/test_semantic_hops.py tests/test_semantic_resonance.py tests/test_semantic_language_plan.py tests/test_structured_query.py tests/test_prism_wisdom.py tests/test_contextual_logic_binding.py tests/test_sun_contextual_rules.py tests/test_sun_standalone.py tests/test_sun_grounding.py tests/test_compositional_semantics.py tests/test_semantic_chain.py tests/test_semantic_diagnostics.py tests/test_request_planner.py tests/test_clarification.py
           python -m pytest -o addopts='' -q tests/test_eligible_retrieval.py tests/test_relations.py tests/test_knowledge_graph.py tests/test_semantic_foundation.py tests/test_qualified_relations.py tests/test_reasoning_context.py
           CPU_LLM_LOGICAL_COMPILER=1 CPU_LLM_SEMANTIC_QUERY_GRAPH=1 python -m pytest -o addopts='' -q tests/test_condition_binding.py tests/test_semantic_query_graph.py tests/test_logical_compiler.py
   native:
@@ -41,6 +41,7 @@ jobs:
       VECTORPRISM_PG_DSN: postgresql://vectorprism:vectorprism@localhost:5433/vectorprism
       CPU_LLM_FOUNDATION_MODE: 'both'
       CPU_LLM_SEMANTIC_NODE: '0'
+      CPU_LLM_STIR_CONTRACT: '1'
       CPU_LLM_SEMANTIC_HOPS: '1'
       CPU_LLM_SEMANTIC_CHAIN: '1'
       CPU_LLM_SUN_TRACE: '1'
@@ -81,6 +82,7 @@ jobs:
       - name: Replay original controlled condition binding
         if: always()
         env:
+          CPU_LLM_STIR_CONTRACT: '0'
           CPU_LLM_SCENARIO_EVIDENCE: '1'
           CPU_LLM_COMPOSITIONAL_COMPILER: '0'
           CPU_LLM_LEXICAL_BINDING: '0'
@@ -96,6 +98,7 @@ jobs:
       - name: Replay original controlled semantic compiler
         if: always()
         env:
+          CPU_LLM_STIR_CONTRACT: '0'
           CPU_LLM_SCENARIO_EVIDENCE: '1'
           CPU_LLM_COMPOSITIONAL_COMPILER: '0'
           CPU_LLM_LEXICAL_BINDING: '0'

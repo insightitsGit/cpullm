@@ -8,7 +8,7 @@ from cpu_llm.logical_compiler import SCHEMA,VAR,ACTOR,GROUP,MAX_ENTITIES,MAX_RUL
 from cpu_llm.condition_binding import _receipt,_closure,_relevant,evaluate_bound_groups
 
 
-def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,node_get=None):
+def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,node_get=None,semantic_contract=None):
     """Use only the original authorized texts and exact persisted compiler
     receipts. Semantic alignments are advisory, never premises or identity.
     """
@@ -33,6 +33,9 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
         stored_rule_candidates=sum(len((g.get("logical_compilation") or {}).get("rules",[])) for g in current),
         stored_blocked_clauses=sum((g.get("logical_compilation") or {}).get("blocked",0) for g in current),
         stored_source_rejection_counts=dict(reasons))
+    if semantic_contract is not None:
+        from cpu_llm.semantic_contract import compiler_handoff
+        diagnostics["semantic_contract_handoff"]=compiler_handoff(semantic_contract,request,question,scenario,rows,scope)
     def receipt(status,**extra):
         return _receipt(status,logical_compiler=diagnostics,**extra)
     goal=request["goal"]

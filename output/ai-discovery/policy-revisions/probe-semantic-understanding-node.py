@@ -170,6 +170,20 @@ def main():
             actions=len(language.get('actions',[])),phrase_masks=len((language.get('lexicon') or {}).get('phrase_masks',[])),
             references=len(language.get('references',[])),targets=[t.get('kind') for t in language.get('search_targets',[])],
             leaf_replays=language.get('leaf_replays',[]))
+        contract=trace.get('semantic_contract') or {}
+        handoff=compiler.get('semantic_contract_handoff') or {}
+        contract_summary=dict(status=contract.get('status','missing'),metrics=contract.get('metrics',{}),
+            goals=[g['predicate'] for g in (contract.get('group_a') or {}).get('goals',[])],
+            references=[r['status'] for r in (contract.get('group_a') or {}).get('references',[])],
+            targets=[t['query'] for t in contract.get('search_targets',[])],handoff=handoff.get('status'),
+            hop_rebindings=hops.get('contract_rebindings',[]),
+            wisdom_tasks=[t.get('kind') for t in (shadow.get('prism_wisdom') or {}).get('research_tasks',[])])
+        if os.getenv('CPU_LLM_STIR_CONTRACT')=='1' and shadow.get('status')=='candidate_ready':
+            assert contract.get('schema')=='sun-semantic-contract-v1',(cid,contract_summary)
+            assert contract.get('reasoning_admission') is False and contract.get('promotion')=='blocked' and contract.get('index_write') is False,cid
+            if compiler:
+                assert handoff.get('status')=='existing_compiler_replayed' and handoff.get('reasoning_admission') is False,(cid,handoff)
+            print('SUN_CONTRACT_CASE='+json.dumps(dict(id=cid,**contract_summary),default=str),flush=True)
         # Archive annotations are used only here, after the provider returns.
         gold={sha256(archive.clean(e).encode()).hexdigest() for e in case['evidences']}
         fusion=next((e for e in (trace.get('semantic_diagnostics') or {}).get('events',[]) if e['stage']=='retrieval_fusion'),{})
@@ -213,7 +227,7 @@ def main():
                      reviews=metrics['dynamic_reviews'],proof_checks=hops.get('proof_checks',[]),
                      stages=[e['stage'] for e in (trace.get('semantic_diagnostics') or {}).get('events',[])],
                      verified=bool(metrics['candidate_replayed'] or metrics['hop_verified']),
-                     evidence_coverage=coverage,language_plan=language_summary)
+                     evidence_coverage=coverage,language_plan=language_summary,semantic_contract=contract_summary)
         record=dict(schema='sun-benchmark-stage-trace-v1',summary=compact,question=case['question'],scenario=case['scenario'],
                     archived_reviewed_status=historic['status'],archived_reviewed_reply=historic.get('reply'),
                     native_pair=row,independent_shadow=shadow)
