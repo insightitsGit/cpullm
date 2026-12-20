@@ -81,7 +81,8 @@ def project_reading(reading, segment, origin, *, store=None):
         m=_PRED.fullmatch(pred)
         lemma,pos=m.groups() if m else (None,None)
         roots=sorted({p["id"] for p in store.predicate_types(lemma)} |
-                     {p for p in root["predicate_roots"].get(lemma,[]) if store.predicate(p)}) if lemma else []
+                     {p for p in root["predicate_roots"].get(lemma,[]) if store.predicate(p)}) if lemma and pos=="v" else []
+        concepts=sorted(c["id"] for c in store.senses(lemma)) if lemma and pos=="n" else []
         roles=[]
         for role,value in sorted(ep["args"].items()):
             if role=="CARG":
@@ -95,15 +96,21 @@ def project_reading(reading, segment, origin, *, store=None):
                               variable_properties=variables.get(value,{}) if kind=="variable" else {}))
             if kind=="variable" and value.startswith("i"):
                 reasons.add("implicit_argument")
-        if pred=="neg" or "_modal" in pred or pred in {"_require_v_of","_only_x_deg"}:
+        if pred=="neg" or "_modal" in pred or "_qmodal" in pred or pred in {"_require_v_of","_only_x_deg"}:
             routes.add("modal");reasons.add("scope_or_modality_not_compiled")
         if any(s in pred for s in ("_if_","_unless_","_except_")):
             routes.update(("deductive","nonmonotonic"));reasons.add("conditional_scope_not_compiled")
+        if pred.endswith("_q") or "_q_" in pred or pred in {"pronoun_q","udef_q","proper_q"}:
+            reasons.add("quantifier_scope_not_compiled")
+        if pred.endswith("_c") or pred=="implicit_conj":
+            routes.add("compositional");reasons.add("coordination_scope_not_compiled")
         if pred.startswith(("_from_","_to_p")):
             routes.add("spatial");reasons.add("directional_attachment_not_validated")
             if "_time" in pred:reasons.add("possible_temporal_spatial_sense_conflict")
-        if pred.startswith("pron") or "poss" in pred:
+        if pred.startswith("pron") or "poss" in pred or pred in {"generic_entity","ellipsis_ref"}:
             reasons.add("reference_not_bound")
+        if pred=="unknown" or pred.startswith("_colon_"):
+            reasons.add("fragment_or_list_context_required")
         if pos=="v" and not roots:
             reasons.add("unmapped_event_predicate")
         if len(roots)>1:reasons.add("ambiguous_root")
@@ -111,7 +118,7 @@ def project_reading(reading, segment, origin, *, store=None):
             routes.add("causal")
         if roots:routes.add("deductive")
         typed.append(dict(id=i,predicate=pred,lemma=lemma,pos=pos,label=ep["label"],
-                          roles=roles,root_candidates=roots,original_span=ep["original_span"],
+                          roles=roles,root_candidates=roots,concept_candidates=concepts,original_span=ep["original_span"],
                           source_grounded=False))
     if not routes:routes.add("compositional")
     return dict(schema=_SCHEMA,origin=origin,span=[segment["start"],segment["end"]],

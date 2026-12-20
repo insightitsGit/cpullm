@@ -42,4 +42,17 @@ class TestStir(unittest.TestCase):
             self.assertFalse(alt["predicates"][1]["source_grounded"])
 
 
+    def test_nouns_not_actions_and_scope_diagnostics(self):
+        names=["_impact_n_1","_need_v_qmodal","_or_c","_a_q","ellipsis_ref","_colon_p_namely"]
+        reading=dict(well_formed=True,top="h0",index="e1",variables={},hcons=[],icons=[],
+                     eps=[dict(predicate=n,label=f"h{i}",args={},original_span=None) for i,n in enumerate(names)])
+        output=project_segment(dict(text="impact need or a",start=0,end=16,status="parsed",readings=[reading]),"A_question")
+        alt=output["alternatives"][0]
+        self.assertEqual(alt["predicates"][0]["root_candidates"],[])
+        self.assertIn("impact",alt["predicates"][0]["concept_candidates"])
+        for reason in ("scope_or_modality_not_compiled","coordination_scope_not_compiled",
+                       "quantifier_scope_not_compiled","reference_not_bound","fragment_or_list_context_required"):
+            self.assertIn(reason,alt["blockers"])
+
+
 if __name__=="__main__":unittest.main()
