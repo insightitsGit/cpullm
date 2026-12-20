@@ -118,3 +118,47 @@ the same approved predicates and scoped evidence, allow the blueprint to
 propose retrieval targets only, and independently verify the original
 approved clauses and evaluator output. Do not use benchmark labels as
 runtime features or relax existing authorization/proof gates.
+
+## Historical branch and ingestion reconstruction
+
+Git history identifies these concrete checkpoints:
+- 9583462d0faa8ab94ca3dcda5bbaaf9e85035297 (Dec 4 Tehran time):
+  reviewed policy ingestion, weighted links and phrase masks. Tracked
+  weighted-policy-links-results.json shows top5 15/24, vector_top10 17/24,
+  neighbors 17/24, weighted 17/24, full_document 18/24. The phrase-mask
+  result separately shows 17/24 before and 18/24 after with dev-204 recovered
+  by "opt out of" lexical binding and VAT-registration retrieval variant.
+- ed8b262c70c6e6dee21e79a90f76333301ffd916: staged reviewed policy path.
+- 53104308c9793f56bf33e20508c01b6c0c8871f0: committed three 24-case replay
+  receipts (18/24 each, three verified partials, zero regression).
+  This commit is an ancestor of main, travel handoff, semantic admission
+  diagnostics, and semantic understanding branches; both older frontier
+  branches predate it. Use the immutable commit as historical reference,
+  not today's branch head.
+- 0c32f71adffbc6749ec2de37fa80c08c2a3f17b6: release 1.17.0/article.
+- 7918482d63a620145e7e2b634ef4a7258c0bb247: exact frozen replay spec.
+
+Important ingestion mismatch: native_policy_probe.py on travel handoff
+uses blocks(lines, limit=850), preserving adjacent lines and internal
+newlines, with sorted URL -> approved-policy-N document mapping. Current
+SUN probe uses archive.clean for each input line as a separate paragraph,
+different naming/ordering, plus control documents. Original full-document
+receipt lists 187 distinct chunk IDs across 17 policy documents (266
+case-level chunk visits), plus 24 distinct exact evidence-chunk hashes.
+Current CI #40 printed actual ingestion of 1967 chunks including control
+documents, 1967 amplitudes, 11141 word coactivations, 2176 sentence tags,
+dense-core match true. Thus ingestion is not absent; document chunk
+boundaries and whitespace differ significantly. This may affect retrieval,
+section context and logical compilation; no causal accuracy claim yet.
+
+New probe-historical-ingestion.py independently regenerates the original
+layout using the tracked original blocks helper and pinned public source
+snapshots, checks every historical chunk ID and all archived evidence
+hashes, verifies actual freshly ingested text, runs the same raw structured
+24 questions using the native engine with SUN disabled and logs retrieval
+coverage/status/label metrics. A new separate namespace prevents mixing
+line-layout and block-layout indexes. The historical evidence/label receipts
+are not injected into retrieval, rule generation or execution. This is a
+layout-control experiment, not the original reviewed-rule replay (which
+still needs predicates, approved facts, snapshot selectors and index).
+Native CI executes it independently of the paired shadow probe.

@@ -1,0 +1,119 @@
+"""Rebuild historical ConditionalQA chunks and measure native raw API separately.
+
+No old decisions or rules are injected into the engine. The archived receipt
+is read only to verify the corpus after ingestion and score after asks.
+"""
+import importlib.util
+import json
+import os
+import time
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parent
+
+
+def main():
+    from cpu_llm.access import CallerContext, source_allowed
+    from cpu_llm.documents import SourceDocument, chunks_for
+    from cpu_llm.pipeline import Appliance
+    from native_policy_probe import blocks
+    spec=importlib.util.spec_from_file_location("frozen24",ROOT/"probe-foundation-24.py")
+    archive=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(archive)
+    out=Path("build/historical-ingestion")
+    out.mkdir(parents=True,exist_ok=True)
+    shared=Path("build/semantic-understanding-node")
+    shared.mkdir(parents=True,exist_ok=True)
+    # Same pinned public snapshots as the current raw-language probe.
+    frozen=json.loads(archive.FROZEN.read_text())
+    ids=[x["id"] for x in frozen["cases"]]
+    assert len(ids)==len(set(ids))==24
+    questions={q["id"]:q for q in archive.fetch("dev.json",archive.FILES["dev.json"],shared)}
+    docs={d["url"]:d for d in archive.fetch("documents.json",archive.FILES["documents.json"],shared)}
+    qs=[questions[i] for i in ids]
+    urls=sorted({q["url"] for q in qs})
+    assert len(urls)==17
+    names={url:f"approved-policy-{i}" for i,url in enumerate(urls,1)}
+    sources=[SourceDocument(names[url],tuple(blocks(docs[url]["contents"]))) for url in urls]
+    expected={k:t for s in sources for k,t in chunks_for(s)}
+    # Inspect historical source receipts only to validate the independently
+    # generated document IDs and hashes, never to seed searches or decisions.
+    historic=json.loads((ROOT/"weighted-policy-links-results.json").read_text())
+    assert [r["id"] for r in historic["cases"]]==ids
+    old_ids=set(); old_hashes={}
+    for r in historic["cases"]:
+        method=r["methods"]["full_document"]
+        old_ids.update(method["chunk_ids"])
+        for e in method.get("evidence",[]):
+            s=e["source"]
+            key=s["document_id"]
+            assert key not in old_hashes or old_hashes[key]==s["chunk_sha256"]
+            old_hashes[key]=s["chunk_sha256"]
+    layout=dict(documents=len(sources),generated_chunks=len(expected),
+        archived_chunks=len(old_ids),archived_hashed_chunks=len(old_hashes),
+        missing_ids=sorted(old_ids-expected.keys()),extra_ids=sorted(expected.keys()-old_ids),
+        mismatched_hashes=sorted(k for k,h in old_hashes.items()
+                                if k not in expected or sha256(expected[k].encode()).hexdigest()!=h))
+    report=dict(protocol="historical-block-layout-fresh-raw-api-not-reviewed-replay",
+                layout=layout,cases=[])
+    def save():
+        (out/"receipt.json").write_text(json.dumps(report,indent=2,default=str))
+    print("HISTORICAL_INGEST_LAYOUT="+json.dumps(layout),flush=True)
+    save()
+    assert not (layout["missing_ids"] or layout["extra_ids"] or layout["mismatched_hashes"]), "historical chunk layout mismatch"
+    # Compare the same raw response contract with the node explicitly off.
+    # No reviewed predicates have been restored, and this is a fresh namespace.
+    assert os.getenv("CPU_LLM_SEMANTIC_NODE")=="0"
+    assert os.getenv("CPU_LLM_SCENARIO_EVIDENCE")=="0"
+    with Appliance(namespace="historical-ingestion-layout",state_dir=out/"state",
+                   small_talk=False,resonance_tags=True) as app:
+        ing=app.ingest(sources,consolidate="end")
+        assert set(ing["ids"])==set(expected)
+        current={}
+        keys=sorted(expected)
+        for i in range(0,len(keys),128):
+            for row in app.index.current_chunks_by_ids(keys[i:i+128]):
+                current[row["document_id"]]=row["chunk_text"]
+        assert current==expected,"current indexed chunk text differs from regenerated original layout"
+        report["ingested"]=dict(documents=ing["documents"],chunks=ing["chunks"],exact_text_match=True)
+        print("HISTORICAL_INGEST_COMPLETE="+json.dumps(report["ingested"]),flush=True)
+        save()
+        for q in qs:
+            scope=frozenset({names[q["url"]]+"-p"})
+            caller=CallerContext.make(app.tenant_id,"historical-layout",scope)
+            context=f'Context:\n{q["scenario"]}\nQuestions:\n{q["question"]}'
+            top=app.index.search_allowed(context,scope,top_k=10)
+            start=time.monotonic()
+            result=app.ask(context,caller=caller)
+            elapsed=round((time.monotonic()-start)*1000,3)
+            passages=result.get("passages") or []
+            assert all(source_allowed(r["document_id"],scope) for r in [*top,*passages])
+            assert result.get("answer_status")!="unavailable"
+            # Gold evidence and labels are offline measurements only.
+            gold=list(dict.fromkeys(filter(None,map(archive.clean,q["evidences"]))))
+            label=archive.native_label(result)
+            expected_label=archive.label(q)
+            item=dict(id=q["id"],expected=expected_label,label=label,status=result.get("answer_status"),
+                exact=label==expected_label,top10_recall=archive.evidence_coverage([r["chunk_text"] for r in top],gold),
+                passage_recall=archive.evidence_coverage([r["chunk_text"] for r in passages],gold),
+                top10_ids=[r["document_id"] for r in top],passage_ids=[r["document_id"] for r in passages],
+                wall_ms=elapsed)
+            report["cases"].append(item);save()
+            print("HISTORICAL_LAYOUT_CASE="+json.dumps(item),flush=True)
+    rows=report["cases"]
+    def mean(k):
+        values=[r[k] for r in rows if r[k] is not None]
+        return sum(values)/len(values) if values else None
+    report["summary"]=dict(cases=len(rows),exact=sum(r["exact"] for r in rows),
+        wrong=sum(r["label"] is not None and not r["exact"] for r in rows),
+        unlabeled=sum(r["label"] is None for r in rows),statuses=dict(Counter(r["status"] for r in rows)),
+        top10_recall=mean("top10_recall"),passage_recall=mean("passage_recall"),
+        historical_reviewed_accuracy_comparable=False)
+    save()
+    print("HISTORICAL_LAYOUT_RAW_SUMMARY="+json.dumps(report["summary"]),flush=True)
+
+
+if __name__=="__main__":
+    main()

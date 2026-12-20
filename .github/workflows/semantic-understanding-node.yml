@@ -147,6 +147,9 @@ jobs:
           key: sun-mpnet-cpu-v1-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
       - name: Paired native baseline and shadow node
         run: python output/ai-discovery/policy-revisions/probe-semantic-understanding-node.py
+      - name: Reingest original historical block layout and run raw questions
+        if: always() && steps.warm-model.outcome == 'success'
+        run: python output/ai-discovery/policy-revisions/probe-historical-ingestion.py
       - name: Replay original controlled condition binding
         if: always() && steps.warm-model.outcome == 'success'
         env:
@@ -200,6 +203,7 @@ jobs:
             build/semantic-understanding-node/stage-traces.jsonl
             build/semantic-understanding-node/deep-traces.jsonl
             build/semantic-understanding-node/stage-summary.json
+            build/historical-ingestion/receipt.json
             build/condition-binding-native/receipt.json
             build/logical-compiler-native/receipt.json
 
