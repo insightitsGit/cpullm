@@ -22,7 +22,9 @@ def main():
     spec=importlib.util.spec_from_file_location("frozen24",ROOT/"probe-foundation-24.py")
     archive=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(archive)
-    out=Path("build/historical-ingestion")
+    mode=os.getenv("HISTORICAL_PROMPT_MODE","structured")
+    assert mode in {"structured","historical","legacy_scenario"}
+    out=Path("build/historical-ingestion" if mode=="structured" else "build/historical-ingestion-"+mode)
     out.mkdir(parents=True,exist_ok=True)
     shared=Path("build/semantic-understanding-node")
     shared.mkdir(parents=True,exist_ok=True)
@@ -57,7 +59,7 @@ def main():
         mismatched_hashes=sorted(k for k,h in old_hashes.items()
                                 if k not in expected or sha256(expected[k].encode()).hexdigest()!=h))
     report=dict(protocol="historical-block-layout-fresh-raw-api-not-reviewed-replay",
-                layout=layout,cases=[])
+                layout=layout,prompt_mode=mode,cases=[])
     def save():
         (out/"receipt.json").write_text(json.dumps(report,indent=2,default=str))
     print("HISTORICAL_INGEST_LAYOUT="+json.dumps(layout),flush=True)
@@ -66,8 +68,8 @@ def main():
     # Compare the same raw response contract with the node explicitly off.
     # No reviewed predicates have been restored, and this is a fresh namespace.
     assert os.getenv("CPU_LLM_SEMANTIC_NODE")=="0"
-    assert os.getenv("CPU_LLM_SCENARIO_EVIDENCE")=="0"
-    with Appliance(namespace="historical-ingestion-layout",state_dir=out/"state",
+    assert os.getenv("CPU_LLM_SCENARIO_EVIDENCE")==("1" if mode=="legacy_scenario" else "0")
+    with Appliance(namespace="historical-ingestion-layout-"+mode,state_dir=out/"state",
                    small_talk=False,resonance_tags=True) as app:
         ing=app.ingest(sources,consolidate="end")
         assert set(ing["ids"])==set(expected)
@@ -84,12 +86,21 @@ def main():
             scope=frozenset({names[q["url"]]+"-p"})
             caller=CallerContext.make(app.tenant_id,"historical-layout",scope)
             context=f'Context:\n{q["scenario"]}\nQuestions:\n{q["question"]}'
+            if mode=="historical":
+                question=q["question"].rstrip(" ?")
+                context=f"{q['scenario'].rstrip('.!?')}; {question[0].lower()}{question[1:]}?"
             top=app.index.search_allowed(context,scope,top_k=10)
             start=time.monotonic()
-            result=app.ask(context,caller=caller)
+            result=app.ask(context,caller=caller,**({"session_id":q["id"]} if mode=="historical" else {}))
             elapsed=round((time.monotonic()-start)*1000,3)
             passages=result.get("passages") or []
-            assert all(source_allowed(r["document_id"],scope) for r in [*top,*passages])
+            children=[entry.get("result") or {} for entry in result.get("task_results") or []]
+            child_passages=[r for child in children for r in child.get("passages") or []
+                            if isinstance(r,dict) and "chunk_text" in r and "document_id" in r]
+            child_related=[dict(document_id=r["document_id"],chunk_text=r.get("chunk_text") or r.get("text"))
+                           for child in children for r in child.get("related") or [] if isinstance(r,dict)
+                           and r.get("document_id") and isinstance(r.get("chunk_text") or r.get("text"),str)]
+            assert all(source_allowed(r["document_id"],scope) for r in [*top,*passages,*child_passages,*child_related])
             assert result.get("answer_status")!="unavailable"
             # Gold evidence and labels are offline measurements only.
             gold=list(dict.fromkeys(filter(None,map(archive.clean,q["evidences"]))))
@@ -99,6 +110,13 @@ def main():
                 exact=label==expected_label,top10_recall=archive.evidence_coverage([r["chunk_text"] for r in top],gold),
                 passage_recall=archive.evidence_coverage([r["chunk_text"] for r in passages],gold),
                 top10_ids=[r["document_id"] for r in top],passage_ids=[r["document_id"] for r in passages],
+                child_passage_recall=archive.evidence_coverage([r["chunk_text"] for r in child_passages],gold),
+                child_related_recall=archive.evidence_coverage([r["chunk_text"] for r in child_related],gold),
+                all_visible_recall=archive.evidence_coverage([r["chunk_text"] for r in [*passages,*child_passages,*child_related]],gold),
+                request_plan_status=(result.get("request_plan") or {}).get("status"),
+                task_count=len(children),child_statuses=[x.get("answer_status") for x in children],
+                child_query_has_scenario=[q["scenario"] in str(x.get("query","")) for x in result.get("task_results") or []],
+                scenario_route=bool(result.get("scenario_context")),
                 wall_ms=elapsed)
             report["cases"].append(item);save()
             print("HISTORICAL_LAYOUT_CASE="+json.dumps(item),flush=True)
@@ -110,7 +128,10 @@ def main():
         wrong=sum(r["label"] is not None and not r["exact"] for r in rows),
         unlabeled=sum(r["label"] is None for r in rows),statuses=dict(Counter(r["status"] for r in rows)),
         top10_recall=mean("top10_recall"),passage_recall=mean("passage_recall"),
-        historical_reviewed_accuracy_comparable=False)
+        child_passage_recall=mean("child_passage_recall"),child_related_recall=mean("child_related_recall"),
+        all_visible_recall=mean("all_visible_recall"),request_plans=dict(Counter(str(r["request_plan_status"]) for r in rows)),
+        scenario_routes=sum(r["scenario_route"] for r in rows),
+        prompt_mode=mode,historical_reviewed_accuracy_comparable=False)
     save()
     print("HISTORICAL_LAYOUT_RAW_SUMMARY="+json.dumps(report["summary"]),flush=True)
 

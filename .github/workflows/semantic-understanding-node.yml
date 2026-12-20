@@ -150,6 +150,17 @@ jobs:
       - name: Reingest original historical block layout and run raw questions
         if: always() && steps.warm-model.outcome == 'success'
         run: python output/ai-discovery/policy-revisions/probe-historical-ingestion.py
+      - name: Historical native prompt format on an isolated original-layout index
+        if: always() && steps.warm-model.outcome == 'success'
+        env:
+          HISTORICAL_PROMPT_MODE: historical
+        run: python output/ai-discovery/policy-revisions/probe-historical-ingestion.py
+      - name: Original scenario route on an isolated original-layout index
+        if: always() && steps.warm-model.outcome == 'success'
+        env:
+          HISTORICAL_PROMPT_MODE: legacy_scenario
+          CPU_LLM_SCENARIO_EVIDENCE: '1'
+        run: python output/ai-discovery/policy-revisions/probe-historical-ingestion.py
       - name: Replay original controlled condition binding
         if: always() && steps.warm-model.outcome == 'success'
         env:
@@ -204,6 +215,8 @@ jobs:
             build/semantic-understanding-node/deep-traces.jsonl
             build/semantic-understanding-node/stage-summary.json
             build/historical-ingestion/receipt.json
+            build/historical-ingestion-historical/receipt.json
+            build/historical-ingestion-legacy_scenario/receipt.json
             build/condition-binding-native/receipt.json
             build/logical-compiler-native/receipt.json
 

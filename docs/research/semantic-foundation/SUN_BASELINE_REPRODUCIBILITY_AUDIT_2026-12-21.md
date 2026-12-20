@@ -162,3 +162,39 @@ are not injected into retrieval, rule generation or execution. This is a
 layout-control experiment, not the original reviewed-rule replay (which
 still needs predicates, approved facts, snapshot selectors and index).
 Native CI executes it independently of the paired shadow probe.
+
+## Run 44 result and routing isolation
+
+Run 50677391451 (a0aea89f370f988b5aa8834875ddb862d4a85ec7) native
+job 156375018746 completed successfully. HISTORICAL_INGEST_LAYOUT returned
+17 documents, 187 generated/archived chunk IDs, 24 archived hashed chunks,
+zero missing IDs, extra IDs or hash mismatches. HISTORICAL_INGEST_COMPLETE
+confirmed 187 actual indexed chunks with exact regenerated text. Native
+raw structured prompts: 0 exact, 0 wrong definitive labels, 24 unlabeled,
+15 clarification and 9 partial; direct top-10 evidence recall 0.985507
+(23 cases with gold evidence), top-level passage recall 0.0. Current
+line-layout raw probe had identical status distribution. Restoring chunk
+boundaries alone therefore did not reproduce 18/24. Original controlled
+replays remain 26/26 and 16/16 expected outcomes; regression passed.
+Reviewed readiness correctly remains blocked.
+
+Code observation: request_planner.separate_request treats explicit
+Context/Questions as a multi-task plan even for one question. It stores
+background as reference context; run_request_plan invokes _ask_single
+with task["query"] rather than the original full scenario. _aggregate
+stores task_results and answer/supporting evidence but does not expose
+child passages at top level. Thus zero top-level passage recall does not
+establish that child retrieval was empty. Inspect actual child receipts.
+CPU_LLM_SCENARIO_EVIDENCE=0 in paired raw experiments disables the existing
+legacy scenario route. That route accepts a subset of explicit single
+polar scenarios with their context and retrieves question+scenario.
+Do not relax the shadow admission or access gates based on this finding.
+
+Next diagnostic compares three independently reingested verified historical
+indexes: structured prompt with legacy route disabled (existing probe),
+historical native prompt (scenario followed by semicolon and question,
+original per-case session ID), and structured prompt with the existing
+legacy scenario route enabled. Log top-level/child passages and related
+evidence separately, plan status, task count, child context presence and
+scenario route. This is existing-path measurement, not a production routing
+change or reviewed-policy reproduction. All gold evidence is scored offline.
