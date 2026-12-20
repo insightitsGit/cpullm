@@ -64,7 +64,14 @@ def _subject_atom(text,start,end,key,compiler,nlp,question=False):
 def _recipient_atom(text,match,key,compiler,nlp):
     a,b=match.span("ref")
     canonical=text[:a]+_PLACEHOLDER+text[b:]
-    atom=compiler(canonical,nlp,request=True)
+    if nlp is not None:
+        # Preserve the original dependency role. Replacing a pronoun with
+        # a multiword NP changed the native parse in run 41.
+        from cpu_llm.logical_compiler import _compile_local_dative
+        atom=_compile_local_dative(text,nlp,(a,b))
+    else:
+        # Retain controlled fallback contract, never claim a native parse.
+        atom=compiler(canonical,nlp,request=True)
     if not atom or atom[0]!="@request:individual" or not atom[4].startswith("compositional:v1:") or not atom[2].startswith("@roles:v1:"):
         return None
     if not atom[1].startswith(("event:send:","event:give:","event:lend:","event:show:","event:offer:")):return None

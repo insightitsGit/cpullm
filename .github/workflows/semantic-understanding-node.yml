@@ -6,6 +6,26 @@ on:
 permissions:
   contents: read
 jobs:
+  reviewed_baseline:
+    # Deliberately independent of native raw-language diagnostics.
+    # Missing original fixture/snapshot is a failing acceptance gate.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_reviewed_baseline_gate.py -v
+      - name: Original 18-case non-regression readiness gate
+        run: python output/ai-discovery/policy-revisions/check-reviewed-baseline.py --out build/reviewed-baseline/readiness.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reviewed-baseline-readiness
+          path: build/reviewed-baseline/readiness.json
   regression:
     runs-on: ubuntu-latest
     timeout-minutes: 30

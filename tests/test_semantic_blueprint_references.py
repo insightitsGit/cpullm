@@ -89,6 +89,11 @@ class BlueprintReferenceTests(unittest.TestCase):
         atom=r["assumptions"][1]["atom"]
         self.assertEqual(json.loads(atom[2][10:])["recipient"],"@request:family:mother")
         self.assertNotEqual(atom[4],"asserted")
+        from cpu_llm.logical_compiler import compile_atom,_compile_local_dative
+        original="I intend to send her the parcel."
+        self.assertIsNone(compile_atom(original,nlp,request=True))
+        self.assertIsNone(_compile_local_dative(original,nlp,(0,1)))
+        self.assertIsNone(_compile_local_dative("I intend to send the parcel to her.",nlp,(31,34)))
         self.assertNotEqual(compile_prompt("Is the parcel fragile?",a.replace("the parcel.","the parcel from Germany."),nlp)["status"],"ground_ready")
 
 if __name__=="__main__":unittest.main()

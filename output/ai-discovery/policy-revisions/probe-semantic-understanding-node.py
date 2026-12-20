@@ -620,7 +620,21 @@ def main():
         root_profile_statuses=dict(Counter(str(r['independent_provider']['root_profile_status']) for r in rows)),
         root_coverage={key:sum(bool(r['independent_provider']['root_metrics'].get(key)) for r in rows)
                        for key in ('query_frames','goal_frames','goal_root_frames','query_root_frames','modal_frames','reference_frames','scope_frames','source_frames','root_alignments')})
+    # Distinct observation axes: a shadow response is the original contract,
+    # a null label is unscored/unresolved, and a candidate is not a promotion.
+    def label_coverage(key):
+        return dict(exact=sum(r[key]==r["expected"] for r in rows),
+                    wrong=sum(r[key] is not None and r[key]!=r["expected"] for r in rows),
+                    unlabeled=sum(r[key] is None for r in rows))
+    receipt["raw_language_scoreboard"]=dict(protocol=receipt["protocol"],
+        cases=len(rows),baseline=label_coverage("baseline_label"),
+        shadow_response=label_coverage("node_label"),runtime_admissions=sum(bool(r["node_receipt"]) for r in rows),
+        runtime_statuses=dict(Counter(r["baseline_status"] for r in rows)),
+        independent_compiled_goals=sum(r["independent_provider"]["compiler_goal_status"]=="compiled" for r in rows),
+        independent_verified_candidates=sum(bool(r["independent_provider"]["candidate_replayed"]) for r in rows),
+        historical_reviewed_accuracy_comparable=False)
     save()
+    print("SUN_RAW_LANGUAGE_SCOREBOARD="+json.dumps(receipt["raw_language_scoreboard"]),flush=True)
     print('SUN_SUMMARY='+json.dumps(receipt['summary']),flush=True)
     diagnostic_summary=dict(cases=diagnostic_rows,first_blockers=dict(Counter(r['first_observed_blocker'] for r in diagnostic_rows)),
                            historical_misses=[r for r in diagnostic_rows if r['historical_miss']])

@@ -76,3 +76,45 @@ was executed. Treat this as a separate open implementation defect.
 Six historical misses: dev-4, dev-28, dev-119, dev-33, dev-216, dev-86.
 No change to original engine, tenant scope, source approval or promotion
 rules in this audit.
+
+## Recovery checkpoint
+
+Searched likely branches (main, travel handoff, frontier, semantic
+diagnostics/foundation, research cycle and agent/cross-domain research),
+commit search for the missing filenames, and saved-file title search.
+No original reviewed fixture was found. This is not proof that no backup
+exists; the original local experiment directory and database are the
+remaining known recovery locations.
+
+Added `check-reviewed-baseline.py`, a separate CI readiness/score gate.
+It checks the archived 24 IDs and six frozen misses, lists missing inputs
+without assigning current accuracy, and never treats a saved receipt or
+file presence as successful execution. Its score-only comparison rejects
+case/label changes and any loss of an original match even if a newly
+correct case keeps the total at 18. The readiness job deliberately exits
+nonzero while execution provenance and the original snapshot are missing.
+After original inputs are restored, wire the original runner and verify
+database identity, fresh execution provenance and per-case decisions
+before changing the gate to pass. It does not currently execute the
+reviewed workflow or verify a restored snapshot manifest.
+
+The native raw-language probe now prints a separate scoreboard of exact,
+wrong and unlabeled decisions, status distribution, runtime admissions,
+independent compiled goals and independent verified candidates. Existing
+retrieval, trace and proof diagnostics are retained. No change in the
+legacy answer contract or SUN promotion gate.
+
+Run 41 recipient failure: native dependency parsing of the rewritten
+multiword referent did not compile the recipient. Repair preserves the
+original pronoun in the existing modal action wrapper and validates its
+exact token span, dative dependency, singular token, action, and request
+scope before substituting the known request-local identity in the atom.
+Native verification required in CI; local parser unavailable. No source
+pronoun normalization or inference of destinations.
+
+The reviewed-policy blueprint bridge remains gated on first restoring
+the original replay. Once restored, compare flag off/on using exactly
+the same approved predicates and scoped evidence, allow the blueprint to
+propose retrieval targets only, and independently verify the original
+approved clauses and evaluator output. Do not use benchmark labels as
+runtime features or relax existing authorization/proof gates.

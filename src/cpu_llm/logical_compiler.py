@@ -141,7 +141,7 @@ def _np(token, *, request, variable, detail=None, action_target=False, target_de
     return attached(name,ids)
 
 
-def _event(text,nlp,*,question=False,request=False,variable=False,action=False,candidate=False,detail=None,modal_roles=False):
+def _event(text,nlp,*,question=False,request=False,variable=False,action=False,candidate=False,detail=None,modal_roles=False,_bound_recipient_span=None):
     """Compile a complete single dependency tree (including explicit passive).
 
     action=True parses a synthetic 'the actor must VERB ...' wrapper solely
@@ -218,9 +218,20 @@ def _event(text,nlp,*,question=False,request=False,variable=False,action=False,c
                     if not action or len(datives)!=1 or not direct or lemma not in {"send","give","lend","show","offer"}:
                         return _fail(detail,"dative_role_unsupported")
                     recipient_detail={}
-                    recipient=_np(datives[0],request=request,variable=variable,detail=recipient_detail)
+                    # A validated A-only discourse receipt can authorize one
+                    # exact original dative token, not a rewritten noun phrase.
+                    if _bound_recipient_span is not None:
+                        token=datives[0]
+                        if (not request or variable or token.pos_!="PRON" or
+                            len(list(token.subtree))!=1 or token.text.casefold() not in {"her","him"} or
+                            (token.idx,token.idx+len(token.text))!=_bound_recipient_span):
+                            return _fail(detail,"dative_reference_span_mismatch")
+                        recipient=("contextual referent",{token.i})
+                    else:
+                        recipient=_np(datives[0],request=request,variable=variable,detail=recipient_detail)
                     if recipient is None:return _fail(detail,"dative_recipient_unbound",argument=recipient_detail)
                     endpoints["recipient"]=recipient[0];used|=recipient[1]
+            if _bound_recipient_span is not None and "recipient" not in endpoints:return _fail(detail,"dative_reference_not_consumed")
             if preps or endpoints:
                 for prep in preps:
                     role=norm(prep.text)
@@ -295,6 +306,29 @@ def _permission(text,nlp,*,request,variable,question):
     if p and p["modality"]=="must":
         return (subject,"event:"+VERBS[p["predicate"]][0].replace(" ","-")+":action",p["atom"][2],negative,"permission")
     return None
+
+
+def _compile_local_dative(text,nlp,span):
+    """Replay a controlled original A recipient with its exact span.
+
+    Only the validated discourse constructor invokes this; source compilation
+    and the ordinary compiler have no bound-pronoun input.
+    """
+    from cpu_llm.semantic_blueprint_references import enabled as references_enabled
+    from cpu_llm.compositional_semantics import enabled,parse_modal_surface,atom_mode
+    if not references_enabled() or not enabled() or nlp is None or _SCOPE.search(text) or _RESERVED.search(text):return None
+    modal=parse_modal_surface(text)
+    if not modal or modal["subject"].casefold()!="i":return None
+    start,end=span
+    a,b=modal["action_span"]
+    if not a<=start<end<=b or text[start:end].casefold() not in {"her","him"}:return None
+    prefix=modal["subject"]+" must "
+    translated=(len(prefix)+start-a,len(prefix)+end-a)
+    event=_event(prefix+modal["action"]+".",nlp,action=True,request=True,
+                 modal_roles=True,_bound_recipient_span=translated)
+    if event is None:return None
+    mode,negative=atom_mode(modal["operators"])
+    return (*event[:3],negative,mode)
 
 
 def compile_atom(text,nlp=None,*,question=False,request=False,variable=False,detail=None):
