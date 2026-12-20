@@ -74,6 +74,35 @@ def summarize_reading(m, segment):
                 well_formed=mrs.is_well_formed(m))
 
 
+def mrs_blocks(stdout):
+    """Extract whole MRS records without mistaking nested EPs for results."""
+    for match in re.finditer(r"(?m)^\s*\[\s*(?:LTOP|TOP|INDEX|RELS):", stdout):
+        start = stdout.index("[", match.start(), match.end())
+        depth = 0
+        quote = False
+        escape = False
+        for i in range(start, len(stdout)):
+            c = stdout[i]
+            if quote:
+                if escape:
+                    escape = False
+                elif c == "\\":
+                    escape = True
+                elif c == '"':
+                    quote = False
+            elif c == '"':
+                quote = True
+            elif c == "[":
+                depth += 1
+            elif c == "]":
+                depth -= 1
+                if depth == 0:
+                    yield stdout[start:i+1]
+                    break
+        else:
+            yield stdout[start:]  # decode_error, not silent coverage
+
+
 def parse(segment, command, timeout):
     from delphin.codecs import simplemrs
     start = time.perf_counter()
@@ -85,9 +114,9 @@ def parse(segment, command, timeout):
         if p.returncode != 0:
             row["status"] = "process_error"
         else:
-            # ACE -Tf emits one SimpleMRS per line; preserve every byte of stdout.
-            lines = [line.strip() for line in p.stdout.splitlines() if line.lstrip().startswith("[")]
-            for line in lines:
+            # ACE may pretty-print MRS across lines. Extract only balanced
+            # top-level structures, respecting quoted strings and escapes.
+            for line in mrs_blocks(p.stdout):
                 try:
                     row["readings"].append(summarize_reading(simplemrs.decode(line), segment))
                 except Exception as e:
@@ -125,7 +154,7 @@ def main():
     nlp.add_pipe("sentencizer")
     version = subprocess.check_output([str(args.ace.resolve()), "-V"], text=True, stderr=subprocess.STDOUT)
     assert "0.9.34" in version, version
-    command = [str(args.ace.resolve()), "-g", str(args.grammar.resolve()), "-Tf", "-n", "3",
+    command = [str(args.ace.resolve()), "-g", str(args.grammar.resolve()), "-T", "-n", "3",
                "--max-chart-megabytes=512", "--max-unpack-megabytes=512"]
     receipt = dict(schema="sun-mrs-feasibility-v1", proof_admissions=0,
                    semantic_correctness="not_adjudicated", command=command, ace_version=version,
