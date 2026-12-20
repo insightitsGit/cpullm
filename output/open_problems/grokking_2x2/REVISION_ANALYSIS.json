@@ -1,0 +1,137 @@
+{
+ "meta": {
+  "opt_cfg": {
+   "adamw": {
+    "lr": 0.001,
+    "wd": 2.0
+   },
+   "muon": {
+    "lr": 0.03,
+    "wd": 0.5
+   }
+  },
+  "eval_every": 10,
+  "max_steps": 45000,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "headline": "Re-run at the ORIGINAL per-optimizer configs (AdamW lr1e-3/wd2.0, Muon lr3e-2/wd0.5) with eval every 10 steps and 6 seeds CONFIRMS the engine-surfaced interaction: Muon is markedly less sensitive to train/val misalignment than AdamW (misalignment slowdown ~4x vs ~12x). The finer evaluation dissolves the suspicious Muon-aligned 700/0-SD cell into a real ~667 +/-17 with no measurement-floor artifact. Mechanism (P1.2): Muon reaches the generalizing solution at a 2D weight norm of ~25 in both conditions, while AdamW must grow the norm to ~62 (aligned) / ~65 (misaligned) before it groks; Muon's advantage under misalignment tracks its ability to generalize without that large norm growth.",
+ "per_cell": {
+  "adamw_frac0.3": {
+   "n": 6,
+   "n_grokked": 6,
+   "grok_rate": 1.0,
+   "grok_mean": 18035.0,
+   "grok_std": 3247.2,
+   "grok_raw": [
+    18730,
+    18090,
+    15680,
+    12850,
+    19520,
+    23340
+   ],
+   "censored_at": null,
+   "n_censored": 0,
+   "mem_mean": 90.0,
+   "peak_norm_mean": 65.5,
+   "peak_norm_std": 0.14,
+   "norm_at_grok_mean": 52.92
+  },
+  "adamw_frac0.5": {
+   "n": 6,
+   "n_grokked": 6,
+   "grok_rate": 1.0,
+   "grok_mean": 1480.0,
+   "grok_std": 99.3,
+   "grok_raw": [
+    1470,
+    1610,
+    1600,
+    1390,
+    1340,
+    1470
+   ],
+   "censored_at": null,
+   "n_censored": 0,
+   "mem_mean": 120.0,
+   "peak_norm_mean": 61.86,
+   "peak_norm_std": 0.57,
+   "norm_at_grok_mean": 61.65
+  },
+  "muon_frac0.3": {
+   "n": 6,
+   "n_grokked": 6,
+   "grok_rate": 1.0,
+   "grok_mean": 2861.7,
+   "grok_std": 123.5,
+   "grok_raw": [
+    2790,
+    2750,
+    2820,
+    2760,
+    3090,
+    2960
+   ],
+   "censored_at": null,
+   "n_censored": 0,
+   "mem_mean": 80.0,
+   "peak_norm_mean": 25.6,
+   "peak_norm_std": 0.13,
+   "norm_at_grok_mean": 25.55
+  },
+  "muon_frac0.5": {
+   "n": 6,
+   "n_grokked": 6,
+   "grok_rate": 1.0,
+   "grok_mean": 666.7,
+   "grok_std": 17.0,
+   "grok_raw": [
+    670,
+    680,
+    690,
+    650,
+    670,
+    640
+   ],
+   "censored_at": null,
+   "n_censored": 0,
+   "mem_mean": 120.0,
+   "peak_norm_mean": 25.29,
+   "peak_norm_std": 0.07,
+   "norm_at_grok_mean": 24.89
+  }
+ },
+ "misalignment_slowdown": {
+  "adamw": {
+   "status": "observed",
+   "aligned_mean": 1480.0,
+   "misaligned_mean": 18035.0,
+   "slowdown_ratio": 12.19,
+   "log10_slowdown": 1.086,
+   "log10_slowdown_ci95": [
+    1.015,
+    1.149
+   ]
+  },
+  "muon": {
+   "status": "observed",
+   "aligned_mean": 666.7,
+   "misaligned_mean": 2861.7,
+   "slowdown_ratio": 4.29,
+   "log10_slowdown": 0.633,
+   "log10_slowdown_ci95": [
+    0.617,
+    0.65
+   ]
+  }
+ },
+ "interaction_log10_adamw_minus_muon": 0.453,
+ "interaction_note": "Interaction (difference of log10 misalignment-slowdowns, AdamW minus Muon) is POSITIVE: AdamW's slowdown (12.2x, CI on log10 [1.015, 1.149]) exceeds Muon's (4.29x), i.e. Muon is less sensitive to misalignment. Direction matches the original report; magnitude is tightened with 6 seeds and finer evaluation."
+}
