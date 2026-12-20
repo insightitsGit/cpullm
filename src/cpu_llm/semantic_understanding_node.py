@@ -224,6 +224,15 @@ def _candidate_receipt(candidate, baseline, app, context):
         hp = hop.get('proof') or {}
         if hp.get('proof_verified') is not True or not _proof_evidence_ok(hp.get('evidence'), rows):
             return _receipt('invalid_candidate', baseline)
+    for bound in [selected.get('logical_compilation') or {},selected.get('condition_binding') or {},
+                  (selected.get('semantic_hops') or {}).get('proof') or {}]:
+        role=(bound.get('logical_compiler') or {}).get('contextual_role_binding')
+        if role is None:continue
+        matches=role.get('matches',[])
+        if (role.get('reasoning_admission') is not False or len(matches)>8 or
+                any(m.get('reasoning_admission') is not False for m in matches) or
+                (matches and not _proof_evidence_ok([m.get('source') for m in matches],rows))):
+            return _receipt('invalid_candidate', baseline)
     binding = selected.get('condition_binding') or {}
     replayed = binding.get('proof_verified') is True
     if replayed:

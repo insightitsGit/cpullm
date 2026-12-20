@@ -100,13 +100,28 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
     diagnostics["incomplete_source_scopes"]=sorted(incomplete)
     common=dict(goal=goal,assumptions=assumed,candidate_count=diagnostics["source_rules"],
                 admitted_candidate_count=sum(map(len,groups.values())),rejected_candidate_count=0,logical_compiler=diagnostics)
+    from cpu_llm.contextual_logic_binding import family_id,source_role_bindings,search_targets
+    if family_id(goal):
+        # Actual A/B executable handoff: a typed A family reference must
+        # meet a scoped, fully replayed B rule with an explicit class guard.
+        # Do not prune other source rules or weaken full-scope replay.
+        role_matches=source_role_bindings(goal,assumed,groups)
+        diagnostics["contextual_role_binding"]=dict(matches=role_matches,
+            reference=request.get("reference_binding"),status="matched" if role_matches else "unresolved",
+            reasoning_admission=False)
+        common["contextual_search_targets"]=search_targets(goal,assumed)
+        from cpu_llm.sun_deep_trace import event as trace_event
+        trace_event("contextual_role_binding",status="matched" if role_matches else "unresolved",
+                    matches=len(role_matches),targets=len(common["contextual_search_targets"]))
+        if not role_matches and not incomplete:
+            return _receipt("unresolved_contextual_role",**common)
     if incomplete:
         # Keep compiled candidate obligations visible, but do not claim a
         # whole retrieved-scope decision while language may hide a defeater.
         # This is deliberately stricter than the legacy ground experiment.
         obligations=[dict(head=r["head"],premises=r["premises"],source=r["source"])
                      for rules in groups.values() for r in _relevant(rules,goal)][:16]
-        return receipt("unresolved_source_language",goal=goal,assumptions=assumed,candidate_obligations=obligations)
+        return receipt("unresolved_source_language",goal=goal,assumptions=assumed,candidate_obligations=obligations,**({"contextual_search_targets":common["contextual_search_targets"]} if "contextual_search_targets" in common else {}))
     direct=evaluate_bound_groups(groups,goal,assumed,node_get,common)
     if conditional is not None:
         # Only the exact asked antecedent is tested; never add a guessed

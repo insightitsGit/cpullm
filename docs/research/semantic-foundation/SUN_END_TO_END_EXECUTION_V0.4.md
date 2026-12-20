@@ -268,3 +268,13 @@ necessary before enabling or promoting. No claim of solving all 24 goals.
 ## PrismWisdom / Group D (v0.6 design amendment)
 
 See [PRISM_WISDOM_DESIGN_V0.1.md](PRISM_WISDOM_DESIGN_V0.1.md) for conditional intelligence, uncertainty-driven exploration, vocabulary AND relation grounding rooted in authorized Group B evidence, A/C/D authority, shared execution budgets, existing node and realizer reuse, and remaining gaps. This is a design-only extension; neither production nor standalone Wisdom execution is implemented yet. SUN remains the language/logic compiler and the original engine remains authoritative.
+
+## v0.7 implementation correction and executable role binding
+
+The preceding v0.6 wording describes the original design checkpoint.
+PrismWisdom now has a controlled shadow/standalone implementation (commit
+c83c7a8, successful CI 50610550803), not production promotion. The next
+controlled A/B executable handoff is documented in
+[SUN_CONTEXTUAL_EXECUTABLE_BINDING_V0.1.md](SUN_CONTEXTUAL_EXECUTABLE_BINDING_V0.1.md).
+It does not replace the independently verified compiler, proof nodes,
+foundation, or original engine; general language compilation remains open.

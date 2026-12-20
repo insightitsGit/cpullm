@@ -50,6 +50,9 @@ def _obligations(binding):
             if tuple(atom) not in known and (query := _atom_query(atom)):
                 yield dict(kind="proof_obligation",query=query,
                            premise=list(atom),reasoning_admission=False)
+    for target in binding.get("contextual_search_targets", [])[:2]:
+        if target.get("kind")=="contextual_role_binding" and target.get("reasoning_admission") is False:
+            yield target
 
 
 def _foundation_tasks(root, store):

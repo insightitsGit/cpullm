@@ -148,7 +148,8 @@ def build_language_plan(question,scenario,semantic,stored,rows,*,scope,nlp=None,
         conditional=compile_conditional_query(question,nlp)
         if conditional is not None:result["conditional_query"]=conditional
     from cpu_llm.logical_compiler import contextual_reference_enabled
-    if contextual_reference_enabled() and re.match(r"^(?:is|are|does|do|can|may|must|should|could|might|will|would)\s+(?:this|that)\s+",question,re.I):
+    from cpu_llm.contextual_logic_binding import enabled as role_enabled
+    if (contextual_reference_enabled() or role_enabled()) and re.match(r"^(?:is|are|does|do|can|may|must|should|could|might|will|would)\s+(?:this|that|my)\s+",question,re.I):
         from cpu_llm.logical_compiler import compile_prompt
         reference=compile_prompt(question,scenario,nlp).get("reference_binding")
         if reference is not None:result["reference_binding"]=reference

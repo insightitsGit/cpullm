@@ -47,6 +47,9 @@ def main():
     if os.getenv('CPU_LLM_COMBINED_RULES')=='1':
         source_docs.append(SourceDocument('sun-exception-control', (
             'The applicant is eligible if the applicant is registered, unless the applicant is suspended.',)))
+    if os.getenv('CPU_LLM_CONTEXTUAL_LOGIC_BINDING')=='1':
+        source_docs.append(SourceDocument('sun-family-role-control', (
+            'The applicant is eligible.','Every applicant who is registered is eligible.')))
     message = 'Context:\nI am an applicant. I hold the permit.\nQuestions:\nAm I permitted to appeal the decision?'
     assert os.getenv('CPU_LLM_FOUNDATION_MODE') == 'both'
     assert os.getenv('CPU_LLM_SCENARIO_EVIDENCE') == '0'
@@ -139,6 +142,10 @@ def main():
                     expansion_axes=dict(Counter(item.get('expansion_axis') for c in hops.get('dynamic_chains',[]) for item in c.get('candidates',[]))),
                     binding_status=binding.get('status'),
                     compiler_goal_status=compiler.get('goal_status'),
+                    contextual_role_status=(compiler.get('contextual_role_binding') or {}).get('status'),
+                    contextual_role_matches=len((compiler.get('contextual_role_binding') or {}).get('matches',[])),
+                    wisdom_status=(shadow.get('prism_wisdom') or {}).get('status'),
+                    wisdom_research_tasks=len((shadow.get('prism_wisdom') or {}).get('research_tasks',[])),
                     compiler_assumptions=compiler.get('compiled_assumptions'),
                     compiler_blocked_clauses=compiler.get('blocked_clauses'),
                     compiler_goal_diagnostic=compiler.get('goal_diagnostic'),
@@ -358,6 +365,34 @@ def main():
                 receipt['contextual_exception_control']=dict(conditional=uncertain,yes=permitted,excluded=excluded)
                 save()
                 print('SUN_CONTEXTUAL_EXCEPTION_CONTROL='+json.dumps(dict(conditional=True,yes=True,exception_blocks=True)),flush=True)
+            if os.getenv('CPU_LLM_CONTEXTUAL_LOGIC_BINDING')=='1':
+                from cpu_llm.logical_binding import bind_compiled
+                from cpu_llm.semantic_hops import run_semantic_hops
+                from cpu_llm.pipeline import _with_graph_paragraphs
+                family_scope={'sun-family-role-control-p'}
+                family_caller=CallerContext.make(app.tenant_id,'sun-family-role',frozenset(family_scope))
+                family_q='Is my mother eligible?'
+                family_a='My mother is an applicant. My mother is registered.'
+                family_msg=f'Context:\n{family_a}\nQuestions:\n{family_q}'
+                family=app.semantic_understanding(family_msg,caller=family_caller)
+                assert family['candidate_decision']=='yes' and family['verifier_replayed_candidate'],family
+                matches=family['trace']['logical_compilation']['logical_compiler']['contextual_role_binding']['matches']
+                assert matches and matches[0]['source']['quote']=='Every applicant who is registered is eligible.',matches
+                assert family['prism_wisdom']['status']=='verified',family
+                family_seed=app.index.current_chunks_by_ids(['sun-family-role-control-p0001'])
+                assert len(family_seed)==1 and family_seed[0]['chunk_text']=='The applicant is eligible.',family_seed
+                family_graph=app.knowledge_graph.semantic_for_documents(family_seed,allowed=family_scope)
+                initial=bind_compiled(family_seed,family_graph,family_q,family_a,release=app.foundation.release,
+                                      scope=family_scope,nlp=app.knowledge_graph.semantic_parser())
+                assert initial['status']=='unresolved_contextual_role' and not initial['proof_verified'],initial
+                _,family_hop=run_semantic_hops(app,family_q,family_a,family_seed,{},initial,allowed=family_scope,
+                                               expand=_with_graph_paragraphs)
+                assert family_hop['verified_candidate'] and family_hop['proof']['decision']=='yes',family_hop
+                assert family_hop['rounds'][0]['task']['kind']=='contextual_role_binding',family_hop
+                receipt['contextual_logic_binding_control']=dict(standalone=family,initial=initial,hop=family_hop)
+                save()
+                print('SUN_CONTEXTUAL_LOGIC_BINDING_CONTROL='+json.dumps(dict(typed_role=True,
+                    ground_identity_rejected=True,hop_verified=True,wisdom=True)),flush=True)
             # New modal atom proof: authored exact source, no benchmark labels.
             if os.getenv('CPU_LLM_COMPOSITIONAL_COMPILER')=='1':
                 from cpu_llm.logical_compiler import source_compilation,compile_atom
@@ -520,6 +555,10 @@ def main():
         independent_provider_statuses=dict(Counter(r['independent_provider']['receipt_status'] for r in rows)),
         independent_goal_statuses=dict(Counter(str(r['independent_provider']['compiler_goal_status']) for r in rows)),
         independent_candidate_replays=sum(r['independent_provider']['candidate_replayed'] for r in rows),
+        contextual_role_statuses=dict(Counter(str(r['independent_provider']['contextual_role_status']) for r in rows)),
+        contextual_role_matches=sum(r['independent_provider']['contextual_role_matches'] for r in rows),
+        wisdom_statuses=dict(Counter(str(r['independent_provider']['wisdom_status']) for r in rows)),
+        wisdom_research_tasks=sum(r['independent_provider']['wisdom_research_tasks'] for r in rows),
         hop_statuses=dict(Counter(r['independent_provider']['hop_status'] for r in rows)),
         hop_cases_with_new_evidence=sum(r['independent_provider']['hop_new_sources']>0 for r in rows),
         hop_new_sources=sum(r['independent_provider']['hop_new_sources'] for r in rows),

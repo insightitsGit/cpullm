@@ -418,6 +418,17 @@ def compile_prompt(question,scenario,nlp=None):
             clause_detail={}
             atom=compile_atom(quote,nlp,request=True,detail=clause_detail)
             clauses.append(dict(atom=atom,text=quote,start=start,end=end,status="user_supplied_assumption" if atom else "unresolved_clause",diagnostic=clause_detail))
+    # Explicit request-local subject binding. The same constructor runs
+    # during proof replay; no retrieved text rewrites the raw question.
+    from cpu_llm.contextual_logic_binding import enabled as role_enabled,compile_reference
+    role=None
+    if goal is None and role_enabled() and scenario:
+        role=compile_reference(question,scenario,segments,compile_atom,nlp)
+        if role is not None:
+            goal=role["goal"]
+            clauses=role["clauses"]
+            candidate=None
+            goal_detail=dict(reason="compiled_typed_family_reference",structure=role["reference"])
     assumed=[c for c in clauses if c["atom"] is not None]
     blocked=[c for c in clauses if c["atom"] is None]
     reference=_bind_demonstrative_subject(question,scenario,clauses,nlp) if goal is None and not blocked else None
@@ -431,6 +442,7 @@ def compile_prompt(question,scenario,nlp=None):
                 index_write=False)
     if conditional is not None:result["conditional_query"]=conditional
     if reference is not None:result["reference_binding"]=reference
+    if role is not None:result["reference_binding"]=role["reference"]
     return result
 
 
@@ -495,6 +507,27 @@ def compile_rule(quote,nlp=None,*,detail=None):
         if not cls or len(cls.split())>4 or _SCOPE.search(cls):return _fail(detail,"quantifier_class_unresolved")
         body=f"If the {cls} {quantified[2]}, the {cls} {quantified[3]}"
         variable=True
+    if not variable:
+        # The source rule extension uses a separate ingestion-safe flag
+        # (SUN itself need not be enabled while a KB is ingested).
+        if os.getenv("CPU_LLM_CONTEXTUAL_LOGIC_BINDING")=="1" and os.getenv("CPU_LLM_LOGICAL_COMPILER")=="1":
+            generic=re.fullmatch(r"(?:Every|Any) (.+?) who (.+)",body,re.I)
+            if generic:
+                cls=entity(generic[1])
+                candidates=[]
+                if cls and len(cls.split())<=4 and not _SCOPE.search(cls):
+                    tail=generic[2]
+                    for marker in re.finditer(r"\s+is\s+",tail,re.I):
+                        left=tail[:marker.start()]
+                        right=tail[marker.start():].strip()
+                        a=_bound_atom("the "+cls+" "+left,nlp,cls=cls)
+                        b=_bound_atom("the "+cls+" "+right,nlp,cls=cls)
+                        if a and b and a[4]=="asserted" and b[4]=="asserted" and b[1] in {"has_state","is_a"}:
+                            candidates.append((left,right))
+                if len(candidates)!=1:return _fail(detail,"quantified_state_scope_unresolved")
+                left,right=candidates[0]
+                body=f"If the {cls} {left}, the {cls} {right}"
+                variable=True
     # Explicit if-a/that-anaphora establishes a rule-local, single binder.
     bound=re.fullmatch(r"If (?:a|an) (.+?), that (.+)",body,re.I)
     if bound and not variable:
