@@ -52,8 +52,14 @@ def _ref(source,rows,release):
     if before and before[-1] not in ".!?": 
         # A newline is also a sentence/paragraph boundary.
         if not text[:a].rstrip(" \t\r").endswith("\n"):raise ValueError("cropped source")
-    if not text[a:b].endswith("."):raise ValueError("incomplete source")
+    group=None
+    if "structural_group" in source:
+        from cpu_llm.semantic_blueprint_composition import checked_source
+        group=checked_source(source,rows)
+        if not group:raise ValueError("invalid structural group")
+    elif not text[a:b].endswith("."):raise ValueError("incomplete source")
     result={k:source[k] for k in ("document_id","start","end","quote","source_sha256","foundation_release")}
+    if group is not None:result["structural_group"]=group
     result["evidence_id"]=_digest(result)
     return result
 
@@ -65,7 +71,10 @@ def _recompile(source,rows,release,entities,nlp):
     if source.get("compiler"):
         from cpu_llm.logical_compiler import SCHEMA as COMPILER,compile_rules,instantiate
         if source["compiler"]!=COMPILER:raise ValueError("compiler version mismatch")
-        rules=compile_rules(ref["quote"],nlp)
+        if "structural_group" in ref:
+            from cpu_llm.semantic_blueprint_composition import replay
+            rules=replay(ref["structural_group"],rows,nlp)
+        else:rules=compile_rules(ref["quote"],nlp)
         if not rules:raise ValueError("source replay unavailable")
         return ref,[_rule_key(r) for rule in rules for r in instantiate(rule,entities)],"logical"
     from cpu_llm.semantic_query_graph import source_clause

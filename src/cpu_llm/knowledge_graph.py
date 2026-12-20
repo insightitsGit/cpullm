@@ -233,6 +233,10 @@ class KnowledgeGraph:
                         graph=semantic_graphs[doc]
                         graph["semantic_blueprint"]=project(text,graph["frames"],"source_candidate",self.foundation)
                         graph["semantic_blueprint"]["compiled_rule_refs"]=[dict(start=r["start"],end=r["end"],rule_sha256=digest(r["rule"]),reasoning_admission=False) for r in graph.get("logical_compilation",{}).get("rules",[])]
+            if os.getenv("CPU_LLM_SUN_BLUEPRINT_COMPOSITION")=="1":
+                from cpu_llm.semantic_blueprint_composition import enabled as composition_enabled,discover
+                if composition_enabled():
+                    for doc,group in discover(chunks).items():semantic_graphs[doc]["structural_group"]=group
         return (tuple(chunks), profiles, extracted, candidates, qualified, semantic_graphs)
 
     def replace(self, chunks: list[tuple[str, str]], prefix: str | None = None, *, prepared=None):

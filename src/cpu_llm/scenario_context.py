@@ -283,6 +283,9 @@ def execute_scenario(app, original, plan, context, options):
             new_structure=any(r["rule"]["variable"] or (r["rule"]["marker"]=="if" and r["rule"]["exceptions"]) or any(a[1].startswith("event:") for a in [r["rule"]["head"],*r["rule"]["premises"]])
                 for g in stored for r in (g.get("logical_compilation") or {}).get("rules",[]))
             structured=bool((result.get("semantic_language_plan") or {}).get("conditional_query") or (result.get("semantic_language_plan") or {}).get("reference_binding"))
+            if os.getenv("CPU_LLM_SUN_BLUEPRINT_COMPOSITION")=="1":
+                from cpu_llm.semantic_blueprint_composition import enabled as composition_enabled
+                if composition_enabled():structured=structured or any(g.get("structural_group") for g in stored)
             compile_eligible=binding["status"] in {"unsupported_grammar","unsupported_modality"} or (binding["status"]=="unresolved" and (new_structure or structured))
             if diagnostics:
                 diagnostics.emit("compiler_gate",status="eligible" if compile_eligible else "not_invoked",binding_status=binding['status'],new_structure=new_structure)
@@ -322,7 +325,7 @@ def execute_scenario(app, original, plan, context, options):
                     text+="\n"+branch["decision"].capitalize()+" if "+"; ".join(conditions)+"."
             else:
                 text=f"{answer}, under the supplied scenario and the retrieved source rules."
-            text+="".join(f"\n[{e['document_id']}] {e['quote']}" for e in binding["evidence"])
+            text+="".join(f"\n[{ref['document_id']}] {ref['quote']}" for e in binding["evidence"] for ref in (e.get("structural_group",{}).get("spans") or [e]))
             result.update(status=status,answer_status=status,answer=answer,
                 answer_evidence=binding["evidence"],judgment=dict(outcome="verified_under_assumptions",verification="replayed_ground_rule_proof"),
                 reply=dict(text=text,body=text,answer_status=status,answer_evidence=binding["evidence"]))

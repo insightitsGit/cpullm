@@ -515,6 +515,9 @@ def compile_prompt(question,scenario,nlp=None):
             clause_detail={}
             atom=compile_atom(quote,nlp,request=True,detail=clause_detail)
             leaves=_explicit_conjunction(quote,nlp,request=True) if atom is None else None
+            if atom is None and not leaves and os.getenv("CPU_LLM_SUN_BLUEPRINT_COMPOSITION")=="1":
+                from cpu_llm.semantic_blueprint_composition import shared_subject_conjunction
+                leaves=shared_subject_conjunction(quote,nlp,compile_atom,request=True)
             if leaves and len(clauses)+len(leaves)<=MAX_CLAUSES:
                 clauses.extend(dict(c,start=start+c["start"],end=start+c["end"],status="user_supplied_assumption") for c in leaves)
                 continue
@@ -743,8 +746,12 @@ def compile_rules(quote,nlp=None,*,detail=None):
     if rule is not None:return [rule]
     if not quote.endswith("."):return []
     leaves=_explicit_conjunction(quote,nlp)
+    shared=False
+    if not leaves and os.getenv("CPU_LLM_SUN_BLUEPRINT_COMPOSITION")=="1":
+        from cpu_llm.semantic_blueprint_composition import shared_subject_conjunction
+        leaves=shared_subject_conjunction(quote,nlp,compile_atom);shared=bool(leaves)
     if not leaves:return []
-    if detail is not None:detail.update(reason="compiled_explicit_conjunction",leaves=len(leaves))
+    if detail is not None:detail.update(reason="compiled_shared_subject_conjunction" if shared else "compiled_explicit_conjunction",leaves=len(leaves))
     return [dict(schema=SCHEMA,head=list(c["atom"]),premises=[],exceptions=[],variable=False,marker=None) for c in leaves]
 
 

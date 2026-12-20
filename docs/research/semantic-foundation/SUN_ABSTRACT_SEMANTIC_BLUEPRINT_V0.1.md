@@ -367,3 +367,45 @@ remain P3/P4 follow-up. No new unconditional answer or native performance
 claim before the full CI run. Current contract replay uses the bundled
 foundation release; custom releases abstain from blueprint contract
 validation until an explicit release resolver is provided.
+
+## 9. Composition checkpoint and CI #39 incident
+
+Run #39 passed regression and 22 native compiler controls. Its 24-question
+benchmark and both legacy replays stopped at appliance initialization:
+Hugging Face returned HTTP 429 for the unchanged all-mpnet-base-v2 model.
+No real-case evidence coverage, reasoning accuracy or performance result
+can be calculated from that run. CI now warms the same CPU model once with
+bounded retry, restores/saves its cache, and uses it offline for the probes
+after successful preflight. No model replacement or mock benchmark.
+
+New default-off CPU_LLM_SUN_BLUEPRINT_COMPOSITION flag (requires blueprint,
+structural and logical compiler flags) adds:
+- Explicit counted cross-chunk all-lists. Example: “Every applicant must do
+  all of the following two things:” in the anchor paragraph, followed by
+  two marked items in separate contiguous original paragraph IDs. Count,
+  same marker, exact full spans, no intervening/gapped chunks, terminal
+  period on last item and matching current source hashes are required.
+  Store one group receipt on each member during ingestion. Admission
+  requires every member retrieved and its independently replayed single
+  chunk receipt and group receipt to match; then replay the full group
+  via the existing all-list compiler and type guard. A group with missing,
+  changed, private or ambiguous fragments remains blocked. Evidence
+  includes every original ordered span; no synthetic quote is presented
+  as source text. PrismWisdom independently reconstructs and replays.
+  A known extra marked item contradicts the explicit count. No inferred
+  list membership from mere adjacency or arbitrary cross-document proof.
+- Count-guided sibling hydration uses existing four-row maximum and
+  current-source / ACL checks; pre-existing retrieval budgets remain.
+- Explicit shared-subject positive coordination, e.g. “The applicant is
+  registered and is eligible.” Compile each explicit predicate under the
+  same exact subject, preserve full original sentence for all leaves,
+  refuse partial success, OR, implicit predicate, negative/modal or scoped
+  coordination. Existing independently explicit conjunction path unchanged.
+
+Tests include full multi-span deductive/Wisdom replay, altered span, missing
+members, stale hashes, ACL exclusion, count/marker disagreement, flag-off,
+bounded hydration, shared-subject conjunction and native dependency parser
+controls. These are intentionally narrow initial P3 controls; arbitrary
+unmarked policy fragments, conditional coordination, explicit coreference
+and open-domain multi-span proof remain unresolved. No new real-case
+accuracy claim until the native benchmark runs successfully.

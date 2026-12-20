@@ -119,6 +119,9 @@ def _proof_valid(proof, rows, scope):
             or not 0<=start<end<=len(text) or text[start:end]!=e.get("quote")
             or sha256(text.encode()).hexdigest()!=e.get("source_sha256")):
             return False
+        if "structural_group" in e:
+            from cpu_llm.semantic_blueprint_composition import checked_source
+            if not checked_source(e,texts):return False
     return True
 
 

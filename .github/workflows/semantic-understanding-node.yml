@@ -19,7 +19,7 @@ jobs:
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e . pytest
       - run: |
-          python -m pytest -o addopts='' -q tests/test_semantic_blueprint.py tests/test_sun_structural_compiler.py tests/test_sun_relation_compiler.py tests/test_semantic_contract.py tests/test_semantic_understanding_node.py tests/test_semantic_root_profile.py tests/test_semantic_hops.py tests/test_semantic_resonance.py tests/test_semantic_language_plan.py tests/test_structured_query.py tests/test_prism_wisdom.py tests/test_contextual_logic_binding.py tests/test_sun_contextual_rules.py tests/test_sun_standalone.py tests/test_sun_grounding.py tests/test_compositional_semantics.py tests/test_semantic_chain.py tests/test_semantic_diagnostics.py tests/test_request_planner.py tests/test_clarification.py
+          python -m pytest -o addopts='' -q tests/test_semantic_blueprint_composition.py tests/test_semantic_blueprint.py tests/test_sun_structural_compiler.py tests/test_sun_relation_compiler.py tests/test_semantic_contract.py tests/test_semantic_understanding_node.py tests/test_semantic_root_profile.py tests/test_semantic_hops.py tests/test_semantic_resonance.py tests/test_semantic_language_plan.py tests/test_structured_query.py tests/test_prism_wisdom.py tests/test_contextual_logic_binding.py tests/test_sun_contextual_rules.py tests/test_sun_standalone.py tests/test_sun_grounding.py tests/test_compositional_semantics.py tests/test_semantic_chain.py tests/test_semantic_diagnostics.py tests/test_request_planner.py tests/test_clarification.py
           python -m pytest -o addopts='' -q tests/test_eligible_retrieval.py tests/test_relations.py tests/test_knowledge_graph.py tests/test_semantic_foundation.py tests/test_qualified_relations.py tests/test_reasoning_context.py
           CPU_LLM_LOGICAL_COMPILER=1 CPU_LLM_SEMANTIC_QUERY_GRAPH=1 python -m pytest -o addopts='' -q tests/test_condition_binding.py tests/test_semantic_query_graph.py tests/test_logical_compiler.py
   native:
@@ -50,6 +50,7 @@ jobs:
       CPU_LLM_SUN_RELATION_COMPILER: '1'
       CPU_LLM_SUN_STRUCTURAL_COMPILER: '1'
       CPU_LLM_SUN_BLUEPRINT: '1'
+      CPU_LLM_SUN_BLUEPRINT_COMPOSITION: '1'
       CPU_LLM_SUN_TRACE_WORDS: '1'
       CPU_LLM_SCENARIO_EVIDENCE: '0'
       CPU_LLM_CONDITION_BINDING: '1'
@@ -82,17 +83,58 @@ jobs:
         run: |
           echo "RESEARCH_SPACY_MODEL=$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')" >> "$GITHUB_ENV"
       - name: Native relation compiler controls
-        run: python -m pytest -o addopts='' -q tests/test_semantic_blueprint.py tests/test_sun_structural_compiler.py tests/test_sun_relation_compiler.py
+        run: python -m pytest -o addopts='' -q tests/test_semantic_blueprint_composition.py tests/test_semantic_blueprint.py tests/test_sun_structural_compiler.py tests/test_sun_relation_compiler.py
+      - name: Restore existing embedding model cache
+        id: model-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: sun-mpnet-cpu-v1-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
+      - name: Warm unchanged embedding model with bounded retry
+        id: warm-model
+        run: |
+          python - <<'PYMODEL'
+          import time
+          from sentence_transformers import SentenceTransformer
+          model = "sentence-transformers/all-mpnet-base-v2"
+          for attempt, delay in enumerate((0, 30, 90)):
+              if delay:
+                  time.sleep(delay)
+              try:
+                  # Reuse the exact existing CPU model. Never substitute a
+                  # smaller model or mock embeddings for the native benchmark.
+                  SentenceTransformer(model, device="cpu", local_files_only=True)
+                  print("SUN_MODEL_CACHE=ready", flush=True)
+                  break
+              except Exception:
+                  try:
+                      SentenceTransformer(model, device="cpu")
+                      print("SUN_MODEL_CACHE=warmed", flush=True)
+                      break
+                  except Exception as exc:
+                      print("SUN_MODEL_FETCH_ATTEMPT", attempt+1, type(exc).__name__, flush=True)
+                      if attempt==2:
+                          raise
+          PYMODEL
+          echo "HF_HUB_OFFLINE=1" >> "$GITHUB_ENV"
+      - name: Save warmed embedding model cache
+        if: steps.model-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ~/.cache/huggingface/hub
+          key: sun-mpnet-cpu-v1-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
       - name: Paired native baseline and shadow node
         run: python output/ai-discovery/policy-revisions/probe-semantic-understanding-node.py
       - name: Replay original controlled condition binding
-        if: always()
+        if: always() && steps.warm-model.outcome == 'success'
         env:
           CPU_LLM_STIR_CONTRACT: '0'
           CPU_LLM_SUN_RELATION_TRACE: '0'
           CPU_LLM_SUN_RELATION_COMPILER: '0'
           CPU_LLM_SUN_STRUCTURAL_COMPILER: '0'
           CPU_LLM_SUN_BLUEPRINT: '0'
+          CPU_LLM_SUN_BLUEPRINT_COMPOSITION: '0'
           CPU_LLM_SCENARIO_EVIDENCE: '1'
           CPU_LLM_COMPOSITIONAL_COMPILER: '0'
           CPU_LLM_LEXICAL_BINDING: '0'
@@ -106,13 +148,14 @@ jobs:
           CPU_LLM_RELATION_GROUNDING: '0'
         run: python output/ai-discovery/policy-revisions/probe-condition-binding.py
       - name: Replay original controlled semantic compiler
-        if: always()
+        if: always() && steps.warm-model.outcome == 'success'
         env:
           CPU_LLM_STIR_CONTRACT: '0'
           CPU_LLM_SUN_RELATION_TRACE: '0'
           CPU_LLM_SUN_RELATION_COMPILER: '0'
           CPU_LLM_SUN_STRUCTURAL_COMPILER: '0'
           CPU_LLM_SUN_BLUEPRINT: '0'
+          CPU_LLM_SUN_BLUEPRINT_COMPOSITION: '0'
           CPU_LLM_SCENARIO_EVIDENCE: '1'
           CPU_LLM_COMPOSITIONAL_COMPILER: '0'
           CPU_LLM_LEXICAL_BINDING: '0'

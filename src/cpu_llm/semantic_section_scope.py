@@ -3,6 +3,7 @@
 Adjacency is a discovery hint, never a proof of list membership or direction.
 """
 import re
+import os
 from hashlib import sha256
 from cpu_llm.access import source_allowed
 from cpu_llm.source_ids import prefix_of,is_paragraph_id
@@ -29,7 +30,11 @@ def hydrate_section_candidates(app,rows,*,allowed,as_of=None,limit=MAX_SIBLINGS,
         if not source_allowed(doc,allowed) or not is_paragraph_id(doc) or not re.fullmatch(r".+-p[0-9]{4,}",doc) or not text.rstrip().endswith(":"):
             continue
         prefix=prefix_of(doc);digits=doc[len(prefix):];number=int(digits)
-        for i in (1,2):
+        count=2
+        if os.getenv("CPU_LLM_SUN_BLUEPRINT_COMPOSITION")=="1":
+            from cpu_llm.semantic_blueprint_composition import enabled as composition_enabled,count_header
+            if composition_enabled():count=count_header(text) or 2
+        for i in range(1,count+1):
             neighbor=prefix+str(number+i).zfill(len(digits))
             if neighbor not in seed and source_allowed(neighbor,allowed):
                 wanted.setdefault(neighbor,doc)

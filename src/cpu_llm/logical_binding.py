@@ -1,5 +1,6 @@
 """Scoped bridge from semantic compiler receipts to existing deductive verifier."""
 from collections import defaultdict, Counter
+import os
 from hashlib import sha256
 from cpu_llm.access import source_allowed
 from cpu_llm.source_ids import prefix_of,is_paragraph_id
@@ -84,6 +85,15 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
     seen=set()
     entities={goal[0],*(a[0] for a in assumptions)}-{VAR,GROUP}
     if len(entities)>MAX_ENTITIES:return receipt("budget_exhausted")
+    structural_groups={};composition_active=False
+    if os.getenv("CPU_LLM_SUN_BLUEPRINT_COMPOSITION")=="1":
+        from cpu_llm.semantic_blueprint_composition import enabled,admitted_groups
+        if enabled():
+            composition_active=True
+            structural_groups=admitted_groups(texts,current,nlp)
+            diagnostics["structural_groups_replayed"]=sum(doc==g[0]["anchor_id"] for doc,g in structural_groups.items())
+            diagnostics["structural_members_replayed"]=len(structural_groups)
+            if trace is not None:trace.emit("blueprint_source_group_replay",groups=diagnostics["structural_groups_replayed"],members=len(structural_groups),reasoning_admission=False)
     # Full authorized source graph receipts, not only a similarity-selected
     # list: opposite-polarity and intermediate rules must remain visible.
     for graph in stored:
@@ -92,6 +102,20 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
         seen.add(doc)
         text=texts[doc]
         key=prefix_of(doc) if is_paragraph_id(doc) else doc
+        if doc in structural_groups and graph.get("source_sha256")==sha256(text.encode()).hexdigest() and graph.get("structural_group")==structural_groups[doc][0]:
+            group,rules=structural_groups[doc]
+            if doc==group["anchor_id"]:
+                diagnostics["source_rules"]+=len(rules)
+                for rule in rules:
+                    for grounded in instantiate(rule,entities):
+                        grounded["source"]=dict(group["spans"][0],foundation_release=release,compiler=SCHEMA,structural_group=group)
+                        grounded["marker"]=rule["marker"]
+                        if grounded not in groups[key]:groups[key].append(grounded)
+                        if sum(map(len,groups.values()))>MAX_RULES:return receipt("budget_exhausted",goal=goal)
+            continue
+        if graph.get("structural_group") and composition_active:
+            # Partial or stale group cannot be salvaged as individual facts.
+            incomplete.add(key);continue
         receipt_data=graph.get("logical_compilation")
         digest=sha256(text.encode()).hexdigest()
         if graph.get("source_sha256")!=digest or not receipt_data:

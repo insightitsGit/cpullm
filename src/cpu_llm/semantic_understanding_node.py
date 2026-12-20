@@ -107,6 +107,9 @@ def _proof_evidence_ok(evidence, rows):
             return False
         if text[start:end] != e.get('quote') or sha256(text.encode()).hexdigest() != e.get('source_sha256'):
             return False
+        if 'structural_group' in e:
+            from cpu_llm.semantic_blueprint_composition import checked_source
+            if not checked_source(e,rows):return False
     return True
 
 
