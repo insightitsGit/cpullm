@@ -180,6 +180,9 @@ class KnowledgeGraph:
                 conn.execute('CREATE TABLE IF NOT EXISTS foundation_documents (document_id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
                 from cpu_llm.kb_lexicon_index import enabled,ensure
                 if enabled():ensure(conn)
+                if os.getenv("CPU_LLM_SUN_BLUEPRINT")=="1":
+                    from cpu_llm.semantic_blueprint_index import enabled as blueprint_enabled,ensure as ensure_blueprints
+                    if blueprint_enabled():ensure_blueprints(conn)
                 conn.execute('CREATE TABLE IF NOT EXISTS foundation_claims (document_id TEXT, subject_key TEXT, predicate TEXT, object_key TEXT, payload TEXT, PRIMARY KEY(document_id,subject_key,predicate,object_key,payload))')
                 conn.execute('CREATE INDEX IF NOT EXISTS foundation_subject_predicate ON foundation_claims(subject_key,predicate,document_id)')
                 conn.execute('CREATE INDEX IF NOT EXISTS foundation_object_predicate ON foundation_claims(object_key,predicate,document_id)')
@@ -223,6 +226,13 @@ class KnowledgeGraph:
                 current=dict(chunks)
                 for doc,text in chunks:
                     semantic_graphs[doc]["source_structure"]=observation(doc,text,current)
+            if os.getenv("CPU_LLM_SUN_BLUEPRINT")=="1":
+                from cpu_llm.semantic_blueprint import enabled as blueprint_enabled,project,digest
+                if blueprint_enabled():
+                    for doc,text in chunks:
+                        graph=semantic_graphs[doc]
+                        graph["semantic_blueprint"]=project(text,graph["frames"],"source_candidate",self.foundation)
+                        graph["semantic_blueprint"]["compiled_rule_refs"]=[dict(start=r["start"],end=r["end"],rule_sha256=digest(r["rule"]),reasoning_admission=False) for r in graph.get("logical_compilation",{}).get("rules",[])]
         return (tuple(chunks), profiles, extracted, candidates, qualified, semantic_graphs)
 
     def replace(self, chunks: list[tuple[str, str]], prefix: str | None = None, *, prepared=None):
@@ -281,6 +291,9 @@ class KnowledgeGraph:
                     from cpu_llm.kb_lexicon_index import enabled,insert
                     if enabled() and document_id in semantic_graphs:
                         insert(conn,document_id,semantic_graphs[document_id],self.foundation.release,self.model_version)
+                    if os.getenv("CPU_LLM_SUN_BLUEPRINT")=="1" and document_id in semantic_graphs:
+                        from cpu_llm.semantic_blueprint_index import enabled as blueprint_enabled,insert as insert_blueprints
+                        if blueprint_enabled():insert_blueprints(conn,document_id,semantic_graphs[document_id],self.foundation.release,self.model_version)
                 for candidate in candidates.get(document_id, []):
                     edge = Fact(candidate['subject'], candidate['relation'], candidate['object'], document_id, candidate['source']['text'])
                     assessment = evaluate_connection(edge, enabled_channels=self.enabled_channels,
@@ -314,6 +327,13 @@ class KnowledgeGraph:
         with sqlite3.connect(self.path.resolve().as_uri()+"?mode=ro",uri=True) as conn:
             return lookup(conn,query,allowed=allowed,release=self.foundation.release,
                           model=self.model_version,limit=limit)
+
+    def blueprint_candidates(self,target,*,allowed,limit=4):
+        """Read-only scoped blueprint postings; callers hydrate/hash-check."""
+        from cpu_llm.semantic_blueprint_index import enabled,lookup
+        if not enabled() or self.foundation is None or not self.path.exists():return []
+        with sqlite3.connect(self.path.resolve().as_uri()+"?mode=ro",uri=True) as conn:
+            return lookup(conn,target,allowed=allowed,release=self.foundation.release,model=self.model_version,limit=limit)
 
     def semantic_for_documents(self, rows, *, allowed=None, limit=40):
         """Read only stored graphs of retrieved, authorized, exact-version chunks."""

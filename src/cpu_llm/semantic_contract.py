@@ -234,6 +234,13 @@ def build(question,scenario,semantic,stored,rows,*,scope,language=None,qualified
         out["group_a"]["identity_observations"]=identity_observations(question,scenario)
         out["metrics"]["source_structure_kinds"]=dict(Counter(s["source_structure"]["kind"] for s in sources))
         out["metrics"]["named_witnesses"]=sum(x["kind"]=="named_possessive_witness" for x in out["group_a"]["identity_observations"])
+    if os.getenv("CPU_LLM_SUN_BLUEPRINT")=="1":
+        from cpu_llm.semantic_blueprint import enabled as blueprint_enabled,contract_projection
+        if blueprint_enabled():
+            out["semantic_blueprint"]=contract_projection(question,scenario,qframes,sframes,sources,current,store)
+            bp=out["semantic_blueprint"]
+            out["metrics"]["blueprint"]=dict(question=len(bp["question"]["occurrences"]),scenario=len(bp["scenario"]["occurrences"]),
+                source_occurrences=sum(len(x["projection"]["occurrences"]) for x in bp["sources"]),alignments=len(bp["alignments"]),targets=len(bp["search_targets"]))
     out["contract_sha256"]=_digest(out)
     return out
 
@@ -286,6 +293,17 @@ def _validate(contract,question,scenario,rows,scope):
             if _checked_frame(text,f,"source_candidate") is None:return False
         for r in s.get("qualified_audit",[]):
             if r.get("document_id")!=doc or r.get("source_sha256")!=_hash(text) or r.get("reasoning_admission") is not False or not _span(text,dict(start=r.get("start"),end=r.get("end"),text=r.get("quote"))):return False
+    if os.getenv("CPU_LLM_SUN_BLUEPRINT")=="1":
+        from cpu_llm.semantic_blueprint import enabled as blueprint_enabled,contract_projection
+        if blueprint_enabled():
+            from cpu_llm.foundation_store import bundled_foundation
+            store=bundled_foundation()
+            if store.release!=contract.get("foundation_release"):return False
+            bp=contract_projection(question,scenario,qframes,a.get("scenario_frames",[]),contract["group_b"],current,store)
+            if bp!=contract.get("semantic_blueprint"):return False
+            if contract["metrics"].get("blueprint")!=dict(question=len(bp["question"]["occurrences"]),scenario=len(bp["scenario"]["occurrences"]),source_occurrences=sum(len(x["projection"]["occurrences"]) for x in bp["sources"]),alignments=len(bp["alignments"]),targets=len(bp["search_targets"])):return False
+        elif "semantic_blueprint" in contract:return False
+    elif "semantic_blueprint" in contract:return False
     if any(t.get("reasoning_admission") is not False for t in contract.get("search_targets",[])):return False
     return True
 
@@ -299,4 +317,5 @@ def compiler_handoff(contract,request,question,scenario,rows,scope):
                 observed_scenario_frames=contract["metrics"]["scenario_frames"],
                 compiled_goal=request.get("goal") is not None,compiled_assumptions=len(request.get("assumptions",[])),
                 unresolved_clauses=len(request.get("blocked",[])),blockers=contract["blockers"],
-                search_targets=contract["search_targets"],reasoning_admission=False)
+                search_targets=contract["search_targets"],reasoning_admission=False,
+                **({"blueprint":dict(contract["metrics"]["blueprint"],status="validated_candidate_context",reasoning_admission=False)} if "semantic_blueprint" in contract else {}))

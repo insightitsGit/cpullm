@@ -83,7 +83,11 @@ def compile_reference(question, scenario, segments, compiler, nlp):
             if not atom or atom[0]!=goal[0]:return None
             # Initial scenario grammar does not interpret event intention or
             # broad relational descriptions as family-identity assertions.
-            if atom[1] not in {"is_a","has_state"} or atom[4]!="asserted":return None
+            permitted={"is_a","has_state"}
+            if os.getenv("CPU_LLM_SUN_BLUEPRINT")=="1":
+                from cpu_llm.semantic_blueprint import enabled as blueprint_enabled
+                if blueprint_enabled():permitted.add("lives_in")
+            if atom[1] not in permitted or atom[4]!="asserted":return None
             ref=_reference(quote,match)
             witness=dict(start=start+ref["start"],end=start+ref["end"],text=ref["text"])
             witnesses.append(witness)

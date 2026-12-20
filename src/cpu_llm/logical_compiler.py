@@ -347,6 +347,11 @@ def compile_atom(text,nlp=None,*,question=False,request=False,variable=False,det
             if detail is not None:detail["reason"]="compiled_reviewed_atom"
             return specialized
         return _fail(detail,"unbound_internal_argument")
+    if os.getenv("CPU_LLM_SUN_BLUEPRINT")=="1":
+        from cpu_llm.semantic_blueprint import enabled as blueprint_enabled,residence_atom
+        if blueprint_enabled():
+            atom=residence_atom(text,question=question,request=request,variable=variable,identity=_identity,detail=detail)
+            if atom is not None:return atom
     # First-person subjects are resolved on the original dependency tree,
     # not by injecting a globally named entity into the persistent graph.
     return _event(text if question else text+".",nlp,question=question,request=request,variable=variable,detail=detail)

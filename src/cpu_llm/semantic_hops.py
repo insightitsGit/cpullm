@@ -214,7 +214,11 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
                   and callable(getattr(app.index,"current_chunks_by_ids",None)) else [])
     relation_targets=(language_plan or {}).get("relation_grounding",{}).get("search_targets",[])[:2]
     contract_targets=(current_contract or {}).get("search_targets",[])[:2]
-    pending=deque([*_obligations(binding),*contract_targets,*language_targets,*relation_targets,*lexical_task,*edges[:1],*laws[:1],*roots[:1],
+    blueprint_targets=[]
+    if os.getenv("CPU_LLM_SUN_BLUEPRINT")=="1" and callable(getattr(graph,"blueprint_candidates",None)) and callable(getattr(app.index,"current_chunks_by_ids",None)):
+        from cpu_llm.semantic_blueprint import enabled as blueprint_enabled
+        if blueprint_enabled():blueprint_targets=((current_contract or {}).get("semantic_blueprint") or {}).get("search_targets",[])[:1]
+    pending=deque([*_obligations(binding),*contract_targets,*blueprint_targets,*language_targets,*relation_targets,*lexical_task,*edges[:1],*laws[:1],*roots[:1],
                    *edges[1:],*laws[1:],*roots[1:]])
     deadline=monotonic()+MAX_SECONDS
     searches=0
@@ -230,12 +234,13 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
             query=task["query"]
             key=" ".join(query.casefold().split())
             if task["kind"]=="kb_lexicon_lookup":key="kb-lexicon:"+key
+            if task["kind"]=="semantic_blueprint_lookup":key="blueprint:"+task["signature"]+":"+key
             if not key or len(query)>500 or key in used or app.guard.check(query).decision!="allow":
                 continue
             used.add(key)
             searches+=1
-            if task["kind"]=="kb_lexicon_lookup":
-                refs=graph.lexicon_candidates(query,allowed=scope,limit=TOP_K)
+            if task["kind"] in {"kb_lexicon_lookup","semantic_blueprint_lookup"}:
+                refs=(graph.blueprint_candidates(task,allowed=scope,limit=TOP_K) if task["kind"]=="semantic_blueprint_lookup" else graph.lexicon_candidates(query,allowed=scope,limit=TOP_K))
                 expected={r["document_id"]:r["source_sha256"] for r in refs
                           if source_allowed(r["document_id"],scope)}
                 hydrated=app.index.current_chunks_by_ids(list(expected)) if expected else []
@@ -280,6 +285,7 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
             retained={r["document_id"] for r in new}
             resonance["sources"]=[r for r in resonance["sources"] if r["document_id"] in retained]
             receipt["rounds"].append(dict(round=round_no,task=task,new_sources=new,resonance=resonance))
+            if task["kind"]=="semantic_blueprint_lookup":trace_event("blueprint_lookup",round=round_no,postings=len(refs),hydrated=len(hits),new_sources=len(new),reasoning_admission=False)
         if not fresh and os.getenv("CPU_LLM_SEMANTIC_CHAIN")!="1":
             if not pending or searches>=MAX_SEARCHES:
                 break

@@ -72,6 +72,12 @@ def trace_contract(contract,phase):
         action_senses=summary(a["action_senses"]),blockers=contract["blockers"],
         targets=[trace.word(t["query"]) for t in contract["search_targets"]],nodes=contract["registered_nodes"],
         **({"identity_observations":[dict(kind=x["kind"],origin=x["origin"],span=[x["start"],x["end"]],**trace.word(x["text"])) for x in a["identity_observations"]]} if "identity_observations" in a else {}))
+    if "semantic_blueprint" in contract:
+        bp=contract["semantic_blueprint"]
+        trace.emit("blueprint_contract",phase=phase,metrics=contract["metrics"]["blueprint"],
+            query_shapes=[dict(predicate=trace.word(r["shape"]["predicate"]),slots=r["shape"]["slots"],span=[r["start"],r["end"]],
+                bindings=[dict(slot=b["slot"],span=[b["start"],b["end"]],status=b["status"],**trace.word(b["text"])) for b in r["bindings"]]) for r in bp["question"]["occurrences"]],
+            alignments=[dict(exact_slots=x["exact_surface_slots"],different_slots=x["different_surface_slots"],scope_shape_equal=x["scope_shape_equal"]) for x in bp["alignments"]],reasoning_admission=False)
     for source in contract["group_b"]:
         doc=source["document_id"]
         if not source_allowed(doc,trace.scope):continue

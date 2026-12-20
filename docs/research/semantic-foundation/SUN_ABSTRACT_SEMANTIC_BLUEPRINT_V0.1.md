@@ -1,7 +1,7 @@
 # SUN abstract semantic blueprint and relational data layer — v0.1
 
-Status: proposed design, 2026-12-20. No runtime changes or new verified answers
-are claimed. Branch: research/semantic-understanding-node. Depends on the
+Status: initial implementation in shadow research, 2026-12-20. No new
+verified benchmark answers are claimed. Branch: research/semantic-understanding-node. Depends on the
 existing shared semantic contract, dictionary binding, root profile, dynamic
 node chain, PrismResonance cycle, Wisdom and source-structure specifications.
 
@@ -323,6 +323,47 @@ baseline. Set explicit tolerated latency/ingest/storage thresholds before
 any rollout; no automatic promotion. The new index and standalone SUN
 blueprint inspect/compile path must work with CPU-only, deterministic,
 bounded operations, and no requirement for a new LLM or a replacement engine.
-Rollback is disabling the flag and ignoring derived postings. The user has
-not yet approved implementation details, schema migration or performance
-thresholds; this document captures the proposed design for review.
+Rollback is disabling the flag and ignoring derived postings. The user approved implementation after the design review. Exact performance
+thresholds remain to be agreed before any rollout.
+
+
+## 8. Initial implementation checkpoint (2026-12-20)
+
+Implemented P0–P2 working slice in the repository:
+- Default-off CPU_LLM_SUN_BLUEPRINT, reviewed versioned seed taxonomy,
+  deterministic typed signatures, original exact role spans, scoped mention
+  IDs (not global entities), modal/qualifier/scope observations and exact
+  same-text class assertion candidates. Existing foundational senses and
+  predicate candidates are reused. New KB text automatically contributes
+  observed shapes and local binding witnesses, not global ontology changes.
+- Persist source blueprints and exact compiled-rule digest/span references
+  during existing graph ingestion. Derived scoped SQLite postings support
+  bounded role/type + exact literal lookups; document lifecycle cascades
+  invalidate postings, and the existing hop loader checks current hashes.
+  No new global store, vector rewrite or prompt persistence.
+- Reproject A/B from current validated frames for independent contract
+  checking; record exact binding agreement/disagreement, not identity
+  merging. One blueprint lookup is queued after proof obligations and
+  contract targets, reusing the existing four-search/twelve-row budgets,
+  PrismResonance, graph hydration, compiler and dynamic chain.
+- Initial P3/P4 executable slice: lossless geographic residence
+  (live/reside/dwell in an explicit supported country literal) through
+  the existing lexical/compiler/typed contextual guard and independent
+  proof replay. Controlled case: my mother is an applicant and resides in
+  Germany; every applicant who lives in Germany is eligible. Proof is
+  conditional on A and B, with wrong country, polarity, absent type or
+  mismatched person controls. No generic proof admission from shape matches.
+- Deep traces, contract metrics, benchmark coverage summary, native parser
+  and graph-transaction tests; original controlled replay disables flag.
+
+Limitations: this is the first implementation slice, not a general
+semantic compiler. Type vocabulary is a small reviewed candidate seed,
+not an exhaustive country/person/entity catalog. Current lookup requires
+at least one exact literal surface match and a wholly typed signature.
+Multi-span executable proof, generalized operator trees/quantifiers and
+coordination, broader lexical/type discovery, ambiguous pronoun binding,
+and arbitrary typed-role execution through all applicable reasoning nodes
+remain P3/P4 follow-up. No new unconditional answer or native performance
+claim before the full CI run. Current contract replay uses the bundled
+foundation release; custom releases abstain from blueprint contract
+validation until an explicit release resolver is provided.

@@ -149,7 +149,9 @@ def main():
                     compiler_assumptions=compiler.get('compiled_assumptions'),
                     compiler_blocked_clauses=compiler.get('blocked_clauses'),
                     compiler_goal_diagnostic=compiler.get('goal_diagnostic'),
-                    compiler_scenario_rejections=compiler.get('scenario_rejection_counts'))
+                    compiler_scenario_rejections=compiler.get('scenario_rejection_counts'),
+                    blueprint_metrics=((trace.get("semantic_contract") or {}).get("metrics") or {}).get("blueprint",{}),
+                    blueprint_hops=sum(r["task"]["kind"]=="semantic_blueprint_lookup" for r in hops.get("rounds",[])))
         return metrics,shadow
 
     def write_diagnostic(case,row,shadow):
@@ -638,6 +640,12 @@ def main():
     if os.getenv('CPU_LLM_KB_LEXICON')=='1':
         assert all(r['language_plan']['kb_lexicon_source_count']>0 for r in diagnostic_rows), 'missing persisted KB lexicon observations'
         print('SUN_KB_LEXICON_COVERAGE='+json.dumps({k:sum(r['language_plan'][k] for r in diagnostic_rows) for k in ('kb_lexicon_source_count','kb_lexicon_matches')}),flush=True)
+    if os.getenv('CPU_LLM_SUN_BLUEPRINT')=='1':
+        bm=[r['independent_provider']['blueprint_metrics'] for r in rows]
+        assert all(bm), 'missing blueprint contract'
+        assert sum(m.get('source_occurrences',0) for m in bm)>0, 'missing blueprint source observations'
+        print('SUN_BLUEPRINT_SUMMARY='+json.dumps(dict(cases=len(bm),**{k:sum(m.get(k,0) for m in bm) for k in ('question','scenario','source_occurrences','alignments','targets')},
+            hops=sum(r['independent_provider']['blueprint_hops'] for r in rows))),flush=True)
     print('SUN_LANGUAGE_SUMMARY='+json.dumps(dict(cases=len(diagnostic_rows),grammars=dict(Counter(r['language_plan']['grammar'] for r in diagnostic_rows)),
         compiled_leaves=sum(r['language_plan']['compiled_leaves'] for r in diagnostic_rows),
         phrase_masks=sum(r['language_plan']['phrase_masks'] for r in diagnostic_rows),
