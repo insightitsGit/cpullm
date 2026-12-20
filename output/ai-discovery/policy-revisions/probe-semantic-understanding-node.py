@@ -345,6 +345,16 @@ def main():
                 assert permitted.get('candidate_decision')=='yes',permitted
                 excluded=exception_run(base_context+' The applicant is suspended.')
                 assert not excluded.get('verifier_replayed_candidate'),excluded
+                if os.getenv('CPU_LLM_PRISM_WISDOM')=='1':
+                    w=uncertain['prism_wisdom']
+                    assert w['status']=='verified_conditional' and w['promotion']=='blocked',w
+                    assert 'if the applicant is not suspended' in w['rendered_text'],w
+                    assert w['research_tasks'][0]['atom']==['applicant','has_state','suspended',True,'asserted'],w
+                    assert permitted['prism_wisdom']['status']=='verified',permitted
+                    assert excluded['prism_wisdom']['status'] not in ('verified','verified_conditional'),excluded
+                    explicit=app.prism_wisdom(f'Context:\n{base_context}\nQuestions:\nIs that applicant eligible?',caller=exception_caller)
+                    assert explicit['status']=='verified_conditional' and explicit['outcomes']==w['outcomes'],explicit
+                    print('SUN_WISDOM_CONTROL='+json.dumps(dict(conditional=True,verified=True,exception_blocks=True,standalone=True,missing_premise=True)),flush=True)
                 receipt['contextual_exception_control']=dict(conditional=uncertain,yes=permitted,excluded=excluded)
                 save()
                 print('SUN_CONTEXTUAL_EXCEPTION_CONTROL='+json.dumps(dict(conditional=True,yes=True,exception_blocks=True)),flush=True)

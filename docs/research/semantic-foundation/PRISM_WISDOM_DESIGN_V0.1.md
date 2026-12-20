@@ -270,3 +270,45 @@ source/budget telemetry. Do not promote until independently reviewed.
 ## Gap-closure implementation plan
 
 See [SUN_WISDOM_GAP_IMPLEMENTATION_V0.1.md](SUN_WISDOM_GAP_IMPLEMENTATION_V0.1.md) for all eight work packages and initial controlled contextual-reference/source-exception increments.
+
+## Controlled implementation: proof-backed Group D v1
+
+Flag `CPU_LLM_PRISM_WISDOM=1` (default off) adds a nested
+`prism_wisdom` receipt after the existing SUN candidate boundary. An explicit
+`Appliance.prism_wisdom(message, caller=...)` delegates once to standalone SUN,
+using its guard, trusted CallerContext, same parser, foundation release and
+retrieved Group B; it never retries app.ask. No changes to ingestion, vector
+marking, PrismResonance, dynamic reasoning routing, normal answer or admission.
+The existing C verifier and reasoning registry are reused; D adds no node calls.
+
+D independently replays the raw A query and scenario, exact B proof quotes
+and hashes, compiled premises, exception polarity and ordered steps; it checks
+a single source namespace and rejects assumption-only conclusions. A is never
+promoted to B, and the proof is limited to the retrieved subset. Receipts carry
+the request, foundation release, snapshot hash, original evidence IDs,
+lineage, conditions, scenario assumptions and explicit stop reason. Invalid
+or unsupported proofs fail closed and do not erase the SUN receipt.
+
+Status: verified (under supplied scenario where applicable), verified_conditional,
+unknown, conflicting, incomplete, disabled. Conditions are sufficient, not
+asserted or necessary. Research tasks name proof-critical unresolved premises
+with exact B rule evidence; an explicit user-query hypothetical is not itself
+a research task. Tasks are advisory/retrieval-only, not executed or stored.
+No probability or support score: distinct excerpt counts are descriptive only,
+not independence. No free-form response from unproved premises.
+
+Fixed conditional constructions render asserted ground state/type/relation
+atoms only, checked against the existing atom parser; conditions, polarity
+and user-scenario qualification cannot be dropped. Modal/event/other
+unsupported surfaces remain structured-only. This is a separate shadow
+renderer, not an integration into the production realizer or final answer.
+
+Caps: 40 scoped rows, 32 proof steps, 4 branches, 8 research tasks, 24
+entities; a cooperative one-second replay check, not a hard runtime deadline.
+No additional searches or reasoning-node calls. Existing SUN still controls
+retrieval; D does not reopen the corpus or re-read a changed source snapshot.
+Full cross-layer deadline, cancellation, objective optimization, source
+independence/quality, broader contextual contradiction, iterative guarded
+research and generalized language compilation remain outstanding. Native
+paired and standalone exception controls plus focused tamper/render tests
+are release checks; no production promotion and no benchmark accuracy claim.

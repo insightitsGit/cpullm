@@ -68,3 +68,14 @@ and storage growth on larger corpora before promotion. Source/goal rejection
 reasons and node/proof receipts logged without uncontrolled text retention.
 All new functionality remains shadow and explicitly opt-in. Do not claim a
 general solution from these narrow grammar controls.
+
+## Second implementation increment
+
+Proof-backed Group D is implemented as an opt-in shadow receipt and standalone
+SUN-delegating method; see the controlled implementation section of
+PRISM_WISDOM_DESIGN_V0.1.md. This implements the bounded core of work 4 and
+part of 6, 8 (proof-aware surface and research-task selection only), plus
+limited conflict handling and descriptive dedup in 3/5. It does not complete
+source independence, shared execution/cancellation budgets, full claim ledger
+integration, automated re-investigation or work 7. The raw-language compiler
+gap remains a separate release blocker; preserve the paired legacy baseline.

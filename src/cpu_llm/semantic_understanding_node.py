@@ -263,7 +263,20 @@ def _execute_receipt(app, raw_message, message, baseline, *, context, options,
                 or os.getenv('CPU_LLM_SEMANTIC_QUERY_GRAPH') != '1'):
             return _receipt('not_configured', baseline)
         candidate = (provider or execute_scenario)(app, raw_message, plan, context, options)
-        return _candidate_receipt(candidate, baseline, app, context)
+        receipt = _candidate_receipt(candidate, baseline, app, context)
+        if os.getenv("CPU_LLM_PRISM_WISDOM") == "1":
+            # Failures in the optional D layer must not erase a valid SUN
+            # receipt. No new retrieval or node call is made here.
+            try:
+                from cpu_llm.prism_wisdom import assess
+                receipt["prism_wisdom"]=assess(candidate,receipt,question=plan["question"],scenario=plan["scenario"],
+                    scope=None if context is None else context.allowed_sources,
+                    request_id=None if context is None else context.request_id,release=release,
+                    nlp=graph.semantic_parser() if hasattr(graph,"semantic_parser") else None)
+            except Exception as error:
+                from cpu_llm.prism_wisdom import _receipt as wisdom_receipt
+                receipt["prism_wisdom"]=wisdom_receipt("incomplete",stop_reason="wisdom_error",error_kind=type(error).__name__)
+        return receipt
     except Exception as error:
         return _receipt('provider_error', baseline, error_kind=type(error).__name__)
 

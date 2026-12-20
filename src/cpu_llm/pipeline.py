@@ -913,6 +913,12 @@ class Appliance:
         context = _caller_for(self, caller)
         return run_semantic_understanding(self, message, context=context)
 
+    def prism_wisdom(self, message, *, caller):
+        """Read-only, authenticated Wisdom specialist; never a production answer."""
+        from cpu_llm.prism_wisdom import run_prism_wisdom
+        context = _caller_for(self, caller)
+        return run_prism_wisdom(self, message, context=context)
+
     def conceptual_frontier(self, topic, *, caller=None, as_of=None, limits=None, strict_evidence=False):
         """Generate advisory hypotheses from a bounded scoped retrieval snapshot."""
         from time import time
