@@ -21,7 +21,7 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
             candidate_diagnostic=diagnostic(request.get("candidate_diagnostic")),
             goal=summary(request.get("goal")),candidate=summary(request.get("goal_candidate")))
         for c in [*request["assumptions"],*request["blocked"]]:
-            trace.emit("compiler_scenario_clause",span=[c.get("start"),c.get("end")],
+            trace.emit("compiler_scenario_clause",origin=c.get("origin","scenario"),span=[c.get("start"),c.get("end")],
                 status=c.get("status","blocked"),diagnostic=diagnostic(c.get("diagnostic")),atom=summary(c.get("atom")))
         trace_source_clauses(rows,stored,"compiler_input")
     # Scope diagnostic metadata too, not just eventual proof rules. Do not
@@ -48,6 +48,10 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
         from cpu_llm.semantic_contract import compiler_handoff
         diagnostics["semantic_contract_handoff"]=compiler_handoff(semantic_contract,request,question,scenario,rows,scope)
     def receipt(status,**extra):
+        if trace is not None and status not in {"unresolved_language","unresolved_source_language"}:
+            trace.emit("compiler_admission_gate",status="blocked",reason=status,
+                goal_compiled=request.get("goal") is not None,blocked_scenario=len(request["blocked"]),
+                node_verification="not_invoked")
         return _receipt(status,logical_compiler=diagnostics,**extra)
     goal=request["goal"]
     assumed=request["assumptions"]
@@ -131,8 +135,13 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
         trace_event("contextual_role_binding",status="matched" if role_matches else "unresolved",
                     matches=len(role_matches),targets=len(common["contextual_search_targets"]))
         if not role_matches and not incomplete:
+            if trace is not None:trace.emit("compiler_admission_gate",status="blocked",reason="unresolved_contextual_role",
+                goal_compiled=True,blocked_scenario=0,source_replay="completed",node_verification="not_invoked")
             return _receipt("unresolved_contextual_role",**common)
     if incomplete:
+        if trace is not None:trace.emit("compiler_admission_gate",status="blocked",reason="incomplete_source_scope",
+            goal_compiled=True,blocked_scenario=0,source_replay="completed",node_verification="not_invoked",
+            incomplete_scopes=len(incomplete),source_rules=diagnostics["source_rules"])
         # Keep compiled candidate obligations visible, but do not claim a
         # whole retrieved-scope decision while language may hide a defeater.
         # This is deliberately stricter than the legacy ground experiment.

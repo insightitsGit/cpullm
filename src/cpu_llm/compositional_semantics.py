@@ -54,6 +54,12 @@ def parse_modal_surface(text,*,question=False):
     if question:
         m=_QUESTION.fullmatch(text)
         if not m:
+            from cpu_llm.logical_compiler import relation_compiler_enabled
+            explicit=re.fullmatch(r"(?P<prefix>must)\s+(?P<subject>I|we)\s+(?P<action>.+)\?",text,re.I) if relation_compiler_enabled() else None
+            if explicit:
+                return dict(subject=explicit["subject"],action=explicit["action"],operators=["necessity"],surface=explicit["prefix"],
+                            subject_span=list(explicit.span("subject")),action_span=list(explicit.span("action")),
+                            modal_spans=[list(explicit.span("prefix"))],reasoning_admission=False)
             # Explicit request-local subject; a general noun phrase needs the
             # dependency parser rather than a guessed subject boundary.
             bare=re.fullmatch(r"(?P<prefix>will)\s+(?P<subject>I|we)\s+(?P<action>.+)\?",text,re.I)

@@ -248,7 +248,7 @@ def main():
                 clauses=[r for e in events if e["stage"]=="source_clause_compilation" for r in e["clauses"]]
                 source_reasons=Counter(r["diagnostic"].get("reason","unknown") for r in clauses if r["status"]=="blocked")
                 goal_events=[e for e in events if e["stage"]=="compiler_goal_attempt"]
-                scenario_events=[dict(span=e["span"],status=e["status"],diagnostic=e["diagnostic"]) for e in events if e["stage"]=="compiler_scenario_clause"]
+                scenario_events=[dict(span=e["span"],origin=e.get("origin","scenario"),status=e["status"],diagnostic=e["diagnostic"]) for e in events if e["stage"]=="compiler_scenario_clause"]
                 admission=[{k:v for k,v in e.items() if k not in ("elapsed_ms","sequence")} for e in events if e["stage"]=="compiler_admission_gate"]
                 post=shadow.get("decision_trace") or {}
                 if shadow.get("status")=="candidate_ready":

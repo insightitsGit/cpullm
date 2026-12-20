@@ -63,11 +63,11 @@ def _rule_key(rule):
 def _recompile(source,rows,release,entities,nlp):
     ref=_ref(source,rows,release)
     if source.get("compiler"):
-        from cpu_llm.logical_compiler import SCHEMA as COMPILER,compile_rule,instantiate
+        from cpu_llm.logical_compiler import SCHEMA as COMPILER,compile_rules,instantiate
         if source["compiler"]!=COMPILER:raise ValueError("compiler version mismatch")
-        rule=compile_rule(ref["quote"],nlp)
-        if rule is None:raise ValueError("source replay unavailable")
-        return ref,[_rule_key(r) for r in instantiate(rule,entities)],"logical"
+        rules=compile_rules(ref["quote"],nlp)
+        if not rules:raise ValueError("source replay unavailable")
+        return ref,[_rule_key(r) for rule in rules for r in instantiate(rule,entities)],"logical"
     from cpu_llm.semantic_query_graph import source_clause
     rule=source_clause(ref["quote"],enhanced=True)
     if rule is None:raise ValueError("source replay unavailable")

@@ -25,6 +25,12 @@ MAX_RULES=64
 MAX_ENTITIES=24
 
 
+def relation_compiler_enabled():
+    # Ingestion and independent replay must share this flag; execution remains
+    # SUN shadow-only at the caller. Default off for the original engine.
+    return os.getenv("CPU_LLM_SUN_RELATION_COMPILER")=="1" and os.getenv("CPU_LLM_LOGICAL_COMPILER")=="1"
+
+
 def _identity(surface, *, request=False, variable=False):
     """Literal name or explicitly local pronoun; never similarity resolution."""
     s=norm(surface)
@@ -71,7 +77,7 @@ def _fail(detail,reason,**fields):
     return None
 
 
-def _np(token, *, request, variable, detail=None):
+def _np(token, *, request, variable, detail=None, action_target=False, target_depth=0):
     children=list(token.subtree)
     if token.pos_=="PRON":
         if len(children)!=1:return _fail(detail,"pronoun_has_dependents")
@@ -79,6 +85,24 @@ def _np(token, *, request, variable, detail=None):
         return (name,{token.i}) if name else _fail(detail,"unresolved_reference")
     if token.pos_ not in {"NOUN","PROPN"}:
         return _fail(detail,"argument_not_nominal",pos=token.pos_)
+    attachment=None
+    if relation_compiler_enabled() and action_target and target_depth==0:
+        preps=[t for t in token.children if t.dep_=="prep"]
+        if len(preps)==1 and norm(preps[0].text) in {"of","for","on","in","with","to","at"}:
+            prep=preps[0];objects=[t for t in prep.children if t.dep_=="pobj"]
+            if len(objects)==1 and len(list(prep.children))==1:
+                endpoint=_np(objects[0],request=request,variable=variable,detail={},action_target=True,target_depth=1)
+                if endpoint is not None:
+                    part_ids={t.i for t in prep.subtree}
+                    if part_ids==endpoint[1]|{prep.i}:
+                        children=[t for t in children if t.i not in part_ids]
+                        attachment=(norm(prep.text),endpoint[0],part_ids)
+    def attached(name,ids):
+        if attachment is None:return name,ids
+        role,endpoint,extra=attachment
+        all_ids=ids|extra
+        if max(all_ids)-min(all_ids)+1!=len(all_ids):return _fail(detail,"noncontiguous_target_attachment")
+        return "@target-role:v1:"+json.dumps(dict(target=name,**{role:endpoint}),sort_keys=True,separators=(",",":")),all_ids
     unsupported=[t for t in children if t!=token and (t.dep_ not in {"det","compound","amod","nummod","flat","name"} or t.pos_ not in {"DET","NOUN","PROPN","ADJ","NUM"})]
     if unsupported:
         return _fail(detail,"noun_phrase_unsupported_dependents",dependencies=sorted({t.dep_+":"+t.pos_ for t in unsupported}))
@@ -87,6 +111,19 @@ def _np(token, *, request, variable, detail=None):
     phrase=" ".join(t.text for t in sorted(children,key=lambda t:t.i))
     definite=norm(phrase).startswith("the ")
     if not definite and not all(t.pos_=="PROPN" for t in children):
+        # Only an action target under an explicit modal operator can denote
+        # a class description instead of an individual. Preserve indefinite
+        # vs bare wording; never instantiate a witness or equate the two.
+        if relation_compiler_enabled() and action_target and token.pos_=="NOUN":
+            ordered=sorted(children,key=lambda t:t.i)
+            determiners=[t for t in ordered if t.dep_=="det"]
+            kind="indefinite" if len(determiners)==1 and norm(determiners[0].text) in {"a","an"} and ordered[0]==determiners[0] else "bare" if not determiners else None
+            if kind is not None and (kind!="indefinite" or token.tag_ in {"NN",""}):
+                values=[t for t in ordered if t not in determiners]
+                label=entity(" ".join(t.text for t in values),noun_lexemes={norm(t.text) for t in values if t.pos_ in {"NOUN","PROPN"}})
+                if label:
+                    if detail is not None:detail.update(reason="compiled_modal_class_target",target_kind=kind)
+                    return attached("@target:v1:"+kind+":"+label,ids)
         return _fail(detail,"unbound_generic_or_existential")
     # Role-checked nominal tokens may share a spelling with a predicate.
     # This never relaxes the legacy string grammar, pronouns or scope words.
@@ -101,7 +138,7 @@ def _np(token, *, request, variable, detail=None):
     if name is None:return _fail(detail,"noun_identity_rejected")
     if detail is not None and not _RESERVED.search(phrase) and entity(phrase) is None:
         detail["nominal_predicate_collision_recovered"]=True
-    return name,ids
+    return attached(name,ids)
 
 
 def _event(text,nlp,*,question=False,request=False,variable=False,action=False,candidate=False,detail=None,modal_roles=False):
@@ -157,7 +194,7 @@ def _event(text,nlp,*,question=False,request=False,variable=False,action=False,c
         if len(direct)>1:return _fail(detail,"object_cardinality")
         if direct:
             target_detail={}
-            target=_np(direct[0],request=request,variable=variable,detail=target_detail)
+            target=_np(direct[0],request=request,variable=variable,detail=target_detail,action_target=bool(action and modal_roles))
             if target is None:return _fail(detail,"object:"+target_detail.get("reason","unknown"),argument=target_detail)
             if detail is not None and target_detail.get("nominal_predicate_collision_recovered"):
                 detail["object_nominal_collision_recovered"]=True
@@ -177,15 +214,25 @@ def _event(text,nlp,*,question=False,request=False,variable=False,action=False,c
                 endpoints={}
                 for prep in preps:
                     role=norm(prep.text)
-                    if role not in {"from","to","into"} or role in endpoints:
+                    permitted={"from","to","into"}
+                    if relation_compiler_enabled():permitted|={"for","on","with","in","at","of"}
+                    if role not in permitted or role in endpoints:
                         return _fail(detail,"modal_direction_role_unsupported",role=role)
                     targets=[t for t in prep.children if t.dep_=="pobj"]
                     if len(targets)!=1:return _fail(detail,"modal_direction_endpoint_cardinality",role=role)
                     endpoint_detail={}
-                    endpoint=_np(targets[0],request=request,variable=variable,detail=endpoint_detail)
+                    endpoint=_np(targets[0],request=request,variable=variable,detail=endpoint_detail,action_target=bool(action and relation_compiler_enabled()))
                     if endpoint is None:return _fail(detail,"modal_direction_endpoint_unbound",role=role,argument=endpoint_detail)
                     endpoints[role]=endpoint[0];used|=endpoint[1]|{prep.i}
-                if not direct or set(endpoints) not in ({"from","to"},{"from","into"}):
+                if relation_compiler_enabled():
+                    # A directional source still requires its explicit
+                    # destination. Non-directional arguments retain exact
+                    # role labels and never imply spatial overlap.
+                    if "from" in endpoints and not ({"to","into"} & endpoints.keys()):
+                        return _fail(detail,"modal_direction_pair_incomplete")
+                    if "to" in endpoints and "into" in endpoints:
+                        return _fail(detail,"modal_direction_pair_ambiguous")
+                elif not direct or set(endpoints) not in ({"from","to"},{"from","into"}):
                     return _fail(detail,"modal_direction_pair_incomplete")
                 obj="@roles:v1:"+json.dumps(dict(object=obj,**endpoints),sort_keys=True,separators=(",",":"))
         if action:
@@ -308,7 +355,10 @@ def compile_atom(text,nlp=None,*,question=False,request=False,variable=False,det
 def _sentences(text,nlp):
     # Preserve exact provenance; sentence parsing is used only for boundaries.
     if nlp is not None:
-        return [(s.start_char,s.end_char,s.text) for s in nlp(text).sents if s.text.strip()]
+        spans=[(s.start_char,s.end_char,s.text) for s in nlp(text).sents if s.text.strip()]
+        if relation_compiler_enabled():
+            spans=[(a+len(q)-len(q.lstrip()), b-len(q)+len(q.rstrip()), q.strip()) for a,b,q in spans]
+        return spans
     return [(m.start()+len(m.group())-len(m.group().lstrip()),m.end()-len(m.group())+len(m.group().rstrip()),m.group().strip())
             for m in re.finditer(r"[^\n.!?]+(?:[.!?]+|$|(?=\n))",text) if m.group().strip()]
 
@@ -398,16 +448,58 @@ def _bind_demonstrative_subject(question,scenario,clauses,nlp=None):
                 status="request_local_binding",reasoning_admission=False,index_write=False)
 
 
+def _explicit_conjunction(text,nlp,*,request=False):
+    """Return exact component spans only if every independent clause compiles.
+
+    No distributed subject, negation scope, condition, disjunction, modal,
+    list item or inferred connective. The full source sentence remains proof
+    provenance; no partially successful conjunction is admitted.
+    """
+    if not relation_compiler_enabled() or len(text)>1000 or _SCOPE.search(text) or _RESERVED.search(text) or re.search(r'[!?;:"“”\n,]',text):
+        return None
+    body=text[:-1] if text.endswith(".") else text
+    joins=list(re.finditer(r"\s+and\s+",body,re.I))
+    if not 1<=len(joins)<=3:return None
+    bounds=[(0,joins[0].start()),*[(a.end(),b.start()) for a,b in zip(joins,joins[1:])],(joins[-1].end(),len(body))]
+    results=[]
+    for start,end in bounds:
+        piece=body[start:end]
+        if not piece or not re.match(r"(?:the |I\b|we\b)",piece,re.I):return None
+        detail={}
+        atom=compile_atom(piece,nlp,request=request,detail=detail)
+        if atom is None or atom[4]!="asserted" or atom[3]:return None
+        results.append(dict(atom=atom,start=start,end=end,text=piece,diagnostic=dict(detail,reason="compiled_explicit_conjunction_leaf")))
+    return results
+
+
 def compile_prompt(question,scenario,nlp=None):
     """Retain blocked clauses individually; never drop them from a proof."""
     goal_detail={};candidate_detail={}
     goal=compile_atom(question,nlp,question=True,request=True,detail=goal_detail)
+    question_context=[]
+    if goal is None and relation_compiler_enabled():
+        # An explicit declarative prefix is a user assumption, not B evidence.
+        # Never discard an uncompiled prefix or flatten multiple questions.
+        qsegments=_sentences(question,nlp)
+        if 2<=len(qsegments)<=4 and all(q.endswith(".") for _,_,q in qsegments[:-1]):
+            a,b,last=qsegments[-1]
+            if last.endswith("?") and re.match(r"^(?:am|is|are|do|does|did|can|could|may|must|should|will|would)\b",last,re.I):
+                attempted=[]
+                for start,end,quote in qsegments[:-1]:
+                    d={};atom=compile_atom(quote,nlp,request=True,detail=d)
+                    if atom is None or atom[4]!="asserted":break
+                    attempted.append(dict(atom=atom,text=quote,start=start,end=end,status="user_supplied_assumption",origin="question_context",diagnostic=d))
+                if len(attempted)==len(qsegments)-1:
+                    d={};proposal=compile_atom(last,nlp,question=True,request=True,detail=d)
+                    if proposal is not None:
+                        goal=proposal;question_context=attempted
+                        goal_detail=dict(reason="compiled_explicit_question_context",goal_span=[a,b],argument=d)
     conditional=compile_conditional_query(question,nlp) if goal is None else None
     if conditional is not None:
         goal=conditional["goal"]["atom"]
         goal_detail=dict(reason="compiled_explicit_conditional",structure=conditional)
     candidate=_event(question,nlp,question=True,request=True,candidate=True,detail=candidate_detail) if goal is None and not _RESERVED.search(question) else None
-    clauses=[]
+    clauses=list(question_context)
     if scenario:
         if len(scenario)>8000:
             return dict(schema=SCHEMA,goal=goal,assumptions=[],blocked=[dict(reason="input_budget")],status="unresolved_language",index_write=False)
@@ -417,6 +509,10 @@ def compile_prompt(question,scenario,nlp=None):
         for start,end,quote in segments:
             clause_detail={}
             atom=compile_atom(quote,nlp,request=True,detail=clause_detail)
+            leaves=_explicit_conjunction(quote,nlp,request=True) if atom is None else None
+            if leaves and len(clauses)+len(leaves)<=MAX_CLAUSES:
+                clauses.extend(dict(c,start=start+c["start"],end=start+c["end"],status="user_supplied_assumption") for c in leaves)
+                continue
             clauses.append(dict(atom=atom,text=quote,start=start,end=end,status="user_supplied_assumption" if atom else "unresolved_clause",diagnostic=clause_detail))
     # Explicit request-local subject binding. The same constructor runs
     # during proof replay; no retrieved text rewrites the raw question.
@@ -429,6 +525,9 @@ def compile_prompt(question,scenario,nlp=None):
             clauses=role["clauses"]
             candidate=None
             goal_detail=dict(reason="compiled_typed_family_reference",structure=role["reference"])
+    if len(clauses)>MAX_CLAUSES:
+        return dict(schema=SCHEMA,goal=goal,assumptions=[],blocked=[dict(reason="clause_budget")],
+                    goal_status="compiled" if goal else "unresolved_goal",status="unresolved_language",index_write=False)
     assumed=[c for c in clauses if c["atom"] is not None]
     blocked=[c for c in clauses if c["atom"] is None]
     reference=_bind_demonstrative_subject(question,scenario,clauses,nlp) if goal is None and not blocked else None
@@ -456,7 +555,18 @@ def _bound_atom(text,nlp,*,cls,detail=None):
     parsed=compile_atom(text,nlp,detail=detail)
     if parsed is None:return None
     if parsed[0]!=cls:return _fail(detail,"variable_subject_role_mismatch")
-    if parsed[2]==cls or parsed[2].startswith("@roles:v1:"):return _fail(detail,"variable_object_identity_ambiguous")
+    def ambiguous(value):
+        if value==cls or value.startswith(("@request:","@bound:")):return True
+        prefixes=("@roles:v1:","@target-role:v1:")
+        for prefix in prefixes:
+            if value.startswith(prefix):
+                if not relation_compiler_enabled():return True
+                try:
+                    obj=json.loads(value[len(prefix):])
+                    return not isinstance(obj,dict) or any(not isinstance(v,str) or ambiguous(v) for v in obj.values())
+                except (ValueError,TypeError):return True
+        return False
+    if ambiguous(parsed[2]):return _fail(detail,"variable_object_identity_ambiguous")
     return (VAR,*parsed[1:])
 
 
@@ -490,7 +600,10 @@ def compile_rule(quote,nlp=None,*,detail=None):
     """Compile a complete source sentence. A single explicitly bound variable
     requires class membership; no bare generic 'you' or existential facts.
     """
-    if not quote.endswith(".") or len(quote)>1000 or _RESERVED.search(quote):return _fail(detail,"source_sentence_boundary_or_budget")
+    if not quote.endswith(".") or len(quote)>1000 or _RESERVED.search(quote):
+        if relation_compiler_enabled():
+            return _fail(detail,"source_clause_budget" if len(quote)>1000 else "source_reserved_identifier" if _RESERVED.search(quote) else "source_missing_terminal_period")
+        return _fail(detail,"source_sentence_boundary_or_budget")
     body=quote[:-1].strip()
     if not body or any(ch in body for ch in '.!?;:"“”\n'):return _fail(detail,"source_nested_punctuation")
     if combined_rules_enabled():
@@ -500,6 +613,40 @@ def compile_rule(quote,nlp=None,*,detail=None):
                 return _fail(detail,"combined_scope_ambiguous")
             return _compile_if_unless(*combined.groups(),nlp,detail)
     variable=False; cls=None
+    if relation_compiler_enabled():
+        # A generic reader is not a universal individual. Only an explicit
+        # class condition licenses a guarded rule, and only the subject is
+        # rewritten. Full quote replay uses the same constructor.
+        addressed=re.fullmatch(r"If you are (?:a|an) (.+?), you (.+)",body,re.I)
+        if addressed is None:
+            reverse=re.fullmatch(r"You (.+?) if you are (?:a|an) (.+)",body,re.I)
+            addressed=(reverse[2],reverse[1]) if reverse else None
+        else:addressed=(addressed[1],addressed[2])
+        if addressed is not None:
+            cls=entity(addressed[0])
+            if not cls or _SCOPE.search(addressed[1]):return _fail(detail,"policy_class_guard_unresolved")
+            h=_bound_atom("the "+cls+" "+addressed[1],nlp,cls=cls,detail=detail)
+            if h is None:return _fail(detail,"policy_class_head_unresolved")
+            if detail is not None:detail["reason"]="compiled_explicit_policy_class_guard"
+            return dict(schema=SCHEMA,head=list(h),premises=[[VAR,"is_a",cls,False,"asserted"]],
+                        exceptions=[],variable=True,marker="if")
+        # Every is an explicit universal. Discover a unique complete class /
+        # predicate boundary using the existing exact compiler. Limit to
+        # modal heads (relative antecedents handled by existing path).
+        every=re.fullmatch(r"Every (.+)",body,re.I)
+        if every and not _SCOPE.search(body) and not re.search(r"\bwho\b|\band\b",body,re.I):
+            words=every[1].split();matches=[]
+            for width in range(1,min(4,len(words)-1)+1):
+                kind=entity(" ".join(words[:width]))
+                if kind is None:continue
+                h=_bound_atom("the "+kind+" "+" ".join(words[width:]),nlp,cls=kind)
+                if h is not None and h[4].startswith("compositional:v1:"):
+                    matches.append((kind,h))
+            if len(matches)==1:
+                cls,head=matches[0]
+                if detail is not None:detail["reason"]="compiled_explicit_universal_modal"
+                return dict(schema=SCHEMA,head=list(head),premises=[[VAR,"is_a",cls,False,"asserted"]],
+                            exceptions=[],variable=True,marker="if")
     # Explicit quantified relative construction, limited to permission heads.
     quantified=re.fullmatch(r"(?:Every|Any) (.+?) who (.+?) (is (?:not )?(?:permitted|allowed) to .+)",body,re.I)
     if quantified:
@@ -582,19 +729,30 @@ def compile_rule(quote,nlp=None,*,detail=None):
                 exceptions=[list(a) for a in exceptions],variable=variable,marker=marker)
 
 
+def compile_rules(quote,nlp=None,*,detail=None):
+    """Same full-quote replay for ingestion, logical binding and Wisdom."""
+    rule=compile_rule(quote,nlp,detail=detail)
+    if rule is not None:return [rule]
+    if not quote.endswith("."):return []
+    leaves=_explicit_conjunction(quote,nlp)
+    if not leaves:return []
+    if detail is not None:detail.update(reason="compiled_explicit_conjunction",leaves=len(leaves))
+    return [dict(schema=SCHEMA,head=list(c["atom"]),premises=[],exceptions=[],variable=False,marker=None) for c in leaves]
+
+
 def source_compilation(text,nlp=None,*,observations=None):
     records=[];blocked=0;rejections=Counter()
     # Retain exact source spans and the complete original clause.
     for start,end,quote in _sentences(text,nlp):
         detail={}
-        rule=compile_rule(quote,nlp,detail=detail)
+        rules=compile_rules(quote,nlp,detail=detail)
         if observations is not None:
             from cpu_llm.sun_deep_trace import clause_observation,MAX_CLAUSE_OBSERVATIONS
             if len(observations["clauses"])<MAX_CLAUSE_OBSERVATIONS:
-                observations["clauses"].append(clause_observation(quote,start,end,rule,detail))
+                observations["clauses"].append(clause_observation(quote,start,end,rules if rules else None,detail))
             else:observations["omitted"]+=1
-        if rule is not None:
-            records.append(dict(rule=rule,quote=quote,start=start,end=end))
+        if rules:
+            records.extend(dict(rule=rule,quote=quote,start=start,end=end) for rule in rules)
             if len(records)>MAX_RULES:
                 return dict(schema=SCHEMA,source_sha256=sha256(text.encode()).hexdigest(),rules=[],blocked=blocked,blocked_reasons=dict(rejections),budget_exhausted=True)
         else:
