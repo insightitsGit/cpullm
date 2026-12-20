@@ -147,6 +147,9 @@ def build_language_plan(question,scenario,semantic,stored,rows,*,scope,nlp=None,
         result["lexical_action_senses"]=frame_action_senses(question,[f for f in frames if f.get("origin")=="query_goal"])
         result["scenario_lexical_action_senses"]=frame_action_senses(scenario,[f for f in frames if f.get("origin")=="user_assumption"])
         result["source_lexical_sense_summary"]=[dict(document_id=g["document_id"],source_sha256=g["source_sha256"],senses=len(frame_action_senses(by_id[g["document_id"]],g.get("frames",[])))) for g in stored[:40] if g.get("document_id") in by_id and g.get("source_sha256")==sha256(by_id[g["document_id"]].encode()).hexdigest()]
+    from cpu_llm.kb_lexicon import enabled as kb_lexicon_enabled,lookup as lookup_kb_lexicon
+    if kb_lexicon_enabled():
+        result["kb_lexicon"]=lookup_kb_lexicon(question,scenario,semantic,stored,rows,scope=scope)
     from cpu_llm.compositional_semantics import enabled,inspect_composition,node_plan
     if enabled():
         frames=(semantic or {}).get("frames",[])

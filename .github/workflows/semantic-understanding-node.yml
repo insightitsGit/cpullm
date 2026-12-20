@@ -52,6 +52,7 @@ jobs:
       CPU_LLM_LOGICAL_COMPILER: '1'
       CPU_LLM_COMPOSITIONAL_COMPILER: '1'
       CPU_LLM_LEXICAL_BINDING: '1'
+      CPU_LLM_KB_LEXICON: '1'
       OMP_NUM_THREADS: '2'
       MKL_NUM_THREADS: '2'
       TOKENIZERS_PARALLELISM: 'false'
@@ -76,6 +77,7 @@ jobs:
           CPU_LLM_SCENARIO_EVIDENCE: '1'
           CPU_LLM_COMPOSITIONAL_COMPILER: '0'
           CPU_LLM_LEXICAL_BINDING: '0'
+          CPU_LLM_KB_LEXICON: '0'
         run: python output/ai-discovery/policy-revisions/probe-condition-binding.py
       - name: Replay original controlled semantic compiler
         if: always()
@@ -83,6 +85,7 @@ jobs:
           CPU_LLM_SCENARIO_EVIDENCE: '1'
           CPU_LLM_COMPOSITIONAL_COMPILER: '0'
           CPU_LLM_LEXICAL_BINDING: '0'
+          CPU_LLM_KB_LEXICON: '0'
         run: python output/ai-discovery/policy-revisions/probe-logical-compiler.py
       - uses: actions/upload-artifact@v4
         if: always()

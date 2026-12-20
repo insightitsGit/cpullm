@@ -91,6 +91,59 @@ class LanguagePlanTests(unittest.TestCase):
         self.assertIn("seek a refund or recovery",calls[0])
         self.assertLessEqual(len(calls),4)
 
+class KBLexiconTests(unittest.TestCase):
+    @staticmethod
+    def frame(text,origin):
+        a=text.index('anneals');b=text.index('alloy')
+        return dict(representation='dependency_candidate',origin=origin,predicate='anneal',predicate_start=a,predicate_end=a+7,text=text,start=0,end=len(text),roles=[dict(role='dobj',text='alloy',start=b,end=b+5)])
+
+    def test_ingestion_source_graph_observes_new_domain_and_scoped_query(self):
+        import os
+        from unittest.mock import patch
+        from cpu_llm.semantic_query_graph import source_graph
+        from cpu_llm.kb_lexicon import lookup
+        from hashlib import sha256
+        text='The technician anneals the alloy.'
+        question='Who anneals the alloy?'
+        frame=self.frame(text,'source_candidate')
+        with patch.dict(os.environ,{'CPU_LLM_KB_LEXICON':'1','CPU_LLM_LOGICAL_COMPILER':'0','CPU_LLM_COMPOSITIONAL_COMPILER':'0'}),patch('cpu_llm.semantic_query_graph._dependency_frames',return_value=[frame]):
+            graph=dict(source_graph(text),document_id='public-p0001')
+        self.assertIn('anneal',[a['lemma'] for a in graph['kb_lexicon']['actions']])
+        self.assertFalse(graph['kb_lexicon']['reasoning_admission'])
+        semantic={'frames':[self.frame(question,'query_goal')]}
+        public=dict(document_id='public-p0001',chunk_text=text)
+        private=dict(document_id='private-p0001',chunk_text=text)
+        private_graph=dict(graph,document_id='private-p0001')
+        result=lookup(question,'',semantic,[graph,private_graph],[public,private],scope={'public-p'})
+        self.assertEqual([x['document_id'] for x in result['sources']],['public-p0001'])
+        self.assertEqual(result['sources'][0]['actions'][0]['lemma'],'anneal')
+        self.assertFalse(result['reasoning_admission'])
+        with patch.dict(os.environ,{'CPU_LLM_KB_LEXICON':'1'}):
+            interpreted=plan(question,frames=semantic['frames'],stored=[graph,private_graph],rows=[public,private])
+        self.assertEqual(interpreted['kb_lexicon'],result)
+        self.assertFalse(interpreted['reasoning_admission'])
+        self.assertFalse(interpreted['replayable'])
+        # Replacement or deleted source cannot continue to enrich the lexicon.
+        self.assertEqual(lookup(question,'',semantic,[graph],[dict(public,chunk_text='Replaced.')],scope={'public-p'})['sources'],[])
+        self.assertEqual(lookup(question,'',semantic,[graph],[],scope={'public-p'})['sources'],[])
+        self.assertEqual(lookup(question,'',semantic,[graph],[public,dict(public,chunk_text='Conflicting.')],scope={'public-p'})['sources'],[])
+        # Tampered sidecar cannot supply observations.
+        bad=dict(graph,kb_lexicon=dict(graph['kb_lexicon'],terms=[]))
+        self.assertEqual(lookup(question,'',semantic,[bad],[public],scope={'public-p'})['sources'],[])
+
+    def test_no_parser_and_feature_default(self):
+        import os
+        from unittest.mock import patch
+        from cpu_llm.semantic_query_graph import source_graph
+        text='A microfluidic assay.'
+        with patch.dict(os.environ,{'CPU_LLM_KB_LEXICON':'0'}):
+            self.assertNotIn('kb_lexicon',source_graph(text))
+        with patch.dict(os.environ,{'CPU_LLM_KB_LEXICON':'1'}):
+            obs=source_graph(text)['kb_lexicon']
+        self.assertIn('microfluidic',[x['key'] for x in obs['terms']])
+        self.assertEqual(obs['actions'],[])
+        self.assertFalse(obs['reasoning_admission'])
+
 
 if __name__=="__main__":
     unittest.main()

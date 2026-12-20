@@ -156,6 +156,13 @@ def _candidate_receipt(candidate, baseline, app, context):
         doc=note.get('document_id')
         if doc not in rows or sha256(rows[doc].encode()).hexdigest()!=note.get('source_sha256'):
             return _receipt('invalid_candidate', baseline)
+    kb_lexicon=language.get('kb_lexicon') or {}
+    if kb_lexicon and (kb_lexicon.get('promotion')!='blocked' or kb_lexicon.get('index_write') is not False or kb_lexicon.get('reasoning_admission') is not False):
+        return _receipt('invalid_candidate', baseline)
+    for note in kb_lexicon.get('sources',[]):
+        doc=note.get('document_id')
+        if doc not in rows or sha256(rows[doc].encode()).hexdigest()!=note.get('source_sha256') or note.get('reasoning_admission') is not False:
+            return _receipt('invalid_candidate', baseline)
     section=(selected.get('scenario_retrieval') or {}).get('section_scope') or {}
     if section and (section.get('promotion')!='blocked' or section.get('index_write') is not False):
         return _receipt('invalid_candidate', baseline)

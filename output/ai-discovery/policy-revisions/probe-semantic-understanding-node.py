@@ -154,6 +154,8 @@ def main():
             section_rows=len((trace.get('scenario_retrieval',{}).get('section_scope') or {}).get('sources',[])),
             node_readings=[dict(node=n.get('node'),status=n.get('status')) for n in (language.get('node_plan') or {}).get('readings',[])],
             status=language.get('status','missing'),grammar=language.get('grammar'),
+            kb_lexicon_source_count=(language.get('kb_lexicon') or {}).get('source_count',0),
+            kb_lexicon_matches=len((language.get('kb_lexicon') or {}).get('sources',[])),
             leaves=len(language.get('leaves',[])),compiled_leaves=sum(bool(l.get('atom')) for l in language.get('leaves',[])),
             actions=len(language.get('actions',[])),phrase_masks=len((language.get('lexicon') or {}).get('phrase_masks',[])),
             references=len(language.get('references',[])),targets=[t.get('kind') for t in language.get('search_targets',[])],
@@ -483,6 +485,9 @@ def main():
     if os.getenv('CPU_LLM_COMPOSITIONAL_COMPILER')=='1':
         assert all(r['language_plan']['source_ir_rows']>0 for r in diagnostic_rows), 'missing ingestion compositional IR'
         print('SUN_COMPOSITIONAL_COVERAGE='+json.dumps({k:sum(r['language_plan'][k] for r in diagnostic_rows) for k in ('modal_stacks','source_ir_rows','source_modal_stacks','section_rows')}),flush=True)
+    if os.getenv('CPU_LLM_KB_LEXICON')=='1':
+        assert all(r['language_plan']['kb_lexicon_source_count']>0 for r in diagnostic_rows), 'missing persisted KB lexicon observations'
+        print('SUN_KB_LEXICON_COVERAGE='+json.dumps({k:sum(r['language_plan'][k] for r in diagnostic_rows) for k in ('kb_lexicon_source_count','kb_lexicon_matches')}),flush=True)
     print('SUN_LANGUAGE_SUMMARY='+json.dumps(dict(cases=len(diagnostic_rows),grammars=dict(Counter(r['language_plan']['grammar'] for r in diagnostic_rows)),
         compiled_leaves=sum(r['language_plan']['compiled_leaves'] for r in diagnostic_rows),
         phrase_masks=sum(r['language_plan']['phrase_masks'] for r in diagnostic_rows),

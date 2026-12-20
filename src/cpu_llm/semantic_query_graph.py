@@ -40,7 +40,8 @@ def _dependency_frames(text, origin, nlp):
     if nlp is None:
         return []
     from cpu_llm.query_dictionary import lexical_binding_enabled
-    lexical=lexical_binding_enabled()
+    from cpu_llm.kb_lexicon import enabled as kb_lexicon_enabled
+    lexical=lexical_binding_enabled() or kb_lexicon_enabled()
     doc=nlp(text)
     noun_spans={c.root.i:c for c in doc.noun_chunks}
     frames=[]
@@ -93,6 +94,9 @@ def source_graph(text, nlp=None):
     from cpu_llm.query_dictionary import lexical_binding_enabled,frame_action_senses
     if lexical_binding_enabled():
         result["lexical_action_senses"]=frame_action_senses(text,result["frames"])
+    from cpu_llm.kb_lexicon import enabled as kb_lexicon_enabled,observe
+    if kb_lexicon_enabled():
+        result["kb_lexicon"]=observe(text,result["frames"])
     if os.getenv("CPU_LLM_LOGICAL_COMPILER")=="1":
         from cpu_llm.logical_compiler import source_compilation
         result["logical_compilation"]=source_compilation(text,nlp)
