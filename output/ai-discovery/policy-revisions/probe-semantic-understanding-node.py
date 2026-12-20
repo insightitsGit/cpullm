@@ -44,6 +44,9 @@ def main():
         'The impact causes the heating.','The heating causes the deformation.',
         'The corrosion causes the deformation.')))
     source_docs.append(SourceDocument('biology-sun-expansion', ('The stimulus causes the response.',)))
+    if os.getenv('CPU_LLM_COMBINED_RULES')=='1':
+        source_docs.append(SourceDocument('sun-exception-control', (
+            'The applicant is eligible if the applicant is registered, unless the applicant is suspended.',)))
     message = 'Context:\nI am an applicant. I hold the permit.\nQuestions:\nAm I permitted to appeal the decision?'
     assert os.getenv('CPU_LLM_FOUNDATION_MODE') == 'both'
     assert os.getenv('CPU_LLM_SCENARIO_EVIDENCE') == '0'
@@ -267,7 +270,7 @@ def main():
     try:
         with Appliance(namespace='semantic-understanding-paired',state_dir=out/'state',small_talk=False,resonance_tags=True) as app:
             ingested = ingest_with_resonance_audit(app)
-            assert ingested['documents'] == 22 and ingested['chunks'] > 0
+            assert ingested['documents'] == len(source_docs) and ingested['chunks'] > 0
             control = CallerContext.make(app.tenant_id,'sun-control',frozenset({'sun-control-p'}))
             receipt['control'] = pair(app, control, message, 'typed-permission')
             # Independent real provider check, not an app.ask outcome or accuracy count.
@@ -328,6 +331,23 @@ def main():
                 receipt['structured_query_control']=conditional_receipt
                 save()
                 print('SUN_STRUCTURED_QUERY_CONTROL='+json.dumps(dict(proof=True,decision='conditional',baseline_unchanged=True)),flush=True)
+            if os.getenv('CPU_LLM_COMBINED_RULES')=='1' and os.getenv('CPU_LLM_CONTEXTUAL_REFERENCE')=='1':
+                # Real ingestion, parser, standalone and exact source replay.
+                exception_caller=CallerContext.make(app.tenant_id,'sun-exception',frozenset({'sun-exception-control-p'}))
+                base_context='The applicant is registered. The applicant is active.'
+                def exception_run(context):
+                    return app.semantic_understanding(f'Context:\n{context}\nQuestions:\nIs that applicant eligible?',caller=exception_caller)
+                uncertain=exception_run(base_context)
+                assert uncertain.get('candidate_decision')=='conditional',uncertain
+                assert uncertain['trace']['semantic_language_plan']['reference_binding']['status']=='request_local_binding'
+                assert uncertain['trace']['condition_binding']['branches'][0]['sufficient_conditions']==[('applicant','has_state','suspended',True,'asserted')],uncertain
+                permitted=exception_run(base_context+' The applicant is not suspended.')
+                assert permitted.get('candidate_decision')=='yes',permitted
+                excluded=exception_run(base_context+' The applicant is suspended.')
+                assert not excluded.get('verifier_replayed_candidate'),excluded
+                receipt['contextual_exception_control']=dict(conditional=uncertain,yes=permitted,excluded=excluded)
+                save()
+                print('SUN_CONTEXTUAL_EXCEPTION_CONTROL='+json.dumps(dict(conditional=True,yes=True,exception_blocks=True)),flush=True)
             # New modal atom proof: authored exact source, no benchmark labels.
             if os.getenv('CPU_LLM_COMPOSITIONAL_COMPILER')=='1':
                 from cpu_llm.logical_compiler import source_compilation,compile_atom

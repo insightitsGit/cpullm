@@ -253,9 +253,9 @@ def execute_scenario(app, original, plan, context, options):
             # Keep all old verified/contradictory decisions intact. The new
             # compiler handles uncovered language; also try unresolved goals
             # when a new event/permission/variable structure exists in source.
-            new_structure=any(r["rule"]["variable"] or any(a[1].startswith("event:") for a in [r["rule"]["head"],*r["rule"]["premises"]])
+            new_structure=any(r["rule"]["variable"] or (r["rule"]["marker"]=="if" and r["rule"]["exceptions"]) or any(a[1].startswith("event:") for a in [r["rule"]["head"],*r["rule"]["premises"]])
                 for g in stored for r in (g.get("logical_compilation") or {}).get("rules",[]))
-            structured=bool((result.get("semantic_language_plan") or {}).get("conditional_query"))
+            structured=bool((result.get("semantic_language_plan") or {}).get("conditional_query") or (result.get("semantic_language_plan") or {}).get("reference_binding"))
             compile_eligible=binding["status"] in {"unsupported_grammar","unsupported_modality"} or (binding["status"]=="unresolved" and (new_structure or structured))
             if diagnostics:
                 diagnostics.emit("compiler_gate",status="eligible" if compile_eligible else "not_invoked",binding_status=binding['status'],new_structure=new_structure)

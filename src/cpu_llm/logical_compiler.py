@@ -354,6 +354,50 @@ def compile_conditional_query(question,nlp=None):
                 reasoning_admission=False,index_write=False)
 
 
+def contextual_reference_enabled():
+    return (os.getenv("CPU_LLM_CONTEXTUAL_REFERENCE")=="1"
+            and os.getenv("CPU_LLM_SEMANTIC_NODE")=="1"
+            and os.getenv("CPU_LLM_LOGICAL_COMPILER")=="1")
+
+
+def _bind_demonstrative_subject(question,scenario,clauses,nlp=None):
+    """Narrow exact discourse binding; never choose a referent from B scores.
+
+    The complete scenario must have one explicit definite topic, expressed
+    only in independently compiled state/type assertions. Bare pronouns and
+    event/possessive references are outside this contract.
+    """
+    if not contextual_reference_enabled() or not clauses or len(question)>500:
+        return None
+    if _SCOPE.search(question) or _RESERVED.search(question) or re.search(r'\band\b|[.!;:"“”\n,]',question,re.I):
+        return None
+    if any(not c.get("atom") or c["atom"][1] not in {"has_state","is_a"} or c["atom"][4]!="asserted" for c in clauses):
+        return None
+    topics={c["atom"][0] for c in clauses}
+    if len(topics)!=1:return None
+    topic=next(iter(topics))
+    if not re.fullmatch(r"[a-z0-9-]+(?: [a-z0-9-]+){0,3}",topic):return None
+    pattern=r"\s+".join(map(re.escape,topic.split()))
+    witnesses=[]
+    for c in clauses:
+        if scenario[c["start"]:c["end"]]!=c["text"]:return None
+        m=re.match(r"(?P<subject>the\s+"+pattern+r")\s+",c["text"],re.I)
+        if not m:return None
+        witnesses.append(dict(start=c["start"]+m.start("subject"),end=c["start"]+m.end("subject"),text=m["subject"]))
+    m=re.match(r"^(?:is|are|does|do|can|may|must|should|could|might|will|would)\s+(?P<ref>(?P<dem>this|that)\s+"+pattern+r")\s+",question,re.I)
+    if not m or len(re.findall(r"\b(?:this|that)\b",question,re.I))!=1:return None
+    a,b=m.span("dem")
+    canonical=question[:a]+"the"+question[b:]
+    detail={}
+    goal=compile_atom(canonical,nlp,question=True,request=True,detail=detail)
+    if goal is None or goal[0]!=topic:return None
+    a,b=m.span("ref")
+    return dict(schema="sun-contextual-reference-v1",kind="explicit_demonstrative_subject",
+                query_span=dict(start=a,end=b,text=question[a:b]),antecedents=witnesses,
+                canonical_question=canonical,atom=goal,diagnostic=detail,
+                status="request_local_binding",reasoning_admission=False,index_write=False)
+
+
 def compile_prompt(question,scenario,nlp=None):
     """Retain blocked clauses individually; never drop them from a proof."""
     goal_detail={};candidate_detail={}
@@ -376,11 +420,17 @@ def compile_prompt(question,scenario,nlp=None):
             clauses.append(dict(atom=atom,text=quote,start=start,end=end,status="user_supplied_assumption" if atom else "unresolved_clause",diagnostic=clause_detail))
     assumed=[c for c in clauses if c["atom"] is not None]
     blocked=[c for c in clauses if c["atom"] is None]
+    reference=_bind_demonstrative_subject(question,scenario,clauses,nlp) if goal is None and not blocked else None
+    if reference is not None:
+        goal=reference["atom"]
+        candidate=None
+        goal_detail=dict(reason="compiled_contextual_reference",structure=reference)
     result=dict(schema=SCHEMA,goal=goal,goal_candidate=candidate,assumptions=assumed,blocked=blocked,goal_diagnostic=goal_detail,candidate_diagnostic=candidate_detail,scenario_rejection_counts=dict(Counter(c["diagnostic"].get("reason","unknown") for c in blocked)),
                 goal_status="compiled" if goal else "ambiguous_modality" if candidate and candidate[4].startswith("unresolved:") else "unresolved_goal",
                 status="ground_ready" if goal is not None and not blocked else "unresolved_language",
                 index_write=False)
     if conditional is not None:result["conditional_query"]=conditional
+    if reference is not None:result["reference_binding"]=reference
     return result
 
 
@@ -398,6 +448,32 @@ def _bound_atom(text,nlp,*,cls,detail=None):
     return (VAR,*parsed[1:])
 
 
+def combined_rules_enabled():
+    # Ingestion and proof replay must see the same source compiler flag.
+    return os.getenv("CPU_LLM_COMBINED_RULES")=="1" and os.getenv("CPU_LLM_LOGICAL_COMPILER")=="1"
+
+
+def _compile_if_unless(main,condition,exception,nlp,detail):
+    """Conservative ground rule: IF antecedents AND explicit NOT exception."""
+    head_detail={};head=compile_atom(main,nlp,detail=head_detail)
+    if head is None:return _fail(detail,"head:"+head_detail.get("reason","unknown"))
+    parts=re.split(r"\s+and\s+",condition,flags=re.I)
+    if not 1<=len(parts)<=3:return _fail(detail,"premise_budget")
+    premises=[]
+    for part in parts:
+        d={};p=compile_atom(part,nlp,detail=d)
+        if p is None or p[4]!="asserted":return _fail(detail,"premise:"+d.get("reason","modality"))
+        premises.append(p)
+    d={};ex=compile_atom(exception,nlp,detail=d)
+    if ex is None or ex[3] or ex[4]!="asserted" or re.search(r"\band\b",exception,re.I):
+        return _fail(detail,"exception:"+d.get("reason","unsupported"))
+    premises.append(negate(ex))
+    if any(negate(p) in premises for p in premises):return _fail(detail,"conflicting_rule_conditions")
+    if detail is not None:detail["reason"]="compiled_if_unless_rule"
+    return dict(schema=SCHEMA,head=list(head),premises=[list(p) for p in dict.fromkeys(premises)],
+                exceptions=[list(ex)],variable=False,marker="if")
+
+
 def compile_rule(quote,nlp=None,*,detail=None):
     """Compile a complete source sentence. A single explicitly bound variable
     requires class membership; no bare generic 'you' or existential facts.
@@ -405,6 +481,12 @@ def compile_rule(quote,nlp=None,*,detail=None):
     if not quote.endswith(".") or len(quote)>1000 or _RESERVED.search(quote):return _fail(detail,"source_sentence_boundary_or_budget")
     body=quote[:-1].strip()
     if not body or any(ch in body for ch in '.!?;:"“”\n'):return _fail(detail,"source_nested_punctuation")
+    if combined_rules_enabled():
+        combined=re.fullmatch(r"(.+?) if (.+?), unless (.+)",body,re.I)
+        if combined:
+            if body.count(",")!=1 or any(_SCOPE.search(part) for part in combined.groups()):
+                return _fail(detail,"combined_scope_ambiguous")
+            return _compile_if_unless(*combined.groups(),nlp,detail)
     variable=False; cls=None
     # Explicit quantified relative construction, limited to permission heads.
     quantified=re.fullmatch(r"(?:Every|Any) (.+?) who (.+?) (is (?:not )?(?:permitted|allowed) to .+)",body,re.I)
