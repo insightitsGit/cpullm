@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Behavioral epidemic protections synergy</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm 18mm;
+  @bottom-center { content: "Parva · When two behavioral epidemic protections compound"; font-family: Georgia, serif; font-size: 8pt; color: #888; }
+  @bottom-right  { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8pt; color: #888; } }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; margin: 0; }
+h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 4pt; }
+h2 { font-size: 12pt; margin: 16pt 0 5pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }
+.sub { color: #444; font-size: 10pt; margin: 2pt 0 1pt; }
+.meta { color: #666; font-size: 9pt; margin-bottom: 10pt; }
+.abstract { background: #f6f7f9; border-left: 3px solid #0072B2; padding: 9pt 12pt; font-size: 10pt; margin: 10pt 0; }
+figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #eee; }
+figcaption { font-size: 8.8pt; color: #555; margin-top: 4pt; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9.3pt; margin: 8pt 0; }
+th, td { border: 1px solid #ddd; padding: 3pt 7pt; text-align: left; }
+th { background: #f0f2f4; }
+code { background: #f0f2f4; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+.small { font-size: 8.8pt; color: #555; }
+a { color: #0072B2; text-decoration: none; }
+.key { background:#fff8f933; border-left:3px solid #D55E00; padding:7pt 11pt; margin:9pt 0; font-size:10pt; }
+</style></head><body>
+
+<h1>When two behavioral epidemic protections compound — and when they don't: a factorial resolution of a split in the literature</h1>
+<div class="sub"><b>Amin Parva</b> — Independent Researcher</div>
+<div class="meta">Correspondence: parvaamin@gmail.com · 20 December 2026 · Preprint — unverified research hypothesis, resolved in a simulation study · <b>Not public-health advice</b></div>
+
+<div class="abstract"><b>Abstract.</b> Two behavioral responses each raise the epidemic threshold: <i>awareness</i>
+(people lower their transmission as they perceive prevalence) and <i>adaptive rewiring</i> (people drop links to
+infected contacts). A CPU-first evidence engine (CPU-LLM) run over 100 on-topic abstracts surfaced both relations
+with citations — and surfaced a <b>contradiction</b>: some composed leads said the two effects "compound", others
+that their "gains overlap" or are "offset". The published literature is likewise split (combined control is best
+in some models; adaptive behaviour promotes spread in others). We resolve the split with a clean 2&times;2 (graded
+3&times;3) factorial in a single adaptive-SIS model. On the burden scale the two protections are <b>super-additive
+(synergy)</b>: at the strong corner they cut stationary prevalence by 0.436 where their separate effects sum to
+0.299 — excess synergy <b>+0.137</b> (95% CI [0.110, 0.180]). The synergy is <b>robust</b> across Erd&odblac;s–Rényi
+and Barabási–Albert topology and across system size (N = 1500 and 3000), but it is <b>regime-dependent</b>: it
+vanishes when one protection already floors the epidemic, and when prevalence-driven awareness has no time to act
+(fast SIR transients). A threshold sweep localizes it: awareness does <b>not</b> move the invasion threshold
+&beta;<sub>c</sub> (+0.0002), whereas rewiring does (+0.014) — so the synergy is a <b>size effect</b>, not a
+threshold effect. Both mechanisms are individually known; the contribution is isolating the interaction
+<i>sign</i> with confidence intervals, showing it is regime-dependent, and bounding where it lives.</div>
+
+<h2>1. The open question</h2>
+<p>Behavioral feedback is central to how real epidemics unfold. Two feedbacks are especially well studied. In
+<b>awareness</b> models, individuals reduce their effective transmission as perceived prevalence rises
+(self-protection, masking, caution). In <b>adaptive-network</b> models, susceptible individuals rewire away from
+infected neighbours (distancing). Each, alone, is protective: each raises the epidemic threshold and lowers
+burden. The open and practically important question is what happens when a population does <b>both at once</b> —
+do the protections <i>compound</i> (layering pays off super-additively), merely <i>add</i>, or <i>saturate /
+interfere</i> (diminishing returns)?</p>
+
+<p>We reached this question by a reproducible path. A CPU-first evidence engine (CPU-LLM) ingested 100 arXiv
+abstracts retrieved for <code>epidemic threshold</code> (cs.SI / physics.soc-ph / q-bio.PE), passed a coverage
+gate (grade&nbsp;B, topic share 1.0, 97 extracted relations), and produced cited relations including
+<i>adaptive social contacts → higher epidemic threshold</i> (arXiv:2410.21344) and <i>awareness diffusion →
+higher epidemic threshold</i> (arXiv:1608.01038). Composing these, the engine returned <b>contradictory</b>
+leads — a "compound" family and an "overlap/offset" family. That internal split is the hypothesis we test.</p>
+
+<div class="key"><b>Prediction (sharpened).</b> H1: the two protections interact <i>non-additively</i> on epidemic
+burden; H0: their effects are additive. The direction (synergy vs redundancy), and the regime in which it holds,
+is what the simulation resolves.</div>
+
+<h2>2. Model</h2>
+<p>A single adaptive-SIS process carries both knobs, so the interaction is read inside one model rather than across
+two. On a network of N nodes (mean degree 10), each node is S or I; infected nodes recover with probability
+&gamma; = 0.1 per step. For each active S–I contact the susceptible is infected with probability
+&beta;<sub>eff</sub>. The two behavioral knobs are:</p>
+<ul>
+<li><b>Awareness</b> &alpha; &isin; [0,1]: &beta;<sub>eff</sub> = &beta;·(1 − &alpha;·&rho;), where &rho; is the
+current global prevalence (prevalence-driven self-protection).</li>
+<li><b>Rewiring</b> w &isin; [0,1]: for each active S–I edge, with probability w the susceptible endpoint cuts the
+link and reconnects to a random susceptible (adaptive distancing). Static network at w = 0.</li>
+</ul>
+<p>The outcome is stationary prevalence <i>I</i><sub>stat</sub> (mean over a late window), seed-averaged over 10
+seeds, <b>paired</b> by seed (identical initial graph and seeding across all factorial cells, so each contrast is
+within-seed). We run the factorial &alpha; &isin; {0, 0.4, 0.8} × w &isin; {0, 0.1, 0.25}.</p>
+
+<h2>3. Main result — the protections compound</h2>
+<figure><img src="fig_epi_interaction.png" alt="prevalence surface and synergy bar">
+<figcaption><b>Figure 1.</b> Erd&odblac;s–Rényi, N = 1500, 10 seeds. <i>Left:</i> stationary prevalence falls as
+either behavioral knob increases (darker = fewer infected). <i>Right:</i> at the strong corner (&alpha; = 0.8,
+w = 0.25), awareness alone cuts prevalence by 0.174 and rewiring alone by 0.125 — an additive prediction of 0.299 —
+but the two together cut it by 0.436. The gap is super-additive <b>synergy +0.137</b> (95% CI [0.110, 0.180]).</figcaption></figure>
+
+<p>The combined suppression exceeds the sum of the separate suppressions. The 2&times;2 interaction contrast
+(paired, per seed) is <b>−0.137</b> on the prevalence scale (95% CI [−0.180, −0.110]) — negative, i.e. the joint
+effect suppresses <i>more</i> than additive. The same sign holds on the multiplicative (log) scale (−1.80,
+95% CI [−4.24, −0.54]), so it is not an artefact of a single measurement scale. Both knobs are monotonically
+protective across the whole 3&times;3 grid.</p>
+
+<h2>4. Robustness — and the limits of the claim</h2>
+<p>We repeated the factorial across network topology, disease dynamics, and system size (Figure&nbsp;2A). The
+synergy is <b>clean and positive in every condition where it can be tested cleanly</b>: Erd&odblac;s–Rényi and
+Barabási–Albert (scale-free) topology, and at double the system size.</p>
+
+<table>
+<tr><th>Condition</th><th>outcome</th><th>excess synergy [95% CI]</th><th>verdict</th></tr>
+<tr><td>ER · SIS · N=1500</td><td>prevalence</td><td>+0.137 [0.110, 0.180]</td><td><b>synergy</b></td></tr>
+<tr><td>ER · SIS · N=3000</td><td>prevalence</td><td>+0.116 [0.112, 0.121]</td><td><b>synergy</b> (size-robust)</td></tr>
+<tr><td>BA · SIS · matched w</td><td>prevalence</td><td>+0.083 [0.079, 0.087]</td><td><b>synergy</b> (topology-robust)</td></tr>
+<tr><td>BA · SIS · strong w</td><td>prevalence</td><td>−0.076</td><td>censored (rewiring floors epidemic)</td></tr>
+<tr><td>ER · SIR</td><td>attack rate</td><td>−0.009 [−0.028, 0.042]</td><td>awareness underpowered</td></tr>
+<tr><td>BA · SIR</td><td>attack rate</td><td>−0.046</td><td>awareness underpowered</td></tr>
+</table>
+
+<p>The two non-synergistic rows are <b>not counter-evidence</b> — they are regimes where the interaction cannot be
+read. In <i>BA · strong w</i>, rewiring alone nearly eliminates the epidemic, so the additive prediction (0.606)
+exceeds the maximum possible reduction (0.530 = full elimination): the contrast is censored by the floor at zero.
+When rewiring is set to a <i>sub-saturating</i> strength on the same scale-free network (<i>BA · matched w</i>),
+the synergy reappears cleanly (+0.083). In the <b>SIR</b> conditions the epidemic is a fast transient; prevalence-
+driven awareness barely engages before the wave passes (awareness-alone reduction ≤ 0.05), so there is no
+comparably-potent second knob and the interaction is near zero. The honest summary is that the synergy is
+<b>regime-dependent</b>: it requires sustained transmission and two comparably-potent, sub-saturating protections.</p>
+
+<figure><img src="fig_epi_robust.png" alt="forest plot and threshold decomposition">
+<figcaption><b>Figure 2.</b> <i>A (left):</i> excess synergy with bootstrap CIs across six conditions. The three
+cleanly-testable conditions (green) are all positive (synergy); the orange row is censored by the prevalence
+floor; the grey SIR rows have an underpowered awareness knob. <i>B (right):</i> threshold sweep on ER-SIS —
+awareness alone does not move the invasion threshold &beta;<sub>c</sub> (+0.0002), rewiring alone raises it 2.4×
+(+0.014). The synergy therefore lives on the burden/size scale, not the invasion threshold.</figcaption></figure>
+
+<h2>5. Mechanism — a size effect, not a threshold effect</h2>
+<p>Why do the protections compound on burden? A threshold sweep (Figure&nbsp;2B) separates the two levers. The
+critical transmission rate &beta;<sub>c</sub> (where a persistent epidemic first appears) is 0.0103 with no
+intervention. <b>Awareness alone leaves it essentially unchanged</b> (0.0105, +0.0002): because awareness scales
+with prevalence, it vanishes as &rho; → 0 and so cannot affect <i>invasion</i>. <b>Rewiring alone raises it to
+0.0243</b> (+0.014): changing contact structure matters even at low prevalence. So the two protections act on
+different levers — rewiring on the structural invasion threshold, awareness on epidemic <i>size</i> once
+transmission is sustained. Their burden reductions compound because awareness's prevalence feedback engages more
+effectively on the lower-transmission system that rewiring creates. This bounds the claim: the large synergy is a
+burden-scale phenomenon in sustained-transmission regimes, not a super-additive shift of the threshold itself.</p>
+
+<h2>6. Relation to prior work</h2>
+<p>Coupled awareness-and-adaptive-rewiring epidemic models are an established field: effective-degree and multiplex
+treatments derive outbreak thresholds and report that awareness-driven rewiring both raises the threshold and
+lowers prevalence (e.g. arXiv:2012.14073), building on adaptive-SIS network models with frozen/active/oscillatory
+phases (arXiv:1111.7267). Critically, the literature does <b>not</b> agree on the interaction: some models find
+that intensifying awareness <i>and</i> rewiring together gives the greatest control (synergy), while other
+variants report that adaptive behaviour can <i>promote</i> spread. This preprint does not claim the synergy is
+new. Its contribution is narrower and, we argue, useful: (i) it isolates the 2&times;2 interaction <b>sign</b>
+with paired confidence intervals rather than tuning both knobs together; (ii) it shows the sign is
+<b>regime-dependent</b> — which offers a concrete reconciliation of the split (sustained vs transient dynamics,
+saturating vs sub-saturating knobs); and (iii) it <b>localizes</b> the synergy to the burden scale via the
+threshold decomposition. Notably, the same contradiction we resolve was visible in the raw relation graph the
+evidence engine extracted — the method surfaced the disagreement before we adjudicated it.</p>
+
+<h2>7. Limitations</h2>
+<p>Synthetic networks only (Erd&odblac;s–Rényi, Barabási–Albert); one awareness functional form (global
+prevalence); SIS and SIR dynamics only; no waning immunity, no demographic or spatial structure, no empirical
+contact data. The SIR null is a property of <i>this</i> awareness form — an earlier-acting awareness (cumulative
+incidence, or local neighbourhood prevalence) might restore the synergy in transient epidemics, and is the natural
+next test. All results are <b>UNVERIFIED_HYPOTHESIS</b>: a simulation study of a mechanism, not a calibrated
+forecast and <b>not public-health advice</b>.</p>
+
+<h2>Methods &amp; declarations</h2>
+<p class="small"><b>Discovery.</b> Lead surfaced by CPU-LLM (a CPU-first evidence engine that extracts cited
+relations and proposes clearly-labelled unverified hypotheses; it does not generate prose) over 100 arXiv
+abstracts; the sharp prediction, model design, and write-up are the author's. This combined workflow — evidence
+engine grounds cited relations, the author sharpens and simulates — is the method under development; the engine is
+a contributor, not the authority.
+<b>Simulation.</b> Discrete-time adaptive-SIS/SIR, N &isin; {1500, 3000}, mean degree 10, &gamma; = 0.1, paired
+10-seed factorials; stationary prevalence over a 300-step late window (SIS) or final attack rate (SIR); bootstrap
+CIs (10,000 resamples) on per-seed paired contrasts. Threshold &beta;<sub>c</sub> by interpolated crossing of a
+persistence cutoff over a &beta; grid. All runs CPU-only; total compute a few minutes.
+<b>Reproducibility.</b> Code <code>tools/research/open_problems/epidemic_interaction/</code>; data and figures
+<code>output/open_problems/epidemic_interaction/</code> (EPI, EPI_ROBUST, EPI_THRESHOLD + analyses).
+<b>Competing interests.</b> None. <b>Funding.</b> None.</p>
+
+</body></html>
