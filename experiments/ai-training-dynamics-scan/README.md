@@ -84,7 +84,42 @@ heuristic: all three are ways of raising on-topic document density.
 Full grades in `output/open_problems/KB_VALIDATION.json`; reproduce with
 `python tools/research/open_problems/validate_kbs.py`.
 
+## Follow-up — gated per-topic re-runs (confirmation of the diagnosis)
+
+Per `experiments/DISCOVERY-PROTOCOL.md`, each previously-empty phenomenon was re-run in
+its own isolated process with **tightened, category-restricted retrieval** and a
+**coverage gate** (`validate_kb` must report `topic_document_share ≥ 0.70` before Frontier
+runs). Same engine, same anchors — only the corpus changed.
+
+| topic | coverage before→after | scoped edges | hyps before→after | testable? |
+|---|---|---:|---|---|
+| superposition | 0.18 → **0.985** | 6 → **36** | 0 → **8** | none |
+| neural collapse | 0.53 → **1.00** | 18 → **28** | 0 → **2** | none |
+| edge of stability | 0.42 → **0.95** | 9 → **22** | 0 → **2** | none |
+| polysemanticity | 0.25 → 0.56/0.64 | — | gate FAIL (Frontier skipped) | — |
+
+**Two independent conclusions:**
+
+1. **The empty runs were retrieval, not the engine — confirmed.** Every topic that could
+   clear the gate went from 0 hypotheses to several once the corpus was on-topic. The gate
+   also blocked the one intrinsically low-density anchor (polysemanticity — a mention term,
+   not a paper through-line), saving compute on a run that was empty before anyway.
+2. **Coverage ≠ actionability.** Raising coverage reliably surfaces *more* hypotheses but
+   not *testable* ones: all the new leads are `needs_semantic_resolution` / `needs_review`
+   / contested tensions (real debates already live in the 2025 literature), none with a
+   ready single experiment. `topic_document_share` and `lead_status=testable` are
+   independent gates.
+
+So the honest-negative headline stands and is now mechanistically explained: **grokking
+remained the standout** not because the others had bad corpora (we fixed those) but
+because grokking offered a tight, directly-testable mechanism and these phenomena offered
+open tensions. The method is a *selective* surfacer of testable mechanisms, and the gate
+is now a cheap pre-flight check that separates "corpus too thin" from "genuinely only
+tensions here".
+
 ## Artifacts
 Raw Frontier receipts (corpus + hypotheses with citations) under
-`output/open_problems/frontier_{double_descent,neural_collapse,edge_of_stability,superposition,sharpness,within-class_variability,polysemanticity}/`.
-KB-validation grades: `output/open_problems/KB_VALIDATION.json`.
+`output/open_problems/frontier_{double_descent,neural_collapse,edge_of_stability,superposition,sharpness,within-class_variability,polysemanticity}/`
+and the gated re-runs `frontier_{superposition_v2,neural_collapse_v2,edge_of_stability_v2,polysemantic_v3}/`
+(each with its own `gate.json`). KB-validation grades: `output/open_problems/KB_VALIDATION.json`.
+Protocol: `experiments/DISCOVERY-PROTOCOL.md`.

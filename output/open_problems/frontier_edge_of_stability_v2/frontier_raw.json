@@ -1,0 +1,713 @@
+{
+ "message": "Frontier: edge of stability.",
+ "tenant_id": "frontier_edgeofstabilityv2",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "pmid2212-07469v2-p0002",
+   "quote": "This elucidates one possible mechanism by which the edge of stability can in fact lead to better generalization, as threshold neurons are basic building blocks with useful inductive bias for many tasks.",
+   "start": 992,
+   "end": 1194,
+   "chunk_sha256": "5a7e16195c2f9545ea905f1e262b6ec898070289d22f042ca26412bd204f7252",
+   "relation": "causes",
+   "subject": "edge of stability",
+   "object": "better generalization",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "pmid2608-25873v1-p0001",
+   "quote": "How Edge of Stability Hinders SCAFFOLD in Federated Optimization",
+   "start": 0,
+   "end": 64,
+   "chunk_sha256": "bf896c04aa887d637e17d8ad45209b39a264501b71b683e8d96452a3fce8bf25",
+   "relation": "decreases",
+   "subject": "Edge of Stability",
+   "object": "SCAFFOLD",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "pmid2606-05219v1-p0002",
+   "quote": "Consequently, while early training reproduces the depth-driven symmetry breaking predicted by GF, oscillations at the Edge of Stability subsequently override this tendency and drive the network into a re-balancing phase, where signals redistribute across pathways.",
+   "start": 494,
+   "end": 758,
+   "chunk_sha256": "235a7db0bdf0fe409001c715016dfc74aa1490c473920ed0c3bffc893da3da8e",
+   "relation": "increases",
+   "subject": "oscillations",
+   "object": "network",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "pmid2607-04993v1-p0002",
+   "quote": "Wider linear networks produce a ladder of spectral edges, so the optimal learning rate can lie beyond the first edge.",
+   "start": 1270,
+   "end": 1387,
+   "chunk_sha256": "0abe3228383a8341a9f191d452776e3025ab9584fae9ebfbbf25c5f2cf3dae22",
+   "relation": "causes",
+   "subject": "Wider linear networks",
+   "object": "ladder of spectral edges",
+   "hedged": true,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for edge of stability. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 14. Passed abductive check: 9; deductive check: 9; pre-thinker validation: 4.\nScreened: 2 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. better generalization and SCAFFOLD may move together because both depend on edge of stability.\n[pmid2212-07469v2-p0002] This elucidates one possible mechanism by which the edge of stability can in fact lead to better generalization, as threshold neurons are basic building blocks with useful inductive bias for many tasks.\n[pmid2608-25873v1-p0001] How Edge of Stability Hinders SCAFFOLD in Federated Optimization\nFalsification test: Track better generalization and SCAFFOLD across periods where edge of stability changes and where it does not. The hypothesis fails if they co-vary just as strongly when edge of stability is held fixed.\nDeepen check: all links supported (edge of stability -> better generalization: supported, edge of stability -> SCAFFOLD: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.72, novelty 0.63.\n\n2. oscillations may increase ladder of spectral edges through network (read as Wider linear networks).\n[pmid2606-05219v1-p0002] Consequently, while early training reproduces the depth-driven symmetry breaking predicted by GF, oscillations at the Edge of Stability subsequently override this tendency and drive the network into a re-balancing phase, where signals redistribute across pathways.\n[pmid2607-04993v1-p0002] Wider linear networks produce a ladder of spectral edges, so the optimal learning rate can lie beyond the first edge.\nFalsification test: Compare settings where oscillations differs while other inputs are matched. The hypothesis fails if ladder of spectral edges does not rise with oscillations, or if fixing network (read as Wider linear networks) removes no part of the effect.\nDeepen check: all links supported (oscillations -> network: supported, network -> ladder of spectral edges: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.74, novelty 0.50.\n\nOnly 2 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for edge of stability. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 14. Passed abductive check: 9; deductive check: 9; pre-thinker validation: 4.\nScreened: 2 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. better generalization and SCAFFOLD may move together because both depend on edge of stability.\n[pmid2212-07469v2-p0002] This elucidates one possible mechanism by which the edge of stability can in fact lead to better generalization, as threshold neurons are basic building blocks with useful inductive bias for many tasks.\n[pmid2608-25873v1-p0001] How Edge of Stability Hinders SCAFFOLD in Federated Optimization\nFalsification test: Track better generalization and SCAFFOLD across periods where edge of stability changes and where it does not. The hypothesis fails if they co-vary just as strongly when edge of stability is held fixed.\nDeepen check: all links supported (edge of stability -> better generalization: supported, edge of stability -> SCAFFOLD: supported).\nLead status: needs review.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.72, novelty 0.63.\n\n2. oscillations may increase ladder of spectral edges through network (read as Wider linear networks).\n[pmid2606-05219v1-p0002] Consequently, while early training reproduces the depth-driven symmetry breaking predicted by GF, oscillations at the Edge of Stability subsequently override this tendency and drive the network into a re-balancing phase, where signals redistribute across pathways.\n[pmid2607-04993v1-p0002] Wider linear networks produce a ladder of spectral edges, so the optimal learning rate can lie beyond the first edge.\nFalsification test: Compare settings where oscillations differs while other inputs are matched. The hypothesis fails if ladder of spectral edges does not rise with oscillations, or if fixing network (read as Wider linear networks) removes no part of the effect.\nDeepen check: all links supported (oscillations -> network: supported, network -> ladder of spectral edges: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.74, novelty 0.50.\n\nOnly 2 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "edge of stability",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 90,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 10
+  },
+  "topic_terms": [
+   "edge",
+   "stability"
+  ],
+  "focus_terms": [
+   "edge",
+   "stability"
+  ],
+  "chunk_count": 248,
+  "candidate_search_complete": true,
+  "deepened": 2,
+  "leading_check": {
+   "requested": 2,
+   "checked": 2,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 6,
+  "folded_pairs": 0,
+  "hub_deferred": 0,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 2,
+   "dropped_ids": [
+    "8ca7389e849c",
+    "a64bdf8de8ab"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "edge",
+    "stability"
+   ],
+   "matched_chunks": 180,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "6772891f74b6",
+    "text": "better generalization and SCAFFOLD may move together because both depend on edge of stability.",
+    "pattern": "divergent",
+    "relation": "common_driver",
+    "anchors": [
+     "better generalization",
+     "SCAFFOLD",
+     "edge of stability"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "pmid2212-07469v2-p0002",
+     "pmid2608-25873v1-p0001"
+    ],
+    "citations": [
+     {
+      "document_id": "pmid2212-07469v2-p0002",
+      "quote": "This elucidates one possible mechanism by which the edge of stability can in fact lead to better generalization, as threshold neurons are basic building blocks with useful inductive bias for many tasks.",
+      "start": 992,
+      "end": 1194,
+      "chunk_sha256": "5a7e16195c2f9545ea905f1e262b6ec898070289d22f042ca26412bd204f7252",
+      "relation": "causes",
+      "subject": "edge of stability",
+      "object": "better generalization",
+      "hedged": true,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "pmid2608-25873v1-p0001",
+      "quote": "How Edge of Stability Hinders SCAFFOLD in Federated Optimization",
+      "start": 0,
+      "end": 64,
+      "chunk_sha256": "bf896c04aa887d637e17d8ad45209b39a264501b71b683e8d96452a3fce8bf25",
+      "relation": "decreases",
+      "subject": "Edge of Stability",
+      "object": "SCAFFOLD",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.723,
+     "novelty": 0.628
+    },
+    "falsification_test": "Track better generalization and SCAFFOLD across periods where edge of stability changes and where it does not. The hypothesis fails if they co-vary just as strongly when edge of stability is held fixed.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "edge of stability",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_review",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "common_driver",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "pmid2212-07469v2-p0002",
+         "quote": "This elucidates one possible mechanism by which the edge of stability can in fact lead to better generalization, as threshold neurons are basic building blocks with useful inductive bias for many tasks.",
+         "start": 992,
+         "end": 1194,
+         "chunk_sha256": "5a7e16195c2f9545ea905f1e262b6ec898070289d22f042ca26412bd204f7252",
+         "relation": "causes",
+         "subject": "edge of stability",
+         "object": "better generalization",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "common cause",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "edge of stability",
+       "target": "better generalization",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "edge of stability",
+       "target": "SCAFFOLD",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 0.0,
+     "chain_strength": 0.0,
+     "not_applicable": 4,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no parallel single-link chain to map against"
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "applied",
+       "value": 0.7975,
+       "label": "nearest prior candidate by outcome",
+       "detail": {
+        "like": "oscillations may increase ladder of spectral edges through network (read as Wider linear networks)."
+       }
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 0.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 0.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "needs a single driver to intervene on"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 0.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 0.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 0.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 0
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 0.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 1
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 0.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 0.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 3
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.3189,
+     "by_family": {
+      "logic": {
+       "mean": 0.4,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.2222,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.3769,
+       "n": 3
+      }
+     },
+     "applied": 14,
+     "support": {
+      "high": [
+       "abductive",
+       "argumentation",
+       "case_based",
+       "nonmonotonic"
+      ],
+      "low": [
+       "causal",
+       "compositional",
+       "deductive",
+       "evidential",
+       "fuzzy",
+       "inductive",
+       "modal",
+       "possibilistic",
+       "probabilistic",
+       "rough_set"
+      ],
+      "spread": 1.0
+     },
+     "conflict": true,
+     "rationale": "supported by abductive, argumentation, case_based, nonmonotonic; but weak on causal, compositional, deductive, evidential, fuzzy, inductive, modal, possibilistic, probabilistic, rough_set; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.40, uncertainty 0.22, structural 0.38.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    },
+    "source_warnings": [
+     "pmid2608-25873v1-p0001: too_short"
+    ]
+   },
+   {
+    "id": "aa2ea8a6d25c",
+    "text": "oscillations may increase ladder of spectral edges through network (read as Wider linear networks).",
+    "pattern": "chain",
+    "relation": "increases",
+    "anchors": [
+     "oscillations",
+     "ladder of spectral edges"
+    ],
+    "via": [
+     "network (read as Wider linear networks)"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "pmid2606-05219v1-p0002",
+     "pmid2607-04993v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "pmid2606-05219v1-p0002",
+      "quote": "Consequently, while early training reproduces the depth-driven symmetry breaking predicted by GF, oscillations at the Edge of Stability subsequently override this tendency and drive the network into a re-balancing phase, where signals redistribute across pathways.",
+      "start": 494,
+      "end": 758,
+      "chunk_sha256": "235a7db0bdf0fe409001c715016dfc74aa1490c473920ed0c3bffc893da3da8e",
+      "relation": "increases",
+      "subject": "oscillations",
+      "object": "network",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "pmid2607-04993v1-p0002",
+      "quote": "Wider linear networks produce a ladder of spectral edges, so the optimal learning rate can lie beyond the first edge.",
+      "start": 1270,
+      "end": 1387,
+      "chunk_sha256": "0abe3228383a8341a9f191d452776e3025ab9584fae9ebfbbf25c5f2cf3dae22",
+      "relation": "causes",
+      "subject": "Wider linear networks",
+      "object": "ladder of spectral edges",
+      "hedged": true,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.738,
+     "novelty": 0.5
+    },
+    "falsification_test": "Compare settings where oscillations differs while other inputs are matched. The hypothesis fails if ladder of spectral edges does not rise with oscillations, or if fixing network (read as Wider linear networks) removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "network",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "increases",
+      "status": "consistent",
+      "observed": [
+       "increases"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "network",
+        "source_term": "Wider linear networks",
+        "citation": {
+         "document_id": "pmid2607-04993v1-p0002",
+         "quote": "Wider linear networks produce a ladder of spectral edges, so the optimal learning rate can lie beyond the first edge.",
+         "start": 1270,
+         "end": 1387,
+         "chunk_sha256": "0abe3228383a8341a9f191d452776e3025ab9584fae9ebfbbf25c5f2cf3dae22",
+         "relation": "causes",
+         "subject": "Wider linear networks",
+         "object": "ladder of spectral edges",
+         "hedged": true,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 1,
+        "citation": {
+         "document_id": "pmid2607-04993v1-p0002",
+         "quote": "Wider linear networks produce a ladder of spectral edges, so the optimal learning rate can lie beyond the first edge.",
+         "start": 1270,
+         "end": 1387,
+         "chunk_sha256": "0abe3228383a8341a9f191d452776e3025ab9584fae9ebfbbf25c5f2cf3dae22",
+         "relation": "causes",
+         "subject": "Wider linear networks",
+         "object": "ladder of spectral edges",
+         "hedged": true,
+         "endpoint_match": "contained"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "oscillations",
+       "target": "network",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "network",
+       "target": "ladder of spectral edges",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   }
+  ],
+  "survivors": 4,
+  "candidates_generated": 14,
+  "candidates_passed": {
+   "abductive": 9,
+   "deductive": 9,
+   "pre_thinker": 4
+  },
+  "candidates_rejected": {
+   "abductive:unrelated_bridge": 5,
+   "pre_thinker:malformed": 2,
+   "pre_thinker:single_source": 3
+  },
+  "relation_edges": 103,
+  "scoped_edges": 22,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 14,
+   "edges": 108,
+   "bytes": 56282,
+   "seconds": 0.351
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 2,
+   "target_min": 10,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1797753047,
+   "chunk_count": 248
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "edge of stability",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [],
+   "rotations": [],
+   "status": "insufficient_evidence",
+   "stop_reason": "no_structural_mapping",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 6,
+    "edges": 5,
+    "bytes": 2821
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 5,
+    "alignments_checked": 2,
+    "best_alignment": 0.6071044909176619,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 0
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 4,
+   "flagged_chunks": 1,
+   "flagged_hypotheses": 1,
+   "by_issue": {
+    "too_short": 1
+   }
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: edge of stability.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "pmid2212-07469v2-p0002",
+    "excerpt": "This elucidates one possible mechanism by which the edge of stability can in fact lead to better generalization, as threshold neurons are basic building blocks with useful inductive bias for many tasks.",
+    "role": "answer",
+    "start": 992,
+    "end": 1194,
+    "chunk_sha256": "5a7e16195c2f9545ea905f1e262b6ec898070289d22f042ca26412bd204f7252"
+   },
+   {
+    "document_id": "pmid2608-25873v1-p0001",
+    "excerpt": "How Edge of Stability Hinders SCAFFOLD in Federated Optimization",
+    "role": "answer",
+    "start": 0,
+    "end": 64,
+    "chunk_sha256": "bf896c04aa887d637e17d8ad45209b39a264501b71b683e8d96452a3fce8bf25"
+   },
+   {
+    "document_id": "pmid2606-05219v1-p0002",
+    "excerpt": "Consequently, while early training reproduces the depth-driven symmetry breaking predicted by GF, oscillations at the Edge of Stability subsequently override this tendency and drive the network into a re-balancing phase, where signals redistribute across pathways.",
+    "role": "answer",
+    "start": 494,
+    "end": 758,
+    "chunk_sha256": "235a7db0bdf0fe409001c715016dfc74aa1490c473920ed0c3bffc893da3da8e"
+   },
+   {
+    "document_id": "pmid2607-04993v1-p0002",
+    "excerpt": "Wider linear networks produce a ladder of spectral edges, so the optimal learning rate can lie beyond the first edge.",
+    "role": "answer",
+    "start": 1270,
+    "end": 1387,
+    "chunk_sha256": "0abe3228383a8341a9f191d452776e3025ab9584fae9ebfbbf25c5f2cf3dae22"
+   }
+  ],
+  "calculations": []
+ }
+}

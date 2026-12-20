@@ -109,10 +109,22 @@ current one's outcome is recorded.
 
 | # | anchor | tightened query | prior coverage | status |
 |---|---|---|---:|---|
-| 1 | superposition | `all:superposition AND (cat:cs.LG OR cat:cs.CL OR cat:cs.AI OR cat:cs.NE)` | 0.18 | pending |
-| 2 | polysemanticity | `all:polysemanticity OR all:polysemantic AND (cat:cs.LG OR cat:cs.CL OR cat:cs.AI)` | 0.25 | pending |
-| 3 | neural collapse | `abs:"neural collapse" AND (cat:cs.LG OR cat:stat.ML OR cat:cs.CV)` | 0.53 | pending |
-| 4 | edge of stability | `abs:"edge of stability" AND (cat:cs.LG OR cat:stat.ML)` | 0.42 | pending |
+| 1 | superposition | `all:superposition AND (cat:cs.LG OR cat:cs.CL OR cat:cs.AI OR cat:cs.NE)` | 0.18 | ✅ gate PASS 0.985 (D→B), 36 scoped, **8 hyps** (was 0) — no `testable` (6 needs_semantic_resolution, 2 needs_review); diagnosis confirmed |
+| 2 | polysemanticity | `(all:polysemanticity OR all:polysemantic) AND cat:cs.*` | 0.25 | ⛔ gate FAIL ×2 (0.561 as `polysemanticity`; 0.638 as `polysemantic`) — low-density mention term, not a paper through-line; cluster is covered by the superposition run. Gate blocked both doomed Frontier runs. |
+| 3 | neural collapse | `abs:"neural collapse" AND (cat:cs.LG OR cat:stat.ML OR cat:cs.CV)` | 0.53 | ✅ gate PASS 1.0 (D→B), 28 scoped, **2 hyps** (was 0) — no `testable` (1 needs_review, 1 needs_semantic_resolution); NC-as-common-cause-of-flatness+generalization is near-literature |
+| 4 | edge of stability | `abs:"edge of stability" AND (cat:cs.LG OR cat:stat.ML)` | 0.42 | ✅ gate PASS 0.952 (D→B), 22 scoped, **2 hyps** (was 0) — no `testable` (1 needs_review, 1 needs_semantic_resolution) |
+
+**Phase outcome.** The coverage gate is confirmed as a reliable, cheap pre-flight
+predictor. Every previously-empty topic that could clear it produced real engine output
+once retrieval was tightened (superposition 0→8, neural collapse 0→2, edge of stability
+0→2), and the gate correctly blocked the one intrinsically low-density anchor
+(polysemanticity, 0.56/0.64) before any Frontier compute. **But coverage gates the
+*quantity* of hypotheses, not their *actionability*:** across all four AI-mechanistic
+phenomena the leads are `needs_semantic_resolution` / `needs_review` / contested tensions
+— genuine research debates, not ready single experiments. None reached grokking's
+`testable` bar. Lesson added to the method: `topic_document_share` and
+`lead_status=testable` are independent gates; a well-covered topic can still yield only
+tensions. Grokking remains the standout.
 
 Update the `status` column as each run completes (gate pass/fail, scoped edges, testable
 leads, final outcome).
