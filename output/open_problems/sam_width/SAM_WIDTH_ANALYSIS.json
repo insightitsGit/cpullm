@@ -1,0 +1,96 @@
+{
+ "headline": "SAM's test-accuracy gain over a matched SGD+momentum baseline is NOT width-invariant: it is suppressed at the narrowest width and larger once the network has capacity. Spearman(gain, log2 width) = +0.29 (95% CI [-0.12,+0.64]); mean gain at H>=32 exceeds mean gain at H=16 by +0.0046 (95% CI [+0.0036,+0.0056]). SAM main effect positive overall: mean gain +0.0058 (95% CI [+0.0050,+0.0065]).",
+ "per_width": {
+  "16": {
+   "mean_gain": 0.0019249916076660156,
+   "ci": [
+    0.0011500000953674316,
+    0.002824985980987549
+   ],
+   "n": 5,
+   "base_test": 0.8840750098228455,
+   "sam_test": 0.8860000014305115,
+   "gain_positive_ci": true
+  },
+  "32": {
+   "mean_gain": 0.0067999839782714845,
+   "ci": [
+    0.005724966526031494,
+    0.007899987697601318
+   ],
+   "n": 5,
+   "base_test": 0.8933500051498413,
+   "sam_test": 0.9001499891281128,
+   "gain_positive_ci": true
+  },
+  "64": {
+   "mean_gain": 0.006825006008148194,
+   "ci": [
+    0.0048000097274780275,
+    0.00874999761581421
+   ],
+   "n": 5,
+   "base_test": 0.900849986076355,
+   "sam_test": 0.9076749920845032,
+   "gain_positive_ci": true
+  },
+  "128": {
+   "mean_gain": 0.0067500114440917965,
+   "ci": [
+    0.005650019645690918,
+    0.007850003242492676
+   ],
+   "n": 5,
+   "base_test": 0.9023499965667725,
+   "sam_test": 0.9091000080108642,
+   "gain_positive_ci": true
+  },
+  "256": {
+   "mean_gain": 0.006200015544891357,
+   "ci": [
+    0.005675017833709717,
+    0.0067000150680541996
+   ],
+   "n": 5,
+   "base_test": 0.9053999900817871,
+   "sam_test": 0.9116000056266784,
+   "gain_positive_ci": true
+  },
+  "512": {
+   "mean_gain": 0.006049990653991699,
+   "ci": [
+    0.00494999885559082,
+    0.00699998140335083
+   ],
+   "n": 5,
+   "base_test": 0.9077000021934509,
+   "sam_test": 0.9137499928474426,
+   "gain_positive_ci": true
+  }
+ },
+ "spearman_gain_vs_log2width": {
+  "rho": 0.29121245828698544,
+  "ci": [
+   -0.12348164627363731,
+   0.636484983314794
+  ]
+ },
+ "narrow_vs_wide": {
+  "h16_mean_gain": 0.0019249916076660156,
+  "hge32_mean_gain": 0.006525001525878906,
+  "diff": 0.004600009918212891,
+  "ci": [
+   0.0035900163650512697,
+   0.005564997315406799
+  ]
+ },
+ "sam_main_effect": {
+  "mean_gain": 0.005758333206176758,
+  "ci": [
+   0.00495000680287679,
+   0.006529166301091512
+  ]
+ },
+ "H1_interaction_supported": true,
+ "note": "Shape is rise-then-plateau, not monotone: the clearest effect is the narrow-width suppression of SAM's benefit. Small-MNIST, MLP, fixed budget; a scope-limited simulation result, UNVERIFIED_HYPOTHESIS until replicated on more tasks/architectures."
+}
