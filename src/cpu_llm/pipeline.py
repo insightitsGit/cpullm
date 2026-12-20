@@ -1456,7 +1456,16 @@ class Appliance:
         from time import perf_counter
 
         started = perf_counter()
-        result = dispatch_request(self, message, propositions, options)
+        # Only the public normal route may opt into context transport.
+        # Internal retries and specialist/stateful/recovery requests retain their paths.
+        context_handoff_allowed = (os.getenv("CPU_LLM_CONTEXT_HANDOFF") == "1"
+                                   and recovery is None and not specialist and prefix is None
+                                   and session_id is None and cycle_search is None
+                                   and not getattr(getattr(self, 'external_llm_fallback', None), 'enabled', False))
+        if context_handoff_allowed:
+            result = dispatch_request(self, message, propositions, options, allow_context_handoff=True)
+        else:
+            result = dispatch_request(self, message, propositions, options)
         if recovery is not None and not specialist and session_id is None and not any(
                 value is not None for value in (propositions, payment, authority, objective, hypothesis, causal_graph)):
             if recovery["staged"]:

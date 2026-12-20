@@ -369,7 +369,7 @@ def _clear_child(app, options):
                 getattr(store, field).pop(key, None)
 
 
-def dispatch_request(app, message, propositions, options):
+def dispatch_request(app, message, propositions, options, *, allow_context_handoff=False):
     """Public ask boundary: single requests retain their existing pipeline."""
     from cpu_llm.pipeline import _caller_for, empty_scope_result
     from cpu_llm.clarification import scoped_session, clarification_result
@@ -396,6 +396,18 @@ def dispatch_request(app, message, propositions, options):
         if scenario is not None:
             return execute_scenario(app,message,scenario,context,options)
     planned = separate_request(message, interpreter=getattr(app, 'prompt_interpreter', None))
+    if allow_context_handoff:
+        from cpu_llm.request_context_handoff import enabled, single_context
+        handoff = single_context(message, planned, propositions, options) if enabled() else None
+        if handoff is not None:
+            query, receipt = handoff
+            model = getattr(getattr(getattr(getattr(app, 'index', None), 'pipeline', None), 'encoder', None), '_model', None)
+            tokenizer = getattr(model, 'tokenizer', None)
+            fits = tokenizer is None or len(tokenizer.encode(
+                query, add_special_tokens=True, truncation=False, verbose=False)) <= model.max_seq_length
+            if fits:
+                result = app._ask_single(query, propositions, **options)
+                return dict(result, original_message=message, request_context_handoff=receipt)
     message = planned.get('content_query', message)
     sessions = getattr(app, 'request_sessions', None)
     if planned['status'] == 'single' and sessions is None:
@@ -468,6 +480,12 @@ def dispatch_request(app, message, propositions, options):
             child = last.get('result') or {}
             query = (child.get('reference_resolution') or {}).get('query') or last['query']
             app.references.prepare(query, key=key)
+        if allow_context_handoff:
+            from cpu_llm.request_context_handoff import enabled, candidate_receipt
+            if enabled() and result.get('task_results') is not None:
+                result['request_candidate_receipt'] = candidate_receipt(
+                    result['task_results'], None if context is None else context.allowed_sources)
         if context is not None:
             result.update(caller_id=context.caller_id, request_id=context.request_id)
         return result
+

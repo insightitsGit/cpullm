@@ -311,3 +311,34 @@ def test_mixed_request_routes_report_through_document_workflow(prompt):
     assert report['document']['coverage']['body_word_count'] >= 1000
     assert report['research_plan']['budget']['snapshot_reads'] == 1
     app.index.strict_source_rows.assert_called_once()
+
+
+
+def test_opt_in_context_transport_dispatches_once_with_original_scope(monkeypatch):
+    from cpu_llm.access import CallerContext
+    monkeypatch.setenv("CPU_LLM_CONTEXT_HANDOFF", "1")
+    monkeypatch.setenv("CPU_LLM_SCENARIO_EVIDENCE", "0")
+    raw = "Context:\nI live in a small house.\nQuestions:\nCan I apply?"
+    caller = CallerContext.make("test", "reader", {"public-p"})
+    app = FakeAppliance()
+    result = dispatch_request(app, raw, None, {"caller": caller}, allow_context_handoff=True)
+    assert len(app.calls) == 1
+    assert app.calls[0] == ("Can I apply? I live in a small house.", {"caller": caller})
+    assert result["original_message"] == raw
+    assert result["request_context_handoff"]["scenario_status"] == "user_supplied_unverified"
+    assert "task_results" not in result
+    assert result["answer_status"] == "answered"
+
+
+def test_flag_off_and_true_compound_keep_original_plan(monkeypatch):
+    raw = "Context:\nI live in a small house.\nQuestions:\nCan I apply?"
+    monkeypatch.setenv("CPU_LLM_SCENARIO_EVIDENCE", "0")
+    monkeypatch.setenv("CPU_LLM_CONTEXT_HANDOFF", "0")
+    result = dispatch_request(FakeAppliance(), raw, None, {}, allow_context_handoff=True)
+    assert result["request_plan"]["status"] == "multi"
+    assert "request_context_handoff" not in result
+    monkeypatch.setenv("CPU_LLM_CONTEXT_HANDOFF", "1")
+    result = dispatch_request(FakeAppliance(), raw + " Where is Cedar?", None, {}, allow_context_handoff=True)
+    assert len(result["task_results"]) == 2
+    assert "request_context_handoff" not in result
+    assert not result["request_candidate_receipt"]["proof_admitted"]

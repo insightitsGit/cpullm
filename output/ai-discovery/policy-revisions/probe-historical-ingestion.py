@@ -23,7 +23,7 @@ def main():
     archive=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(archive)
     mode=os.getenv("HISTORICAL_PROMPT_MODE","structured")
-    assert mode in {"structured","historical","legacy_scenario"}
+    assert mode in {"structured","historical","legacy_scenario","handoff","handoff_shadow"}
     out=Path("build/historical-ingestion" if mode=="structured" else "build/historical-ingestion-"+mode)
     out.mkdir(parents=True,exist_ok=True)
     shared=Path("build/semantic-understanding-node")
@@ -65,9 +65,10 @@ def main():
     print("HISTORICAL_INGEST_LAYOUT="+json.dumps(layout),flush=True)
     save()
     assert not (layout["missing_ids"] or layout["extra_ids"] or layout["mismatched_hashes"]), "historical chunk layout mismatch"
-    # Compare the same raw response contract with the node explicitly off.
-    # No reviewed predicates have been restored, and this is a fresh namespace.
-    assert os.getenv("CPU_LLM_SEMANTIC_NODE")=="0"
+    # Compare native and shadow contracts without restoring reviewed predicates.
+    # Each arm uses a fresh namespace and identical archived source bytes.
+    assert os.getenv("CPU_LLM_SEMANTIC_NODE")==("1" if mode=="handoff_shadow" else "0")
+    assert os.getenv("CPU_LLM_CONTEXT_HANDOFF","0")==("1" if mode.startswith("handoff") else "0")
     assert os.getenv("CPU_LLM_SCENARIO_EVIDENCE")==("1" if mode=="legacy_scenario" else "0")
     with Appliance(namespace="historical-ingestion-layout-"+mode,state_dir=out/"state",
                    small_talk=False,resonance_tags=True) as app:
@@ -95,28 +96,45 @@ def main():
             elapsed=round((time.monotonic()-start)*1000,3)
             passages=result.get("passages") or []
             children=[entry.get("result") or {} for entry in result.get("task_results") or []]
+            related=[dict(document_id=r["document_id"],chunk_text=r.get("chunk_text") or r.get("text"))
+                     for r in result.get("related") or [] if isinstance(r,dict)
+                     and r.get("document_id") and isinstance(r.get("chunk_text") or r.get("text"),str)]
             child_passages=[r for child in children for r in child.get("passages") or []
                             if isinstance(r,dict) and "chunk_text" in r and "document_id" in r]
             child_related=[dict(document_id=r["document_id"],chunk_text=r.get("chunk_text") or r.get("text"))
                            for child in children for r in child.get("related") or [] if isinstance(r,dict)
                            and r.get("document_id") and isinstance(r.get("chunk_text") or r.get("text"),str)]
-            assert all(source_allowed(r["document_id"],scope) for r in [*top,*passages,*child_passages,*child_related])
+            assert all(source_allowed(r["document_id"],scope) for r in [*top,*passages,*related,*child_passages,*child_related])
             assert result.get("answer_status")!="unavailable"
             # Gold evidence and labels are offline measurements only.
             gold=list(dict.fromkeys(filter(None,map(archive.clean,q["evidences"]))))
             label=archive.native_label(result)
             expected_label=archive.label(q)
+            shadow=result.get("semantic_understanding") or {}
+            if shadow:
+                assert shadow["promotion"]=="blocked" and shadow["index_write"] is False
+                assert all(source_allowed(doc,scope) for doc in shadow.get("source_ids",[]))
+            native_contract={k:result.get(k) for k in ("answer_status","status","answer","answer_evidence",
+                "audit_passed","needs_clarification","condition_binding","logical_compilation")}
+            native_contract["reply"]={k:(result.get("reply") or {}).get(k)
+                                      for k in ("text","answer_status","answer_evidence")}
             item=dict(id=q["id"],expected=expected_label,label=label,status=result.get("answer_status"),
                 exact=label==expected_label,top10_recall=archive.evidence_coverage([r["chunk_text"] for r in top],gold),
                 passage_recall=archive.evidence_coverage([r["chunk_text"] for r in passages],gold),
                 top10_ids=[r["document_id"] for r in top],passage_ids=[r["document_id"] for r in passages],
                 child_passage_recall=archive.evidence_coverage([r["chunk_text"] for r in child_passages],gold),
                 child_related_recall=archive.evidence_coverage([r["chunk_text"] for r in child_related],gold),
-                all_visible_recall=archive.evidence_coverage([r["chunk_text"] for r in [*passages,*child_passages,*child_related]],gold),
+                all_visible_recall=archive.evidence_coverage([r["chunk_text"] for r in [*passages,*related,*child_passages,*child_related]],gold),
                 request_plan_status=(result.get("request_plan") or {}).get("status"),
                 task_count=len(children),child_statuses=[x.get("answer_status") for x in children],
                 child_query_has_scenario=[q["scenario"] in str(x.get("query","")) for x in result.get("task_results") or []],
                 scenario_route=bool(result.get("scenario_context")),
+                context_handoff=result.get("request_context_handoff"),
+                candidate_receipt=result.get("request_candidate_receipt"),
+                sun_status=(result.get("semantic_understanding") or {}).get("status"),
+                sun_promotion=(result.get("semantic_understanding") or {}).get("promotion"),
+                native_contract_sha256=sha256(json.dumps(
+                    native_contract,sort_keys=True,default=str).encode()).hexdigest(),
                 wall_ms=elapsed)
             report["cases"].append(item);save()
             print("HISTORICAL_LAYOUT_CASE="+json.dumps(item),flush=True)
@@ -131,8 +149,18 @@ def main():
         child_passage_recall=mean("child_passage_recall"),child_related_recall=mean("child_related_recall"),
         all_visible_recall=mean("all_visible_recall"),request_plans=dict(Counter(str(r["request_plan_status"]) for r in rows)),
         scenario_routes=sum(r["scenario_route"] for r in rows),
+        context_handoffs=sum(bool(r["context_handoff"]) for r in rows),
+        candidate_receipts=sum(bool(r["candidate_receipt"]) for r in rows),
+        sun_statuses=dict(Counter(str(r["sun_status"]) for r in rows)),
         prompt_mode=mode,historical_reviewed_accuracy_comparable=False)
     save()
+    if mode=="handoff_shadow":
+        baseline=json.loads((out.parent/"historical-ingestion-handoff"/"receipt.json").read_text())
+        by_id={r["id"]:r for r in baseline["cases"]}
+        report["shadow_parity"]={r["id"]:r["native_contract_sha256"]==by_id[r["id"]]["native_contract_sha256"] for r in rows}
+        save()
+        assert len(rows)==24 and all(report["shadow_parity"].values()), "shadow changed primary native contract"
+        assert all(r["sun_promotion"] in (None,"blocked") for r in rows)
     print("HISTORICAL_LAYOUT_RAW_SUMMARY="+json.dumps(report["summary"]),flush=True)
 
 
