@@ -1,0 +1,190 @@
+{
+  "grokking": {
+    "label": "baseline (empirical finding)",
+    "grade": "C",
+    "documents_checked": 120,
+    "chunks_checked": 240,
+    "clean_chunk_share": 0.662,
+    "relations": 107,
+    "weak_relation_share": 0.299,
+    "topic_document_share": 0.725,
+    "verdicts": {
+      "exclude_suggested": 34,
+      "review": 73,
+      "ok": 13
+    },
+    "issues": {
+      "too_short": 78,
+      "hyphen_breaks": 1,
+      "merged_words": 1,
+      "split_words": 1
+    },
+    "advice": [
+      "Review the 34 documents marked exclude_suggested; delete the ones you agree with (delete_source) and re-run the validation.",
+      "2 chunks have extraction breaks the corpus can repair; re-ingest those files with validate=\"repair\".",
+      "Some documents never mention the topic; they can only add off-topic hubs."
+    ]
+  },
+  "double_descent": {
+    "label": "partial",
+    "grade": "C",
+    "documents_checked": 130,
+    "chunks_checked": 260,
+    "clean_chunk_share": 0.704,
+    "relations": 89,
+    "weak_relation_share": 0.326,
+    "topic_document_share": 0.731,
+    "verdicts": {
+      "exclude_suggested": 35,
+      "review": 83,
+      "ok": 12
+    },
+    "issues": {
+      "too_short": 77
+    },
+    "advice": [
+      "Review the 35 documents marked exclude_suggested; delete the ones you agree with (delete_source) and re-run the validation.",
+      "Many extracted relations have weak terms (fragments, generic nouns); full-text PDFs with clean extraction or curated abstracts give the engines better terms.",
+      "Some documents never mention the topic; they can only add off-topic hubs."
+    ]
+  },
+  "sharpness": {
+    "label": "partial (1 weak testable)",
+    "grade": "D",
+    "documents_checked": 130,
+    "chunks_checked": 260,
+    "clean_chunk_share": 0.727,
+    "relations": 106,
+    "weak_relation_share": 0.179,
+    "topic_document_share": 0.392,
+    "verdicts": {
+      "exclude_suggested": 79,
+      "review": 39,
+      "ok": 12
+    },
+    "issues": {
+      "too_short": 70,
+      "merged_words": 1
+    },
+    "advice": [
+      "Review the 79 documents marked exclude_suggested; delete the ones you agree with (delete_source) and re-run the validation.",
+      "Some documents never mention the topic; they can only add off-topic hubs."
+    ]
+  },
+  "neural_collapse": {
+    "label": "0 hypotheses",
+    "grade": "D",
+    "documents_checked": 130,
+    "chunks_checked": 260,
+    "clean_chunk_share": 0.688,
+    "relations": 62,
+    "weak_relation_share": 0.452,
+    "topic_document_share": 0.531,
+    "verdicts": {
+      "exclude_suggested": 62,
+      "review": 59,
+      "ok": 9
+    },
+    "issues": {
+      "too_short": 79,
+      "merged_words": 2
+    },
+    "advice": [
+      "Review the 62 documents marked exclude_suggested; delete the ones you agree with (delete_source) and re-run the validation.",
+      "Many extracted relations have weak terms (fragments, generic nouns); full-text PDFs with clean extraction or curated abstracts give the engines better terms.",
+      "Some documents never mention the topic; they can only add off-topic hubs."
+    ]
+  },
+  "edge_of_stability": {
+    "label": "0 hypotheses",
+    "grade": "D",
+    "documents_checked": 130,
+    "chunks_checked": 260,
+    "clean_chunk_share": 0.719,
+    "relations": 65,
+    "weak_relation_share": 0.354,
+    "topic_document_share": 0.423,
+    "verdicts": {
+      "review": 49,
+      "exclude_suggested": 75,
+      "ok": 6
+    },
+    "issues": {
+      "too_short": 73
+    },
+    "advice": [
+      "Review the 75 documents marked exclude_suggested; delete the ones you agree with (delete_source) and re-run the validation.",
+      "Many extracted relations have weak terms (fragments, generic nouns); full-text PDFs with clean extraction or curated abstracts give the engines better terms.",
+      "Some documents never mention the topic; they can only add off-topic hubs."
+    ]
+  },
+  "superposition": {
+    "label": "0 hypotheses",
+    "grade": "D",
+    "documents_checked": 130,
+    "chunks_checked": 260,
+    "clean_chunk_share": 0.773,
+    "relations": 109,
+    "weak_relation_share": 0.275,
+    "topic_document_share": 0.177,
+    "verdicts": {
+      "exclude_suggested": 107,
+      "review": 15,
+      "ok": 8
+    },
+    "issues": {
+      "too_short": 59
+    },
+    "advice": [
+      "Review the 107 documents marked exclude_suggested; delete the ones you agree with (delete_source) and re-run the validation.",
+      "Some documents never mention the topic; they can only add off-topic hubs."
+    ]
+  },
+  "within-class_variability": {
+    "label": "0 scoped edges",
+    "grade": "D",
+    "documents_checked": 130,
+    "chunks_checked": 260,
+    "clean_chunk_share": 0.692,
+    "relations": 77,
+    "weak_relation_share": 0.273,
+    "topic_document_share": 0.208,
+    "verdicts": {
+      "exclude_suggested": 103,
+      "review": 26,
+      "ok": 1
+    },
+    "issues": {
+      "too_short": 78,
+      "merged_words": 1,
+      "split_words": 1
+    },
+    "advice": [
+      "Review the 103 documents marked exclude_suggested; delete the ones you agree with (delete_source) and re-run the validation.",
+      "1 chunks have extraction breaks the corpus can repair; re-ingest those files with validate=\"repair\".",
+      "Some documents never mention the topic; they can only add off-topic hubs."
+    ]
+  },
+  "polysemanticity": {
+    "label": "0 hypotheses",
+    "grade": "D",
+    "documents_checked": 130,
+    "chunks_checked": 260,
+    "clean_chunk_share": 0.762,
+    "relations": 117,
+    "weak_relation_share": 0.231,
+    "topic_document_share": 0.254,
+    "verdicts": {
+      "exclude_suggested": 97,
+      "review": 27,
+      "ok": 6
+    },
+    "issues": {
+      "too_short": 62
+    },
+    "advice": [
+      "Review the 97 documents marked exclude_suggested; delete the ones you agree with (delete_source) and re-run the validation.",
+      "Some documents never mention the topic; they can only add off-topic hubs."
+    ]
+  }
+}

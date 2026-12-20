@@ -42,6 +42,49 @@ This negative result is kept because it calibrates the method: the engine is a
 *selective* hypothesis surfacer, not a fountain. Its value is the hits being
 genuinely grounded and testable, not a high hit rate.
 
+## Why 0 hypotheses? — KB validation (post-hoc diagnosis)
+
+We graded every stored corpus with the engine's own `validate_kb` to find out *why*
+the failures were empty. The decisive metric is **not** how much causal prose the
+Frontier reader extracted — it is **topic coverage** (`topic_document_share`): the
+fraction of documents that actually mention the anchor term.
+
+| phenomenon | outcome | grade | relations | **topic-doc share** | exclude-suggested |
+|---|---|---|---:|---:|---:|
+| **grokking** | ✅ real finding | C | 107 | **0.73** | 28% |
+| double descent | partial lead | C | 89 | **0.73** | 27% |
+| sharpness | 1 weak lead | D | 106 | 0.39 | 61% |
+| neural collapse | 0 hyps | D | 62 | 0.53 | 48% |
+| edge of stability | 0 hyps | D | 65 | 0.42 | 58% |
+| superposition | 0 hyps | D | **109** | **0.18** | 82% |
+| within-class variability | 0 scoped | D | 77 | **0.21** | 79% |
+| polysemanticity | 0 hyps | D | **117** | **0.25** | 75% |
+
+**Relation count is a red herring.** Superposition (109) and polysemanticity (117)
+extracted *more* relations than the grokking corpus that produced our confirmed
+finding (107), yet yielded zero hypotheses. The engine was not starved for causal
+prose — it was starved for causal prose *about the anchor*.
+
+**It is a retrieval failure, not an engine failure.** The two topics that worked both
+sit at ~0.73 coverage (grokking and double descent are tight, recently-coined terms —
+almost every paper using the phrase is about the thing). The three hard failures pulled
+corpora where 75–82% of papers never mention the anchor: "superposition" dragged in
+quantum/physics hits; "polysemanticity" and "within-class variability" are described
+with varied phrasing, so the exact string lands in few docs. Frontier reads plenty of
+edges, but they are about *other* things, so nothing anchored on the topic survives
+scoping → 0 scoped edges → 0 hypotheses.
+
+**Actionable rule:** `topic_document_share ≥ ~0.7` → Frontier has something to chain;
+`≤ ~0.5` → it is starved regardless of relation count. This makes `validate_kb` a cheap
+pre-flight check: run it *before* spending Frontier compute, and when coverage is low,
+fix the **retrieval query** (tighter, less-polysemous anchor), not the engine. It also
+explains, mechanistically, the earlier "tight + explosion + relationally-active anchor"
+heuristic: all three are ways of raising on-topic document density.
+
+Full grades in `output/open_problems/KB_VALIDATION.json`; reproduce with
+`python tools/research/open_problems/validate_kbs.py`.
+
 ## Artifacts
 Raw Frontier receipts (corpus + hypotheses with citations) under
 `output/open_problems/frontier_{double_descent,neural_collapse,edge_of_stability,superposition,sharpness,within-class_variability,polysemanticity}/`.
+KB-validation grades: `output/open_problems/KB_VALIDATION.json`.
