@@ -14,6 +14,49 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 
 
+def standalone_case(app, context, caller, current, top, q, archive):
+    from cpu_llm.access import source_allowed
+    scope=caller.allowed_sources
+    assert all(r["document_id"] in current and source_allowed(r["document_id"],scope)
+               and current[r["document_id"]]==r["chunk_text"] for r in top)
+    started=time.monotonic()
+    from unittest.mock import patch
+    from cpu_llm.semantic_understanding_node import run_semantic_understanding
+    # Explicit trusted specialist, not a retry of app.ask or a
+    # bypass of its protected clarification/admission gate.
+    with patch.object(app.resonance,"ingest",side_effect=AssertionError("standalone resonance write")) as write, \
+         patch.object(app.resonance,"record_co_activation",side_effect=AssertionError("standalone coactivation write")) as link, \
+         patch.object(app.resonance,"sleep",side_effect=AssertionError("standalone consolidation")) as sleep:
+        shadow=run_semantic_understanding(app,context,context=caller)
+        assert not (write.called or link.called or sleep.called)
+    elapsed=round((time.monotonic()-started)*1000,3)
+    # Scoring begins only after actual retrieval and proof replay.
+    gold=list(dict.fromkeys(filter(None,map(archive.clean,q["evidences"]))))
+    expected_label=archive.label(q)
+    assert shadow["promotion"]=="blocked" and shadow["index_write"] is False
+    ids=shadow.get("source_ids",[])
+    assert all(doc in current and source_allowed(doc,scope) for doc in ids)
+    trace=shadow.get("trace") or {}
+    compile_result=(trace.get("logical_compilation") or {}).get("logical_compiler") or {}
+    hops=trace.get("semantic_hops") or {}
+    replayed=shadow.get("verifier_replayed_candidate") is True
+    decision=shadow.get("candidate_decision")
+    assert ((decision in {"yes","no","conditional"}) if replayed else decision is None)
+    item=dict(id=q["id"],expected=expected_label,receipt_status=shadow["status"],
+        candidate_decision=decision,candidate_verified=replayed,
+        verified_candidate_exact=bool(replayed and decision==expected_label),
+        top10_recall=archive.evidence_coverage([r["chunk_text"] for r in top],gold),
+        provider_evidence_recall=archive.evidence_coverage([current[doc] for doc in ids],gold),
+        source_ids=ids,goal_status=compile_result.get("goal_status"),
+        goal_diagnostic=compile_result.get("goal_diagnostic"),
+        scenario_rejections=compile_result.get("scenario_rejection_counts",{}),
+        source_rules=compile_result.get("stored_rule_candidates"),
+        modal_candidate=(compile_result.get("modal_candidate_handoff") or {}).get("status"),
+        modal_sense_hops=sum(r["task"]["kind"]=="modal_sense_evidence" for r in hops.get("rounds",[])),
+        wall_ms=elapsed)
+    return item,shadow
+
+
 def main():
     from cpu_llm.access import CallerContext, source_allowed
     from cpu_llm.documents import SourceDocument, chunks_for
@@ -23,7 +66,8 @@ def main():
     archive=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(archive)
     mode=os.getenv("HISTORICAL_PROMPT_MODE","structured")
-    assert mode in {"structured","historical","legacy_scenario","handoff","handoff_shadow"}
+    assert mode in {"structured","historical","legacy_scenario","handoff","handoff_shadow","standalone_grouped","standalone_grouped_modal"}
+    standalone=mode.startswith("standalone_grouped")
     out=Path("build/historical-ingestion" if mode=="structured" else "build/historical-ingestion-"+mode)
     out.mkdir(parents=True,exist_ok=True)
     shared=Path("build/semantic-understanding-node")
@@ -58,7 +102,8 @@ def main():
         missing_ids=sorted(old_ids-expected.keys()),extra_ids=sorted(expected.keys()-old_ids),
         mismatched_hashes=sorted(k for k,h in old_hashes.items()
                                 if k not in expected or sha256(expected[k].encode()).hexdigest()!=h))
-    report=dict(protocol="historical-block-layout-fresh-raw-api-not-reviewed-replay",
+    report=dict(protocol=("historical-block-layout-standalone-shadow-not-native-answer" if standalone
+                         else "historical-block-layout-fresh-raw-api-not-reviewed-replay"),
                 layout=layout,prompt_mode=mode,cases=[])
     def save():
         (out/"receipt.json").write_text(json.dumps(report,indent=2,default=str))
@@ -67,9 +112,12 @@ def main():
     assert not (layout["missing_ids"] or layout["extra_ids"] or layout["mismatched_hashes"]), "historical chunk layout mismatch"
     # Compare native and shadow contracts without restoring reviewed predicates.
     # Each arm uses a fresh namespace and identical archived source bytes.
-    assert os.getenv("CPU_LLM_SEMANTIC_NODE")==("1" if mode=="handoff_shadow" else "0")
+    assert os.getenv("CPU_LLM_SEMANTIC_NODE")==("1" if mode=="handoff_shadow" or standalone else "0")
     assert os.getenv("CPU_LLM_CONTEXT_HANDOFF","0")==("1" if mode.startswith("handoff") else "0")
     assert os.getenv("CPU_LLM_SCENARIO_EVIDENCE")==("1" if mode=="legacy_scenario" else "0")
+    assert os.getenv("CPU_LLM_SUN_MODAL_BINDING","0")==("1" if mode=="standalone_grouped_modal" else "0")
+    if standalone:
+        (out/"standalone-traces.jsonl").write_text("",encoding="utf-8")
     with Appliance(namespace="historical-ingestion-layout-"+mode,state_dir=out/"state",
                    small_talk=False,resonance_tags=True) as app:
         ing=app.ingest(sources,consolidate="end")
@@ -92,6 +140,13 @@ def main():
                 context=f"{q['scenario'].rstrip('.!?')}; {question[0].lower()}{question[1:]}?"
             top=app.index.search_allowed(context,scope,top_k=10)
             start=time.monotonic()
+            if standalone:
+                item,shadow=standalone_case(app,context,caller,current,top,q,archive)
+                report["cases"].append(item);save()
+                with (out/"standalone-traces.jsonl").open("a",encoding="utf-8") as traces:
+                    traces.write(json.dumps(dict(id=q["id"],receipt=shadow),default=str)+"\n")
+                print("HISTORICAL_STANDALONE_CASE="+json.dumps(item,default=str),flush=True)
+                continue
             result=app.ask(context,caller=caller,**({"session_id":q["id"]} if mode=="historical" else {}))
             elapsed=round((time.monotonic()-start)*1000,3)
             passages=result.get("passages") or []
@@ -142,8 +197,33 @@ def main():
     def mean(k):
         values=[r[k] for r in rows if r[k] is not None]
         return sum(values)/len(values) if values else None
+    if standalone:
+        report["summary"]=dict(cases=len(rows),native_answer_evaluated=False,
+            receipt_statuses=dict(Counter(r["receipt_status"] for r in rows)),
+            compiled_goals=sum(r["goal_status"]=="compiled" for r in rows),
+            goal_statuses=dict(Counter(str(r["goal_status"]) for r in rows)),
+            verified_candidates=sum(r["candidate_verified"] for r in rows),
+            verified_candidate_exact=sum(r["verified_candidate_exact"] for r in rows),
+            verified_candidate_wrong=sum(r["candidate_verified"] and not r["verified_candidate_exact"] for r in rows),
+            top10_recall=mean("top10_recall"),provider_evidence_recall=mean("provider_evidence_recall"),
+            modal_candidates=sum(bool(r["modal_candidate"]) for r in rows),
+            modal_sense_hops=sum(r["modal_sense_hops"] for r in rows),
+            historical_reviewed_accuracy_comparable=False)
+        assert len(rows)==24
+        if mode=="standalone_grouped_modal":
+            baseline=json.loads((out.parent/"historical-ingestion-standalone_grouped"/"receipt.json").read_text())
+            by_id={r["id"]:r for r in baseline["cases"]}
+            assert set(by_id)=={r["id"] for r in rows}
+            report["paired_goal_changes"]=[dict(id=r["id"],before=by_id[r["id"]]["goal_status"],after=r["goal_status"],
+                before_verified=by_id[r["id"]]["candidate_verified"],after_verified=r["candidate_verified"])
+                for r in rows]
+        save()
+        print("HISTORICAL_STANDALONE_SUMMARY="+json.dumps(report["summary"]),flush=True)
+        return
     report["summary"]=dict(cases=len(rows),exact=sum(r["exact"] for r in rows),
         wrong=sum(r["label"] is not None and not r["exact"] for r in rows),
+        abstained=sum(r["label"]=="insufficient" for r in rows),
+        definitive_wrong=sum(r["label"] in {"yes","no","conditional"} and not r["exact"] for r in rows),
         unlabeled=sum(r["label"] is None for r in rows),statuses=dict(Counter(r["status"] for r in rows)),
         top10_recall=mean("top10_recall"),passage_recall=mean("passage_recall"),
         child_passage_recall=mean("child_passage_recall"),child_related_recall=mean("child_related_recall"),
