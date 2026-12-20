@@ -243,6 +243,41 @@ def main():
             with (out/'deep-traces.jsonl').open('a',encoding='utf-8') as f:
                 f.write(json.dumps(dict(id=cid,trace=deep),default=str)+'\n')
             print('SUN_DEEP_TRACE='+json.dumps(dict(id=cid,counts=counts,omitted=deep['omitted_events'])),flush=True)
+            if os.getenv("CPU_LLM_SUN_RELATION_TRACE")=="1":
+                events=deep["events"]
+                clauses=[r for e in events if e["stage"]=="source_clause_compilation" for r in e["clauses"]]
+                source_reasons=Counter(r["diagnostic"].get("reason","unknown") for r in clauses if r["status"]=="blocked")
+                goal_events=[e for e in events if e["stage"]=="compiler_goal_attempt"]
+                scenario_events=[dict(span=e["span"],status=e["status"],diagnostic=e["diagnostic"]) for e in events if e["stage"]=="compiler_scenario_clause"]
+                admission=[{k:v for k,v in e.items() if k not in ("elapsed_ms","sequence")} for e in events if e["stage"]=="compiler_admission_gate"]
+                post=shadow.get("decision_trace") or {}
+                if shadow.get("status")=="candidate_ready":
+                    assert counts.get("contract_group_a",0)>0 and counts.get("source_clause_compilation",0)>0,(cid,counts)
+                    assert goal_events and admission and post.get("schema")=="sun-post-gate-trace-v1",(cid,counts)
+                    assert all(e["invalid_spans"]==0 for e in events if e["stage"]=="source_clause_compilation"),cid
+                report=dict(id=cid,goal=[dict(status=e["status"],diagnostic=e["diagnostic"],candidate_diagnostic=e["candidate_diagnostic"]) for e in goal_events],
+                    scenario_clauses=scenario_events,source_clauses=len(clauses),source_blocked=dict(source_reasons),
+                    source_compiled=sum(r["status"]=="compiled" for r in clauses),source_chunks=counts.get("source_clause_compilation",0),
+                    new_relation_chunks=counts.get("contract_group_b",0),admission=admission,post_gate=post.get("events",[]),
+                    omitted=deep["omitted_events"])
+                if compact["historical_miss"]:
+                    examples=[];seen_reasons=set()
+                    for e in events:
+                        if e["stage"]!="source_clause_compilation":continue
+                        for r in e["clauses"]:
+                            reason=r["diagnostic"].get("reason","unknown")
+                            if r["status"]!="blocked" or reason in seen_reasons:continue
+                            seen_reasons.add(reason)
+                            examples.append(dict(document_sha256=e["document_sha256"],span=[r["start"],r["end"]],
+                                diagnostic=r["diagnostic"],words=r.get("words",[])[:32]))
+                            if len(examples)>=6:break
+                        if len(examples)>=6:break
+                    report["source_examples"]=examples
+                    first_a=next((e for e in events if e["stage"]=="contract_group_a"),{})
+                    report["group_a"]={k:first_a.get(k) for k in ("question_frames","references","targets","blockers")}
+                compact["relation_trace"]=report
+                print("SUN_RELATION_TRACE="+json.dumps(report,default=str),flush=True)
+
         diagnostic_rows.append(compact)
         print('SUN_TRACE_CASE='+json.dumps(compact,default=str),flush=True)
 

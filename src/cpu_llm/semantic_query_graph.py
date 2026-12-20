@@ -103,7 +103,10 @@ def source_graph(text, nlp=None):
         result["kb_lexicon"]=observe(text,result["frames"])
     if os.getenv("CPU_LLM_LOGICAL_COMPILER")=="1":
         from cpu_llm.logical_compiler import source_compilation
-        result["logical_compilation"]=source_compilation(text,nlp)
+        from cpu_llm.sun_deep_trace import relation_enabled
+        observations=dict(clauses=[],omitted=0) if relation_enabled() else None
+        result["logical_compilation"]=source_compilation(text,nlp,**({"observations":observations} if observations is not None else {}))
+        if observations is not None:result["logical_clause_observations"]=observations
     return result
 
 

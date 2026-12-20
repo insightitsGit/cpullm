@@ -166,7 +166,7 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
     `expand` is the existing graph-aware retrieval helper; `verify` defaults
     to the existing independently replayed compiler. No direct SQL access.
     """
-    from cpu_llm.sun_deep_trace import lookup,event as trace_event
+    from cpu_llm.sun_deep_trace import lookup,event as trace_event,relation_active,trace_contract,trace_source_clauses
     base = list(rows)
     receipt=dict(schema=SCHEMA,status="no_targets",promotion="blocked",index_write=False,
                  rounds=[],new_sources=[],verified_candidate=False,proof_status=None,
@@ -225,6 +225,8 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
             if monotonic()>=deadline:
                 receipt["status"]="time_budget";return list(by_id.values()),receipt
             task=pending.popleft()
+            deep=relation_active()
+            if deep is not None:deep.emit("hop_task_selected",round=round_no,kind=task["kind"],query=deep.word(task["query"]),pending=len(pending))
             query=task["query"]
             key=" ".join(query.casefold().split())
             if task["kind"]=="kb_lexicon_lookup":key="kb-lexicon:"+key
@@ -289,6 +291,7 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
         if fresh:
             stored=graph.semantic_for_documents(current,allowed=scope)
             trace_event("hop_source_graph_call",round=round_no,graphs=len(stored))
+            trace_source_clauses(current,stored,"hop")
             if current_contract is not None:
                 from cpu_llm.semantic_contract import build
                 try:
@@ -296,6 +299,7 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
                     current_contract=build(question,scenario,semantic,stored,current,scope=scope,language=language_plan,
                                            qualified=qualified,store=app.foundation)
                     receipt["refreshed_semantic_contract"]=current_contract
+                    trace_contract(current_contract,"hop")
                     receipt.setdefault("contract_rebindings",[]).append(dict(round=round_no,contract_sha256=current_contract["contract_sha256"],
                         metrics=current_contract["metrics"],blockers=current_contract["blockers"],reasoning_admission=False))
                     trace_event("hop_contract_rebinding",round=round_no,sources=current_contract["metrics"]["sources"])

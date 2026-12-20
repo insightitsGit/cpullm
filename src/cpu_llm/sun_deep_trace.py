@@ -17,6 +17,7 @@ MAX_EVENTS=1024
 MAX_WORD_EVENTS=640
 MAX_PARSE_EVENTS=128
 MAX_WORDS=128
+MAX_CLAUSE_OBSERVATIONS=32
 MAX_ROWS=40
 _WORD=re.compile(r"[A-Za-z0-9][A-Za-z0-9'-]*")
 
@@ -27,6 +28,88 @@ def digest(s):
 
 def active():
     return _ACTIVE.get()
+
+
+def relation_enabled():
+    return os.getenv("CPU_LLM_SUN_RELATION_TRACE")=="1"
+
+
+def relation_active():
+    return active() if relation_enabled() else None
+
+
+def diagnostic(detail):
+    """Keep compiler reason codes readable; hash arbitrary payload values."""
+    if not isinstance(detail,dict):return {}
+    out={}
+    reason=detail.get("reason")
+    if isinstance(reason,str):out["reason"]=reason[:160]
+    if isinstance(detail.get("argument"),dict):out["argument"]=diagnostic(detail["argument"])
+    for k in ("dependencies","root_pos","root_tag","operators","auxiliary","count"):
+        if k in detail:out[k]=summary(detail[k])
+    return out
+
+
+def clause_observation(text,start,end,atom,detail):
+    return dict(start=start,end=end,span_sha256=digest(text),status="compiled" if atom is not None else "blocked",
+                diagnostic=diagnostic(detail),structure=summary(atom))
+
+
+def trace_contract(contract,phase):
+    trace=relation_active()
+    if trace is None:return
+    def frame(f):
+        return dict(origin=f["origin"],representation=f["representation"],span=[f["start"],f["end"]],
+            predicate=trace.word(f["predicate"]),attachment=f.get("predicate_dependency"),
+            roots=[trace.word(x) for x in f.get("root_candidates",[])],
+            roles=[dict(role=r["role"],span=[r["start"],r["end"]],**trace.word(r["text"])) for r in f.get("roles",[])],
+            qualifiers=[dict(dependency=q.get("dependency"),span=[q["start"],q["end"]],**trace.word(q["text"])) for q in f.get("qualifiers",[])],
+            reasoning_admission=False)
+    a=contract["group_a"]
+    trace.emit("contract_group_a",phase=phase,contract_sha256=contract["contract_sha256"],
+        question_frames=[frame(f) for f in a["question_frames"]],scenario_frames=[frame(f) for f in a["scenario_frames"]],
+        references=[dict(span=[r["start"],r["end"]],status=r["status"],**trace.word(r["text"])) for r in a["references"]],
+        action_senses=summary(a["action_senses"]),blockers=contract["blockers"],
+        targets=[trace.word(t["query"]) for t in contract["search_targets"]],nodes=contract["registered_nodes"])
+    for source in contract["group_b"]:
+        doc=source["document_id"]
+        if not source_allowed(doc,trace.scope):continue
+        key=(digest(doc),source["source_sha256"])
+        # A fresh chunk is traced once; repeated reads retain the contract digest.
+        if key in trace.relation_sources:continue
+        trace.relation_sources.add(key)
+        trace.emit("contract_group_b",phase=phase,contract_sha256=contract["contract_sha256"],
+            document_sha256=key[0],source_sha256=key[1],frames=[frame(f) for f in source["frames"]],
+            qualified=[dict(status=r["status"],span=[r["start"],r["end"]],
+                subject=trace.word(r["subject"]),predicate=trace.word(r["predicate_surface"])) for r in source["qualified_audit"]])
+
+
+def trace_source_clauses(rows,stored,phase):
+    trace=relation_active()
+    if trace is None:return
+    current={};conflicts=set()
+    for r in rows:
+        doc,t=r.get("document_id"),r.get("chunk_text")
+        if not isinstance(doc,str) or not isinstance(t,str) or not source_allowed(doc,trace.scope):continue
+        if doc in current and current[doc]!=t:conflicts.add(doc)
+        current[doc]=t
+    for g in stored:
+        doc=g.get("document_id");t=current.get(doc)
+        if t is None or doc in conflicts or digest(t)!=g.get("source_sha256"):continue
+        key=(digest(doc),digest(t))
+        if key in trace.clause_sources:continue
+        trace.clause_sources.add(key)
+        obs=g.get("logical_clause_observations")
+        records=[];invalid=0
+        for r in (obs or {}).get("clauses",[])[:MAX_CLAUSE_OBSERVATIONS]:
+            a,b=r.get("start"),r.get("end")
+            if type(a) is not int or type(b) is not int or not 0<=a<b<=len(t) or digest(t[a:b])!=r.get("span_sha256"):
+                invalid+=1;continue
+            records.append(dict(start=a,end=b,span_sha256=r["span_sha256"],status=r["status"],
+                diagnostic=r["diagnostic"],structure=r["structure"],**({"words":[m[0] for m in _WORD.finditer(t[a:b])][:MAX_WORDS]} if trace.raw_words else {})))
+        trace.emit("source_clause_compilation",phase=phase,document_sha256=key[0],source_sha256=key[1],
+            status="observed_at_ingestion" if obs is not None else "not_recorded",clauses=records,
+            invalid_spans=invalid,omitted=(obs or {}).get("omitted",0))
 
 
 def summary(value,depth=0):
@@ -46,7 +129,7 @@ def summary(value,depth=0):
 
 class DeepTrace:
     def __init__(self,scope,raw_words=False):
-        self.scope=scope;self.raw_words=raw_words;self.events=[];self.omitted=0;self.started=monotonic();self.calls=0;self.word_events=0;self.parse_events=0;self.omitted_by_stage={}
+        self.scope=scope;self.raw_words=raw_words;self.events=[];self.omitted=0;self.started=monotonic();self.calls=0;self.word_events=0;self.parse_events=0;self.omitted_by_stage={};self.relation_sources=set();self.clause_sources=set()
     def emit(self,stage,**fields):
         word_stage=stage in {"word_taxonomy","resonance_word_call"}
         if len(self.events)>=MAX_EVENTS-(stage!="response_gate") or (word_stage and self.word_events>=MAX_WORD_EVENTS) or (stage=="dependency_parse" and self.parse_events>=MAX_PARSE_EVENTS):

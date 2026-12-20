@@ -292,6 +292,16 @@ def _execute_receipt(app, raw_message, message, baseline, *, context, options,
             except Exception as error:
                 from cpu_llm.prism_wisdom import _receipt as wisdom_receipt
                 receipt["prism_wisdom"]=wisdom_receipt("incomplete",stop_reason="wisdom_error",error_kind=type(error).__name__)
+        if os.getenv("CPU_LLM_SUN_RELATION_TRACE")=="1" and os.getenv("CPU_LLM_SUN_DEEP_TRACE")=="1":
+            # Candidate boundary and Wisdom run after the request-local deep
+            # trace context has closed. Separate, explicitly non-authoritative.
+            wisdom=receipt.get("prism_wisdom") or {}
+            receipt["decision_trace"]=dict(schema="sun-post-gate-trace-v1",promotion="blocked",index_write=False,
+                events=[dict(stage="candidate_boundary",status=receipt["status"],
+                    verifier_replayed=receipt.get("verifier_replayed_candidate",False)),
+                    dict(stage="wisdom",status=wisdom.get("status","not_invoked"),stop_reason=wisdom.get("stop_reason"),
+                        research_tasks=[dict(kind=t.get("kind"),status=t.get("status"),authority=t.get("authority")) for t in wisdom.get("research_tasks",[])],
+                        outcomes=len(wisdom.get("outcomes",[])),rendered=bool(wisdom.get("rendered_text")))])
         return receipt
     except Exception as error:
         return _receipt('provider_error', baseline, error_kind=type(error).__name__)

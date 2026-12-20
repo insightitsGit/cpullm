@@ -582,12 +582,17 @@ def compile_rule(quote,nlp=None,*,detail=None):
                 exceptions=[list(a) for a in exceptions],variable=variable,marker=marker)
 
 
-def source_compilation(text,nlp=None):
+def source_compilation(text,nlp=None,*,observations=None):
     records=[];blocked=0;rejections=Counter()
     # Retain exact source spans and the complete original clause.
     for start,end,quote in _sentences(text,nlp):
         detail={}
         rule=compile_rule(quote,nlp,detail=detail)
+        if observations is not None:
+            from cpu_llm.sun_deep_trace import clause_observation,MAX_CLAUSE_OBSERVATIONS
+            if len(observations["clauses"])<MAX_CLAUSE_OBSERVATIONS:
+                observations["clauses"].append(clause_observation(quote,start,end,rule,detail))
+            else:observations["omitted"]+=1
         if rule is not None:
             records.append(dict(rule=rule,quote=quote,start=start,end=end))
             if len(records)>MAX_RULES:

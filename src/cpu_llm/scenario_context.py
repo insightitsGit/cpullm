@@ -212,6 +212,15 @@ def execute_scenario(app, original, plan, context, options):
             language=build_language_plan(question,plan["scenario"],semantic,stored,hits,scope=allowed,
                 nlp=graph.semantic_parser() if graph is not None and hasattr(graph,"semantic_parser") else None)
             result["semantic_language_plan"]=language
+            from cpu_llm.sun_deep_trace import relation_active,summary
+            deep=relation_active()
+            if deep is not None:
+                node_plan=language.get("node_plan") or {}
+                deep.emit("language_node_plan",grammar=language.get("grammar"),status=language.get("status"),
+                    registered=node_plan.get("registry",[]),applied=[dict(node=n.get("node"),status=n.get("status")) for n in node_plan.get("readings",[])],
+                    deferred=node_plan.get("deferred",[]),leaves=[dict(status=l.get("status"),atom=summary(l.get("atom"))) for l in language.get("leaves",[])],
+                    lexical_phrases=len((language.get("lexicon") or {}).get("phrase_masks",[])),
+                    relation_targets=[deep.word(t["query"]) for t in (language.get("relation_grounding") or {}).get("search_targets",[])])
             if diagnostics:
                 diagnostics.emit("language_plan",status=language["status"],grammar=language["grammar"],
                     leaves=len(language["leaves"]),compiled_leaves=sum(bool(l["atom"]) for l in language["leaves"]),
@@ -228,6 +237,9 @@ def execute_scenario(app, original, plan, context, options):
                            language=result.get("semantic_language_plan"),qualified=packet.get("qualified_statements",[]),
                            store=getattr(app,"foundation",None))
             result["semantic_contract"]=contract
+            from cpu_llm.sun_deep_trace import trace_contract,trace_source_clauses
+            trace_contract(contract,"initial")
+            trace_source_clauses(hits,stored,"initial")
             if diagnostics:
                 diagnostics.emit("semantic_contract",status=contract["status"],metrics=contract["metrics"],
                                  blockers=contract["blockers"],search_targets=len(contract["search_targets"]))

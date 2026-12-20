@@ -46,6 +46,7 @@ jobs:
       CPU_LLM_SEMANTIC_CHAIN: '1'
       CPU_LLM_SUN_TRACE: '1'
       CPU_LLM_SUN_DEEP_TRACE: '1'
+      CPU_LLM_SUN_RELATION_TRACE: '1'
       CPU_LLM_SUN_TRACE_WORDS: '1'
       CPU_LLM_SCENARIO_EVIDENCE: '0'
       CPU_LLM_CONDITION_BINDING: '1'
@@ -83,6 +84,7 @@ jobs:
         if: always()
         env:
           CPU_LLM_STIR_CONTRACT: '0'
+          CPU_LLM_SUN_RELATION_TRACE: '0'
           CPU_LLM_SCENARIO_EVIDENCE: '1'
           CPU_LLM_COMPOSITIONAL_COMPILER: '0'
           CPU_LLM_LEXICAL_BINDING: '0'
@@ -99,6 +101,7 @@ jobs:
         if: always()
         env:
           CPU_LLM_STIR_CONTRACT: '0'
+          CPU_LLM_SUN_RELATION_TRACE: '0'
           CPU_LLM_SCENARIO_EVIDENCE: '1'
           CPU_LLM_COMPOSITIONAL_COMPILER: '0'
           CPU_LLM_LEXICAL_BINDING: '0'

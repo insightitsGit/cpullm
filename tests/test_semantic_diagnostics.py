@@ -117,3 +117,52 @@ class DeepTraceTests(unittest.TestCase):
         self.assertNotIn(digest('private-p0001'),str(deep))
         self.assertEqual(index.search_allowed.call_count,6)
         self.assertIsNone(active())
+
+class RelationTraceTests(unittest.TestCase):
+    def test_source_clause_sidecar_does_not_change_compiler_and_is_scoped(self):
+        import os
+        from unittest.mock import patch
+        from cpu_llm.semantic_query_graph import source_graph
+        from cpu_llm.sun_deep_trace import DeepTrace,_ACTIVE,trace_source_clauses,digest
+        from cpu_llm.logical_compiler import source_compilation
+        text="Every applicant who is registered is eligible. Can my mother claim back VAT?"
+        with patch.dict(os.environ,{"CPU_LLM_LOGICAL_COMPILER":"1","CPU_LLM_SUN_RELATION_TRACE":"1"}):
+            g=source_graph(text)
+            self.assertEqual(g["logical_compilation"],source_compilation(text))
+            self.assertTrue(g["logical_clause_observations"]["clauses"])
+            d=DeepTrace({"public-p"})
+            token=_ACTIVE.set(d)
+            try:
+                rows=[dict(document_id="public-p0001",chunk_text=text),dict(document_id="private-p0001",chunk_text=text)]
+                graphs=[dict(g,document_id=r["document_id"]) for r in rows]
+                trace_source_clauses(rows,graphs,"initial")
+                trace_source_clauses(rows,graphs,"hop")
+            finally:_ACTIVE.reset(token)
+        self.assertEqual(len(d.events),1)
+        e=d.events[0]
+        self.assertEqual(e["invalid_spans"],0)
+        self.assertEqual(e["document_sha256"],digest("public-p0001"))
+        self.assertNotIn(digest("private-p0001"),str(d.public()))
+        self.assertNotIn("my mother",str(d.public()))
+        self.assertTrue(any(r["status"]=="blocked" for r in e["clauses"]))
+
+    def test_compiler_blocked_trace_has_exact_reason_without_new_proof(self):
+        import os
+        from unittest.mock import patch
+        from cpu_llm.logical_binding import bind_compiled
+        from cpu_llm.sun_deep_trace import DeepTrace,_ACTIVE
+        question="Can my mother claim back VAT?"
+        d=DeepTrace(set())
+        with patch.dict(os.environ,{"CPU_LLM_SUN_RELATION_TRACE":"1"}):
+            token=_ACTIVE.set(d)
+            try:
+                r=bind_compiled([],[],question,"She is my mother.",release="test",scope=set())
+            finally:_ACTIVE.reset(token)
+        self.assertFalse(r["proof_verified"])
+        stages=[e["stage"] for e in d.events]
+        self.assertIn("compiler_goal_attempt",stages)
+        self.assertIn("compiler_scenario_clause",stages)
+        gate=d.events[-1]
+        self.assertEqual(gate["reason"],"goal_uncompiled")
+        self.assertEqual(gate["node_verification"],"not_invoked")
+        self.assertNotIn(question,str(d.public()))

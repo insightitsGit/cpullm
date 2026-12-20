@@ -13,6 +13,17 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
     receipts. Semantic alignments are advisory, never premises or identity.
     """
     request=compile_prompt(question,scenario,nlp)
+    from cpu_llm.sun_deep_trace import relation_active,diagnostic,summary,trace_source_clauses
+    trace=relation_active()
+    if trace is not None:
+        trace.emit("compiler_goal_attempt",question_sha256=trace.word(question)["word_sha256"],
+            status=request.get("goal_status"),diagnostic=diagnostic(request.get("goal_diagnostic")),
+            candidate_diagnostic=diagnostic(request.get("candidate_diagnostic")),
+            goal=summary(request.get("goal")),candidate=summary(request.get("goal_candidate")))
+        for c in [*request["assumptions"],*request["blocked"]]:
+            trace.emit("compiler_scenario_clause",span=[c.get("start"),c.get("end")],
+                status=c.get("status","blocked"),diagnostic=diagnostic(c.get("diagnostic")),atom=summary(c.get("atom")))
+        trace_source_clauses(rows,stored,"compiler_input")
     # Scope diagnostic metadata too, not just eventual proof rules. Do not
     # disclose stale or unauthorized source counts before the proof gate.
     authorized={}
@@ -41,6 +52,9 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
     goal=request["goal"]
     assumed=request["assumptions"]
     if goal is None or request["blocked"]:
+        if trace is not None:trace.emit("compiler_admission_gate",status="blocked",goal_compiled=goal is not None,
+            blocked_scenario=len(request["blocked"]),reason="goal_uncompiled" if goal is None else "scenario_uncompiled",
+            source_replay="not_invoked",node_verification="not_invoked")
         return receipt("unresolved_language",goal=goal,assumptions=assumed)
     if not release:return receipt("no_foundation")
     if node_get is None:
@@ -125,7 +139,10 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
         obligations=[dict(head=r["head"],premises=r["premises"],source=r["source"])
                      for rules in groups.values() for r in _relevant(rules,goal)][:16]
         return receipt("unresolved_source_language",goal=goal,assumptions=assumed,candidate_obligations=obligations,**({"contextual_search_targets":common["contextual_search_targets"]} if "contextual_search_targets" in common else {}))
+    if trace is not None:trace.emit("compiler_admission_gate",status="admitted_for_verification",
+        goal_compiled=True,blocked_scenario=0,source_rules=diagnostics["source_rules"],grounded_rules=common["admitted_candidate_count"])
     direct=evaluate_bound_groups(groups,goal,assumed,node_get,common)
+    if trace is not None:trace.emit("compiler_verification_result",status=direct.get("status"),proof_verified=direct.get("proof_verified",False))
     if conditional is not None:
         # Only the exact asked antecedent is tested; never add a guessed
         # condition or present this implication as an unconditional decision.
