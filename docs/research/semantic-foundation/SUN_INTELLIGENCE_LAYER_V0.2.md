@@ -228,3 +228,7 @@ SUN_LANGUAGE_COMPILER_GAP_V0.1.md, SUN_COMPOSITIONAL_COMPILER_DESIGN_V0.1.md,
 SUN_DICTIONARY_RELATIONAL_BINDING_V0.1.md, SUN_RELATION_FIRST_KEYWORD_GROUNDING_V0.1.md,
 SUN_DYNAMIC_NODE_CHAIN_V0.2.md, SUN_PRISM_RESONANCE_CYCLE_V0.1.md,
 SUN_STAGE_DIAGNOSTICS_V0.1.md and SUN_DEEP_CALL_TRACE_V0.1.md.
+
+## End-to-end execution contract (v0.4)
+
+See [SUN_END_TO_END_EXECUTION_V0.4.md](SUN_END_TO_END_EXECUTION_V0.4.md) for the controlling entry/exit, data contracts, current consumers, gap review and staged implementation gates.
