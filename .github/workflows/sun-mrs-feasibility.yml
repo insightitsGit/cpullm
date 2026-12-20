@@ -1,0 +1,45 @@
+name: SUN offline MRS parser feasibility
+on:
+  push:
+    branches: [research/semantic-understanding-node]
+    paths:
+      - output/ai-discovery/policy-revisions/probe-sun-mrs.py
+      - .github/workflows/sun-mrs-feasibility.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parser-probe:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pydelphin==1.11.0 spacy==3.8.7
+      - name: Fetch versioned ACE and ERG
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sun-mrs"
+          cd "$RUNNER_TEMP/sun-mrs"
+          curl --fail --location --retry 3 --max-time 180 https://sweaglesw.org/linguistics/ace/download/ace-0.9.34-x86-64.tar.gz -o ace.tar.gz
+          curl --fail --location --retry 3 --max-time 180 https://github.com/delph-in/erg/releases/download/2025/erg-2025-x86-64-0.9.34.dat.bz2 -o erg.dat.bz2
+          sha256sum ace.tar.gz erg.dat.bz2
+          tar -xzf ace.tar.gz
+          bunzip2 erg.dat.bz2
+          ACE=$(find "$PWD" -type f -name ace -print -quit)
+          test -x "$ACE"
+          echo "SUN_ACE=$ACE" >> "$GITHUB_ENV"
+          echo "SUN_GRAMMAR=$PWD/erg.dat" >> "$GITHUB_ENV"
+          "$ACE" -V
+      - name: Parse frozen raw benchmark, without CPU-LLM
+        run: |
+          python output/ai-discovery/policy-revisions/probe-sun-mrs.py --ace "$SUN_ACE" --grammar "$SUN_GRAMMAR" --out build/sun-mrs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sun-mrs-feasibility-receipt
+          path: build/sun-mrs/receipt.json
