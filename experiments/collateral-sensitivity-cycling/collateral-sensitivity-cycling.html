@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Is collateral-sensitivity cycling about collateral sensitivity</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm 18mm;
+  @bottom-center { content: "Parva · Is collateral-sensitivity cycling about collateral sensitivity?"; font-family: Georgia, serif; font-size: 8pt; color: #888; }
+  @bottom-right  { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8pt; color: #888; } }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; margin: 0; }
+h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 4pt; }
+h2 { font-size: 12pt; margin: 16pt 0 5pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }
+.sub { color: #444; font-size: 10pt; margin: 2pt 0 1pt; }
+.meta { color: #666; font-size: 9pt; margin-bottom: 10pt; }
+.abstract { background: #f6f7f9; border-left: 3px solid #0072B2; padding: 9pt 12pt; font-size: 10pt; margin: 10pt 0; }
+figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #eee; }
+figcaption { font-size: 8.8pt; color: #555; margin-top: 4pt; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9.3pt; margin: 8pt 0; }
+th, td { border: 1px solid #ddd; padding: 3pt 7pt; text-align: left; }
+th { background: #f0f2f4; }
+code { background: #f0f2f4; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+.small { font-size: 8.8pt; color: #555; }
+a { color: #0072B2; text-decoration: none; }
+.key { background:#fff8f933; border-left:3px solid #D55E00; padding:7pt 11pt; margin:9pt 0; font-size:10pt; }
+</style></head><body>
+
+<h1>Is "collateral-sensitivity cycling" really about collateral sensitivity? A minimal model says most of the benefit is resistance steering</h1>
+<div class="sub"><b>Amin Parva</b> — Independent Researcher</div>
+<div class="meta">Correspondence: parvaamin@gmail.com · 20 December 2026 · Preprint — unverified research hypothesis, minimal evolutionary model · <b>Not clinical advice</b></div>
+
+<div class="abstract"><b>Abstract.</b> Collateral sensitivity (CS) — where evolving resistance to one antibiotic makes
+bacteria <i>more</i> sensitive to another — has been proposed as a basis for drug-cycling schedules that trap
+resistance. The literature is split on whether it works: CS value is "contingent on the repeatability of evolution"
+(Nichol et&nbsp;al. 2019), yet cycling can "affect resistance evolution independently of CS" with a "modest" effect
+(Roemhild et&nbsp;al. 2022). A CPU-first evidence engine (CPU-LLM) surfaced exactly this tension from 100 PubMed
+abstracts — CS "affects cycling protocols" but "may be offset by adaptive solutions". We resolve it in a minimal
+stochastic evolutionary model and <b>decompose</b> the advantage of CS-informed cycling over random cycling into a
+CS-<i>independent</i> part and a CS-<i>specific</i> part. Monotherapy never cures (resistance rescues). CS-informed
+cycling beats random cycling, but the gain is <b>mostly resistance steering</b> — switching off the drug the
+dominant clone resists — worth <b>+0.14 cure probability (95% CI [0.085, 0.20])</b> even when CS is impossible
+(repeatability p&nbsp;=&nbsp;0). The genuinely <b>CS-specific</b> part, which needs CS to be repeatable, is small and
+not distinguishable from zero (<b>+0.04, 95% CI [−0.03, +0.11]</b>) — and, strikingly, does <b>not grow</b> as the
+collateral kill is made stronger (≈+0.04 for collateral kill 1.5→8.0), because switching already eliminates the
+dominant clone, making the collateral extra-kill redundant. Escape evolution (generalist resistance) erodes all
+strategies: above a threshold escape rate every protocol fails. The model thus reconciles the split and suggests a
+testable reframing — much of the clinical promise of "collateral-sensitivity cycling" may be attributable to
+resistance steering, not collateral sensitivity per se.</div>
+
+<h2>1. Background and the open question</h2>
+<p>Antibiotic resistance is a leading global-health threat, and sequential drug schedules are an appealing way to
+contain it without new molecules. <b>Collateral sensitivity</b> (CS) — resistance to drug A raising sensitivity to
+drug B — suggests a trap: alternate A and B so that adapting to one exposes a weakness to the other. Enthusiasm for
+CS-based cycling is tempered by two findings that sit awkwardly together. Nichol et&nbsp;al. (2019) showed CS is
+often not repeatable across replicate lineages, so its value is "contingent on the repeatability of evolution".
+Roemhild et&nbsp;al. (2022) found that cycling can shape resistance "independently of collateral sensitivity", with
+a modest CS effect. Is CS-informed cycling worth the measurement and scheduling effort, and if so, <i>why</i> does
+it help — the collateral sensitivity itself, or something else bundled with it?</p>
+
+<p>We reached this question reproducibly. A CPU-first evidence engine (CPU-LLM) ingested 100 PubMed abstracts for
+<code>collateral sensitivity</code>, passed a coverage gate (150 extracted relations), and returned cited leads
+including <i>CS affects cycling protocols</i> and <i>the increase in CS may be offset by adaptive solutions</i> —
+the exact tension above. A web check placed it against the split literature. We then built a minimal model to
+decide it.</p>
+
+<h2>2. Model</h2>
+<p>A stochastic population of four genotypes evolves under a drug schedule: <b>S</b> (sensitive to both), <b>Ra</b>
+(resistant to A), <b>Rb</b> (resistant to B), and <b>Rab</b> (a generalist "escape" genotype resistant to both).
+Each generation: logistic growth to carrying capacity K; a per-allele resistance cost; drug killing of
+genotypes sensitive to the applied drug; <b>collateral</b> extra-kill of a single-resistant genotype under the
+other drug when CS is "realized" for that lineage (probability <b>p</b>, the repeatability); mutation S→Ra/Rb and,
+at rate <b>μ</b>, Ra/Rb→Rab (escape); then Poisson demographic noise, which permits stochastic cure (extinction).
+We compare three protocols — <b>monotherapy</b> (drug A only), <b>random cycling</b> (CS-agnostic, random drug each
+period), and <b>CS-informed cycling</b> (switch to the drug the dominant resistant clone is collaterally sensitive
+to) — scoring cure probability over 400 seeds across a grid of repeatability p and escape rate μ.</p>
+
+<div class="key"><b>The decomposition that matters.</b> With two drugs, "exploit Ra's collateral sensitivity to B"
+and "steer away from the drug Ra resists" are the <i>same move</i> — switch to B. So the advantage of CS-informed
+cycling bundles two things: CS-independent <b>steering</b> (visible even at p = 0, where CS can never be realized)
+and a CS-<b>specific</b> bonus (the extra gain as p → 1). Separating them tells us what is really doing the work.</p>
+
+<h2>3. Result</h2>
+<figure><img src="fig_cs_cycling.png" alt="cure vs escape, and the steering/CS decomposition">
+<figcaption><b>Figure 1.</b> <i>A:</i> cure probability vs escape mutation rate for the three protocols (CS
+repeatability p = 1, the best case for CS). Monotherapy never cures; CS-informed cycling sits above random cycling;
+both collapse as escape rises — above μ ≈ 10⁻⁵ every strategy fails. <i>B:</i> decomposing the CS-informed
+advantage over random cycling at low escape. The CS-<i>independent</i> steering component is +0.14 (95% CI
+[0.085, 0.20], excludes 0); the CS-<i>specific</i> component is +0.04 (95% CI [−0.03, +0.11], includes 0) and does
+not grow with collateral-kill strength.</figcaption></figure>
+
+<table>
+<tr><th>Component (vs random cycling, μ = 10⁻⁷)</th><th>estimate</th><th>95% CI</th><th>reading</th></tr>
+<tr><td>Resistance steering (CS-independent, gain at p = 0)</td><td>+0.14</td><td>[0.085, 0.20]</td><td>real, robust</td></tr>
+<tr><td>Collateral-sensitivity specific (extra gain as p → 1)</td><td>+0.04</td><td>[−0.03, +0.11]</td><td>not distinguishable from 0</td></tr>
+<tr><td>CS-specific vs collateral-kill strength (1.5 → 8.0)</td><td>≈ +0.04 (flat)</td><td>—</td><td>redundant with switching</td></tr>
+</table>
+
+<p><b>Monotherapy never cures</b> (0% across all cells): resistance reliably rescues the population. <b>CS-informed
+cycling beats random cycling</b>, but the gain is <b>mostly steering</b>: switching off the drug the dominant clone
+resists is worth +0.14 cure probability even when collateral sensitivity is impossible. The <b>CS-specific</b> bonus
+— the part that requires CS to be repeatable — is small (+0.04) and its confidence interval includes zero even at
+400 seeds. Crucially, that bonus <b>does not grow</b> when we strengthen the collateral kill from 1.5 to 8.0
+(≈+0.04 throughout): once the schedule switches to the drug the dominant clone does not resist, that clone is
+already being eliminated, so the collateral extra-kill is largely redundant. Finally, <b>escape evolution erodes
+everything</b> — the maximum achievable cure falls from 0.78 (μ = 10⁻⁷) to 0 (μ ≥ 10⁻⁵), the point where the
+engine's "adaptive solutions offset CS" lead becomes literal: no protocol works.</p>
+
+<h2>4. Interpretation</h2>
+<p>The model reconciles the split. Roemhild et&nbsp;al.'s observation that cycling helps "independently of CS" and
+that the CS effect is modest is reproduced here as the dominant <b>steering</b> component with a small CS-specific
+add-on. Nichol et&nbsp;al.'s "contingent on repeatability" is reproduced as the p-dependence of that add-on — real
+in sign, but small. The mechanistic reason is specific and testable: with switching, the exploited vulnerability
+(the dominant clone's susceptibility to the other drug) is realised <i>whether or not</i> that susceptibility is
+heightened into true collateral sensitivity. CS turns a kill into a slightly bigger kill of a clone that was going
+to be killed anyway. The actionable reframing: the lever worth optimising may be <b>responsive, resistance-aware
+switching</b>, which needs only the identity of the dominant resistance — not a measured, repeatable collateral-
+sensitivity network, which is expensive to characterise and, per this model, contributes little beyond the switch.</p>
+
+<h2>5. Limitations</h2>
+<p>A deliberately minimal model: two drugs, one escape route, symmetric all-or-none CS, synthetic growth/kill/cost
+parameters, well-mixed population, no pharmacokinetics or dose structure, no multi-step or heteroresistance. The
+steering-vs-CS balance could shift with more drugs (steering has more choices, but so does CS), asymmetric or
+graded CS, or standing cross-resistance. The claim is therefore a <b>mechanistic hypothesis with a clear test</b>,
+not a clinical recommendation: in a 3–4 drug in-vitro evolution experiment, compare resistance-steered switching
+(ignoring measured CS) against CS-optimised schedules; this model predicts a small gap. All results are
+<b>UNVERIFIED_HYPOTHESIS</b> and <b>not clinical advice</b>.</p>
+
+<h2>Methods &amp; declarations</h2>
+<p class="small"><b>Discovery.</b> Lead surfaced by CPU-LLM (a CPU-first evidence engine that extracts cited
+relations and proposes clearly-labelled unverified hypotheses) over 100 PubMed abstracts; web novelty check against
+the primary literature; the sharp prediction, model, and analysis are the author's. Engine is a contributor, not an
+authority. <b>Simulation.</b> Discrete-time stochastic 4-genotype model, carrying capacity 5×10⁶, 400 seeds per
+cell, Poisson demographic noise; cure = stochastic extinction by generation 400; bootstrap CIs (10,000 resamples)
+on per-seed paired contrasts; steering/CS decomposition via the p = 0 gap and the p = 0→1 change in gap. All runs
+CPU-only; total compute a few minutes. <b>Reproducibility.</b> Code
+<code>tools/research/open_problems/amr_collateral_sensitivity/</code>; data/figures
+<code>output/open_problems/amr_collateral_sensitivity/</code>. <b>Competing interests.</b> None. <b>Funding.</b> None.</p>
+
+</body></html>
