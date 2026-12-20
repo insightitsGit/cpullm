@@ -1,0 +1,118 @@
+# Discovery protocol — one isolated run per topic
+
+**Why this exists.** Batching many phenomena into a single sweep failed: it hid *why*
+each run was empty and mixed off-topic corpora together. The KB-validation diagnosis
+(`experiments/ai-training-dynamics-scan/`) showed the empty runs were a **retrieval**
+failure — the corpus was not about the anchor — not an engine failure. So every topic
+now gets its **own isolated run** with a mandatory **coverage gate** before any Frontier
+compute is spent.
+
+Non-negotiable: **one topic = one process = one namespace = one `state_dir` = one set of
+receipts.** Never run two topics in the same process. Never reuse a `state_dir` across
+topics.
+
+---
+
+## The pipeline (same steps for every topic)
+
+### Step 0 — Preconditions
+- PostgreSQL + pgvector must be up on port 5433. If `connection refused`, restart it:
+  ```
+  su postgres -c "/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pgdata/db -l /tmp/pgdata/log -o '-p 5433' -w -t 60 start"
+  PGPASSWORD=vectorprism psql -h localhost -p 5433 -U vectorprism -d vectorprism -c "select 1"
+  ```
+- `VECTORPRISM_PG_DSN=postgresql://vectorprism:vectorprism@localhost:5433/vectorprism`
+
+### Step 1 — Choose a tight, low-polysemy anchor + query
+- The anchor is one **relationally-active mechanism phrase**, not a broad label
+  (lesson: `glioblastoma`→0 vs `temozolomide resistance`→40; `sharpness`→36 scoped vs
+  the label `edge of stability`→9).
+- The query must **exclude other fields that reuse the word**. Use arXiv field syntax and
+  restrict categories so physics/math senses are dropped:
+  ```
+  all:"<anchor>" AND (cat:cs.LG OR cat:cs.CL OR cat:cs.AI OR cat:cs.NE OR cat:stat.ML)
+  ```
+  (e.g. `superposition` without a category filter pulls quantum physics; with `cat:cs.*`
+  it is feature-superposition in mechanistic interpretability — the sense we want.)
+- Target ~130 abstracts.
+
+### Step 2 — Retrieve + ingest + **coverage gate** (one command)
+```
+python tools/research/open_problems/frontier_discovery.py "<anchor>" "<query>" 130 --arxiv
+```
+This fetches, ingests into `frontier_<anchor>`, then runs `validate_kb(anchor)` and
+**gates on topic coverage before Frontier runs**:
+
+- **Gate metric:** `topic_document_share` — the share of documents that mention the anchor.
+- **Pass:** `topic_document_share ≥ 0.70` → Frontier runs automatically.
+- **Fail:** `< 0.70` → Frontier is **skipped**; `gate.json` records why. Tighten the query
+  (less-polysemous anchor, narrow categories, require the phrase in the abstract) and
+  re-run. `--gate=<x>` overrides the threshold; `--force` runs Frontier on a starved corpus
+  (only to document a negative — not for a real attempt).
+
+Calibration from the diagnosis (do not treat relation count as the signal — it misleads):
+
+| topic | coverage | relations | outcome |
+|---|---:|---:|---|
+| grokking | 0.73 | 107 | ✅ real finding |
+| double descent | 0.73 | 89 | partial lead |
+| superposition (old) | 0.18 | 109 | 0 hyps |
+| polysemanticity (old) | 0.25 | 117 | 0 hyps |
+
+> For a single rare-word anchor (`grokking`, `polysemanticity`) the coverage number is a
+> strict, trustworthy signal. For a common multi-word anchor (`edge of stability` →
+> stems {edge, stability}) coverage can be lenient, so also read Frontier's `scoped_edges`
+> from the receipt: < ~15 scoped edges means the corpus is still too thin to chain.
+
+### Step 3 — Frontier diagnostics (from the receipt)
+Read `output/open_problems/frontier_<anchor>/frontier_raw.json`. Record:
+`status, relation_edges, scoped_edges, candidates, passed, rejected`, and the top
+`UNVERIFIED_HYPOTHESIS` entries with each `check.lead_status`.
+Only `testable` leads carry a ready experiment design.
+
+### Step 4 — Deepen the testable leads
+```
+python tools/research/open_problems/deepen_leads.py --dir output/open_problems/frontier_<anchor> --anchor "<anchor>"
+```
+Record `links` (evidence_for + support quotes), `confounders`, `test_plan`, `predictions`.
+
+### Step 5 — Independent novelty check (no engine)
+Web-search each surviving lead. Reject **category errors** (e.g. the PARP10+IgLec
+cross-organism false novelty) and anything already directly studied. A lead survives only
+if the specific convergence is genuinely unstudied **and** mechanistically coherent.
+
+### Step 6 — Cheap verification (only if a testable mechanism survives)
+Design and run the smallest experiment that could falsify it (as we did for grokking:
+2×2 factorial + robustness). Report direction and magnitude honestly.
+
+### Step 7 — Record honestly + commit
+Add `experiments/<anchor-slug>/README.md` with the outcome, labelled as one of:
+**empirical finding** / **unverified hypothesis** / **honest negative**. Keep negatives —
+they calibrate the method. Commit with the required trailers; push to the dev branch.
+
+---
+
+## Rules carried into every run
+- Everything Frontier/Deepen produces is `UNVERIFIED_HYPOTHESIS` (promotion blocked); never
+  present as fact. Keep citations.
+- Biomed leads are research hypotheses for expert triage, **not medical advice**.
+- No user identity/email sent to arXiv/NCBI (generic tool name `cpullm-research` only).
+- The machine proposes and grounds; the human judges; data decide.
+
+---
+
+## Run queue (this phase) — execute one by one
+
+Retry the phenomena that came back empty, now with tightened, category-restricted
+retrieval and the gate. Each row is a separate process; do not start the next until the
+current one's outcome is recorded.
+
+| # | anchor | tightened query | prior coverage | status |
+|---|---|---|---:|---|
+| 1 | superposition | `all:superposition AND (cat:cs.LG OR cat:cs.CL OR cat:cs.AI OR cat:cs.NE)` | 0.18 | pending |
+| 2 | polysemanticity | `all:polysemanticity OR all:polysemantic AND (cat:cs.LG OR cat:cs.CL OR cat:cs.AI)` | 0.25 | pending |
+| 3 | neural collapse | `abs:"neural collapse" AND (cat:cs.LG OR cat:stat.ML OR cat:cs.CV)` | 0.53 | pending |
+| 4 | edge of stability | `abs:"edge of stability" AND (cat:cs.LG OR cat:stat.ML)` | 0.42 | pending |
+
+Update the `status` column as each run completes (gate pass/fail, scoped edges, testable
+leads, final outcome).

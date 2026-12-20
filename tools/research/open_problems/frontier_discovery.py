@@ -109,22 +109,56 @@ def main():
     query = args[1] if len(args) > 1 else f"{topic} mechanism pathway"
     n = int(args[2]) if len(args) > 2 else 60
 
-    out = ROOT / "output" / "open_problems" / ("frontier_" + topic.replace(" ", "_")[:40])
+    # --tag=<slug> isolates a re-run: its own output dir + namespace, so a retry never mixes
+    # with (or overwrites) an earlier corpus/state for the same anchor.
+    try:
+        tag = next(a.split("=", 1)[1] for a in sys.argv if a.startswith("--tag="))
+    except StopIteration:
+        tag = ""
+    dir_slug = topic.replace(" ", "_")[:40] + (f"_{tag}" if tag else "")
+    out = ROOT / "output" / "open_problems" / ("frontier_" + dir_slug)
     out.mkdir(parents=True, exist_ok=True)
     arts = build_corpus(topic, query, n, out / "corpus.json", source=source)
     print(f"corpus: {len(arts)} abstracts for topic '{topic}' (source={source}, query: {query})")
     if not arts:
         print("no abstracts fetched; aborting"); return
 
+    force = "--force" in sys.argv
+    try:
+        gate_thr = float(next(a.split("=", 1)[1] for a in sys.argv if a.startswith("--gate=")))
+    except StopIteration:
+        gate_thr = 0.70
+
     from cpu_llm.pipeline import Appliance
     from cpu_llm.documents import SourceDocument
-    ns = "frontier_" + topic.replace(" ", "")[:24]
+    ns = "frontier_" + topic.replace(" ", "")[:24] + (tag if tag else "")
     state = out / "state"
     with Appliance(namespace=ns, state_dir=str(state)) as app:
         for pmid, title, parts in arts:
             doc = SourceDocument(f"pmid{pmid}", tuple([title, *parts]) if title else tuple(parts))
             app.ingest(doc)
-        print(f"ingested {len(arts)} docs into namespace {ns}; running Frontier...")
+        print(f"ingested {len(arts)} docs into namespace {ns}; validating KB (coverage gate)...")
+
+        # --- KB validation gate: Frontier is starved when the corpus is off-topic (see KB_VALIDATION). ---
+        rep = app.validate_kb(topic)
+        er = rep["engine_readiness"]
+        cov, rel = er["topic_document_share"], er["relations"]
+        gate = {"topic": topic, "query": query, "n": len(arts), "grade": rep["grade"],
+                "topic_document_share": cov, "relations": rel,
+                "weak_relation_share": er["weak_relation_share"], "threshold": gate_thr,
+                "pass": bool(cov is not None and cov >= gate_thr), "forced": force}
+        (out / "gate.json").write_text(json.dumps(gate, indent=1))
+        print(f"  GATE: grade={rep['grade']} topic_document_share={cov} relations={rel} "
+              f"weak={er['weak_relation_share']} (threshold {gate_thr})")
+        if not gate["pass"] and not force:
+            print(f"  GATE FAIL: coverage {cov} < {gate_thr}. Tighten the retrieval query (less-polysemous "
+                  f"anchor, restrict arXiv categories) and re-run, or pass --force to run Frontier anyway.")
+            print("wrote", out / "gate.json")
+            return
+        if not gate["pass"]:
+            print(f"  GATE FAIL but --force given; running Frontier on a starved corpus.")
+        else:
+            print(f"  GATE PASS; running Frontier...")
         reply = app.ask(f"Frontier: {topic}.",
                         frontier={"screen": True, "deepen_top": 5,
                                   "limits": {"max_seconds": 90, "max_results": 40, "min_results": 10}})
