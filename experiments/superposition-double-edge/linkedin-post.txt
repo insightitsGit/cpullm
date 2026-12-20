@@ -17,7 +17,11 @@ The identical models that train fastest are the ones adversarial perturbations h
 
 Why an evidence engine instead of a generative LLM? Because a chatbot can write a fluent hypothesis but can't show its evidence or guarantee it's grounded. CPU-LLM ties every claim to a verbatim quote and citation, promotes nothing to fact, and finds CONNECTIONS across a corpus that no single paper states. The machine proposes and grounds; the human judges; the experiment decides.
 
-Honest caveats: this is a toy model and a confirmed mechanism in that setting, not a claim about production systems. The directions are strong and seed-stable; the real-world transfer is the next test. Full preprint, code, and raw data attached.
+Then I tested transfer on a real classifier (MLP on MNIST, real FGSM attack). The result split — and the honest version is more useful than a clean win:
+→ the ROBUSTNESS cost transfers: more superposition = more adversarially vulnerable, on real data (r = +0.69, monotone across 9 widths)
+→ the TRADEOFF does not: when superposition comes from capacity pressure instead of input sparsity, wider networks are better on every axis at once (faster, more accurate, more robust)
+
+So the safety-relevant half generalizes; the clean single-knob double-edge is specific to the controlled setting. Finding that boundary is exactly what a prototype is for — and it's the kind of thing you only learn by actually running the experiment instead of trusting a plausible story.
 
 The broader point I keep coming back to: the hard part of research isn't generating plausible sentences — it's finding the real, unstudied connection and then actually testing it. That's where this kind of tooling earns its place.
 

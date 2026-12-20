@@ -8,7 +8,10 @@ OUT = ROOT / "output" / "open_problems" / "superposition_double_edge"
 EXP = ROOT / "experiments" / "superposition-double-edge"
 A = json.loads((OUT / "ANALYSIS.json").read_text())
 M = json.loads((OUT / "SWEEP.json").read_text())["meta"]
+MA = json.loads((OUT / "MNIST_ANALYSIS.json").read_text())
+MM = json.loads((OUT / "MNIST.json").read_text())["meta"]
 sd, sup = A["sparsity_drives"], A["superposition_drives"]
+mc = MA["corr"]
 
 
 def img(name):
@@ -53,7 +56,8 @@ feature sparsity over 40 runs, superposition, training speed, and adversarial vu
 together (sparsity→superposition r=+{sd['interference']:.2f}; superposition→speed r={sup['t95']:.2f};
 superposition→vulnerability r=+{sup['vulnerability']:.2f}). The result is a common-cause
 <b>efficiency⟷robustness double edge</b>: the single knob that buys faster, more universal training also
-buys adversarial fragility.</div>
+buys adversarial fragility. A real-network check on MNIST (§6) confirms the robustness cost transfers, while
+the efficiency⟷robustness coupling proves specific to the input-sparsity mechanism.</div>
 
 <h2>1. Background: one mechanism, two disconnected stories</h2>
 <p>When features are sparse, a network under capacity pressure packs multiple features into
@@ -140,15 +144,39 @@ are not directly coupled.</div>
 universal training. This prototype shows the same lever is also a liability: in the strong-superposition
 regime the identical models that train fastest are the ones adversarial perturbations hurt most. The
 practical reading is an <b>efficiency⟷robustness tradeoff with a single, measurable control</b> (feature
-sparsity / superposition degree). It yields a concrete, falsifiable prediction for real networks: hold
-accuracy fixed and increase effective superposition, and adversarial robustness should degrade in lock-step
-with any training-speed gain.</p>
-<p><b>Scope.</b> This is a toy model (reconstruction, not classification) and an input-space FGM probe; the
-directions are robust across seeds but the magnitudes and the toy→real transfer are untested. Nothing here is
-a claim about production models, and nothing is promoted beyond an unverified, prototype-supported hypothesis.
+sparsity / superposition degree). We put the implied prediction to a real-network test in §6: its
+robustness half survives (more superposition → more adversarial vulnerability on MNIST), but the
+joint-tradeoff half is specific to the sparsity mechanism — under capacity-induced superposition, width
+improves every axis at once.</p>
+<p><b>Scope.</b> The toy result is a reconstruction task with an input-space FGM probe; the MNIST check is a
+small MLP with standard FGSM (no deep CNN, no adversarial training). Directions are robust across seeds. The
+engine-surfaced hypothesis is <i>partially confirmed and partially bounded</i>. Nothing here is a claim about
+production models, and nothing is promoted beyond an unverified, prototype-tested hypothesis.
 The value is a clean mechanism and a pre-registered prediction, cheaply obtained.</p>
 
-<h2>6. Reproducibility</h2>
+<h2>6. Does it transfer? A real-network check on MNIST</h2>
+<p>The result above is a toy model. To probe transfer we trained a real classifier (MLP, 784→H→10) on
+MNIST and attacked it with real FGSM, using hidden <b>width H</b> as the superposition knob — the standard
+capacity-pressure inducer: a narrow layer must pack many features into few neurons. {MA['n_runs']} runs
+(9 widths × 3 seeds, ~{MM['seconds']:.0f} s CPU). The outcome splits cleanly, and we report both halves.</p>
+<figure><img src="{img('fig_mnist.png')}">
+<figcaption><b>Figure 4.</b> Real-network check. <b>Left:</b> the robustness leg transfers — narrower
+(more-superposed) networks are monotonically more vulnerable at every attack strength
+(superposition→vulnerability r=+{mc['sup_vs_vuln003']:.2f}). <b>Right:</b> but there is no <i>double edge</i>
+under this knob — training speed and vulnerability move in <i>opposite</i> directions
+(r={mc['speed_vs_vuln003']:.2f}; the toy model gave +{A['mediation']['speed']['raw_r_with_vulnerability']:.2f}),
+because wider nets are faster <i>and</i> more accurate <i>and</i> more robust.</figcaption></figure>
+<div class="key"><b>What transfers, and what does not.</b> The <b>safety-relevant half — superposition's
+adversarial-robustness cost — generalizes</b> to a real classifier under a real attack
+(superposition→vulnerability r=+{mc['sup_vs_vuln003']:.2f}, monotone over 9 widths). The clean single-knob
+<i>double edge</i> does <b>not</b>: when superposition is induced by capacity pressure rather than input
+sparsity, wider is simply better on every axis (faster, more accurate, more robust; superposition→accuracy
+r={mc['sup_vs_clean']:.2f}), so there is no tradeoff. In real networks superposition is entangled with
+capacity and task difficulty — the toy model's isolated knob does not exist off-the-shelf. The engine's
+hypothesis is thus <i>partially confirmed</i>: its robustness claim holds on real data; its efficiency⟷robustness
+coupling is specific to the controlled setting. Finding that boundary is what a prototype is for.</div>
+
+<h2>7. Reproducibility</h2>
 <p class="small">Prototype, analysis and figure code, raw per-run data (<code>SWEEP.json</code>), and the engine
 provenance (the Frontier receipt with citations) are released. Toy model: n={M['n_features']}, m={M['m_hidden']},
 {A['n_runs']} runs, ~{M['seconds']:.0f} s on 4 CPU cores. The hypothesis, novelty assessment, and this prototype

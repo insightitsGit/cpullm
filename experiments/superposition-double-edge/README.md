@@ -49,12 +49,38 @@ that buys that efficiency also buys adversarial fragility. You cannot crank spar
 cheap capacity/fast training without paying in robustness — an efficiency⟷robustness
 tradeoff with a single, measurable control variable.
 
+## Real-network validation (MNIST) — partial, and honest about it
+
+We tested the toy prediction on a real classifier (MLP on MNIST, real FGSM attack), using
+**hidden width** as the superposition knob (the canonical capacity-pressure inducer:
+narrower layer ⇒ more features per neuron ⇒ more superposition). 9 widths × 3 seeds =
+27 runs, ~2 min CPU. Result splits cleanly:
+
+| leg of the toy double-edge | real-network outcome |
+|---|---|
+| more superposition → **more adversarial vulnerability** | ✅ **transfers** — narrower nets are monotonically more vulnerable (vuln@ε=0.03 rises 0.25→0.46 as H 256→8; superposition→vuln r=+0.69) |
+| more superposition → **faster training** | ❌ **does not transfer / reverses** — here narrower is *slower* (t95 up) and *less accurate* (superposition→clean-acc r=−0.98) |
+| the two move *together* (a tradeoff) | ❌ under width, speed↔vulnerability r=**−0.84** (toy was +0.53): faster nets are *less* vulnerable, not more |
+
+**What this means.** The **safety-relevant half — superposition's adversarial-robustness
+cost — generalizes** to a real classifier under a real attack. But the clean single-knob
+*double-edge* (gain efficiency, pay robustness) is **specific to the toy model's
+input-sparsity mechanism**; when superposition is instead induced by capacity pressure,
+wider is simply better on every axis (faster, more accurate, more robust), so there is no
+tradeoff. In real networks superposition is entangled with capacity and task difficulty,
+so the toy's isolated knob does not exist off-the-shelf. This is exactly the kind of
+scope boundary a prototype is supposed to find.
+
+Artifacts: `tools/.../superposition_double_edge/{mnist_realnet,analyze_mnist}.py`;
+`output/.../superposition_double_edge/{MNIST,MNIST_ANALYSIS}.json`; `fig_mnist.png`.
+
 ## Honesty / scope
-Toy model only (reconstruction task, not a classifier); vulnerability is an input-space
-FGM probe on reconstruction error. The directions are strong and seed-stable, but the
-magnitudes and the toy→real transfer are untested. This is a confirmed *mechanism in the
-toy setting* and a concrete, pre-registered prediction for real networks, not a claim
-about production models. Nothing here is promoted to fact.
+The toy result (reconstruction task) is a confirmed *mechanism in the toy setting*. The
+MNIST check shows its robustness leg transfers to a real classifier but its efficiency
+leg and the joint-tradeoff framing do not. Vulnerability is an input-space FGSM probe;
+the attack, data, and architecture are standard but small-scale (MLP, not a deep CNN; no
+adversarial training). Nothing here is promoted to fact; the engine-surfaced hypothesis is
+partially confirmed and partially bounded, and that boundary is the finding.
 
 ## Artifacts
 - Prototype + analysis: `tools/research/open_problems/superposition_double_edge/{toy_sweep,analyze,plot}.py`
