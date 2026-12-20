@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install pydelphin==1.11.0 spacy==3.8.7
+      - run: python -m pip install pydelphin==1.11.0 spacy==3.8.7 click==8.5.1
       - name: Fetch versioned ACE and ERG
         run: |
           set -euo pipefail
@@ -27,7 +27,9 @@ jobs:
           cd "$RUNNER_TEMP/sun-mrs"
           curl --fail --location --retry 3 --max-time 180 https://sweaglesw.org/linguistics/ace/download/ace-0.9.34-x86-64.tar.gz -o ace.tar.gz
           curl --fail --location --retry 3 --max-time 180 https://github.com/delph-in/erg/releases/download/2025/erg-2025-x86-64-0.9.34.dat.bz2 -o erg.dat.bz2
-          sha256sum ace.tar.gz erg.dat.bz2
+          printf '%s\n' \
+            'ba37875ff112217c76e35da121879762c21a3d8562b795b5a1dd9e9529d5f64d  ace.tar.gz' \
+            'ddf43bd664e6cda0b7b81affa715642a7c0d029ced145ec4928903ab2e69be87  erg.dat.bz2' | sha256sum --check
           tar -xzf ace.tar.gz
           bunzip2 erg.dat.bz2
           ACE=$(find "$PWD" -type f -name ace -print -quit)

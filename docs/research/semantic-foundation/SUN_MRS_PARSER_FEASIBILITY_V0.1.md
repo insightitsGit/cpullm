@@ -44,8 +44,10 @@ not executable logic, not source verification, and not a guaranteed correct pars
 - Save raw ACE stdout/stderr, EP predicates, labels and variable arguments,
   original spans when valid, variable properties, HCONS and ICONS; this retains
   unresolved scope and lets a reviewer see the original parser result.
-- Pinned version URLs and recorded SHA256, not yet independently locked expected
-  archive digests. A future reproducibility gate must lock validated digests.
+- Pinned version URLs and SHA256 archive digests observed in the first CI download
+  (run 50635448013). These detect subsequent byte changes; they are not independently
+  authenticated publisher digests. Executable and decompressed grammar hashes are
+  recorded in the receipt.
 
 ## Decision gate (provisional)
 
