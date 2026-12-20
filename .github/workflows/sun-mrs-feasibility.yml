@@ -5,6 +5,9 @@ on:
     paths:
       - output/ai-discovery/policy-revisions/probe-sun-mrs.py
       - .github/workflows/sun-mrs-feasibility.yml
+      - output/ai-discovery/policy-revisions/probe-sun-mrs-next.py
+      - src/cpu_llm/sun_mrs_stir.py
+      - tests/test_sun_mrs_stir.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install pydelphin==1.11.0 spacy==3.8.7 click==8.5.1
+      - run: python -m pip install pydelphin==1.11.0 spacy==3.8.7 click==8.5.1 pyspellchecker==0.8.3
       - name: Fetch versioned ACE and ERG
         run: |
           set -euo pipefail
@@ -40,8 +43,14 @@ jobs:
       - name: Parse frozen raw benchmark, without CPU-LLM
         run: |
           python output/ai-discovery/policy-revisions/probe-sun-mrs.py --ace "$SUN_ACE" --grammar "$SUN_GRAMMAR" --out build/sun-mrs
+      - name: Test typed candidate safety
+        run: PYTHONPATH=src python -m unittest discover -s tests -p test_sun_mrs_stir.py -v
+      - name: Retry failures and project typed candidates
+        run: python output/ai-discovery/policy-revisions/probe-sun-mrs-next.py --receipt build/sun-mrs/receipt.json --out build/sun-mrs/stir-receipt.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: sun-mrs-feasibility-receipt
-          path: build/sun-mrs/receipt.json
+          path: |
+            build/sun-mrs/receipt.json
+            build/sun-mrs/stir-receipt.json
