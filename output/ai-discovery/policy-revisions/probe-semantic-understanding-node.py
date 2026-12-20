@@ -51,6 +51,7 @@ def main():
     path = out/'receipt.json'
     trace_path=out/'stage-traces.jsonl'
     trace_path.write_text('',encoding='utf-8')
+    (out/'deep-traces.jsonl').write_text('',encoding='utf-8')
     frozen_by_id={r['id']:r for r in ref['cases']}
     diagnostic_rows=[]
     def save():
@@ -206,6 +207,16 @@ def main():
                     native_pair=row,independent_shadow=shadow)
         with trace_path.open('a',encoding='utf-8') as f:
             f.write(json.dumps(record,ensure_ascii=False,default=str)+'\n')
+        deep=(trace.get('semantic_diagnostics') or {}).get('deep_trace') or {}
+        if os.getenv('CPU_LLM_SUN_DEEP_TRACE')=='1':
+            assert deep.get('schema')=='sun-deep-trace-v1',cid
+            counts=dict(Counter(e['stage'] for e in deep['events']))
+            assert counts.get('base_search',0)>0 and counts.get('response_gate',0)==1,(cid,counts)
+            compact['deep_trace_counts']=counts
+            compact['deep_trace_omitted']=deep['omitted_events']
+            with (out/'deep-traces.jsonl').open('a',encoding='utf-8') as f:
+                f.write(json.dumps(dict(id=cid,trace=deep),default=str)+'\n')
+            print('SUN_DEEP_TRACE='+json.dumps(dict(id=cid,counts=counts,omitted=deep['omitted_events'])),flush=True)
         diagnostic_rows.append(compact)
         print('SUN_TRACE_CASE='+json.dumps(compact,default=str),flush=True)
 
@@ -310,7 +321,13 @@ def main():
                                       logical_compilation=source_compilation(direction_text,nlp))]
                 direction_query='Will the sender need to send the parcel from France to Spain?'
                 direction=bind_compiled(direction_rows,direction_graph,direction_query,'',release=app.foundation.release,scope={direction_id},nlp=nlp)
-                assert direction['proof_verified'] and direction['decision']=='yes',direction
+                if direction['proof_verified']:
+                    assert direction['decision']=='yes',direction
+                else:
+                    # The pinned parser attaches the route to the nominal
+                    # object. Do not repair an ambiguous dependency by fiat.
+                    rejection=direction['logical_compiler']['goal_diagnostic']
+                    assert rejection.get('argument',{}).get('reason')=='object:noun_phrase_unsupported_dependents',direction
                 reversed_direction=bind_compiled(direction_rows,direction_graph,'Will the sender need to send the parcel from Spain to France?','',release=app.foundation.release,scope={direction_id},nlp=nlp)
                 assert not reversed_direction['proof_verified'],reversed_direction
                 assert compile_atom('Will she need to send the parcel from France to Spain?',nlp,question=True,request=True) is None

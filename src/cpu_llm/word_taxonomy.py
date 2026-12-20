@@ -148,10 +148,13 @@ def recall_document_ids(
     shortlist are skipped, and a paragraph is kept only when its article is
     already in that shortlist.
     """
+    from cpu_llm.sun_deep_trace import active,word_event
+    tracing=active() is not None
     named = title_slugs(message) if respect_title else []
     ranked: list[tuple[int, str, str]] = []
     for word in _content_words(message):
         if skip_words and word in skip_words:
+            if tracing:word_event(word,"skip_word")
             continue
         by_slug = word_tags.get(word) or {}
         slugs = [
@@ -162,6 +165,7 @@ def recall_document_ids(
         total = sum(len(by_slug[slug]) for slug in slugs)
         if total:
             ranked.append((total, word, slugs[0] if len(slugs) == 1 else ""))
+        elif tracing:word_event(word,"no_eligible_tag")
     ranked.sort()
     found: list[str] = []
     for _total, word, only_slug in ranked:
@@ -175,10 +179,13 @@ def recall_document_ids(
             ordered = _recalled_documents(resonance, slug, word, limit)
             if not ordered:
                 ordered = list(by_slug.get(slug) or [])
+                if tracing:word_event(word,"taxonomy_fallback",docs=ordered)
+            elif tracing:word_event(word,"coactivation_candidates",docs=ordered)
             for document_id in ordered:
                 if document_id not in found:
                     found.append(document_id)
                 if len(found) >= limit:
+                    if tracing:word_event(word,"recall_limit_reached",docs=found)
                     return found
     return found
 
@@ -189,14 +196,26 @@ def _recalled_documents(resonance: PrismResonance, slug: str, word: str, limit: 
     New tags use ``{category}:{term}``. Tags written before that key still
     answer as ``tag:{category}:{term}``.
     """
+    from cpu_llm.sun_deep_trace import active,word_event
+    trace=active()
     spec = f"{slug}:{word}"
     ordered: list[str] = []
     for candidate in (spec, tag_id(slug, word)):
-        for partner, _count in resonance.most_related(candidate, n=limit):
+        partners=resonance.most_related(candidate, n=limit)
+        if trace is not None:partners=list(partners)
+        for partner, _count in partners:
             if partner == spec or partner == tag_id(slug, word) or partner.startswith(TAG_PREFIX):
                 continue
             if partner not in ordered:
                 ordered.append(partner)
+        if trace is not None:
+            # Exact observed call, including modern/legacy lookup and actual
+            # authorized counts. No raw article names or unauthorized IDs.
+            from cpu_llm.access import source_allowed
+            from cpu_llm.sun_deep_trace import digest
+            trace.emit("resonance_word_call",**trace.word(word),tag_kind="legacy" if candidate.startswith(TAG_PREFIX) else "current",
+                       matches=[dict(document_sha256=digest(partner),coactivation_count=int(count)) for partner,count in partners
+                                if isinstance(partner,str) and source_allowed(partner,trace.scope) and not partner.startswith(TAG_PREFIX) and partner!=spec][:limit])
     return ordered
 
 

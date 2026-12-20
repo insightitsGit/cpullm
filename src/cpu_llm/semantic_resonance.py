@@ -22,12 +22,14 @@ def recall_for_sun(app, query, hits, *, allowed, as_of=None, prior=(), limit=MAX
     Prior rows suppress duplicate recalls across rounds, but are not returned
     again. Absence of the optional tag store is explicitly reported.
     """
+    from cpu_llm.sun_deep_trace import lookup
     started = monotonic()
     report = dict(status="not_configured", query_sha256=sha256(query.encode()).hexdigest(),
                   sources=[], ledger_status="not_configured", ledger_overlap=0,
                   index_write=False, promotion="blocked")
     def finish(rows):
         report["recall_ms"] = round((monotonic()-started)*1000, 3)
+        lookup("resonance_recall",query,rows,status=report["status"],ledger_status=report["ledger_status"])
         return rows, report
 
     hits = [r for r in hits if source_allowed(r.get("document_id", ""), allowed)]
@@ -130,4 +132,6 @@ def _ledger_candidates(app,query,seeds,*,allowed):
             result.append(dict(row,final_score=0.0))
         if len(result)>=MAX_LEDGER:
             break
+    from cpu_llm.sun_deep_trace import lookup
+    lookup("ledger_hydration",query,result,status="recalled" if result else "no_new_candidates",existing_overlap=overlap)
     return result,"recalled" if result else "no_new_candidates",overlap

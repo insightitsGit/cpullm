@@ -168,6 +168,9 @@ def _candidate_receipt(candidate, baseline, app, context):
     if diagnostic:
         if diagnostic.get('promotion') != 'blocked' or diagnostic.get('index_write') is not False:
             return _receipt('invalid_candidate', baseline)
+        deep=diagnostic.get('deep_trace') or {}
+        if deep and (deep.get('promotion')!='blocked' or deep.get('index_write') is not False):
+            return _receipt('invalid_candidate', baseline)
         for event in diagnostic.get('events', []):
             for key in ('sources','base','expanded','graphs'):
                 for ref in event.get(key, []):

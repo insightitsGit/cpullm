@@ -163,6 +163,7 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
     `expand` is the existing graph-aware retrieval helper; `verify` defaults
     to the existing independently replayed compiler. No direct SQL access.
     """
+    from cpu_llm.sun_deep_trace import lookup,event
     base = list(rows)
     receipt=dict(schema=SCHEMA,status="no_targets",promotion="blocked",index_write=False,
                  rounds=[],new_sources=[],verified_candidate=False,proof_status=None,
@@ -220,6 +221,7 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
             else:
                 hits=app.index.search_allowed(query,set(scope),top_k=TOP_K,as_of=None)
             hits=[r for r in hits if source_allowed(r.get("document_id",""),scope)]
+            lookup("hop_search",query,hits,round=round_no,task_kind=task["kind"],top_k=TOP_K)
             # Keep the original question/scenario attached to the target so
             # ambiguous foundation aliases do not drive context-free activation.
             activation=" ".join((question, scenario, query))
@@ -230,7 +232,9 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
             else:
                 resonance=dict(status="guard_blocked",sources=[],index_write=False,promotion="blocked")
             intent=app.index.intent_for(query)
+            event("hop_intent_call",round=round_no,status="returned")
             hits=expand(app,query,hits,allowed=scope,as_of=None,intent=intent)
+            lookup("hop_graph_hydration",query,hits,round=round_no)
             new=[]
             for hit in hits:
                 doc,text=hit.get("document_id"),hit.get("chunk_text")
@@ -261,12 +265,14 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
         checked=binding
         if fresh:
             stored=graph.semantic_for_documents(current,allowed=scope)
+            event("hop_source_graph_call",round=round_no,graphs=len(stored))
         # Reuse the current proof compiler; it independently replays source
         # spans, checks source-scope completeness and calls existing nodes.
         # No need to recompile an already unparseable question.
         if fresh and binding.get("goal") is not None:
             checked=verify(current,stored)
             receipt["proof_status"]=checked.get("status")
+            event("hop_proof_call",round=round_no,status=checked.get("status"),proof_verified=checked.get("proof_verified",False))
             if trace_enabled:
                 receipt.setdefault("proof_checks",[]).append(dict(round=round_no,status=checked.get('status'),
                     proof_verified=checked.get('proof_verified',False),compiler=checked.get('logical_compiler',{}),
@@ -281,6 +287,8 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
             # free-form self-generated conclusions.
             for task in reversed(list(_obligations(checked))):
                 pending.appendleft(task)
+        if not fresh or binding.get("goal") is None:
+            event("hop_proof_skipped",round=round_no,reason="uncompiled_goal" if binding.get("goal") is None else "no_new_evidence")
         if trace_enabled and (not fresh or binding.get("goal") is None):
             receipt.setdefault("proof_checks",[]).append(dict(round=round_no,status="not_invoked",
                 reason="uncompiled_goal" if binding.get("goal") is None else "no_new_evidence"))
@@ -299,6 +307,7 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
                     encode=dense_encoder(pipeline)
                 chain=run_dynamic_chain(current,root,scope=scope,store=app.foundation,deadline=deadline,encode=encode)
                 receipt.setdefault("dynamic_chains",[]).append(dict(round=round_no,**chain))
+                event("dynamic_chain",round=round_no,status=chain.get("status"),goal_rejections=chain.get("goal_rejections",{}),readings=len(chain.get("readings",[])))
                 obligations=list(_obligations(checked)) if binding.get("goal") is not None else []
                 for target in reversed(chain.get("search_targets",[])):
                     pending.appendleft(target)

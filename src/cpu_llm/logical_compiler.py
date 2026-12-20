@@ -113,6 +113,10 @@ def _event(text,nlp,*,question=False,request=False,variable=False,action=False,c
     if len(text)>500:return _fail(detail,"clause_budget")
     if _SCOPE.search(text):return _fail(detail,"scope_or_coordination_marker")
     doc=nlp(text)
+    from cpu_llm.sun_deep_trace import active,digest
+    trace=active()
+    if trace is not None:
+        trace.emit("dependency_parse",input_sha256=digest(text),tokens=[dict(**trace.word(t.text.casefold()),index=t.i,dependency=t.dep_,pos=t.pos_,head=getattr(getattr(t,"head",None),"i",None)) for t in list(doc)[:128]])
     sentences=list(doc.sents)
     if len(sentences)!=1:return _fail(detail,"multiple_sentences")
     sent=sentences[0]; root=sent.root

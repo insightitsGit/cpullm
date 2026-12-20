@@ -57,6 +57,9 @@ def _condition_text(atom):
         return f"{subject}: {'not ' if negative else ''}{verb} {'' if obj=='@intransitive' else obj} ({tense})".strip()
     return f"{subject} {'not ' if negative else ''}{predicate.replace('_',' ')} {obj}"
 
+from cpu_llm.sun_deep_trace import traced_scenario,lookup,event
+
+@traced_scenario
 def execute_scenario(app, original, plan, context, options):
     from cpu_llm.pipeline import _with_graph_paragraphs
     from cpu_llm.semantic_foundation import relation_context
@@ -89,6 +92,7 @@ def execute_scenario(app, original, plan, context, options):
     full_tensor=None
     for query in queries:
         tensor=app.index.encode_query(query) if enhanced else None
+        if enhanced:event("encode_query",variant=queries.index(query),status="returned")
         if query==full:
             full_tensor=tensor
         if allowed is None:
@@ -96,6 +100,7 @@ def execute_scenario(app, original, plan, context, options):
         else:
             rows=app.index.search_allowed(query,set(allowed),top_k=10,as_of=as_of,**({"query_tensor":tensor} if enhanced else {}))
         authorized_rows=keep_allowed(rows,allowed)
+        lookup("base_search",query,authorized_rows,variant=queries.index(query),top_k=10)
         if diagnostics:
             diagnostics.emit("retrieval",variant=queries.index(query),query_sha256=sha256(query.encode()).hexdigest(),
                              returned=len(authorized_rows),sources=row_refs(authorized_rows,allowed))
@@ -104,6 +109,7 @@ def execute_scenario(app, original, plan, context, options):
             passages.setdefault(doc,row)
             scores[doc]=scores.get(doc,0)+1/(60+rank)
     intent=app.index.intent_for(full,**({"query_tensor":full_tensor} if enhanced else {}))
+    event("intent_call",status="returned",foundation_present=bool(intent.get("foundation")))
     base=[passages[doc] for doc in sorted(scores,key=lambda d:(-scores[d],d))[:10]]
     # SUN must consume original sense-specific recall before graph hydration.
     # The legacy scenario interceptor stays unchanged; no mutable resonance ranking.
@@ -114,6 +120,7 @@ def execute_scenario(app, original, plan, context, options):
         from cpu_llm.semantic_resonance import recall_for_sun
         initial,resonance=recall_for_sun(app,full,base,allowed=allowed,as_of=as_of)
     hits=_with_graph_paragraphs(app,full,initial,allowed=allowed,as_of=as_of,intent=intent)
+    lookup("graph_hydration",full,hits)
     hits=keep_allowed(hits,allowed)
     if os.getenv("CPU_LLM_SEMANTIC_NODE")=="1":
         from cpu_llm.semantic_hops import MAX_ROWS
@@ -122,6 +129,7 @@ def execute_scenario(app, original, plan, context, options):
         if enabled():
             from cpu_llm.semantic_section_scope import hydrate_section_candidates
             hits,section=hydrate_section_candidates(app,hits,allowed=allowed,as_of=as_of,limit=MAX_ROWS-len(hits))
+            lookup("section_hydration",full,hits,status=section.get("status"))
             if diagnostics:
                 diagnostics.emit("section_scope",**section)
         retained={r["document_id"] for r in hits}
@@ -155,6 +163,7 @@ def execute_scenario(app, original, plan, context, options):
     if semantic is not None:
         from cpu_llm.semantic_query_graph import align_candidates
         stored=graph.semantic_for_documents(hits,allowed=allowed) if graph is not None and hasattr(graph,"semantic_for_documents") and as_of is None else []
+        event("source_graph_call",status="returned",graphs=len(stored))
         semantic["stored_source_graphs"]=len(stored)
         semantic["stored_source_frames"]=sum(len(g["frames"]) for g in stored)
         semantic["advisory_alignments"]=align_candidates(semantic,stored,graph) if stored else []
@@ -221,6 +230,7 @@ def execute_scenario(app, original, plan, context, options):
         binding_packet=dict(packet,qualified_statements=records[:64])
         reasoning=ReasoningContext(rows=hits,scope=allowed,snapshot=as_of,relation_context=binding_packet,max_calls=1,max_qualified=64)
         binding=reasoning.bind_conditions(question,plan["scenario"])
+        event("condition_binding_call",status=binding.get("status"),proof_verified=binding.get("proof_verified",False))
         if diagnostics:
             diagnostics.emit("condition_binding",status=binding.get("status"),qualified_records=len(records),
                              proof_verified=binding.get("proof_verified",False),decision=binding.get("decision"))
@@ -238,6 +248,7 @@ def execute_scenario(app, original, plan, context, options):
                 compiled_binding=bind_compiled(hits,stored,question,plan["scenario"],release=packet["foundation_release"],
                     scope=allowed,nlp=graph.semantic_parser() if graph is not None and hasattr(graph,"semantic_parser") else None)
                 result["logical_compilation"]=compiled_binding
+                event("compiler_call",status=compiled_binding.get("status"),goal_status=(compiled_binding.get("logical_compiler") or {}).get("goal_status"),reason=(compiled_binding.get("logical_compiler") or {}).get("goal_diagnostic",{}).get("reason"))
                 if diagnostics:
                     comp=compiled_binding.get('logical_compiler') or {}
                     diagnostics.emit("logical_admission",status=compiled_binding.get('status'),goal_status=comp.get('goal_status'),

@@ -48,7 +48,8 @@ def get(name: str) -> ReasoningNode:
         path = _NODES[name]
     except KeyError:
         raise KeyError(f"unknown reasoning node {name!r}; known: {', '.join(_NODES)}") from None
-    return _load(path)()
+    from cpu_llm.sun_deep_trace import wrap_node
+    return wrap_node(_load(path)())
 
 
 def describe() -> list[dict]:
@@ -61,3 +62,4 @@ def describe() -> list[dict]:
         except Exception as error:  # a node not yet built is reported, not fatal
             out.append(dict(name=name, math="", supports=[], status=f"unavailable: {type(error).__name__}"))
     return out
+
