@@ -50,6 +50,11 @@ def _obligations(binding):
             if tuple(atom) not in known and (query := _atom_query(atom)):
                 yield dict(kind="proof_obligation",query=query,
                            premise=list(atom),reasoning_admission=False)
+    from cpu_llm.modal_binding import enabled as modal_binding_enabled
+    if modal_binding_enabled():
+        for target in binding.get("modal_search_targets",[])[:1]:
+            if target.get("kind")=="modal_sense_evidence" and target.get("reasoning_admission") is False:
+                yield target
     for target in binding.get("contextual_search_targets", [])[:2]:
         if target.get("kind")=="contextual_role_binding" and target.get("reasoning_admission") is False:
             yield target

@@ -141,6 +141,27 @@ def _np(token, *, request, variable, detail=None, action_target=False, target_de
     return attached(name,ids)
 
 
+def _modal_copula(sent,root,*,request,variable,detail):
+    """Compile one explicit adjective state in a synthetic modal wrapper."""
+    children=list(root.children)
+    subjects=[t for t in children if t.dep_=="nsubj"]
+    aux=[t for t in children if t.dep_=="aux"]
+    complement=[t for t in children if t.dep_=="acomp" and t.pos_=="ADJ"]
+    if (root.tag_!="VB" or len(subjects)!=1 or len(aux)!=1 or norm(aux[0].text)!="must"
+            or len(complement)!=1 or len(list(complement[0].subtree))!=1):
+        return _fail(detail,"modal_copula_scope_unresolved")
+    subject_detail={}
+    subject=_np(subjects[0],request=request,variable=variable,detail=subject_detail)
+    if subject is None:return _fail(detail,"subject:"+subject_detail.get("reason","unknown"),argument=subject_detail)
+    state=entity(complement[0].text)
+    if not state:return _fail(detail,"modal_copula_state_unresolved")
+    used={root.i,aux[0].i,complement[0].i}|subject[1]
+    if any(t.i not in used and not (t.i==sent.end-1 and t.text==".") for t in sent):
+        return _fail(detail,"modal_copula_uncovered_roles")
+    if detail is not None:detail.update(reason="compiled_modal_copula",state=state)
+    return (subject[0],"has_state",state,False,"asserted")
+
+
 def _event(text,nlp,*,question=False,request=False,variable=False,action=False,candidate=False,detail=None,modal_roles=False,_bound_recipient_span=None):
     """Compile a complete single dependency tree (including explicit passive).
 
@@ -158,6 +179,12 @@ def _event(text,nlp,*,question=False,request=False,variable=False,action=False,c
     sentences=list(doc.sents)
     if len(sentences)!=1:return _fail(detail,"multiple_sentences")
     sent=sentences[0]; root=sent.root
+    from cpu_llm.modal_binding import enabled as modal_binding_enabled, ambiguous_question
+    expanded_candidate=bool(candidate and question and modal_binding_enabled() and ambiguous_question(text))
+    # Explicit modal copula: keep the state and the outer operator separate.
+    # No passive, implicit agent, or unconsumed modifier is accepted.
+    if action and modal_binding_enabled() and root.pos_ in {"AUX","VERB"} and norm(root.lemma_)=="be":
+        return _modal_copula(sent,root,request=request,variable=variable,detail=detail)
     if root.pos_!="VERB" or not re.fullmatch(r"[a-z][a-z-]*",root.lemma_.casefold()):return _fail(detail,"root_not_supported_verb",root_pos=root.pos_,root_tag=root.tag_)
     children=list(root.children)
     subjects=[t for t in children if t.dep_ in {"nsubj","nsubjpass"}]
@@ -194,7 +221,7 @@ def _event(text,nlp,*,question=False,request=False,variable=False,action=False,c
         if len(direct)>1:return _fail(detail,"object_cardinality")
         if direct:
             target_detail={}
-            target=_np(direct[0],request=request,variable=variable,detail=target_detail,action_target=bool(action and modal_roles))
+            target=_np(direct[0],request=request,variable=variable,detail=target_detail,action_target=bool((action or expanded_candidate) and modal_roles))
             if target is None:return _fail(detail,"object:"+target_detail.get("reason","unknown"),argument=target_detail)
             if detail is not None and target_detail.get("nominal_predicate_collision_recovered"):
                 detail["object_nominal_collision_recovered"]=True
@@ -203,9 +230,26 @@ def _event(text,nlp,*,question=False,request=False,variable=False,action=False,c
         particles=sorted((t for t in children if t.dep_=="prt"),key=lambda t:t.i)
         if particles and lexical_binding_enabled():
             mapped=resolve_particle_action(lemma,[t.text.casefold() for t in particles],direct[0].lemma_.casefold() if len(direct)==1 else None)
-            if mapped is None:return _fail(detail,"lexical_particle_sense_unresolved")
-            lemma=mapped;used.update(t.i for t in particles)
-            if detail is not None:detail["reviewed_lexical_mapping"]=mapped
+            if mapped is None:
+                # An ambiguous modal may carry a literal, observed dictionary
+                # phrase as a search candidate, never an executable synonym.
+                if not expanded_candidate:return _fail(detail,"lexical_particle_sense_unresolved")
+                from cpu_llm.query_dictionary import action_senses, interpret_prompt
+                choices=action_senses(lemma,[t.text.casefold() for t in particles])
+                masks=interpret_prompt(text,extended=True)["phrase_masks"]
+                phrase=" ".join([lemma,*[norm(t.text) for t in particles]])
+                exact_mask=any(m["start"]==getattr(root,"idx",-1)
+                               and m["end"]>=getattr(particles[-1],"idx",len(text))+len(particles[-1].text)
+                               and (norm(m["text"])==phrase or norm(m["text"]).startswith(phrase+" "))
+                               for m in masks)
+                if not (choices or exact_mask):
+                    return _fail(detail,"lexical_particle_sense_unresolved")
+                lemma="-".join([lemma,*[norm(t.text) for t in particles]])
+                if detail is not None:detail["literal_particle_candidate"]=lemma
+            else:
+                lemma=mapped
+                if detail is not None:detail["reviewed_lexical_mapping"]=mapped
+            used.update(t.i for t in particles)
         if modal_roles:
             # Exact directional role bundle; no dropping adjuncts or treating
             # a textual destination as a spatial-region proposition.
@@ -242,7 +286,7 @@ def _event(text,nlp,*,question=False,request=False,variable=False,action=False,c
                     targets=[t for t in prep.children if t.dep_=="pobj"]
                     if len(targets)!=1:return _fail(detail,"modal_direction_endpoint_cardinality",role=role)
                     endpoint_detail={}
-                    endpoint=_np(targets[0],request=request,variable=variable,detail=endpoint_detail,action_target=bool(action and relation_compiler_enabled()))
+                    endpoint=_np(targets[0],request=request,variable=variable,detail=endpoint_detail,action_target=bool((action or expanded_candidate) and relation_compiler_enabled()))
                     if endpoint is None:return _fail(detail,"modal_direction_endpoint_unbound",role=role,argument=endpoint_detail)
                     endpoints[role]=endpoint[0];used|=endpoint[1]|{prep.i}
                 if relation_compiler_enabled():
@@ -297,6 +341,15 @@ def _permission(text,nlp,*,request,variable,question):
     subject=_identity(m[1],request=request,variable=variable)
     action_text=m[2] if question else m[3]
     if subject is None or _SCOPE.search(action_text):return None
+    from cpu_llm.modal_binding import enabled as modal_binding_enabled
+    if modal_binding_enabled() and nlp is not None:
+        # Explicit permission may use the existing role-complete action
+        # compiler; a rejected dependency tree is never rescued by a
+        # weaker string grammar. Ambiguous bare CAN/MAY cannot enter here.
+        event=_event(m[1]+" must "+action_text+".",nlp,action=True,
+                     request=request,variable=variable,modal_roles=True)
+        if event is None or event[0]!=subject:return None
+        return (subject,event[1],event[2],negative,"permission")
     if nlp is not None:
         event=_event("The semantic action actor must "+action_text+".",nlp,action=True)
         if event is not None:
@@ -365,7 +418,10 @@ def compile_atom(text,nlp=None,*,question=False,request=False,variable=False,det
                 else:action_detail["reason"]="subject:unresolved_reference"
             if event is not None:
                 mode,negative=atom_mode(modal["operators"])
-                if detail is not None:detail.update(reason="compiled_compositional_modal",operators=modal["operators"])
+                if detail is not None:
+                    detail.update(reason="compiled_compositional_modal",operators=modal["operators"])
+                    from cpu_llm.modal_binding import enabled as modal_binding_enabled
+                    if modal_binding_enabled():detail["action_diagnostic"]=action_detail
                 return (subject,event[1],event[2],negative,mode)
             return _fail(detail,"compositional_modal_unbound_action",operators=modal["operators"],argument=action_detail)
         # A fully covered future event is not a legal obligation. Reuse the
@@ -379,6 +435,12 @@ def compile_atom(text,nlp=None,*,question=False,request=False,variable=False,det
     if permission:
         if detail is not None:detail["reason"]="compiled_explicit_permission"
         return permission
+    from cpu_llm.modal_binding import enabled as modal_binding_enabled
+    if modal_binding_enabled() and re.search(r"\b(?:permitted|allowed) to\b",text,re.I):
+        # The controlled copula parser can otherwise treat "the applicant
+        # permitted to pay" as a noun when an explicit permission parse
+        # failed. Do not reinterpret a rejected modal as asserted is_a.
+        return _fail(detail,"explicit_permission_unbound_action")
     # The reviewed parser handles state/type/known relations. Preserve its
     # existing semantics, introducing only explicit request-local identity.
     canonical=_substitute_subject(text,request,question)
@@ -549,7 +611,9 @@ def compile_prompt(question,scenario,nlp=None):
     if conditional is not None:
         goal=conditional["goal"]["atom"]
         goal_detail=dict(reason="compiled_explicit_conditional",structure=conditional)
-    candidate=_event(question,nlp,question=True,request=True,candidate=True,detail=candidate_detail) if goal is None and not _RESERVED.search(question) else None
+    from cpu_llm.modal_binding import enabled as modal_binding_enabled, ambiguous_question, candidate_handoff
+    candidate_options={"modal_roles":True} if modal_binding_enabled() and ambiguous_question(question) else {}
+    candidate=_event(question,nlp,question=True,request=True,candidate=True,detail=candidate_detail,**candidate_options) if goal is None and not _RESERVED.search(question) else None
     clauses=list(question_context)
     if scenario:
         if len(scenario)>8000:
@@ -600,6 +664,9 @@ def compile_prompt(question,scenario,nlp=None):
                 goal_status="compiled" if goal else "ambiguous_modality" if candidate and candidate[4].startswith("unresolved:") else "unresolved_goal",
                 status="ground_ready" if goal is not None and not blocked else "unresolved_language",
                 index_write=False)
+    if goal is None:
+        modal_handoff=candidate_handoff(question,candidate)
+        if modal_handoff is not None:result["modal_candidate_handoff"]=modal_handoff
     if conditional is not None:result["conditional_query"]=conditional
     if reference is not None:result["reference_binding"]=reference
     if role is not None:result["reference_binding"]=role["reference"]

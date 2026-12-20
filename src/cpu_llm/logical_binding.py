@@ -52,6 +52,13 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
         stored_rule_candidates=sum(len((g.get("logical_compilation") or {}).get("rules",[])) for g in current),
         stored_blocked_clauses=sum((g.get("logical_compilation") or {}).get("blocked",0) for g in current),
         stored_source_rejection_counts=dict(reasons))
+    modal_handoff=request.get("modal_candidate_handoff")
+    if modal_handoff is not None:
+        diagnostics["modal_candidate_handoff"]=modal_handoff
+        if trace is not None:
+            trace.emit("modal_candidate_handoff",status=modal_handoff["status"],
+                       operator=modal_handoff["operator"],senses=modal_handoff["sense_candidates"],
+                       reasoning_admission=False)
     if semantic_contract is not None:
         from cpu_llm.semantic_contract import compiler_handoff
         diagnostics["semantic_contract_handoff"]=compiler_handoff(semantic_contract,request,question,scenario,rows,scope)
@@ -67,7 +74,8 @@ def bind_compiled(rows,stored,question,scenario,*,release,scope=None,nlp=None,no
         if trace is not None:trace.emit("compiler_admission_gate",status="blocked",goal_compiled=goal is not None,
             blocked_scenario=len(request["blocked"]),reason="goal_uncompiled" if goal is None else "scenario_uncompiled",
             source_replay="not_invoked",node_verification="not_invoked")
-        return receipt("unresolved_language",goal=goal,assumptions=assumed)
+        extra={"modal_search_targets":[modal_handoff["search_target"]]} if modal_handoff else {}
+        return receipt("unresolved_language",goal=goal,assumptions=assumed,**extra)
     if not release:return receipt("no_foundation")
     if node_get is None:
         from cpu_llm.reasoning.registry import get
