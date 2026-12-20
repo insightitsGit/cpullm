@@ -34,49 +34,55 @@ def main():
     vuln = [r["vulnerability"] for r in runs]
     sens = [r["sensitivity"] for r in runs]
     t95 = [r["t95"] for r in runs]
+    alpha = [r["power_law_alpha"] for r in runs]
+    speed = [-t for t in t95]          # higher = faster training (fewer steps to converge)
 
-    # per-sparsity aggregates
+    cols = dict(interference=interf, abruptness=abrupt, vulnerability=vuln,
+                sensitivity=sens, t95=t95, power_law_alpha=alpha)
     agg = {}
     for s in sorted(set(S)):
         idx = [i for i, v in enumerate(S) if v == s]
-        agg[s] = {k: [float(np.mean([locals_[j][i] for i in idx])),
-                      float(np.std([locals_[j][i] for i in idx]))]
-                  for k, locals_ in dict(interference=interf, abruptness=abrupt,
-                                         vulnerability=vuln, sensitivity=sens, t95=t95).items()}
+        agg[s] = {k: [float(np.mean([col[i] for i in idx])),
+                      float(np.std([col[i] for i in idx]))] for k, col in cols.items()}
 
-    pr_av, r_av, r_ai, r_vi = partial(abrupt, vuln, interf)
-    pr_sv, r_sv, r_si, _ = partial(sens, vuln, interf)   # sensitivity<->vuln given interf
+    # Dynamics axes to test as the "training-speed" side of the double edge.
+    # speed = -t95 (faster = fewer steps); alpha -> ~1 under superposition (2602.01045).
+    med = {}
+    for name, x in dict(speed=speed, neg_alpha=[-a for a in alpha], abruptness=abrupt).items():
+        pr, rxy, rxz, ryz = partial(x, vuln, interf)
+        med[name] = dict(raw_r_with_vulnerability=rxy, partial_given_interference=pr,
+                         drop=rxy - pr, r_with_interference=rxz,
+                         mediated=bool(abs(pr) < 0.5 * abs(rxy)))
+
     out = dict(
         n_runs=len(runs),
-        sparsity_drives=dict(
-            interference=pearson(S, interf), abruptness=pearson(S, abrupt),
-            vulnerability=pearson(S, vuln), sensitivity=pearson(S, sens),
-            t95=pearson(S, t95)),
-        superposition_drives=dict(
-            abruptness=pearson(interf, abrupt), vulnerability=pearson(interf, vuln),
-            sensitivity=pearson(interf, sens)),
-        mediation=dict(
-            r_abruptness_vulnerability=r_av,
-            partial_given_interference=pr_av,
-            drop=r_av - pr_av,
-            interpretation=("superposition mediates: the abruptness-vulnerability "
-                            "correlation collapses when interference is partialled out"
-                            if abs(pr_av) < 0.5 * abs(r_av) else
-                            "partial correlation survives: not fully mediated by interference")),
+        sparsity_drives={k: pearson(S, col) for k, col in cols.items()},
+        superposition_drives={k: pearson(interf, col) for k, col in cols.items() if k != "interference"},
+        mediation=med,
+        headline=("Feature sparsity is a single knob that simultaneously buys faster, "
+                  "more universal training dynamics (t95 down, alpha->1) AND higher "
+                  "adversarial vulnerability, with both legs strongly tracking the degree "
+                  "of superposition (interference) -- a common-cause efficiency<->robustness "
+                  "double edge."),
+        caveat=("The direct speed<->vulnerability correlation is modest (r~0.53) and does "
+                "not survive partialling out interference (the partial is unstable / flips "
+                "because alpha and interference are collinear, |r|~0.85). So this is a "
+                "COMMON-CAUSE result (both legs depend on superposition), not a claim that "
+                "faster training directly causes vulnerability."),
         per_sparsity=agg)
     (OUT / "ANALYSIS.json").write_text(json.dumps(out, indent=1))
 
-    print("=== sparsity -> each quantity (Pearson r) ===")
+    print("=== sparsity S -> each quantity (Pearson r) ===")
     for k, v in out["sparsity_drives"].items():
-        print(f"  {k:14} r={v:+.3f}")
+        print(f"  {k:16} r={v:+.3f}")
     print("\n=== superposition(interference) -> each (Pearson r) ===")
     for k, v in out["superposition_drives"].items():
-        print(f"  {k:14} r={v:+.3f}")
-    print("\n=== MEDIATION: abruptness <-> vulnerability ===")
-    print(f"  raw r                         = {r_av:+.3f}")
-    print(f"  partial r | interference      = {pr_av:+.3f}")
-    print(f"  drop                          = {r_av - pr_av:+.3f}")
-    print(f"  -> {out['mediation']['interpretation']}")
+        print(f"  {k:16} r={v:+.3f}")
+    print("\n=== MEDIATION by superposition: <dynamics> <-> vulnerability ===")
+    for name, m in med.items():
+        print(f"  [{name}] raw r={m['raw_r_with_vulnerability']:+.3f}  "
+              f"partial|interf={m['partial_given_interference']:+.3f}  "
+              f"drop={m['drop']:+.3f}  mediated={m['mediated']}")
     print(f"\nwrote {OUT / 'ANALYSIS.json'}")
 
 

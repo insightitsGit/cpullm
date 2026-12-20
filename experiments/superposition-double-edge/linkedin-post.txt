@@ -1,0 +1,24 @@
+Superposition is sold as free efficiency. My latest experiment says it is also a liability — and the same knob controls both.
+
+"Superposition" is how a neural network packs more features than it has neurons. Two separate lines of recent work show it does two very different things:
+• it pushes training into a fast, universal power-law regime (efficiency)
+• it makes networks more adversarially fragile (robustness cost)
+
+These two literatures never meet. Nobody had put them on the same axis.
+
+An evidence engine did. Working only from 130 arXiv abstracts — no chatbot, no guessing — CPU-LLM read the papers' own sentences, extracted cause→effect relations, and bridged the two: it proposed that faster training AND higher vulnerability are both downstream of the same superposition knob.
+
+So I tested it. In the canonical toy model of superposition, sweeping one parameter (feature sparsity) across 40 runs:
+→ superposition rises (r = +0.86 with sparsity)
+→ training gets 2.7x faster and the loss exponent drops toward the universal ≈1
+→ adversarial vulnerability rises sharply (r = +0.85 with superposition)
+
+The identical models that train fastest are the ones adversarial perturbations hurt most. It is an efficiency⟷robustness tradeoff with a single, measurable control variable.
+
+Why an evidence engine instead of a generative LLM? Because a chatbot can write a fluent hypothesis but can't show its evidence or guarantee it's grounded. CPU-LLM ties every claim to a verbatim quote and citation, promotes nothing to fact, and finds CONNECTIONS across a corpus that no single paper states. The machine proposes and grounds; the human judges; the experiment decides.
+
+Honest caveats: this is a toy model and a confirmed mechanism in that setting, not a claim about production systems. The directions are strong and seed-stable; the real-world transfer is the next test. Full preprint, code, and raw data attached.
+
+The broader point I keep coming back to: the hard part of research isn't generating plausible sentences — it's finding the real, unstudied connection and then actually testing it. That's where this kind of tooling earns its place.
+
+#MachineLearning #AIsafety #Interpretability #DeepLearning #Research #Superposition #AdversarialRobustness

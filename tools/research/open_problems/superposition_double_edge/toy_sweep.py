@@ -32,8 +32,8 @@ torch.set_num_threads(4)
 N_FEATURES = 40
 M_HIDDEN = 10
 IMPORTANCE_DECAY = 0.9
-STEPS = 12000
-BATCH = 2048
+STEPS = 6000
+BATCH = 1024
 LR = 1e-3
 EPS_ADV = 0.1          # L2 perturbation budget for the adversarial probe
 REPR_THRESH = 0.5      # a feature is "represented" if ||W_i||^2 exceeds this
@@ -143,18 +143,23 @@ def main():
     seeds = [0, 1, 2, 3, 4]
     runs = []
     t0 = time.time()
+    meta = dict(n_features=N_FEATURES, m_hidden=M_HIDDEN, importance_decay=IMPORTANCE_DECAY,
+                steps=STEPS, batch=BATCH, lr=LR, eps_adv=EPS_ADV, repr_thresh=REPR_THRESH,
+                sparsities=sparsities, seeds=seeds)
+    total = len(sparsities) * len(seeds)
     for S in sparsities:
         for sd in seeds:
             r = train_once(S, sd)
             runs.append(r)
-            print(f"S={S:<5} seed={sd}  interf={r['interference']:.3f} fpd={r['fpd']:.2f} "
-                  f"t95={r['t95']:<5} abrupt={r['abruptness']:.3f} vuln={r['vulnerability']:.3f} "
-                  f"sens={r['sensitivity']:.3f} alpha={r['power_law_alpha']}")
-    meta = dict(n_features=N_FEATURES, m_hidden=M_HIDDEN, importance_decay=IMPORTANCE_DECAY,
-                steps=STEPS, batch=BATCH, lr=LR, eps_adv=EPS_ADV, repr_thresh=REPR_THRESH,
-                sparsities=sparsities, seeds=seeds, seconds=round(time.time() - t0, 1))
-    (OUT / "SWEEP.json").write_text(json.dumps(dict(meta=meta, runs=runs), indent=1))
-    print(f"\nwrote {OUT / 'SWEEP.json'}  ({meta['seconds']}s)")
+            print(f"[{len(runs)}/{total}] S={S:<5} seed={sd}  interf={r['interference']:.3f} "
+                  f"fpd={r['fpd']:.2f} t95={r['t95']:<5} abrupt={r['abruptness']:.3f} "
+                  f"vuln={r['vulnerability']:.3f} sens={r['sensitivity']:.3f} "
+                  f"alpha={r['power_law_alpha']}", flush=True)
+            # incremental write: nothing is lost if interrupted
+            meta["seconds"] = round(time.time() - t0, 1)
+            meta["completed"] = len(runs)
+            (OUT / "SWEEP.json").write_text(json.dumps(dict(meta=meta, runs=runs), indent=1))
+    print(f"\nwrote {OUT / 'SWEEP.json'}  ({meta['seconds']}s, {len(runs)} runs)", flush=True)
 
 
 if __name__ == "__main__":

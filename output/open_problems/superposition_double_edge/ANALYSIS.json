@@ -1,0 +1,253 @@
+{
+ "n_runs": 40,
+ "sparsity_drives": {
+  "interference": 0.8637022374108148,
+  "abruptness": -0.7624476422712081,
+  "vulnerability": 0.5358647582879545,
+  "sensitivity": -0.8250797098485556,
+  "t95": -0.9139538795599806,
+  "power_law_alpha": -0.9782354008199986
+ },
+ "superposition_drives": {
+  "abruptness": -0.3879217197680882,
+  "vulnerability": 0.8453345001145168,
+  "sensitivity": -0.9400194331679959,
+  "t95": -0.770036012749873,
+  "power_law_alpha": -0.8464782365770243
+ },
+ "mediation": {
+  "speed": {
+   "raw_r_with_vulnerability": 0.5305580685077411,
+   "partial_given_interference": -0.3531822578430712,
+   "drop": 0.8837403263508123,
+   "r_with_interference": 0.770036012749873,
+   "mediated": false
+  },
+  "neg_alpha": {
+   "raw_r_with_vulnerability": 0.5339491142556991,
+   "partial_given_interference": -0.6384751073111621,
+   "drop": 1.1724242215668612,
+   "r_with_interference": 0.8464782365770243,
+   "mediated": false
+  },
+  "abruptness": {
+   "raw_r_with_vulnerability": -0.017865295681068184,
+   "partial_given_interference": 0.6296846985594806,
+   "drop": -0.6475499942405488,
+   "r_with_interference": -0.3879217197680882,
+   "mediated": false
+  }
+ },
+ "headline": "Feature sparsity is a single knob that simultaneously buys faster, more universal training dynamics (t95 down, alpha->1) AND higher adversarial vulnerability, with both legs strongly tracking the degree of superposition (interference) -- a common-cause efficiency<->robustness double edge.",
+ "caveat": "The direct speed<->vulnerability correlation is modest (r~0.53) and does not survive partialling out interference (the partial is unstable / flips because alpha and interference are collinear, |r|~0.85). So this is a COMMON-CAUSE result (both legs depend on superposition), not a claim that faster training directly causes vulnerability.",
+ "per_sparsity": {
+  "0.0": {
+   "interference": [
+    0.010787588777020574,
+    0.0068899019696337166
+   ],
+   "abruptness": [
+    0.8836358387748833,
+    0.043055414267640715
+   ],
+   "vulnerability": [
+    1.3548966535381624e-06,
+    5.2638113655112555e-06
+   ],
+   "sensitivity": [
+    0.0004459262127056718,
+    1.7400465565713228e-06
+   ],
+   "t95": [
+    859.4,
+    59.4090902135355
+   ],
+   "power_law_alpha": [
+    1.7580302779503367,
+    0.08246446096794158
+   ]
+  },
+  "0.3": {
+   "interference": [
+    0.01596130058169365,
+    0.005176147146886091
+   ],
+   "abruptness": [
+    0.7257003528164324,
+    0.03622345131013705
+   ],
+   "vulnerability": [
+    4.609948446159251e-05,
+    1.6297901478840286e-05
+   ],
+   "sensitivity": [
+    0.0005138837150298059,
+    2.6261322567828468e-06
+   ],
+   "t95": [
+    592.6,
+    32.76949801263364
+   ],
+   "power_law_alpha": [
+    1.5791540144818879,
+    0.04382644027630068
+   ]
+  },
+  "0.5": {
+   "interference": [
+    0.24241112768650055,
+    0.06219494972955739
+   ],
+   "abruptness": [
+    0.6154750999829899,
+    0.02450260585073076
+   ],
+   "vulnerability": [
+    0.00974416509270668,
+    0.0031164823395041607
+   ],
+   "sensitivity": [
+    0.0004994940827600658,
+    7.194200523268448e-06
+   ],
+   "t95": [
+    484.4,
+    29.27524551562292
+   ],
+   "power_law_alpha": [
+    1.221692106802572,
+    0.026601507187437052
+   ]
+  },
+  "0.7": {
+   "interference": [
+    0.7580575346946716,
+    0.05410376461300528
+   ],
+   "abruptness": [
+    0.5208911144194059,
+    0.0137216664427946
+   ],
+   "vulnerability": [
+    0.05130511000752449,
+    0.00783060605519588
+   ],
+   "sensitivity": [
+    0.00040450102533213795,
+    2.119872180778056e-05
+   ],
+   "t95": [
+    496.0,
+    52.291490703555205
+   ],
+   "power_law_alpha": [
+    1.0447049595034623,
+    0.0357749623451696
+   ]
+  },
+  "0.8": {
+   "interference": [
+    0.9080059647560119,
+    0.02773963476514903
+   ],
+   "abruptness": [
+    0.5224032568082922,
+    0.02878805120998531
+   ],
+   "vulnerability": [
+    0.06079738438129425,
+    0.0045523724058108865
+   ],
+   "sensitivity": [
+    0.0002843066875357181,
+    1.1738997765551252e-05
+   ],
+   "t95": [
+    451.2,
+    74.18733045473465
+   ],
+   "power_law_alpha": [
+    0.95982627809011,
+    0.045348127867793415
+   ]
+  },
+  "0.9": {
+   "interference": [
+    1.1413277506828308,
+    0.08840783829580082
+   ],
+   "abruptness": [
+    0.5382614299607001,
+    0.020030756534354686
+   ],
+   "vulnerability": [
+    0.07748448625206947,
+    0.01856728601944205
+   ],
+   "sensitivity": [
+    0.00014359471388161182,
+    8.980708869739514e-06
+   ],
+   "t95": [
+    432.2,
+    54.48816385234503
+   ],
+   "power_law_alpha": [
+    0.9525376968353463,
+    0.03907303863142589
+   ]
+  },
+  "0.95": {
+   "interference": [
+    1.6357408046722413,
+    0.09632122545962546
+   ],
+   "abruptness": [
+    0.6009602776514711,
+    0.030267703473191965
+   ],
+   "vulnerability": [
+    0.22959593534469605,
+    0.023455984271433552
+   ],
+   "sensitivity": [
+    8.439101366093382e-05,
+    3.01179776119041e-06
+   ],
+   "t95": [
+    346.0,
+    15.349267083479914
+   ],
+   "power_law_alpha": [
+    0.8818471008380943,
+    0.02383682379656942
+   ]
+  },
+  "0.99": {
+   "interference": [
+    2.3866520881652833,
+    0.043998886231255925
+   ],
+   "abruptness": [
+    0.6566710856384343,
+    0.046668516788606264
+   ],
+   "vulnerability": [
+    0.9912776470184326,
+    0.09615159577393904
+   ],
+   "sensitivity": [
+    2.6969604004989377e-05,
+    2.389515219670758e-06
+   ],
+   "t95": [
+    313.8,
+    9.744742172063866
+   ],
+   "power_law_alpha": [
+    0.7958408473064863,
+    0.016605766337879822
+   ]
+  }
+ }
+}

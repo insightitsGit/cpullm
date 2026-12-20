@@ -36,7 +36,8 @@ links to its code (in `tools/research/open_problems/`) and raw run-data (in
 |---|---|---|---|
 | [grokking-muon-misalignment](grokking-muon-misalignment/) | AI / training dynamics | **Empirical finding** — Muon ~2× more robust to misalignment than AdamW; confirmed + robustness-tested (30 runs) | PDF + LinkedIn |
 | [nfat5-salt-glucose-vsmc-senescence](nfat5-salt-glucose-vsmc-senescence/) | Biomedicine | **Unverified hypothesis** — salt × hyperglycemia may compound on VSMC senescence via NFAT5; novelty survived web check | PDF + LinkedIn |
-| [ai-training-dynamics-scan](ai-training-dynamics-scan/) | AI / training dynamics | **Honest negative** — double descent, neural collapse, edge of stability, superposition (+re-anchors) produced no grokking-quality testable lead | README |
+| [superposition-double-edge](superposition-double-edge/) | AI / interpretability | **Empirical finding (toy)** — feature sparsity jointly drives faster training AND adversarial vulnerability via superposition; the engine bridged two separate literatures, prototype confirmed | PDF + LinkedIn |
+| [ai-training-dynamics-scan](ai-training-dynamics-scan/) | AI / training dynamics | **Honest negative + method** — gated per-topic re-runs; coverage gate validated; 4 convergent re-derivations logged as engine-validity wins | README |
 
 ### Supporting runs & negative results (raw data in `output/open_problems/`)
 These earned their keep by mapping where the engine works and where it does not:
@@ -55,6 +56,11 @@ These earned their keep by mapping where the engine works and where it does not:
   and false-positive calibration for the novelty oracle.
 - **Valuable-leads dossier** (`VALUABLE-LEADS.md`) — the triaged leads with Deepen
   receipts and the rejected cross-organism false-positive.
+- **Discovery protocol** (`DISCOVERY-PROTOCOL.md`) — the standardized isolated per-topic
+  pipeline with a retrieval coverage gate (run one topic per process).
+- **Hypothesis ledger** (`HYPOTHESIS-LEDGER.md`) — all surfaced hypotheses with a
+  novelty/testability verdict each, plus the engine-validity scoreboard (convergent
+  re-derivations of real published results count as wins, not failures).
 
 ## Adding a new experiment
 
