@@ -266,3 +266,7 @@ budget/cancel/repeat and renderer dropping "if/may/not". Require zero
 unsupported factual clauses in controlled outputs, independent precision/
 recall for admitted conclusions and missing-condition identification, and
 source/budget telemetry. Do not promote until independently reviewed.
+
+## Gap-closure implementation plan
+
+See [SUN_WISDOM_GAP_IMPLEMENTATION_V0.1.md](SUN_WISDOM_GAP_IMPLEMENTATION_V0.1.md) for all eight work packages and initial controlled contextual-reference/source-exception increments.
