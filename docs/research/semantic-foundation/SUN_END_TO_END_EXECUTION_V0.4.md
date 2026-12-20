@@ -264,3 +264,7 @@ preservation. Targeted unit tests exercise standalone denial/no app.ask,
 postings deletion/ACL/version, relation-role filtering and exact lexical hop
 hydration. Larger-scale latency/storage and independent accuracy testing remain
 necessary before enabling or promoting. No claim of solving all 24 goals.
+
+## PrismWisdom / Group D (v0.6 design amendment)
+
+See [PRISM_WISDOM_DESIGN_V0.1.md](PRISM_WISDOM_DESIGN_V0.1.md) for conditional intelligence, uncertainty-driven exploration, vocabulary AND relation grounding rooted in authorized Group B evidence, A/C/D authority, shared execution budgets, existing node and realizer reuse, and remaining gaps. This is a design-only extension; neither production nor standalone Wisdom execution is implemented yet. SUN remains the language/logic compiler and the original engine remains authoritative.
