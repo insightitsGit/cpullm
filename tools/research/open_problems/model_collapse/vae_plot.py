@@ -45,7 +45,7 @@ ax1.axhline(LN10, color=GREY, ls=":", lw=1.4)
 ax1.text(GEN - 1, LN10 - 0.07, "all 10 digits (ln 10)", ha="right", va="top", fontsize=8, color=GREY)
 ax1.set_xlabel("generation (retrained on own output)")
 ax1.set_ylabel("digit-mode entropy  (nats)")
-ax1.set_title("A. Only pure replacement (γ = 0)\nloses the digit modes")
+ax1.set_title("A. Replacement AND a tiny real\nfraction (2%) lose the digit modes")
 ax1.legend(frameon=False, fontsize=8.5, loc="lower left")
 ax1.grid(alpha=0.25); ax1.set_ylim(-0.1, LN10 + 0.15)
 
@@ -57,7 +57,7 @@ for key, (col, lab) in STYLE.items():
     ax2.plot(gens, m, "o-", color=col, lw=2.2, ms=5, label=lab)
 ax2.set_xlabel("generation")
 ax2.set_ylabel("surviving digit modes  (of 10)")
-ax2.set_title("B. Replacement collapses to a\nsingle digit; any real data holds")
+ax2.set_title("B. A sufficient real fraction (≥10%)\nor accumulation holds the modes")
 ax2.grid(alpha=0.25); ax2.set_ylim(0, 10.5)
 ax2.legend(frameon=False, fontsize=8.5, loc="lower left")
 
@@ -78,8 +78,9 @@ ax3.set_xticks(range(10))
 ax3.legend(frameon=False, fontsize=8.5)
 ax3.grid(alpha=0.25, axis="y")
 
-fig.suptitle("Model collapse on a real VAE (MNIST): the knife-edge at γ = 0 reproduces empirically",
-             fontsize=12.5, y=1.02)
+fig.suptitle("Model collapse on a real VAE (MNIST): replacement collapses, accumulation preserves — "
+             "but a tiny real fraction is not enough",
+             fontsize=12.0, y=1.02)
 fig.tight_layout()
 fig.savefig(OUT / "fig_vae_collapse.png", dpi=150, bbox_inches="tight")
 print("wrote fig_vae_collapse.png")

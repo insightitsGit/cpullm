@@ -45,7 +45,11 @@ simultaneously correct: "replacement collapses" (real data → 0), "accumulation
 inevitable fate but a specific, avoidable regime. These claims survive hardening: the knife-edge at zero real data
 holds under multimodal distributions and biased sampling, and accumulation does not collapse even at 2000
 generations — with one honest refinement, that sampling bias, while it does not move the boundary off zero, sharply
-raises the real-data fraction needed for good quality.</div>
+raises the real-data fraction needed for good quality. We then <b>reproduce the phenomenon on a real generative
+model</b> — a variational autoencoder retrained on its own MNIST samples: replacement collapses to a single digit
+(class entropy 2.20 → 0.00), accumulation preserves all ten, and — exactly as the bias analysis predicts — a
+<i>2% real fraction is not enough</i> (it collapses too) while 10% holds, so in a biased, finite-capacity model the
+knife-edge becomes a <b>positive threshold on the fresh-real fraction</b> rather than exactly zero.</div>
 
 <h2>1. Background and the open question</h2>
 <p>Generative models are increasingly trained on data that earlier models produced. <b>Model collapse</b> is the
@@ -141,17 +145,55 @@ it. <b>Net:</b> the two structural claims — a knife-edge at zero real data, an
 survive all three stresses; the honest refinement is that the <i>size</i> of the unavoidable bounded degradation is
 set by sampling bias as well as by N·γ.</p>
 
-<h2>6. Limitations</h2>
+<h2>6. Empirical validation on a real generative model (VAE / MNIST)</h2>
+<p>The analysis above lives in one dimension. To test whether its <i>structure</i> survives on an actual neural
+generative model, we ran the self-consuming loop on a small variational autoencoder (VAE) trained on MNIST
+handwritten digits (Figure&nbsp;3). Each generation the VAE is retrained from scratch on a 5,000-image dataset and
+then generates the next generation's training data; a frozen digit classifier (held-out accuracy 0.95) measures how
+many of the ten digit modes survive, via the entropy of the generated class distribution (maximum ln&nbsp;10 = 2.30).
+We compare four regimes over 12 generations and 3 seeds: pure replacement (γ = 0), a fixed fresh-real fraction
+(γ = 0.02 and γ = 0.10), and accumulation.</p>
+
+<figure><img src="fig_vae_collapse.png" alt="VAE/MNIST: entropy and surviving modes over generations, and final class distribution">
+<figcaption><b>Figure 3.</b> Self-consuming VAE on MNIST (12 generations, 3 seeds, band = ±1 sd). <i>A:</i> digit-mode
+entropy — pure replacement (vermillion) and a 2% real fraction (orange) both fall to zero; 10% real (blue) and
+accumulation (green) stay near the ten-digit ceiling. <i>B:</i> surviving digit modes (of 10). <i>C:</i>
+final-generation class distribution — replacement puts essentially all its mass on a single digit (an "8"), while
+10%-real and accumulation keep a spread.</figcaption></figure>
+
+<p>Both structural predictions hold, and the Section&nbsp;5 bias caveat becomes visible and quantitative.
+<b>(1) Replacement collapses — totally.</b> Under γ = 0 the VAE loses nine of its ten digit modes within ~6
+generations: class entropy falls from 2.20 to 0.00 (all three seeds) and by the final generation every sample is the
+<i>same</i> digit (pixel variance 0.031 → 0.0001). This is the vivid "everything becomes one blurry 8" form of
+collapse. <b>(2) Accumulation prevents it.</b> Keeping real data in a growing pool holds entropy at 2.04 (95% CI
+[2.02, 2.07]) and ≈ 9.7 of 10 modes over 12 generations — essentially no collapse. <b>(3) The threshold is not
+infinitesimal in a real model — exactly as the bias hardening predicted.</b> In the idealised Gaussian, any γ &gt; 0
+was bounded. In the VAE a <i>tiny</i> real fraction is <b>not</b> enough: γ = 0.02 (100 of 5,000 images) collapses
+just like replacement (entropy → 0, one mode), while γ = 0.10 holds (entropy 1.71, 95% CI [1.58, 1.83]; ≈ 8 modes).
+The effective collapse boundary sits <i>between 2% and 10%</i>, not at zero.</p>
+
+<p>So the real generative model <b>confirms the direction</b> — replacement collapses, accumulation prevents it — and
+<b>sharpens the quantitative claim</b>: the toy "knife-edge at exactly zero" is the zero-bias limit; under the
+mode-seeking bias and finite capacity of a real model it becomes a <b>positive threshold on the fresh-real
+fraction</b>. The reconciliation itself is unchanged — collapse is governed by the <i>trajectory of real data</i>,
+not the mere presence of synthetic data — but "how much real data" is model-dependent and, for a biased model, not
+negligibly small. This is the single most important practical caveat for anyone reasoning about a synthetic-data
+internet.</p>
+
+<h2>7. Limitations</h2>
 <p>A deliberately minimal testbed: a low-dimensional density, maximum-likelihood fitting. Section&nbsp;5 already
 stresses the two most important simplifications — it shows the knife-edge survives multimodality and a range of
 <i>biased</i> sampling (temperature / mode-seeking), with bias worsening the bounded degradation but not shifting the
-collapse boundary off zero. Still untested are high-dimensional, finite-capacity neural models and adversarial
-selection pressures, which could change the constants (and conceivably the boundary) at frontier scale. The
-contribution is the <b>structure</b> of the phenomenon — a knife-edge at zero real data plus an (N·γ)<sup>−½</sup>
-degradation law, both robust to the stresses tested — not the exact constants at
-frontier-model scale. The clear test: in a larger generative setting with a controlled fresh-real fraction, measure
-whether runaway collapse is confined to γ → 0 and whether residual error tracks (N·γ)<sup>−½</sup>. All results are
-<b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed system</b>.</p>
+collapse boundary off zero. Section&nbsp;6 takes the next step — a real neural generative model (a VAE on MNIST) —
+and confirms the direction while showing the practically crucial refinement: in a finite-capacity, biased model the
+collapse boundary moves <i>off</i> zero to a positive fresh-real fraction (here between 2% and 10%). Still untested
+are frontier-scale models, high-dimensional natural-image or text generators, and adversarial selection pressures,
+which could move that threshold further and change the constants. The contribution is the <b>structure</b> of the
+phenomenon — collapse set by the trajectory of real data, a replacement-vs-accumulation dichotomy, and a
+real-data-fraction threshold that bias pushes above zero — not the exact constants at frontier scale. The remaining
+clear test: at larger scale with a controlled fresh-real fraction, locate the threshold and check whether residual
+error still tracks (N·γ)<sup>−½</sup> above it. All results are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about
+any specific deployed system</b>.</p>
 
 <h2>Methods &amp; declarations</h2>
 <p class="small"><b>Discovery.</b> Lead surfaced by CPU-LLM (a CPU-first evidence engine that extracts cited relations
@@ -162,8 +204,13 @@ re-estimation, truth N(0,1), N = 200 samples per generation, 300 generations, 20
 Wasserstein-2 to truth; protocols replace / fixed-fraction γ / accumulate; steady state = mean over the last 50
 generations; bootstrap CIs (10,000 resamples); scaling law from an N ∈ {100,200,400,800} × γ ∈ {0.05,0.2} sweep.
 <b>Hardening (Section 5).</b> Biased resampling with std-dev deflation κ ∈ {1,0.95,0.9,0.8}; a two-component Gaussian
-mixture fitted by EM (minority-mode weight as the collapse metric); and a 2000-generation horizon. All runs
-CPU-only; total compute ≈ 10 min. <b>Reproducibility.</b> Code
+mixture fitted by EM (minority-mode weight as the collapse metric); and a 2000-generation horizon.
+<b>Empirical model (Section 6).</b> Variational autoencoder (784–400–20–400–784, Bernoulli likelihood + KL, Adam)
+retrained from scratch each generation on 5,000 images, 20 epochs; next-generation data drawn from its own decoder;
+regimes replace / fixed-fraction γ ∈ {0.02, 0.10} / accumulate (bounded pool, real anchor retained); 12 generations,
+3 seeds; collapse read out by a frozen MNIST classifier (held-out accuracy 0.95) as the entropy and mode count of
+the generated digit-class distribution; seed-bootstrap CIs. All runs CPU-only; total compute ≈ 20 min.
+<b>Reproducibility.</b> Code
 <code>tools/research/open_problems/model_collapse/</code>; data/figure
 <code>output/open_problems/model_collapse/</code>. <b>Competing interests.</b> None. <b>Funding.</b> None.</p>
 

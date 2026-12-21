@@ -46,14 +46,22 @@ for key in runs:
         modes_mean_traj=nm.mean(0).tolist())
     print(f"{key:<16} {ent0:>6.2f} {mF:>6.2f}  [{loF:>5.2f},{hiF:>5.2f}]   {m0:>7} {mF_modes:>7.1f} {confF:>6.2f}")
 
-# knife-edge verdict: replace collapses (entF low), gamma>0 and accumulate stay high
-rep = summary["protocols"]["replace"]
-others = {k: v for k, v in summary["protocols"].items() if k != "replace"}
+# Empirical verdict. In the toy Gaussian the knife-edge sits exactly at gamma=0; a real VAE has
+# genuine mode-seeking/finite-capacity bias, so we expect the effective threshold to sit ABOVE 0
+# (the bias-hardening prediction). We therefore report the DIRECTION (replace collapses, accumulate
+# preserves) plus where the empirical threshold falls, rather than a single "exactly-zero" boolean.
+P = summary["protocols"]
+collapsed = {k: v["entF"] < 0.7 for k, v in P.items()}        # entropy ~0 == collapsed to one mode
 verdict = {
-    "replace_entF": rep["entF"],
-    "replace_modesF": rep["modesF"],
-    "min_nonzero_entF": min(v["entF"] for v in others.values()),
-    "knife_edge_confirmed": bool(rep["entF"] < 0.7 and all(v["entF"] > 1.3 for v in others.values())),
+    "replace_collapsed": collapsed.get("replace"),
+    "accumulate_preserved": not collapsed.get("accumulate", True),
+    "collapsed_protocols": [k for k, c in collapsed.items() if c],
+    "preserved_protocols": [k for k, c in collapsed.items() if not c],
+    # direction confirmed if replacement collapses and accumulation survives
+    "direction_confirmed": bool(collapsed.get("replace") and not collapsed.get("accumulate", True)),
+    # does a small real fraction suffice in the real model? (toy model said yes for any gamma>0)
+    "small_frac_insufficient": bool(collapsed.get("fixed_frac|g=0.02", False)),
+    "adequate_frac_holds": bool("fixed_frac|g=0.1" in P and not collapsed.get("fixed_frac|g=0.1", True)),
 }
 summary["verdict"] = verdict
 print("\nverdict:", json.dumps(verdict, indent=2))

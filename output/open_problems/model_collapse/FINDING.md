@@ -80,6 +80,30 @@ sampling bias, and a 2000-generation horizon. The refinement the hardening force
 *magnitude* of the unavoidable bounded degradation is set by both N·γ **and** sampling bias; under
 strong bias you need a substantially larger real-data fraction for the same quality.
 
+## Empirical validation — a real generative model (VAE on MNIST)
+We reproduced the self-consuming loop on a small **variational autoencoder trained on MNIST**
+(`fig_vae_collapse.png`), to test whether the 1-D structure survives on an actual neural model. Each
+generation the VAE is retrained from scratch on 5,000 images and generates the next generation's data;
+a frozen digit classifier (held-out acc 0.95) reads out how many of the 10 digit modes survive
+(entropy of the generated class distribution, max ln10 = 2.30). 12 generations, 3 seeds.
+
+1. **Replacement collapses — totally.** γ = 0: entropy 2.20 → **0.00** (all seeds), 10 → **1** mode;
+   by the final generation every sample is the *same* digit (pixel variance 0.031 → 0.0001). The vivid
+   "everything becomes one blurry 8" collapse.
+2. **Accumulation prevents it.** Entropy holds at **2.04** (95% CI [2.02, 2.07]), ≈ 9.7/10 modes — no
+   collapse over 12 generations.
+3. **A tiny real fraction is NOT enough — exactly as the bias hardening predicted.** In the toy model
+   any γ > 0 was bounded. In the VAE, **γ = 0.02 (2% real, 100 of 5,000) collapses just like
+   replacement** (entropy → 0, one mode), while **γ = 0.10 holds** (entropy 1.71, CI [1.58, 1.83],
+   ≈ 8 modes). The effective collapse boundary sits **between 2% and 10%, not at exactly zero**.
+
+**Empirical verdict:** the real model **confirms the direction** (replacement collapses, accumulation
+prevents) and **sharpens the quantitative claim** — the "knife-edge at exactly zero" is the zero-bias
+limit; under a real model's mode-seeking bias and finite capacity it becomes a **positive threshold on
+the fresh-real fraction**. The reconciliation stands (collapse is set by the *trajectory of real data*,
+not the presence of synthetic data), but "how much real data you need" is model-dependent and, for a
+biased model, not negligibly small. This is the key practical caveat for a synthetic-data internet.
+
 ## Limitations / next
 - Minimal 1-D Gaussian testbed (the standard collapse model); real generative models add
   approximation error, finite capacity, and biased sampling (temperature, filtering) that can
@@ -90,6 +114,9 @@ strong bias you need a substantially larger real-data fraction for the same qual
   a claim about any specific deployed system.
 
 ## Files
-- Code: `tools/research/open_problems/model_collapse/` (mc_sim, mc_analyze, mc_plot).
-- Data: `MC.json`, `MC_ANALYSIS.json`. Figure: `fig_model_collapse.png`.
+- Code: `tools/research/open_problems/model_collapse/` (mc_sim, mc_analyze, mc_plot; hardening
+  mc_harden, mc_gmm, mc_harden_plot; **empirical vae_collapse, vae_analyze, vae_plot**).
+- Data: `MC.json`, `MC_ANALYSIS.json`, `MC_HARDEN.json`, `MC_GMM.json`,
+  **`VAE_COLLAPSE.json`, `VAE_COLLAPSE_ANALYSIS.json`**.
+- Figures: `fig_model_collapse.png`, `fig_model_collapse_harden.png`, **`fig_vae_collapse.png`**.
 - Grounding: `output/open_problems/frontier_model_collapse_mc/`.

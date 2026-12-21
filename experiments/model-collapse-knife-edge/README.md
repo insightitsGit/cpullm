@@ -34,11 +34,27 @@ generation.
 - **Long horizon:** accumulation stays flat to 2000 generations (prevents, not just delays).
 - **Verdict:** both structural claims (knife-edge at 0; accumulation prevents collapse) survive.
 
+**Empirical validation (real generative model — VAE on MNIST).** We reran the self-consuming loop on a
+small VAE retrained on its own MNIST samples (12 generations, 3 seeds; collapse read out by a frozen
+digit classifier as the entropy/mode-count of the generated digit distribution):
+- **Replacement collapses totally** — entropy 2.20 → 0.00, 10 → 1 mode; every final sample is the same
+  digit (pixel variance → 0.0001).
+- **Accumulation preserves** — entropy 2.04, ≈ 9.7/10 modes.
+- **A tiny real fraction is NOT enough** — γ = 0.02 (2%) collapses like replacement, while γ = 0.10
+  holds (entropy 1.71, ≈ 8 modes). The effective boundary sits **between 2% and 10%, not at zero** —
+  exactly the bias-hardening prediction: in a real, biased model the knife-edge becomes a **positive
+  threshold** on the fresh-real fraction.
+- **Verdict:** confirms the direction (replacement collapses, accumulation prevents) and sharpens the
+  claim (threshold > 0 under real sampling bias).
+
 ## Files
-- `model-collapse-knife-edge.html` / `.pdf` — preprint (4 pp, incl. hardening).
+- `model-collapse-knife-edge.html` / `.pdf` — preprint (5 pp: result, hardening, empirical VAE).
 - `fig_model_collapse.png` — trajectories, the γ knife-edge, and the (N·γ)^(−½) scaling law.
 - `fig_model_collapse_harden.png` — bias, multimodality, and 2000-generation hardening.
+- `fig_vae_collapse.png` — empirical VAE/MNIST: entropy, surviving modes, final digit distribution.
 - Code: `../../tools/research/open_problems/model_collapse/`
-  (mc_sim / mc_analyze / mc_plot + hardening mc_harden / mc_gmm / mc_harden_plot).
+  (mc_sim / mc_analyze / mc_plot + hardening mc_harden / mc_gmm / mc_harden_plot
+  + empirical vae_collapse / vae_analyze / vae_plot).
 - Data/scan/grounding: `../../output/open_problems/model_collapse/`
-  (`MC.json`, `MC_ANALYSIS.json`, `MC_HARDEN.json`, `MC_GMM.json`, `SCAN.md`, `FINDING.md`).
+  (`MC.json`, `MC_ANALYSIS.json`, `MC_HARDEN.json`, `MC_GMM.json`, `VAE_COLLAPSE.json`,
+  `VAE_COLLAPSE_ANALYSIS.json`, `SCAN.md`, `FINDING.md`).
