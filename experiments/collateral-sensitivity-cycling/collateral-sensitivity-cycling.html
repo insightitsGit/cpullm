@@ -42,7 +42,11 @@ collateral kill is made stronger (≈+0.04 for collateral kill 1.5→8.0), becau
 dominant clone, making the collateral extra-kill redundant. Escape evolution (generalist resistance) erodes all
 strategies: above a threshold escape rate every protocol fails. The model thus reconciles the split and suggests a
 testable reframing — much of the clinical promise of "collateral-sensitivity cycling" may be attributable to
-resistance steering, not collateral sensitivity per se.</div>
+resistance steering, not collateral sensitivity per se. <b>Hardening the result across 2–4 drugs and a cross-
+resistance parameter χ maps the boundary precisely:</b> CS stays redundant with steering whenever resistance is
+drug-specific (χ = 0, every drug count), but becomes genuinely valuable — a <b>+0.10 to +0.17</b> cure-probability
+gain over steering (CIs exclude 0) — once there are <b>≥3 drugs <i>and</i> cross-resistance</b> blunts the cheap
+non-resisted switch. Neither condition alone suffices; with two drugs the gap is exactly zero at every χ.</div>
 
 <h2>1. Background and the open question</h2>
 <p>Antibiotic resistance is a leading global-health threat, and sequential drug schedules are an appealing way to
@@ -113,14 +117,50 @@ to be killed anyway. The actionable reframing: the lever worth optimising may be
 switching</b>, which needs only the identity of the dominant resistance — not a measured, repeatable collateral-
 sensitivity network, which is expensive to characterise and, per this model, contributes little beyond the switch.</p>
 
-<h2>5. Limitations</h2>
-<p>A deliberately minimal model: two drugs, one escape route, symmetric all-or-none CS, synthetic growth/kill/cost
-parameters, well-mixed population, no pharmacokinetics or dose structure, no multi-step or heteroresistance. The
-steering-vs-CS balance could shift with more drugs (steering has more choices, but so does CS), asymmetric or
-graded CS, or standing cross-resistance. The claim is therefore a <b>mechanistic hypothesis with a clear test</b>,
-not a clinical recommendation: in a 3–4 drug in-vitro evolution experiment, compare resistance-steered switching
-(ignoring measured CS) against CS-optimised schedules; this model predicts a small gap. All results are
-<b>UNVERIFIED_HYPOTHESIS</b> and <b>not clinical advice</b>.</p>
+<h2>5. Hardening: where collateral sensitivity stops being redundant</h2>
+<p>The two-drug null invites an obvious objection: with only two drugs, "switch to the collaterally-sensitive drug"
+and "switch to the non-resisted drug" are necessarily the same action, so CS <i>must</i> look redundant. We therefore
+generalised the model to <b>D ∈ {2, 3, 4} drugs</b> and added a <b>cross-resistance</b> parameter <b>χ</b>:
+resistance to one drug confers partial protection <code>KILL·(1−χ)</code> against the others. We fixed CS
+repeatability at its best case (p = 1) and compared CS-informed cycling directly against <b>resistance steering</b>
+— switching to a random drug the dominant clone does <i>not</i> resist, the move that did all the work above.</p>
+
+<figure><img src="fig_cs_multidrug.png" alt="CS minus steering vs cross-resistance for 2, 3, 4 drugs">
+<figcaption><b>Figure 2.</b> <i>A:</i> the gain of CS-informed cycling <i>over resistance steering</i> as a function
+of cross-resistance χ, for 2 / 3 / 4 drugs (300 seeds, bands = 95% CI). With 2 drugs the two rules are identical, so
+the gap is pinned at zero for every χ; with ≥3 drugs the gap is ≈0 when resistance is drug-specific (χ = 0) but
+climbs to +0.10–0.17 once cross-resistance sets in. <i>B:</i> mechanism at D = 4 — as χ rises, random and steering
+cure rates fall away while CS-informed switching holds up, because only CS keeps selecting a drug that still
+works.</figcaption></figure>
+
+<table>
+<tr><th>CS-informed − steering (cure prob)</th><th>D = 2</th><th>D = 3</th><th>D = 4</th></tr>
+<tr><td>χ = 0.0 (drug-specific resistance)</td><td>+0.00</td><td>−0.01</td><td>+0.01</td></tr>
+<tr><td>χ = 0.3</td><td>+0.00</td><td>+0.01</td><td>+0.03</td></tr>
+<tr><td>χ = 0.6</td><td>+0.00</td><td><b>+0.10</b> [0.06, 0.15]</td><td><b>+0.17</b> [0.12, 0.23]</td></tr>
+<tr><td>χ = 0.9</td><td>+0.00</td><td><b>+0.15</b> [0.09, 0.22]</td><td><b>+0.12</b> [0.05, 0.19]</td></tr>
+</table>
+
+<p>Two conditions must hold together for collateral sensitivity to earn its name. <b>(i) At least three drugs:</b>
+with two, steering and CS pick the same drug and the gap is exactly zero at every χ. <b>(ii) Cross-resistance:</b>
+when resistance is drug-specific (χ = 0) a random non-resisted drug clears the clone just as well, so CS adds
+nothing even with four drugs — the two-drug null <i>generalises</i>. It is only when cross-resistance makes a random
+non-resisted switch itself partially ineffective that the collaterally-sensitive drug — which reliably kills —
+carries information steering lacks. This sharpens, rather than overturns, Section 4: the "it's mostly steering"
+result is correct and is a boundary case; the regime where CS genuinely matters is <b>≥3 drugs with
+cross-resistance</b>, which also locates Nichol's "CS matters" findings and Roemhild's "modest, CS-independent"
+findings on opposite sides of a single boundary.</p>
+
+<h2>6. Limitations</h2>
+<p>Still a deliberately minimal model: symmetric all-or-none CS, one escape route, synthetic growth/kill/cost
+parameters, uniform cross-resistance χ, well-mixed population, no pharmacokinetics or dose structure, no multi-step
+or heteroresistance. The hardening shows the steering-vs-CS balance <i>does</i> shift with drug count and
+cross-resistance, exactly as anticipated; asymmetric or graded CS maps and empirical cross-resistance matrices
+remain untested. The claim is therefore a <b>mechanistic hypothesis with a clear test</b>, not a clinical
+recommendation: in a 3–4 drug in-vitro evolution experiment with measured cross-resistance, compare
+resistance-steered switching (ignoring measured CS) against CS-optimised schedules; this model predicts the gap is
+near zero without cross-resistance and grows with it. All results are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not
+clinical advice</b>.</p>
 
 <h2>Methods &amp; declarations</h2>
 <p class="small"><b>Discovery.</b> Lead surfaced by CPU-LLM (a CPU-first evidence engine that extracts cited

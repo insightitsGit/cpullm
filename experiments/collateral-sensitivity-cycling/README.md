@@ -21,8 +21,21 @@ steering; this reconciles the split literature and *explains* why the empirical 
 modest. Testable reframing: resistance-steered switching should nearly match CS-optimised
 schedules in multi-drug in-vitro evolution.
 
+**Hardening (2–4 drugs × cross-resistance χ).** The boundary where CS stops being redundant:
+- **Drug-specific resistance (χ = 0): CS redundant for every drug count** — the 2-drug null
+  *generalizes* to 3 and 4 drugs; any non-resisted switch clears the clone.
+- **Cross-resistance + ≥3 drugs: CS becomes valuable** — CS-informed − steering grows to
+  **+0.10 [0.06, 0.15]** (D=3, χ=0.6) and **+0.17 [0.12, 0.23]** (D=4, χ=0.6), CIs exclude 0.
+- **With 2 drugs the gap is exactly 0 at every χ** (steering and CS pick the same drug).
+- **Both conditions are required**; neither alone suffices. Mechanism: under cross-resistance a
+  random non-resisted drug is itself partially resisted, so only the collaterally-sensitive drug
+  reliably kills — CS supplies information steering lacks.
+
 ## Files
-- `collateral-sensitivity-cycling.html` / `.pdf` — preprint (3 pp).
+- `collateral-sensitivity-cycling.html` / `.pdf` — preprint (4 pp, incl. hardening section).
 - `fig_cs_cycling.png` — escape erosion + steering/CS decomposition.
-- Code: `../../tools/research/open_problems/amr_collateral_sensitivity/`.
-- Data/scan/grounding: `../../output/open_problems/amr_collateral_sensitivity/`.
+- `fig_cs_multidrug.png` — the 2–4 drug × cross-resistance boundary (hardening).
+- Code: `../../tools/research/open_problems/amr_collateral_sensitivity/`
+  (`cs_sim`/`cs_analyze`/`cs_plot` + hardening `cs_multidrug`/`cs_multidrug_analyze`/`cs_multidrug_plot`).
+- Data/scan/grounding: `../../output/open_problems/amr_collateral_sensitivity/`
+  (`CS*.json`, `CS_MULTIDRUG*.json`).
