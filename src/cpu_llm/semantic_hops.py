@@ -168,6 +168,47 @@ def _causal_panel(root, rows, scope, store):
     return None
 
 
+def retrieve_semantic_target(app, question, scenario, task, *, scope, prior, expand, limit, round_no):
+    """One candidate-only lookup for trusted reasoning orchestration.
+
+    The caller owns the shared hop/time/row budget. No facts or decisions
+    are admitted here. Every caller must use the original scoped verifier.
+    """
+    from cpu_llm.sun_deep_trace import lookup,event as trace_event
+    query=task["query"]
+    if (task.get("reasoning_admission") is not False or not isinstance(query,str)
+            or not query.strip() or len(query)>500 or app.guard.check(query).decision!="allow"):
+        return [],dict(status="guard_or_invalid_target",sources=[],index_write=False,promotion="blocked"),0
+    graph=app.knowledge_graph
+    refs=[]
+    if task["kind"] in {"kb_lexicon_lookup","semantic_blueprint_lookup"}:
+        refs=(graph.blueprint_candidates(task,allowed=scope,limit=TOP_K) if task["kind"]=="semantic_blueprint_lookup" else graph.lexicon_candidates(query,allowed=scope,limit=TOP_K))
+        expected={r["document_id"]:r["source_sha256"] for r in refs
+                  if source_allowed(r["document_id"],scope)}
+        hydrated=app.index.current_chunks_by_ids(list(expected)) if expected else []
+        hits=[r for r in hydrated if r.get("document_id") in expected and
+              isinstance(r.get("chunk_text"),str) and sha256(r["chunk_text"].encode()).hexdigest()==expected[r["document_id"]]]
+    elif scope is None:
+        hits=app.index.search(query,top_k=TOP_K,as_of=None)
+    else:
+        hits=app.index.search_allowed(query,set(scope),top_k=TOP_K,as_of=None)
+    hits=[r for r in hits if source_allowed(r.get("document_id",""),scope)]
+    lookup("hop_search",query,hits,round=round_no,task_kind=task["kind"],top_k=TOP_K)
+    # Keep the original question/scenario attached to the target so
+    # ambiguous foundation aliases do not drive context-free activation.
+    activation=" ".join((question, scenario, query))
+    if app.guard.check(activation).decision=="allow":
+        hits,resonance=recall_for_sun(app,activation,hits,allowed=scope,
+            prior=prior,limit=limit)
+    else:
+        resonance=dict(status="guard_blocked",sources=[],index_write=False,promotion="blocked")
+    intent=app.index.intent_for(query)
+    trace_event("hop_intent_call",round=round_no,status="returned")
+    hits=expand(app,query,hits,allowed=scope,as_of=None,intent=intent)
+    lookup("hop_graph_hydration",query,hits,round=round_no)
+    return [r for r in hits if source_allowed(r.get("document_id",""),scope)],resonance,len(refs)
+
+
 def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, expand, verify=None, language_plan=None, semantic=None, semantic_contract=None):
     """Use existing VectorPrism, graph hydration, and logical binding.
 
@@ -247,32 +288,9 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
                 continue
             used.add(key)
             searches+=1
-            if task["kind"] in {"kb_lexicon_lookup","semantic_blueprint_lookup"}:
-                refs=(graph.blueprint_candidates(task,allowed=scope,limit=TOP_K) if task["kind"]=="semantic_blueprint_lookup" else graph.lexicon_candidates(query,allowed=scope,limit=TOP_K))
-                expected={r["document_id"]:r["source_sha256"] for r in refs
-                          if source_allowed(r["document_id"],scope)}
-                hydrated=app.index.current_chunks_by_ids(list(expected)) if expected else []
-                hits=[r for r in hydrated if r.get("document_id") in expected and
-                      isinstance(r.get("chunk_text"),str) and sha256(r["chunk_text"].encode()).hexdigest()==expected[r["document_id"]]]
-            elif scope is None:
-                hits=app.index.search(query,top_k=TOP_K,as_of=None)
-            else:
-                hits=app.index.search_allowed(query,set(scope),top_k=TOP_K,as_of=None)
-            hits=[r for r in hits if source_allowed(r.get("document_id",""),scope)]
-            lookup("hop_search",query,hits,round=round_no,task_kind=task["kind"],top_k=TOP_K)
-            # Keep the original question/scenario attached to the target so
-            # ambiguous foundation aliases do not drive context-free activation.
-            activation=" ".join((question, scenario, query))
-            if app.guard.check(activation).decision=="allow":
-                hits,resonance=recall_for_sun(app,activation,hits,allowed=scope,
-                    prior=by_id.values(),limit=min(MAX_HOP,MAX_ROWS-len(by_id),
-                    MAX_NEW_ROWS-len(receipt["new_sources"])))
-            else:
-                resonance=dict(status="guard_blocked",sources=[],index_write=False,promotion="blocked")
-            intent=app.index.intent_for(query)
-            trace_event("hop_intent_call",round=round_no,status="returned")
-            hits=expand(app,query,hits,allowed=scope,as_of=None,intent=intent)
-            lookup("hop_graph_hydration",query,hits,round=round_no)
+            hits,resonance,postings=retrieve_semantic_target(app,question,scenario,task,
+                scope=scope,prior=by_id.values(),expand=expand,round_no=round_no,
+                limit=min(MAX_HOP,MAX_ROWS-len(by_id),MAX_NEW_ROWS-len(receipt["new_sources"])))
             new=[]
             for hit in hits:
                 doc,text=hit.get("document_id"),hit.get("chunk_text")
@@ -293,7 +311,7 @@ def run_semantic_hops(app, question, scenario, rows, root, binding, *, allowed, 
             retained={r["document_id"] for r in new}
             resonance["sources"]=[r for r in resonance["sources"] if r["document_id"] in retained]
             receipt["rounds"].append(dict(round=round_no,task=task,new_sources=new,resonance=resonance))
-            if task["kind"]=="semantic_blueprint_lookup":trace_event("blueprint_lookup",round=round_no,postings=len(refs),hydrated=len(hits),new_sources=len(new),reasoning_admission=False)
+            if task["kind"]=="semantic_blueprint_lookup":trace_event("blueprint_lookup",round=round_no,postings=postings,hydrated=len(hits),new_sources=len(new),reasoning_admission=False)
         if not fresh and os.getenv("CPU_LLM_SEMANTIC_CHAIN")!="1":
             if not pending or searches>=MAX_SEARCHES:
                 break

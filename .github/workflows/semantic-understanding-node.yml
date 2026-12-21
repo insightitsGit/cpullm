@@ -39,7 +39,7 @@ jobs:
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e . pytest
       - run: |
-          python -m pytest -o addopts='' -q tests/test_semantic_blueprint_references.py tests/test_semantic_blueprint_composition.py tests/test_semantic_blueprint.py tests/test_sun_structural_compiler.py tests/test_sun_relation_compiler.py tests/test_sun_modal_binding.py tests/test_semantic_contract.py tests/test_semantic_understanding_node.py tests/test_semantic_root_profile.py tests/test_semantic_hops.py tests/test_semantic_resonance.py tests/test_semantic_language_plan.py tests/test_structured_query.py tests/test_prism_wisdom.py tests/test_contextual_logic_binding.py tests/test_sun_contextual_rules.py tests/test_sun_standalone.py tests/test_sun_grounding.py tests/test_compositional_semantics.py tests/test_semantic_chain.py tests/test_semantic_diagnostics.py tests/test_request_planner.py tests/test_request_context_handoff.py tests/test_historical_standalone_probe.py tests/test_clarification.py
+          python -m pytest -o addopts='' -q tests/test_sun_original_overlay.py tests/test_semantic_blueprint_references.py tests/test_semantic_blueprint_composition.py tests/test_semantic_blueprint.py tests/test_sun_structural_compiler.py tests/test_sun_relation_compiler.py tests/test_sun_modal_binding.py tests/test_semantic_contract.py tests/test_semantic_understanding_node.py tests/test_semantic_root_profile.py tests/test_semantic_hops.py tests/test_semantic_resonance.py tests/test_semantic_language_plan.py tests/test_structured_query.py tests/test_prism_wisdom.py tests/test_contextual_logic_binding.py tests/test_sun_contextual_rules.py tests/test_sun_standalone.py tests/test_sun_grounding.py tests/test_compositional_semantics.py tests/test_semantic_chain.py tests/test_semantic_diagnostics.py tests/test_request_planner.py tests/test_request_context_handoff.py tests/test_historical_standalone_probe.py tests/test_clarification.py
           python -m pytest -o addopts='' -q tests/test_eligible_retrieval.py tests/test_relations.py tests/test_knowledge_graph.py tests/test_semantic_foundation.py tests/test_qualified_relations.py tests/test_reasoning_context.py
           CPU_LLM_LOGICAL_COMPILER=1 CPU_LLM_SEMANTIC_QUERY_GRAPH=1 python -m pytest -o addopts='' -q tests/test_condition_binding.py tests/test_semantic_query_graph.py tests/test_logical_compiler.py
   native:
@@ -164,6 +164,13 @@ jobs:
           HISTORICAL_PROMPT_MODE: legacy_scenario
           CPU_LLM_SCENARIO_EVIDENCE: '1'
         run: python output/ai-discovery/policy-revisions/probe-historical-ingestion.py
+      - name: Original scenario plus SUN overlay on exact original-layout index
+        if: always() && steps.warm-model.outcome == 'success'
+        env:
+          HISTORICAL_PROMPT_MODE: original_sun_overlay
+          CPU_LLM_SCENARIO_EVIDENCE: '1'
+          CPU_LLM_SUN_ORIGINAL_OVERLAY: '1'
+        run: python output/ai-discovery/policy-revisions/probe-historical-ingestion.py
       - name: Explicit context handoff on isolated original-layout index
         if: always() && steps.warm-model.outcome == 'success'
         env:
@@ -246,6 +253,8 @@ jobs:
             build/historical-ingestion/receipt.json
             build/historical-ingestion-historical/receipt.json
             build/historical-ingestion-legacy_scenario/receipt.json
+            build/historical-ingestion-original_sun_overlay/receipt.json
+            build/historical-ingestion-original_sun_overlay/overlay-traces.jsonl
             build/historical-ingestion-handoff/receipt.json
             build/historical-ingestion-handoff_shadow/receipt.json
             build/historical-ingestion-standalone_grouped/receipt.json

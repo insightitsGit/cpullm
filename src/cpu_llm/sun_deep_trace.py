@@ -172,13 +172,13 @@ class DeepTrace:
 
 def traced_scenario(fn):
     @wraps(fn)
-    def run(app,original,plan,context,options):
-        if os.getenv('CPU_LLM_SEMANTIC_NODE')!='1' or os.getenv('CPU_LLM_SUN_DEEP_TRACE')!='1':
-            return fn(app,original,plan,context,options)
+    def run(app,original,plan,context,options,**kwargs):
+        if (kwargs.get('overlay_rows') is None and os.getenv('CPU_LLM_SEMANTIC_NODE')!='1') or os.getenv('CPU_LLM_SUN_DEEP_TRACE')!='1':
+            return fn(app,original,plan,context,options,**kwargs)
         trace=DeepTrace(None if context is None else context.allowed_sources,os.getenv('CPU_LLM_SUN_TRACE_WORDS')=='1')
         token=_ACTIVE.set(trace)
         try:
-            result=fn(app,original,plan,context,options)
+            result=fn(app,original,plan,context,options,**kwargs)
             trace.emit('response_gate',status=result.get('answer_status'),proof_verified=bool((result.get('condition_binding') or {}).get('proof_verified')))
             result.setdefault('semantic_diagnostics',dict(schema='sun-stage-trace-v1',promotion='blocked',index_write=False,events=[],omitted_events=0))['deep_trace']=trace.public()
             return result

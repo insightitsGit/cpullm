@@ -66,8 +66,9 @@ def main():
     archive=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(archive)
     mode=os.getenv("HISTORICAL_PROMPT_MODE","structured")
-    assert mode in {"structured","historical","legacy_scenario","handoff","handoff_shadow","standalone_grouped","standalone_grouped_modal"}
+    assert mode in {"structured","historical","legacy_scenario","handoff","handoff_shadow","standalone_grouped","standalone_grouped_modal","original_sun_overlay"}
     standalone=mode.startswith("standalone_grouped")
+    overlay=mode=="original_sun_overlay"
     out=Path("build/historical-ingestion" if mode=="structured" else "build/historical-ingestion-"+mode)
     out.mkdir(parents=True,exist_ok=True)
     shared=Path("build/semantic-understanding-node")
@@ -114,8 +115,10 @@ def main():
     # Each arm uses a fresh namespace and identical archived source bytes.
     assert os.getenv("CPU_LLM_SEMANTIC_NODE")==("1" if mode=="handoff_shadow" or standalone else "0")
     assert os.getenv("CPU_LLM_CONTEXT_HANDOFF","0")==("1" if mode.startswith("handoff") else "0")
-    assert os.getenv("CPU_LLM_SCENARIO_EVIDENCE")==("1" if mode=="legacy_scenario" else "0")
+    assert os.getenv("CPU_LLM_SCENARIO_EVIDENCE")==("1" if mode in {"legacy_scenario","original_sun_overlay"} else "0")
     assert os.getenv("CPU_LLM_SUN_MODAL_BINDING","0")==("1" if mode=="standalone_grouped_modal" else "0")
+    if overlay:
+        (out/"overlay-traces.jsonl").write_text("",encoding="utf-8")
     if standalone:
         (out/"standalone-traces.jsonl").write_text("",encoding="utf-8")
     with Appliance(namespace="historical-ingestion-layout-"+mode,state_dir=out/"state",
@@ -147,6 +150,9 @@ def main():
                     traces.write(json.dumps(dict(id=q["id"],receipt=shadow),default=str)+"\n")
                 print("HISTORICAL_STANDALONE_CASE="+json.dumps(item,default=str),flush=True)
                 continue
+            if overlay:
+                from cpu_llm.sun_original_overlay import snapshot, run_overlay
+                original_snapshot=snapshot(app,caller)
             result=app.ask(context,caller=caller,**({"session_id":q["id"]} if mode=="historical" else {}))
             elapsed=round((time.monotonic()-start)*1000,3)
             passages=result.get("passages") or []
@@ -191,6 +197,27 @@ def main():
                 native_contract_sha256=sha256(json.dumps(
                     native_contract,sort_keys=True,default=str).encode()).hexdigest(),
                 wall_ms=elapsed)
+            if overlay:
+                from unittest.mock import patch
+                # Independent candidate scoring only after original inference.
+                with patch.object(app.resonance,"ingest",side_effect=AssertionError("overlay write")) as write, \
+                     patch.object(app.resonance,"record_co_activation",side_effect=AssertionError("overlay link")) as link, \
+                     patch.object(app.resonance,"sleep",side_effect=AssertionError("overlay consolidation")) as sleep:
+                    overlay_start=time.monotonic()
+                    repair=run_overlay(app,context,result,context=caller,original_snapshot=original_snapshot)
+                    assert not (write.called or link.called or sleep.called)
+                assert repair["promotion"]=="blocked" and repair["index_write"] is False
+                decision=repair["candidate_decision"]
+                verified=repair["verifier_replayed_candidate"]
+                assert (decision in {"yes","no","conditional"}) if verified else decision is None
+                ids=(repair.get("shadow") or {}).get("source_ids",[])
+                assert all(doc in current and source_allowed(doc,scope) for doc in ids)
+                item.update(overlay_status=repair["status"],overlay_verified=verified,
+                    overlay_decision=decision,overlay_exact=bool(verified and decision==expected_label),
+                    overlay_evidence_recall=archive.evidence_coverage([current[doc] for doc in ids],gold),
+                    overlay_wall_ms=round((time.monotonic()-overlay_start)*1000,3))
+                with (out/"overlay-traces.jsonl").open("a",encoding="utf-8") as traces:
+                    traces.write(json.dumps(dict(id=q["id"],receipt=repair),default=str)+"\n")
             report["cases"].append(item);save()
             print("HISTORICAL_LAYOUT_CASE="+json.dumps(item),flush=True)
     rows=report["cases"]
@@ -234,6 +261,22 @@ def main():
         sun_statuses=dict(Counter(str(r["sun_status"]) for r in rows)),
         prompt_mode=mode,historical_reviewed_accuracy_comparable=False)
     save()
+    if overlay:
+        base=json.loads((out.parent/"historical-ingestion-legacy_scenario"/"receipt.json").read_text())
+        by_id={r["id"]:r for r in base["cases"]}
+        assert len(rows)==24 and set(by_id)=={r["id"] for r in rows}
+        parity={r["id"]:r["native_contract_sha256"]==by_id[r["id"]]["native_contract_sha256"] for r in rows}
+        report["shadow_parity"]=parity
+        report["summary"].update(original_contract_preserved=sum(parity.values()),
+            overlay_statuses=dict(Counter(r["overlay_status"] for r in rows)),
+            overlay_verified=sum(r["overlay_verified"] for r in rows),
+            overlay_exact=sum(r["overlay_exact"] for r in rows),
+            overlay_wrong=sum(r["overlay_verified"] and not r["overlay_exact"] for r in rows),
+            newly_resolved_shadow=sum(not r["exact"] and r["overlay_exact"] for r in rows),
+            overlay_evidence_recall=mean("overlay_evidence_recall"))
+        save()
+        assert all(parity.values()), "original scenario contract changed"
+        print("HISTORICAL_ORIGINAL_SUN_SUMMARY="+json.dumps(report["summary"]),flush=True)
     if mode=="handoff_shadow":
         baseline=json.loads((out.parent/"historical-ingestion-handoff"/"receipt.json").read_text())
         by_id={r["id"]:r for r in baseline["cases"]}

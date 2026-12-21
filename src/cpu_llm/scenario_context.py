@@ -74,14 +74,15 @@ def _condition_text(atom):
 from cpu_llm.sun_deep_trace import traced_scenario,lookup,event as trace_event
 
 @traced_scenario
-def execute_scenario(app, original, plan, context, options):
+def execute_scenario(app, original, plan, context, options, *, overlay_rows=None):
     from cpu_llm.pipeline import _with_graph_paragraphs
     from cpu_llm.semantic_foundation import relation_context
     allowed=None if context is None else context.allowed_sources
     as_of=options.get("as_of")
     question=plan["question"]
+    sun = overlay_rows is not None or os.getenv("CPU_LLM_SEMANTIC_NODE")=="1"
     diagnostics=None
-    if os.getenv("CPU_LLM_SEMANTIC_NODE")=="1" and os.getenv("CPU_LLM_SUN_TRACE")=="1":
+    if sun and os.getenv("CPU_LLM_SUN_TRACE")=="1":
         from cpu_llm.semantic_diagnostics import SemanticDiagnostics,row_refs
         diagnostics=SemanticDiagnostics()
         diagnostics.emit("scenario_admission",status="accepted",source_scope="restricted" if allowed is not None else "unrestricted")
@@ -104,41 +105,58 @@ def execute_scenario(app, original, plan, context, options):
     passages={}
     scores={}
     full_tensor=None
-    for query in queries:
-        tensor=app.index.encode_query(query) if enhanced else None
-        if enhanced:trace_event("encode_query",variant=queries.index(query),status="returned")
-        if query==full:
-            full_tensor=tensor
-        if allowed is None:
-            rows=app.index.search(query,top_k=10,as_of=as_of,**({"query_tensor":tensor} if enhanced else {}))
-        else:
-            rows=app.index.search_allowed(query,set(allowed),top_k=10,as_of=as_of,**({"query_tensor":tensor} if enhanced else {}))
-        authorized_rows=keep_allowed(rows,allowed)
-        lookup("base_search",query,authorized_rows,variant=queries.index(query),top_k=10)
-        if diagnostics:
-            diagnostics.emit("retrieval",variant=queries.index(query),query_sha256=sha256(query.encode()).hexdigest(),
-                             returned=len(authorized_rows),sources=row_refs(authorized_rows,allowed))
-        for rank,row in enumerate(authorized_rows,1):
-            doc=row["document_id"]
-            passages.setdefault(doc,row)
-            scores[doc]=scores.get(doc,0)+1/(60+rank)
-    intent=app.index.intent_for(full,**({"query_tensor":full_tensor} if enhanced else {}))
-    trace_event("intent_call",status="returned",foundation_present=bool(intent.get("foundation")))
-    base=[passages[doc] for doc in sorted(scores,key=lambda d:(-scores[d],d))[:10]]
+    if overlay_rows is not None:
+        # Trusted, already checked original evidence. Do not rerun base search.
+        base=list(overlay_rows)
+        intent=app.index.intent_for(full)
+        lookup("original_engine_handoff",full,base)
+    else:
+        for query in queries:
+            tensor=app.index.encode_query(query) if enhanced else None
+            if enhanced:trace_event("encode_query",variant=queries.index(query),status="returned")
+            if query==full:
+                full_tensor=tensor
+            if allowed is None:
+                rows=app.index.search(query,top_k=10,as_of=as_of,**({"query_tensor":tensor} if enhanced else {}))
+            else:
+                rows=app.index.search_allowed(query,set(allowed),top_k=10,as_of=as_of,**({"query_tensor":tensor} if enhanced else {}))
+            authorized_rows=keep_allowed(rows,allowed)
+            lookup("base_search",query,authorized_rows,variant=queries.index(query),top_k=10)
+            if diagnostics:
+                diagnostics.emit("retrieval",variant=queries.index(query),query_sha256=sha256(query.encode()).hexdigest(),
+                                 returned=len(authorized_rows),sources=row_refs(authorized_rows,allowed))
+            for rank,row in enumerate(authorized_rows,1):
+                doc=row["document_id"]
+                passages.setdefault(doc,row)
+                scores[doc]=scores.get(doc,0)+1/(60+rank)
+        intent=app.index.intent_for(full,**({"query_tensor":full_tensor} if enhanced else {}))
+        trace_event("intent_call",status="returned",foundation_present=bool(intent.get("foundation")))
+        base=[passages[doc] for doc in sorted(scores,key=lambda d:(-scores[d],d))[:10]]
     # SUN must consume original sense-specific recall before graph hydration.
     # The legacy scenario interceptor stays unchanged; no mutable resonance ranking.
     initial=base
     resonance=None
     section=None
-    if os.getenv("CPU_LLM_SEMANTIC_NODE")=="1":
+    if sun:
         from cpu_llm.semantic_resonance import recall_for_sun
         initial,resonance=recall_for_sun(app,full,base,allowed=allowed,as_of=as_of)
     hits=_with_graph_paragraphs(app,full,initial,allowed=allowed,as_of=as_of,intent=intent)
     lookup("graph_hydration",full,hits)
     hits=keep_allowed(hits,allowed)
-    if os.getenv("CPU_LLM_SEMANTIC_NODE")=="1":
+    if sun:
         from cpu_llm.semantic_hops import MAX_ROWS
-        hits=hits[:MAX_ROWS]
+        if overlay_rows is not None:
+            # Preserve existing engine order and bytes even if hydration reorders.
+            seeds={r["document_id"]:r for r in base}
+            merged=dict(seeds)
+            for row in hits:
+                doc=row["document_id"]
+                if doc in seeds and row["chunk_text"]!=seeds[doc]["chunk_text"]:
+                    raise ValueError("overlay source changed")
+                merged[doc]=row
+            hits=list(merged.values())[:MAX_ROWS]
+        else:
+            hits=hits[:MAX_ROWS]
         from cpu_llm.compositional_semantics import enabled
         if enabled():
             from cpu_llm.semantic_section_scope import hydrate_section_candidates
@@ -166,7 +184,7 @@ def execute_scenario(app, original, plan, context, options):
                 status="retrieved_candidate_not_proof"))
     result=dict(message=original,original_message=original,tenant_id=app.tenant_id,
         status=status,answer_status=status,answer=None,needs_clarification=False,audit_passed=False,
-        scenario_context=plan,scenario_retrieval=dict(base_ids=[r["document_id"] for r in base],strategy="reciprocal_rank_fusion_top10"),passages=hits,related=[],answer_evidence=[],supporting_evidence=evidence,
+        scenario_context=plan,scenario_retrieval=dict(base_ids=[r["document_id"] for r in base],strategy="original_engine_handoff" if overlay_rows is not None else "reciprocal_rank_fusion_top10"),passages=hits,related=[],answer_evidence=[],supporting_evidence=evidence,
         relation_context=packet,reply=dict(answer_status=status,text=(
             "I retrieved potentially relevant source passages, but cannot establish a decision from the supplied scenario and verified rules."
             if hits else "I could not retrieve relevant source evidence to establish a decision.")))
@@ -198,7 +216,7 @@ def execute_scenario(app, original, plan, context, options):
             diagnostics.emit("source_graph",graphs=graphs[:40],alignments=len(semantic['advisory_alignments']))
     # SUN alone gets the advisory root projection of the already-read graph.
     # No extra index, model, proof call or modification of legacy retrieval.
-    if enhanced and os.getenv("CPU_LLM_SEMANTIC_NODE")=="1" and getattr(app,"foundation",None) is not None:
+    if enhanced and sun and getattr(app,"foundation",None) is not None:
         try:
             from cpu_llm.semantic_root_profile import build_root_profile
             result["semantic_root_profile"]=build_root_profile(semantic,question,plan["scenario"],stored,hits,
@@ -206,7 +224,7 @@ def execute_scenario(app, original, plan, context, options):
         except Exception as error:
             result["semantic_root_profile"]=dict(status="unavailable",error_kind=type(error).__name__,
                 reasoning_admission=False,index_write=False)
-    if enhanced and os.getenv("CPU_LLM_SEMANTIC_NODE")=="1":
+    if enhanced and sun:
         try:
             from cpu_llm.semantic_language_plan import build_language_plan
             language=build_language_plan(question,plan["scenario"],semantic,stored,hits,scope=allowed,
@@ -230,7 +248,7 @@ def execute_scenario(app, original, plan, context, options):
             result["semantic_language_plan"]=dict(status="unavailable",error_kind=type(error).__name__,
                 reasoning_admission=False,promotion="blocked",index_write=False)
     contract=None
-    if enhanced and os.getenv("CPU_LLM_SEMANTIC_NODE")=="1" and os.getenv("CPU_LLM_STIR_CONTRACT")=="1":
+    if enhanced and sun and os.getenv("CPU_LLM_STIR_CONTRACT")=="1":
         try:
             from cpu_llm.semantic_contract import build
             contract=build(question,plan["scenario"],semantic,stored,hits,scope=allowed,
@@ -334,7 +352,7 @@ def execute_scenario(app, original, plan, context, options):
                 reply=dict(answer_status="conflicting",text="The supplied assumptions or retrieved rules conflict; no decision is established."))
     # Optional knowledge-directed second pass. Keep the first provider result
     # and every original answer/proof field intact; extra evidence is shadow only.
-    if (os.getenv("CPU_LLM_SEMANTIC_NODE")=="1" and os.getenv("CPU_LLM_SEMANTIC_HOPS")=="1"
+    if (sun and os.getenv("CPU_LLM_SEMANTIC_HOPS")=="1"
             and as_of is None and enhanced and result["answer_status"] in {"partial","insufficient_evidence"}
             and result.get("semantic_root_profile",{}).get("status")=="advisory_only"):
         try:
