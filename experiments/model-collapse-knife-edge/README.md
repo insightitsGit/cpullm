@@ -24,8 +24,21 @@ is safe (real data persists), a little synthetic hurts (bounded degradation, not
 is not inevitable — it's an avoidable regime, and the lever is a guaranteed floor of real data per
 generation.
 
+**Hardening (3 stress tests — is it real?).**
+- **Multimodal:** with a 2-mode truth, the rare mode vanishes at γ=0 (weight 0.27/0.5) and is
+  preserved by any γ>0 — knife-edge survives in its "rare events disappear" form.
+- **Biased sampling (decisive):** deflating resampling spread by κ<1 does **not** create a critical
+  fraction — collapse still only at γ=0 — but it sharply lowers the quality plateau (κ=0.9, γ=5%:
+  std 0.46 vs 0.96 unbiased). Honest refinement: avoidability boundary stays at 0, but the real-data
+  fraction needed for good *quality* rises with bias.
+- **Long horizon:** accumulation stays flat to 2000 generations (prevents, not just delays).
+- **Verdict:** both structural claims (knife-edge at 0; accumulation prevents collapse) survive.
+
 ## Files
-- `model-collapse-knife-edge.html` / `.pdf` — preprint (3 pp).
+- `model-collapse-knife-edge.html` / `.pdf` — preprint (4 pp, incl. hardening).
 - `fig_model_collapse.png` — trajectories, the γ knife-edge, and the (N·γ)^(−½) scaling law.
-- Code: `../../tools/research/open_problems/model_collapse/` (mc_sim / mc_analyze / mc_plot).
-- Data/scan/grounding: `../../output/open_problems/model_collapse/` (`MC*.json`, `SCAN.md`, `FINDING.md`).
+- `fig_model_collapse_harden.png` — bias, multimodality, and 2000-generation hardening.
+- Code: `../../tools/research/open_problems/model_collapse/`
+  (mc_sim / mc_analyze / mc_plot + hardening mc_harden / mc_gmm / mc_harden_plot).
+- Data/scan/grounding: `../../output/open_problems/model_collapse/`
+  (`MC.json`, `MC_ANALYSIS.json`, `MC_HARDEN.json`, `MC_GMM.json`, `SCAN.md`, `FINDING.md`).

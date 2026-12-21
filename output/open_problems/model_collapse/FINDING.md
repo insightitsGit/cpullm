@@ -53,6 +53,33 @@ causes collapse" (bounded degradation, reframed) and "accumulation is safe" (kee
 "replacement collapses" (sends real data to zero) are all true at once. Collapse is not inevitable;
 it is a specific, avoidable regime.
 
+## Hardening — stress-testing whether the finding is real (3 tests)
+We attacked the three ways the result could be a toy-model artifact (`fig_model_collapse_harden.png`).
+
+1. **Multimodal distribution (is the knife-edge a unimodal artifact?).** Truth = a 2-mode Gaussian
+   mixture; collapse is now the vivid kind — a *rare mode vanishing*. The minority-mode weight (true
+   0.5) erodes to **0.27 at γ = 0** (≈half the rare mode gone) but is **preserved by any γ > 0**
+   (0.38 → 0.46 as γ rises; accumulation 0.47). The knife-edge survives, in its "rare events
+   disappear" form.
+2. **Biased sampling (the decisive test).** Real models don't sample perfectly; we deflate the
+   resampling std-dev by κ < 1 (temperature / mode-seeking). Result: **bias does NOT create a
+   positive critical fraction — the knife-edge stays exactly at γ = 0** for every κ tested
+   (1.0, 0.95, 0.9, 0.8); at γ = 0 the model collapses to zero variance at every κ, and any γ > 0 is
+   still bounded. **But bias is a strong amplifier of the *degradation*:** the quality plateau drops
+   sharply (κ = 0.9 at γ = 5% retains std 0.46, versus 0.96 unbiased), so the real-data fraction
+   needed for *good quality* rises steeply with bias even though the *avoidability* boundary stays at
+   zero. This is the honest refinement: "any real data prevents runaway collapse" holds, but "how
+   much real data you need for acceptable quality" is bias-dependent.
+3. **Long horizon (does accumulation only delay?).** Running to **2000 generations**, accumulation
+   stays flat (std 1.001, no drift) while replacement collapses to std ≈ 0 — so in this model
+   accumulation genuinely *prevents* collapse rather than postponing it.
+
+**Hardened verdict:** the two structural claims — (i) runaway collapse is a knife-edge at exactly
+zero real data, and (ii) accumulation prevents rather than delays it — **survive** multimodality,
+sampling bias, and a 2000-generation horizon. The refinement the hardening forces is that the
+*magnitude* of the unavoidable bounded degradation is set by both N·γ **and** sampling bias; under
+strong bias you need a substantially larger real-data fraction for the same quality.
+
 ## Limitations / next
 - Minimal 1-D Gaussian testbed (the standard collapse model); real generative models add
   approximation error, finite capacity, and biased sampling (temperature, filtering) that can
