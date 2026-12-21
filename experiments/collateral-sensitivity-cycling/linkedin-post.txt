@@ -1,25 +1,27 @@
-A clever idea in antibiotic resistance is "collateral sensitivity cycling": as bacteria evolve resistance to one drug, they often get *more* vulnerable to another — so alternate drugs to trap them. But does the collateral sensitivity actually do the work, or is something simpler hiding underneath?
+What if you could point an AI at any field, have it read the literature, find a genuine open question, and come back with a reproducible article answering it — in a few hours?
 
-I used a workflow I've been building — an AI evidence engine that reads the literature and extracts cited, structured claims, paired with a reasoning model and a simulation to settle the question. The engine surfaced a real split in the field: one line of work says collateral-sensitivity cycling only helps if the effect is repeatable; another says cycling helps "independently of collateral sensitivity," and only modestly.
+That's the workflow I've been building, and the article below is one it just produced, in antibiotic resistance. But the method isn't about antibiotics. It works in any field.
 
-So I built a minimal evolutionary model to pull the two apart.
+Here's the idea. I pair two very different kinds of AI:
 
-The first result was deflating for the clever idea: with two drugs, almost all the benefit came from plain "resistance steering" — just switching off the drug the bacteria currently resist. The collateral-sensitivity part added almost nothing, because with two drugs "steer away from resistance" and "exploit collateral sensitivity" are literally the same move.
+🔹 CPU-LLM — a CPU-first evidence engine that reads real papers and extracts cited, structured claims (not vibes — actual sourced relations). It's great at finding where the literature quietly disagrees with itself.
+🔹 A reasoning LLM — which turns that tension into a sharp, testable question and designs a simulation to settle it.
 
-But that two-drug setup was a trap, so I hardened it — scaling to 3 and 4 drugs and adding cross-resistance (where resisting one drug partially protects against others). That's where the real answer appeared, and it's a clean boundary:
+Then a simulation decides the answer, with confidence intervals and honest limits. The LLM is a contributor, never the final authority.
 
-🔹 When resistance is drug-specific, collateral sensitivity stays redundant — at *any* number of drugs. Simple steering is enough.
-🔹 Collateral sensitivity only earns its keep when TWO conditions hold together: three or more drugs AND cross-resistance. Then it beats steering by a clear margin (confidence intervals excluding zero).
-🔹 Neither condition alone is enough.
+The steps, briefly:
+1️⃣ SEARCH — the evidence engine reads the field and surfaces a real, cited open question.
+2️⃣ PROTOTYPE — build a minimal simulation and actually run the experiment.
+3️⃣ ARTICLE — write it up honestly: what's supported, what isn't, what to test next.
 
-The payoff is that it reconciles the split literature — the "it barely helps" camp and the "it matters" camp turn out to be standing on opposite sides of the same line.
+The example below: "collateral-sensitivity cycling" is a clever antibiotic strategy, and the field is split on whether it works. The engine caught the split; the simulation mapped the exact boundary where the clever idea beats a much simpler one — and where it doesn't. A reconciliation of a real debate, with the receipts.
 
-Two things I care about here:
-🔹 This reframes a debate with a specific, testable boundary — not a vague "it depends."
-🔹 It's a minimal simulation and an unverified hypothesis, not clinical or treatment advice.
+Two things I always keep honest:
+🔹 Outputs are unverified hypotheses with a clear test attached — not established facts, and not professional advice.
+🔹 Everything is reproducible: code, data, figures.
 
-Full 4-page preprint + all code and data are reproducible. Happy to share.
+This runs on CPU. No giant GPU cluster. And it generalizes — materials, economics, ecology, public health, your field.
 
-Where else do we credit a sophisticated mechanism for results that a much simpler one quietly explains?
+If you'd like to try this in your own domain, I'm happy to help you set it up and walk you through the steps. Drop a comment or message me — tell me the field, and let's find an open question in it.
 
-#AntimicrobialResistance #ComputationalBiology #AIforScience #EvolutionaryBiology #OpenScience
+#AIforScience #CPULLM #ComputationalScience #OpenScience #ResearchInnovation
