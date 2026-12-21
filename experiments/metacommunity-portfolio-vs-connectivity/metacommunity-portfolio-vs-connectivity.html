@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>What stabilizes a metacommunity patch count not connectivity</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm 18mm;
+  @bottom-center { content: "Parva · What stabilizes a metacommunity: the number of patches, not how they are wired"; font-family: Georgia, serif; font-size: 8pt; color: #888; }
+  @bottom-right  { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8pt; color: #888; } }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; margin: 0; }
+h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 4pt; }
+h2 { font-size: 12pt; margin: 16pt 0 5pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }
+.sub { color: #444; font-size: 10pt; margin: 2pt 0 1pt; }
+.meta { color: #666; font-size: 9pt; margin-bottom: 10pt; }
+.abstract { background: #f6f7f9; border-left: 3px solid #0072B2; padding: 9pt 12pt; font-size: 10pt; margin: 10pt 0; }
+figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #eee; }
+figcaption { font-size: 8.8pt; color: #555; margin-top: 4pt; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9.3pt; margin: 8pt 0; }
+th, td { border: 1px solid #ddd; padding: 3pt 7pt; text-align: left; }
+th { background: #f0f2f4; }
+code { background: #f0f2f4; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+.small { font-size: 8.8pt; color: #555; }
+a { color: #0072B2; text-decoration: none; }
+.key { background:#fff8f933; border-left:3px solid #D55E00; padding:7pt 11pt; margin:9pt 0; font-size:10pt; }
+</style></head><body>
+
+<h1>What stabilizes a metacommunity: the number of asynchronous patches, not how they are wired</h1>
+<div class="sub"><b>Amin Parva</b> — Independent Researcher</div>
+<div class="meta">Correspondence: parvaamin@gmail.com · 21 December 2026 · Preprint — unverified research hypothesis, minimal ecological model · <b>Not ecological-management advice</b></div>
+
+<div class="abstract"><b>Abstract.</b> Does the temporal stability of a metacommunity depend on <i>how</i> its habitat
+patches are connected (dispersal rate, network topology) or simply on <i>how many</i> there are? Classic
+spatial-insurance theory makes connectivity central and predicts a hump-shaped dependence on dispersal, yet a
+recent model (Suzuki &amp; Economo 2024) and a 25-year grassland experiment (2024) report that metacommunity-scale
+stability is largely <i>insensitive</i> to connectivity, with patch number dominating. A CPU-first evidence engine
+(CPU-LLM) independently surfaced this shape of tension from the biodiversity–stability literature — spatial
+mechanisms that "support stability" but are "cancelled" by stressors. We resolve the split in a minimal stochastic
+metapopulation model by separating two spatial scales. <b>Dispersal strongly stabilizes individual patches</b>
+(local invariability rises <b>+2.6</b>, 95% CI [2.61, 2.62], from zero to high dispersal) — the classic effect. But
+at the whole-metacommunity scale, stability is <b>nearly insensitive to both dispersal rate and network topology</b>
+(across all rates and four topologies the regional invariability spans a <b>0.7% coefficient of variation</b>).
+Instead, regional stability is a <b>textbook √M portfolio</b> in the number of patches (log–log slope
+<b>0.499</b>, 95% CI [0.498, 0.501]; ideal statistical averaging = 0.5), and that portfolio <b>runs on
+asynchrony</b>: spatial environmental correlation collapses it (regional invariability 10.1 → 2.7 as correlation
+rises 0 → 0.9), independent of dispersal. The debate is thus a scale confusion: dispersal stabilizes locally and is
+nearly irrelevant regionally, where the lever is the number of independently fluctuating patches. This also explains
+why connectivity manipulations fail empirically — they cannot move a quantity set by patch count and asynchrony.</div>
+
+<h2>1. Background and the open question</h2>
+<p>Metacommunities — sets of local communities linked by dispersal — are a central object in both theoretical and
+conservation ecology, because fragmentation and corridor design are framed as interventions on <b>connectivity</b>.
+The <b>spatial insurance hypothesis</b> (Loreau, Mouquet &amp; Gonzalez) holds that dispersal among
+asynchronously-fluctuating patches buffers biodiversity and ecosystem functioning, with an <i>intermediate</i>
+dispersal rate maximising stability. Against this, a recent model — Suzuki &amp; Economo (<i>American Naturalist</i>,
+2024) — reports that under environmental stochasticity, network topology has little effect on metacommunity-scale
+stability, and that preventing the <i>loss of patches</i> matters more than rewiring connectivity. A 25-year
+grassland connectivity experiment (2024) likewise found little of the predicted stabilising effect. So which is the
+real driver of whole-system stability: the wiring, or the patch count?</p>
+
+<p>We reached this question reproducibly. A CPU-first evidence engine (CPU-LLM) ingested 150 PubMed abstracts on
+biodiversity–ecosystem stability, passed a coverage gate (grade B, 297 extracted relations), and repeatedly returned
+leads of one shape: a spatial mechanism "supports" stability but that support "may be cancelled" by a stressor, with
+explicit 2×2 factorial falsification tests. A web check placed this against the split above. We then built a minimal
+model to adjudicate it.</p>
+
+<h2>2. Model</h2>
+<p>M patches each follow a stochastic Ricker map, <code>x<sub>i</sub> ← x<sub>i</sub> exp(r(1 − x<sub>i</sub>/K) +
+σ ε<sub>i</sub>)</code>, coupled by dispersal of rate d over a network (complete, ring, star, or random). The
+environmental noise ε is temporally white and <b>spatially correlated</b> with correlation ρ across patches. We
+quantify stability as <b>invariability</b> (temporal mean / SD) at two scales: <b>local</b> (averaged per-patch
+invariability) and <b>regional</b> (invariability of total summed biomass). Each cell is 200 seeds; dispersal
+contrasts within a topology are paired on seed (identical noise and network), and all intervals are bootstrap 95%
+CIs. Three experiments isolate the levers: (A) dispersal × topology at fixed M; (B) number of patches M; (C)
+dispersal × environmental correlation ρ.</p>
+
+<div class="key"><b>The question made sharp.</b> "Connectivity" bundles a stabiliser (dispersal rescues failing
+patches, averages local blips) and a destabiliser (dispersal synchronises patches). "Patch number" is a separate
+statistical-averaging lever entirely. By measuring stability at the local and the regional scale under the same
+noise, we can see which lever each camp was actually holding.</div>
+
+<h2>3. Result</h2>
+<figure><img src="fig_metacommunity.png" alt="dispersal, patch count, and correlation effects on stability">
+<figcaption><b>Figure 1.</b> <i>A:</i> at fixed M = 16, regional invariability (blue) is flat across dispersal and
+across all four topologies (band), while local invariability (vermillion) rises steeply with dispersal. <i>B:</i>
+regional invariability scales as √M (slope 0.499, overlaid on the ideal √M line); local invariability is flat in M.
+<i>C:</i> regional invariability is nearly flat in dispersal at every environmental correlation ρ, but its <i>level</i>
+collapses as ρ rises — the portfolio needs asynchrony.</figcaption></figure>
+
+<table>
+<tr><th>Lever</th><th>Local stability</th><th>Regional (whole-metacommunity) stability</th></tr>
+<tr><td>Dispersal rate d (0 → 0.5)</td><td><b>+2.62</b> CI [2.61, 2.62] — strong</td><td>−0.05 CI [−0.07, −0.04] — negligible</td></tr>
+<tr><td>Network topology (4 types)</td><td>varies (CV 22.9% with d)</td><td>flat — all cells within CV <b>0.7%</b></td></tr>
+<tr><td>Number of patches M</td><td>flat</td><td><b>√M portfolio</b>, slope 0.499 CI [0.498, 0.501]</td></tr>
+<tr><td>Env. correlation ρ (0 → 0.9)</td><td>—</td><td>collapses level <b>10.1 → 2.7</b></td></tr>
+</table>
+
+<p><b>Dispersal stabilises locally, not regionally.</b> Raising the dispersal rate more than doubles a single
+patch's invariability (+2.62), reproducing the spatial-insurance intuition — but it leaves whole-metacommunity
+invariability essentially unchanged (−0.05), and so does swapping between complete, ring, star and random topologies
+(0.7% spread). <b>The regional lever is the patch count:</b> invariability scales as M<sup>0.499</sup>, the signature
+of near-ideal statistical averaging across independent fluctuations — a portfolio effect. And <b>the portfolio runs
+on asynchrony:</b> as environmental correlation rises, regional stability collapses (10.1 → 2.7) regardless of
+dispersal, because correlated patches no longer average out. A robustness check with costly dispersal (mortality in
+transit, which breaks exact biomass conservation) left the regional insensitivity intact — if anything regional
+stability rose slightly with dispersal, never falling.</p>
+
+<h2>4. Interpretation</h2>
+<p>The disagreement dissolves once scale and lever are separated. Classic spatial-insurance results are correct at
+the <b>local</b> scale, where dispersal genuinely buffers a patch; Suzuki &amp; Economo and the grassland experiment
+are correct at the <b>regional</b> scale, where stability is a √M portfolio in the number of asynchronous patches and
+connectivity nets out to almost nothing — dispersal's rescue and synchronisation effects very nearly cancel. The
+actionable reframing is concrete: to stabilise a whole metacommunity, <b>protect and multiply independently
+fluctuating patches</b> (increase M and preserve environmental asynchrony); rewiring corridors to raise dispersal
+chiefly helps <i>local</i> persistence and does little for regional stability. It also predicts the empirical null —
+a connectivity manipulation cannot move a quantity governed by patch count and asynchrony.</p>
+
+<h2>5. Limitations</h2>
+<p>A deliberately minimal model: a single guild (no explicit interspecific competition matrix or food-web
+structure), one noise structure, invariability as the sole stability metric, and a closed region without
+extinction–recolonisation. The <i>rescue effect</i> — dispersal saving patches from true local extinction — is
+exactly the regime where connectivity could matter regionally, and multi-species Lotka–Volterra, source–sink
+heterogeneity, and explicit colonisation are the natural next tests. The claim is therefore a <b>mechanistic
+hypothesis with a clear test</b>, not a management recommendation: in a metacommunity microcosm or model with
+measured environmental correlation, vary patch number, dispersal, and topology independently; this model predicts
+regional invariability tracks √M and environmental asynchrony, not connectivity. All results are
+<b>UNVERIFIED_HYPOTHESIS</b> and <b>not ecological-management advice</b>.</p>
+
+<h2>Methods &amp; declarations</h2>
+<p class="small"><b>Discovery.</b> Lead surfaced by CPU-LLM (a CPU-first evidence engine that extracts cited relations
+and proposes clearly-labelled unverified hypotheses) over 150 PubMed abstracts; web novelty check against the
+primary literature (the plain "habitat loss erodes spatial insurance" claim is already established — Thompson,
+Rayfield &amp; Gonzalez 2017 — so the contribution is the scale/patch-count adjudication of the 2024 split); the
+sharp question, model, and analysis are the author's. Engine is a contributor, not an authority. <b>Simulation.</b>
+Stochastic Ricker metapopulation (r = 1.4, K = 100, σ = 0.35), T = 1200 steps with 400 discarded as burn-in,
+dispersal redistributed along a row-stochastic network, spatially-correlated Gaussian environmental noise via
+Cholesky; 200 seeds per cell; invariability = temporal mean/SD; bootstrap CIs (10,000 resamples) on seed-paired
+contrasts; portfolio slope from a log–log bootstrap over seeds. Robustness: dispersal mortality c ∈ {0.2, 0.5}. All
+runs CPU-only; total compute ≈ 90 s. <b>Reproducibility.</b> Code
+<code>tools/research/open_problems/metacommunity_stability/</code>; data/figure
+<code>output/open_problems/metacommunity_stability/</code>. <b>Competing interests.</b> None. <b>Funding.</b> None.</p>
+
+</body></html>
