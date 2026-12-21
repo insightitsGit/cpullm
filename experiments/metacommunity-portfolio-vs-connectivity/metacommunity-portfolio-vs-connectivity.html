@@ -42,7 +42,11 @@ Instead, regional stability is a <b>textbook √M portfolio</b> in the number of
 asynchrony</b>: spatial environmental correlation collapses it (regional invariability 10.1 → 2.7 as correlation
 rises 0 → 0.9), independent of dispersal. The debate is thus a scale confusion: dispersal stabilizes locally and is
 nearly irrelevant regionally, where the lever is the number of independently fluctuating patches. This also explains
-why connectivity manipulations fail empirically — they cannot move a quantity set by patch count and asynchrony.</div>
+why connectivity manipulations fail empirically — they cannot move a quantity set by patch count and asynchrony.
+<b>We then bound the result:</b> adding true local extinction plus disturbance restores the classic rescue effect and
+connectivity becomes decisive — a critical dispersal rate (rising with disturbance) separates regional persistence
+from collapse, and hub-and-spoke networks turn fragile. The "connectivity doesn't matter" regime is precisely the
+<i>persistence-safe</i> one, so the two camps map onto two regimes.</div>
 
 <h2>1. Background and the open question</h2>
 <p>Metacommunities — sets of local communities linked by dispersal — are a central object in both theoretical and
@@ -112,15 +116,41 @@ fluctuating patches</b> (increase M and preserve environmental asynchrony); rewi
 chiefly helps <i>local</i> persistence and does little for regional stability. It also predicts the empirical null —
 a connectivity manipulation cannot move a quantity governed by patch count and asynchrony.</p>
 
-<h2>5. Limitations</h2>
+<h2>5. Hardening: the rescue effect bounds the result</h2>
+<p>The sharpest objection is that the base model has no <i>true</i> local extinction, so dispersal's classic
+<b>rescue effect</b> — the strongest reason connectivity should matter regionally — cannot operate. We added a hard
+extinction threshold (a patch falling below one individual dies and is recolonised only by immigration) and
+<b>disturbance events</b> that crash patches at frequency p, then re-ran the dispersal sweep and a topology
+comparison.</p>
+
+<figure><img src="fig_metacommunity_rescue.png" alt="rescue threshold and topology fragility under disturbance">
+<figcaption><b>Figure 2.</b> <i>A:</i> regional persistence vs dispersal at three disturbance frequencies. Without
+disturbance (p = 0) persistence is 1 at every dispersal rate (connectivity irrelevant); with disturbance a critical
+dispersal rate separates regional collapse from survival, and that threshold rises with disturbance (d\* ≈ 0.01 at
+p = 0.02, ≈ 0.02 at p = 0.1). <i>B:</i> under disturbance (p = 0.1) topology matters: meshed networks (complete,
+ring, random) rescue fully by d ≈ 0.05, but the star (hub-and-spoke) collapses — its hub is a single point of
+failure for recolonisation.</figcaption></figure>
+
+<p><b>Without local extinction, the headline holds</b> (p = 0: persistence ≡ 1, stability flat in dispersal and
+topology). <b>With local extinction, connectivity becomes a survival threshold:</b> below a critical dispersal rate
+the whole closed metacommunity goes regionally extinct, above it the rescue effect sustains it, and that threshold
+<i>rises with disturbance</i>. <b>Topology becomes decisive too:</b> hub-dependent (star) networks need roughly an
+order of magnitude more dispersal and still underperform, because losing the hub severs recolonisation. So the
+"connectivity doesn't matter" result is <b>bounded to the persistence-safe regime</b>; once disturbance drives true
+local extinctions, classic connectivity and spatial-insurance concerns dominate. The field reconciles <b>by
+regime</b>: the connectivity-insensitivity findings describe the persistence-safe regime, the spatial-insurance
+findings the extinction-prone one.</p>
+
+<h2>6. Limitations</h2>
 <p>A deliberately minimal model: a single guild (no explicit interspecific competition matrix or food-web
-structure), one noise structure, invariability as the sole stability metric, and a closed region without
-extinction–recolonisation. The <i>rescue effect</i> — dispersal saving patches from true local extinction — is
-exactly the regime where connectivity could matter regionally, and multi-species Lotka–Volterra, source–sink
-heterogeneity, and explicit colonisation are the natural next tests. The claim is therefore a <b>mechanistic
-hypothesis with a clear test</b>, not a management recommendation: in a metacommunity microcosm or model with
-measured environmental correlation, vary patch number, dispersal, and topology independently; this model predicts
-regional invariability tracks √M and environmental asynchrony, not connectivity. All results are
+structure), one noise structure, and invariability/occupancy as the stability metrics. Section 5 already relaxes the
+most important simplification (it adds extinction and the rescue effect, which bound the headline to the
+persistence-safe regime); still untested are multi-species Lotka–Volterra competition, source–sink heterogeneity,
+and an open region with external colonisation, which could further shift the local/regional balance. The claim is
+therefore a <b>mechanistic hypothesis with a clear test</b>, not a management recommendation: in a metacommunity
+microcosm or model with measured environmental correlation, vary patch number, dispersal, and topology independently;
+this model predicts regional invariability tracks √M and asynchrony (not connectivity) when patches persist, but that
+connectivity and topology govern survival once disturbance drives local extinctions. All results are
 <b>UNVERIFIED_HYPOTHESIS</b> and <b>not ecological-management advice</b>.</p>
 
 <h2>Methods &amp; declarations</h2>
@@ -132,8 +162,10 @@ sharp question, model, and analysis are the author's. Engine is a contributor, n
 Stochastic Ricker metapopulation (r = 1.4, K = 100, σ = 0.35), T = 1200 steps with 400 discarded as burn-in,
 dispersal redistributed along a row-stochastic network, spatially-correlated Gaussian environmental noise via
 Cholesky; 200 seeds per cell; invariability = temporal mean/SD; bootstrap CIs (10,000 resamples) on seed-paired
-contrasts; portfolio slope from a log–log bootstrap over seeds. Robustness: dispersal mortality c ∈ {0.2, 0.5}. All
-runs CPU-only; total compute ≈ 90 s. <b>Reproducibility.</b> Code
+contrasts; portfolio slope from a log–log bootstrap over seeds. Robustness: dispersal mortality c ∈ {0.2, 0.5}.
+<b>Hardening (Section 5).</b> Extinction threshold θ = 1 with recolonisation only by immigration, plus disturbance
+crashes at frequency p ∈ {0, 0.02, 0.1}; dispersal sweep and a four-topology comparison, 200 seeds; metrics regional
+occupancy, invariability, and persistence. All runs CPU-only; total compute ≈ 5 min. <b>Reproducibility.</b> Code
 <code>tools/research/open_problems/metacommunity_stability/</code>; data/figure
 <code>output/open_problems/metacommunity_stability/</code>. <b>Competing interests.</b> None. <b>Funding.</b> None.</p>
 

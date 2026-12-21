@@ -26,9 +26,20 @@ asynchronous patches) portfolio that connectivity barely moves. Both camps are r
 scales. Reframing: to stabilize a region, protect/multiply independently fluctuating patches, not
 rewire corridors — which also explains the empirical connectivity null.
 
+**Hardening (rescue effect).** Adding true local extinction + disturbance bounds the headline:
+- **No extinction → headline holds** (connectivity irrelevant, persistence ≡ 1).
+- **With extinction → connectivity is decisive.** A critical dispersal rate separates regional
+  persistence from collapse, rising with disturbance (d\* ≈ 0.01 at p=0.02; ≈ 0.02 at p=0.1).
+- **Topology matters too:** meshed networks (complete/ring/random) rescue by d≈0.05; the **star**
+  (hub) is a single point of failure (occ 0 at d=0.05, only 0.85 at d=0.2).
+- Reconciles the field **by regime**: connectivity-insensitivity = persistence-safe regime;
+  spatial-insurance/connectivity = extinction-prone regime.
+
 ## Files
-- `metacommunity-portfolio-vs-connectivity.html` / `.pdf` — preprint (3 pp).
+- `metacommunity-portfolio-vs-connectivity.html` / `.pdf` — preprint (4 pp, incl. hardening).
 - `fig_metacommunity.png` — dispersal (local vs regional), √M portfolio, correlation collapse.
-- Code: `../../tools/research/open_problems/metacommunity_stability/` (meta_sim / meta_analyze / meta_plot).
+- `fig_metacommunity_rescue.png` — rescue threshold + topology fragility under disturbance.
+- Code: `../../tools/research/open_problems/metacommunity_stability/`
+  (meta_sim / meta_analyze / meta_plot + hardening meta_rescue / meta_rescue_plot).
 - Data/scan/grounding: `../../output/open_problems/metacommunity_stability/`
-  (`META*.json`, `SCAN.md`, `FINDING.md`).
+  (`META.json`, `META_ANALYSIS.json`, `META_RESCUE.json`, `SCAN.md`, `FINDING.md`).

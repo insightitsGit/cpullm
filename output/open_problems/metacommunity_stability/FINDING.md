@@ -59,6 +59,33 @@ quantity set by patch count and asynchrony.
   c = 0.5) while local still rose (2.51 → 4.74). The regional insensitivity to dispersal is real.
 - Topology-invariance holds for complete/ring/star/random alike (part of the CV = 0.7% above).
 
+## Hardening — the rescue effect bounds the headline (and both camps map to regimes)
+The sharpest objection: the base model has no *true* local extinction, so dispersal's **rescue
+effect** — the classic reason connectivity should matter regionally — cannot operate. We added a
+hard extinction threshold (a patch below θ = 1 dies and can only be recolonized by immigration) and
+**disturbance events** that crash patches at frequency p, then re-ran dispersal × disturbance and a
+topology sweep (200 seeds; `fig_metacommunity_rescue.png`).
+
+1. **Without local extinction the headline holds** (p = 0: persistence ≡ 1, regional stability flat
+   in dispersal and topology, as above).
+2. **With local extinction, connectivity becomes a survival threshold.** There is a critical
+   dispersal rate below which the whole (closed) metacommunity goes regionally extinct and above
+   which the rescue effect sustains it — and that threshold **rises with disturbance**: d\* ≈ 0.01
+   at p = 0.02, d\* ≈ 0.02 at p = 0.1 (below d\*, persistence 0.0–0.3; above, persistence = 1 and
+   regional invariability ≈ 6–8). Connectivity flips from irrelevant to decisive.
+3. **Topology also becomes decisive under disturbance.** At p = 0.1, meshed networks (complete,
+   ring, random) all rescue fully by d ≈ 0.05, but the **star** (hub-and-spoke) collapses to 0
+   occupancy at d = 0.05 and reaches only 0.85 even at d = 0.2 — the hub is a single point of
+   failure for recolonization. In the benign regime all four topologies were identical.
+
+**Hardened headline:** the "connectivity doesn't matter" result is **bounded to the persistence-safe
+regime**. The √M portfolio and connectivity-insensitivity govern stability *as long as patches do
+not truly go extinct*; once disturbance drives local extinctions, the **rescue effect** makes both
+dispersal rate (a threshold rising with disturbance) and network topology (hub-fragility) decisive.
+This cleanly reconciles the field **by regime**: Suzuki & Economo / the grassland null describe the
+persistence-safe regime; classic spatial-insurance / connectivity concerns describe the
+extinction-prone regime.
+
 ## Limitations / next
 - Minimal model: single guild (no explicit interspecific competition matrix or trophic structure),
   one noise structure, invariability as the only stability metric, closed region. Multi-species
