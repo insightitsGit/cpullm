@@ -69,3 +69,42 @@ The current CI gate now restores both original public files before readiness
 checking: remaining blockers are three reviewed/snapshot input files and
 the original snapshot manifest/database. Fresh manifests and three-control
 receipts cannot satisfy the historic 18/24 acceptance gate.
+
+## Increment 3: separate source-backed review recovery
+
+All 30 repository branch tips were checked for the four historical reviewed
+fixture/result files (120 lookups); none contained them. This is in addition
+to prior commit-history and workflow lookup. The accepted historical 18/24
+remains an archived result, not a fresh score. Restore the original reviewed
+bundle and database/manifest from the local research environment if found.
+
+New research-only artifacts:
+- `review-drafts-v1.json`: dispositions for all 21 missing inputs, six newly
+  authored executable candidates and fifteen deferred. These are not original
+  or independently reviewed; neither draft outcomes nor old labels supply
+  facts. Source and scenario bindings are pinned to the original public corpus.
+- `review_recovery.py`: validate exact case coverage, source line references,
+  scenario substrings, known/unknown fact consistency and label-free inputs;
+  generate per-case review packets with complete numbered source, scenario,
+  prompt/source fingerprints, candidate rationale and binding offsets.
+- `--draft-review` on the existing diagnostic: use the **same existing**
+  reviewed PrismThinker evaluator and live scoped source-span verification at
+  top-five, top-ten and full-document retrieval. Check negative source scope.
+  Record exploratory label agreement only after inference, in a distinct
+  receipt and summary. Draft counts cannot enter original control statistics
+  or fulfill the historical gate. No production imports, ingestion writes
+  beyond the existing fresh benchmark, or changes to the original pipeline.
+- The paired CI run publishes `review-packets.json` and
+  `draft-review-receipt.json` separately from the original three-case receipt.
+
+Review candidates deliberately retain uncertainty. In particular, a PAYE
+closure rule involves an unresolved time/reporting condition and new-employer
+applicability; the septic-tank rule requires verified compliance conditions.
+The current legacy adapter supports only one unresolved Boolean, so compound
+conditions are explicitly marked as draft limitations. Complex cases (e.g.
+VAT tax relief versus refund, import versus export jurisdiction, changing a
+registrant versus registration eligibility) are deferred rather than guessed.
+Independent human/source review and structured multi-fact bindings are needed
+before any test candidate can be promoted. Prior outcomes were known in the
+project; this is not a blinded independent benchmark or evidence of
+generalization. No historical acceptance change.

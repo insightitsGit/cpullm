@@ -1,6 +1,7 @@
 """Fresh indexed-corpus replay of the three surviving original reviewed inputs.
 
-The other 21 selected questions are retrieval diagnostics, not decisions.
+The other 21 remain missing original reviewed inputs; optional draft runs
+are separate non-authoritative experiments.
 This is not the historical 18/24 replay. No archived decisions enter inference.
 """
 import argparse
@@ -35,6 +36,7 @@ def refs(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--draft-review", action="store_true", help="separate unapproved review experiment")
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -82,6 +84,19 @@ def main():
     # Do not supply the labels embedded in the old control tuple to the verifier.
     reviewed = {row[0]: (row[0], None, *row[2:]) for row in REVIEWED}
     expected_control = {row[0]: row[1] for row in REVIEWED}
+    draft_inputs = {}
+    draft_report = None
+    if args.draft_review:
+        from review_recovery import prepare, execute
+        from run_conditionalqa import text_line
+        fixture = json.loads((ROOT / "review-drafts-v1.json").read_text())
+        prompt_only = {cid: {key: questions[cid][key] for key in ("question", "scenario", "url")}
+                       for cid in ids}
+        packets, draft_inputs = prepare(fixture, ids, reviewed, prompt_only, docs, archive.FILES, text_line)
+        (out / "review-packets.json").write_text(json.dumps(packets, indent=2, ensure_ascii=False) + "\n")
+        draft_report = dict(protocol="separate-unapproved-draft-experiment-v1",
+                            original=False, authoritative=False, historical_acceptance=False,
+                            fixture_digest=packets["draft_fixture_sha256"], cases=[])
     report = dict(protocol="fresh-index-original-three-reviewed-controls",
         git_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         public_blob_hashes=archive.FILES, documents=len(sources), chunks=len(expected),
@@ -143,6 +158,28 @@ def main():
                     item["decision"] = None
                     item["blocker"] = "original_reviewed_input_unavailable"
                 record["methods"][name] = item
+            if draft_report is not None and cid not in reviewed:
+                draft_case = dict(id=cid, methods={})
+                for name, rows in methods.items():
+                    if cid in draft_inputs:
+                        draft_case["methods"][name] = execute(cid, q["question"], draft_inputs[cid],
+                            docs[q["url"]], rows, scope, evaluate_reviewed, replay_sources)
+                    else:
+                        draft_case["methods"][name] = dict(status="deferred", authoritative=False, result=None)
+                if cid in draft_inputs:
+                    negative = execute(cid, q["question"], draft_inputs[cid], docs[q["url"]], scoped,
+                                       frozenset({"unrelated-policy-p"}), evaluate_reviewed, replay_sources)
+                    assert negative["result"]["decision"] == "insufficient"
+                    draft_case["scope_negative_control"] = "passed"
+                # Evaluation only; no gold is passed into draft preparation or execution.
+                draft_case["benchmark_label"] = archive.label(q)
+                for m in draft_case["methods"].values():
+                    m["exploratory_match"] = (m["result"]["decision"] == draft_case["benchmark_label"]
+                                              if m["result"] is not None else None)
+                draft_report["cases"].append(draft_case)
+                print("DRAFT_REVIEW_CASE="+json.dumps(dict(id=cid, methods={
+                    name:(m["result"] or {}).get("decision") for name,m in draft_case["methods"].items()
+                })),flush=True)
             # Verify fail-closed source/tenant boundary independently, no writes.
             if cid in reviewed:
                 control = evaluate_reviewed(cid, q["question"], reviewed[cid], docs[q["url"]], scoped, frozenset({"unrelated-policy-p"}))
@@ -174,6 +211,17 @@ def main():
     save()
     print("REVIEWED_SOURCE_SUMMARY="+json.dumps(report["summary"]),flush=True)
     assert report["summary"]["methods"]["full_document"]["correct"] == 3
+    if draft_report is not None:
+        draft_report["summary"] = dict(missing_originals=24-len(reviewed),
+            executable_drafts=len(draft_inputs), deferred=24-len(reviewed)-len(draft_inputs),
+            methods={name:dict(decisions=sum((r["methods"][name]["result"] or {}).get("decision")
+                in {"yes","no","conditional"} for r in draft_report["cases"]),
+                exploratory_matches=sum(r["methods"][name]["exploratory_match"] is True
+                                        for r in draft_report["cases"]))
+                for name in ("top5","top10","full_document")},
+            historical_score=None)
+        (out/"draft-review-receipt.json").write_text(json.dumps(draft_report, indent=2, default=str)+"\n")
+        print("DRAFT_REVIEW_SUMMARY="+json.dumps(draft_report["summary"]),flush=True)
 
 
 if __name__ == "__main__":

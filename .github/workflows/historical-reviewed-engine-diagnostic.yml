@@ -8,6 +8,9 @@ on:
       - 'output/ai-discovery/policy-revisions/probe-historical-engine-controls.py'
       - 'output/ai-discovery/policy-revisions/probe-reviewed-source-replay.py'
       - 'output/ai-discovery/policy-revisions/cpu_only_policy_replay.py'
+      - 'output/ai-discovery/policy-revisions/review_recovery.py'
+      - 'output/ai-discovery/policy-revisions/review-drafts-v1.json'
+      - 'tests/test_review_recovery.py'
 permissions:
   contents: read
 
@@ -95,8 +98,10 @@ jobs:
                           raise
           PYMODEL
           echo "HF_HUB_OFFLINE=1" >> "$GITHUB_ENV"
+      - name: Validate review recovery contract
+        run: python -m pytest -o addopts='' -q ../harness/tests/test_review_recovery.py
       - name: Reingest all policies and execute surviving reviewed rules from live index
-        run: python ../harness/output/ai-discovery/policy-revisions/probe-reviewed-source-replay.py --out build/reviewed-source-replay
+        run: python ../harness/output/ai-discovery/policy-revisions/probe-reviewed-source-replay.py --out build/reviewed-source-replay --draft-review
       - name: Run old raw API on same 24 questions and original chunk layout
         run: python ../harness/output/ai-discovery/policy-revisions/probe-historical-ingestion.py
       - uses: actions/upload-artifact@v4
@@ -109,6 +114,8 @@ jobs:
             historical/build/historical-ingestion-historical/receipt.json
             historical/build/reviewed-source-replay/receipt.json
             historical/build/reviewed-source-replay/fresh-ingestion-manifest.json
+            historical/build/reviewed-source-replay/review-packets.json
+            historical/build/reviewed-source-replay/draft-review-receipt.json
   reviewed_full_replay_gate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
