@@ -33,3 +33,39 @@ feature gates unchanged. If old raw accuracy is also zero while original
 reviewed controls pass, the evidence supports protocol mismatch rather
 than a demonstrated 18-to-0 product regression, not proof of absence of
 any other bug.
+
+## Source completeness and indexed reviewed replay (increment 2)
+
+The paired historical comparison completed: both engines gave 0/24
+recognized raw-language labels, both 3/3 original reviewed controls and
+27/27 policy tests. Both ingested 17 documents and 187 exact regenerated
+chunks, 95.65% mean top-ten evidence recall (23 measurable questions).
+Old raw responses have a different status contract, so the raw-label
+comparison is not an end-to-end equivalence proof.
+
+New `probe-reviewed-source-replay.py` runs on both historical and current
+revision checkouts. It verifies all source files against pinned public blob
+hashes, original archived chunk IDs and available chunk hashes (24 of 187).
+It ingests all 17 relevant documents, freezes a fresh timestamp, reads all
+187 time-valid scoped rows and verifies exact equality to the regenerated
+corpus. Output is a fresh manifest for every document/chunk, with content
+hashes, source line hash, and whether the historical archive attests the
+specific chunk hash. No statement that this is the missing original snapshot.
+
+For each of 24 questions, retrieve scoped top 5 and top 10 and scan the
+complete scoped document at the same timestamp. Execute the existing
+`cpu_only_policy_replay.evaluate_reviewed` only for the three exact authored
+controls in `reviewed_rule_control.REVIEWED`, with expected labels removed
+from runtime inputs. Use exact source-span binding and the existing
+PrismThinker policy evaluator, including explicit unknown assignments.
+Replay source spans independently and test unrelated source scope refusal.
+Score afterward. The other 21 receive a typed missing-input blocker, never
+a fabricated predicate or decision. Record per-case source IDs/hashes and
+evidence recall. Recheck source bytes after execution. No new runtime path,
+no overlay promotion. The optional FactBridge import is moved to the
+standalone comparison main, not needed by the reviewed evaluator.
+
+The current CI gate now restores both original public files before readiness
+checking: remaining blockers are three reviewed/snapshot input files and
+the original snapshot manifest/database. Fresh manifests and three-control
+receipts cannot satisfy the historic 18/24 acceptance gate.

@@ -7,7 +7,6 @@ from pathlib import Path
 from cpu_llm.access import source_allowed
 from cpu_llm.answering import situation_from_chunks
 from cpu_llm.strict_evidence_engine import proof
-from fact_bridge import PatternExtractor
 from prismthinker.core.schemas import FactValue, Hypothesis, PolicyRule, ReasoningContext
 from prismthinker.evaluators.policy import PolicyEvaluator
 
@@ -79,6 +78,8 @@ def evaluate_reviewed(case_id, question, entry, lines, chunks, scope):
 
 
 def main():
+    # The optional FactBridge comparison is not needed by reviewed replay.
+    from fact_bridge import PatternExtractor
     probe = json.loads((ROOT / "native-policy-probe-results.json").read_text(encoding="utf-8"))
     questions = {row["id"]: row for row in json.loads((ROOT / "conditionalqa-dev.json").read_text(encoding="utf-8"))}
     docs = {row["url"]: row["contents"] for row in
@@ -108,3 +109,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

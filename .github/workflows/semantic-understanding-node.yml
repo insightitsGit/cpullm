@@ -19,6 +19,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -p test_reviewed_baseline_gate.py -v
+      - name: Restore and hash-verify original public question and document files
+        run: python output/ai-discovery/policy-revisions/probe-historical-engine-controls.py --out output/ai-discovery/policy-revisions --prepare-only
       - name: Original 18-case non-regression readiness gate
         run: python output/ai-discovery/policy-revisions/check-reviewed-baseline.py --out build/reviewed-baseline/readiness.json
       - uses: actions/upload-artifact@v4

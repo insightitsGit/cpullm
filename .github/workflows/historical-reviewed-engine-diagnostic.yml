@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/historical-reviewed-engine-diagnostic.yml'
       - 'output/ai-discovery/policy-revisions/probe-historical-engine-controls.py'
+      - 'output/ai-discovery/policy-revisions/probe-reviewed-source-replay.py'
+      - 'output/ai-discovery/policy-revisions/cpu_only_policy_replay.py'
 permissions:
   contents: read
 
@@ -93,6 +95,8 @@ jobs:
                           raise
           PYMODEL
           echo "HF_HUB_OFFLINE=1" >> "$GITHUB_ENV"
+      - name: Reingest all policies and execute surviving reviewed rules from live index
+        run: python ../harness/output/ai-discovery/policy-revisions/probe-reviewed-source-replay.py --out build/reviewed-source-replay
       - name: Run old raw API on same 24 questions and original chunk layout
         run: python ../harness/output/ai-discovery/policy-revisions/probe-historical-ingestion.py
       - uses: actions/upload-artifact@v4
@@ -103,6 +107,8 @@ jobs:
             historical/build/original-reviewed-controls/receipt.json
             historical/build/original-reviewed-controls/reviewed-rule-control-results.json
             historical/build/historical-ingestion-historical/receipt.json
+            historical/build/reviewed-source-replay/receipt.json
+            historical/build/reviewed-source-replay/fresh-ingestion-manifest.json
   reviewed_full_replay_gate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
