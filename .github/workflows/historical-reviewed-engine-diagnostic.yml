@@ -1,0 +1,130 @@
+name: Historical reviewed engine diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/semantic-understanding-node]
+    paths:
+      - '.github/workflows/historical-reviewed-engine-diagnostic.yml'
+      - 'output/ai-discovery/policy-revisions/probe-historical-engine-controls.py'
+permissions:
+  contents: read
+
+jobs:
+  engine_comparison:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: historical
+            revision: 7918482d63a620145e7e2b634ef4a7258c0bb247
+          - label: current
+            revision: ${{ github.sha }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: vectorprism
+          POSTGRES_PASSWORD: vectorprism
+          POSTGRES_DB: vectorprism
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd=pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      VECTORPRISM_PG_DSN: postgresql://vectorprism:vectorprism@localhost:5433/vectorprism
+      CPU_LLM_SEMANTIC_NODE: '0'
+      CPU_LLM_SCENARIO_EVIDENCE: '0'
+      CPU_LLM_CONTEXT_HANDOFF: '0'
+      CPU_LLM_FOUNDATION_MODE: 'off'
+      CPU_LLM_SUN_ORIGINAL_OVERLAY: '0'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      TOKENIZERS_PARALLELISM: 'false'
+      HISTORICAL_PROMPT_MODE: historical
+    defaults:
+      run:
+        working-directory: historical
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+          path: historical
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Confirm selected engine revision
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ matrix.revision }}"
+          git show -s --format='%H %s'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e . pytest
+      - name: Historical engine policy and staged-recovery tests
+        run: python -m pytest -o addopts='' -q tests/test_policy_node.py tests/test_policy_ingestion.py tests/test_staged_policy_recovery.py tests/test_weighted_policy_links.py
+      - name: Run original reviewed predicates on pinned public corpus
+        run: python ../harness/output/ai-discovery/policy-revisions/probe-historical-engine-controls.py --out build/original-reviewed-controls
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: sun-mpnet-cpu-v1-${{ runner.os }}-${{ hashFiles('historical/pyproject.toml') }}
+          restore-keys: sun-mpnet-cpu-v1-${{ runner.os }}-
+      - name: Warm original CPU embedding model
+        run: |
+          python - <<'PYMODEL'
+          from sentence_transformers import SentenceTransformer
+          import time
+          for i,delay in enumerate((0,30,90)):
+              time.sleep(delay)
+              try:
+                  SentenceTransformer("sentence-transformers/all-mpnet-base-v2",device="cpu",local_files_only=True)
+                  break
+              except Exception:
+                  try:
+                      SentenceTransformer("sentence-transformers/all-mpnet-base-v2",device="cpu")
+                      break
+                  except Exception:
+                      if i==2:
+                          raise
+          PYMODEL
+          echo "HF_HUB_OFFLINE=1" >> "$GITHUB_ENV"
+      - name: Run old raw API on same 24 questions and original chunk layout
+        run: python ../harness/output/ai-discovery/policy-revisions/probe-historical-ingestion.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engine-diagnostic-${{ matrix.label }}
+          path: |
+            historical/build/original-reviewed-controls/receipt.json
+            historical/build/original-reviewed-controls/reviewed-rule-control-results.json
+            historical/build/historical-ingestion-historical/receipt.json
+  reviewed_full_replay_gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 7918482d63a620145e7e2b634ef4a7258c0bb247
+          path: historical
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check original checkout, verified public data and original reviewed assets
+        run: |
+          python harness/output/ai-discovery/policy-revisions/probe-historical-engine-controls.py --out historical/output/ai-discovery/policy-revisions --prepare-only
+          python harness/output/ai-discovery/policy-revisions/check-reviewed-baseline.py --root historical/output/ai-discovery/policy-revisions --out historical/build/historical-readiness.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-full-reviewed-readiness
+          path: historical/build/historical-readiness.json
