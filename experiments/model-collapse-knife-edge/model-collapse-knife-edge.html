@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Is AI model collapse inevitable a knife-edge at zero real data</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm 18mm;
+  @bottom-center { content: "Parva · Is AI 'model collapse' inevitable? A knife-edge at zero real data"; font-family: Georgia, serif; font-size: 8pt; color: #888; }
+  @bottom-right  { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8pt; color: #888; } }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; margin: 0; }
+h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 4pt; }
+h2 { font-size: 12pt; margin: 16pt 0 5pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }
+.sub { color: #444; font-size: 10pt; margin: 2pt 0 1pt; }
+.meta { color: #666; font-size: 9pt; margin-bottom: 10pt; }
+.abstract { background: #f6f7f9; border-left: 3px solid #0072B2; padding: 9pt 12pt; font-size: 10pt; margin: 10pt 0; }
+figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #eee; }
+figcaption { font-size: 8.8pt; color: #555; margin-top: 4pt; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9.3pt; margin: 8pt 0; }
+th, td { border: 1px solid #ddd; padding: 3pt 7pt; text-align: left; }
+th { background: #f0f2f4; }
+code { background: #f0f2f4; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+.small { font-size: 8.8pt; color: #555; }
+a { color: #0072B2; text-decoration: none; }
+.key { background:#fff8f933; border-left:3px solid #D55E00; padding:7pt 11pt; margin:9pt 0; font-size:10pt; }
+</style></head><body>
+
+<h1>Is AI "model collapse" inevitable? A minimal model says it is a knife-edge at zero real data</h1>
+<div class="sub"><b>Amin Parva</b> — Independent Researcher</div>
+<div class="meta">Correspondence: parvaamin@gmail.com · 21 December 2026 · Preprint — unverified research hypothesis, minimal model · <b>Not a claim about any specific deployed system</b></div>
+
+<div class="abstract"><b>Abstract.</b> As AI-generated text and images fill the internet, "model collapse" — generative
+models degrading when trained on synthetic data — has become a widely-discussed worry. The research literature is
+split: Shumailov et&nbsp;al. (<i>Nature</i>, 2024) show that <b>replacing</b> real data with synthetic data across
+generations causes collapse; Gerstgrasser et&nbsp;al. (ICML 2025) show that <b>accumulating</b> real and synthetic
+data avoids it; others report that even a 1% synthetic fraction degrades a model, or that accumulation only
+<i>delays</i> collapse. A CPU-first evidence engine (CPU-LLM) independently surfaced the self-consuming-training
+tension from the literature. We resolve the apparent contradiction in the canonical minimal testbed — iterative
+re-estimation of a Gaussian, where collapse is exactly measurable — and find a single governing variable: the
+<b>trajectory of real data</b>. Runaway collapse is a <b>knife-edge at exactly zero fresh real data</b>: pure
+replacement sends the variance to zero and the error growing without bound, but <b>any</b> positive fresh-real
+fraction γ (even 0.5%) halts runaway collapse and reaches a bounded steady state. There is <b>no critical
+fraction</b>; the residual degradation is bounded and scales as <b>(N·γ)<sup>−½</sup></b> (fitted log–log slope
+<b>−0.47</b>, 95% CI [−0.49, −0.45]) in the real samples per generation. Accumulation prevents collapse — flat over
+300 generations, not merely delayed — because it keeps real information from vanishing. All three camps are thus
+simultaneously correct: "replacement collapses" (real data → 0), "accumulation is safe" (real data persists), and
+"a little synthetic hurts" (a bounded, quantifiable degradation, not runaway collapse). Model collapse is not an
+inevitable fate but a specific, avoidable regime.</div>
+
+<h2>1. Background and the open question</h2>
+<p>Generative models are increasingly trained on data that earlier models produced. <b>Model collapse</b> is the
+observation that iterating this — a model learning from a previous model's samples — can degrade the learned
+distribution: rare events and tails disappear, variance shrinks, and successive generations drift from reality. The
+popular framing is apocalyptic ("the AI eats itself"), but the technical literature disagrees with itself. Shumailov
+et&nbsp;al. (2024) demonstrate collapse when each generation <i>replaces</i> real data with the previous model's
+output. Gerstgrasser et&nbsp;al. (2024/2025) counter that if one <i>accumulates</i> — keeps the real data and adds
+synthetic — collapse is avoided and error stays bounded. Dohmatob et&nbsp;al. (2025) report that in a regression
+setting even a small synthetic share hurts; others argue accumulation merely postpones the problem. Is collapse
+inevitable, is there a safe synthetic fraction, and what single quantity decides?</p>
+
+<p>We reached this question reproducibly. A CPU-first evidence engine (CPU-LLM) ingested 150 arXiv abstracts on model
+collapse, passed a coverage gate (grade B, 160 relations), and returned leads describing the self-consuming-training
+loop and its drivers. A web check mapped the split above. We then built the minimal model that makes collapse exactly
+measurable and adjudicated it.</p>
+
+<h2>2. Model</h2>
+<p>The canonical collapse testbed is <b>iterative Gaussian re-estimation</b> (used in Shumailov's own analysis). The
+truth is a standard Gaussian N(0,1). Each generation fits a Gaussian by maximum likelihood to N training samples;
+the next generation draws its synthetic samples from that fit. Collapse is exact and scalar: the fitted standard
+deviation drifts toward 0 and the <b>Wasserstein-2 distance</b> to the truth, W2 = √(m² + (s−1)²), grows. We compare
+three data regimes: <b>replace</b> (every generation trains only on the previous model's samples), <b>fixed fraction
+γ</b> (each generation trains on γN <i>fresh</i> real samples plus (1−γ)N synthetic), and <b>accumulate</b> (real
+data is kept in a growing training pool). N = 200 samples per generation, 300 generations, 200 seeds; all intervals
+are bootstrap 95% CIs.</p>
+
+<div class="key"><b>The question made sharp.</b> "Does synthetic data cause collapse?" conflates two things: whether
+the error <i>runs away</i> (unbounded collapse) and how <i>large</i> a bounded error synthetic data leaves behind.
+Separating them — and sweeping the fresh-real fraction γ down to zero — turns the yes/no debate into a phase diagram
+with a single control variable.</div>
+
+<h2>3. Result</h2>
+<figure><img src="fig_model_collapse.png" alt="collapse trajectories, knife-edge in gamma, and the scaling law">
+<figcaption><b>Figure 1.</b> <i>A:</i> distance from truth over generations. Pure replacement (vermillion) runs away
+(variance → 0); any fresh-real inflow plateaus, lower for larger fractions; accumulation (purple) is lowest and
+flat. <i>B:</i> steady-state error vs fresh-real fraction γ (log axis): finite for every γ > 0 and smoothly
+decreasing, with runaway collapse confined to the single point γ = 0 (vermillion). The dashed line is accumulation.
+<i>C:</i> the residual steady-state error vs real samples per generation N·γ, on log–log: a clean power law of slope
+−0.47 (ideal 1/√ = −0.5).</figcaption></figure>
+
+<table>
+<tr><th>Data regime</th><th>Behaviour</th><th>Steady-state distance from truth (W2)</th></tr>
+<tr><td>Replace / γ = 0 (all synthetic)</td><td><b>runaway collapse</b> — no steady state, variance → 0</td><td>unbounded (still rising)</td></tr>
+<tr><td>Fresh real fraction γ = 0.5%</td><td>bounded</td><td>0.59 [0.55, 0.63]</td></tr>
+<tr><td>γ = 5%</td><td>bounded</td><td>0.25 [0.23, 0.27]</td></tr>
+<tr><td>γ = 20%</td><td>bounded</td><td>0.13 [0.12, 0.14]</td></tr>
+<tr><td>Accumulate (keep real data)</td><td>bounded, flat over 300 gens</td><td>0.09</td></tr>
+<tr><td colspan="2">Residual error scaling in real samples per generation N·γ</td><td><b>(N·γ)<sup>−0.47</sup></b>, CI [−0.49, −0.45]</td></tr>
+</table>
+
+<p><b>Only pure replacement collapses.</b> With γ = 0 the fitted standard deviation falls from 1.0 toward 0.3 and the
+error keeps climbing (no steady state) — the runaway collapse of the popular narrative. <b>Any positive fresh-real
+fraction stops the runaway:</b> even 0.5% fresh real data reaches a bounded plateau, and the plateau error decreases
+smoothly as γ grows. There is <b>no critical fraction</b> and no sharp threshold — the only singular point is γ = 0.
+<b>The leftover degradation obeys a law:</b> steady-state error scales as (N·γ)<sup>−½</sup>, i.e. it is set by the
+number of <i>real samples per generation</i>, and diverges only as that number goes to zero. <b>Accumulation keeps
+the error flat</b> (W2 ≈ 0.09 across 300 generations, not merely delayed) because retaining real data keeps real
+information from vanishing.</p>
+
+<h2>4. Interpretation</h2>
+<p>The contradictory headlines are three views of one mechanism. Collapse is driven by the loss of real information,
+and the fresh-real fraction γ supplies a restoring force toward the truth that competes with per-generation sampling
+noise. At γ = 0 there is no restoring force, so the distribution random-walks to a degenerate point — runaway
+collapse (Shumailov). At any γ > 0 the restoring force wins and the system settles at a bounded error that shrinks
+as more real data arrives — which is why <b>accumulation</b> (Gerstgrasser), a way of keeping real data present, is
+safe, and why reports that a small synthetic share "hurts" (Dohmatob) describe a <b>bounded</b> quality cost, not a
+runaway. The actionable reframing is quantitative rather than binary: collapse is not inevitable, and the lever is
+not "avoid synthetic data" but "guarantee a floor of real data per generation" — the degradation you accept is set
+by N·γ through an inverse-square-root law.</p>
+
+<h2>5. Limitations</h2>
+<p>A deliberately minimal testbed: a 1-D Gaussian, maximum-likelihood fitting, unbiased sampling. Real generative
+models add approximation error, finite capacity, and <i>biased</i> sampling (temperature, truncation, human
+selection for "nice" outputs), any of which can amplify collapse and could, in principle, shift the knife-edge off
+zero — a hardening we flag rather than claim to have ruled out. The contribution is the <b>structure</b> of the
+phenomenon — a knife-edge at zero real data plus an (N·γ)<sup>−½</sup> degradation law — not the exact constants at
+frontier-model scale. The clear test: in a larger generative setting with a controlled fresh-real fraction, measure
+whether runaway collapse is confined to γ → 0 and whether residual error tracks (N·γ)<sup>−½</sup>. All results are
+<b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed system</b>.</p>
+
+<h2>Methods &amp; declarations</h2>
+<p class="small"><b>Discovery.</b> Lead surfaced by CPU-LLM (a CPU-first evidence engine that extracts cited relations
+and proposes clearly-labelled unverified hypotheses) over 150 arXiv abstracts; web novelty check against the primary
+literature (Shumailov 2024; Gerstgrasser 2024/2025; Dohmatob 2025; Barzilai &amp; Shamir); the sharp question, model,
+and analysis are the author's. Engine is a contributor, not an authority. <b>Simulation.</b> Iterative Gaussian
+re-estimation, truth N(0,1), N = 200 samples per generation, 300 generations, 200 seeds; MLE mean/sd; collapse metric
+Wasserstein-2 to truth; protocols replace / fixed-fraction γ / accumulate; steady state = mean over the last 50
+generations; bootstrap CIs (10,000 resamples); scaling law from an N ∈ {100,200,400,800} × γ ∈ {0.05,0.2} sweep. All
+runs CPU-only; total compute ≈ 45 s. <b>Reproducibility.</b> Code
+<code>tools/research/open_problems/model_collapse/</code>; data/figure
+<code>output/open_problems/model_collapse/</code>. <b>Competing interests.</b> None. <b>Funding.</b> None.</p>
+
+</body></html>
