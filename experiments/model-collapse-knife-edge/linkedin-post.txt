@@ -1,0 +1,35 @@
+"AI is going to collapse by training on its own output." You've seen the headlines — a synthetic-data internet poisoning the next generation of models until they degrade into noise.
+
+So I pointed my research pipeline at it. The result surprised me, and it's below as a short reproducible preprint.
+
+First, the method — because the method is the real point, not the topic. I pair two very different kinds of AI:
+
+🔹 CPU-LLM — a CPU-first evidence engine that reads real papers and extracts cited, structured claims. It's unusually good at finding where a literature quietly disagrees with itself.
+🔹 A reasoning LLM — which turns that tension into a sharp, testable question and designs a simulation to settle it.
+
+Then simulation decides the answer, with confidence intervals and honest limits. The LLM is a contributor, never the final authority.
+
+The steps:
+1️⃣ SEARCH — the engine reads the field and surfaces a real, cited open question.
+2️⃣ PROTOTYPE — build a minimal model and actually run the experiment.
+3️⃣ ARTICLE — write it up honestly: what's supported, what isn't, what to test next.
+
+On model collapse, the engine caught that the research literature is genuinely split: one camp shows models collapse when you REPLACE real data with synthetic; another shows they're fine when you ACCUMULATE real + synthetic; others say even a little synthetic hurts. All published, all seemingly contradictory.
+
+The simulation found the single variable that reconciles them: it's not the presence of synthetic data, it's the trajectory of REAL data. Runaway collapse needs fresh real data to go to zero. Keep any flowing in, and collapse turns into a bounded, measurable quality cost. Three "contradictory" camps — all correct at once.
+
+Then I did the step I think matters most: I tested the clean answer on a REAL generative model (a small image model retrained on its own output). And it pushed back. The tidy theory said "any real data, however little, is enough." The real model said: not quite — a tiny trickle (2%) still collapsed; it took a real floor (~10%) to hold. The honest headline became sharper and more useful than the neat one.
+
+That's the whole discipline: let the simulation — and then a real model — tell you where your clean story breaks.
+
+And this isn't a one-off. My earlier posts — on antibiotic-resistance cycling, and on whether two epidemic precautions add up or multiply — came out of this exact same pipeline, just pointed at other fields. Same three steps. That's the point: the method travels.
+
+Two things I always keep honest:
+🔹 Outputs are unverified hypotheses with a clear test attached — not established facts, and not a claim about any specific deployed AI system.
+🔹 Everything is reproducible: code, data, figures.
+
+This runs on CPU. No giant GPU cluster. And it generalizes — materials, economics, ecology, public health, your field.
+
+If you'd like to try this in your own domain, I'm happy to help you set it up and walk you through the steps. Drop a comment or message me — tell me the field, and let's find an open question in it.
+
+#AIforScience #CPULLM #ModelCollapse #ComputationalScience #OpenScience
