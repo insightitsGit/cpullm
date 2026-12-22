@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Does RL expand reasoning or only sharpen it</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm 18mm;
+  @bottom-center { content: "Parva · Does RL expand reasoning, or only sharpen it? A pass@k phase boundary"; font-family: Georgia, serif; font-size: 8pt; color: #888; }
+  @bottom-right  { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8pt; color: #888; } }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; margin: 0; }
+h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 4pt; }
+h2 { font-size: 12pt; margin: 16pt 0 5pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }
+.sub { color: #444; font-size: 10pt; margin: 2pt 0 1pt; }
+.meta { color: #666; font-size: 9pt; margin-bottom: 10pt; }
+.abstract { background: #f6f7f9; border-left: 3px solid #0072B2; padding: 9pt 12pt; font-size: 10pt; margin: 10pt 0; }
+figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #eee; }
+figcaption { font-size: 8.8pt; color: #555; margin-top: 4pt; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9.3pt; margin: 8pt 0; }
+th, td { border: 1px solid #ddd; padding: 3pt 7pt; text-align: left; }
+th { background: #f0f2f4; }
+code { background: #f0f2f4; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+.small { font-size: 8.8pt; color: #555; }
+a { color: #0072B2; text-decoration: none; }
+.key { background:#fff8f933; border-left:3px solid #D55E00; padding:7pt 11pt; margin:9pt 0; font-size:10pt; }
+</style></head><body>
+
+<h1>Does RL expand a model's reasoning, or only sharpen it? Both — and one phase boundary says which</h1>
+<div class="sub"><b>Amin Parva</b> — Independent Researcher</div>
+<div class="meta">Correspondence: parvaamin@gmail.com · 22 December 2026 · Preprint — unverified research hypothesis, minimal model · <b>Not a claim about any specific deployed model</b></div>
+
+<div class="abstract"><b>Abstract.</b> Reinforcement learning from verifiable rewards (RLVR) drives the headline gains of
+reasoning LLMs, but the field is split on what RL actually does. One camp (Yue et&nbsp;al.) shows the <b>base model
+matches or beats</b> the RL model at high pass@k — RL merely <b>sharpens</b> sampling toward solutions the base
+could already find, and cuts diversity. Another camp (ProRL and exploration-RL) shows RL solving problems the base
+<b>never</b> solves at any k — a genuine <b>expansion</b> of the reasoning boundary. A CPU-first evidence engine
+(CPU-LLM) independently surfaced both sides from the literature. We reconcile them in a minimal, exactly-computable
+pass@k model. The base model has a latent per-problem success probability, with a fraction of problems <i>outside its
+reach</i>. RL applies two operators: <b>sharpening</b> (raise pass@1 but cap sampling diversity at a ceiling of
+<b>D</b> distinct solutions) and <b>expansion</b> (a fraction <b>ε</b> of unreachable problems become reachable).
+The result is a single phase boundary: RL <b>sharpens</b> (base wins as k→∞, producing the Yue crossover) when the
+fresh reach ε &lt; <b>ε*(D) = 1/m(D) − 1</b>, and <b>expands</b> (RL wins at every k) when ε &gt; ε*(D), where m(D)
+is the mean per-problem coverage ceiling. The closed form matches simulation exactly (ε* = 0.158, 0.014, 0.001 for
+D = 4, 16, 64). Crucially, in the sharpening regime the base overtakes RL only beyond a crossover budget <b>k*</b>
+that <i>explodes</i> with diversity (k* ≈ 216 → 18,271 → 972,954 as D = 4 → 16 → 64), so a <b>feasible pass@k
+measurement can mislabel sharpening as expansion</b>. The governing variable is exploration reach ε versus the
+diversity ceiling D; the honest diagnostic is the true high-k asymptote, not any single mid-range pass@k. All results
+are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed model</b>.</div>
+
+<h2>1. Background and the open question</h2>
+<p>Training reasoning models with RL on verifiable rewards (correct-answer signals on math and code) produces large
+jumps in benchmark accuracy. But a sharp disagreement has opened about the <i>nature</i> of that gain:</p>
+<ul>
+<li><b>Sharpening.</b> Yue et&nbsp;al. ("Does RL Really Incentivize Reasoning Capacity in LLMs Beyond the Base
+Model?") report that while RL raises pass@1, the <b>base model matches or exceeds</b> the RL model at high pass@k:
+sampling the base enough times recovers the same solutions. On this view RL re-weights probability toward solutions
+already in the base's repertoire and <i>reduces</i> output diversity — no genuinely new capability.</li>
+<li><b>Expansion.</b> Prolonged- and exploration-RL work (ProRL and relatives) reports models solving problems the
+base model <b>never</b> solves at any sampling budget — a real outward move of the "reasoning boundary."</li>
+</ul>
+<p>Both are published with real pass@k curves, and they appear to contradict. A CPU-LLM Frontier scan over 150 arXiv
+abstracts independently surfaced the same tension from the literature — "deep networks <i>increase</i> reasoning
+capability through RL" alongside "RL <i>reduces diversity</i> of reasoning behaviors," with reasoning-boundary,
+pass@256, and entropy-collapse vocabulary. The question we sharpen and settle:</p>
+<div class="key">Is the RL gain <b>sharpening</b> (concentration on the base model's already-reachable solutions, capped
+by collapsed sampling diversity) or <b>expansion</b> (new problems that had zero base probability)? Is there a single
+governing variable that reconciles the camps — and is the pass@k crossover a reliable diagnostic?</div>
+
+<h2>2. Model</h2>
+<p>We reduce a model to its per-problem behavior. For a set of N problems, the base model has a single-sample success
+probability p<sub>i</sub>; a fraction 1−Q0 of problems are <b>outside its reach</b> (p<sub>i</sub> = 0 — the
+reasoning boundary). With independent samples, pass@k = mean<sub>i</sub>[1 − (1 − p<sub>i</sub>)<sup>k</sup>]. RL
+applies two composable operators, each with one knob:</p>
+<ul>
+<li><b>Sharpening (β).</b> On reachable problems, success rises: s<sub>i</sub> = p<sub>i</sub><sup>1/(1+β)</sup>
+(higher pass@1). But RL <i>collapses sampling diversity</i>: the number of effective independent tries saturates at a
+ceiling of <b>D</b> distinct solutions, k<sub>eff</sub>(k) = D·(1 − (1 − 1/D)<sup>k</sup>) (equal to 1 at k = 1,
+rising to D). A finite D caps RL's coverage of a problem at 1 − (1 − s)<sup>D</sup> &lt; 1, whereas the base — with
+genuinely independent tries — climbs to 1.</li>
+<li><b>Expansion (ε).</b> A fraction ε of the base-unreachable problems acquire a reachable p &gt; 0 that RL can
+solve (the base still scores 0 there) — the mechanism by which exploration adds real capability.</li>
+</ul>
+<p>Parameters: N = 4000, Q0 = 0.5, β = 3, reachable p ~ Beta(0.5, 4) (hard but reachable), 40 seeds, k from 1 to
+~10<sup>6</sup>. Everything is computed in closed form from the {p<sub>i</sub>}, so there is no training noise to
+confound the comparison.</p>
+
+<h2>3. Result</h2>
+<figure><img src="fig_passk.png" alt="two pass@k regimes and the phase boundary">
+<figcaption><b>Figure 1.</b> <i>A:</i> sharpening regime (small ε) — RL wins pass@1 but the base overtakes at high k
+(a crossover at k* ≈ 200). <i>B:</i> expansion regime (ε above threshold) — RL dominates at every k, no crossover.
+<i>C:</i> the two regimes are one phase boundary: expansion requires fresh reach ε above the critical
+ε*(D) = 1/m(D) − 1 (blue, closed form; vermillion dots, simulation). Annotations give the crossover budget k* at
+ε = 0 — the number of samples needed to <i>observe</i> the base catching up — which grows explosively with the
+diversity ceiling D.</figcaption></figure>
+
+<p>Three findings, all with 40-seed bootstrap confidence intervals.</p>
+<p><b>(1) Both regimes exist, divided by one boundary.</b> For small fresh reach ε, RL leads at pass@1 (+0.19) but
+the base <b>overtakes at high k</b> and the true k→∞ coverage gap is <i>negative</i> — the base wins at the boundary
+(the Yue picture). For ε above a threshold, RL <b>dominates at every k</b> with a positive asymptotic gap (the ProRL
+picture).</p>
+<p><b>(2) The boundary is closed-form and exact.</b> Expansion occurs iff m(D)·(Q0 + ε(1−Q0)) &gt; Q0, i.e.</p>
+<div class="key" style="text-align:center"><b>ε*(D) = (1 − m(D)) / m(D) · Q0/(1−Q0) = 1/m(D) − 1</b> &nbsp;(for Q0 = ½),
+where m(D) = E[1 − (1 − s)<sup>D</sup>] is the mean per-problem coverage ceiling.</div>
+<p>The derived boundary matches the simulated one to three decimals:</p>
+<table>
+<tr><th>Diversity ceiling D</th><th>m(D)</th><th>ε* (closed form)</th><th>ε* (simulation)</th><th>k* at ε = 0</th></tr>
+<tr><td>4</td><td>0.864</td><td>0.158</td><td>0.158</td><td>216</td></tr>
+<tr><td>16</td><td>0.986</td><td>0.014</td><td>0.014</td><td>18,271</td></tr>
+<tr><td>64</td><td>0.999</td><td>0.001</td><td>0.001</td><td>972,954</td></tr>
+</table>
+<p>Weaker diversity collapse (higher D) sends ε* toward zero: when the RL model stays diverse, even a tiny fresh
+reach flips it into genuine expansion.</p>
+<p><b>(3) The crossover is observable only within a budget k* that explodes with D.</b> In the sharpening regime
+(ε = 0) the base overtakes RL only at k* ≈ 216 (D = 4), 18,271 (D = 16), and 972,954 (D = 64). So when diversity
+collapse is mild, you would need on the order of a million samples <i>per problem</i> to witness the base catching
+up; at any feasible budget RL still appears ahead. <b>A feasible pass@k measurement can therefore mislabel genuine
+sharpening as expansion</b> — the two camps can both be reporting their data correctly and still reach opposite
+conclusions.</p>
+
+<h2>4. Interpretation</h2>
+<p>The disagreement dissolves once pass@k is read as a competition between a diversity cap and fresh reach. RL always
+does two things at once: it raises single-shot accuracy (helping at low k) and it narrows the sampling distribution
+(hurting at high k, because a capped set of distinct solutions cannot cover as much as unlimited independent base
+samples). Whether the net effect is sharpening or expansion is decided by whether RL's exploration reached
+<i>outside</i> the base model's support — formally, whether ε exceeds ε*(D). The two camps sit on opposite sides of
+that line: standard RLVR with strong entropy collapse (small ε, small D) lands in sharpening with an easily-observed
+crossover; prolonged or exploration-heavy RL that maintains diversity and discovers new problems (larger ε, larger D)
+lands in expansion. The honest, decision-relevant quantity is the <b>true high-k asymptotic gap</b> — does RL's
+coverage exceed the base's once both are saturated — not pass@1 (always flatters RL) and not a single mid-range
+pass@k (which can sit in a diversity-cost dip, or before the crossover budget k*).</p>
+
+<h2>5. Limitations</h2>
+<p>This is a deliberately minimal, stylized model: it reduces a model to per-problem success probabilities, and
+"sharpening" and "expansion" are imposed operators rather than learned dynamics. It does not capture finite-sample
+pass@k estimation noise, heavy-tailed problem-difficulty distributions, partial credit, or the actual optimization of
+an RL objective. The contribution is the <b>structure</b> — a single governing variable (fresh reach ε versus the
+diversity ceiling D), a closed-form boundary ε*(D) = 1/m(D) − 1 that simulation confirms, and a crossover budget
+k*(D) that explains why competent groups report opposite results — not the exact constants at frontier scale. The
+clear next tests: add the unbiased k-of-n pass@k estimator with finite samples (does estimation noise blur the
+boundary?), use empirically-shaped difficulty distributions, and run a small real RL training (e.g. GRPO on a
+toy verifiable task) to check whether the measured pass@k crossover and asymptote behave as the phase boundary
+predicts. All results are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed model</b>.</p>
+
+<h2>Methods &amp; declarations</h2>
+<p class="small"><b>Discovery.</b> Lead surfaced by CPU-LLM (a CPU-first evidence engine that extracts cited relations
+and proposes clearly-labelled unverified hypotheses) over 150 arXiv abstracts; the coverage gate failed (grade D,
+topic-share 0.59) across three query tightenings because the RL×LLM arXiv corpus is heterogeneous, so Frontier was
+run with <code>--force</code>; despite the starved corpus it independently surfaced both camps (RL increases
+reasoning capability; RL reduces diversity of reasoning behaviors). Web novelty check against the primary literature
+(Yue et&nbsp;al. on RL and the base-model boundary; ProRL / prolonged-RL). The sharp question, model, derivation, and
+analysis are the author's; the engine is a contributor, not an authority. <b>Simulation.</b> Exactly-computed pass@k
+on N = 4000 problems, base reachable fraction Q0 = 0.5, reachable success p ~ Beta(0.5, 4), sharpening β = 3,
+diversity ceiling D ∈ {4, 16, 64}, fresh reach ε ∈ {0, 0.01, 0.03, 0.1, 0.3}; effective tries
+k<sub>eff</sub>(k) = D(1 − (1 − 1/D)<sup>k</sup>); k on a log grid to ~10<sup>6</sup>; 40 seeds; bootstrap CIs; the
+phase boundary ε*(D) from both the closed form 1/m(D) − 1 and interpolation of the simulated k→∞ gap. All runs
+CPU-only; total compute &lt; 1 min. <b>Reproducibility.</b> Code
+<code>tools/research/open_problems/rl_reasoning/</code> (passk_sim / passk_analyze / passk_plot); data and figure
+<code>output/open_problems/rl_reasoning/</code>. <b>Competing interests.</b> None. <b>Funding.</b> None.</p>
+
+</body></html>
