@@ -1047,15 +1047,50 @@ cheap enough — **test** the hypothesis empirically. The workflow is *machine p
 grounds; human judges; data decide*, and every engine output stays
 `UNVERIFIED_HYPOTHESIS` until tested.
 
-- **[Grokking: Muon × misalignment](experiments/grokking-muon-misalignment/)** — an engine
-  hypothesis that the Muon optimizer and low-loss-region misalignment interact in grokking,
-  then **confirmed empirically** (2×2 + 18 robustness runs): Muon is ~2× more robust to
-  misalignment than AdamW, across weight decays and moduli. Preprint + reproducible code.
-- **[NFAT5: sodium × hyperglycemia](experiments/nfat5-salt-glucose-vsmc-senescence/)** — an
-  unstudied biomedical convergence on vascular-cell senescence, surfaced and grounded with
-  cited sources; an unverified hypothesis for expert triage (not medical advice).
-- Supporting surveys and honest negative results (where the engine does *not* work — crypto,
-  math) are summarized in [`experiments/README.md`](experiments/README.md).
+Each folder below holds a short, house-style **PDF preprint**, the figures, and the
+reproducible code. All claims are `UNVERIFIED_HYPOTHESIS`; none is professional advice or a
+claim about any specific deployed system.
+
+**AI / machine learning**
+
+- **[Does RL expand reasoning, or only sharpen it?](experiments/rl-reasoning-sharpening-vs-expansion/)**
+  ([PDF](experiments/rl-reasoning-sharpening-vs-expansion/rl-reasoning-sharpening-vs-expansion.pdf)) —
+  the Yue "sharpening" vs ProRL "expansion" debate is one pass@k phase boundary
+  ε*(D) = 1/m(D) − 1 (closed form = simulation); the crossover budget k\* explodes with output
+  diversity, so a feasible pass@k can mislabel sharpening as expansion. Hardened.
+- **[Is AI "model collapse" inevitable?](experiments/model-collapse-knife-edge/)**
+  ([PDF](experiments/model-collapse-knife-edge/model-collapse-knife-edge.pdf)) — reconciles the
+  replace/accumulate/small-fraction camps: runaway collapse is a knife-edge at zero fresh real
+  data, with a (N·γ)^(−½) degradation law. Hardened **and reproduced empirically on a VAE/MNIST**.
+- **[Grokking: Muon × misalignment](experiments/grokking-muon-misalignment/)**
+  ([PDF](experiments/grokking-muon-misalignment/Grokking-Muon-misalignment-interaction.pdf)) — an
+  engine-proposed optimizer×misalignment interaction, **confirmed empirically** (2×2 + 18
+  robustness runs): Muon ~2× more robust to misalignment than AdamW.
+- **[Superposition's double edge](experiments/superposition-double-edge/)**
+  ([PDF](experiments/superposition-double-edge/Superposition-double-edge.pdf)) — two routes to
+  superposition have opposite efficiency signatures, and the fast one trades training speed for
+  adversarial robustness; validated on MNIST.
+
+**Life sciences & complex systems**
+
+- **[Collateral-sensitivity cycling](experiments/collateral-sensitivity-cycling/)**
+  ([PDF](experiments/collateral-sensitivity-cycling/Collateral-sensitivity-cycling.pdf)) — a
+  minimal model shows most of the antibiotic-cycling benefit is resistance *steering*; CS adds
+  value only with ≥3 drugs and cross-resistance. Hardened.
+- **[Epidemic behavioral protections](experiments/epidemic-behavioral-synergy/)**
+  ([PDF](experiments/epidemic-behavioral-synergy/Epidemic-behavioral-synergy.pdf)) — when two
+  behavioral precautions compound and when they don't: a factorial resolution of a literature split.
+- **[Metacommunity stability](experiments/metacommunity-portfolio-vs-connectivity/)**
+  ([PDF](experiments/metacommunity-portfolio-vs-connectivity/Metacommunity-portfolio-vs-connectivity.pdf)) —
+  regional stability is a portfolio effect in the number of asynchronous patches, not how they are
+  wired; connectivity decides only under disturbance. Hardened.
+- **[NFAT5: sodium × hyperglycemia](experiments/nfat5-salt-glucose-vsmc-senescence/)**
+  ([PDF](experiments/nfat5-salt-glucose-vsmc-senescence/NFAT5-salt-glucose-VSMC-senescence.pdf)) —
+  an unstudied biomedical convergence on vascular-cell senescence, grounded with cited sources for
+  expert triage (not medical advice).
+
+Supporting surveys and honest negative results (where the engine does *not* work — crypto, math)
+are summarized in [`experiments/README.md`](experiments/README.md).
 
 See [`experiments/README.md`](experiments/README.md) for the full catalog and the
 convention for adding new experiments.
