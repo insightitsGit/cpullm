@@ -126,17 +126,52 @@ lands in expansion. The honest, decision-relevant quantity is the <b>true high-k
 coverage exceed the base's once both are saturated — not pass@1 (always flatters RL) and not a single mid-range
 pass@k (which can sit in a diversity-cost dip, or before the crossover budget k*).</p>
 
-<h2>5. Limitations</h2>
+<h2>5. Hardening: is the finding real?</h2>
+<p>A clean result from a stylized model invites three obvious objections — the measurement is idealized, the
+difficulty distribution is arbitrary, and the diversity mechanism is hand-picked. We attacked all three
+(Figure&nbsp;2).</p>
+
+<figure><img src="fig_passk_harden.png" alt="hardening: finite-sample measurement, difficulty laws, and mechanism">
+<figcaption><b>Figure 2.</b> <i>A:</i> pass@k measured with the unbiased k-of-n estimator from n = 1024 samples — the
+crossover is seen for D = 4 (k* ≈ 220, inside the budget) but not for D = 64 (k* ≈ 10⁶, far beyond it), so RL there
+still <i>looks</i> like expansion. <i>B:</i> the closed-form boundary ε*(D,Q0) = Q0(1−m)/(m(1−Q0)) against simulation
+across 27 cells (difficulty laws Beta / log-uniform / power-law × base reach Q0 × D); points lie on y = x (max
+relative error 10⁻¹²). <i>C:</i> the RL−base coverage gap: pure correlation (overdispersion, grey dashed) never goes
+negative, but a dead-zone atom π &gt; 0 (modes RL can never emit) makes the base overtake — the crossover needs hard
+mode collapse, not mere correlation.</figcaption></figure>
+
+<p><b>(1) Finite-sample measurement — the decisive test.</b> Real pass@k is estimated from n samples with the
+unbiased k-of-n estimator and is only defined for k ≤ n. Simulating that measurement (base: independent draws; RL:
+capped-diversity draws), the estimator is unbiased and the crossover survives — <b>but it is observable only when the
+budget reaches k*</b>. For D = 4 (k* ≈ 216) the base overtakes at k ≈ 201–227 with n = 256–1024; for D = 16 and
+D = 64 the crossover sits at ~10⁴–10⁶ and is <b>invisible at every feasible budget</b> (n ≤ 1024), so measured pass@k
+makes genuine sharpening look like expansion. This sharpens the finding into an uncomfortable truth: the
+decision-relevant quantity — the true high-k asymptotic gap — is often <i>unmeasurable</i> at realistic sample
+budgets, so part of the public debate is <b>empirically underdetermined</b>, not merely unresolved. <b>(2) Difficulty
+and base reach.</b> The boundary ε*(D,Q0) = Q0(1−m)/(m(1−Q0)) matches simulation to one part in 10¹² across 27 cells
+spanning three difficulty laws (including a heavy power-law tail of very hard problems) and three base-reach levels —
+it is not an artifact of the Beta prior or Q0 = ½. <b>(3) Diversity mechanism.</b> Replacing the hard effective-sample
+ceiling with a smooth correlation model (Beta-Binomial overdispersion) produces <i>no</i> crossover at any
+correlation strength: correlated sampling alone never lets the base overtake. The crossover reappears only when a
+fraction π of problems fall in an RL <b>dead zone</b> — outputs the policy can never emit (π = 0.1 → crossover at
+k ≈ 480; π = 0.3 → k ≈ 46). So the Yue crossover is a specific signature of <b>hard mode collapse</b>, not of generic
+diversity reduction. <b>Net:</b> the phase boundary and the budget-dependence survive all three stresses; the honest
+refinements are that (i) the diagnostic is frequently unmeasurable at feasible n, and (ii) the crossover specifically
+diagnoses mode collapse (a dead zone), not mere correlation.</p>
+
+<h2>6. Limitations</h2>
 <p>This is a deliberately minimal, stylized model: it reduces a model to per-problem success probabilities, and
-"sharpening" and "expansion" are imposed operators rather than learned dynamics. It does not capture finite-sample
-pass@k estimation noise, heavy-tailed problem-difficulty distributions, partial credit, or the actual optimization of
-an RL objective. The contribution is the <b>structure</b> — a single governing variable (fresh reach ε versus the
-diversity ceiling D), a closed-form boundary ε*(D) = 1/m(D) − 1 that simulation confirms, and a crossover budget
-k*(D) that explains why competent groups report opposite results — not the exact constants at frontier scale. The
-clear next tests: add the unbiased k-of-n pass@k estimator with finite samples (does estimation noise blur the
-boundary?), use empirically-shaped difficulty distributions, and run a small real RL training (e.g. GRPO on a
-toy verifiable task) to check whether the measured pass@k crossover and asymptote behave as the phase boundary
-predicts. All results are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed model</b>.</p>
+"sharpening" and "expansion" are imposed operators rather than learned dynamics. Section&nbsp;5 already removes the
+three most obvious artifacts — it shows the boundary survives finite-sample unbiased pass@k estimation, heavy-tailed
+difficulty laws, and a change of diversity mechanism. What remains untested is partial credit, adversarial problem
+selection, and — most importantly — the <i>actual optimization</i> of an RL objective rather than imposed operators.
+The contribution is the <b>structure</b> — a single governing variable (fresh reach ε versus the diversity ceiling
+D), a closed-form boundary ε*(D) = 1/m(D) − 1 that simulation confirms, a crossover budget k*(D) that explains why
+competent groups report opposite results, and the sharper point from hardening that this budget usually exceeds
+feasible sample counts, so the question is partly <i>empirically underdetermined</i> — not the exact constants at
+frontier scale. The clear next test: run a small real RL training (e.g. GRPO on a toy verifiable task) and check
+whether the measured pass@k crossover, the ε*(D) boundary, and the mode-collapse signature behave as predicted. All
+results are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed model</b>.</p>
 
 <h2>Methods &amp; declarations</h2>
 <p class="small"><b>Discovery.</b> Lead surfaced by CPU-LLM (a CPU-first evidence engine that extracts cited relations
@@ -149,9 +184,15 @@ analysis are the author's; the engine is a contributor, not an authority. <b>Sim
 on N = 4000 problems, base reachable fraction Q0 = 0.5, reachable success p ~ Beta(0.5, 4), sharpening β = 3,
 diversity ceiling D ∈ {4, 16, 64}, fresh reach ε ∈ {0, 0.01, 0.03, 0.1, 0.3}; effective tries
 k<sub>eff</sub>(k) = D(1 − (1 − 1/D)<sup>k</sup>); k on a log grid to ~10<sup>6</sup>; 40 seeds; bootstrap CIs; the
-phase boundary ε*(D) from both the closed form 1/m(D) − 1 and interpolation of the simulated k→∞ gap. All runs
+phase boundary ε*(D) from both the closed form 1/m(D) − 1 and interpolation of the simulated k→∞ gap.
+<b>Hardening (Section 5).</b> (1) Finite-sample measurement: unbiased k-of-n pass@k estimator,
+1 − C(n−c,k)/C(n,k), from n ∈ {64, 256, 1024} simulated samples (base c ~ Binom(n,p); RL r ~ Binom(D,s) correct slots
+then c ~ Binom(n,r/D)), 20 seeds. (2) Difficulty/reach: ε*(D,Q0) = Q0(1−m)/(m(1−Q0)) against simulation over
+difficulty laws {Beta(0.5,4), log-uniform on [10⁻⁴,0.5], power-law} × Q0 ∈ {0.3,0.5,0.7} × D ∈ {4,16,64}.
+(3) Mechanism: Beta-Binomial overdispersion (concentration κ) and zero-inflation (dead-zone fraction π). All runs
 CPU-only; total compute &lt; 1 min. <b>Reproducibility.</b> Code
-<code>tools/research/open_problems/rl_reasoning/</code> (passk_sim / passk_analyze / passk_plot); data and figure
+<code>tools/research/open_problems/rl_reasoning/</code> (passk_sim / passk_analyze / passk_plot; hardening
+passk_harden / passk_harden_plot); data and figure
 <code>output/open_problems/rl_reasoning/</code>. <b>Competing interests.</b> None. <b>Funding.</b> None.</p>
 
 </body></html>

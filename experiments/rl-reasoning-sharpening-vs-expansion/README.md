@@ -24,6 +24,19 @@ reachable). The two camps are one phase boundary:
 ε < ε*(D) and expands when ε > ε*(D). The honest diagnostic is the **true high-k asymptotic gap**, not
 pass@1 (flatters RL) and not a single mid-range pass@k (can sit in a diversity dip or before k*).
 
+**Hardening (3 stress tests — is it real?).**
+- **Finite-sample measurement (decisive):** unbiased k-of-n pass@k estimator; the crossover survives
+  but is observable only when budget n ≥ k*. D=4 seen at n=256/1024; D=16/64 **invisible at every
+  feasible n** → measured pass@k mislabels sharpening as expansion. The diagnostic is often
+  *unmeasurable* at realistic budgets → the debate is partly **empirically underdetermined**.
+- **Difficulty & reach:** ε*(D,Q0)=Q0(1−m)/(m(1−Q0)) matches simulation to 1 part in 10¹² across 27
+  cells (3 difficulty laws × 3 Q0 × 3 D). Not an artifact of the prior.
+- **Mechanism:** pure correlation (Beta-Binomial) gives no crossover; it needs a **dead-zone atom**
+  (π>0, outputs RL can never emit) — the crossover is a signature of **hard mode collapse**, not mere
+  correlation.
+- **Verdict:** phase boundary + budget-dependence survive all three; refinements — diagnostic often
+  unmeasurable at feasible n, and the crossover diagnoses mode collapse specifically.
+
 ## Files
 - `rl-reasoning-sharpening-vs-expansion.html` / `.pdf` — preprint (4 pp).
 - `fig_passk.png` — the two regimes (crossover vs none) and the ε*(D) phase boundary + k* scaling.

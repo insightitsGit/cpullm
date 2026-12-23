@@ -57,6 +57,28 @@ crossover k* that grows explosively as output diversity rises. Yue (feasible bud
 collapse) sees sharpening; expansion claims require either large fresh reach or budgets beyond k*. The
 practical diagnostic is the **true high-k asymptotic gap**, not any single mid-range pass@k.
 
+## Hardening — stress-testing whether the finding is real (3 tests)
+`fig_passk_harden.png`. All three strengthen the finding.
+1. **Finite-sample measurement (decisive).** Real pass@k is estimated with the unbiased k-of-n
+   estimator and only defined for k ≤ n. Simulating it (base independent; RL capped-diversity), the
+   crossover survives and the estimator is unbiased — **but it is observable only when the budget
+   reaches k\***. D=4 (k*≈216): seen at n=256/1024 (k≈201–227). D=16, D=64 (k*≈10⁴–10⁶): **invisible at
+   every feasible n ≤ 1024** → measured pass@k makes sharpening look like expansion. Sharper truth: the
+   decision-relevant asymptotic gap is often **unmeasurable** at realistic budgets, so part of the
+   debate is **empirically underdetermined**.
+2. **Difficulty law & base reach.** ε*(D,Q0)=Q0(1−m)/(m(1−Q0)) matches simulation to **1 part in 10¹²**
+   across 27 cells (difficulty ∈ {Beta, log-uniform, power-law} × Q0 ∈ {0.3,0.5,0.7} × D ∈ {4,16,64}).
+   Not an artifact of the Beta prior or Q0=½.
+3. **Diversity mechanism.** Smooth correlation (Beta-Binomial overdispersion, any κ) gives **no
+   crossover** — correlation alone never lets the base overtake. The crossover reappears only with a
+   **dead-zone atom** π>0 (outputs RL can never emit): π=0.1→k≈480, π=0.3→k≈46. So the Yue crossover is
+   a specific signature of **hard mode collapse**, not generic diversity loss.
+
+**Hardened verdict:** the phase boundary ε*(D)=1/m(D)−1 and the budget-dependence k*(D) survive
+finite-sample measurement, difficulty laws, and a mechanism change. Honest refinements: (i) the
+diagnostic is frequently unmeasurable at feasible n (debate partly underdetermined); (ii) the crossover
+diagnoses mode collapse specifically, not mere correlation.
+
 ## Limitations / next
 Stylized: pass@k reduces a model to per-problem success probabilities; "sharpening" and "expansion" are
 imposed operators, not learned. The contribution is the **structure** — a single governing variable
@@ -67,6 +89,8 @@ small real RL run (e.g. GRPO on a toy task) to check the crossover/asymptote beh
 UNVERIFIED_HYPOTHESIS; not a claim about any specific deployed model.
 
 ## Files
-- Code: `tools/research/open_problems/rl_reasoning/` (passk_sim, passk_analyze, passk_plot).
-- Data: `PASSK.json`, `PASSK_ANALYSIS.json`. Figure: `fig_passk.png`.
+- Code: `tools/research/open_problems/rl_reasoning/` (passk_sim, passk_analyze, passk_plot; hardening
+  passk_harden, passk_harden_plot).
+- Data: `PASSK.json`, `PASSK_ANALYSIS.json`, `PASSK_HARDEN.json`. Figures: `fig_passk.png`,
+  `fig_passk_harden.png`.
 - Grounding: `output/open_problems/frontier_rl_reasoning_rlboundary/`; scan `SCAN.md`.
