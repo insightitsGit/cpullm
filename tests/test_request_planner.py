@@ -37,6 +37,37 @@ def test_summary_and_list_are_distinct_tasks():
     assert plan['tasks'][1]['query'] == "list cedar's safety equipment"
 
 
+@pytest.mark.parametrize('second', [
+    'Will I qualify for the benefit?',
+    'Should I submit an appeal?',
+    'May I claim the expense?',
+])
+def test_modal_question_starters_are_split_as_separate_tasks(second):
+    plan = separate_request('What is the Cedar? ' + second)
+    assert plan['status'] == 'multi'
+    assert len(plan['tasks']) == 2
+    assert plan['tasks'][1]['query'].casefold().startswith(second.split()[0].casefold())
+
+
+def test_wanting_to_know_shell_is_accepted_after_context_header():
+    plan = separate_request(
+        'Context: I work as a contractor.\n'
+        'Questions:\nI am wanting to know if I can claim travel expenses?'
+    )
+    assert plan['status'] == 'multi'
+    assert len(plan['tasks']) == 1
+
+
+def test_singular_person_reference_binds_to_unique_context_antecedent():
+    plan = separate_request(
+        'Context: My colleague is an approved driving instructor.\n'
+        'Questions:\nCan he be struck out of the ADI register?'
+    )
+    assert plan['status'] == 'multi'
+    assert plan['tasks'][0]['reference_unresolved'] is False
+    assert plan['tasks'][0]['query'] == 'Can my colleague be struck out of the ADI register'
+
+
 def test_a_later_name_does_not_unset_the_preceding_antecedent():
     plan = separate_request('What color is the Sextant? Where does it live? What color is the Azimuth?')
     assert plan['status'] == 'multi'
@@ -73,6 +104,18 @@ def test_long_background_does_not_pollute_each_retrieval_query():
     assert plan['background'].endswith('The Cedar is a ferry.')
     assert [task['query'] for task in plan['tasks']] == ['What color is cedar', 'Where does cedar live']
     assert plan['background_role'] == 'reference context, not verified evidence'
+
+
+def test_scenario_is_a_second_retrieval_variant_not_child_query_or_evidence():
+    app = FakeAppliance()
+    prompt = 'Context: My colleague is an approved driving instructor.\nQuestions:\nCan he be struck out of the ADI register?'
+    dispatch_request(app, prompt, None, {})
+    query, options = app.calls[0]
+    assert query == 'Can my colleague be struck out of the ADI register'
+    assert options['_retrieval_hint'] == (
+        'Can my colleague be struck out of the ADI register My colleague is an approved driving instructor.',
+    )
+    assert options['_retrieval_hint'] != query
 
 
 def test_work_limit_rejects_instead_of_silently_losing_questions():
