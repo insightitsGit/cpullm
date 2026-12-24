@@ -1,0 +1,49 @@
+# Is LLM reasoning real, or pattern-matching? A 2-D diagnostic for "reasoning collapse"
+
+**UNVERIFIED_HYPOTHESIS — minimal model. Not a claim about any specific deployed model.**
+
+[Read the preprint (PDF)](llm-reasoning-collapse-diagnostic.pdf)
+
+## The contested question
+Apple's *"The Illusion of Thinking"* reports frontier reasoning models **collapse** past a
+complexity threshold (Tower of Hanoi) → "they don't really reason." Lawsen's *"The Illusion of
+the Illusion of Thinking"* shows the collapse coincides with the model running out of **output
+tokens** → a measurement artifact. *"Rethinking the Illusion of Thinking"* says it's **partly
+real**. Separately, *GSM-Symbolic* shows accuracy drops under **surface perturbations** → the
+signature of template-matching. The field argues "artifact vs real" qualitatively, with no way
+to decompose a given collapse.
+
+## The reconciliation (one minimal model, two mechanisms)
+A reasoner is a **mixture** (executor weight `w`) of:
+- **Pattern-matcher** — cliff at the training-distribution boundary; **budget-invariant**;
+  **fragile to surface perturbation**.
+- **Budget-limited executor** — n steps, per-step error ε, answer needs length ∝ n ≤ budget L;
+  cliff at min(error-horizon, L); cliff **moves with budget**; **perturbation-invariant**.
+
+**Both mechanisms collapse at high complexity**, so "collapse ⇒ no reasoning" is
+under-identified. Two measurements identify it:
+1. **Budget-elasticity** of the collapse threshold `E_L = dn*/dL` — 0 for pattern-matching, 1
+   for a budget-limited executor.
+2. **Perturbation-sensitivity** `S_δ` — large for pattern-matching, 0 for an executor.
+
+## Results (`SIM.json`, `fig_reason.png`; 30 seeds, bootstrap CIs)
+- **Only the executor's cliff moves with budget**: n* = 12 (pattern-matcher, pinned) vs 16 → 23
+  (executor, L: 16 → 28, until the error-horizon ≈ 23 binds).
+- **The two camps sit on orthogonal axes**: sweeping `w` from 0 → 1 traces a monotone curve from
+  (E_L=0.00, S_δ=0.83) — the *GSM-Symbolic* corner — to (E_L=0.98≈1, S_δ=0.00) — the *Illusion of
+  Thinking* corner. Conflating the two collapses is the core error.
+- **"Double the tokens" is a measurement**: the fraction of a collapse recovered by doubling the
+  output budget is ∝ `w` (0.00 → 0.52), so the rebuttal's experiment *quantifies* how much of a
+  collapse was genuine-but-budget-limited.
+
+**Takeaway.** Don't ask "did it collapse?" (everything collapses). Measure whether the collapse
+moves with the output budget and whether it survives surface perturbation. Those two numbers place
+a model/task on the pattern-matching ↔ genuine-but-resource-limited plane, and the budget-rescue
+fraction estimates `w`. Cheap to run on real models.
+
+## Reproduce
+```
+python tools/research/open_problems/llm_reasoning/reason_collapse_sim.py    # -> output/open_problems/llm_reasoning/SIM.json
+python tools/research/open_problems/llm_reasoning/reason_collapse_plot.py    # -> fig_reason.png
+```
+CPU-only, < 1 min. Grounding scan: `output/open_problems/llm_reasoning/SCAN.md`.

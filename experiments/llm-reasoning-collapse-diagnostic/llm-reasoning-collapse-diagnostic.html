@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Is LLM reasoning real or pattern-matching</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm 18mm;
+  @bottom-center { content: "Parva · Is a reasoning 'collapse' real or a token-budget artifact? A 2D diagnostic"; font-family: Georgia, serif; font-size: 8pt; color: #888; }
+  @bottom-right  { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8pt; color: #888; } }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; margin: 0; }
+h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 4pt; }
+h2 { font-size: 12pt; margin: 16pt 0 5pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }
+.sub { color: #444; font-size: 10pt; margin: 2pt 0 1pt; }
+.meta { color: #666; font-size: 9pt; margin-bottom: 10pt; }
+.abstract { background: #f6f7f9; border-left: 3px solid #0072B2; padding: 9pt 12pt; font-size: 10pt; margin: 10pt 0; }
+figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #eee; }
+figcaption { font-size: 8.8pt; color: #555; margin-top: 4pt; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9.3pt; margin: 8pt 0; }
+th, td { border: 1px solid #ddd; padding: 3pt 7pt; text-align: left; }
+th { background: #f0f2f4; }
+code { background: #f0f2f4; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+.small { font-size: 8.8pt; color: #555; }
+a { color: #0072B2; text-decoration: none; }
+.key { background:#fff8f933; border-left:3px solid #D55E00; padding:7pt 11pt; margin:9pt 0; font-size:10pt; }
+</style></head><body>
+
+<h1>Is a reasoning "collapse" real, or a token-budget artifact? Both are possible — and one 2&#8209;D measurement tells them apart</h1>
+<div class="sub"><b>Amin Parva</b> — Independent Researcher</div>
+<div class="meta">Correspondence: parvaamin@gmail.com · 24 December 2026 · Preprint — unverified research hypothesis, minimal model · <b>Not a claim about any specific deployed model</b></div>
+
+<div class="abstract"><b>Abstract.</b> Do large reasoning models actually execute a generalizable algorithm, or do they
+pattern-match memorized templates? The question is live and contested. Apple's <i>"The Illusion of Thinking"</i>
+reports that frontier models' accuracy <b>collapses</b> past a complexity threshold (Tower of Hanoi) and reads this as
+evidence of no true reasoning; a rebuttal (<i>"The Illusion of the Illusion of Thinking"</i>) shows the collapse
+coincides with the model running out of <b>output tokens</b>, i.e. a measurement artifact; a third paper argues it is
+<b>partly</b> genuine. Separately, <i>GSM-Symbolic</i> shows accuracy drops under <b>surface perturbations</b> (changed
+names/numbers), the signature of template-matching. We show the dispute is <b>under-identified</b>: a minimal model in
+which a reasoner is a mixture (weight <b>w</b>) of a <b>pattern-matcher</b> (cliff at the training-distribution
+boundary; budget-invariant; fragile to perturbation) and a <b>budget-limited executor</b> (cliff at min(error-horizon,
+output budget <b>L</b>); cliff moves with L; perturbation-invariant) reproduces <i>both camps' collapses</i>. The
+resolution is a measurement, not an argument: (i) the <b>budget-elasticity</b> of the collapse threshold,
+E<sub>L</sub> = dn*/dL (0 for pattern-matching, 1 for a budget-limited executor), and (ii) <b>perturbation-sensitivity</b>
+S<sub>&delta;</sub>, place any model/task on a 2&#8209;D plane where the two camps sit on <b>orthogonal axes</b>. The
+"Illusion of Thinking" collapse is budget-elastic; the GSM-Symbolic drop is perturbation-sensitive; conflating them is
+the error. Finally, the rebuttal's "give it more tokens" is itself a quantitative probe: the fraction of a collapse
+<b>recovered by doubling the output budget is proportional to w</b> (0.00 at w=0 to 0.52 at w=1), measuring how much of a
+given collapse was genuine-but-resource-limited versus real pattern-matching. All results are <b>UNVERIFIED_HYPOTHESIS</b>
+and <b>not a claim about any specific deployed model</b>.</div>
+
+<h2>1. Background and the open question</h2>
+<p>Large "reasoning" models trained to emit long chains of thought post gains on hard math, code and puzzle
+benchmarks. Whether those gains reflect a generalizable reasoning procedure or sophisticated retrieval of memorized
+patterns is one of the most-argued questions in the field, and the recent literature openly contradicts itself:</p>
+<ul>
+<li><b>Collapse ⇒ not reasoning.</b> Shojaee et&nbsp;al., <i>"The Illusion of Thinking"</i>, show frontier reasoning
+models whose accuracy falls to near zero past a problem-complexity threshold (e.g. Tower of Hanoi beyond a certain
+number of disks), and read the collapse as a ceiling on genuine reasoning.</li>
+<li><b>Collapse = measurement artifact.</b> Lawsen, <i>"The Illusion of the Illusion of Thinking"</i>, points out that
+at the reported failure sizes the required move list <b>exceeds the model's output-token budget</b> — the models even
+state they are truncating — so the "collapse" is at least partly an artifact of the test setup, not of reasoning.</li>
+<li><b>Partly real.</b> A follow-up (<i>"Rethinking the Illusion of Thinking"</i>) finds the failures are <b>not
+purely</b> an output-length artifact: some of the drop is genuine cognitive limitation.</li>
+<li><b>Fragility to surface form.</b> Mirzadeh et&nbsp;al., <i>GSM-Symbolic</i>, show accuracy drops when only the
+surface features of a problem change (names, numbers, an added irrelevant clause) — the hallmark of template-matching
+rather than algorithm execution.</li>
+</ul>
+<p>These are argued qualitatively — "artifact" versus "real" — and there is no way, given a measured collapse, to say
+how much of it is which. A CPU-LLM Frontier scan over 150 arXiv abstracts passed its coverage gate (grade&nbsp;B,
+topic-share 0.90) and confirmed the terrain (LLM reasoning, puzzle-solving, generalization) but returned a thin
+shortage result; as is honest for a scattered corpus, the <b>sharp contested question is taken from the primary
+literature above</b>, and the engine's role here is grounding, not lead generation. The question we settle:</p>
+<div class="key">A collapse of accuracy at high complexity is read as proof of "no real reasoning." But a genuine,
+algorithm-executing model that simply runs out of output budget <i>also</i> collapses. Can one model hold both camps,
+and is there a measurement that separates a <b>pattern-matching collapse</b> from a <b>budget-limited genuine-reasoning
+collapse</b>?</div>
+
+<h2>2. Model</h2>
+<p>We index problems by complexity <b>n</b> (number of reasoning steps). A model is a <b>mixture</b>: on each instance
+it executes the algorithm with probability <b>w</b> (the <i>executor weight</i>), otherwise it falls back to a
+memorized template. The two pure mechanisms:</p>
+<ul>
+<li><b>Pattern-matcher (PM).</b> Succeeds iff the instance lies within the memorized template support. Accuracy is a
+logistic cliff at the training-distribution boundary n<sub>tr</sub>: a<sub>PM</sub>(n) = &sigma;((n<sub>tr</sub>−n)/w<sub>tr</sub>).
+It is <b>independent of the output budget</b>, and <b>fragile to a surface perturbation</b> &delta;: a<sub>PM</sub> is
+multiplied by e<sup>−&lambda;<sub>PM</sub>&delta;</sup> (off-template surface changes break the match).</li>
+<li><b>Budget-limited executor (EX).</b> Runs n steps, each correct with probability (1−&epsilon;), and the written
+answer needs length proportional to n, capped at the output budget <b>L</b>: a<sub>EX</sub>(n,L) = (1−&epsilon;)<sup>n</sup>·<b>1</b>[n&le;L].
+Its cliff is at <b>min(error-horizon, L)</b>, where the error-horizon ln2/(−ln(1−&epsilon;)) is the step count at which
+compounding per-step error alone halves accuracy. The cliff <b>moves with the budget L</b>, and the executor is
+<b>invariant to surface perturbation</b> (a true algorithm ignores names and numbers).</li>
+</ul>
+<p>Measured accuracy is a(n) = w·a<sub>EX</sub> + (1−w)·a<sub>PM</sub>. Crucially, <b>both</b> mechanisms produce an
+accuracy collapse as n grows, so the inference "collapse ⇒ no reasoning" is under-identified: the collapse alone does
+not reveal w. We therefore define two measurements that do.</p>
+<div class="key"><b>The two diagnostics.</b> (1) <b>Budget-elasticity</b> of the collapse threshold n* (where accuracy
+crosses ½): E<sub>L</sub> = dn*/dL. Pure PM ⇒ 0 (boundary fixed); pure budget-limited EX ⇒ 1 (n* = L exactly).
+(2) <b>Perturbation-sensitivity</b> S<sub>&delta;</sub> = a(&delta;=0) − a(&delta;=1) at mid complexity. Pure PM ⇒
+&lambda;<sub>PM</sub>-large; pure EX ⇒ 0.</div>
+
+<h2>3. Results</h2>
+<p>Exactly-simulated, N = 2000 instances per cell, 30 seeds, 95% bootstrap intervals. Parameters: training boundary
+n<sub>tr</sub> = 12, per-step error &epsilon; = 0.03 (error-horizon ≈ 22.8 steps), perturbation decay &lambda;<sub>PM</sub> = 2.</p>
+
+<figure><img src="fig_reason.png" alt="three panels: collapse curves, 2D diagnostic plane, budget-rescue">
+<figcaption><b>Figure 1.</b> <i>A:</i> accuracy versus complexity. Every mechanism collapses, but the executor's cliff
+<b>moves with the output budget</b> (n* = 16 → 23 as L = 16 → 28, then stops at the error-horizon), whereas the
+pattern-matcher's cliff is pinned at the training boundary (n* = 12). <i>B:</i> the 2&#8209;D diagnostic plane. Sweeping
+the executor weight w from 0 to 1 traces a clean monotone curve from the pure-pattern-matching corner
+(E<sub>L</sub>=0, S<sub>&delta;</sub>=0.83) to the pure-budget-limited-reasoning corner (E<sub>L</sub>=0.98≈1,
+S<sub>&delta;</sub>=0) — <b>the two camps lie on orthogonal axes</b>. <i>C:</i> the fraction of a collapse recovered by
+doubling the output budget (L: 14→28) is proportional to w, so the rebuttal's "give it more tokens" test
+<b>measures</b> the executor weight.</figcaption></figure>
+
+<p><b>(1) Both camps' collapses are reproduced, but only one moves with budget.</b> The measured collapse threshold n*:</p>
+<table>
+<tr><th>Mechanism</th><th>collapse threshold n*</th><th>moves with budget?</th></tr>
+<tr><td>Pattern-matcher</td><td>12.0 (= training boundary)</td><td>no</td></tr>
+<tr><td>Executor, budget L = 16</td><td>16.2</td><td>yes</td></tr>
+<tr><td>Executor, budget L = 28</td><td>22.9</td><td>yes, until the error-horizon binds</td></tr>
+<tr><td>Executor, unbudgeted</td><td>22.9 (= error-horizon)</td><td>no longer (tokens no longer bind)</td></tr>
+</table>
+<p>A budget-limited executor and a pattern-matcher can show the <i>same</i> collapse curve; what distinguishes them is
+whether raising the output budget moves the cliff.</p>
+
+<p><b>(2) The two camps sit on orthogonal axes.</b> Sweeping the executor weight w ∈ [0,1] traces a monotone curve on
+the (E<sub>L</sub>, S<sub>&delta;</sub>) plane:</p>
+<table>
+<tr><th>executor weight w</th><th>0.0</th><th>0.25</th><th>0.5</th><th>0.75</th><th>1.0</th></tr>
+<tr><td>budget-elasticity E<sub>L</sub></td><td>0.00</td><td>~0.10</td><td>0.32</td><td>~0.55</td><td>0.98</td></tr>
+<tr><td>perturbation-sensitivity S<sub>&delta;</sub></td><td>0.83</td><td>~0.62</td><td>0.41</td><td>~0.21</td><td>0.00</td></tr>
+</table>
+<p>The pure-pattern-matcher corner (high S<sub>&delta;</sub>, zero E<sub>L</sub>) is where <i>GSM-Symbolic</i>'s
+surface-fragility evidence lives; the pure-executor corner (high E<sub>L</sub>, zero S<sub>&delta;</sub>) is where the
+<i>Illusion of Thinking</i> collapse — rescued by more tokens — lives. <b>They are different failures on different
+axes.</b> Reporting only "accuracy collapsed at complexity C" conflates them.</p>
+
+<p><b>(3) "Double the tokens" is a measurement, not just a rebuttal.</b> The fraction of the collapsed region recovered
+by doubling the output budget (L: 14→28) rises monotonically and in proportion to w: 0.00 (w=0) → 0.26 (w=0.5) → 0.52
+(w=1). So the rebuttal's own experiment, applied quantitatively, <b>estimates how much of a measured collapse was
+genuine-but-budget-limited</b> versus real pattern-matching — exactly the quantity the three papers argue about.</p>
+
+<h2>4. Interpretation</h2>
+<p>The disagreement dissolves once a "collapse" is read as what it is: a drop in accuracy that <i>both</i> a
+resource-limited genuine reasoner and a template-matcher produce. The mistake common to the headline framings is to
+treat the collapse itself as the diagnostic. It is not: it is under-identified. The identifying measurements are how the
+collapse <i>responds</i> to two interventions — more output budget, and a surface perturbation. A model whose collapse
+threshold scales with the token budget is executing an algorithm and running out of room to write the answer; a model
+whose accuracy craters when you rename the variables is matching templates; and most real systems are a mixture whose
+weight w is recoverable from the budget-rescue fraction. This reframes the debate from an unwinnable "is it real?" to a
+cheap, concrete protocol: vary the output budget, vary the surface form, and read off (E<sub>L</sub>, S<sub>&delta;</sub>).
+It also predicts that the <i>Illusion of Thinking</i> and <i>GSM-Symbolic</i> results, though both cited as evidence of
+"not reasoning," are measuring independent properties and need not co-occur.</p>
+
+<h2>5. Limitations</h2>
+<p>This is a deliberately minimal, stylized model: "pattern-matcher" and "executor" are imposed mechanisms, not learned
+behaviours, and a real model's per-step error, template support and output-length function are richer than the clean
+forms here. A genuine subtlety the model already exposes: budget-elasticity is high <i>only</i> where the token budget
+is the binding constraint — once the output budget exceeds the error-horizon, even a pure executor looks
+budget-invariant, so the diagnostic must sweep L across the regime where it actually binds. The model does not treat
+partial credit, adaptive step formats (a model that compresses its answer to fit the budget), or adversarial problem
+selection. The contribution is the <b>structure</b>: a collapse is under-identified, two interventions identify it, the
+two camps lie on orthogonal axes, and the budget-rescue fraction measures the executor weight — not the exact constants
+at frontier scale. The decisive next test is empirical: take a reasoning model and a scalable task (Tower of Hanoi,
+multi-digit arithmetic, or GSM-Symbolic templates), sweep the output budget and the surface form, and check whether the
+measured (E<sub>L</sub>, S<sub>&delta;</sub>) and the budget-rescue fraction behave as the model predicts. All results
+are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed model</b>.</p>
+
+<h2>Methods &amp; declarations</h2>
+<p class="small"><b>Discovery.</b> Lead grounded by CPU-LLM (a CPU-first evidence engine that extracts cited relations
+and proposes clearly-labelled unverified hypotheses) over 150 arXiv abstracts; the coverage gate passed (grade&nbsp;B,
+topic-document-share 0.90, 100 relation edges), but Frontier returned a shortage result (1 entry), so the contested
+question is taken from the primary literature (Shojaee et&nbsp;al., <i>The Illusion of Thinking</i>; Lawsen, <i>The
+Illusion of the Illusion of Thinking</i>; <i>Rethinking the Illusion of Thinking</i>; Mirzadeh et&nbsp;al.,
+<i>GSM-Symbolic</i>). The sharp question, model, and analysis are the author's; the engine is a contributor, not an
+authority. <b>Simulation.</b> Problems indexed by complexity n ∈ [1,40]; a reasoner is a per-instance mixture (executor
+weight w) of a pattern-matcher — logistic cliff at training boundary n<sub>tr</sub> = 12, width 1.2, surface-perturbation
+decay &lambda;<sub>PM</sub> = 2 — and a budget-limited executor — per-step error &epsilon; = 0.03, success
+(1−&epsilon;)<sup>n</sup>·<b>1</b>[n&le;L]. Measured accuracy over N = 2000 instances per cell, 30 seeds, 95% bootstrap
+intervals. Collapse threshold n* = linear-interpolated ½-crossing; budget-elasticity E<sub>L</sub> = least-squares
+slope of n* over L ∈ {8,12,16,20} (the budget-binding regime); perturbation-sensitivity = accuracy drop from &delta;=0
+to &delta;=1 at mid complexity; budget-rescue = recovered accuracy mass in the band L<sub>1</sub>&lt;n&le;L<sub>2</sub>
+(14→28) as a fraction of headroom. All runs CPU-only; total compute &lt; 1 min. <b>Reproducibility.</b> Code
+<code>tools/research/open_problems/llm_reasoning/</code> (reason_collapse_sim, reason_collapse_plot); data
+<code>output/open_problems/llm_reasoning/SIM.json</code>; grounding
+<code>output/open_problems/frontier_llm_reasoning_real_illusion/</code>. <b>Method.</b> Hypothesis surfaced/grounded by
+an evidence engine, sharpened by a reasoning model, and tested by simulation — machine proposes and grounds; human
+judges; data decide. <b>Declarations.</b> No competing interests. No external funding. No human or animal subjects. The
+engine output is an <b>UNVERIFIED_HYPOTHESIS</b>; this note is a minimal-model analysis, <b>not</b> a claim about any
+specific deployed model or system.</p>
+
+</body></html>
