@@ -1,0 +1,556 @@
+{
+ "message": "Frontier: llm_reasoning_real.",
+ "tenant_id": "frontier_llm_reasoning_realillusion",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "pmid2606-29254v1-p0002",
+   "quote": "This split confirms that explicit KG-grounded reasoning substantially improves the accuracy and uncertainty interpretation of LLMs in specialized domains, and isolates per-option calibration and trace-length-aware decoding as the next axes of improvement.",
+   "start": 1629,
+   "end": 1884,
+   "chunk_sha256": "cf99cc9a8b0a2e577745dadf9172230c65f062249b0c100d75bf4707ef083891",
+   "relation": "increases",
+   "subject": "explicit KG grounded reasoning",
+   "object": "uncertainty interpretation of LLMs",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "pmid2603-12133v1-p0002",
+   "quote": "Solving topological grid puzzles requires reasoning over global spatial invariants such as connectivity, loop closure, and region symmetry and remains challenging for even the most powerful large language models (LLMs).",
+   "start": 0,
+   "end": 219,
+   "chunk_sha256": "f384abc8a0fafa109ff431afdf430a623d4a60df31df0bdca4960a42c5c34bf9",
+   "relation": "constrains",
+   "subject": "reasoning",
+   "object": "Solving topological grid puzzles",
+   "hedged": false,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for llm_reasoning_real. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 45. Passed abductive check: 41; deductive check: 41; pre-thinker validation: 10.\nScreened: 7 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. uncertainty interpretation of LLMs and Solving topological grid puzzles may move together because both depend on explicit KG grounded reasoning.\n[pmid2606-29254v1-p0002] This split confirms that explicit KG-grounded reasoning substantially improves the accuracy and uncertainty interpretation of LLMs in specialized domains, and isolates per-option calibration and trace-length-aware decoding as the next axes of improvement.\n[pmid2603-12133v1-p0002] Solving topological grid puzzles requires reasoning over global spatial invariants such as connectivity, loop closure, and region symmetry and remains challenging for even the most powerful large language models (LLMs).\nFalsification test: Track uncertainty interpretation of LLMs and Solving topological grid puzzles across periods where explicit KG grounded reasoning changes and where it does not. The hypothesis fails if they co-vary just as strongly when explicit KG grounded reasoning is held fixed.\nDeepen check: all links supported (explicit KG grounded reasoning -> uncertainty interpretation of LLMs: supported, explicit KG grounded reasoning -> Solving topological grid puzzles: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.60, novelty 0.65.\n\nOnly 1 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for llm_reasoning_real. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 45. Passed abductive check: 41; deductive check: 41; pre-thinker validation: 10.\nScreened: 7 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. uncertainty interpretation of LLMs and Solving topological grid puzzles may move together because both depend on explicit KG grounded reasoning.\n[pmid2606-29254v1-p0002] This split confirms that explicit KG-grounded reasoning substantially improves the accuracy and uncertainty interpretation of LLMs in specialized domains, and isolates per-option calibration and trace-length-aware decoding as the next axes of improvement.\n[pmid2603-12133v1-p0002] Solving topological grid puzzles requires reasoning over global spatial invariants such as connectivity, loop closure, and region symmetry and remains challenging for even the most powerful large language models (LLMs).\nFalsification test: Track uncertainty interpretation of LLMs and Solving topological grid puzzles across periods where explicit KG grounded reasoning changes and where it does not. The hypothesis fails if they co-vary just as strongly when explicit KG grounded reasoning is held fixed.\nDeepen check: all links supported (explicit KG grounded reasoning -> uncertainty interpretation of LLMs: supported, explicit KG grounded reasoning -> Solving topological grid puzzles: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.60, novelty 0.65.\n\nOnly 1 hypotheses survived the filters (target at least 10). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "llm_reasoning_real",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 90,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 10
+  },
+  "topic_terms": [
+   "llm",
+   "reasoning",
+   "real"
+  ],
+  "focus_terms": [
+   "llm",
+   "real"
+  ],
+  "chunk_count": 300,
+  "candidate_search_complete": true,
+  "deepened": 1,
+  "leading_check": {
+   "requested": 1,
+   "checked": 1,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 4,
+  "folded_pairs": 2,
+  "hub_deferred": 0,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 7,
+   "dropped_ids": [
+    "08a3bb385158",
+    "c7a8088ade66",
+    "7614a7b85e79",
+    "8cd479a1df85",
+    "f55d928d0522",
+    "4ef595944af0",
+    "c5bc95b75d54"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "llm",
+    "real"
+   ],
+   "matched_chunks": 115,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "9d8abfeab827",
+    "text": "uncertainty interpretation of LLMs and Solving topological grid puzzles may move together because both depend on explicit KG grounded reasoning.",
+    "pattern": "divergent",
+    "relation": "common_driver",
+    "anchors": [
+     "uncertainty interpretation of LLMs",
+     "Solving topological grid puzzles",
+     "explicit KG grounded reasoning"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "pmid2606-29254v1-p0002",
+     "pmid2603-12133v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "pmid2606-29254v1-p0002",
+      "quote": "This split confirms that explicit KG-grounded reasoning substantially improves the accuracy and uncertainty interpretation of LLMs in specialized domains, and isolates per-option calibration and trace-length-aware decoding as the next axes of improvement.",
+      "start": 1629,
+      "end": 1884,
+      "chunk_sha256": "cf99cc9a8b0a2e577745dadf9172230c65f062249b0c100d75bf4707ef083891",
+      "relation": "increases",
+      "subject": "explicit KG grounded reasoning",
+      "object": "uncertainty interpretation of LLMs",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "pmid2603-12133v1-p0002",
+      "quote": "Solving topological grid puzzles requires reasoning over global spatial invariants such as connectivity, loop closure, and region symmetry and remains challenging for even the most powerful large language models (LLMs).",
+      "start": 0,
+      "end": 219,
+      "chunk_sha256": "f384abc8a0fafa109ff431afdf430a623d4a60df31df0bdca4960a42c5c34bf9",
+      "relation": "constrains",
+      "subject": "reasoning",
+      "object": "Solving topological grid puzzles",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.6,
+     "novelty": 0.65
+    },
+    "falsification_test": "Track uncertainty interpretation of LLMs and Solving topological grid puzzles across periods where explicit KG grounded reasoning changes and where it does not. The hypothesis fails if they co-vary just as strongly when explicit KG grounded reasoning is held fixed.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "explicit kg grounded reasoning",
+    "similar_pairs": [
+     {
+      "id": "852639b47b96",
+      "anchors": [
+       "isolates per calibration",
+       "Solving topological grid puzzles",
+       "explicit KG grounded reasoning"
+      ],
+      "text": "isolates per calibration and Solving topological grid puzzles may move together because both depend on explicit KG grounded reasoning."
+     },
+     {
+      "id": "4a6e5babeba2",
+      "anchors": [
+       "accuracy",
+       "Solving topological grid puzzles",
+       "explicit KG grounded reasoning"
+      ],
+      "text": "accuracy and Solving topological grid puzzles may move together because both depend on explicit KG grounded reasoning."
+     }
+    ],
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "common_driver",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "explicit KG grounded reasoning",
+        "source_term": "reasoning",
+        "citation": {
+         "document_id": "pmid2603-12133v1-p0002",
+         "quote": "Solving topological grid puzzles requires reasoning over global spatial invariants such as connectivity, loop closure, and region symmetry and remains challenging for even the most powerful large language models (LLMs).",
+         "start": 0,
+         "end": 219,
+         "chunk_sha256": "f384abc8a0fafa109ff431afdf430a623d4a60df31df0bdca4960a42c5c34bf9",
+         "relation": "constrains",
+         "subject": "reasoning",
+         "object": "Solving topological grid puzzles",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "explicit KG grounded reasoning",
+       "target": "uncertainty interpretation of LLMs",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "explicit KG grounded reasoning",
+       "target": "Solving topological grid puzzles",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 0.0,
+     "chain_strength": 0.0,
+     "not_applicable": 5,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no parallel single-link chain to map against"
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no prior candidates to compare"
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 0.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 0.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "needs a single driver to intervene on"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 0.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 0.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 0.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 0
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 0.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 1
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 0.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 0.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 0.5,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 2
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.2949,
+     "by_family": {
+      "logic": {
+       "mean": 0.4,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.2222,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.25,
+       "n": 2
+      }
+     },
+     "applied": 13,
+     "support": {
+      "high": [
+       "abductive",
+       "argumentation",
+       "nonmonotonic"
+      ],
+      "low": [
+       "causal",
+       "compositional",
+       "deductive",
+       "evidential",
+       "fuzzy",
+       "inductive",
+       "modal",
+       "possibilistic",
+       "probabilistic"
+      ],
+      "spread": 1.0
+     },
+     "conflict": true,
+     "rationale": "supported by abductive, argumentation, nonmonotonic; but weak on causal, compositional, deductive, evidential, fuzzy, inductive, modal, possibilistic, probabilistic; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.40, uncertainty 0.22, structural 0.25.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    }
+   }
+  ],
+  "survivors": 8,
+  "candidates_generated": 45,
+  "candidates_passed": {
+   "abductive": 41,
+   "deductive": 41,
+   "pre_thinker": 10
+  },
+  "candidates_rejected": {
+   "abductive:polysemous_hub": 3,
+   "abductive:unrelated_bridge": 1,
+   "pre_thinker:artefact": 8,
+   "pre_thinker:generic_term": 6,
+   "pre_thinker:malformed": 7,
+   "pre_thinker:single_source": 10
+  },
+  "relation_edges": 100,
+  "scoped_edges": 22,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 45,
+   "edges": 100,
+   "bytes": 58856,
+   "seconds": 0.54
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 1,
+   "target_min": 10,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1798111002,
+   "chunk_count": 300
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "llm_reasoning_real",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [],
+   "rotations": [],
+   "status": "insufficient_evidence",
+   "stop_reason": "no_structural_mapping",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 10,
+    "edges": 8,
+    "bytes": 3879
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 8,
+    "alignments_checked": 4,
+    "best_alignment": 0.7317216628842136,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 0
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 2,
+   "flagged_chunks": 0,
+   "flagged_hypotheses": 0,
+   "by_issue": {}
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: llm_reasoning_real.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "pmid2606-29254v1-p0002",
+    "excerpt": "This split confirms that explicit KG-grounded reasoning substantially improves the accuracy and uncertainty interpretation of LLMs in specialized domains, and isolates per-option calibration and trace-length-aware decoding as the next axes of improvement.",
+    "role": "answer",
+    "start": 1629,
+    "end": 1884,
+    "chunk_sha256": "cf99cc9a8b0a2e577745dadf9172230c65f062249b0c100d75bf4707ef083891"
+   },
+   {
+    "document_id": "pmid2603-12133v1-p0002",
+    "excerpt": "Solving topological grid puzzles requires reasoning over global spatial invariants such as connectivity, loop closure, and region symmetry and remains challenging for even the most powerful large language models (LLMs).",
+    "role": "answer",
+    "start": 0,
+    "end": 219,
+    "chunk_sha256": "f384abc8a0fafa109ff431afdf430a623d4a60df31df0bdca4960a42c5c34bf9"
+   }
+  ],
+  "calculations": []
+ }
+}
