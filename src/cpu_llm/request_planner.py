@@ -316,7 +316,7 @@ def run_request_plan(app, plan, propositions, options, *, pending=None):
         # query. No scenario statement is admitted as evidence or written to
         # the index.
         background = str(state['plan'].get('background') or '')
-        if background and query == task['query']:
+        if background:
             scenario = background.split(':', 1)[-1].strip()
             if scenario:
                 contextual_query = f"{query} {scenario}"
