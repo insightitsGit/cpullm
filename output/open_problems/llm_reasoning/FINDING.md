@@ -67,6 +67,22 @@ on real models; reconciles all three papers.
 **Hardened verdict:** the two-axis structure and the w-measurement survive finite samples and form
 changes; the refinement is that the budget axis is faithful only in the token-bound regime.
 
+## Real-LLM test (HANOI_LLM.json, HANOI_LLM_COT.json, fig_hanoi_llm.png) — empirical support
+gpt-4o-mini on Tower of Hanoi (the Illusion-of-Thinking task), independent move-list verifier,
+sweep disks × max_tokens × peg relabeling, answer-only + chain-of-thought, 5 reps.
+- **Budget-ELASTIC (CoT, d=3):** accuracy 0.00 (b=128, trunc 5/5) → 0.60 (b=256) → 1.00 (b≥512,
+  trunc 0/5). The *same model's* collapse is fully **rescued by raising max_tokens** — the
+  truncation-bound executor signature, on a real model.
+- **Budget-INVARIANT (answer-only, d=4):** 0.00 at every budget, **never truncated** — a competence
+  limit tokens can't fix. Same model, opposite behaviour → the two corners of the diagnostic.
+- **Mechanism:** truncation rate falls 1.0→0 across budget exactly where accuracy is rescued; stays
+  0 where it isn't.
+- **Perturbation axis:** d=3 CoT standard 1.00 vs relabeled+reworded 0.80 — real surface fragility.
+- **Identifiability bound confirmed in data:** at d=4,5 CoT, raising budget removes truncation and
+  emitted moves climb past optimal, yet final accuracy stays 0 — beyond competence the budget axis
+  can't read "budget-limited" (matches hardening H3). Small-scale (1 model, 1 task, n=5):
+  directional, not definitive, but confirms the core behaviour outside the stylized model.
+
 ## Files
 - Code: `tools/research/open_problems/llm_reasoning/` (reason_collapse_sim, reason_collapse_plot;
   hardening reason_harden, reason_harden_plot).

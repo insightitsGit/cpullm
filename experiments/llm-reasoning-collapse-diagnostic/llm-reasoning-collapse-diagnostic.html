@@ -42,7 +42,10 @@ S<sub>&delta;</sub>, place any model/task on a 2&#8209;D plane where the two cam
 "Illusion of Thinking" collapse is budget-elastic; the GSM-Symbolic drop is perturbation-sensitive; conflating them is
 the error. Finally, the rebuttal's "give it more tokens" is itself a quantitative probe: the fraction of a collapse
 <b>recovered by doubling the output budget is proportional to w</b> (0.00 at w=0 to 0.52 at w=1), measuring how much of a
-given collapse was genuine-but-resource-limited versus real pattern-matching. All results are <b>UNVERIFIED_HYPOTHESIS</b>
+given collapse was genuine-but-resource-limited versus real pattern-matching. A small <b>real-LLM test</b> (gpt-4o-mini
+on Tower of Hanoi with an independent verifier) confirms the core behaviour: the <i>same</i> model's collapse is
+rescued from 0% to 100% by raising <code>max_tokens</code> when the reasoning is truncated, but is completely
+budget-invariant when the failure is a competence limit. All results are <b>UNVERIFIED_HYPOTHESIS</b>
 and <b>not a claim about any specific deployed model</b>.</div>
 
 <h2>1. Background and the open question</h2>
@@ -183,7 +186,38 @@ binds (e.g. the model acknowledges truncating its answer, as the rebuttal observ
 and the w-measurement survive finite samples and form changes; the honest refinement is that the budget axis identifies
 reasoning only in the token-bound regime, which must be checked, not assumed.</p>
 
-<h2>6. Limitations</h2>
+<h2>6. Empirical test on a real LLM</h2>
+<p>The diagnostic makes a concrete, cheap prediction, so we ran it on a real model — <code>gpt-4o-mini</code> solving
+<b>Tower of Hanoi</b>, the exact task from the <i>Illusion of Thinking</i> paper, with an independent verifier that
+replays each emitted move list. We swept disk count d (complexity), <code>max_tokens</code> (the output budget — the
+knob the rebuttal blames), and a surface relabeling of the pegs (perturbation), in two modes: <b>answer-only</b> (emit
+the moves) and <b>chain-of-thought</b> (reason, then emit the moves). Five samples per cell (Figure&nbsp;3).</p>
+
+<figure><img src="fig_hanoi_llm.png" alt="real-LLM Hanoi test: budget-elastic vs budget-invariant collapse, mechanism, perturbation">
+<figcaption><b>Figure 3.</b> <i>A:</i> exact-solve accuracy versus output budget. In chain-of-thought mode at d = 3 the
+<b>same model goes from 0% to 100%</b> as <code>max_tokens</code> rises 128→512 — the collapse is <b>rescued by
+budget</b>. In answer-only mode at d = 4 accuracy is 0% at <i>every</i> budget — <b>no rescue</b>. <i>B:</i> the
+mechanism — the budget-elastic failures are <b>truncations</b> that vanish as the budget grows, while the answer-only
+d = 4 failure is never truncated, so its collapse is not budget-driven. <i>C:</i> the perturbation axis — relabeling the
+pegs drops d = 3 CoT accuracy from 100% to 80%.</figcaption></figure>
+
+<p><b>(1) The same model is budget-elastic in one mode and budget-invariant in another.</b> In CoT mode the d = 3
+collapse is entirely a budget effect: at <code>max_tokens</code> = 128 every reply is truncated before the answer
+(0% solved); at 256 accuracy is 60%; at 512 and above it is 100% with no truncation. In answer-only mode the d = 4
+failure is the opposite: 0% at every budget from 128 to 2048, and the full (wrong) move list is emitted <b>without
+truncation</b> — more tokens cannot help because the binding constraint is competence, not output length. This is the
+central claim, observed directly: do not ask whether the model collapsed; ask whether the collapse moves with the
+budget. <b>(2) Truncation is the mechanism.</b> Wherever raising the budget rescues accuracy, the truncation rate falls
+from 1.0 toward 0 (Figure&nbsp;3B); where it does not, truncation is 0 throughout. <b>(3) Surface fragility is real.</b>
+Relabeling the pegs and adding an irrelevant clause drops d = 3 CoT accuracy from 100% to 80% — a perturbation effect
+on the orthogonal axis. <b>(4) The identifiability bound appears in the data.</b> At d = 4–5 in CoT, raising the budget
+removes truncation and the emitted move count climbs toward and past the optimal length, yet final accuracy stays at 0:
+once the model is beyond its competence, the budget axis can no longer read "budget-limited" — exactly the
+token-bound-regime caveat the hardening (Section&nbsp;5, H3) predicted, now seen on a real model. These are small-scale,
+illustrative runs (one model, one task family, five samples per cell), directional rather than definitive, but they
+confirm the diagnostic's core behaviour outside the stylized model.</p>
+
+<h2>7. Limitations</h2>
 <p>This is a deliberately minimal, stylized model: "pattern-matcher" and "executor" are imposed mechanisms, not learned
 behaviours, and a real model's per-step error, template support and output-length function are richer than the clean
 forms here. Section&nbsp;5 already removes the three most obvious artifacts — the diagnostic survives finite-sample
@@ -193,9 +227,9 @@ where tokens bind). What remains untested is partial credit, adversarial problem
 behaviour</i> of a trained model rather than imposed mechanisms. The contribution is the <b>structure</b>: a collapse is
 under-identified, two interventions identify it, the
 two camps lie on orthogonal axes, and the budget-rescue fraction measures the executor weight — not the exact constants
-at frontier scale. The decisive next test is empirical: take a reasoning model and a scalable task (Tower of Hanoi,
-multi-digit arithmetic, or GSM-Symbolic templates), sweep the output budget and the surface form, and check whether the
-measured (E<sub>L</sub>, S<sub>&delta;</sub>) and the budget-rescue fraction behave as the model predicts. All results
+at frontier scale. Section&nbsp;6 takes the first empirical step on a real model at small scale; the natural next step is
+to scale it up (frontier reasoning models, larger disk counts, GSM-Symbolic templates for the perturbation axis, and
+many more samples per cell) and to estimate the full (E<sub>L</sub>, S<sub>&delta;</sub>) plane per model. All results
 are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed model</b>.</p>
 
 <h2>Methods &amp; declarations</h2>
@@ -216,9 +250,14 @@ to &delta;=1 at mid complexity; budget-rescue = recovered accuracy mass in the b
 budget-rescue w-estimate from m ∈ {20,…,500} problems/level, 300 trials each. (H2) functional forms: soft output budget
 &sigma;((L−n)/s), power-law template coverage (n<sub>tr</sub>/n)<sup>&gamma;</sup>, stretched-exponential difficulty
 exp(−(n/n<sub>0</sub>)<sup>&kappa;</sup>). (H3) identifiability: executor weight w = 1 with per-step error swept so the
-error-horizon ranges from 5× to 0.1× the budget. All runs CPU-only; total compute &lt; 1 min. <b>Reproducibility.</b>
+error-horizon ranges from 5× to 0.1× the budget. All runs CPU-only; total compute &lt; 1 min. <b>Real-LLM test
+(Section&nbsp;6).</b> <code>gpt-4o-mini</code> on Tower of Hanoi; disk count d ∈ {3,…,7}, output budget
+<code>max_tokens</code> ∈ {128,…,2048}, standard vs relabeled+reworded pegs, answer-only and chain-of-thought prompts,
+5 samples per cell, temperature 0.7; an independent verifier replays each emitted move list (legal moves, all disks
+transferred) — no model self-report. <b>Reproducibility.</b>
 Code <code>tools/research/open_problems/llm_reasoning/</code> (reason_collapse_sim, reason_collapse_plot; hardening
-reason_harden, reason_harden_plot); data <code>output/open_problems/llm_reasoning/SIM.json</code>,
+reason_harden, reason_harden_plot; real-LLM hanoi_llm_test, hanoi_llm_plot); data
+<code>output/open_problems/llm_reasoning/SIM.json</code>, <code>HANOI_LLM.json</code>, <code>HANOI_LLM_COT.json</code>,
 <code>HARDEN.json</code>; grounding
 <code>output/open_problems/frontier_llm_reasoning_real_illusion/</code>. <b>Method.</b> Hypothesis surfaced/grounded by
 an evidence engine, sharpened by a reasoning model, and tested by simulation — machine proposes and grounds; human

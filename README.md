@@ -1059,6 +1059,8 @@ claim about any specific deployed system.
   budget-limited genuine reasoner and a pattern-matcher both collapse), but two measurements —
   budget-elasticity of the collapse threshold × surface-perturbation sensitivity — put the two
   camps on orthogonal axes, and "double the tokens" becomes a *measurement* of how much was real.
+  Hardened **and tested on a real LLM** (gpt-4o-mini / Tower of Hanoi): the same model's collapse is
+  rescued 0→100% by more tokens when truncation binds, but budget-invariant when it's a competence limit.
 - **[Does RL expand reasoning, or only sharpen it?](experiments/rl-reasoning-sharpening-vs-expansion/)**
   ([PDF](experiments/rl-reasoning-sharpening-vs-expansion/rl-reasoning-sharpening-vs-expansion.pdf)) —
   the Yue "sharpening" vs ProRL "expansion" debate is one pass@k phase boundary

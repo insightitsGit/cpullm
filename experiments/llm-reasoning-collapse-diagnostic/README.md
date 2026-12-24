@@ -52,7 +52,25 @@ moves with the output budget and whether it survives surface perturbation. Those
 a model/task on the pattern-matching ↔ genuine-but-resource-limited plane, and the budget-rescue
 fraction estimates `w`. Cheap to run on real models.
 
-## Reproduce
+## Real-LLM test (gpt-4o-mini on Tower of Hanoi, independent verifier)
+The prediction, checked on an actual model — `max_tokens` is the real output-budget knob:
+- **Budget-ELASTIC (CoT, d=3):** accuracy **0% → 60% → 100%** as `max_tokens` goes 128 → 256 → 512,
+  with truncation 5/5 → 0/5. The same model's collapse is **rescued purely by more tokens**.
+- **Budget-INVARIANT (answer-only, d=4):** **0% at every budget, never truncated** — a competence
+  limit tokens can't fix. Same model, opposite behaviour → both corners of the diagnostic, live.
+- **Perturbation axis:** d=3 CoT standard **100%** vs relabeled+reworded **80%**.
+- **Validity bound confirmed in data:** at d=4–5 CoT, budget removes truncation but competence caps
+  final accuracy at 0 — matching the hardening's token-bound caveat. Small-scale (1 model, 1 task,
+  n=5): directional, not definitive.
+
+Run it (needs an OpenAI key on the environment, or `ANTHROPIC_API_KEY` set + a new session):
+```
+HANOI_PROVIDER=openai python tools/research/open_problems/llm_reasoning/hanoi_llm_test.py            # answer-only
+HANOI_PROVIDER=openai HANOI_COT=1 python tools/research/open_problems/llm_reasoning/hanoi_llm_test.py # chain-of-thought
+python tools/research/open_problems/llm_reasoning/hanoi_llm_plot.py                                   # -> fig_hanoi_llm.png
+```
+
+## Reproduce (simulation)
 ```
 python tools/research/open_problems/llm_reasoning/reason_collapse_sim.py    # -> output/open_problems/llm_reasoning/SIM.json
 python tools/research/open_problems/llm_reasoning/reason_collapse_plot.py    # -> fig_reason.png
