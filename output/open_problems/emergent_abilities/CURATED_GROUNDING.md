@@ -50,6 +50,21 @@ which expose very few typed edges — so there is almost nothing for Frontier to
 - A better-suited engine mode for ML literature is **`Research <topic>`** (cited synthesis) rather than
   **Frontier** (typed-edge bridging). Frontier needs relational prose; ML writing rarely provides it.
 
+## Follow-up: the engine's other modes were tested too (all honest refusals)
+To be fair to the engine, we also ran its non-Frontier modes on the same curated corpus:
+- **Research / document synthesis** (`"Write a detailed report about emergent abilities…"`): returned
+  *"The retrieved passages do not settle that"* — 0 citations.
+- **Direct grounded Q&A**, 4 questions including the literal title *"Are emergent abilities of large
+  language models a mirage?"*: every one returned `insufficient_evidence`, 0 citations.
+
+Retrieval works (17/20 chunks matched the topic), so this is the **answer layer declining to commit**,
+not a retrieval miss. The engine is tuned to ground answers in the typed fact/relation representation it
+extracts; ML-results prose yields little of that, so it **refuses rather than paraphrase** — the correct,
+non-hallucinating behaviour, but it means this corpus produces no engine lead, synthesis, or cited
+answer. The engine's demonstrated strength (ECDSA, biomedical corpora) is crisp relational/factual prose.
+**Conclusion:** for the AI discoveries the engine is at most a coverage/terrain scaffold; the findings
+come from the reasoning + simulation layer. Code: `research_synthesis.py`, `research_probe.py`.
+
 ## Files
 - Corpus: `output/open_problems/frontier_emergent_abilities_curated/corpus.json` (20 real abstracts).
 - Raw Frontier output: `output/open_problems/frontier_emergent_abilities_curated/frontier_raw.json`.
