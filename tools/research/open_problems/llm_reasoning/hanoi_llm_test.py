@@ -17,9 +17,16 @@ import urllib.request
 
 OUT = "/home/user/cpullm/output/open_problems/llm_reasoning"
 os.makedirs(OUT, exist_ok=True)
-MODEL = os.environ.get("HANOI_MODEL", "gpt-4o-mini")
-ENDPOINT = "https://api.openai.com/v1/chat/completions"
 CA = "/root/.ccr/ca-bundle.crt"
+# Provider: "openai" (key injected by proxy) or "anthropic" (key in ANTHROPIC_API_KEY env var).
+PROVIDER = os.environ.get("HANOI_PROVIDER",
+                          "anthropic" if os.environ.get("ANTHROPIC_API_KEY") else "openai")
+if PROVIDER == "anthropic":
+    MODEL = os.environ.get("HANOI_MODEL", "claude-3-5-haiku-latest")
+    ENDPOINT = "https://api.anthropic.com/v1/messages"
+else:
+    MODEL = os.environ.get("HANOI_MODEL", "gpt-4o-mini")
+    ENDPOINT = "https://api.openai.com/v1/chat/completions"
 
 # ---- independent Hanoi verifier --------------------------------------------
 def optimal_moves(n, src, aux, dst):
@@ -52,17 +59,30 @@ def parse_moves(text, pegs):
 
 # ---- OpenAI call via proxy --------------------------------------------------
 def call(messages, max_tokens, temperature=0.7, retries=4):
-    body = json.dumps({"model": MODEL, "messages": messages,
-                       "max_tokens": max_tokens, "temperature": temperature}).encode()
-    req = urllib.request.Request(ENDPOINT, data=body, method="POST",
-        headers={"Content-Type": "application/json",
-                 "Authorization": "Bearer proxy-injected"})   # proxy overwrites with real key
+    """messages = [system_msg, user_msg] in OpenAI shape; adapted per provider.
+    Returns (text, finish_reason) where finish_reason == 'length'/'max_tokens' on truncation."""
+    if PROVIDER == "anthropic":
+        sysm = next((m["content"] for m in messages if m["role"] == "system"), "")
+        usr  = [{"role": "user", "content": m["content"]} for m in messages if m["role"] == "user"]
+        body = json.dumps({"model": MODEL, "system": sysm, "messages": usr,
+                           "max_tokens": max_tokens, "temperature": temperature}).encode()
+        headers = {"Content-Type": "application/json", "anthropic-version": "2023-06-01",
+                   "x-api-key": os.environ.get("ANTHROPIC_API_KEY", "")}
+    else:
+        body = json.dumps({"model": MODEL, "messages": messages,
+                           "max_tokens": max_tokens, "temperature": temperature}).encode()
+        headers = {"Content-Type": "application/json",
+                   "Authorization": "Bearer proxy-injected"}   # proxy overwrites with real key
+    req = urllib.request.Request(ENDPOINT, data=body, method="POST", headers=headers)
     ctx = __import__("ssl").create_default_context(cafile=CA)
     last = None
     for k in range(retries):
         try:
             with urllib.request.urlopen(req, timeout=120, context=ctx) as r:
                 j = json.load(r)
+            if PROVIDER == "anthropic":
+                txt = "".join(b.get("text", "") for b in j.get("content", []))
+                return txt, j.get("stop_reason", "")
             ch = j["choices"][0]
             return ch["message"]["content"] or "", ch.get("finish_reason", "")
         except Exception as e:
@@ -88,7 +108,7 @@ def trial(d, pegs, max_tokens, reworded, temperature=0.7):
     mv = parse_moves(txt, pegs)
     ok = verify(mv, d, pegs, src, dst)
     return {"solved": bool(ok), "n_moves_emitted": len(mv), "optimal_moves": 2**d - 1,
-            "finish": fr, "truncated": fr == "length"}
+            "finish": fr, "truncated": fr in ("length", "max_tokens")}
 
 STD = ["A", "B", "C"]
 ALT = ["Zeph", "Qux", "Mir"]      # unusual peg labels for the perturbation axis
