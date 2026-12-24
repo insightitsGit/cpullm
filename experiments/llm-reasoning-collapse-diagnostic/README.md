@@ -36,6 +36,17 @@ under-identified. Two measurements identify it:
   output budget is ∝ `w` (0.00 → 0.52), so the rebuttal's experiment *quantifies* how much of a
   collapse was genuine-but-budget-limited.
 
+## Hardening (3 stress tests — is the diagnostic real?)
+- **Finite-sample:** the two camps separate on the budget axis from **~20 problems per complexity
+  level**, and the executor-weight estimate is unbiased (true w=0.5 → 0.50 at every sample size).
+- **Functional forms:** soft output budget (answer compression), power-law template coverage, and
+  stretched-exponential difficulty all preserve the orthogonal-axes structure (PM corner E_L≈0,
+  S_δ≈0.84; EX corner E_L 0.78–0.98, S_δ=0).
+- **Identifiability bound (honest refinement):** the budget axis identifies reasoning **only where
+  tokens bind**. If per-step error makes the error-horizon H < budget L, a genuine reasoner looks
+  budget-insensitive (rescue 0.90→0.00 as H/L: 5→0.1) — so confirm tokens bind before reading
+  budget-elasticity as reasoning.
+
 **Takeaway.** Don't ask "did it collapse?" (everything collapses). Measure whether the collapse
 moves with the output budget and whether it survives surface perturbation. Those two numbers place
 a model/task on the pattern-matching ↔ genuine-but-resource-limited plane, and the budget-rescue

@@ -49,7 +49,26 @@ surface perturbations. Together they place a model/task on the pattern-matching 
 resource-limited plane, and the budget-rescue fraction quantifies w. Concrete, cheap experiment
 on real models; reconciles all three papers.
 
+## Hardening — three stress tests (HARDEN.json, fig_reason_harden.png); all strengthen it
+1. **Finite-sample measurability.** Estimating E_L from m problems/complexity-level, the PM camp
+   (E_L→0) and the budget-limited-reasoning camp (E_L→1) have non-overlapping 95% intervals from
+   **m ≈ 20** upward; the budget-rescue estimate of the executor weight w is essentially
+   **unbiased** (true w=0.5 recovered as 0.50 for m=20…500). The protocol works at realistic
+   benchmark sizes.
+2. **Functional-form robustness.** Soft output budget (answer compression), power-law template
+   coverage, and stretched-exponential difficulty all leave the orthogonal-axes structure intact:
+   PM corner (E_L≈0, S_δ≈0.84), EX corner (E_L 0.78–0.98, S_δ=0). Not an artifact of the forms.
+3. **Identifiability bound (honest refinement).** The budget axis identifies reasoning **only where
+   tokens bind**. For w=1, as per-step error rises and the error-horizon H falls below budget L,
+   budget-rescue falls 0.90 (H/L≈5) → 0.00 (H/L≈0.1) and E_L 1.0 → 0.0: a genuine reasoner with a
+   high error rate looks budget-insensitive (masked). Must confirm tokens bind (model acknowledges
+   truncation, as Lawsen noted) before reading budget-elasticity as reasoning.
+
+**Hardened verdict:** the two-axis structure and the w-measurement survive finite samples and form
+changes; the refinement is that the budget axis is faithful only in the token-bound regime.
+
 ## Files
-- Code: `tools/research/open_problems/llm_reasoning/` (reason_collapse_sim, reason_collapse_plot).
-- Data: `SIM.json`. Figure: `fig_reason.png`.
+- Code: `tools/research/open_problems/llm_reasoning/` (reason_collapse_sim, reason_collapse_plot;
+  hardening reason_harden, reason_harden_plot).
+- Data: `SIM.json`, `HARDEN.json`. Figures: `fig_reason.png`, `fig_reason_harden.png`.
 - Grounding: `output/open_problems/frontier_llm_reasoning_real_illusion/`; scan `SCAN.md`.

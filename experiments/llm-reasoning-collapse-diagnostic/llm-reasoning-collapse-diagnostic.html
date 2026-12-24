@@ -149,14 +149,49 @@ cheap, concrete protocol: vary the output budget, vary the surface form, and rea
 It also predicts that the <i>Illusion of Thinking</i> and <i>GSM-Symbolic</i> results, though both cited as evidence of
 "not reasoning," are measuring independent properties and need not co-occur.</p>
 
-<h2>5. Limitations</h2>
+<h2>5. Hardening: is the diagnostic real?</h2>
+<p>A clean result from a stylized model invites three objections — the measurement is idealized, the functional forms
+are hand-picked, and the budget axis might be confounded. We attacked all three (Figure&nbsp;2).</p>
+
+<figure><img src="fig_reason_harden.png" alt="hardening: finite-sample, functional-form robustness, identifiability bound">
+<figcaption><b>Figure 2.</b> <i>A:</i> estimating the budget-elasticity from a finite number of problems per complexity
+level — the pattern-matching (w=0) and budget-limited-reasoning (w=1) camps separate from as few as <b>20
+problems/level</b>, and the executor weight is recovered essentially unbiased (true w=0.5 → 0.50 at every sample size).
+<i>B:</i> the (E<sub>L</sub>, S<sub>&delta;</sub>) plane under four model variants — hard vs <b>soft</b> output budget
+(graceful answer compression), logistic vs power-law template coverage, geometric vs stretched-exponential difficulty;
+all trace the same corner-to-corner curve. <i>C:</i> the validity bound — for a genuine reasoner, the budget axis only
+reports "reasoning" where the output budget is the binding constraint (error-horizon H &gt; budget L); once per-step
+error makes H &lt; L, budget-rescue and E<sub>L</sub> collapse and the reasoning is masked.</figcaption></figure>
+
+<p><b>(1) Finite-sample measurability.</b> The protocol is only useful if it survives realistic benchmark sizes.
+Estimating E<sub>L</sub> from m problems per complexity level, the pattern-matcher (E<sub>L</sub>→0) and the
+budget-limited reasoner (E<sub>L</sub>→1) have non-overlapping 95% intervals from <b>m ≈ 20</b> upward, and the
+budget-rescue estimate of the executor weight is essentially unbiased at every sample size tested (true w = 0.5
+recovered as 0.50 for m = 20…500). The two camps are distinguishable with a few dozen problems per level. <b>(2)
+Functional-form robustness.</b> Replacing the hard output cap with a <b>soft</b> truncation (a model that compresses
+its answer to fit the budget — exactly the behaviour the rebuttal's revision noted), the logistic template boundary
+with a power law, and the geometric per-step error with a stretched-exponential difficulty law, all leave the
+orthogonal-axes structure intact: the pattern-matching corner stays at (E<sub>L</sub>≈0, S<sub>&delta;</sub>≈0.84) and
+the reasoning corner at (E<sub>L</sub> = 0.78–0.98, S<sub>&delta;</sub> = 0). The soft budget lowers the executor
+corner's elasticity only slightly (0.98→0.85), as expected when the cliff is blurred. <b>(3) Identifiability bound —
+the honest refinement.</b> The budget axis is not an unconditional reasoning test. For a pure reasoner (w = 1), as the
+per-step error grows and the error-horizon H = ln2/(−ln(1−&epsilon;)) falls below the output budget L, the binding
+constraint switches from tokens to error-compounding: budget-rescue falls from 0.90 (H/L ≈ 5) to 0.00 (H/L ≈ 0.1) and
+E<sub>L</sub> from 1.0 to 0.0. A genuine reasoner with a high error rate therefore looks <b>budget-insensitive</b> — its
+reasoning is masked on this axis. The diagnostic is faithful only when one first confirms the output budget actually
+binds (e.g. the model acknowledges truncating its answer, as the rebuttal observed). <b>Net:</b> the two-axis structure
+and the w-measurement survive finite samples and form changes; the honest refinement is that the budget axis identifies
+reasoning only in the token-bound regime, which must be checked, not assumed.</p>
+
+<h2>6. Limitations</h2>
 <p>This is a deliberately minimal, stylized model: "pattern-matcher" and "executor" are imposed mechanisms, not learned
 behaviours, and a real model's per-step error, template support and output-length function are richer than the clean
-forms here. A genuine subtlety the model already exposes: budget-elasticity is high <i>only</i> where the token budget
-is the binding constraint — once the output budget exceeds the error-horizon, even a pure executor looks
-budget-invariant, so the diagnostic must sweep L across the regime where it actually binds. The model does not treat
-partial credit, adaptive step formats (a model that compresses its answer to fit the budget), or adversarial problem
-selection. The contribution is the <b>structure</b>: a collapse is under-identified, two interventions identify it, the
+forms here. Section&nbsp;5 already removes the three most obvious artifacts — the diagnostic survives finite-sample
+measurement (from ~20 problems per level), a change of functional forms (soft budget, power-law coverage,
+stretched-exponential difficulty), and it carries an explicit validity bound (the budget axis identifies reasoning only
+where tokens bind). What remains untested is partial credit, adversarial problem selection, and the <i>actual
+behaviour</i> of a trained model rather than imposed mechanisms. The contribution is the <b>structure</b>: a collapse is
+under-identified, two interventions identify it, the
 two camps lie on orthogonal axes, and the budget-rescue fraction measures the executor weight — not the exact constants
 at frontier scale. The decisive next test is empirical: take a reasoning model and a scalable task (Tower of Hanoi,
 multi-digit arithmetic, or GSM-Symbolic templates), sweep the output budget and the surface form, and check whether the
@@ -177,9 +212,14 @@ decay &lambda;<sub>PM</sub> = 2 — and a budget-limited executor — per-step e
 intervals. Collapse threshold n* = linear-interpolated ½-crossing; budget-elasticity E<sub>L</sub> = least-squares
 slope of n* over L ∈ {8,12,16,20} (the budget-binding regime); perturbation-sensitivity = accuracy drop from &delta;=0
 to &delta;=1 at mid complexity; budget-rescue = recovered accuracy mass in the band L<sub>1</sub>&lt;n&le;L<sub>2</sub>
-(14→28) as a fraction of headroom. All runs CPU-only; total compute &lt; 1 min. <b>Reproducibility.</b> Code
-<code>tools/research/open_problems/llm_reasoning/</code> (reason_collapse_sim, reason_collapse_plot); data
-<code>output/open_problems/llm_reasoning/SIM.json</code>; grounding
+(14→28) as a fraction of headroom. <b>Hardening (Section&nbsp;5).</b> (H1) finite-sample: E<sub>L</sub> and the
+budget-rescue w-estimate from m ∈ {20,…,500} problems/level, 300 trials each. (H2) functional forms: soft output budget
+&sigma;((L−n)/s), power-law template coverage (n<sub>tr</sub>/n)<sup>&gamma;</sup>, stretched-exponential difficulty
+exp(−(n/n<sub>0</sub>)<sup>&kappa;</sup>). (H3) identifiability: executor weight w = 1 with per-step error swept so the
+error-horizon ranges from 5× to 0.1× the budget. All runs CPU-only; total compute &lt; 1 min. <b>Reproducibility.</b>
+Code <code>tools/research/open_problems/llm_reasoning/</code> (reason_collapse_sim, reason_collapse_plot; hardening
+reason_harden, reason_harden_plot); data <code>output/open_problems/llm_reasoning/SIM.json</code>,
+<code>HARDEN.json</code>; grounding
 <code>output/open_problems/frontier_llm_reasoning_real_illusion/</code>. <b>Method.</b> Hypothesis surfaced/grounded by
 an evidence engine, sharpened by a reasoning model, and tested by simulation — machine proposes and grounds; human
 judges; data decide. <b>Declarations.</b> No competing interests. No external funding. No human or animal subjects. The
