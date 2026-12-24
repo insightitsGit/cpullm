@@ -51,8 +51,8 @@ def test_modal_question_starters_are_split_as_separate_tasks(second):
 
 def test_wanting_to_know_shell_is_accepted_after_context_header():
     plan = separate_request(
-        'Context: I work as a contractor.\\n'
-        'Questions:\\nI am wanting to know if I can claim travel expenses?'
+        'Context: I work as a contractor.\n'
+        'Questions:\nI am wanting to know if I can claim travel expenses?'
     )
     assert plan['status'] == 'multi'
     assert len(plan['tasks']) == 1
@@ -60,8 +60,8 @@ def test_wanting_to_know_shell_is_accepted_after_context_header():
 
 def test_singular_person_reference_binds_to_unique_context_antecedent():
     plan = separate_request(
-        'Context: My colleague is an approved driving instructor.\\n'
-        'Questions:\\nCan he be struck out of the ADI register?'
+        'Context: My colleague is an approved driving instructor.\n'
+        'Questions:\nCan he be struck out of the ADI register?'
     )
     assert plan['status'] == 'multi'
     assert plan['tasks'][0]['reference_unresolved'] is False
@@ -99,7 +99,7 @@ def test_separate_trailing_style_instruction_also_works_for_one_question():
 
 def test_long_background_does_not_pollute_each_retrieval_query():
     background = 'This manual concerns boat maintenance. ' * 200 + 'The Cedar is a ferry.'
-    plan = separate_request('Context: ' + background + '\\nQuestions:\\n1. What color is it?\\n2. Where does it live?')
+    plan = separate_request('Context: ' + background + '\nQuestions:\n1. What color is it?\n2. Where does it live?')
     assert plan['status'] == 'multi'
     assert plan['background'].endswith('The Cedar is a ferry.')
     assert [task['query'] for task in plan['tasks']] == ['What color is cedar', 'Where does cedar live']
@@ -108,7 +108,7 @@ def test_long_background_does_not_pollute_each_retrieval_query():
 
 def test_scenario_is_a_second_retrieval_variant_not_child_query_or_evidence():
     app = FakeAppliance()
-    prompt = 'Context: My colleague is an approved driving instructor.\\nQuestions:\\nCan he be struck out of the ADI register?'
+    prompt = 'Context: My colleague is an approved driving instructor.\nQuestions:\nCan he be struck out of the ADI register?'
     dispatch_request(app, prompt, None, {})
     query, options = app.calls[0]
     assert query == 'Can my colleague be struck out of the ADI register'
