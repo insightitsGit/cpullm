@@ -17,13 +17,15 @@ from cpu_llm.invention import INVENTION_START
 MAX_TASKS = 8
 MAX_PROMPT_CHARS = 32000
 MAX_TASK_CHARS = 1000
-_START = (r'(?:what|where|when|why|how|who|which|can|could|would|does|do|is|are|'
+_START = (r'(?:what|where|when|why|how|who|which|can|could|would|will|shall|should|may|might|must|'
+          r'does|do|did|is|are|was|were|am|has|have|had|'
+          r'i(?:\s+am)?\s+wanting\s+to\s+know|i\s+(?:want|need)\s+to\s+know|'
           r'summari[sz]e|explain|describe|list|enumerate|compare|calculate|tell me)\b|'
           + DOCUMENT_START + '|' + INVENTION_START)
 _START = f'(?:{_START})'
 _BOUNDARY = re.compile(rf'(?:[?;]\s*|[.!]\s+|\n+\s*(?:\d+[.)]\s*)?|,\s*(?:(?:and|also|then)\s+)?|\s+(?:and then|and|also|then)\s+)(?=(?:please\s+)?{_START})', re.I)
 _LEADING = re.compile(rf'^(?:please\s+)?{_START}', re.I)
-_REF = re.compile(r'\b(?:it|its|they|them|their|this|that|these|those)\b', re.I)
+_REF = re.compile(r'\b(?:it|its|he|she|him|her|his|hers|himself|herself|they|them|their|this|that|these|those)\b', re.I)
 _FORMAT = re.compile(r'(?:[?.;]\s*|\n+)(?P<text>(?:please\s+)?(?:(?:answer|respond|present (?:it|the answers)|use)\s+(?:briefly|concisely|in detail|in depth|in\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:bullets?(?: points?)?|sentences?|words?))|(?:give(?: me)?|provide(?: me)?|write)\s+(?:an?\s+)?(?:long|longer|extended|full|detailed|comprehensive|thorough)\s+(?:answer|response|summary|overview|explanation|account)|include more details?|add more details?|be thorough)\s*[.!]?)\s*$', re.I)
 
 
@@ -164,12 +166,16 @@ def separate_request(message, *, interpreter=None):
         ambiguous = False
         refs = list(_REF.finditer(_mask(query)))
         if refs:
-            # Bind singular it/its only when one antecedent is already named.
-            # A name in a later task does not make that preceding antecedent
-            # ambiguous. Multiple names already seen, or a plural, still ask.
-            if len(entities) == 1 and all(m[0].casefold() in {'it', 'its'} for m in refs):
+            # Bind a singular reference only when exactly one antecedent is
+            # available. A later task cannot retroactively resolve an earlier
+            # pronoun, and plural references remain ambiguous.
+            singular = {'it', 'its', 'he', 'she', 'him', 'her', 'his', 'hers', 'himself', 'herself'}
+            if len(entities) == 1 and all(m[0].casefold() in singular for m in refs):
                 for match in reversed(refs):
-                    replacement = entities[0] + ("'s" if match[0].casefold() == 'its' else '')
+                    token = match[0].casefold()
+                    possessive = token in {'its', 'his', 'hers'} or (
+                        token == 'her' and bool(re.match(r'\s+\w', query[match.end():])))
+                    replacement = entities[0] + ("'s" if possessive else '')
                     query = query[:match.start()] + replacement + query[match.end():]
                     bindings.append(dict(start=match.start(), end=match.end(), antecedent=entities[0], replacement=replacement))
             else:
@@ -304,6 +310,23 @@ def run_request_plan(app, plan, propositions, options, *, pending=None):
         parent_session = options.get('session_id')
         child_options['session_id'] = f"request:{state['batch_id']}:{task['id']}" if parent_session is not None else None
         query = state.pop('followup') if 'followup' in state else task['query']
+        # Scenario text is unverified user context. Keep it out of the question
+        # and pass it only as a second retrieval variant; _retrieve searches the
+        # question normally, then adds scoped candidates from this contextual
+        # query. No scenario statement is admitted as evidence or written to
+        # the index.
+        background = str(state['plan'].get('background') or '')
+        if background and query == task['query']:
+            scenario = background.split(':', 1)[-1].strip()
+            if scenario:
+                contextual_query = f"{query} {scenario}"
+                hint = child_options.get('_retrieval_hint')
+                if hint is None:
+                    child_options['_retrieval_hint'] = (contextual_query,)
+                elif isinstance(hint, tuple):
+                    child_options['_retrieval_hint'] = (*hint, contextual_query)
+                elif isinstance(hint, str):
+                    child_options['_retrieval_hint'] = (hint, contextual_query)
         seed = invention_seed(query)
         if seed is None and query == task['query'] and state['plan'].get('presentation'):
             from cpu_llm.response_policy import classify_response_request
