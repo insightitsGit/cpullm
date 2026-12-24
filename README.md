@@ -1053,6 +1053,13 @@ claim about any specific deployed system.
 
 **AI / machine learning**
 
+- **[Emergent abilities: real, or a metric mirage?](experiments/emergent-abilities-mirage-vs-real/)**
+  ([PDF](experiments/emergent-abilities-mirage-vs-real/emergent-abilities-mirage-vs-real.pdf)) —
+  reconciles Wei (real emergence) vs Schaeffer (*"Are Emergent Abilities a Mirage?"*): an "emergent" jump
+  is under-identified, but two measurements separate a metric mirage from a genuine phase transition —
+  whether the apparent threshold *shifts with task length* (mirage: ~`w·ln k`; real: fixed) and whether
+  the jump *survives a smooth metric* (mirage: flattens; real: stays sharp). The threshold shift
+  *measures* how much of an observed emergence is metric vs capability.
 - **[Is LLM reasoning real, or pattern-matching?](experiments/llm-reasoning-collapse-diagnostic/)**
   ([PDF](experiments/llm-reasoning-collapse-diagnostic/llm-reasoning-collapse-diagnostic.pdf)) —
   reconciles the *Illusion of Thinking* fight: a reasoning "collapse" is under-identified (a

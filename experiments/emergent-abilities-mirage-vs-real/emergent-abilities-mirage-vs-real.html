@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Emergent abilities real or a metric mirage</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm 18mm;
+  @bottom-center { content: "Parva · Emergent abilities: real, or a metric mirage? A positive test"; font-family: Georgia, serif; font-size: 8pt; color: #888; }
+  @bottom-right  { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8pt; color: #888; } }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; margin: 0; }
+h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 4pt; }
+h2 { font-size: 12pt; margin: 16pt 0 5pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }
+.sub { color: #444; font-size: 10pt; margin: 2pt 0 1pt; }
+.meta { color: #666; font-size: 9pt; margin-bottom: 10pt; }
+.abstract { background: #f6f7f9; border-left: 3px solid #0072B2; padding: 9pt 12pt; font-size: 10pt; margin: 10pt 0; }
+figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #eee; }
+figcaption { font-size: 8.8pt; color: #555; margin-top: 4pt; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9.3pt; margin: 8pt 0; }
+th, td { border: 1px solid #ddd; padding: 3pt 7pt; text-align: left; }
+th { background: #f0f2f4; }
+code { background: #f0f2f4; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+.small { font-size: 8.8pt; color: #555; }
+a { color: #0072B2; text-decoration: none; }
+.key { background:#fff8f933; border-left:3px solid #D55E00; padding:7pt 11pt; margin:9pt 0; font-size:10pt; }
+</style></head><body>
+
+<h1>Emergent abilities: real, or a metric mirage? An "emergent" jump is under-identified — and two measurements separate the two</h1>
+<div class="sub"><b>Amin Parva</b> — Independent Researcher</div>
+<div class="meta">Correspondence: parvaamin@gmail.com · 24 December 2026 · Preprint — unverified research hypothesis, minimal model · <b>Not a claim about any specific deployed model</b></div>
+
+<div class="abstract"><b>Abstract.</b> Do large language models acquire new abilities as sharp, unpredictable jumps at scale,
+or is "emergence" an illusion of the metric? Wei et&nbsp;al. report abilities that appear abruptly past a scale
+threshold; Schaeffer et&nbsp;al. (<i>"Are Emergent Abilities a Mirage?"</i>, NeurIPS&nbsp;2023 best paper) show the
+jumps largely vanish when a <b>discontinuous</b> metric (exact-match) is replaced by a smooth one. We note the
+observation is <b>under-identified</b>: a smoothly-improving capability seen through a nonlinear metric and a genuine
+phase transition in the capability both produce a jump, so the jump alone cannot tell them apart. In a minimal model —
+a smooth per-step capability p(x) that rises with log-compute x, a task needing <b>k</b> correct steps so exact-match
+accuracy is p(x)<sup>k</sup>, versus a near-discontinuous p<sub>true</sub>(x) — two cheap measurements separate them.
+(i) The <b>apparent emergence threshold shifts with task length</b>: for a smooth capability
+x<sub>k</sub> = x<sub>0</sub> + w·logit(0.5<sup>1/k</sup>) ≈ x<sub>0</sub> + w·ln&nbsp;k, so harder/longer tasks only
+<i>appear</i> to emerge later (a 6.3× larger shift than a genuine transition over k = 1→80), whereas a real transition
+is <b>k-invariant</b>. (ii) The jump's <b>sharpness under a smooth metric</b> is small for a mirage (0.25) and large
+for a genuine transition (1.67, 6.7× — it survives the metric change). A prototyping correction is reported honestly:
+the exact-match <i>slope</i> in log-compute <b>saturates</b> with k rather than growing, so emergence under exact-match
+is not an unbounded discontinuity — it only looks abrupt because accuracy is pinned near a zero floor and its threshold
+shifts late. The two measurements form a <b>positive classifier</b>, and the threshold shift <i>quantifies</i> how much
+of an observed emergence is metric versus capability. All results are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim
+about any specific deployed model</b>.</div>
+
+<h2>1. Background and the open question</h2>
+<p>Scaling language models produces, on some benchmarks, a pattern where accuracy sits at chance for a long range of
+compute and then climbs steeply — described as <b>emergence</b>.</p>
+<ul>
+<li><b>Real and unpredictable.</b> Wei et&nbsp;al. ("Emergent Abilities of Large Language Models") catalogue tasks that
+are near-zero for small models and rise sharply past a scale threshold, arguing these abilities cannot be predicted by
+extrapolating smaller-model performance.</li>
+<li><b>A metric mirage.</b> Schaeffer et&nbsp;al. ("Are Emergent Abilities of Large Language Models a Mirage?") show
+that the abruptness tracks the <b>metric</b>: exact-match and multiple-choice grading are discontinuous/nonlinear, and
+a smoothly-improving model looks emergent under them but gradual under a continuous metric (per-token accuracy,
+log-likelihood). Change the metric and most "emergence" disappears.</li>
+</ul>
+<p>The debate is framed as mirage-versus-real. What is missing is a <b>positive test</b>: given an observed emergence
+curve, decide how much is a metric artifact and how much is a genuine change in the underlying capability, and measure
+it. A CPU-LLM Frontier scan over 150 arXiv abstracts failed its coverage gate (the "emergent abilities" corpus is
+scattered across scaling laws, in-context learning, grokking and interpretability) and returned no lead, so the sharp
+question below is taken from the primary literature; the engine grounded the terrain only.</p>
+<div class="key">An "emergent jump" is under-identified: a smooth capability under a nonlinear metric and a genuine phase
+transition both produce a jump. Is there a measurement that <b>separates</b> them — and quantifies how much of an
+observed emergence is metric versus capability?</div>
+
+<h2>2. Model</h2>
+<p>Let x = log-compute (or log-parameters). An underlying <b>per-step capability</b> improves smoothly,
+p(x) = &sigma;((x − x<sub>0</sub>)/w), width w. A task is scored by <b>exact-match</b> over <b>k</b> independent steps,
+so its accuracy is p(x)<sup>k</sup>; a <b>smooth metric</b> reads the per-step capability p(x) directly. A <b>genuine
+phase transition</b> is modelled by a near-discontinuous capability p<sub>true</sub>(x) of width w<sub>true</sub> ≪ w
+(a circuit forming at a critical scale). Both p(x)<sup>k</sup> (smooth capability, nonlinear metric) and
+p<sub>true</sub>(x) (genuine transition) show a jump, so the jump is not identifying. Two measurements are.</p>
+<div class="key"><b>The two diagnostics.</b> (1) <b>Threshold shift with task length</b>: the compute x<sub>k</sub> where
+exact-match accuracy crosses ½. Smooth capability ⇒ x<sub>k</sub> ≈ x<sub>0</sub> + w·ln&nbsp;k (shifts right with k).
+Genuine transition ⇒ x<sub>k</sub> ≈ constant. (2) <b>Smooth-metric sharpness</b>: max slope of the capability curve
+under a smooth metric. Mirage ⇒ small. Genuine ⇒ large (survives the metric change).</div>
+
+<h2>3. Results</h2>
+<p>Analytic curves on a fine log-compute grid (with finite-sample confidence bands on an example exact-match curve);
+smooth width w = 1, genuine width w<sub>true</sub> = 0.15 (Figure&nbsp;1).</p>
+
+<figure><img src="fig_emergence.png" alt="three panels: emergence curves, threshold shift vs k, metric-swap sharpness">
+<figcaption><b>Figure 1.</b> <i>A:</i> a smooth capability (dashed, the per-step metric) looks <b>emergent</b> under
+exact-match, and the apparent jump <b>shifts to larger scale</b> as the task length k grows. <i>B:</i> the apparent
+emergence threshold x<sub>k</sub> versus task length. For a smooth capability it rises like w·ln&nbsp;k (closed form
+dotted); for a genuine transition it is nearly flat — a 6.3× difference in shift over k = 1→80. <i>C:</i> curve
+sharpness under exact-match versus a smooth metric. The mirage flattens under a smooth metric (0.36 → 0.25); the
+genuine transition stays sharp (2.39 → 1.67).</figcaption></figure>
+
+<p><b>(1) The apparent emergence threshold shifts with task length — for a mirage only.</b> Measured threshold
+x<sub>k</sub> (exact-match accuracy crosses ½):</p>
+<table>
+<tr><th>task length k</th><th>1</th><th>5</th><th>20</th><th>80</th><th>shift (k = 1→80)</th></tr>
+<tr><td>smooth capability (mirage)</td><td>0.00</td><td>1.89</td><td>3.28</td><td>4.49</td><td><b>4.50</b></td></tr>
+<tr><td>genuine transition (real)</td><td>0.00</td><td>0.29</td><td>0.50</td><td>0.71</td><td><b>0.71</b></td></tr>
+</table>
+<p>The closed form x<sub>k</sub> = x<sub>0</sub> + w·logit(0.5<sup>1/k</sup>) matches the simulation. The shift is 6.3×
+larger for the mirage, and its magnitude is proportional to the underlying width w — so <b>the threshold shift measures
+how broad the real capability change is</b>. For a genuine transition the capability already jumps from ≈0 to ≈1 at a
+fixed critical scale, so p<sub>true</sub><sup>k</sup> crosses ½ at nearly the same x for every k.</p>
+
+<p><b>(2) The jump survives a smooth metric only if it is a genuine transition.</b> Curve sharpness (max slope):</p>
+<table>
+<tr><th>ground truth</th><th>exact-match metric</th><th>smooth metric</th></tr>
+<tr><td>smooth capability (mirage)</td><td>0.36</td><td><b>0.25</b></td></tr>
+<tr><td>genuine transition (real)</td><td>2.39</td><td><b>1.67</b></td></tr>
+</table>
+<p>Under a smooth metric the mirage is gradual (0.25) while the genuine transition stays sharp (1.67, 6.7×). This is
+Schaeffer's test, made two-sided: a smooth metric <i>unmasks</i> a mirage but <i>preserves</i> a real transition.</p>
+
+<p><b>(3) An honest prototyping correction.</b> A natural first guess — that exact-match sharpness grows ∝ k — is
+<b>false</b>, and the simulation caught it: the exact-match <i>max slope</i> in log-compute <b>saturates</b> at
+≈ 0.5·ln2/w, independent of k. Emergence under exact-match is therefore not an unbounded discontinuity; it looks abrupt
+only because p<sup>k</sup> is held near a zero floor until p ≈ 1 and the apparent threshold shifts late. The identifying
+k-dependence lives in the threshold <i>location</i>, not the slope.</p>
+
+<h2>4. Interpretation</h2>
+<p>Both camps are describing the same curves through different lenses. Schaeffer is right that exact-match manufactures
+abrupt-looking jumps from smooth capabilities; Wei is right that genuinely abrupt capability changes can also occur
+(circuit formation, grokking-like transitions). The resolution is to stop treating the jump as the evidence and instead
+measure how it <i>responds</i> to two interventions: lengthening the task and smoothing the metric. A capability whose
+apparent threshold marches to larger scale as the task lengthens, and whose jump dissolves under a smooth metric, is a
+<b>metric mirage</b>; one whose threshold is pinned and whose jump survives a smooth metric is a <b>genuine phase
+transition</b>; and the size of the threshold shift reports how much of an observed emergence is metric versus
+capability. This reframes an unfalsifiable "did it emerge?" into a cheap protocol runnable on existing scaling suites,
+and predicts that the "unpredictability" of emergence is largely a property of the metric, not of the model.</p>
+
+<h2>5. Limitations</h2>
+<p>This is a deliberately minimal, stylized model: a single smooth per-step capability, independent steps, and
+exact-match as the canonical nonlinear metric. Real benchmarks mix step difficulties, correlated errors, partial
+credit, and metrics that are neither pure exact-match nor perfectly linear; a real model may also combine a mildly
+steep underlying transition <i>with</i> metric nonlinearity, in which case the two diagnostics decompose — but do not
+perfectly separate — the contributions. The model does not treat in-context-learning dynamics, data-distribution
+shifts, or multiple interacting capabilities. The contribution is the <b>structure</b>: an emergent jump is
+under-identified, two interventions (task length, metric smoothness) identify it, the mirage's threshold shifts like
+w·ln&nbsp;k while a genuine transition's is fixed, and the shift measures the underlying width — not the exact constants
+at frontier scale. The decisive next test is empirical: on a published scaling suite, recompute each "emergent" task's
+accuracy under a smooth metric and as a function of task length, and check whether the threshold shift and smooth-metric
+sharpness behave as the model predicts. All results are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any
+specific deployed model</b>.</p>
+
+<h2>Methods &amp; declarations</h2>
+<p class="small"><b>Discovery.</b> Grounding attempted with CPU-LLM (a CPU-first evidence engine that extracts cited
+relations and proposes clearly-labelled unverified hypotheses) over 150 arXiv abstracts; the coverage gate <b>failed</b>
+(grade D, topic-document-share 0.30) and Frontier, run with <code>--force</code>, returned <b>no</b> hypotheses — the
+"emergent abilities" arXiv corpus is topically scattered. The contested question is therefore taken from the primary
+literature (Wei et&nbsp;al., <i>Emergent Abilities of LLMs</i>; Schaeffer et&nbsp;al., <i>Are Emergent Abilities a
+Mirage?</i>); the sharp question, model and analysis are the author's, and the engine is a contributor, not an
+authority. <b>Simulation.</b> p(x) = &sigma;((x−x<sub>0</sub>)/w) on x ∈ [−6,6], w = 1, x<sub>0</sub> = 0; genuine
+transition width w<sub>true</sub> = 0.15; exact-match accuracy p(x)<sup>k</sup> for k ∈ {1,…,80}; apparent threshold =
+½-crossing; smooth-metric sharpness = max slope of p(x); finite-sample bands from 200 problems/point × 20 seeds. All
+runs CPU-only; total compute &lt; 1 min. <b>Reproducibility.</b> Code
+<code>tools/research/open_problems/emergent_abilities/</code> (emergence_sim, emergence_plot); data
+<code>output/open_problems/emergent_abilities/EMERGENCE.json</code>; grounding
+<code>output/open_problems/frontier_emergent_abilities_mirage/</code>. <b>Method.</b> Hypothesis grounded (here,
+weakly) by an evidence engine, sharpened by a reasoning model, and tested by simulation — machine proposes and grounds;
+human judges; data decide. <b>Declarations.</b> No competing interests. No external funding. No human or animal
+subjects. The analysis is a minimal-model <b>UNVERIFIED_HYPOTHESIS</b>, <b>not</b> a claim about any specific deployed
+model or system.</p>
+
+</body></html>
