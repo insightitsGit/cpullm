@@ -1,0 +1,24 @@
+Do reasoning LLMs actually reason, or just run out of room to write the answer?
+
+Apple's "Illusion of Thinking" showed top models collapse on hard puzzles and called it a reasoning ceiling. A rebuttal said no — the models just hit their output-token limit. Others said it's partly real. A genuine, unresolved fight.
+
+I pointed my discovery pipeline at it, and the key move is simple: stop asking "did it collapse?" — every model collapses eventually. Ask instead: does the collapse MOVE when you give it more output budget?
+
+- If more tokens rescue it → the model was reasoning fine and just ran out of room (a budget limit).
+- If more tokens change nothing → it's a real competence wall.
+
+Those are two different failures, and most of the public debate conflates them.
+
+Then I did the part I care about most: I tested it on a real model. GPT-4o-mini on Tower of Hanoi, with an independent verifier checking every move. Same model, same puzzle:
+→ in one mode, accuracy went 0% → 100% purely by raising the token budget (the collapse was never about reasoning — it was truncation).
+→ in another mode, it stayed 0% at EVERY budget and was never truncated — a genuine competence limit no amount of tokens fixes.
+
+Same model, opposite behavior — exactly what the framework predicts. The headline: a "reasoning collapse" tells you almost nothing until you check whether it's budget-bound.
+
+How it was made: a CPU-first evidence engine (CPU-LLM) surfaces where a literature contradicts itself; a reasoning LLM turns that into a testable model; then simulation — and here, a real LLM — decides. Same pipeline as my earlier posts on model collapse and antibiotic cycling. It travels to any field.
+
+Honest caveats: small-scale test (one model, one task), so it's directional, not the last word. Everything is an unverified hypothesis with the code, data and an independent verifier on GitHub.
+
+Curious what it'd find in your field? Tell me the topic in a comment.
+
+#AIforScience #CPULLM #LLMreasoning #OpenScience
