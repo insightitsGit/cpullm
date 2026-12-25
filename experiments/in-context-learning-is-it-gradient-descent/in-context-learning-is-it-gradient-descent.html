@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Is in-context learning literally gradient descent</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm 18mm;
+  @bottom-center { content: "Parva · Is in-context learning literally gradient descent? A fingerprint that separates the mechanisms"; font-family: Georgia, serif; font-size: 8pt; color: #888; }
+  @bottom-right  { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8pt; color: #888; } }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; margin: 0; }
+h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 4pt; }
+h2 { font-size: 12pt; margin: 16pt 0 5pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }
+.sub { color: #444; font-size: 10pt; margin: 2pt 0 1pt; }
+.meta { color: #666; font-size: 9pt; margin-bottom: 10pt; }
+.abstract { background: #f6f7f9; border-left: 3px solid #0072B2; padding: 9pt 12pt; font-size: 10pt; margin: 10pt 0; }
+figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #eee; }
+figcaption { font-size: 8.8pt; color: #555; margin-top: 4pt; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9.3pt; margin: 8pt 0; }
+th, td { border: 1px solid #ddd; padding: 3pt 7pt; text-align: left; }
+th { background: #f0f2f4; }
+code { background: #f0f2f4; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+.small { font-size: 8.8pt; color: #555; }
+a { color: #0072B2; text-decoration: none; }
+.key { background:#fff8f933; border-left:3px solid #D55E00; padding:7pt 11pt; margin:9pt 0; font-size:10pt; }
+</style></head><body>
+
+<h1>Is in-context learning literally gradient descent? "ICL = GD" vs "ICL = ridge/Bayes" is under-identified — and a per-eigendirection fingerprint separates them</h1>
+<div class="sub"><b>Amin Parva</b> — Independent Researcher</div>
+<div class="meta">Correspondence: parvaamin@gmail.com · 25 December 2026 · Preprint — unverified research hypothesis, minimal model · <b>Not a claim about any specific deployed transformer</b></div>
+
+<div class="abstract"><b>Abstract.</b> When a transformer performs in-context learning (ICL) on linear regression, one
+influential line of work (von&nbsp;Oswald, Akyürek, Dai) argues it runs <b>gradient descent</b> in its forward pass;
+another treats it as <b>ridge regression / Bayes-optimal</b> inference, and critiques (Shen; Mahankali; Deutch) say the
+GD equivalence is a synthetic-setting artifact. Both camps compare by <b>output matching</b>. We observe the comparison
+is <b>under-identified</b>: on isotropic in-context covariates, T-step GD, preconditioned GD, ridge/Bayes and OLS are,
+after tuning, the <i>same estimator</i>, so their test-loss curves coincide and cannot tell the mechanisms apart — which
+is why both claims are simultaneously "confirmed." In a minimal in-context linear-regression model we show the mechanisms
+<b>diverge under an anisotropic covariate spectrum</b>, and the <b>per-eigendirection recovered-weight ratio</b>
+m<sub>i</sub> = ŵ<sub>i</sub>/w<sub>i</sub> as a function of covariate eigenvalue λ<sub>i</sub> is a <b>positive
+fingerprint</b>: geometric 1−(1−ηλ<sub>i</sub>)<sup>T</sup> for T-step GD (slow directions lag), a shrinkage curve
+λ<sub>i</sub>/(λ<sub>i</sub>+λ<sub>r</sub>) for ridge/Bayes, flat for preconditioned GD (this is <i>why</i> GD and ridge
+can look identical), and flat at 1 for OLS. Distinguishability is itself a function of conditioning — GD-vs-best-ridge
+residual rises from <b>0.001 at κ&nbsp;=&nbsp;1</b> (indistinguishable) to ~0.12 as anisotropy grows — and the
+<b>effective number of GD steps is recoverable</b> from the fingerprint up to an identifiability horizon. The debate is
+unresolvable on well-conditioned data by construction and resolvable by probing ill-conditioned directions. All results
+are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed transformer</b>.</div>
+
+<h2>1. Background and the open question</h2>
+<p>A transformer shown a few (x, y) pairs in its prompt and then a query x can predict y without any weight update. For
+linear-regression tasks, two readings of this <b>in-context learning</b> compete:</p>
+<ul>
+<li><b>Gradient descent in the forward pass.</b> von&nbsp;Oswald et&nbsp;al. show a linear self-attention layer can
+implement one GD step on the in-context regression loss; Akyürek et&nbsp;al. and Dai et&nbsp;al. ("meta-optimizers")
+extend this, and Ahn et&nbsp;al. to <i>preconditioned</i> GD.</li>
+<li><b>Ridge / Bayes-optimal inference.</b> A large body treats optimally-tuned ridge regression (= the Bayes-optimal
+estimator for a Gaussian prior) as the target the transformer matches, with task diversity controlling a
+Bayesian-prior-vs-ridge crossover. Critiques (Shen et&nbsp;al.; Mahankali et&nbsp;al. — "a higher-order method, not GD";
+Deutch et&nbsp;al. — a "Layer Causality" mismatch) argue the GD story does not hold in pretrained models.</li>
+</ul>
+<p>Both sides compare predictions on Gaussian in-context regression. A literature and web check (Dec&nbsp;2026) found no
+treatment of <b>mechanism identifiability</b> — whether these algorithms can be told apart from ICL behaviour at all —
+and notes that "a clear consensus on which algorithm underlies ICL of linear regression in full transformers has yet to
+emerge," while linear transformers are known to be "not robust to shifts in the within-context covariate distribution."
+That last point is the lever used here.</p>
+<div class="key">"ICL matches gradient descent" and "ICL matches ridge/Bayes" are <i>both</i> reported. Are they contradictory,
+or do the predictions <b>coincide</b> in the tested regime? Is there a measurement that <b>separates</b> the mechanisms
+and recovers their parameters (effective GD steps, ridge strength)?</div>
+
+<h2>2. Model</h2>
+<p>In-context linear regression: covariates x ~ N(0, Σ), targets y = x·w + noise (σ), with a context of n examples.
+Each candidate in-context learner is a linear map from the context to a weight estimate ŵ:</p>
+<ul>
+<li><b>T-step GD</b> on the context loss (learning rate η, from ŵ = 0);</li>
+<li><b>preconditioned GD</b> with preconditioner P ≈ Σ<sup>−1</sup>;</li>
+<li><b>ridge / Bayes</b> with λ<sub>r</sub> = σ²/τ² (τ = prior weight scale) — the Bayes-optimal estimator;</li>
+<li><b>OLS</b> (the n → ∞ limit).</li>
+</ul>
+<p>Work in the eigenbasis of Σ, where each estimator acts per-direction. The diagnostic is the <b>recovered-weight
+ratio</b> m<sub>i</sub> = E[ŵ<sub>i</sub>]/w<sub>i</sub> as a function of the covariate eigenvalue λ<sub>i</sub>.</p>
+<div class="key"><b>Closed-form fingerprints.</b> T-step GD: m<sub>i</sub> = 1−(1−ηλ<sub>i</sub>)<sup>T</sup> (geometric in step
+count; small-λ directions lag). Preconditioned GD (P = Σ<sup>−1</sup>): m<sub>i</sub> = 1−(1−η)<sup>T</sup> (flat).
+Ridge/Bayes: m<sub>i</sub> = λ<sub>i</sub>/(λ<sub>i</sub>+λ<sub>r</sub>) (shrinkage). OLS: m<sub>i</sub> = 1.</div>
+
+<h2>3. Results</h2>
+<p>Monte-Carlo over random contexts (dimension d = 20, noise σ = 0.5); fingerprints recovered by probing each
+eigendirection; closed forms overlaid (Figure&nbsp;1).</p>
+
+<figure><img src="fig_icl.png" alt="three panels: coinciding loss curves, separating fingerprints, distinguishability vs condition number">
+<figcaption><b>Figure 1.</b> <i>A:</i> on isotropic covariates the four tuned mechanisms' test-MSE curves <b>coincide</b>
+(n ≳ 2d), converging to the Bayes floor — loss curves give no leverage to separate them. <i>B:</i> on anisotropic
+covariates (κ = 50) the per-eigendirection fingerprints are <b>distinct</b> (points = simulation, lines = closed form):
+GD lags on small-λ directions, ridge shows shrinkage, preconditioned GD is flat (~0.93), OLS flat at 1. <i>C:</i>
+GD-vs-best-ridge residual grows from ≈0 at κ = 1 to a ~0.12 plateau as anisotropy grows; inset: the effective GD step
+count is recovered from the fingerprint ( T̂ vs true T).</figcaption></figure>
+
+<p><b>(1) Under-identified on isotropic data.</b> With Σ = I, each mechanism's fingerprint collapses to a single flat
+level, so after tuning the learners become the same estimator. Tuned test MSE:</p>
+<table>
+<tr><th>in-context examples n</th><th>40</th><th>80</th><th>160</th><th>320</th><th>640</th></tr>
+<tr><td>T-step GD</td><td>0.56</td><td>0.336</td><td>0.286</td><td>0.267</td><td>0.258</td></tr>
+<tr><td>preconditioned GD</td><td>0.54</td><td>0.332</td><td>0.288</td><td>0.265</td><td>0.258</td></tr>
+<tr><td>ridge / Bayes</td><td>0.51</td><td>0.337</td><td>0.288</td><td>0.268</td><td>0.258</td></tr>
+<tr><td>OLS</td><td>0.52</td><td>0.340</td><td>0.288</td><td>0.265</td><td>0.258</td></tr>
+</table>
+<p>From n ≈ 2d onward the curves are indistinguishable (Bayes floor σ² = 0.25). This is exactly where the
+GD-vs-ridge experiments operate — so "ICL = GD" and "ICL = ridge/Bayes" are <i>both</i> confirmed, because they are the
+same prediction.</p>
+
+<p><b>(2) Separated on anisotropic data.</b> With a spread spectrum (κ = 50) the recovered-weight ratios take distinct
+shapes that match the closed forms:</p>
+<table>
+<tr><th>eigenvalue λ<sub>i</sub></th><th>T-step GD</th><th>ridge/Bayes</th><th>precond. GD</th><th>OLS</th></tr>
+<tr><td>3.78 (fast)</td><td>1.00</td><td>0.94</td><td>0.93</td><td>1.00</td></tr>
+<tr><td>0.73</td><td>0.85</td><td>0.74</td><td>0.93</td><td>1.00</td></tr>
+<tr><td>0.14 (slow)</td><td>0.29</td><td>0.35</td><td>0.93</td><td>1.00</td></tr>
+</table>
+<p>GD and ridge both rise with λ but with different curvature (geometric vs rational); preconditioned GD is flat —
+which is precisely <i>why</i> a transformer doing preconditioned GD is indistinguishable from ridge by output alone,
+reconciling Ahn et&nbsp;al. with the Bayesian-prism work.</p>
+
+<p><b>(3) Distinguishability is a function of conditioning, and the step count is measurable.</b> The residual of the
+best ridge fit to a GD fingerprint rises from <b>0.001 at κ = 1</b> (any ridge matches GD) to ~0.12 as anisotropy grows.
+Fitting 1−(1−ηλ<sub>i</sub>)<sup>T</sup> to the measured fingerprint <b>recovers the effective step count T</b>
+monotonically — exactly for small T, with an η–T trade-off adding noise at larger T. Beyond an identifiability horizon
+T\* (once GD has converged on every measurable direction) the fingerprint is flat ≈ 1 and GD is indistinguishable from
+OLS/ridge — an honest limit of the measurement.</p>
+
+<h2>4. Interpretation</h2>
+<p>The two camps are not really in conflict; they are reading the same estimator through a regime in which several
+algorithms coincide. On isotropic in-context data — where most controlled experiments live — tuned T-step GD,
+preconditioned GD, ridge and Bayes make the same predictions, so any of them "fits," and the choice of label is a matter
+of taste rather than evidence. The disagreement becomes empirical only when the in-context covariates are
+<b>anisotropic</b>: then the per-eigendirection recovered-weight curve has a mechanism-specific shape, and its fit both
+<i>names</i> the algorithm (geometric → GD, shrinkage → ridge, flat → preconditioned-GD/OLS) and <i>quantifies</i> it
+(effective step count T, ridge strength λ<sub>r</sub>). "Is ICL gradient descent?" is therefore not a yes/no question
+but a measurement: how many effective steps, with what preconditioner — answerable by probing ill-conditioned
+directions, and provably unanswerable from well-conditioned loss curves.</p>
+
+<h2>5. Limitations</h2>
+<p>This is a minimal, linear model: a single linear-regression task family, Gaussian covariates, and four canonical
+estimators as stand-ins for what a transformer might implement. A real transformer may implement a <i>mixture</i> or a
+data-dependent algorithm (e.g. in-context algorithm selection), in which case the fingerprint decomposes — but does not
+perfectly separate — the contributions, and the recovered "effective step count" is an effective description, not a
+literal count of attention layers. OLS and the tuned mechanisms also diverge near the interpolation threshold (n ≈ d);
+the coincidence claim is for n ≳ 2d. The contribution is the <b>structure</b>: output-matching is under-identified, an
+anisotropic covariate probe identifies the mechanism, the fingerprint shapes are closed-form, and distinguishability
+scales with the condition number — not the exact constants. The decisive next test is empirical: run a real transformer's
+ICL on anisotropic in-context regression, read its per-eigendirection recovered-weight curve, and check which fingerprint
+it matches and what step count it implies. All results are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any
+specific deployed transformer</b>.</p>
+
+<h2>Methods &amp; declarations</h2>
+<p class="small"><b>Discovery.</b> Consistent with a documented audit of the CPU-LLM evidence engine on ML-methodology
+corpora (it grounds coverage but does not generate leads from results-style prose), the engine was <b>not</b> used as a
+lead generator for this topic; the contested question is taken from the primary literature (von&nbsp;Oswald et&nbsp;al.
+2023; Akyürek et&nbsp;al.; Dai et&nbsp;al.; Ahn et&nbsp;al.; Shen et&nbsp;al. 2023; Mahankali et&nbsp;al.; Deutch
+et&nbsp;al.; Bayesian-prism and task-diversity work) plus a web novelty check, and the sharp question, model and analysis
+are the author's. <b>Simulation.</b> x ~ N(0, Σ), Σ a geometric spectrum of condition number κ (mean-normalised); y =
+x·w + N(0, σ²), σ = 0.5, w ~ N(0, τ²I), τ = 1, d = 20. Estimators: T-step batch GD (η < 2/λ<sub>max</sub> for
+stability), preconditioned GD (P = diag(Σ)<sup>−1</sup>), ridge (λ<sub>r</sub> = σ²/τ²), OLS (pseudo-inverse).
+Fingerprints by probing w = e<sub>i</sub> and averaging ŵ<sub>i</sub> over contexts; isotropic loss curves tuned per n by
+grid search; distinguishability = min-over-λ<sub>r</sub> normalised ‖GD − ridge‖; step recovery by least-squares fit of
+1−(1−ηλ)<sup>T</sup>. CPU-only; total compute &lt; 1 min. <b>Reproducibility.</b> Code
+<code>tools/research/open_problems/icl_gradient_descent/</code> (icl_sim, icl_plot); data
+<code>output/open_problems/icl_gradient_descent/ICL.json</code>; scan and finding alongside. <b>Method.</b> Question from
+the primary literature, sharpened by a reasoning model, tested by simulation — machine proposes, human judges, data
+decide; the engine is a contributor, not the final authority. <b>Declarations.</b> No competing interests. No external
+funding. No human or animal subjects. The analysis is a minimal-model <b>UNVERIFIED_HYPOTHESIS</b>, <b>not</b> a claim
+about any specific deployed transformer or system.</p>
+
+</body></html>
