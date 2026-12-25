@@ -1,7 +1,7 @@
 name: Semantic understanding node - baseline preservation
 on:
   push:
-    branches: [research/semantic-understanding-node]
+    branches: [research/semantic-understanding-node, fix/sun-source-fragments-and-benchmark-diagnostics]
   workflow_dispatch:
 permissions:
   contents: read
@@ -90,6 +90,7 @@ jobs:
       CPU_LLM_PRISM_WISDOM: '1'
       CPU_LLM_KB_LEXICON_INDEX: '1'
       CPU_LLM_RELATION_GROUNDING: '1'
+      CPU_LLM_SUN_COMPLETE_SOURCE_CLAUSES: '1'
       OMP_NUM_THREADS: '2'
       MKL_NUM_THREADS: '2'
       TOKENIZERS_PARALLELISM: 'false'

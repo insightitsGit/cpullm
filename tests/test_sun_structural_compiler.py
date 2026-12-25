@@ -99,5 +99,17 @@ class StructuralCompilerTests(unittest.TestCase):
         nlp=spacy.load(os.environ["RESEARCH_SPACY_MODEL"])
         self.assertTrue(verify(Q,A,SOURCE,nlp)[1]["proof_verified"])
         self.assertEqual(compile_atom("I intend to support the proposal.",nlp,request=True)[4],"compositional:v1:intention")
+        original="Every applicant must support the proposal"
+        with patch.dict(os.environ,{"CPU_LLM_SUN_COMPLETE_SOURCE_CLAUSES":"1"}):
+            compiled=source_compilation(original,nlp)
+            self.assertEqual(len(compiled["rules"]),1,compiled)
+            rule=compiled["rules"][0]
+            self.assertEqual(rule["quote"],original)
+            self.assertEqual(original[rule["start"]:rule["end"]],original)
+            # A dangling preposition is not repaired by synthetic punctuation.
+            incomplete=source_compilation(original+" for",nlp)
+            self.assertFalse(incomplete["rules"],incomplete)
+        with patch.dict(os.environ,{"CPU_LLM_SUN_COMPLETE_SOURCE_CLAUSES":"0"}):
+            self.assertFalse(source_compilation(original,nlp)["rules"])
 
 if __name__=="__main__":unittest.main()
