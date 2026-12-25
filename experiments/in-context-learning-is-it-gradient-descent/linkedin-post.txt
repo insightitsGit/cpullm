@@ -1,0 +1,28 @@
+Does a language model "learn" from the examples in your prompt by secretly running gradient descent?
+
+There's a real debate in ML. One camp (von Oswald, Akyürek, Dai) showed transformers can implement gradient descent in their forward pass. Another says they're really doing ridge / Bayes-optimal regression. Both sides test the same way — do the model's predictions match? — and both keep getting "confirmed."
+
+Here's the catch I kept running into: on normal, well-behaved data, gradient descent and ridge regression make the SAME predictions. So matching outputs can't tell them apart. The question is under-identified. Everyone's right, and nobody's learning anything.
+
+The fix turned out to be simple: stop looking at outputs, look at a fingerprint.
+
+Feed the model inputs that are "stretched" differently in different directions, and measure how much of each direction it recovers. The mechanisms leave different signatures:
+• gradient descent lags on the low-variance directions (geometric in step count)
+• ridge shrinks them smoothly
+• plain least-squares recovers everything
+
+So "is it gradient descent?" stops being a yes/no argument and becomes a measurement.
+
+Then I ran it on a real model — gpt-4o-mini doing in-context linear regression. Two results:
+1. It genuinely regresses (predictions correlate with the truth at r≈0.73).
+2. Its fingerprint is a REGULARIZED learner, not least-squares — it under-recovers low-variance directions and lands ~3.6× closer to ridge than to OLS.
+
+In plain terms: a real model's in-context learning behaves like a shrinkage estimator, exactly the "regularized" picture both camps actually describe — and now you can measure which one, instead of debating it.
+
+Important honesty: this is a minimal model plus one small real-model test (one model, 3 dimensions, wide error bars). It cleanly separates "regularized vs least-squares"; it does NOT yet resolve gradient-descent vs ridge within that family. It's an unverified hypothesis meant to be tested, not a claim about any specific deployed system.
+
+Full write-up (6 pages, with the real-model test) in the comments.
+
+What would you want to see this fingerprint run on next — a bigger model, higher dimension?
+
+#MachineLearning #LLM #AIResearch #InContextLearning
