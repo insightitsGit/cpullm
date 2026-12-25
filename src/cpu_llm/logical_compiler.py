@@ -875,6 +875,37 @@ def compile_rules(quote,nlp=None,*,detail=None):
     return [dict(schema=SCHEMA,head=list(c["atom"]),premises=[],exceptions=[],variable=False,marker=None) for c in leaves]
 
 
+def _compile_source_quote(quote,nlp,detail=None):
+    """Compile a complete parser-confirmed clause even when extraction lost its final period.
+
+    The synthetic punctuation is used only for parsing. Provenance always
+    retains the exact original quote and offsets. Incomplete dependency trees
+    still fail closed, and the behavior is opt-in for the native shadow path.
+    """
+    rules=compile_rules(quote,nlp,detail=detail)
+    if (rules or not relation_compiler_enabled()
+            or os.getenv("CPU_LLM_SUN_COMPLETE_SOURCE_CLAUSES")!="1"
+            or nlp is None or not quote or quote[-1] in ".!?;"):
+        return rules
+    try:
+        parsed=nlp(quote)
+        sentences=[s for s in parsed.sents if s.text.strip()]
+        if len(sentences)!=1:
+            return rules
+        tokens=[t for t in parsed if not t.is_space]
+        if not tokens or tokens[-1].pos_ in {"ADP","DET","AUX","CCONJ","SCONJ","PART"}:
+            return rules
+    except Exception:
+        return rules
+    retry_detail={}
+    completed=compile_rules(quote+".",nlp,detail=retry_detail)
+    if completed and detail is not None:
+        detail.update(reason="compiled_parser_confirmed_terminal_omission",
+                      original_terminal_reason=detail.get("reason"),
+                      parser_confirmed=True)
+    return completed
+
+
 def source_compilation(text,nlp=None,*,observations=None):
     records=[];blocked=0;rejections=Counter()
     # Retain exact source spans and the complete original clause.
@@ -885,7 +916,7 @@ def source_compilation(text,nlp=None,*,observations=None):
     else:segments=_sentences(text,nlp)
     for start,end,quote in segments:
         detail={}
-        rules=compile_rules(quote,nlp,detail=detail)
+        rules=_compile_source_quote(quote,nlp,detail=detail)
         if observations is not None:
             from cpu_llm.sun_deep_trace import clause_observation,MAX_CLAUSE_OBSERVATIONS
             if len(observations["clauses"])<MAX_CLAUSE_OBSERVATIONS:
