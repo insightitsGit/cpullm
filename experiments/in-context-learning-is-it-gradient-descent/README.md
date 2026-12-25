@@ -29,11 +29,21 @@ identifiability horizon (once GD converges on all measurable directions it is in
 OLS/ridge). So "is ICL gradient descent?" becomes a measurement — how many effective steps, with what
 preconditioner — answerable only by probing ill-conditioned directions.
 
+## Hardening (3 stress tests, all pass)
+- **H1 — finite-sample classification.** From a noisy fingerprint measured with as few as **5 probe
+  contexts**, GD / preconditioned-GD / ridge are identified at **100%**. OLS is confusable (~45%) —
+  the converged-limit identifiability horizon, not a failure.
+- **H2 — mixtures.** A blend α·GD + (1−α)·ridge is decomposed: **α recovered on the diagonal**
+  (0.0→0.08 … 1.0→1.06, bands ≤ ±0.03).
+- **H3 — distribution shift.** GD↔ridge identifiability survives **Student-t** heavy tails (0.116),
+  a **power-law** spectrum (0.085) and **momentum GD** (0.148, still classed as GD); isotropic
+  negative control collapses to **0.003**.
+
 ## Files
-- `in-context-learning-is-it-gradient-descent.pdf` / `.html` — the article (4pp).
-- `fig_icl.png` — 3-panel figure.
-- Code: `tools/research/open_problems/icl_gradient_descent/` (icl_sim.py, icl_plot.py).
-- Data: `output/open_problems/icl_gradient_descent/ICL.json`; SCAN.md + FINDING.md alongside.
+- `in-context-learning-is-it-gradient-descent.pdf` / `.html` — the article (5pp, incl. §5 Hardening).
+- `fig_icl.png` — main 3-panel figure; `fig_icl_harden.png` — hardening 3-panel figure.
+- Code: `tools/research/open_problems/icl_gradient_descent/` (icl_sim.py, icl_plot.py, icl_harden.py, icl_harden_plot.py).
+- Data: `output/open_problems/icl_gradient_descent/` — ICL.json, HARDEN.json; SCAN.md + FINDING.md + HARDEN.md alongside.
 
 ## Reproduce
 ```

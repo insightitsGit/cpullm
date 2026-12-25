@@ -40,7 +40,9 @@ fingerprint</b>: geometric 1−(1−ηλ<sub>i</sub>)<sup>T</sup> for T-step GD 
 can look identical), and flat at 1 for OLS. Distinguishability is itself a function of conditioning — GD-vs-best-ridge
 residual rises from <b>0.001 at κ&nbsp;=&nbsp;1</b> (indistinguishable) to ~0.12 as anisotropy grows — and the
 <b>effective number of GD steps is recoverable</b> from the fingerprint up to an identifiability horizon. The debate is
-unresolvable on well-conditioned data by construction and resolvable by probing ill-conditioned directions. All results
+unresolvable on well-conditioned data by construction and resolvable by probing ill-conditioned directions. Hardening
+shows the diagnostic identifies distinguishable mechanisms at 100% from a handful of noisy samples, recovers a GD/ridge
+<b>mixture fraction</b>, and survives heavy-tailed covariates, power-law spectra and a momentum variant. All results
 are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed transformer</b>.</div>
 
 <h2>1. Background and the open question</h2>
@@ -134,7 +136,32 @@ of taste rather than evidence. The disagreement becomes empirical only when the 
 but a measurement: how many effective steps, with what preconditioner — answerable by probing ill-conditioned
 directions, and provably unanswerable from well-conditioned loss curves.</p>
 
-<h2>5. Limitations</h2>
+<h2>5. Hardening</h2>
+<p>Three stress tests probe the obvious objections to the fingerprint diagnostic (Figure&nbsp;2); all pass.</p>
+
+<figure><img src="fig_icl_harden.png" alt="three panels: finite-sample classification, mixture recovery, distributional robustness">
+<figcaption><b>Figure 2.</b> <i>H1:</i> identifying the mechanism from a <b>finite, noisy</b> fingerprint — GD,
+preconditioned GD and ridge classify at 100% from as few as 5 probe contexts; OLS (grey) is the converged-limit
+horizon. <i>H2:</i> a blend α·GD + (1−α)·ridge is <b>decomposed</b> — the mixture fraction α is recovered on the
+diagonal. <i>H3:</i> GD-vs-ridge identifiability (best-ridge-fit residual) <b>survives</b> heavy-tailed covariates, a
+power-law spectrum and momentum GD, while the isotropic control collapses to ~0.</figcaption></figure>
+
+<p><b>H1 — usable from finite noisy data.</b> Measuring each mechanism's fingerprint from only m probe contexts per
+direction and classifying by best-fit template, GD, preconditioned GD and ridge are identified at <b>100% from m = 5</b>.
+OLS classifies at only ~45% — because a flat-at-1 fingerprint is produced by OLS <i>and</i> by converged GD <i>and</i> by
+ridge with λ<sub>r</sub>→0; this is exactly the identifiability horizon of §3, not a classifier failure. The diagnostic
+cleanly separates every mechanism that is doing something distinguishable.</p>
+<p><b>H2 — graceful mixture decomposition.</b> A transformer need not implement a pure mechanism. For a learner
+α·GD + (1−α)·ridge, fitting the two fingerprint templates <b>recovers α on the diagonal</b> across α ∈ [0, 1]
+(0.0→0.08, 0.5→0.57, 1.0→1.06; 10–90% bands ≤ ±0.03), with a small bias from the non-orthogonal templates. The test
+degrades into a <i>decomposition</i> rather than a brittle either/or.</p>
+<p><b>H3 — robust to distribution and variant.</b> The GD↔ridge separation (best-ridge-fit residual on the measured GD
+fingerprint) is 0.115 for Gaussian geometric covariates and holds under <b>Student-t</b> heavy tails (0.116), a
+<b>power-law</b> spectrum (0.085) and <b>momentum GD</b> (0.148, still classified as GD-family), while the isotropic
+negative control collapses to <b>0.003</b> as it must. Heavy-tailed covariates occasionally destabilize fixed-step GD on
+an unlucky context — a real effect — so a robust (median) fingerprint is used.</p>
+
+<h2>6. Limitations</h2>
 <p>This is a minimal, linear model: a single linear-regression task family, Gaussian covariates, and four canonical
 estimators as stand-ins for what a transformer might implement. A real transformer may implement a <i>mixture</i> or a
 data-dependent algorithm (e.g. in-context algorithm selection), in which case the fingerprint decomposes — but does not
@@ -159,8 +186,9 @@ stability), preconditioned GD (P = diag(Σ)<sup>−1</sup>), ridge (λ<sub>r</su
 Fingerprints by probing w = e<sub>i</sub> and averaging ŵ<sub>i</sub> over contexts; isotropic loss curves tuned per n by
 grid search; distinguishability = min-over-λ<sub>r</sub> normalised ‖GD − ridge‖; step recovery by least-squares fit of
 1−(1−ηλ)<sup>T</sup>. CPU-only; total compute &lt; 1 min. <b>Reproducibility.</b> Code
-<code>tools/research/open_problems/icl_gradient_descent/</code> (icl_sim, icl_plot); data
-<code>output/open_problems/icl_gradient_descent/ICL.json</code>; scan and finding alongside. <b>Method.</b> Question from
+<code>tools/research/open_problems/icl_gradient_descent/</code> (icl_sim, icl_plot, icl_harden, icl_harden_plot); data
+<code>ICL.json</code>, <code>HARDEN.json</code> in <code>output/open_problems/icl_gradient_descent/</code>; scan, finding
+and hardening notes alongside. <b>Method.</b> Question from
 the primary literature, sharpened by a reasoning model, tested by simulation — machine proposes, human judges, data
 decide; the engine is a contributor, not the final authority. <b>Declarations.</b> No competing interests. No external
 funding. No human or animal subjects. The analysis is a minimal-model <b>UNVERIFIED_HYPOTHESIS</b>, <b>not</b> a claim
