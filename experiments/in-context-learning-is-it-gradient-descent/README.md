@@ -39,11 +39,20 @@ preconditioner — answerable only by probing ill-conditioned directions.
   a **power-law** spectrum (0.085) and **momentum GD** (0.148, still classed as GD); isotropic
   negative control collapses to **0.003**.
 
+## Real-model test (gpt-4o-mini)
+Ran the diagnostic on a real chat model doing in-context linear regression (d=3, λ=[4,1,0.25], 20 draws,
+temperature 0; key injected by the agent proxy, no user identity sent). The model **genuinely regresses**
+(pred-vs-truth r ≈ 0.73–0.77) and its recovered-weight fingerprint is that of a **regularized learner, not
+OLS**: measured m = [0.85, 0.20, −0.03] vs OLS reference ≈ [1,1,1] and ridge reference [0.80, 0.49, 0.17];
+**~3.6× closer to ridge than OLS** (‖LLM−ridge‖ ≈ 0.35 vs ‖LLM−OLS‖ ≈ 1.26). It under-recovers low-variance
+directions — exactly the ridge/GD shrinkage the paper predicts. Directional evidence (one small model, d=3);
+does not resolve GD vs ridge *within* the regularized family.
+
 ## Files
-- `in-context-learning-is-it-gradient-descent.pdf` / `.html` — the article (5pp, incl. §5 Hardening).
-- `fig_icl.png` — main 3-panel figure; `fig_icl_harden.png` — hardening 3-panel figure.
-- Code: `tools/research/open_problems/icl_gradient_descent/` (icl_sim.py, icl_plot.py, icl_harden.py, icl_harden_plot.py).
-- Data: `output/open_problems/icl_gradient_descent/` — ICL.json, HARDEN.json; SCAN.md + FINDING.md + HARDEN.md alongside.
+- `in-context-learning-is-it-gradient-descent.pdf` / `.html` — the article (6pp: §5 Hardening, §6 real-model test).
+- `fig_icl.png` — main figure; `fig_icl_harden.png` — hardening; `fig_icl_llm.png` — real-model test.
+- Code: `tools/research/open_problems/icl_gradient_descent/` (icl_sim, icl_plot, icl_harden, icl_harden_plot, icl_llm_test, icl_llm_plot).
+- Data: `output/open_problems/icl_gradient_descent/` — ICL.json, HARDEN.json, ICL_LLM.json; SCAN.md + FINDING.md + HARDEN.md + REAL_LLM.md alongside.
 
 ## Reproduce
 ```

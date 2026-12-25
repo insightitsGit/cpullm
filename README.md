@@ -1059,7 +1059,9 @@ claim about any specific deployed system.
   under-identified — on isotropic in-context covariates the tuned mechanisms are the *same estimator* and
   their loss curves coincide. Under an *anisotropic* covariate spectrum they separate, and the
   per-eigendirection recovered-weight curve is a fingerprint (geometric → GD, shrinkage → ridge, flat →
-  preconditioned-GD/OLS) that names the mechanism and recovers the effective GD step count.
+  preconditioned-GD/OLS) that names the mechanism and recovers the effective GD step count. Hardened (finite-sample
+  classification, mixture recovery, distribution shift) **and tested on a real model** (gpt-4o-mini): its ICL
+  fingerprint is a *regularized* learner (ridge/GD-like), not OLS — ~3.6× closer to ridge than least squares.
 - **[Emergent abilities: real, or a metric mirage?](experiments/emergent-abilities-mirage-vs-real/)**
   ([PDF](experiments/emergent-abilities-mirage-vs-real/emergent-abilities-mirage-vs-real.pdf)) —
   reconciles Wei (real emergence) vs Schaeffer (*"Are Emergent Abilities a Mirage?"*): an "emergent" jump

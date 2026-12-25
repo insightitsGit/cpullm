@@ -47,6 +47,14 @@ effective step count or ridge strength. Cheap, and runnable on a real transforme
 - GD stability requires η < 2/λ_max per eigendirection; violating it corrupts the largest-λ fingerprint
   (caught and fixed during prototyping).
 
+## Real-model test (REAL_LLM.md)
+Run on **gpt-4o-mini** doing in-context linear regression (d=3, 20 draws): the model genuinely regresses
+(r ≈ 0.73–0.77) and its recovered-weight fingerprint is that of a **regularized learner, not OLS** —
+m = [0.85, 0.20, −0.03] for λ = [4, 1, 0.25], **~3.6× closer to ridge than OLS**, under-recovering
+low-variance directions. Directional confirmation that a real transformer's ICL is a regularized
+(ridge/GD-family) estimator; does not resolve GD vs ridge within that family.
+
 ## Files
-- Code: `tools/research/open_problems/icl_gradient_descent/` (icl_sim.py, icl_plot.py).
-- Data: `ICL.json`. Figure: `fig_icl.png`. Scan: `SCAN.md`.
+- Code: `tools/research/open_problems/icl_gradient_descent/` (icl_sim, icl_plot, icl_harden, icl_harden_plot, icl_llm_test, icl_llm_plot).
+- Data: `ICL.json`, `HARDEN.json`, `ICL_LLM.json`. Figures: `fig_icl.png`, `fig_icl_harden.png`, `fig_icl_llm.png`.
+- Notes: `SCAN.md`, `HARDEN.md`, `REAL_LLM.md`.

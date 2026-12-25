@@ -42,7 +42,9 @@ residual rises from <b>0.001 at κ&nbsp;=&nbsp;1</b> (indistinguishable) to ~0.1
 <b>effective number of GD steps is recoverable</b> from the fingerprint up to an identifiability horizon. The debate is
 unresolvable on well-conditioned data by construction and resolvable by probing ill-conditioned directions. Hardening
 shows the diagnostic identifies distinguishable mechanisms at 100% from a handful of noisy samples, recovers a GD/ridge
-<b>mixture fraction</b>, and survives heavy-tailed covariates, power-law spectra and a momentum variant. All results
+<b>mixture fraction</b>, and survives heavy-tailed covariates, power-law spectra and a momentum variant. Run on a real
+model (<b>gpt-4o-mini</b>), the diagnostic shows its in-context learning is a <b>regularized estimator (ridge/GD-like),
+not OLS</b> — it under-recovers low-variance directions, landing ~3.6× closer to ridge than to least squares. All results
 are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed transformer</b>.</div>
 
 <h2>1. Background and the open question</h2>
@@ -161,7 +163,32 @@ fingerprint) is 0.115 for Gaussian geometric covariates and holds under <b>Stude
 negative control collapses to <b>0.003</b> as it must. Heavy-tailed covariates occasionally destabilize fixed-step GD on
 an unlucky context — a real effect — so a robust (median) fingerprint is used.</p>
 
-<h2>6. Limitations</h2>
+<h2>6. Empirical test on a real model</h2>
+<p>We ran the diagnostic on a real chat model, <b>gpt-4o-mini</b>, to see where it lands. The model was asked to do
+in-context linear regression (a prompt of (x, y) examples with y = w·x + noise, then query points); we recovered its
+<b>implied weight vector</b> ŵ by least squares on its predictions and built the per-eigendirection fingerprint, with OLS
+and ridge computed on the <i>same</i> data as references (d = 3, spectrum λ = [4, 1, 0.25], σ = 0.6, 18 examples, 24
+queries/draw, 20 draws, temperature 0; Figure&nbsp;3).</p>
+
+<figure><img src="fig_icl_llm.png" alt="two panels: regression scatter, and the model's fingerprint tracking ridge not OLS">
+<figcaption><b>Figure 3.</b> <i>A:</i> the model genuinely does in-context regression — its predictions correlate with
+the true linear targets (r ≈ 0.73). <i>B:</i> its recovered-weight fingerprint (blue, ±SE) <b>tracks the ridge
+reference</b> (vermillion) and sits far below the flat OLS reference (green ≈ 1): it recovers the high-variance
+direction (~0.85) and <b>under-recovers low-variance directions</b>, shrinking the smallest to ≈0.</figcaption></figure>
+
+<p>Two findings. <b>(i)</b> gpt-4o-mini genuinely performs in-context regression (prediction–truth correlation
+r ≈ 0.73–0.77 across runs; it is only approximately deterministic at temperature 0). <b>(ii)</b> Its fingerprint is that
+of a <b>regularized learner, not OLS</b>: measured m = (0.85, 0.20, −0.03) for λ = (4, 1, 0.25), versus an OLS reference
+≈ (1, 1, 1) and a ridge reference (0.80, 0.49, 0.17). The model is <b>~3.6× closer to ridge than to OLS</b>
+(‖LLM−ridge‖ ≈ 0.35 vs ‖LLM−OLS‖ ≈ 1.26), shrinking low-variance directions even more aggressively than ridge-λ=1 —
+i.e. it lands squarely on the regularized (ridge/GD) side of the map, the side both ICL camps describe. This is a direct,
+if small, confirmation that the diagnostic is runnable on a real model and that a pretrained transformer's ICL is a
+regularized estimator rather than plain least squares. It does <b>not</b> here resolve GD vs ridge <i>within</i> that
+family — the per-direction error bars are wide (the lowest direction straddles 0), and separating the two needs the
+cleaner anisotropic sweep and more directions than a chat model comfortably supports. One model, one task family,
+d = 3: directional evidence, not a definitive measurement.</p>
+
+<h2>7. Limitations</h2>
 <p>This is a minimal, linear model: a single linear-regression task family, Gaussian covariates, and four canonical
 estimators as stand-ins for what a transformer might implement. A real transformer may implement a <i>mixture</i> or a
 data-dependent algorithm (e.g. in-context algorithm selection), in which case the fingerprint decomposes — but does not
@@ -169,10 +196,11 @@ perfectly separate — the contributions, and the recovered "effective step coun
 literal count of attention layers. OLS and the tuned mechanisms also diverge near the interpolation threshold (n ≈ d);
 the coincidence claim is for n ≳ 2d. The contribution is the <b>structure</b>: output-matching is under-identified, an
 anisotropic covariate probe identifies the mechanism, the fingerprint shapes are closed-form, and distinguishability
-scales with the condition number — not the exact constants. The decisive next test is empirical: run a real transformer's
-ICL on anisotropic in-context regression, read its per-eigendirection recovered-weight curve, and check which fingerprint
-it matches and what step count it implies. All results are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any
-specific deployed transformer</b>.</p>
+scales with the condition number — not the exact constants. The real-model test of §6 is a first empirical step (it
+places gpt-4o-mini on the regularized side of the map); a definitive test would use a model trained for in-context
+regression, higher dimension and more draws to resolve GD vs ridge <i>within</i> the regularized family and read off the
+effective step count. All results are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed
+transformer</b>.</p>
 
 <h2>Methods &amp; declarations</h2>
 <p class="small"><b>Discovery.</b> Consistent with a documented audit of the CPU-LLM evidence engine on ML-methodology
@@ -186,9 +214,10 @@ stability), preconditioned GD (P = diag(Σ)<sup>−1</sup>), ridge (λ<sub>r</su
 Fingerprints by probing w = e<sub>i</sub> and averaging ŵ<sub>i</sub> over contexts; isotropic loss curves tuned per n by
 grid search; distinguishability = min-over-λ<sub>r</sub> normalised ‖GD − ridge‖; step recovery by least-squares fit of
 1−(1−ηλ)<sup>T</sup>. CPU-only; total compute &lt; 1 min. <b>Reproducibility.</b> Code
-<code>tools/research/open_problems/icl_gradient_descent/</code> (icl_sim, icl_plot, icl_harden, icl_harden_plot); data
-<code>ICL.json</code>, <code>HARDEN.json</code> in <code>output/open_problems/icl_gradient_descent/</code>; scan, finding
-and hardening notes alongside. <b>Method.</b> Question from
+<code>tools/research/open_problems/icl_gradient_descent/</code> (icl_sim, icl_plot, icl_harden, icl_harden_plot,
+icl_llm_test, icl_llm_plot); data <code>ICL.json</code>, <code>HARDEN.json</code>, <code>ICL_LLM.json</code> in
+<code>output/open_problems/icl_gradient_descent/</code>; scan, finding, hardening and real-LLM notes alongside. The
+real-model test queried gpt-4o-mini via the agent proxy (key injected by the proxy; no user identity sent), temperature 0. <b>Method.</b> Question from
 the primary literature, sharpened by a reasoning model, tested by simulation — machine proposes, human judges, data
 decide; the engine is a contributor, not the final authority. <b>Declarations.</b> No competing interests. No external
 funding. No human or animal subjects. The analysis is a minimal-model <b>UNVERIFIED_HYPOTHESIS</b>, <b>not</b> a claim
