@@ -45,6 +45,14 @@ optimizers occupy it; Dinh's attack leaves it) plus a **simulable diagnostic** t
 - **H3**: a decoy global-norm normalization collapses like raw (+0.33→+0.09); only the scale-invariant
   (ASAM) measure survives (+0.52→+0.52) — invariance is what matters, not an incidental measure choice.
 
+## Real-network test (REAL_NET.md, MNIST)
+On 24 real MNIST classifiers (homogeneous no-bias ReLU MLP; Keskar batch-size knob), the gauge mechanism
+transfers: rescaling is an exact symmetry (logit drift 1.5×10⁻⁵); a function-preserving rescaling moves raw
+sharpness by a median **562%** vs adaptive **5%**; raw sharpness predicts the gap (r=+0.86) but the gauge
+move erases it (r→+0.26 — Dinh reproduced on real nets); imbalance bound holds (slope +0.86, R²=0.56).
+Confirms the mechanism, not a flatness–generalization law (adaptive doesn't out-predict in a
+batch-confounded ensemble). GPT-style APIs can't be used — the claim needs white-box weights.
+
 ## Files
-- Code: `tools/research/open_problems/flat_minima_generalization/` (flat_sim, flat_plot, flat_harden, flat_harden_plot).
-- Data: `FLAT.json`, `HARDEN.json`. Figures: `fig_flat.png`, `fig_flat_harden.png`. Notes: `SCAN.md`, `HARDEN.md`.
+- Code: `tools/research/open_problems/flat_minima_generalization/` (flat_sim, flat_plot, flat_harden, flat_harden_plot, mnist_flat, mnist_flat_plot).
+- Data: `FLAT.json`, `HARDEN.json`, `MNIST_FLAT.json`. Figures: `fig_flat.png`, `fig_flat_harden.png`, `fig_flat_mnist.png`. Notes: `SCAN.md`, `HARDEN.md`, `REAL_NET.md`.

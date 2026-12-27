@@ -1061,7 +1061,9 @@ claim about any specific deployed system.
   occupy** (r=+0.48); the Dinh rescaling attack (function & generalization identical) collapses it (+0.48→+0.23)
   while a scale-invariant (ASAM) sharpness is immune (+0.61→+0.60). Imbalance is the gauge coordinate: raw
   predictiveness decays monotonically with it. Both camps right in their regime. Hardened (architecture robustness
-  incl. depth 3; a quantitative imbalance→mis-prediction bound; invariance-vs-decoy control).
+  incl. depth 3; a quantitative imbalance→mis-prediction bound; invariance-vs-decoy control) **and tested on real
+  MNIST networks**: a function-preserving rescaling moves raw sharpness 562% (adaptive 5%) and erases its +0.86
+  correlation with the generalization gap — Dinh's critique reproduced on real nets.
 - **[Is in-context learning literally gradient descent?](experiments/in-context-learning-is-it-gradient-descent/)**
   ([PDF](experiments/in-context-learning-is-it-gradient-descent/in-context-learning-is-it-gradient-descent.pdf)) —
   reconciles "ICL = gradient descent" (von Oswald/Akyürek/Dai) vs "ICL = ridge/Bayes": the comparison is

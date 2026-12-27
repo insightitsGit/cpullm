@@ -34,11 +34,24 @@ in their own regime.
 - **H3 invariance, not luck**: a decoy global-norm normalization collapses under attack like raw
   (+0.33→+0.09); only the genuinely scale-invariant (ASAM) measure survives (+0.52→+0.52).
 
+## Real-network test (§6, MNIST)
+A GPT-style API can't be used — the claim is about loss-landscape geometry (weights/Hessian/imbalance),
+which needs white-box weights. So we tested on **real MNIST classifiers** (homogeneous no-bias ReLU MLP,
+24 nets via the Keskar batch-size knob). The gauge *mechanism* transfers:
+- rescaling is an **exact** symmetry (logit drift 1.5×10⁻⁵);
+- **measure invariance**: a function-preserving rescaling moves raw sharpness by a median **562%** but
+  adaptive sharpness by **5%**;
+- **gauge-fragility**: raw sharpness predicts the gap (r=+0.86), but the gauge move erases it (r→+0.26) —
+  Dinh's critique reproduced on real nets;
+- **imbalance bound** holds (log-log slope +0.86, R²=0.56).
+Honest scope: confirms the mechanism, not a flatness–generalization *law* (adaptive doesn't out-predict in
+this batch-confounded ensemble).
+
 ## Files
-- `flat-minima-do-they-cause-generalization.pdf` / `.html` — the article (4pp, incl. §5 Hardening).
-- `fig_flat.png` — main 3-panel figure; `fig_flat_harden.png` — hardening 3-panel figure.
-- Code: `tools/research/open_problems/flat_minima_generalization/` (flat_sim, flat_plot, flat_harden, flat_harden_plot).
-- Data: `output/open_problems/flat_minima_generalization/` — FLAT.json, HARDEN.json; SCAN.md + FINDING.md + HARDEN.md alongside.
+- `flat-minima-do-they-cause-generalization.pdf` / `.html` — the article (5pp: §5 Hardening, §6 real-net MNIST test).
+- `fig_flat.png` — main figure; `fig_flat_harden.png` — hardening; `fig_flat_mnist.png` — real-net test.
+- Code: `tools/research/open_problems/flat_minima_generalization/` (flat_sim, flat_plot, flat_harden, flat_harden_plot, mnist_flat, mnist_flat_plot).
+- Data: `output/open_problems/flat_minima_generalization/` — FLAT.json, HARDEN.json, MNIST_FLAT.json; SCAN/FINDING/HARDEN/REAL_NET.md alongside.
 
 ## Reproduce
 ```

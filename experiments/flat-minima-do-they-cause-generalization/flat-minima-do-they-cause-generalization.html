@@ -42,7 +42,10 @@ scale-invariant (ASAM-style) sharpness <b>immune</b> (+0.61&rarr;+0.60); and (iv
 <b>monotonically with imbalance</b> while the invariant measure stays flat. Hardening shows the
 decoupling holds across widths and at depth 3, that deviation from balancedness bounds raw-sharpness mis-prediction
 (log-log slope +1.06), and that a non-invariant "decoy" normalization fails like raw &mdash; so it is invariance
-specifically that matters. The empirical success of flatness/SAM is thus not evidence that raw curvature is causal &mdash; it is evidence that optimizers keep networks near the <b>balanced
+specifically that matters. On <b>real MNIST networks</b> the same gauge-dependence holds: a function-preserving rescaling
+(logit change 10<sup>&minus;5</sup>) moves raw sharpness by a median 562% while adaptive sharpness moves 5%, and erases
+raw sharpness's genuine +0.86 correlation with the generalization gap. The empirical success of flatness/SAM is thus not
+evidence that raw curvature is causal &mdash; it is evidence that optimizers keep networks near the <b>balanced
 representative</b> of each gauge orbit, where raw sharpness coincides with the invariant one; Dinh's counterexample is
 correct but <b>off-manifold</b>. All results are <b>UNVERIFIED_HYPOTHESIS</b> on a minimal model and <b>not a claim about
 any specific deployed network</b>.</div>
@@ -143,7 +146,31 @@ proportion. Imbalance is a measurable bound on gauge inflation.</p>
 (+0.33→+0.09), whereas the genuinely scale-invariant ASAM measure is unmoved (+0.52→+0.52). The reconciliation rests on
 gauge invariance specifically, not on an incidental choice of measure.</p>
 
-<h2>6. Limitations</h2>
+<h2>6. Real-network test (MNIST)</h2>
+<p>Because the claim is about loss-landscape geometry (weights, Hessian, imbalance), it needs white-box access and cannot
+be run on a closed chat API; the meaningful real test is a real deep network we own. We trained 24 MNIST classifiers &mdash;
+homogeneous 2-layer ReLU MLP, no bias (784&rarr;64&rarr;10), so the layer-1&harr;layer-2 rescaling leaves the <b>logits
+exactly unchanged</b> &mdash; spanning a range of generalization gaps via the Keskar batch-size knob (Figure&nbsp;3).</p>
+
+<figure><img src="fig_flat_mnist.png" alt="three panels: invariance scatter, gauge-fragile gap prediction, imbalance bound on MNIST">
+<figcaption><b>Figure 3.</b> Real MNIST networks. <i>A:</i> under a function-preserving rescaling (max logit change
+1.5&times;10<sup>&minus;5</sup>), raw sharpness changes by a median of <b>562%</b> while adaptive sharpness changes by
+<b>5%</b> &mdash; raw is gauge-variant, adaptive invariant. <i>B:</i> raw sharpness predicts the generalization gap
+(r=+0.86), but the same gauge move <b>erases</b> that correlation (r&rarr;+0.26) &mdash; Dinh's critique reproduced on real
+nets. <i>C:</i> |S<sub>raw</sub>&minus;S<sub>balanced</sub>|/S<sub>balanced</sub> tracks imbalance (log-log slope +0.86,
+R²=0.56): the H2 bound holds on real networks.</figcaption></figure>
+
+<p>Three findings transfer from the minimal model to real networks. <b>(i)</b> The rescaling is an exact function symmetry
+(logit drift 1.5&times;10<sup>&minus;5</sup>, float32). <b>(ii)</b> It is <b>gauge-dependence at the measure level</b>: a
+single function-preserving rescaling moves raw sharpness by a median 562% but adaptive sharpness by only 5%. <b>(iii)</b>
+Raw sharpness genuinely predicts the generalization gap (r=+0.86) &mdash; and that predictive power is <b>gauge-fragile</b>:
+a rescaling that touches neither the function nor its test error drops the correlation to +0.26. Imbalance governs the
+inflation (slope +0.86). We are deliberately careful about what this does <i>not</i> show: in this batch-size-confounded
+ensemble adaptive sharpness is not a better generalization predictor (its correlation is weak), so the real-net result
+confirms the <b>gauge mechanism</b> &mdash; symmetry, measure-invariance, fragility, imbalance bound &mdash; rather than a
+flatness&ndash;generalization law. One architecture, one dataset, perturbation-based sharpness: directional evidence.</p>
+
+<h2>7. Limitations</h2>
 <p>This is a minimal model: a homogeneous two-layer ReLU network on a linear-teacher task, one symmetry group (per-unit
 rescaling), and sharpness estimated by random perturbation rather than the full Hessian spectrum. Real networks carry
 richer symmetries (permutation, and for attention/LoRA additional scale symmetries) and richer loss geometry; the
@@ -152,10 +179,13 @@ Scale-invariant flatness measures already exist &mdash; ASAM, relative flatness,
 and the conservation of imbalance under gradient flow is classical (Du et al. 2018). The contribution here is not a new
 measure but a <b>unifying geometric account</b>: the sharpness&ndash;generalization link lives on the balanced manifold,
 imbalance is the gauge coordinate, optimizers occupy it, and Dinh's attack is the move that leaves it &mdash; together
-with a simple, simulable diagnostic that makes the account measurable. The decisive next tests are empirical: measure raw
-sharpness, adaptive sharpness and balancedness across real trained networks and check that (a) they track imbalance as
-predicted, and (b) deviation from balancedness bounds the raw-sharpness prediction error. All results are
-<b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed network</b>.</p>
+with a simple, simulable diagnostic that makes the account measurable. The real-network test of §6 takes a first empirical step &mdash; on MNIST
+the gauge-dependence, the measure-invariance, the fragility of raw sharpness's generalization link and the imbalance bound
+all hold &mdash; but it does not yet establish an invariant flatness&ndash;generalization law on real data (the adaptive
+measure does not out-predict in a batch-confounded ensemble). A decisive study would use capacity-controlled ensembles,
+worst-case sharpness and larger models to test whether deviation from balancedness bounds the raw-sharpness prediction
+error across architectures. All results are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed
+network</b>.</p>
 
 <h2>Methods &amp; declarations</h2>
 <p class="small"><b>Discovery.</b> Consistent with a documented audit of the CPU-LLM evidence engine on ML-methodology
@@ -168,8 +198,11 @@ test loss on 2000 clean-teacher points. <b>Sharpness.</b> Finite-difference rand
 (&sigma;<sub>raw</sub>=0.03 absolute; &sigma;<sub>adapt</sub>=0.08 relative, scaled by |&theta;|); sweep uses 64 draws
 averaged over 25 attack realizations. <b>Imbalance.</b> RMS of &#8741;a<sub>j</sub>&#8741;&sup2;&minus;b<sub>j</sub>&sup2;.
 CPU-only; total compute &lt; 2 min. <b>Reproducibility.</b> Code <code>tools/research/open_problems/flat_minima_generalization/</code>
-(flat_sim.py, flat_plot.py, flat_harden.py, flat_harden_plot.py); data <code>FLAT.json</code>, <code>HARDEN.json</code>
-and scan/finding/hardening notes in <code>output/open_problems/flat_minima_generalization/</code>. <b>Method.</b> Contested question from the primary
+(flat_sim.py, flat_plot.py, flat_harden.py, flat_harden_plot.py, mnist_flat.py, mnist_flat_plot.py); data
+<code>FLAT.json</code>, <code>HARDEN.json</code>, <code>MNIST_FLAT.json</code> and scan/finding/hardening/real-net notes in
+<code>output/open_problems/flat_minima_generalization/</code>. <b>Real-net test.</b> Homogeneous no-bias 2-layer ReLU MLP
+(784-64-10), 24 MNIST classifiers via the Keskar batch-size knob (fixed 4000 examples, 10% label noise, batch 16-2048 &times;
+3 seeds, 60 epochs), SGD+momentum, CPU/torch. <b>Method.</b> Contested question from the primary
 literature, sharpened by a reasoning model, tested by simulation &mdash; machine proposes, human judges, data decide.
 <b>Declarations.</b> No competing interests. No external funding. No human or animal subjects. The analysis is a
 minimal-model <b>UNVERIFIED_HYPOTHESIS</b>, <b>not</b> a claim about any specific deployed network. <b>Key references.</b>
