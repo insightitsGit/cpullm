@@ -1053,6 +1053,12 @@ claim about any specific deployed system.
 
 **AI / machine learning**
 
+- **[The critical brain — do power-law avalanches prove it?](experiments/critical-brain-do-power-laws-prove-it/)**
+  ([PDF](experiments/critical-brain-do-power-laws-prove-it/critical-brain-do-power-laws-prove-it.pdf)) —
+  supplies the **non-critical control** the Touboul–Destexhe critique said was missing. Power-law exponents
+  **don't** separate a critical branching process, a subcritical one, and a stochastic mimic (all τ≈1.5–1.7),
+  but the **crackling-noise scaling relation** γ=(α−1)/(τ−1) and **shape collapse** flag the mimic decisively
+  (γ≈0 vs predicted 1.8). Criticality is falsifiable — if the scaling battery is reported with controls.
 - **[Lottery tickets — the mask or the numbers?](experiments/lottery-ticket-mask-or-the-numbers/)**
   ([PDF](experiments/lottery-ticket-mask-or-the-numbers/lottery-ticket-mask-or-the-numbers.pdf)) —
   partitions the winning-ticket advantage into **mask structure / init sign / init magnitude** (LeNet-300-100,

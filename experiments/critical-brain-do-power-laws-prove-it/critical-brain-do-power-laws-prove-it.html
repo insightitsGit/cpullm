@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Critical brain — do power laws prove it</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm 18mm;
+  @bottom-center { content: "Parva · The critical brain: power-law exponents don't prove criticality; the scaling relation and shape collapse, with controls, do"; font-family: Georgia, serif; font-size: 8pt; color: #888; }
+  @bottom-right  { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8pt; color: #888; } }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; margin: 0; }
+h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 4pt; }
+h2 { font-size: 12pt; margin: 16pt 0 5pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }
+.sub { color: #444; font-size: 10pt; margin: 2pt 0 1pt; }
+.meta { color: #666; font-size: 9pt; margin-bottom: 10pt; }
+.abstract { background: #f6f7f9; border-left: 3px solid #0072B2; padding: 9pt 12pt; font-size: 10pt; margin: 10pt 0; }
+figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #eee; }
+figcaption { font-size: 8.8pt; color: #555; margin-top: 4pt; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9.2pt; margin: 8pt 0; }
+th, td { border: 1px solid #ddd; padding: 3pt 7pt; text-align: center; }
+th { background: #f0f2f4; }
+td:first-child, th:first-child { text-align: left; }
+code { background: #f0f2f4; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+.small { font-size: 8.8pt; color: #555; }
+a { color: #0072B2; text-decoration: none; }
+.key { background:#fff8f933; border-left:3px solid #D55E00; padding:7pt 11pt; margin:9pt 0; font-size:10pt; }
+</style></head><body>
+
+<h1>The critical brain: power-law exponents do not prove criticality &mdash; the scaling relation and shape collapse, run against controls, do</h1>
+<div class="sub"><b>Amin Parva</b> &mdash; Independent Researcher</div>
+<div class="meta">Correspondence: parvaamin@gmail.com · 27 December 2026 · Preprint &mdash; unverified research hypothesis, toy models · <b>Not a claim about any specific neural recording</b></div>
+
+<div class="abstract"><b>Abstract.</b> The critical-brain hypothesis holds that cortex operates near a critical point,
+evidenced by power-law neuronal avalanches. Touboul &amp; Destexhe showed that power-law statistics also arise from
+<i>non-critical</i> stochastic processes, so exponents cannot by themselves establish criticality; they proposed the
+crackling-noise scaling relation &gamma;=(&alpha;&minus;1)/(&tau;&minus;1) as a stronger test. Destexhe &amp; Touboul
+(2020) then noted that studies applying that test <b>lacked non-critical controls</b>, so it was never shown to actually
+<i>distinguish</i> critical from non-critical. We supply the missing control: we run the full battery &mdash; size and
+duration exponents, the mean-size-versus-duration scaling relation, and avalanche-shape collapse &mdash; on three
+generators: a genuinely critical branching process, a subcritical one, and a stochastic mimic (avalanche size and
+duration drawn from <i>independent</i> power laws). We find <b>(i)</b> all three produce textbook power-law exponents
+(&tau;&asymp;1.5&ndash;1.7, &alpha;&asymp;1.8&ndash;2.1), so exponent-fitting cannot separate them; <b>(ii)</b> the
+scaling relation flags the stochastic mimic decisively (measured &gamma;&asymp;0 versus predicted 1.8, a 110% mismatch)
+while the critical process passes; and <b>(iii)</b> shape collapse independently flags the mimic (~3&times; larger
+residual). The dispute resolves methodologically: criticality is falsifiable, but only when the scaling battery is
+reported against matched non-critical controls. All results are <b>UNVERIFIED_HYPOTHESIS</b> on toy models and <b>not a
+claim about any specific neural recording</b>.</div>
+
+<h2>1. Background and the open question</h2>
+<p>Since Beggs &amp; Plenz (2003), power-law distributions of neuronal avalanche sizes and durations have been read as
+evidence that cortex sits near a critical point &mdash; a regime argued to optimize dynamic range and information
+transmission. Touboul &amp; Destexhe challenged the inference: identical power-law statistics appear when the units are
+replaced by independent stochastic surrogates with no critical dynamics, so a power-law exponent is weak evidence. They
+advanced a stronger criterion from crackling-noise physics: at criticality the mean avalanche size for a given duration
+scales as &#10216;S|T&#10217; ~ T<sup>&gamma;</sup> with &gamma; pinned to the distribution exponents by
+&gamma;=(&alpha;&minus;1)/(&tau;&minus;1), and rescaled avalanche shapes collapse onto a universal form. Crucially,
+Destexhe &amp; Touboul (2020) observed that the studies applying this battery never included a <i>non-critical control</i>,
+so it was never demonstrated that the battery can tell critical from non-critical systems apart. That demonstration is
+exactly what a controlled simulation can provide.</p>
+
+<div class="key"><b>The claim.</b> Power-law exponents cannot separate critical from non-critical avalanches, but the
+scaling relation plus shape collapse <i>can</i> &mdash; they flag a stochastic power-law mimic while passing a genuinely
+critical process. Criticality is falsifiable, provided the scaling battery is reported with matched non-critical
+controls.</div>
+
+<h2>2. Setup</h2>
+<p>We generate 200,000 avalanches from each of three models. <b>A &mdash; critical branching process:</b> each active
+unit spawns a Poisson(m) number of units in the next time step, with m=1 (the critical mean); avalanche size S, duration
+T and temporal profile s(t) follow. <b>B &mdash; subcritical:</b> the same process with m=0.9 (a non-critical dynamical
+control). <b>C &mdash; stochastic mimic:</b> avalanche sizes and durations are drawn from <i>independent</i> power laws
+and the per-step profile is a random partition &mdash; a surrogate with power-law marginals but no dynamical
+size&ndash;duration coupling, in the spirit of Touboul &amp; Destexhe. For each we estimate the size exponent &tau; and
+duration exponent &alpha; (maximum likelihood), the measured scaling exponent &gamma; (regression of
+log&#10216;S|T&#10217; on log T), the predicted &gamma;=(&alpha;&minus;1)/(&tau;&minus;1), their mismatch, and an
+avalanche-shape-collapse residual.</p>
+
+<h2>3. Results</h2>
+<figure><img src="fig_cb.png" alt="three panels: size distributions, scaling relation, and discriminator bars">
+<figcaption><b>Figure 1.</b> <i>A:</i> all three generators give power-law size distributions (the subcritical one
+shows a cutoff); the fitted exponents all look like plausible criticality. <i>B:</i> the scaling relation
+&#10216;S|T&#10217; ~ T<sup>&gamma;</sup> &mdash; critical and subcritical rise with the predicted slope, but the
+stochastic mimic is flat (&gamma;&asymp;0), because its size and duration are independent. <i>C:</i> both discriminators
+&mdash; scaling-relation mismatch and shape-collapse residual &mdash; single out the stochastic mimic despite its
+textbook exponents.</figcaption></figure>
+
+<table>
+<tr><th>condition</th><th>&tau;</th><th>&alpha;</th><th>&gamma; measured</th><th>&gamma; predicted</th><th>mismatch</th><th>shape residual</th></tr>
+<tr><td>A &mdash; critical (m=1)</td><td>1.50</td><td>1.79</td><td>1.80</td><td>1.59</td><td><b>0.13</b></td><td><b>0.049</b></td></tr>
+<tr><td>B &mdash; subcritical (m=0.9)</td><td>1.74</td><td>2.13</td><td>1.64</td><td>1.52</td><td>0.07</td><td>0.044</td></tr>
+<tr><td>C &mdash; stochastic mimic</td><td>1.55</td><td>1.99</td><td>&minus;0.19</td><td>1.80</td><td><b>1.10</b></td><td><b>0.165</b></td></tr>
+</table>
+
+<p><b>Exponents cannot separate them (Panel A).</b> All three generators produce power-law size distributions with
+exponents in the range usually read as evidence of criticality (&tau;&asymp;1.5&ndash;1.7). A detector that fits a power
+law and checks the exponent would accept the stochastic mimic &mdash; Touboul &amp; Destexhe's concern, reproduced.</p>
+
+<p><b>The scaling relation catches the mimic (Panel B).</b> The genuinely critical process satisfies the crackling-noise
+relation (measured &gamma;=1.80 vs predicted 1.59, a 13% mismatch). The stochastic mimic does not: its
+&#10216;S|T&#10217; is flat (&gamma;&asymp;0) against a predicted 1.80 &mdash; a 110% mismatch &mdash; because size and
+duration were drawn independently, so there is no critical coupling to recover. The shape-collapse residual agrees,
+roughly tripling for the mimic (0.165 vs ~0.045).</p>
+
+<p><b>An honest limitation.</b> The weakly-subcritical process (m=0.9), sitting close to the critical point, passes the
+battery (mismatch 0.07). The test separates genuine criticality from an <i>acritical stochastic</i> surrogate; it does
+not finely resolve <i>distance</i> to criticality. The subcritical cutoff is nonetheless visible in its size distribution
+(Panel A), so a complete analysis would combine the scaling battery with distribution-range diagnostics.</p>
+
+<h2>4. Interpretation</h2>
+<p>Both sides of the decade-long dispute are right about their own claim. Touboul &amp; Destexhe are correct that
+power-law exponents are insufficient: a stochastic surrogate reproduces them. The critical-brain defenders are correct
+that criticality is testable: the scaling relation and shape collapse flag that same surrogate decisively. What was
+missing &mdash; and what this controlled simulation supplies &mdash; is the non-critical control that demonstrates the
+battery discriminates. The practical resolution is methodological: a power-law exponent should be treated as a screening
+step, and a claim of criticality should rest on the scaling relation and shape collapse reported <i>against matched
+non-critical controls</i>, not on exponents alone.</p>
+
+<h2>5. Limitations</h2>
+<p>These are toy generative models, not neural recordings; real cortical data add subsampling, measurement noise,
+non-stationarity and finite size that this study does not model. The avalanche ranges are finite, only one subcritical
+setting is shown, and exponents are point MLE estimates without full goodness-of-fit testing. The conclusion is that the
+scaling battery <i>can</i> separate a stochastic surrogate from a critical process in a controlled setting &mdash; not
+that any particular dataset is or is not critical. Touboul &amp; Destexhe (2010, 2017, 2020), Friedman et al. (2012) and
+the crackling-noise framework (Sethna) are prior art; the contribution is the explicit non-critical control battery that
+Destexhe &amp; Touboul flagged as missing. A decisive next step is to apply the same controls to subsampled and
+noise-corrupted surrogates that more closely match real recordings. All results are <b>UNVERIFIED_HYPOTHESIS</b> and
+<b>not a claim about any specific neural recording</b>.</p>
+
+<h2>Methods &amp; declarations</h2>
+<p class="small"><b>Discovery.</b> Consistent with a documented audit of the CPU-LLM evidence engine on methodology
+prose, the lead is from reasoning plus simulation with a web novelty check; the engine grounds coverage but does not
+generate the lead. <b>Generators.</b> Galton&ndash;Watson branching with next-step active count ~ Poisson(m&middot;n);
+stochastic mimic draws S~S<sup>&minus;&tau;</sup> and T~T<sup>&minus;&alpha;</sup> independently with random per-step
+partitions. 200,000 avalanches each. <b>Metrics.</b> &tau;, &alpha; by MLE (x<sub>min</sub>=3); &gamma; by least-squares
+on log&#10216;S|T&#10217; vs log T over T&isin;[4,60]; &gamma;<sub>pred</sub>=(&alpha;&minus;1)/(&tau;&minus;1); shape
+residual = mean L1 dispersion of area-normalized average profiles across durations {8,16,24,32}. <b>Reproducibility.</b>
+Code <code>tools/research/open_problems/critical_brain/</code> (cb_sim.py, cb_plot.py); data <code>CB.json</code>,
+scan/finding in <code>output/open_problems/critical_brain/</code>. NumPy; total compute &lt; 2 min. <b>Method.</b> A
+contested question from the primary literature, sharpened by a reasoning model, tested by simulation. <b>Declarations.</b>
+No competing interests. No external funding. No human or animal subjects. The analysis is a toy-model
+<b>UNVERIFIED_HYPOTHESIS</b>, <b>not</b> a claim about any neural recording. <b>Key references.</b> Beggs &amp; Plenz
+(2003); Touboul &amp; Destexhe (2010, 2017); Destexhe &amp; Touboul (2020), Frontiers in Neural Circuits; Friedman et al.
+(2012), <i>Universal critical dynamics in high-resolution neuronal avalanche data</i>.</p>
+
+</body></html>
