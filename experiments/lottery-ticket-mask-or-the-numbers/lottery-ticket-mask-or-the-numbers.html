@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Lottery tickets — the mask or the numbers</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm 18mm;
+  @bottom-center { content: "Parva · Lottery tickets: the mask, not the numbers — the winning ticket is structure plus the right signs"; font-family: Georgia, serif; font-size: 8pt; color: #888; }
+  @bottom-right  { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8pt; color: #888; } }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; margin: 0; }
+h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 4pt; }
+h2 { font-size: 12pt; margin: 16pt 0 5pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }
+.sub { color: #444; font-size: 10pt; margin: 2pt 0 1pt; }
+.meta { color: #666; font-size: 9pt; margin-bottom: 10pt; }
+.abstract { background: #f6f7f9; border-left: 3px solid #0072B2; padding: 9pt 12pt; font-size: 10pt; margin: 10pt 0; }
+figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #eee; }
+figcaption { font-size: 8.8pt; color: #555; margin-top: 4pt; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9.2pt; margin: 8pt 0; }
+th, td { border: 1px solid #ddd; padding: 3pt 7pt; text-align: center; }
+th { background: #f0f2f4; }
+td:first-child, th:first-child { text-align: left; }
+code { background: #f0f2f4; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+.small { font-size: 8.8pt; color: #555; }
+a { color: #0072B2; text-decoration: none; }
+.key { background:#fff8f933; border-left:3px solid #D55E00; padding:7pt 11pt; margin:9pt 0; font-size:10pt; }
+</style></head><body>
+
+<h1>Lottery tickets: the mask, not the numbers &mdash; a winning ticket is sparse structure plus the right signs</h1>
+<div class="sub"><b>Amin Parva</b> &mdash; Independent Researcher</div>
+<div class="meta">Correspondence: parvaamin@gmail.com · 27 December 2026 · Preprint &mdash; unverified research hypothesis, minimal model · <b>Not a claim about any specific deployed network</b></div>
+
+<div class="abstract"><b>Abstract.</b> The Lottery Ticket Hypothesis (Frankle &amp; Carbin 2019) holds that a dense
+network contains a sparse subnetwork which, trained from its <i>original initialization</i>, matches the dense network
+&mdash; a framing in which the specific initial values are "winning lottery numbers". Others argue the pruned
+<i>structure</i> (the mask) carries the performance (Ramanujan et al. 2020), and that what matters about the init is
+mostly its <i>sign</i> (Zhou et al. 2019). We reconcile these with a single controlled ablation that partitions the
+winning ticket's advantage into three factors &mdash; <b>mask structure</b>, <b>init sign</b>, and <b>init
+magnitude</b> &mdash; and tracks the partition versus sparsity. On LeNet-300-100 / MNIST we find the advantage is
+<b>dominated by the mask structure</b> and grows with sparsity (at 97% sparsity a matched random mask collapses to 65%
+while the winning mask holds 92%); the initialization helps <b>only through its sign</b> (a same-sign reinit recovers
+almost all of the original init's benefit); and the exact init <b>magnitudes contribute ~0</b>. A winning ticket is a
+trainable sparse connectivity seeded with the right signs, not a set of lucky values. All results are
+<b>UNVERIFIED_HYPOTHESIS</b> on a minimal model and <b>not a claim about any specific deployed network</b>.</div>
+
+<h2>1. Background and the open question</h2>
+<p>Frankle &amp; Carbin showed that magnitude-pruned subnetworks, rewound to their original initialization, can be
+trained in isolation to the dense network's accuracy, while the same mask with a fresh random init fails &mdash;
+suggesting the init values are special. Subsequent work complicated that story: Zhou et al. ("Deconstructing Lottery
+Tickets") found that the best masks keep weights that share the sign of their trained values, pointing at the <i>sign</i>
+rather than the magnitude; Ramanujan et al. ("What's Hidden in a Randomly Weighted Network") found masks on
+<i>untrained random</i> networks that match trained dense nets, pointing at the <i>structure</i>. The unresolved
+question: how much of a winning ticket is the mask, how much is the init, and &mdash; within the init &mdash; is it the
+sign or the magnitudes? A single ablation can answer quantitatively.</p>
+
+<div class="key"><b>The claim.</b> A winning ticket is <b>mostly the mask</b> (a trainable sparse connectivity) <b>plus
+the right signs</b> on its surviving weights. The exact initial <i>magnitudes</i> &mdash; the "lucky numbers" &mdash;
+contribute almost nothing.</div>
+
+<h2>2. Setup</h2>
+<p>LeNet-300-100 (784&ndash;300&ndash;100&ndash;10) on MNIST. We train a dense network, prune each layer by weight
+magnitude to a target sparsity (one-shot), and record both the <b>winning mask</b> and the network's <b>original
+initialization</b>. We then train four variants from that mask and compare test accuracy versus sparsity:
+<b>winning</b> (winning mask + original init &mdash; the lottery ticket), <b>reinit</b> (winning mask + a fresh random
+init), <b>same-sign</b> (winning mask + a fresh init whose magnitudes are random but whose signs match the original
+init), and <b>random mask</b> (a random mask at the same per-layer sparsity + original init). From these we partition the
+advantage: <b>mask</b> = winning &minus; random-mask; <b>init total</b> = winning &minus; reinit; <b>sign</b> =
+same-sign &minus; reinit; <b>magnitude</b> = winning &minus; same-sign. Two seeds per cell.</p>
+
+<h2>3. Results</h2>
+<figure><img src="fig_lt.png" alt="three panels: accuracy vs sparsity, decomposition vs sparsity, and the 97% split">
+<figcaption><b>Figure 1.</b> <i>A:</i> the winning ticket and a same-sign reinit track each other and the dense net,
+while a random mask collapses as sparsity rises. <i>B:</i> partitioning the advantage, the mask-structure term
+dominates and grows with sparsity; the sign term is small; the magnitude term is ~0. <i>C:</i> at 97% sparsity, the mask
+structure contributes +0.274 accuracy, the init's sign +0.027, and the init's magnitude only +0.006.</figcaption></figure>
+
+<table>
+<tr><th>sparsity</th><th>winning</th><th>reinit</th><th>same-sign</th><th>random mask</th><th>mask</th><th>sign</th><th>magnitude</th></tr>
+<tr><td>0.50</td><td>0.943</td><td>0.941</td><td>0.943</td><td>0.935</td><td>+0.008</td><td>+0.002</td><td>0.000</td></tr>
+<tr><td>0.80</td><td>0.944</td><td>0.928</td><td>0.944</td><td>0.919</td><td>+0.025</td><td>+0.016</td><td>0.000</td></tr>
+<tr><td>0.90</td><td>0.942</td><td>0.914</td><td>0.939</td><td>0.886</td><td>+0.056</td><td>+0.026</td><td>+0.002</td></tr>
+<tr><td>0.95</td><td>0.935</td><td>0.916</td><td>0.929</td><td>0.854</td><td>+0.081</td><td>+0.013</td><td>+0.006</td></tr>
+<tr><td>0.97</td><td>0.921</td><td>0.889</td><td>0.916</td><td>0.648</td><td><b>+0.274</b></td><td>+0.027</td><td>+0.006</td></tr>
+</table>
+
+<p><b>The mask dominates and grows with sparsity.</b> A random mask at matched per-layer sparsity degrades steadily and
+then collapses &mdash; to 65% at 97% sparsity, where the winning mask still reaches 92%. The informative <i>structure</i>
+is the single largest factor, and almost the whole story at high sparsity (+0.274 of accuracy).</p>
+
+<p><b>The init helps only through its sign.</b> At every sparsity the same-sign reinit recovers nearly all of the
+original init's benefit: the sign term (same-sign &minus; reinit) is essentially equal to the full init term
+(winning &minus; reinit). Keeping the signs is enough; the particular initial magnitudes are not needed.</p>
+
+<p><b>Exact magnitudes contribute ~0.</b> The magnitude term (winning &minus; same-sign) never exceeds +0.006. The
+"lucky lottery numbers" &mdash; the precise values Frankle &amp; Carbin rewind to &mdash; carry almost none of the
+ticket's advantage once the mask and the signs are in place.</p>
+
+<h2>4. Interpretation</h2>
+<p>A winning ticket decomposes cleanly into <b>a trainable sparse connectivity (the mask)</b> and <b>the right sign on
+each surviving weight</b>. This reconciles the competing accounts. Frankle &amp; Carbin are right that the
+initialization matters &mdash; but the operative content of the init is its sign pattern, and a fresh same-sign init
+trains just as well, so the ticket is not about magically-valued weights. The structure/pruning view is right that the
+mask carries the performance, increasingly so at high sparsity, where it is nearly the entire advantage. Zhou et al.'s
+"signs matter" observation is reproduced and made quantitative and sparsity-resolved. The practical reading: searching
+for a winning ticket is searching for a good sparse <i>structure</i> compatible with the init's signs &mdash; not for a
+lucky draw of weight values.</p>
+
+<h2>5. Limitations</h2>
+<p>One architecture (an MLP, LeNet-300-100), one dataset (MNIST), one-shot (not iterative) magnitude pruning, sparsities
+to 97%, and two seeds. Iterative magnitude pruning, convolutional or transformer networks, and extreme sparsity could
+shift the partition (for instance the magnitude term may grow where pruning is near the trainability limit). The
+decomposition is a controlled ablation, not a causal proof. Frankle &amp; Carbin (2019), Zhou et al. (2019) and
+Ramanujan et al. (2020) are prior art; the contribution here is the explicit <b>mask / sign / magnitude</b> partition of
+the advantage, tracked against sparsity. A decisive test would repeat the partition under iterative pruning on
+convolutional and transformer networks. All results are <b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any
+specific deployed network</b>.</p>
+
+<h2>Methods &amp; declarations</h2>
+<p class="small"><b>Discovery.</b> Consistent with a documented audit of the CPU-LLM evidence engine on ML-methodology
+prose, the lead is from reasoning plus simulation with a web novelty check; the engine grounds coverage but does not
+generate the lead. <b>Model.</b> LeNet-300-100, SGD momentum 0.9, LR 0.1, 14 epochs, batch 128, 5000 MNIST train / 5000
+test examples. <b>Pruning.</b> one-shot per-layer magnitude pruning to the target sparsity; pruned weights held at zero
+during training (gradients masked). <b>Variants.</b> original-init rewind; fresh reinit; same-sign reinit
+(|fresh|&middot;sign(w&#8320;)); random mask at matched per-layer sparsity. Two seeds per cell. <b>Reproducibility.</b>
+Code <code>tools/research/open_problems/lottery_ticket/</code> (lt_sim.py, lt_plot.py); data <code>LT.json</code>,
+scan/finding in <code>output/open_problems/lottery_ticket/</code>. CPU/torch; total compute &lt; 3 min. <b>Method.</b> A
+contested question from the primary literature, sharpened by a reasoning model, tested by simulation. <b>Declarations.</b>
+No competing interests. No external funding. No human or animal subjects. The analysis is a minimal-model
+<b>UNVERIFIED_HYPOTHESIS</b>, <b>not</b> a claim about any deployed network. <b>Key references.</b> Frankle &amp; Carbin
+(2019), <i>The Lottery Ticket Hypothesis</i>; Zhou, Lan, Liu, Yosinski (2019), <i>Deconstructing Lottery Tickets: Zeros,
+Signs, and the Supermask</i>; Ramanujan et al. (2020), <i>What's Hidden in a Randomly Weighted Neural Network?</i>.</p>
+
+</body></html>

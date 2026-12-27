@@ -1053,6 +1053,12 @@ claim about any specific deployed system.
 
 **AI / machine learning**
 
+- **[Lottery tickets — the mask or the numbers?](experiments/lottery-ticket-mask-or-the-numbers/)**
+  ([PDF](experiments/lottery-ticket-mask-or-the-numbers/lottery-ticket-mask-or-the-numbers.pdf)) —
+  partitions the winning-ticket advantage into **mask structure / init sign / init magnitude** (LeNet-300-100,
+  MNIST). The **mask dominates and grows with sparsity** (random mask collapses to 0.65 at 97% while the winning
+  mask holds 0.92), the init helps **only through its sign**, and exact init **magnitudes contribute ~0** —
+  reconciling Frankle–Carbin (init matters, via sign) with the structure skeptics.
 - **[Adam vs SGD — is the generalization gap real?](experiments/adam-vs-sgd-is-the-gap-real/)**
   ([PDF](experiments/adam-vs-sgd-is-the-gap-real/adam-vs-sgd-is-the-gap-real.pdf)) —
   reconciles Wilson ("real") vs the tuning camp ("artifact") with a single **adaptivity dial** (a=0 SGD → a=1
