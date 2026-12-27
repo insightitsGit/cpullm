@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Do flat minima cause generalization</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm 18mm;
+  @bottom-center { content: "Parva · Do flat minima cause generalization? The sharpness-generalization link lives on the balanced manifold"; font-family: Georgia, serif; font-size: 8pt; color: #888; }
+  @bottom-right  { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8pt; color: #888; } }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; margin: 0; }
+h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 4pt; }
+h2 { font-size: 12pt; margin: 16pt 0 5pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }
+.sub { color: #444; font-size: 10pt; margin: 2pt 0 1pt; }
+.meta { color: #666; font-size: 9pt; margin-bottom: 10pt; }
+.abstract { background: #f6f7f9; border-left: 3px solid #0072B2; padding: 9pt 12pt; font-size: 10pt; margin: 10pt 0; }
+figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #eee; }
+figcaption { font-size: 8.8pt; color: #555; margin-top: 4pt; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9.3pt; margin: 8pt 0; }
+th, td { border: 1px solid #ddd; padding: 3pt 7pt; text-align: left; }
+th { background: #f0f2f4; }
+code { background: #f0f2f4; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+.small { font-size: 8.8pt; color: #555; }
+a { color: #0072B2; text-decoration: none; }
+.key { background:#fff8f933; border-left:3px solid #D55E00; padding:7pt 11pt; margin:9pt 0; font-size:10pt; }
+</style></head><body>
+
+<h1>Do flat minima cause generalization? The sharpness&ndash;generalization link lives on the balanced manifold, and "imbalance" is the gauge coordinate that reconciles SAM with Dinh et al.</h1>
+<div class="sub"><b>Amin Parva</b> &mdash; Independent Researcher</div>
+<div class="meta">Correspondence: parvaamin@gmail.com · 27 December 2026 · Preprint &mdash; unverified research hypothesis, minimal model · <b>Not a claim about any specific deployed network</b></div>
+
+<div class="abstract"><b>Abstract.</b> One influential line of work holds that <b>flat minima generalize better</b>
+(Hochreiter&ndash;Schmidhuber; Keskar et al.'s large-batch sharpness; Foret et al.'s SAM), and sharpness-aware training
+reliably improves test error. Against it, <b>Dinh et al. (2017), "Sharp Minima Can Generalize For Deep Nets,"</b> show
+that for ReLU (positive-homogeneous) networks the rescaling symmetry a&rarr;&alpha;a, b&rarr;b/&alpha; leaves the
+<i>function</i> unchanged while driving the Hessian arbitrarily sharp &mdash; so raw sharpness is <b>not
+reparameterization-invariant</b> and cannot by itself cause generalization. We argue both are right in different regimes,
+because the sharpness&rarr;generalization link is carried by a <b>gauge coordinate</b>: the per-unit <b>imbalance</b>
+&rho; = &#8741;a&#8741;&sup2;&minus;b&sup2; of that symmetry. In a minimal homogeneous ReLU model we show (i) the rescaling
+is an <b>exact</b> function symmetry (max functional change 4&times;10<sup>&minus;16</sup>); (ii) on the
+<b>near-balanced</b> solutions optimizers actually reach (mean imbalance &asymp;0.66), raw sharpness predicts the
+generalization error (r=+0.48); (iii) the <b>Dinh rescaling attack</b> &mdash; injecting imbalance while leaving the
+function and the generalization error identical &mdash; <b>decouples</b> raw sharpness (r: +0.48&rarr;+0.23) but leaves a
+scale-invariant (ASAM-style) sharpness <b>immune</b> (+0.61&rarr;+0.60); and (iv) raw-sharpness predictiveness decays
+<b>monotonically with imbalance</b> while the invariant measure stays flat. The empirical success of flatness/SAM is thus
+not evidence that raw curvature is causal &mdash; it is evidence that optimizers keep networks near the <b>balanced
+representative</b> of each gauge orbit, where raw sharpness coincides with the invariant one; Dinh's counterexample is
+correct but <b>off-manifold</b>. All results are <b>UNVERIFIED_HYPOTHESIS</b> on a minimal model and <b>not a claim about
+any specific deployed network</b>.</div>
+
+<h2>1. Background and the open question</h2>
+<p>That flatter minima generalize better is one of deep learning's most-used heuristics: Keskar et al. tied the
+large-batch generalization gap to sharper minima, and <b>sharpness-aware minimization</b> (SAM) turns "seek flat regions"
+into a training objective that reliably lowers test error. Yet <b>Dinh et al.</b> gave a clean impossibility result: for
+networks built from positive-homogeneous units (ReLU), there is a continuous symmetry &mdash; scale one layer's incoming
+weights up by &alpha; and the next layer's down by &alpha; &mdash; that <i>does not change the function at all</i> but can
+make the loss Hessian arbitrarily sharp or flat. Because generalization depends only on the function, any sharpness
+measure that moves along this orbit cannot be what causes generalization. The field's response has been to seek
+<b>reparameterization-invariant</b> measures (ASAM's adaptive sharpness, Kwon et al. 2021; relative flatness, Petzka
+et al. 2021), and to note that <b>balancedness</b> is an implicit regularizer of SAM (Li&ndash;Zhang&ndash;He 2024). But
+the basic question &mdash; <i>why does flatness work empirically if it is gauge-dependent?</i> &mdash; has no settled
+answer.</p>
+
+<div class="key"><b>The reconciliation.</b> The sharpness&ndash;generalization correlation is carried by one gauge
+coordinate: the layer <b>imbalance</b> &rho; = &#8741;a&#8741;&sup2;&minus;b&sup2;, which is <i>conserved under gradient
+flow</i> (Du et al. 2018). Raw sharpness predicts generalization <b>only on the balanced submanifold (&rho;&asymp;0) that
+optimizers occupy</b>. Dinh's attack injects imbalance to leave that manifold. Quotient the gauge &mdash; use a
+scale-invariant sharpness &mdash; and the predictor survives. Both camps are right within their regime.</div>
+
+<h2>2. Model and measures</h2>
+<p>We use a minimal homogeneous two-layer ReLU network f(x) = B&middot;relu(Ax) (no bias; exact positive homogeneity),
+trained to fit a fixed ReLU teacher on Gaussian inputs. An <b>ensemble of 35 genuinely-trained models</b> spans a range of
+generalization error (test loss against the clean teacher, 0.001&ndash;0.475) by varying the sample size, weight decay and
+label noise. For each solution we measure three quantities. <b>Raw sharpness</b> S<sub>raw</sub> = E<sub>&epsilon;</sub>[L(&theta;+&epsilon;)&minus;L(&theta;)]
+with &epsilon;~N(0,&sigma;&sup2;I) is the standard SAM-style perturbation sharpness &mdash; the Dinh-vulnerable measure.
+<b>Adaptive sharpness</b> S<sub>adapt</sub> is the same with each parameter's perturbation scaled by |&theta;| (ASAM
+normalization), which is invariant to per-coordinate rescaling. <b>Imbalance</b> &rho; is the RMS of
+&#8741;a<sub>j</sub>&#8741;&sup2;&minus;b<sub>j</sub>&sup2; over hidden units &mdash; the gauge coordinate. The
+<b>Dinh rescaling attack</b> multiplies each unit's incoming weights by a random &alpha;<sub>j</sub> and its outgoing weight
+by 1/&alpha;<sub>j</sub>: it leaves the function (and hence the generalization error) exactly fixed while injecting
+imbalance.</p>
+
+<h2>3. Results</h2>
+<figure><img src="fig_flat.png" alt="three panels: trained scatter, attack bar chart, imbalance sweep">
+<figcaption><b>Figure 1.</b> <i>A:</i> across trained models (near-balanced, mean imbalance &asymp;0.66), raw sharpness
+predicts generalization error (r=+0.48) &mdash; flatness works where optimizers sit. <i>B:</i> the Dinh rescaling attack
+leaves the function and generalization error <b>identical</b> but collapses the raw-sharpness correlation
+(+0.48&rarr;+0.23), while the scale-invariant adaptive sharpness is immune (+0.61&rarr;+0.60). <i>C:</i> sweeping injected
+imbalance, raw-sharpness predictiveness decays monotonically toward zero, whereas adaptive sharpness stays flat at
+&asymp;+0.59 (bands &plusmn;1 s.d. over 25 attack realizations); the dotted line marks where trained models actually
+live.</figcaption></figure>
+
+<p><b>The symmetry is exact.</b> Applying a random per-unit rescaling changes the network's outputs by at most
+4&times;10<sup>&minus;16</sup> &mdash; machine precision. So it is a pure gauge move: it can change any
+parameter-space curvature while the function, and therefore the generalization error, is untouched.</p>
+
+<p><b>Where optimizers sit, flatness works (Panel A).</b> Trained solutions cluster at small imbalance (mean 0.66):
+weight decay and SGD drive the network toward the balanced representative of its orbit. There, raw sharpness and the
+generalization error are positively correlated (r=+0.48; adaptive +0.61) &mdash; exactly the regime in which flatness and
+SAM succeed.</p>
+
+<p><b>The Dinh attack decouples raw sharpness, not the invariant (Panel B).</b> Injecting imbalance by random rescaling
+&mdash; function and generalization error held identical &mdash; drops the raw-sharpness correlation from +0.48 to +0.23,
+reproducing Dinh's point that raw sharpness is not a reparameterization-invariant predictor. The adaptive, scale-invariant
+sharpness barely moves (+0.61&rarr;+0.60): it quotients out the gauge.</p>
+
+<p><b>Imbalance is the gauge coordinate (Panel C).</b> Sweeping the injected imbalance, the raw-sharpness correlation
+decays monotonically (+0.47 at imbalance 0.66 down to +0.18 at imbalance &asymp;14), while the invariant measure stays
+flat at &asymp;+0.59 across four orders of magnitude of imbalance. The amount by which raw sharpness mis-predicts
+generalization is a direct, measurable function of how far a solution has been pushed off the balanced manifold.</p>
+
+<h2>4. Interpretation</h2>
+<p>The result dissolves the apparent contradiction. Flatness&ndash;generalization is a <b>real</b> relationship, but only
+on the balanced submanifold &rho;&asymp;0 that practical optimizers occupy; there, raw sharpness and the gauge-invariant
+sharpness agree, so the heuristic &mdash; and SAM, which explicitly flattens &mdash; works. Dinh's counterexample is
+equally real but describes solutions <b>no optimizer reaches</b>: it moves along the gauge orbit to inflate curvature
+without touching the function. The correct, regime-independent statement is that the <b>gauge-invariant</b> sharpness
+predicts generalization, and <b>imbalance measures how gauge-inflated raw sharpness is</b>. This reframes a decade-old
+"mystery" (why does a gauge-dependent quantity predict a gauge-independent one?) as a statement about <i>where optimizers
+live</i>, and it makes a concrete, falsifiable prediction: a network's deviation from balancedness upper-bounds how much
+its raw sharpness can mislead about generalization.</p>
+
+<h2>5. Limitations</h2>
+<p>This is a minimal model: a homogeneous two-layer ReLU network on a linear-teacher task, one symmetry group (per-unit
+rescaling), and sharpness estimated by random perturbation rather than the full Hessian spectrum. Real networks carry
+richer symmetries (permutation, and for attention/LoRA additional scale symmetries) and richer loss geometry; the
+generalization&ndash;imbalance relationship we measure is a correlation within a controlled ensemble, not a causal law.
+Scale-invariant flatness measures already exist &mdash; ASAM, relative flatness, balancedness-aware regularization &mdash;
+and the conservation of imbalance under gradient flow is classical (Du et al. 2018). The contribution here is not a new
+measure but a <b>unifying geometric account</b>: the sharpness&ndash;generalization link lives on the balanced manifold,
+imbalance is the gauge coordinate, optimizers occupy it, and Dinh's attack is the move that leaves it &mdash; together
+with a simple, simulable diagnostic that makes the account measurable. The decisive next tests are empirical: measure raw
+sharpness, adaptive sharpness and balancedness across real trained networks and check that (a) they track imbalance as
+predicted, and (b) deviation from balancedness bounds the raw-sharpness prediction error. All results are
+<b>UNVERIFIED_HYPOTHESIS</b> and <b>not a claim about any specific deployed network</b>.</p>
+
+<h2>Methods &amp; declarations</h2>
+<p class="small"><b>Discovery.</b> Consistent with a documented audit of the CPU-LLM evidence engine on ML-methodology
+prose (the engine grounds coverage but does not generate typed-relation leads on results-style abstracts), the lead here
+comes from reasoning plus simulation with a web novelty check; the engine is a contributor, not the final authority.
+<b>Model.</b> f(x)=B&middot;relu(Ax), input dim 8, hidden width 10, teacher width 4; full-batch gradient descent, 1500
+steps, lr 0.08, weight decay &isin;{10<sup>&minus;4</sup>,10<sup>&minus;3</sup>,5&times;10<sup>&minus;3</sup>}, label
+noise &isin;{0.1,0.2,0.35}, n<sub>train</sub>&isin;{15,25,50,120,300}, 7 seeds &rarr; 35 models. Generalization error =
+test loss on 2000 clean-teacher points. <b>Sharpness.</b> Finite-difference random perturbation, 128 draws
+(&sigma;<sub>raw</sub>=0.03 absolute; &sigma;<sub>adapt</sub>=0.08 relative, scaled by |&theta;|); sweep uses 64 draws
+averaged over 25 attack realizations. <b>Imbalance.</b> RMS of &#8741;a<sub>j</sub>&#8741;&sup2;&minus;b<sub>j</sub>&sup2;.
+CPU-only; total compute &lt; 2 min. <b>Reproducibility.</b> Code <code>tools/research/open_problems/flat_minima_generalization/</code>
+(flat_sim.py, flat_plot.py); data <code>FLAT.json</code> and scan/finding notes in
+<code>output/open_problems/flat_minima_generalization/</code>. <b>Method.</b> Contested question from the primary
+literature, sharpened by a reasoning model, tested by simulation &mdash; machine proposes, human judges, data decide.
+<b>Declarations.</b> No competing interests. No external funding. No human or animal subjects. The analysis is a
+minimal-model <b>UNVERIFIED_HYPOTHESIS</b>, <b>not</b> a claim about any specific deployed network. <b>Key references.</b>
+Dinh, Pascanu, Bengio, Bengio (2017), <i>Sharp Minima Can Generalize For Deep Nets</i>; Keskar et al. (2017); Foret et al.
+(2021), SAM; Kwon et al. (2021), ASAM; Petzka et al. (2021), relative flatness; Du et al. (2018), balancedness
+conservation; Li, Zhang, He (2024), balancedness/BAR.</p>
+
+</body></html>

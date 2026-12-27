@@ -1053,6 +1053,14 @@ claim about any specific deployed system.
 
 **AI / machine learning**
 
+- **[Do flat minima cause generalization?](experiments/flat-minima-do-they-cause-generalization/)**
+  ([PDF](experiments/flat-minima-do-they-cause-generalization/flat-minima-do-they-cause-generalization.pdf)) —
+  reconciles flatness/SAM ("flat minima generalize") vs Dinh et al. ("sharp minima can generalize", since ReLU
+  rescaling makes sharpness arbitrary). The sharpness→generalization link is carried by a *gauge coordinate* — the
+  layer **imbalance** ‖a‖²−b². Raw sharpness predicts generalization only on the **balanced manifold optimizers
+  occupy** (r=+0.48); the Dinh rescaling attack (function & generalization identical) collapses it (+0.48→+0.23)
+  while a scale-invariant (ASAM) sharpness is immune (+0.61→+0.60). Imbalance is the gauge coordinate: raw
+  predictiveness decays monotonically with it. Both camps right in their regime.
 - **[Is in-context learning literally gradient descent?](experiments/in-context-learning-is-it-gradient-descent/)**
   ([PDF](experiments/in-context-learning-is-it-gradient-descent/in-context-learning-is-it-gradient-descent.pdf)) —
   reconciles "ICL = gradient descent" (von Oswald/Akyürek/Dai) vs "ICL = ridge/Bayes": the comparison is
