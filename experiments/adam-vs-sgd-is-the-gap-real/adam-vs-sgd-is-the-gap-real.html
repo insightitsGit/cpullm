@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Adam vs SGD — is the generalization gap real</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm 18mm;
+  @bottom-center { content: "Parva · Adam vs SGD: the generalization gap is a tunable consequence of adaptivity, mediated by the solution norm"; font-family: Georgia, serif; font-size: 8pt; color: #888; }
+  @bottom-right  { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8pt; color: #888; } }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; margin: 0; }
+h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 4pt; }
+h2 { font-size: 12pt; margin: 16pt 0 5pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }
+.sub { color: #444; font-size: 10pt; margin: 2pt 0 1pt; }
+.meta { color: #666; font-size: 9pt; margin-bottom: 10pt; }
+.abstract { background: #f6f7f9; border-left: 3px solid #0072B2; padding: 9pt 12pt; font-size: 10pt; margin: 10pt 0; }
+figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #eee; }
+figcaption { font-size: 8.8pt; color: #555; margin-top: 4pt; text-align: left; }
+code { background: #f0f2f4; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+.small { font-size: 8.8pt; color: #555; }
+a { color: #0072B2; text-decoration: none; }
+.key { background:#fff8f933; border-left:3px solid #D55E00; padding:7pt 11pt; margin:9pt 0; font-size:10pt; }
+</style></head><body>
+
+<h1>Adam vs SGD: the generalization gap is a tunable consequence of adaptivity, mediated by the solution norm</h1>
+<div class="sub"><b>Amin Parva</b> &mdash; Independent Researcher</div>
+<div class="meta">Correspondence: parvaamin@gmail.com · 27 December 2026 · Preprint &mdash; unverified research hypothesis, minimal models · <b>Not a claim about any specific deployed optimizer or network</b></div>
+
+<div class="abstract"><b>Abstract.</b> Do adaptive optimizers (Adam) generalize worse than SGD? Wilson et al. (2017)
+argued the gap is <b>real</b> &mdash; adaptive methods select solutions that generalize poorly. A tuning camp
+(Choi et al. 2019) argued it is largely an <b>artifact</b> that careful tuning removes; AdamW (Loshchilov &amp; Hutter
+2019) traced part of it to how weight decay couples with Adam. We reconcile these with a single controlled dial. Using an
+optimizer with an <b>adaptivity knob</b> <i>a</i> (a=0 is momentum SGD, a=1 is Adam, otherwise identical), and auto-picking
+the learning rate so every model <i>interpolates</i>, we find: <b>(i)</b> the gap is a <b>smooth function of
+adaptivity</b> &mdash; on overparameterized linear regression test error rises monotonically 0.30&rarr;2.92 as a goes
+0&rarr;1, with the solution norm rising in lockstep; <b>(ii)</b> across every run, test error <b>collapses onto the
+solution norm</b> (r=+0.99 linear, +1.00 for a small MLP), regardless of the optimizer label; and <b>(iii)</b> decoupled
+weight decay (AdamW) is a <b>real but blunt</b> lever on that norm. The picture that survives: the gap is <b>real but
+tunable</b> &mdash; a consequence of how much per-coordinate adaptivity reshapes <i>which</i> interpolator is selected,
+summarized by its norm. The optimizer label is a bystander once the selected norm is fixed. All results are
+<b>UNVERIFIED_HYPOTHESIS</b> on minimal models and <b>not a claim about any deployed optimizer or network</b>.</div>
+
+<h2>1. Background and the open question</h2>
+<p>In overparameterized models many parameter settings fit the training data perfectly; which one an optimizer reaches
+&mdash; its <i>implicit bias</i> &mdash; determines how it generalizes. Wilson et al. demonstrated settings where adaptive
+methods converge to interpolators that generalize worse than the one SGD reaches, and argued this is a real property of
+adaptivity. Subsequent work pushed back: Loshchilov &amp; Hutter showed that part of Adam's disadvantage is an artifact of
+coupling L2 regularization with its per-coordinate scaling, and AdamW (decoupled weight decay) narrows the gap; tuning
+studies showed that with enough hyperparameter search Adam often matches SGD. The unresolved question is whether the gap
+is a <i>real</i> consequence of adaptivity or an <i>artifact</i> of poor tuning &mdash; a dichotomy that a single
+controlled experiment can dissolve.</p>
+
+<div class="key"><b>The claim.</b> The gap is <b>real but tunable</b>: per-coordinate adaptivity shifts <i>which</i>
+interpolator is selected toward a larger-norm solution that generalizes worse. Test error is governed by that
+<b>solution norm</b>, not by the optimizer's name &mdash; so dialing adaptivity down (or otherwise controlling the norm)
+closes the gap smoothly.</div>
+
+<h2>2. Setup</h2>
+<p>We build one optimizer spanning the family: the update is
+<code>lr &middot; m&#770; / ((1&minus;a) + a&middot;&radic;v&#770;)</code>, where <i>m&#770;</i>, <i>v&#770;</i> are the
+usual bias-corrected first/second moments. At <b>a=0</b> the denominator is constant &mdash; momentum SGD, no
+per-coordinate adaptivity. At <b>a=1</b> it is Adam. Intermediate <i>a</i> interpolates the implicit bias continuously.
+We test two problems: an <b>overparameterized linear regression</b> (d=200 features, n=40 samples, a few strong signal
+coordinates among many weak nuisance ones) and a <b>small MLP</b> on a synthetic two-class task with analogous nuisance
+features. For every setting we grid-search the learning rate and keep the run that best <i>interpolates</i> the training
+set, so comparisons reflect the selected solution (implicit bias), not optimization speed. We report test error and the
+solution norm &#8214;w&#8214;, over three seeds.</p>
+
+<h2>3. Results</h2>
+<figure><img src="fig_adam.png" alt="three panels: linear adaptivity sweep, MLP adaptivity sweep, and the norm collapse">
+<figcaption><b>Figure 1.</b> <i>A:</i> overparameterized linear regression &mdash; as adaptivity <i>a</i> rises from SGD
+to Adam, test MSE (vermillion) and the solution norm (blue) climb together; all models interpolate. <i>B:</i> the small
+MLP shows the same mechanism, with the gap concentrated near full adaptivity (the weight norm jumps from ~10 to ~37).
+<i>C:</i> the collapse &mdash; across every linear run (adaptivity sweep, filled; AdamW weight-decay sweep, open) test
+error is a single monotone function of the selected solution norm (r=+0.99).</figcaption></figure>
+
+<p><b>The gap is a smooth function of adaptivity (Panel A).</b> On the linear problem, test MSE rises monotonically
+0.30 &rarr; 0.50 &rarr; 0.84 &rarr; 1.45 &rarr; 2.92 as <i>a</i> moves 0 &rarr; 1, while the solution norm rises
+1.64 &rarr; 3.11. Every model reaches training MSE ~10&#8315;&#185;&#8308; (genuine interpolation), so this is the implicit
+bias talking, not a difference in how far training got.</p>
+
+<p><b>Test error collapses onto the solution norm (Panel C).</b> Pooling all linear runs &mdash; the adaptivity sweep and
+a separate AdamW weight-decay sweep &mdash; test MSE is a single increasing function of &#8214;w&#8214;, with correlation
++0.99. The MLP gives the same collapse at +1.00. Whatever the optimizer or its hyperparameters, the test error is pinned
+by the norm of the interpolator it selects.</p>
+
+<p><b>The gap is real, but tunable (Panels A, B).</b> At matched interpolation, full Adam is clearly worse than SGD
+(linear 2.92 vs 0.30; MLP 70% vs 90% accuracy) &mdash; Wilson's observation reproduced on our setups. Yet it is not an
+immutable property of the optimizer: reducing adaptivity closes the gap continuously, and in the MLP the penalty is
+concentrated at full adaptivity, where the weight norm abruptly jumps. <b>Weight decay (AdamW)</b> is a real but blunt
+lever &mdash; decoupled decay on full Adam moves the norm only 3.11 &rarr; 3.04 and the test MSE 2.92 &rarr; 2.87 here,
+because uniform shrinkage pulls down signal and nuisance coordinates alike without fully recovering SGD's direction.</p>
+
+<h2>4. Interpretation</h2>
+<p>The quantity that governs generalization in these experiments is <b>which interpolator the optimizer selects</b>, and
+the solution norm is an accurate summary of it. Per-coordinate adaptivity equalizes the step across coordinates, which
+amplifies low-signal (nuisance) directions and inflates the norm of the chosen solution &mdash; so Adam lands on a
+worse interpolator than SGD. This reconciles the camps without contradiction: the gap is <b>real</b> (Wilson &mdash; full
+Adam does select a worse solution), and it is <b>tunable</b> (the tuning camp &mdash; it is a continuous consequence of a
+knob, not an optimizer identity), while <b>weight decay</b> (AdamW) is one real but partial lever on the mediating norm.
+The productive reframing is to stop asking "which optimizer generalizes better" and instead ask "which solution norm does
+my optimizer&ndash;regularizer pair select" &mdash; that is the quantity that moves test error.</p>
+
+<h2>5. Limitations</h2>
+<p>Two minimal models (an overparameterized linear regression and a small MLP), full-batch training, and synthetic
+nuisance-feature structure deliberately chosen to expose adaptivity's cost; mini-batch noise, convolutional/transformer
+inductive structure, and realistic data could shift the balance. The "test error &sim; solution norm" collapse is a
+correlation within a controlled ensemble, not a causal proof, and the solution norm is a coarse summary of a richer
+implicit bias. Wilson et al. (2017), AdamW (Loshchilov &amp; Hutter 2019) and the tuning studies (Choi et al. 2019) are
+prior art; the contribution here is a single <b>adaptivity dial</b> that renders the gap a continuous, tunable function
+and exhibits the norm as its mediator. A decisive test would repeat the adaptivity-dial-and-collapse analysis on
+convolutional and transformer networks with mini-batch training. All results are <b>UNVERIFIED_HYPOTHESIS</b> and
+<b>not a claim about any specific deployed optimizer or network</b>.</p>
+
+<h2>Methods &amp; declarations</h2>
+<p class="small"><b>Discovery.</b> Consistent with a documented audit of the CPU-LLM evidence engine on ML-methodology
+prose, the lead comes from reasoning plus simulation with a web novelty check; the engine grounds coverage but does not
+generate the lead. <b>Optimizer.</b> <code>update = lr &middot; m&#770;/((1&minus;a)+a&middot;&radic;v&#770;)</code>,
+&beta;&#8321;=0.9, &beta;&#8322;=0.999, &epsilon;=1e&minus;8; decoupled weight decay applied as
+<code>w &larr; w(1&minus;lr&middot;wd)</code>. <b>Linear.</b> d=200, n=40, 6 signal coords (scale 1), 194 nuisance
+(scale 0.25); LR grid {0.3,0.1,0.03,0.01,0.003}, 6000 steps, keep the best-interpolating run. <b>MLP.</b> one hidden
+layer (width 256), d=120, n=120, 4 signal coords; LR grid {0.03,0.01,0.003,0.001}, 2500 steps. Three seeds per
+condition. <b>Reproducibility.</b> Code <code>tools/research/open_problems/adam_sgd_gap/</code> (adam_sim.py,
+adam_plot.py); data <code>ADAM.json</code>, scan/finding in <code>output/open_problems/adam_sgd_gap/</code>. CPU/torch;
+total compute &lt; 5 min. <b>Method.</b> A contested question from the primary literature, sharpened by a reasoning model,
+tested by simulation &mdash; machine proposes, human judges, data decide. <b>Declarations.</b> No competing interests. No
+external funding. No human or animal subjects. The analysis is a minimal-model <b>UNVERIFIED_HYPOTHESIS</b>, <b>not</b> a
+claim about any deployed optimizer or network. <b>Key references.</b> Wilson, Roelofs, Stern, Srebro, Recht (2017),
+<i>The Marginal Value of Adaptive Gradient Methods</i>; Loshchilov &amp; Hutter (2019), <i>Decoupled Weight Decay
+Regularization</i> (AdamW); Choi et al. (2019), <i>On Empirical Comparisons of Optimizers</i>.</p>
+
+</body></html>

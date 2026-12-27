@@ -1053,6 +1053,12 @@ claim about any specific deployed system.
 
 **AI / machine learning**
 
+- **[Adam vs SGD — is the generalization gap real?](experiments/adam-vs-sgd-is-the-gap-real/)**
+  ([PDF](experiments/adam-vs-sgd-is-the-gap-real/adam-vs-sgd-is-the-gap-real.pdf)) —
+  reconciles Wilson ("real") vs the tuning camp ("artifact") with a single **adaptivity dial** (a=0 SGD → a=1
+  Adam). The gap is a **smooth, tunable consequence of adaptivity**, and **test error collapses onto the
+  solution norm** (r=+0.99 linear, +1.00 MLP) regardless of optimizer label; weight decay (AdamW) is a real but
+  blunt lever.
 - **[How does BatchNorm actually help?](experiments/how-does-batchnorm-actually-help/)**
   ([PDF](experiments/how-does-batchnorm-actually-help/how-does-batchnorm-actually-help.pdf)) —
   ranks the three explanations (Ioffe's internal covariate shift, Santurkar's loss-smoothing,
