@@ -39,8 +39,10 @@ is an <b>exact</b> function symmetry (max functional change 4&times;10<sup>&minu
 generalization error (r=+0.48); (iii) the <b>Dinh rescaling attack</b> &mdash; injecting imbalance while leaving the
 function and the generalization error identical &mdash; <b>decouples</b> raw sharpness (r: +0.48&rarr;+0.23) but leaves a
 scale-invariant (ASAM-style) sharpness <b>immune</b> (+0.61&rarr;+0.60); and (iv) raw-sharpness predictiveness decays
-<b>monotonically with imbalance</b> while the invariant measure stays flat. The empirical success of flatness/SAM is thus
-not evidence that raw curvature is causal &mdash; it is evidence that optimizers keep networks near the <b>balanced
+<b>monotonically with imbalance</b> while the invariant measure stays flat. Hardening shows the
+decoupling holds across widths and at depth 3, that deviation from balancedness bounds raw-sharpness mis-prediction
+(log-log slope +1.06), and that a non-invariant "decoy" normalization fails like raw &mdash; so it is invariance
+specifically that matters. The empirical success of flatness/SAM is thus not evidence that raw curvature is causal &mdash; it is evidence that optimizers keep networks near the <b>balanced
 representative</b> of each gauge orbit, where raw sharpness coincides with the invariant one; Dinh's counterexample is
 correct but <b>off-manifold</b>. All results are <b>UNVERIFIED_HYPOTHESIS</b> on a minimal model and <b>not a claim about
 any specific deployed network</b>.</div>
@@ -117,7 +119,31 @@ predicts generalization, and <b>imbalance measures how gauge-inflated raw sharpn
 live</i>, and it makes a concrete, falsifiable prediction: a network's deviation from balancedness upper-bounds how much
 its raw sharpness can mislead about generalization.</p>
 
-<h2>5. Limitations</h2>
+<h2>5. Hardening</h2>
+<p>Three stress tests probe whether the reconciliation is robust, quantitative, and specifically about
+invariance (Figure&nbsp;2).</p>
+
+<figure><img src="fig_flat_harden.png" alt="three hardening panels: architecture robustness, the bound, invariance control">
+<figcaption><b>Figure 2.</b> <i>H1:</i> the raw-collapse / adaptive-immune decoupling holds across widths and at
+depth&nbsp;3 (two hidden-layer rescaling symmetries). <i>H2:</i> the relative gap between raw and balanced-representative
+sharpness tracks injected imbalance with log-log slope +1.06 (R²=0.66) — the "deviation-from-balancedness bounds
+mis-prediction" claim made quantitative. <i>H3:</i> under the attack, a decoy global-norm normalization collapses like raw
+(+0.33→+0.09) while only the genuinely scale-invariant (ASAM) measure survives (+0.52→+0.52).</figcaption></figure>
+
+<p><b>H1 — architecture robustness.</b> Re-running the protocol for 2-layer nets of width 6 and 20 and a 3-layer net,
+raw sharpness decouples under the Dinh attack in every case (trained→attacked: +0.54→+0.15, +0.40→+0.09, +0.62→+0.19)
+while the adaptive measure is immune (+0.76→+0.75, +0.51→+0.52, +0.72→+0.68). The depth-3 case has rescaling symmetries at
+two hidden layers, so the gauge has more directions, and the result still holds.</p>
+<p><b>H2 — the falsifiable bound.</b> The paper's central prediction — that deviation from balancedness bounds how much
+raw sharpness can mislead — is made quantitative: the relative discrepancy |S<sub>raw</sub>−S<sub>balanced</sub>| /
+S<sub>balanced</sub> grows with injected imbalance at a <b>log-log slope of +1.06 (R²=0.66)</b>, i.e. roughly in
+proportion. Imbalance is a measurable bound on gauge inflation.</p>
+<p><b>H3 — invariance, not luck.</b> A decoy normalization that scales the perturbation by the <i>global</i> weight norm
+— plausible but not invariant to per-unit rescaling — collapses under the attack just like raw sharpness
+(+0.33→+0.09), whereas the genuinely scale-invariant ASAM measure is unmoved (+0.52→+0.52). The reconciliation rests on
+gauge invariance specifically, not on an incidental choice of measure.</p>
+
+<h2>6. Limitations</h2>
 <p>This is a minimal model: a homogeneous two-layer ReLU network on a linear-teacher task, one symmetry group (per-unit
 rescaling), and sharpness estimated by random perturbation rather than the full Hessian spectrum. Real networks carry
 richer symmetries (permutation, and for attention/LoRA additional scale symmetries) and richer loss geometry; the
@@ -142,8 +168,8 @@ test loss on 2000 clean-teacher points. <b>Sharpness.</b> Finite-difference rand
 (&sigma;<sub>raw</sub>=0.03 absolute; &sigma;<sub>adapt</sub>=0.08 relative, scaled by |&theta;|); sweep uses 64 draws
 averaged over 25 attack realizations. <b>Imbalance.</b> RMS of &#8741;a<sub>j</sub>&#8741;&sup2;&minus;b<sub>j</sub>&sup2;.
 CPU-only; total compute &lt; 2 min. <b>Reproducibility.</b> Code <code>tools/research/open_problems/flat_minima_generalization/</code>
-(flat_sim.py, flat_plot.py); data <code>FLAT.json</code> and scan/finding notes in
-<code>output/open_problems/flat_minima_generalization/</code>. <b>Method.</b> Contested question from the primary
+(flat_sim.py, flat_plot.py, flat_harden.py, flat_harden_plot.py); data <code>FLAT.json</code>, <code>HARDEN.json</code>
+and scan/finding/hardening notes in <code>output/open_problems/flat_minima_generalization/</code>. <b>Method.</b> Contested question from the primary
 literature, sharpened by a reasoning model, tested by simulation &mdash; machine proposes, human judges, data decide.
 <b>Declarations.</b> No competing interests. No external funding. No human or animal subjects. The analysis is a
 minimal-model <b>UNVERIFIED_HYPOTHESIS</b>, <b>not</b> a claim about any specific deployed network. <b>Key references.</b>

@@ -1060,7 +1060,8 @@ claim about any specific deployed system.
   layer **imbalance** ‖a‖²−b². Raw sharpness predicts generalization only on the **balanced manifold optimizers
   occupy** (r=+0.48); the Dinh rescaling attack (function & generalization identical) collapses it (+0.48→+0.23)
   while a scale-invariant (ASAM) sharpness is immune (+0.61→+0.60). Imbalance is the gauge coordinate: raw
-  predictiveness decays monotonically with it. Both camps right in their regime.
+  predictiveness decays monotonically with it. Both camps right in their regime. Hardened (architecture robustness
+  incl. depth 3; a quantitative imbalance→mis-prediction bound; invariance-vs-decoy control).
 - **[Is in-context learning literally gradient descent?](experiments/in-context-learning-is-it-gradient-descent/)**
   ([PDF](experiments/in-context-learning-is-it-gradient-descent/in-context-learning-is-it-gradient-descent.pdf)) —
   reconciles "ICL = gradient descent" (von Oswald/Akyürek/Dai) vs "ICL = ridge/Bayes": the comparison is

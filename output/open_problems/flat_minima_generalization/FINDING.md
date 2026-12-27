@@ -39,6 +39,12 @@ balancedness/BAR (Li–Zhang–He 2024), and imbalance conservation (Du 2018). T
 **unifying geometric picture** (link lives on the balanced manifold; imbalance is the gauge coordinate;
 optimizers occupy it; Dinh's attack leaves it) plus a **simulable diagnostic** that makes it measurable.
 
+## Hardening (HARDEN.md)
+- **H1**: decoupling holds across widths (6, 20) and depth 3 — raw collapses under attack, adaptive immune.
+- **H2**: |S_raw − S_balanced|/S_balanced tracks imbalance (log-log slope +1.06, R²=0.66) — the falsifiable bound.
+- **H3**: a decoy global-norm normalization collapses like raw (+0.33→+0.09); only the scale-invariant
+  (ASAM) measure survives (+0.52→+0.52) — invariance is what matters, not an incidental measure choice.
+
 ## Files
-- Code: `tools/research/open_problems/flat_minima_generalization/` (flat_sim.py, flat_plot.py).
-- Data: `FLAT.json`. Figure: `fig_flat.png`. Scan: `SCAN.md`.
+- Code: `tools/research/open_problems/flat_minima_generalization/` (flat_sim, flat_plot, flat_harden, flat_harden_plot).
+- Data: `FLAT.json`, `HARDEN.json`. Figures: `fig_flat.png`, `fig_flat_harden.png`. Notes: `SCAN.md`, `HARDEN.md`.

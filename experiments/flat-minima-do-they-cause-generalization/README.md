@@ -25,11 +25,20 @@ in their own regime.
 - **Imbalance is the gauge coordinate**: sweeping it, raw predictiveness decays monotonically (+0.47→+0.18)
   while adaptive stays flat (~+0.59).
 
+## Hardening (§5)
+- **H1 architecture robustness**: the raw-collapse / adaptive-immune pattern holds across 2-layer widths
+  6 & 20 and a 3-layer net (raw +0.54/+0.40/+0.62 → +0.15/+0.09/+0.19 under attack; adaptive essentially
+  unchanged), including depth 3 with two hidden-layer rescaling symmetries.
+- **H2 falsifiable bound**: |S_raw − S_balanced|/S_balanced tracks imbalance with log-log slope +1.06
+  (R²=0.66) — mis-prediction grows ~proportionally to imbalance.
+- **H3 invariance, not luck**: a decoy global-norm normalization collapses under attack like raw
+  (+0.33→+0.09); only the genuinely scale-invariant (ASAM) measure survives (+0.52→+0.52).
+
 ## Files
-- `flat-minima-do-they-cause-generalization.pdf` / `.html` — the article (3pp).
-- `fig_flat.png` — 3-panel figure (trained scatter · Dinh-attack bars · imbalance sweep).
-- Code: `tools/research/open_problems/flat_minima_generalization/` (flat_sim.py, flat_plot.py).
-- Data: `output/open_problems/flat_minima_generalization/` — FLAT.json; SCAN.md + FINDING.md alongside.
+- `flat-minima-do-they-cause-generalization.pdf` / `.html` — the article (4pp, incl. §5 Hardening).
+- `fig_flat.png` — main 3-panel figure; `fig_flat_harden.png` — hardening 3-panel figure.
+- Code: `tools/research/open_problems/flat_minima_generalization/` (flat_sim, flat_plot, flat_harden, flat_harden_plot).
+- Data: `output/open_problems/flat_minima_generalization/` — FLAT.json, HARDEN.json; SCAN.md + FINDING.md + HARDEN.md alongside.
 
 ## Reproduce
 ```
