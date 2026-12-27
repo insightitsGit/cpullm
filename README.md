@@ -1053,6 +1053,13 @@ claim about any specific deployed system.
 
 **AI / machine learning**
 
+- **[How does BatchNorm actually help?](experiments/how-does-batchnorm-actually-help/)**
+  ([PDF](experiments/how-does-batchnorm-actually-help/how-does-batchnorm-actually-help.pdf)) —
+  ranks the three explanations (Ioffe's internal covariate shift, Santurkar's loss-smoothing,
+  Kohler/Arora's length–direction decoupling) against optimization speed on a deep MLP. **ICS is a
+  bystander** (plain vs BN have equal ICS but BN trains 9× faster at ≥100× the LR; tripling ICS costs
+  nothing), smoothing is real but partial, and **gradient conditioning / max-stable-LR carries the benefit**
+  (predicts speed at |r|=0.81 vs 0.22 for ICS).
 - **[Do flat minima cause generalization?](experiments/flat-minima-do-they-cause-generalization/)**
   ([PDF](experiments/flat-minima-do-they-cause-generalization/flat-minima-do-they-cause-generalization.pdf)) —
   reconciles flatness/SAM ("flat minima generalize") vs Dinh et al. ("sharp minima can generalize", since ReLU
