@@ -1,0 +1,24 @@
+"Flat minima generalize better" is one of deep learning's favorite rules. It's also, taken literally, provably false. Here's the reconciliation.
+
+The flat-minima camp (Keskar, SAM) says: wide, flat valleys in the loss landscape generalize better than sharp ones — and sharpness-aware training reliably lowers test error. It works in practice.
+
+Then Dinh et al. (2017) dropped a bomb: for ReLU networks you can rescale one layer up and the next down (a→αa, b→b/α) and leave the function *completely unchanged* while making the minimum arbitrarily sharp. Since generalization depends only on the function, sharpness can't be what causes it.
+
+So why does flatness work if it's this easy to fake?
+
+The answer is that the sharpness→generalization link is carried by one hidden coordinate: the layer "imbalance" ‖a‖²−b². Raw sharpness only predicts generalization on the "balanced" solutions that optimizers actually reach. Dinh's trick works by moving *off* that balanced manifold — somewhere no optimizer ever goes. Quotient out that coordinate (use a scale-invariant sharpness) and the predictor comes back. Both camps are right, in their own regime.
+
+I tested this on real MNIST networks, where you own the weights:
+• Raw sharpness genuinely predicts the generalization gap (r = +0.86).
+• A function-preserving rescaling — which changes the outputs by one part in 100,000 — moves raw sharpness by a median of 562%, but a scale-invariant measure by only 5%.
+• That same harmless rescaling erases the +0.86 correlation, dropping it to +0.26.
+
+In plain terms: raw sharpness's link to generalization is real but gauge-illusory — you can destroy it without touching the network's behavior at all. The thing that survives is the invariant version, and "imbalance" measures exactly how much raw sharpness is lying to you.
+
+Honest scope: this is a minimal model plus one real-network test (an MLP on MNIST). It confirms the mechanism — not a full flatness–generalization law on large models. An unverified hypothesis meant to be tested, not a claim about any deployed system.
+
+Note: this one can't be tested on a closed API like GPT — the claim is about the loss landscape and needs the actual weights. That's a nice reminder that some questions about models are only answerable with white-box access.
+
+Full write-up (5 pages) in the comments.
+
+#MachineLearning #DeepLearning #AIResearch #Optimization
