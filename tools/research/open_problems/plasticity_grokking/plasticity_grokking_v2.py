@@ -41,16 +41,21 @@ def reset_bottomk(model, probe, k_frac, seed):
     return int(n)
 
 
-def deplete_continual(model, p, rounds, seed, steps_per, lr, probe):
-    """Induce loss of plasticity: continual sequence of STRUCTURED tasks y=(a+s_t*b) mod p."""
+def deplete_continual(model, p, rounds, seed, steps_per, lr, probe, mode="structured"):
+    """Induce loss of plasticity.
+    mode='structured': continual STRUCTURED tasks y=(a+s_t*b) mod p (transfers -> aligned rank collapse).
+    mode='random'    : continual RANDOM-label tasks (non-transferring -> harmful deficit; v3)."""
     a = torch.arange(p).repeat_interleave(p); b = torch.arange(p).repeat(p)
     ab = torch.stack([a, b], 1)
-    coprime = [s for s in range(2, p) if s != 1]            # exclude s=1 (that's the target task)
     g = torch.Generator().manual_seed(seed)
-    order = [coprime[i] for i in torch.randperm(len(coprime), generator=g)[:rounds].tolist()]
+    if mode == "structured":
+        coprime = [s for s in range(2, p) if s != 1]
+        targets = [(a + coprime[i] * b) % p
+                   for i in torch.randperm(len(coprime), generator=g)[:rounds].tolist()]
+    else:  # random labels, fresh each round
+        targets = [torch.randint(0, p, (p * p,), generator=g) for _ in range(rounds)]
     erank_trace = []
-    for s_t in order:
-        y = (a + s_t * b) % p
+    for y in targets:
         opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.0, betas=(0.9, 0.98))
         for _ in range(steps_per):
             opt.zero_grad(); F.cross_entropy(model(ab), y).backward(); opt.step()
@@ -93,7 +98,7 @@ def run_condition(cond, seed, cfg):
     erank_trace, start_erank, start_dormant = None, None, None
     if cond != "fresh":
         erank_trace = deplete_continual(model, p, cfg["rounds"], seed, cfg["deplete_steps"],
-                                        cfg["deplete_lr"], probe)
+                                        cfg["deplete_lr"], probe, mode=cfg["deplete_mode"])
         start_erank = effective_rank(model, probe)
         start_dormant = dormant_fraction(model, probe, cfg["reset_tau"])[0]
     interv = {"fresh": None, "depleted": None, "depleted_elr": "elr", "depleted_rank": "rank"}[cond]
@@ -107,10 +112,18 @@ def run_condition(cond, seed, cfg):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--smoke", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--deplete", choices=["structured", "random"], default="structured")
+    ap.add_argument("--rounds", type=int, default=None)
+    ap.add_argument("--out", default="PG_v2.json")
+    a = ap.parse_args()
     cfg = dict(p=71, frac=0.5, d=128, h=256, wd=2.0, lr=1e-3, steps=12000,
                rounds=15, deplete_steps=500, deplete_lr=2e-3, reset_tau=0.025,
-               rewarm_every=800, rewarm_mult=5.0, reset_every=800, rank_k=0.25, log_every=100)
+               rewarm_every=400, rewarm_mult=5.0, reset_every=400, rank_k=0.25, log_every=100,
+               deplete_mode=a.deplete)
+    if a.rounds:
+        cfg["rounds"] = a.rounds
     seeds = [0, 1]; conds = ["fresh", "depleted", "depleted_elr", "depleted_rank"]
     if a.smoke:
         cfg.update(p=31, steps=1200, rounds=4, deplete_steps=150, log_every=50); seeds = [0]
@@ -120,8 +133,8 @@ def main():
         for s in seeds:
             results.append(run_condition(cond, s, cfg))
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "PG_v2.json").write_text(json.dumps(dict(cfg=cfg, results=results), default=float))
-    print(f"\nwrote {OUT/'PG_v2.json'}  ({time.time()-t0:.0f}s)")
+    (OUT / a.out).write_text(json.dumps(dict(cfg=cfg, results=results), default=float))
+    print(f"\nwrote {OUT/a.out}  ({time.time()-t0:.0f}s)")
     def mg(c):
         gs = [r["grok_step"] for r in results if r["cond"] == c and r["grok_step"] is not None]
         return round(sum(gs)/len(gs), 1) if gs else None
