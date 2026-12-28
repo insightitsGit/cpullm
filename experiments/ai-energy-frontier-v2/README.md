@@ -33,7 +33,9 @@ Target **80–120 unique papers/reports**, with five balanced evidence strata:
 | Thermal and facility operations | 15–20 | Cooling, thermal constraints, rack density, power profiles, whole-facility conversion, utilization and queuing |
 | Grid and energy supply | 15–20 | Interconnection, transformers, electricity supply, flexible loads, siting, storage, demand response |
 
-Use the five query buckets in `SOURCES.md` to build a deduplicated arXiv abstract corpus. Supplement it with a small, explicitly licensed set of government, national-lab, standards-body, and open-access empirical reports. Keep the category counts visible; do not let one popular phrase dominate the corpus.
+The first frozen V2 snapshot is now committed under `fixtures/`. CI retrieved 116 unique abstracts across the five query buckets, added all 15 curated empirical seed papers, then retained **105** after an auditable title/abstract screen (11 exclusions). The retained bucket counts are inference 25, training 17, memory 25, thermal/facility 22, and grid 20. The manifest records every exclusion and source. This is an initial relevance screen, not a full scientific-quality or novelty review.
+
+The committed `fixtures/corpus.json` and `fixtures/manifest.json` make the run reproducible without another API fetch. To refresh the snapshot, run `prepare_corpus.py` followed by `screen_corpus.py`; the corpus workflow validates and freezes the curated output. Keep the category counts visible; do not let one popular phrase dominate the corpus.
 
 ### Content and licensing
 
@@ -58,9 +60,9 @@ Include contrary evidence and negative results. In particular, do not let the co
 
 ## Retrieval and ingestion protocol
 
-1. Build five arXiv query batches (see `SOURCES.md`), up to 30–40 abstracts per batch.
+1. Fetch five arXiv query batches (see `SOURCES.md`), up to 40 abstracts per batch, plus the 15 curated seed IDs.
 2. Deduplicate on canonical arXiv ID; keep the newest version and retain the original submission date and categories.
-3. Aim for 80–120 documents after deduplication. Reject off-topic records manually using title/abstract only; record every exclusion and reason.
+3. Apply the version-controlled title/abstract screen. The current snapshot retains 105 records from 116 retrieved; all exclusions and non-encountered exclusion rules are recorded in the manifest. Review these decisions before treating the corpus as scientifically complete.
 4. Add a manifest row for every retained source: stable ID, title, authors, date, URL, categories, source type, licence, content mode (abstract/full text), evidence class (measurement/model/simulation/survey/report), workload, hardware generation, and whether results are measured or projected.
 5. Ingest into a fresh namespace and state directory, never `ai_bottlenecks_frontier`. Do not write hypotheses or SUN annotations to the production index.
 6. Run the KB coverage gate. Require `topic_document_share >= 0.70`, then inspect category balance and `scoped_edges`; coverage alone does not prove useful relational density. If the gate fails, tighten retrieval. Do not force a starved corpus.
@@ -70,6 +72,7 @@ Use the prepared multi-bucket fetcher first:
 
 ```bash
 python experiments/ai-energy-frontier-v2/prepare_corpus.py
+python experiments/ai-energy-frontier-v2/screen_corpus.py
 ```
 
 It writes title/abstract-only records and a detailed query/source manifest to the exact cache directory expected by the runner. Review the manifest, remove off-topic records, and update both the corpus and manifest counts after every exclusion.
@@ -143,4 +146,4 @@ Do not call the experiment successful because it returns 50 hypotheses. A credib
 
 ## Execution limitation at preparation time
 
-This repository review can recover the code, fixtures, historical receipts, and literature sources. The current ChatGPT session does not have the CPULLM runtime, PostgreSQL/pgvector instance, cached encoder, or local model environment needed to perform ingestion and execute Frontier/SUN. The branch now includes the existing Frontier runner, a guarded V2 wrapper, exact chunk export, a raw-receipt normalizer, the provenance-first SUN adapter, and 27 passing CI tests. The arXiv corpus retrieval, PostgreSQL ingestion, Frontier discovery runs, and scientific hypothesis review have not yet been executed because this session has no CPULLM runtime, PostgreSQL/pgvector instance, cached encoder, or local model environment. No research results are fabricated.
+This repository review can recover the code, fixtures, historical receipts, and literature sources. The current ChatGPT session does not have the CPULLM runtime, PostgreSQL/pgvector instance, cached encoder, or local model environment needed to perform ingestion and execute Frontier/SUN. The branch now includes a frozen 105-abstract corpus, the existing Frontier runner, a guarded V2 wrapper, exact chunk export, a raw-receipt normalizer, the provenance-first SUN adapter, and CI tests. Corpus retrieval and screening were executed successfully in GitHub Actions. PostgreSQL ingestion, Frontier discovery runs, and scientific hypothesis review have **not** been executed because this session has no CPULLM runtime, PostgreSQL/pgvector instance, cached encoder, or local model environment. No research results are fabricated.
