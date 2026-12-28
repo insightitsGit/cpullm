@@ -10,7 +10,7 @@ Do not modify the production SUN entry points, broaden the ground-clause grammar
 
 ## Proposed research-only boundary
 
-Implement a standalone module, tentatively `tools/research/open_problems/frontier_sun_adapter.py`, that consumes frozen JSON receipts and emits a separate evaluation receipt. It must not call `app.ask`, mutate the index, promote claims, or change environment flags.
+Implement a standalone module, `tools/research/open_problems/frontier_sun_adapter.py`, that consumes normalized frozen JSON receipts and emits a separate evaluation receipt. The existing Frontier runner exports `source_chunks.json`; `tools/research/open_problems/normalize_frontier_for_sun.py` binds the raw citations to those exact chunks. It must not call `app.ask`, mutate the index, promote claims, or change environment flags.
 
 Input contract:
 - immutable Frontier receipt and snapshot/run ID;
@@ -24,16 +24,16 @@ Input contract:
 Before semantic evaluation, independently verify:
 1. hypothesis is marked `UNVERIFIED_HYPOTHESIS`, `promotion=blocked`, and `index_write=false`;
 2. all referenced sources exist in the immutable corpus;
-3. source text at [start:end] equals the quote;
-4. source/chunk hash matches the manifest;
-5. source IDs and corpus snapshot are consistent;
+3. chunk text at [start:end] equals the quote;
+4. chunk hash matches the exported ingested chunk bundle;
+5. chunk IDs and corpus snapshot are consistent;
 6. relation direction, polarity, modality, and qualifiers are retained exactly.
 
 Any failure yields `invalid_input`; it must not be repaired silently.
 
 ## SUN invocation strategy
 
-The adapter must use the reviewed SUN semantic parsing/compilation components as pure research functions, not the authenticated app request route. Before implementation, inspect and pin exact callable signatures and their tests for:
+The v0 adapter currently uses the reviewed `semantic_atoms.parse_clause` grammar only. The adapter must use the reviewed SUN semantic parsing/compilation components as pure research functions, not the authenticated app request route. Before implementation, inspect and pin exact callable signatures and their tests for:
 - `semantic_atoms.py` ground-clause grammar;
 - `logical_compiler.py` role-checked relation compiler;
 - `condition_binding.py` condition binding and proof replay;
