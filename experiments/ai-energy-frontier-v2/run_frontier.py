@@ -60,7 +60,7 @@ def main() -> int:
         capture_output=True, text=True
     ).stdout.strip()
     dirty = subprocess.run(
-        ["git", "status", "--porcelain"], cwd=ROOT, check=True,
+        ["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, check=True,
         capture_output=True, text=True
     ).stdout.strip()
     if dirty:
