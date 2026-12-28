@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE_TOPIC = "AI energy bottlenecks"
 BASE_TAG = "ai-energy-v2"
 BASE_OUT = ROOT / "output" / "open_problems" / f"frontier_{BASE_TOPIC.replace(' ', '_')[:40]}_{BASE_TAG}"
+FIXTURE_OUT = ROOT / "experiments" / "ai-energy-frontier-v2" / "fixtures"
 
 
 def main() -> int:
@@ -36,6 +37,9 @@ def main() -> int:
 
     source_corpus = BASE_OUT / "corpus.json"
     source_manifest = BASE_OUT / "manifest.json"
+    if not source_corpus.is_file() or not source_manifest.is_file():
+        source_corpus = FIXTURE_OUT / "corpus.json"
+        source_manifest = FIXTURE_OUT / "manifest.json"
     if not source_corpus.is_file() or not source_manifest.is_file():
         print("Missing V2 corpus cache or manifest. Run prepare_corpus.py first.", file=sys.stderr)
         return 2
