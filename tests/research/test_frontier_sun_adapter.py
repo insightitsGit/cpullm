@@ -18,7 +18,7 @@ class FrontierSunAdapterTests(unittest.TestCase):
         for i, (doc_id, text) in enumerate(corpus.items()):
             item = {
                 "document_id": doc_id, "quote": text, "start": 0, "end": len(text),
-                "source_sha256": __import__("hashlib").sha256(text.encode()).hexdigest(),
+                "chunk_sha256": __import__("hashlib").sha256(text.encode()).hexdigest(),
                 "scope": (source_scopes or [{}] * len(corpus))[i],
             }
             evidence.append(item)
@@ -97,7 +97,7 @@ class FrontierSunAdapterTests(unittest.TestCase):
     def test_c10_altered_source_hash_is_invalid(self):
         candidate, corpus = self.make_case(["the gpu output increases the energy demand."],
                                            "the gpu output increases the energy demand.")
-        candidate["evidence"][0]["source_sha256"] = "0" * 64
+        candidate["evidence"][0]["chunk_sha256"] = "0" * 64
         result = evaluate_candidate(candidate, corpus, expected_snapshot_sha256=snapshot_digest(corpus))
         self.assertEqual(result["status"], "invalid_input")
 
