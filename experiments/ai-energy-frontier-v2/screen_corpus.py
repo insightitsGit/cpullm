@@ -102,6 +102,7 @@ def main() -> None:
             "retained_documents": len(curated_corpus),
             "excluded_documents": len(exclusions),
             "exclusions": exclusions,
+            "exclusion_rules_not_encountered": not_encountered,
             "note": "This is an initial relevance screen, not a full scientific quality or novelty review. Included sources still require evidence-class, workload, hardware, measurement-boundary, and abstract-content review.",
         },
     })
@@ -114,6 +115,7 @@ def main() -> None:
         "bucket_counts": dict(bucket_counts),
         "category_counts": dict(category_counts),
         "exclusions": exclusions,
+        "exclusion_rules_not_encountered": not_encountered,
     }, ensure_ascii=False, indent=2))
 
 
