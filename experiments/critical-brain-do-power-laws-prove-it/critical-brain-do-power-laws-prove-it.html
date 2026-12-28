@@ -129,7 +129,20 @@ test's power, so real-data use should report both the battery and the observed f
 gracefully, staying out of the fail zone. <i>H2:</i> a mimic with identical &tau;,&alpha; is still caught by the
 scaling relation and shape collapse. <i>H3:</i> the critical/mimic separation persists down to N=5000.</figcaption></figure>
 
-<h2>6. Limitations</h2>
+<h2>6. External review</h2>
+<p>As a further layer, an independent large language model (gpt-4o) was given the claim, method, numbers and caveats
+and asked to red-team them as a skeptical reviewer. Its verdict was <i>plausible but underpowered</i>, and its
+central request was the one genuinely decisive test: apply the battery to <b>real neural recordings with known
+critical and non-critical states</b>. We agree this is the right next step &mdash; and it is also precisely the
+difficulty the discovery is about. The field's problem is that ground-truth criticality labels for real recordings
+do not exist; that is why power-law exponents alone have been treated as evidence. What a simulation study
+<i>can</i> establish is whether the proposed battery (the crackling-noise scaling relation plus shape collapse) has
+the power to separate true criticality from a non-critical power-law mimic, and the hardening section already pushed
+that to its strongest form: a surrogate constructed to share the critical process's exact exponents was still caught.
+Verifying on curated recordings is a data-acquisition task beyond a CPU simulation, and we flag it as the honest
+boundary of this work rather than claiming any dataset is or is not critical.</p>
+
+<h2>7. Limitations</h2>
 <p>These are toy generative models, not neural recordings; real cortical data add subsampling, measurement noise,
 non-stationarity and finite size that this study does not model. The avalanche ranges are finite, only one subcritical
 setting is shown, and exponents are point MLE estimates without full goodness-of-fit testing. The conclusion is that the

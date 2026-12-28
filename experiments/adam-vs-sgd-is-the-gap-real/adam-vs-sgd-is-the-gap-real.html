@@ -117,7 +117,28 @@ noise.</p>
 controlling the norm closes the gap. <i>H3:</i> the adaptivity&ndash;norm&ndash;test collapse survives mini-batch
 noise (corr +1.00).</figcaption></figure>
 
-<h2>6. Limitations</h2>
+<h2>6. External review and a real-network check</h2>
+<p>Two further layers tested this result beyond the hardening suite. First, an independent large language model
+(gpt-4o) was given the claim, method, numbers and caveats and asked to red-team them; its verdict was <i>plausible
+but underpowered</i>, it noted that &ldquo;the norm might be a proxy for another factor,&rdquo; and its central
+request was to move to a <b>convolutional network on a harder dataset</b>. Second, we did that (Figure 3): a real CNN
+(two convolutional + two fully-connected layers) on Fashion-MNIST, in a small-sample, label-noise regime. The honest
+result is that in this regime <b>the gap did not appear</b>: Adam reached 0.852 test accuracy and SGD 0.846 (Adam
+marginally ahead). Adam <i>did</i> select a higher-norm solution (&#8741;w&#8741; 14.8 vs 13.3), so the
+adaptivity&rarr;norm direction held &mdash; but with no generalization gap, there was nothing for the norm to
+mediate, and adding an explicit penalty to Adam (norm&rarr;9.1) slightly <i>hurt</i> accuracy (over-regularized).
+This <b>bounds the claim</b>: the norm-mediation holds in the regimes where a gap exists (the overparameterized-linear
+and label-noise MLP settings of this article), but the Adam&ndash;SGD gap is itself regime-dependent, and a real CNN
+on Fashion-MNIST in this setting simply does not exhibit it. That matches the wider literature, where the gap is
+pronounced in some setups and absent in others. We report it plainly rather than selecting a regime that flatters the
+claim.</p>
+<figure><img src="fig_conv_e2.png" alt="Adam vs SGD vs Adam+L2 on a CNN: test accuracy and weight norm">
+<figcaption><b>Figure 3 (real-network check).</b> A convolutional network on Fashion-MNIST. No Adam&ndash;SGD gap
+appears in this regime (green: test accuracy, Adam&asymp;SGD). Adam's weight norm is higher (blue), but with no gap
+there is nothing for it to mediate; an explicit penalty (Adam+L2) lowers the norm and slightly lowers accuracy.
+</figcaption></figure>
+
+<h2>7. Limitations</h2>
 <p>Two minimal models (an overparameterized linear regression and a small MLP), full-batch training, and synthetic
 nuisance-feature structure deliberately chosen to expose adaptivity's cost; mini-batch noise, convolutional/transformer
 inductive structure, and realistic data could shift the balance. The "test error &sim; solution norm" collapse is a

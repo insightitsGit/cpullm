@@ -115,7 +115,25 @@ largely specific to BN's batch standardization rather than to normalization in g
 LayerNorm only mildly helps (max-LR 0.1) versus BN (max-LR 1.0) &mdash; conditioning is partly batch-specific.
 <i>H3:</i> detuning the init gain moves speed, which tracks the max stable LR (corr &minus;0.84).</figcaption></figure>
 
-<h2>6. Limitations</h2>
+<h2>6. External review and a real-network check</h2>
+<p>Two further layers tested this result beyond the hardening suite. First, an independent large language model
+(gpt-4o) was given the claim, method, numbers and caveats and asked to red-team them as a skeptical reviewer; its
+verdict was <i>plausible but underpowered</i>, and its central request was to move from a deep MLP on MNIST to a
+<b>convolutional network on a harder dataset</b>. Second, we did exactly that (Figure 3): a real CNN (two
+convolutional + two fully-connected layers) on Fashion-MNIST. BatchNorm again trained the network about
+<b>twice as fast</b> (55 vs 115 steps to threshold) &mdash; the core acceleration replicates on a real convolutional
+architecture and a harder dataset. However, the <i>maximum stable learning rate</i>, the lever this article argues
+carries the benefit, did <b>not</b> separate in this setup (plain and BN topped out at the same grid value, two
+seeds). So the <b>speed</b> benefit generalizes, but the specific <b>conditioning mechanism</b> is not demonstrated
+on this CNN &mdash; consistent with the hardening result that the conditioning story is partly architecture-specific.
+This bounds, rather than confirms, the mechanistic claim on convolutional networks, and is an honest negative we keep
+in view.</p>
+<figure><img src="fig_conv_e1.png" alt="BatchNorm vs plain on a CNN: steps-to-fit and max stable LR">
+<figcaption><b>Figure 3 (real-network check).</b> A convolutional network on Fashion-MNIST. BatchNorm trains ~2&times;
+faster (grey bars), but the maximum stable learning rate (blue) does not separate here &mdash; the speed benefit
+transfers; the max-LR conditioning lever is not resolved in this setting.</figcaption></figure>
+
+<h2>7. Limitations</h2>
 <p>This is a minimal study: one architecture (a deep MLP), one dataset (MNIST), sharpness and ICS estimated by sampling
 rather than full spectra, and a noise instrument that couples ICS with smoothness (so the ICS manipulation is clean only in
 the moderate regime). The conclusion is a ranking of correlations within a controlled ensemble, not a causal proof, and

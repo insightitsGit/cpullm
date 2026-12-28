@@ -119,7 +119,27 @@ the <b>sign-carries-the-init result is MLP-specific</b> and should not be stated
 the reinit level. <i>H3:</i> at 90% sparsity the mask dominates for both MLP and CNN, but the init residual is
 sign-led for the MLP and magnitude-led for the CNN.</figcaption></figure>
 
-<h2>6. Limitations</h2>
+<h2>6. External review and a real-network check</h2>
+<p>Two further layers tested this result beyond the hardening suite. First, an independent large language model
+(gpt-4o) was given the claim, method, numbers and caveats and asked to red-team them as a skeptical reviewer; its
+verdict was <i>plausible but underpowered</i>, and its central request was to move from the LeNet MLP on MNIST to a
+<b>convolutional network on a harder dataset</b>. Second, we did exactly that (Figure 3): a real CNN (two
+convolutional + two fully-connected layers) on Fashion-MNIST, pruned to 90% sparsity. The central claim held up as
+the <b>most robust</b> part of the result: the <b>mask dominates</b> (+0.145 test accuracy over a random mask of the
+same size &mdash; the winning subnetwork trains while a random mask collapses). The <i>sign</i> sub-claim did
+<b>not</b> transfer: on the CNN, preserving the initial signs was no better than a fresh initialization
+(&minus;0.102), and the init residual was instead <b>magnitude-led</b> (+0.074). This directly reproduces the
+hardening result that &ldquo;initialization&nbsp;=&nbsp;sign&rdquo; is specific to the fully-connected network; on a
+convolutional network the mask still carries the discovery, while whatever the initialization adds is carried by
+magnitudes, not signs. The headline &mdash; a winning ticket is mostly its mask &mdash; survives the hardest test we
+applied; the finer decomposition is architecture-dependent.</p>
+<figure><img src="fig_conv_e3.png" alt="mask/sign/magnitude decomposition on a CNN">
+<figcaption><b>Figure 3 (real-network check).</b> A convolutional network on Fashion-MNIST pruned to 90%. The
+<b>mask</b> contributes the large majority of the ticket's accuracy (robust across the architecture change); the
+<b>sign</b> of the initialization does not transfer to the CNN, and the residual is <b>magnitude</b>-led.
+</figcaption></figure>
+
+<h2>7. Limitations</h2>
 <p>One architecture (an MLP, LeNet-300-100), one dataset (MNIST), one-shot (not iterative) magnitude pruning, sparsities
 to 97%, and two seeds. Iterative magnitude pruning, convolutional or transformer networks, and extreme sparsity could
 shift the partition (for instance the magnitude term may grow where pruning is near the trainability limit). The
