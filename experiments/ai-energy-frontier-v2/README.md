@@ -111,7 +111,7 @@ SUN is a separate evaluator, not a hypothesis generator and not an automatic fil
 
 `tools/research/open_problems/frontier_sun_adapter.py` is a research-only v0 boundary. It verifies the immutable chunk snapshot, exact chunk quote offsets, chunk hashes, source-manifest hash, Frontier status, and declared scope fields. It then uses the existing `semantic_atoms.parse_clause` grammar for direct proposition and explicit-condition matching. It does **not** call the production SUN route, execute the deductive node, prove arbitrary multi-hop chains, or infer transitivity. A candidate needing an unapproved bridge remains unsupported or under-specified. `proof_replayed=false` is explicit on direct matches.
 
-The Frontier runner now exports the exact ingested chunks and their hashes as `source_chunks.json`. The normalizer `tools/research/open_problems/normalize_frontier_for_sun.py` binds raw Frontier citations to that chunk bundle and produces `sun_evaluation.json` plus a status summary. Run it after each Frontier pass:
+The Frontier runner now exports the exact ingested chunks and their hashes as `source_chunks.json`. The V2 wrapper now runs the normalizer automatically after each successful Frontier pass. A single `run_frontier.py` invocation therefore produces the raw Frontier receipt, exact chunk bundle, `sun_evaluation.json`, and `sun_evaluation_summary.json` in the same immutable run directory. If you need to re-evaluate an existing frozen receipt after changing the adapter, run:
 
 ```bash
 python tools/research/open_problems/normalize_frontier_for_sun.py \
