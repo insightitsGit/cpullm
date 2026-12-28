@@ -76,6 +76,15 @@ These are valuable non-arXiv sources. Add them only after recording their exact 
 | ACM SIGEnergy, *Energy Efficient or Exhaustive? Benchmarking Power Consumption of LLM Inference Engines* (2025) | https://doi.org/10.1145/3757892.3757900 | H100 inference engine power decomposition | Abstract/metadata until ACM reuse terms are checked |
 | MDPI, *Scalable and Energy-Efficient AI: System-Level Profiling of NVIDIA GPU Clusters for Distributed LLM Training* (2026) | https://www.mdpi.com/2673-2688/7/7/232 | H100/B200 cluster profiling and workload-dependent energy efficiency | Verify CC BY licence on article page before full-text ingest |
 
+## Frozen corpus snapshot
+
+The CI run on 2026-12-28 retrieved 116 unique abstracts, found all 15 curated seed IDs, and retained 105 after the explicit title/abstract screen. The committed snapshot is:
+
+- `fixtures/corpus.json`: exact tuple format consumed by the existing Frontier runner.
+- `fixtures/manifest.json`: source metadata, query strings, curated seed IDs, screening reasons, and bucket/category counts.
+
+The retained bucket counts are inference energy 25, training power 17, memory/data movement 25, thermal/facility 22, and grid/supply 20. The snapshot is title/abstract-only. The 11 excluded papers and their reasons are in `manifest.json`; one exclusion rule was not encountered in the capped retrieval batch.
+
 ## Exclusions and safeguards
 
 - Do not include general AI governance or training-data supply papers unless they contain a measured or mechanistic energy/power relationship relevant to this experiment.
