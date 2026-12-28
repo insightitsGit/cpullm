@@ -7,8 +7,13 @@ on:
     paths:
       - "tools/research/open_problems/frontier_sun_adapter.py"
       - "tools/research/open_problems/normalize_frontier_for_sun.py"
+      - "experiments/ai-energy-frontier-v2/run_frontier.py"
+      - "experiments/ai-energy-frontier-v2/prepare_corpus.py"
+      - "experiments/ai-energy-frontier-v2/screen_corpus.py"
+      - "experiments/ai-energy-frontier-v2/fixtures/**"
       - "tests/research/test_frontier_sun_adapter.py"
       - "tests/research/test_frontier_sun_normalizer.py"
+      - "tests/research/test_ai_energy_corpus_fixture.py"
       - "src/cpu_llm/semantic_atoms.py"
       - "pyproject.toml"
       - ".github/workflows/frontier-sun-v2.yml"
@@ -18,8 +23,13 @@ on:
     paths:
       - "tools/research/open_problems/frontier_sun_adapter.py"
       - "tools/research/open_problems/normalize_frontier_for_sun.py"
+      - "experiments/ai-energy-frontier-v2/run_frontier.py"
+      - "experiments/ai-energy-frontier-v2/prepare_corpus.py"
+      - "experiments/ai-energy-frontier-v2/screen_corpus.py"
+      - "experiments/ai-energy-frontier-v2/fixtures/**"
       - "tests/research/test_frontier_sun_adapter.py"
       - "tests/research/test_frontier_sun_normalizer.py"
+      - "tests/research/test_ai_energy_corpus_fixture.py"
       - "src/cpu_llm/semantic_atoms.py"
       - "pyproject.toml"
       - ".github/workflows/frontier-sun-v2.yml"
@@ -47,4 +57,4 @@ jobs:
           tools/research/open_problems/frontier_sun_adapter.py
           tools/research/open_problems/normalize_frontier_for_sun.py
       - name: Run provenance and semantic-abstention tests
-        run: python -m pytest tests/research/test_frontier_sun_adapter.py tests/research/test_frontier_sun_normalizer.py -q
+        run: python -m pytest tests/research/test_frontier_sun_adapter.py tests/research/test_frontier_sun_normalizer.py tests/research/test_ai_energy_corpus_fixture.py -q
