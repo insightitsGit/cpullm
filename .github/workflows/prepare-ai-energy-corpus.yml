@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   prepare-corpus:
@@ -46,6 +46,21 @@ jobs:
           print("Categories:", manifest["category_counts"])
           print("Exclusions:", manifest["screening"]["excluded_documents"])
           PY
+      - name: Freeze curated corpus snapshot in the research branch
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: |
+          fixture_dir="experiments/ai-energy-frontier-v2/fixtures"
+          mkdir -p "$fixture_dir"
+          cp output/open_problems/frontier_AI_energy_bottlenecks_ai-energy-v2/corpus.json "$fixture_dir/corpus.json"
+          cp output/open_problems/frontier_AI_energy_bottlenecks_ai-energy-v2/manifest.json "$fixture_dir/manifest.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$fixture_dir/corpus.json" "$fixture_dir/manifest.json"
+          if ! git diff --cached --quiet; then
+            git commit -m "Freeze curated AI energy Frontier V2 corpus"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: ai-energy-frontier-v2-corpus
