@@ -118,10 +118,25 @@ def main() -> int:
     if not gate.get("pass"):
         print("KB coverage gate failed; Frontier was not executed. See " + str(gate_path), file=sys.stderr)
         return 3
-    for required_output in ("frontier_raw.json", "source_chunks.json"):
+    for required_output in ("frontier_raw.json", "source_chunks.json", "run_manifest.json", "manifest.json", "corpus.json"):
         if not (out / required_output).is_file():
             print(f"Frontier run is incomplete; missing {required_output}.", file=sys.stderr)
             return 4
+
+    # Complete the research pipeline in one invocation: freeze the Frontier
+    # receipt, then run the provenance-first SUN evaluator against the same
+    # immutable run directory. The adapter is read-only and research-only.
+    from tools.research.open_problems import normalize_frontier_for_sun
+    sys.argv = [
+        "normalize_frontier_for_sun.py",
+        "--run-dir",
+        str(out),
+    ]
+    sun_status = normalize_frontier_for_sun.main()
+    if sun_status != 0:
+        print("Frontier completed, but SUN normalization failed. See the run artifacts above.", file=sys.stderr)
+        return 5
+    print("Frontier + SUN research evaluation completed. Review sun_evaluation_summary.json.")
     return 0
 
 
