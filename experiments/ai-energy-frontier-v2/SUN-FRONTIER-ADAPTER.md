@@ -1,6 +1,6 @@
 # SUN ↔ Frontier Research Adapter and Controlled Validation
 
-**Status: interface contract and test plan only.** The adapter is not implemented and none of these tests have been executed. This document deliberately avoids wiring the current SUN request/scenario path to Frontier receipts until the boundary is reviewed.
+**Status: v0 adapter and synthetic tests implemented; full proof adapter remains pending.** The 27-test CI suite passes. No real Frontier corpus or scientific candidate has been evaluated yet. This document deliberately avoids wiring the current SUN request/scenario path to Frontier receipts until the boundary is reviewed.
 
 ## Why a separate adapter is required
 
