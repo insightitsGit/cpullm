@@ -6,6 +6,7 @@ on:
       - research/ai-energy-frontier-v2
     paths:
       - "experiments/ai-energy-frontier-v2/prepare_corpus.py"
+      - "experiments/ai-energy-frontier-v2/screen_corpus.py"
       - "experiments/ai-energy-frontier-v2/SOURCES.md"
       - ".github/workflows/prepare-ai-energy-corpus.yml"
   workflow_dispatch:
@@ -24,7 +25,9 @@ jobs:
           python-version: "3.12"
       - name: Fetch and deduplicate five arXiv query buckets
         run: python experiments/ai-energy-frontier-v2/prepare_corpus.py
-      - name: Validate corpus and manifest
+      - name: Apply auditable title and abstract screen
+        run: python experiments/ai-energy-frontier-v2/screen_corpus.py
+      - name: Validate curated corpus and manifest
         run: |
           python - <<'PY'
           import json
@@ -32,12 +35,16 @@ jobs:
           root = Path("output/open_problems/frontier_AI_energy_bottlenecks_ai-energy-v2")
           corpus = json.loads((root / "corpus.json").read_text(encoding="utf-8"))
           manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
-          assert 80 <= len(corpus) <= 120, f"expected 80–120 records, got {len(corpus)}"
+          raw = json.loads((root / "corpus_raw.json").read_text(encoding="utf-8"))
+          assert 80 <= len(corpus) <= 120, f"expected 80–120 curated records, got {len(corpus)}"
+          assert len(raw) == manifest["screening"]["raw_retrieved_documents"]
           assert manifest["unique_documents"] == len(corpus)
           assert len(manifest["sources"]) == len(corpus)
-          print(f"Validated {len(corpus)} unique arXiv abstracts.")
+          assert manifest["screening"]["excluded_documents"] == len(raw) - len(corpus)
+          print(f"Validated {len(corpus)} curated abstracts from {len(raw)} raw records.")
           print("Bucket coverage:", manifest["bucket_counts"])
           print("Categories:", manifest["category_counts"])
+          print("Exclusions:", manifest["screening"]["excluded_documents"])
           PY
       - uses: actions/upload-artifact@v4
         with:
