@@ -71,9 +71,9 @@ def _parse_ground_clause(value: Any) -> dict[str, Any] | None:
 def _same_scope(expected: Mapping[str, Any], actual: Mapping[str, Any]) -> tuple[bool, list[str]]:
     missing = []
     for key in _SCOPE_KEYS:
-        if key in expected and (key not in actual or actual[key] is None):
-            missing.append(key)
-        elif key in expected and actual.get(key) != expected[key]:
+        expected_has = key in expected and expected[key] is not None
+        actual_has = key in actual and actual[key] is not None
+        if expected_has != actual_has or (expected_has and actual.get(key) != expected[key]):
             missing.append(key)
     return not missing, missing
 
@@ -211,7 +211,7 @@ def evaluate_candidate(
         elif source_head == target_head:
             if source_conditions == target_conditions:
                 direct_support.append(doc_id)
-            elif source_conditions and source_conditions.issubset(set(parsed_assumptions)):
+            elif source_conditions and not target_conditions and source_conditions.issubset(set(parsed_assumptions)):
                 conditional_support.append(doc_id)
             elif source_conditions:
                 scope_gaps.append(["explicit_source_conditions_not_supplied"])
