@@ -84,10 +84,20 @@ python tools/research/open_problems/deepen_leads.py --dir output/open_problems/f
 ```
 Record `links` (evidence_for + support quotes), `confounders`, `test_plan`, `predictions`.
 
-### Step 5 — Independent novelty check (no engine)
-Web-search each surviving lead. Reject **category errors** (e.g. the PARP10+IgLec
-cross-organism false novelty) and anything already directly studied. A lead survives only
-if the specific convergence is genuinely unstudied **and** mechanistically coherent.
+### Step 5 — NOVELTY GATE (hard gate A — before any prototype)
+**See `NOVELTY-GATE.md` for the full procedure.** This is now a hard gate, not a soft check: most leads should die
+here, and a saturated lead must **not** reach Step 6.
+
+1. Pre-screen: `python tools/research/open_problems/novelty_gate.py "<claim>" --terms "<key,terms>" --out verdict.json`
+   (arXiv + Crossref closest titles).
+2. Authoritative web-search on the **specific claim** (not the topic). Reject category errors and anything already
+   directly studied.
+3. Assign a verdict: **NOVEL+TESTABLE** (proceed) · **CONVERGENT ✓** (engine-validity win, stop — do not post as new) ·
+   **KNOWN/WEAK** (drop) · **TENSION** (needs resolution, not one experiment).
+
+**Red flag (treat as near-certain prior art):** the topic came from a *hot/trending web debate*, or it is a single
+famous phenomenon rather than a cross-literature join. Salience correlates with saturation — see NOVELTY-GATE.md.
+Only **NOVEL+TESTABLE** proceeds to Step 6.
 
 ### Step 6 — Cheap verification (only if a testable mechanism survives)
 Design and run the smallest experiment that could falsify it (as we did for grokking:
@@ -97,6 +107,11 @@ Design and run the smallest experiment that could falsify it (as we did for grok
 Add `experiments/<anchor-slug>/README.md` with the outcome, labelled as one of:
 **empirical finding** / **unverified hypothesis** / **honest negative**. Keep negatives —
 they calibrate the method. Commit with the required trailers; push to the dev branch.
+
+### Step 8 — NOVELTY GATE (hard gate B — before anything goes public)
+Before any PDF/artifact/LinkedIn post/preprint, re-run the novelty gate (`NOVELTY-GATE.md`) against a **fresh** search
+(the literature moves). Publishing as a *discovery* requires a confirmed **NOVEL+TESTABLE** verdict at post time.
+Anything else is posted — if at all — only with an explicit **replication / already-known** label, never as new.
 
 ---
 

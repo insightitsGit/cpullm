@@ -43,6 +43,10 @@ strongest one; the strongest one is *a grounded candidate that a simulation then
 4. **Finding a known idea is a WIN, not a failure.** If novelty search shows the engine
    re-derived published science, that is *engine-validity evidence* (record it as CONVERGENT), not
    a dead end. Only genuinely novel + testable leads go to a full simulation campaign.
+   **The NOVELTY GATE is now a hard gate** (see `NOVELTY-GATE.md`), run at two points — *before* prototyping
+   (kills saturated leads early) and *before* posting (final label). Lesson from the all-16 audit: **topic salience
+   correlates with saturation** — a lead sourced from a hot web debate is near-certain to already be published, so
+   "hot topic" is a *negative* novelty signal. Novelty lives in quiet cross-literature joins.
 5. **Provenance is kept end to end** — corpus → Frontier/Deepen receipt (with citations) →
    novelty check → simulation code + raw data → write-up. Everything is reproducible.
 6. **No automatic promotion** of a hypothesis into a factual claim or into the engine's KB.
@@ -58,6 +62,7 @@ A topic qualifies only if it satisfies **all** of:
 | **Connection-shaped** | answerable as "A–B and B–C known ⇒ A–C candidate," or a mechanism transferred across settings — the shape Frontier is built to find. |
 | **Falsifiable & sharp** | the lead is a *mechanistic interaction or joint-constraint*, not vague co-variation ("X and Y move together" is too weak). |
 | **Novelty-measurable** | we can score the prior-literature gap (co-occurrence search) to flag genuinely under-explored combinations. |
+| **Not merely salient** | prefer **quiet cross-literature joins** over hot/trending debates. Salience correlates with saturation: a famous, heavily-discussed question is almost certainly already resolved in a paper the public discussion has not caught up to. Hot topic = negative novelty signal (see `NOVELTY-GATE.md`). |
 
 **Anchor rule (hard-won):** Frontier needs the anchor to be a *relationally active mechanism/quantity
 term* (e.g. "weight norm," "training speed," "interference"), **not** a broad field or disease label.
