@@ -43,6 +43,11 @@ def snapshot_digest(corpus: Mapping[str, str]) -> str:
 def _result(candidate: Mapping[str, Any], status: str, **extra: Any) -> dict[str, Any]:
     return {
         "schema": SCHEMA,
+        "run_id": candidate.get("run_id"),
+        "corpus_snapshot_sha256": candidate.get("corpus_snapshot_sha256"),
+        "frontier_code_revision": candidate.get("frontier_code_revision"),
+        "sun_code_revision": candidate.get("sun_code_revision"),
+        "grammar": "ground-clause-v1",
         "hypothesis_id": candidate.get("hypothesis_id"),
         "input_sha256": _digest(json.dumps(candidate, sort_keys=True, ensure_ascii=False, default=str)),
         "status": status,
@@ -96,6 +101,8 @@ def evaluate_candidate(
         return _invalid(candidate if isinstance(candidate, Mapping) else {}, "candidate_or_corpus_not_mapping")
     if not isinstance(expected_snapshot_sha256, str) or len(expected_snapshot_sha256) != 64:
         return _invalid(candidate, "expected_snapshot_hash_missing_or_malformed")
+    if any(not isinstance(key, str) or not isinstance(value, str) for key, value in corpus.items()):
+        return _invalid(candidate, "corpus_ids_and_source_text_must_be_strings")
     actual_snapshot = snapshot_digest(corpus)
     if actual_snapshot != expected_snapshot_sha256:
         return _invalid(candidate, "corpus_snapshot_hash_mismatch",
@@ -103,6 +110,9 @@ def evaluate_candidate(
                         actual_snapshot_sha256=actual_snapshot)
     if candidate.get("corpus_snapshot_sha256") != actual_snapshot:
         return _invalid(candidate, "candidate_snapshot_hash_mismatch")
+    for field in ("run_id", "frontier_code_revision", "sun_code_revision"):
+        if not isinstance(candidate.get(field), str) or not candidate[field].strip():
+            return _invalid(candidate, field + "_missing")
     if candidate.get("claim_status") != "UNVERIFIED_HYPOTHESIS":
         return _invalid(candidate, "candidate_not_unverified_hypothesis")
     if candidate.get("promotion") != "blocked" or candidate.get("index_write") is not False:
