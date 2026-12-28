@@ -1,7 +1,12 @@
 """Synthetic safety tests for the research-only Frontier/SUN adapter."""
 import unittest
+from pathlib import Path
+import sys
 
-from cpu_llm.semantic_atoms import parse_clause
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from tools.research.open_problems.frontier_sun_adapter import evaluate_candidate, snapshot_digest
 
 
@@ -20,6 +25,9 @@ class FrontierSunAdapterTests(unittest.TestCase):
         if target_scope is not None:
             target_scope = dict(target_scope)
         candidate = {
+            "run_id": "synthetic-run-1",
+            "frontier_code_revision": "synthetic-frontier-revision",
+            "sun_code_revision": "synthetic-sun-revision",
             "hypothesis_id": "synthetic-1",
             "claim_status": "UNVERIFIED_HYPOTHESIS",
             "promotion": "blocked",
