@@ -37,6 +37,7 @@ class FrontierSunAdapterTests(unittest.TestCase):
             "assumptions": assumptions or [],
             "scope": target_scope or {},
             "corpus_snapshot_sha256": snapshot_digest(corpus),
+            "source_manifest_sha256": "a" * 64,
         }
         return candidate, corpus
 
