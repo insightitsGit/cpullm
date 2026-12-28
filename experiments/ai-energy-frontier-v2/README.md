@@ -118,7 +118,7 @@ python tools/research/open_problems/normalize_frontier_for_sun.py \
   --run-dir output/open_problems/frontier_AI_energy_bottlenecks_ai-energy-v2-r1
 ```
 
-The test suite contains 26 synthetic adapter cases in `tests/research/test_frontier_sun_adapter.py` plus one raw-receipt normalization integration test in `tests/research/test_frontier_sun_normalizer.py`. The latest GitHub Actions run passed all **27 tests** and compiled the research scripts on Python 3.12. This v0 is a provenance and abstention gate, not yet the full SUN semantic proof adapter.
+The test suite contains 26 synthetic adapter cases in `tests/research/test_frontier_sun_adapter.py`, one raw-receipt normalization integration test in `tests/research/test_frontier_sun_normalizer.py`, and one frozen-corpus integrity test in `tests/research/test_ai_energy_corpus_fixture.py`. GitHub Actions passed all **28 tests** and compiled the research scripts on Python 3.12 (run [#50](https://github.com/insightitsGit/cpullm/actions/runs/52377681720)). This v0 is a provenance and abstention gate, not yet the full SUN semantic proof adapter.
 
 **Integration status:** the production `semantic_understanding_node.py` remains an opt-in, post-engine specialist for unresolved request/scenario inputs, enabled by `CPU_LLM_SEMANTIC_NODE=1`. The research-only normalizer now accepts frozen Frontier receipts and routes them through the v0 provenance/ground-clause adapter. This is not a production SUN integration and does not execute the deductive node. Do not claim scientific verification from a direct source match or a parser abstention.
 
