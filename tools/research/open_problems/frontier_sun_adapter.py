@@ -214,7 +214,8 @@ def evaluate_candidate(
             elif source_conditions and not target_conditions and source_conditions.issubset(set(parsed_assumptions)):
                 conditional_support.append(doc_id)
             elif source_conditions:
-                scope_gaps.append(["explicit_source_conditions_not_supplied"])
+                reason = "source_and_candidate_conditions_do_not_match" if target_conditions else "explicit_source_conditions_not_supplied"
+                scope_gaps.append([reason])
             elif target_conditions:
                 scope_gaps.append(["candidate_adds_unsupported_conditions"])
 
