@@ -34,7 +34,7 @@ def _digest(text: str) -> str:
 
 
 def snapshot_digest(corpus: Mapping[str, str]) -> str:
-    """Stable hash of document IDs and full source-text hashes."""
+    """Stable hash of chunk IDs and exact ingested chunk-text hashes."""
     payload = {key: _digest(value) for key, value in sorted(corpus.items())}
     encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return _digest(encoded)
@@ -132,7 +132,7 @@ def evaluate_candidate(
             return _invalid(candidate, "evidence_record_not_mapping", evidence_index=index)
         doc_id = item.get("document_id")
         if not isinstance(doc_id, str) or doc_id not in corpus:
-            return _invalid(candidate, "source_not_in_snapshot", evidence_index=index)
+            return _invalid(candidate, "chunk_not_in_snapshot", evidence_index=index)
         source = corpus[doc_id]
         chunk_hash = _digest(source)
         if item.get("chunk_sha256") != chunk_hash:
