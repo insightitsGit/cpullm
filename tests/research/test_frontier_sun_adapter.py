@@ -162,6 +162,21 @@ class FrontierSunAdapterTests(unittest.TestCase):
         self.assertEqual(result["status"], "supported_under_explicit_assumptions")
         self.assertEqual(result["supporting_source_ids"], ["doc-0"])
 
+    def test_c25_missing_candidate_scope_does_not_generalize_specific_evidence(self):
+        result = self.run_case(
+            ["the training workload increases the node energy."],
+            "the training workload increases the node energy.",
+            source_scopes=[{"workload": "training"}])
+        self.assertEqual(result["status"], "under_specified")
+
+    def test_c26_extra_candidate_condition_is_not_smuggled_by_another_assumption(self):
+        source = "If the power cap constrains the gpu output, the gpu output reduces the energy demand."
+        candidate, corpus = self.make_case(
+            [source], "the gpu output reduces the energy demand if the thermal limit constrains the gpu output.",
+            assumptions=["the power cap constrains the gpu output."])
+        result = evaluate_candidate(candidate, corpus, expected_snapshot_sha256=snapshot_digest(corpus))
+        self.assertEqual(result["status"], "under_specified")
+
     def test_c19_unrecognized_scientific_grammar_abstains(self):
         result = self.run_case(["the gpu and memory are jointly bottlenecked by workload."],
                                "the gpu output increases the node energy.")
