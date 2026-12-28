@@ -111,7 +111,25 @@ battery discriminates. The practical resolution is methodological: a power-law e
 step, and a claim of criticality should rest on the scaling relation and shape collapse reported <i>against matched
 non-critical controls</i>, not on exponents alone.</p>
 
-<h2>5. Limitations</h2>
+<h2>5. Hardening</h2>
+<p>Three stress tests (Figure 2) probe whether the battery is a genuine discriminator. <b>H1 (subsampling):</b>
+observing only a fraction of events (binomial thinning) of the critical process &mdash; the Priesemann concern
+&mdash; biases the estimates but does not break the test: the scaling mismatch stays below the fail zone (0.13 at
+full observation, 0.27&ndash;0.29 at 5&ndash;10% observed) and far below the mimic's ~1.1, though the shape
+residual inflates under heavy subsampling. <b>H2 (identical-marginal mimic):</b> the decisive control &mdash; a
+surrogate whose sizes and durations are bootstrapped <i>independently</i> from the critical process's own
+distributions, so its exponents are identical (&tau;=1.49 vs 1.50, &alpha;=1.79 vs 1.79). No exponent-based test
+could separate them, yet the battery does: scaling mismatch 1.20 vs 0.13, shape residual 0.213 vs 0.048.
+<b>H3 (finite size):</b> the critical-versus-mimic separation persists at every sample size down to N=5000. The
+battery is a genuine discriminator &mdash; it catches a mimic with identical power laws, survives subsampling
+without false-failing, and works at modest N; the one caveat is that near-complete subsampling erodes the shape
+test's power, so real-data use should report both the battery and the observed fraction.</p>
+<figure><img src="fig_cb_harden.png" alt="three hardening panels: subsampling, identical-marginal mimic, finite size">
+<figcaption><b>Figure 2 (hardening).</b> <i>H1:</i> subsampling a critical process degrades the discriminators
+gracefully, staying out of the fail zone. <i>H2:</i> a mimic with identical &tau;,&alpha; is still caught by the
+scaling relation and shape collapse. <i>H3:</i> the critical/mimic separation persists down to N=5000.</figcaption></figure>
+
+<h2>6. Limitations</h2>
 <p>These are toy generative models, not neural recordings; real cortical data add subsampling, measurement noise,
 non-stationarity and finite size that this study does not model. The avalanche ranges are finite, only one subcritical
 setting is shown, and exponents are point MLE estimates without full goodness-of-fit testing. The conclusion is that the
