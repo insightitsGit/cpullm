@@ -16,6 +16,7 @@ import argparse
 import json
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -54,6 +55,18 @@ def main() -> int:
         print("Unexpected source content mode; refusing to run.", file=sys.stderr)
         return 2
 
+    revision = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, check=True,
+        capture_output=True, text=True
+    ).stdout.strip()
+    dirty = subprocess.run(
+        ["git", "status", "--porcelain"], cwd=ROOT, check=True,
+        capture_output=True, text=True
+    ).stdout.strip()
+    if dirty:
+        print("Working tree is not clean; commit or stash changes before a reproducible run.", file=sys.stderr)
+        return 2
+
     tag = f"{BASE_TAG}-{args.run_id}"
     slug = args.topic.replace(" ", "_")[:40]
     out = ROOT / "output" / "open_problems" / f"frontier_{slug}_{tag}"
@@ -63,6 +76,18 @@ def main() -> int:
     out.mkdir(parents=True)
     shutil.copy2(source_corpus, out / "corpus.json")
     shutil.copy2(source_manifest, out / "manifest.json")
+    run_manifest = {
+        "schema": "frontier-v2-run-manifest-v1",
+        "run_id": tag,
+        "topic": args.topic,
+        "branch": "research/ai-energy-frontier-v2",
+        "frontier_code_revision": revision,
+        "sun_code_revision": revision,
+        "corpus_records": len(corpus),
+        "corpus_file_sha256": __import__("hashlib").sha256((out / "corpus.json").read_bytes()).hexdigest(),
+        "source_manifest_sha256": __import__("hashlib").sha256((out / "manifest.json").read_bytes()).hexdigest(),
+    }
+    (out / "run_manifest.json").write_text(json.dumps(run_manifest, indent=2), encoding="utf-8")
 
     sys.path.insert(0, str(ROOT / "tools" / "research" / "open_problems"))
     import frontier_discovery
