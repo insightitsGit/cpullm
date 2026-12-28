@@ -156,6 +156,9 @@ def evaluate_candidate(
             "scope": deepcopy(dict(scope)),
             "scope_compatible": scope_ok,
             "scope_gaps": missing_scope,
+            "ground_clause_accepted": parsed is not None,
+            "parsed_head": list(parsed["head"]) if parsed is not None else None,
+            "parsed_premises": [list(atom) for atom in (parsed.get("premises") or [])] if parsed is not None else [],
         })
         parsed_sources.append((parsed, scope_ok, doc_id))
 
