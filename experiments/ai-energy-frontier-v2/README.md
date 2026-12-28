@@ -72,14 +72,17 @@ Use the prepared multi-bucket fetcher first:
 python experiments/ai-energy-frontier-v2/prepare_corpus.py
 ```
 
-It writes title/abstract-only records and a detailed query/source manifest to the exact cache directory expected by the existing runner. Review the manifest and remove off-topic records before running the engine. Then run one isolated Frontier process against that cached corpus:
+It writes title/abstract-only records and a detailed query/source manifest to the exact cache directory expected by the runner. Review the manifest, remove off-topic records, and update both the corpus and manifest counts after every exclusion.
+
+Run each replicate with a unique immutable run ID:
 
 ```bash
-python tools/research/open_problems/frontier_discovery.py \
-  "AI energy bottlenecks" "all:AI AND all:energy" 0 --arxiv --inspect --tag=ai-energy-v2
+python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r1
+python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r2
+python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r3
 ```
 
-The cached `corpus.json` is reused; the query and zero limit are not used to fetch a second corpus. The tag gives this run its own output directory, namespace, and state. Do not run separate query buckets into unrelated namespaces and then claim Frontier saw their union.
+For a narrower question on the same frozen corpus, pass a topic after the run ID, for example `--run-id=inference-r1 "Inference energy"`. Every run receives a copied corpus/manifest, separate output directory, namespace, and state. The wrapper refuses to overwrite an existing run or silently fall back to a one-query fetch. The existing Frontier runner performs the 0.70 topic-coverage gate before discovery. Do not force a failed gate.
 
 ## Frontier evaluation
 
@@ -100,6 +103,12 @@ Do not repeat V1's aggressive lexical deletion, which removed large amounts of u
 ## SUN shadow evaluation
 
 SUN is a separate evaluator, not a hypothesis generator and not an automatic filter that deletes candidates.
+
+### First adapter milestone
+
+`tools/research/open_problems/frontier_sun_adapter.py` is a research-only v0 boundary. It verifies the immutable corpus snapshot, exact source quote offsets, source hashes, Frontier status, and scope fields. It then uses the existing `semantic_atoms.parse_clause` grammar for direct proposition and explicit-condition matching. It does **not** call the production SUN route, execute the deductive node, prove arbitrary multi-hop chains, or infer transitivity. A candidate needing an unapproved bridge remains unsupported or under-specified. `proof_replayed=false` is explicit on direct matches.
+
+The 24 synthetic safety tests are in `tests/research/test_frontier_sun_adapter.py`. They have been authored but have **not yet been executed** in the CPULLM runtime. This v0 is a provenance and abstention gate, not yet the full SUN semantic proof adapter.
 
 **Integration status:** the current `semantic_understanding_node.py` is an opt-in, post-engine specialist for unresolved request/scenario inputs, enabled by `CPU_LLM_SEMANTIC_NODE=1`. It is **not currently wired to accept Frontier hypothesis receipts directly**. The evaluation below therefore requires a dedicated research adapter and test harness. Do not claim SUN evaluated Frontier candidates until that adapter has been implemented, source-scoped, and run. The adapter must use the existing SUN entry points and strict provenance checks; it must not call the production answer route as a shortcut or weaken the current eligibility gates.
 
@@ -127,4 +136,4 @@ Do not call the experiment successful because it returns 50 hypotheses. A credib
 
 ## Execution limitation at preparation time
 
-This repository review can recover the code, fixtures, historical receipts, and literature sources. The current ChatGPT session does not have the CPULLM runtime, PostgreSQL/pgvector instance, cached encoder, or local model environment needed to perform ingestion and execute Frontier/SUN. Those steps remain explicitly pending; no results are fabricated.
+This repository review can recover the code, fixtures, historical receipts, and literature sources. The current ChatGPT session does not have the CPULLM runtime, PostgreSQL/pgvector instance, cached encoder, or local model environment needed to perform ingestion and execute Frontier/SUN. The branch now includes the existing Frontier runner, a guarded V2 wrapper, the provenance-first SUN adapter, and 24 synthetic tests, but none of the corpus retrieval, ingestion, Frontier runs, or tests have been executed here. No results are fabricated.
