@@ -102,7 +102,24 @@ mask carries the performance, increasingly so at high sparsity, where it is near
 for a winning ticket is searching for a good sparse <i>structure</i> compatible with the init's signs &mdash; not for a
 lucky draw of weight values.</p>
 
-<h2>5. Limitations</h2>
+<h2>5. Hardening</h2>
+<p>Three stress tests (Figure 2) probe the decomposition. <b>H1 (iterative magnitude pruning):</b> replacing the
+one-shot pruning with the gold-standard LTH procedure &mdash; five rounds of 20%-prune-then-rewind-to-init
+(cumulative sparsity 0.67) &mdash; reproduces the partition: mask +0.011, sign +0.011, magnitude &minus;0.000.
+<b>H2 (sign-shuffle control):</b> keeping the original init magnitudes but flipping a fraction of signs degrades
+the ticket monotonically (0.942 at no flips &rarr; 0.920 at half flipped), confirming directly and causally that
+the init's benefit is carried by its sign <i>pattern</i>, not its magnitudes. <b>H3 (convolutional network):</b>
+on a small CNN the mask again dominates (+0.079), but the init's residual flips character &mdash; sign
+&minus;0.014, magnitude +0.042 &mdash; so on a CNN the init helps more through its magnitudes than its signs.
+The robust conclusion is that <b>mask dominance survives both iterative pruning and a change of architecture</b>;
+the <b>sign-carries-the-init result is MLP-specific</b> and should not be stated as a universal law.</p>
+<figure><img src="fig_lt_harden.png" alt="three hardening panels: IMP variants, sign-shuffle, MLP-vs-CNN decomposition">
+<figcaption><b>Figure 2 (hardening).</b> <i>H1:</i> iterative magnitude pruning reproduces winning &asymp; same-sign
+&gt; reinit &asymp; random-mask. <i>H2:</i> flipping the init's signs (magnitudes kept) degrades the ticket toward
+the reinit level. <i>H3:</i> at 90% sparsity the mask dominates for both MLP and CNN, but the init residual is
+sign-led for the MLP and magnitude-led for the CNN.</figcaption></figure>
+
+<h2>6. Limitations</h2>
 <p>One architecture (an MLP, LeNet-300-100), one dataset (MNIST), one-shot (not iterative) magnitude pruning, sparsities
 to 97%, and two seeds. Iterative magnitude pruning, convolutional or transformer networks, and extreme sparsity could
 shift the partition (for instance the magnitude term may grow where pruning is near the trainability limit). The
