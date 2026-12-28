@@ -1,0 +1,70 @@
+{
+  "dataset": "fashion-mnist",
+  "n_train": 6000,
+  "E1": {
+    "rows": [
+      {
+        "norm": "plain",
+        "speed": 115.0,
+        "max_lr": 0.2
+      },
+      {
+        "norm": "BN",
+        "speed": 55.0,
+        "max_lr": 0.2
+      }
+    ],
+    "bn_faster": true,
+    "bn_higher_lr": false
+  },
+  "E2": {
+    "rows": [
+      {
+        "tag": "SGD",
+        "test_acc": 0.8460000157356262,
+        "wnorm": 13.311521530151367
+      },
+      {
+        "tag": "Adam",
+        "test_acc": 0.8522000014781952,
+        "wnorm": 14.750518321990967
+      },
+      {
+        "tag": "Adam+L2",
+        "test_acc": 0.8384000062942505,
+        "wnorm": 9.050254821777344
+      }
+    ],
+    "adam_worse": false,
+    "adam_higher_norm": true,
+    "l2_closes_gap": false
+  },
+  "E3": {
+    "rows": [
+      {
+        "winning": 0.803600013256073,
+        "reinit": 0.807200014591217,
+        "same_sign": 0.7595999836921692,
+        "rand_mask": 0.5860000252723694,
+        "seed": 0
+      },
+      {
+        "winning": 0.7684000134468079,
+        "reinit": 0.8205999732017517,
+        "same_sign": 0.6643999814987183,
+        "rand_mask": 0.696399986743927,
+        "seed": 1
+      }
+    ],
+    "mean": {
+      "winning": 0.7860000133514404,
+      "reinit": 0.8138999938964844,
+      "same_sign": 0.7119999825954437,
+      "rand_mask": 0.6412000060081482
+    },
+    "sparsity": 0.9,
+    "mask_gain": 0.14480000734329224,
+    "sign_gain": -0.10190001130104065,
+    "magnitude_gain": 0.0740000307559967
+  }
+}

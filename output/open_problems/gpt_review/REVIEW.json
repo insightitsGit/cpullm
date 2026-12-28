@@ -1,0 +1,81 @@
+{
+  "model": "gpt-4o",
+  "reviews": {
+    "11_batchnorm": {
+      "confounds": [
+        "Limited architecture variety",
+        "Single dataset usage",
+        "ICS proxy accuracy",
+        "Activation noise impact"
+      ],
+      "alternative_explanations": [
+        "Specific to ReLU activations",
+        "Dataset-specific characteristics",
+        "Other normalization effects"
+      ],
+      "weakest_link": "Reliance on a single architecture and dataset limits generalizability.",
+      "best_additional_test": {
+        "description": "Test on diverse architectures and datasets, including CNNs and CIFAR-10.",
+        "runnable_small_sim": false,
+        "what_it_would_show": "Generalizability of BatchNorm's benefits beyond the tested MLP and MNIST."
+      },
+      "overall_verdict": "plausible_but_underpowered"
+    },
+    "12_adam_sgd": {
+      "confounds": [
+        "Synthetic nuisance structure may not generalize",
+        "LR auto-picking could bias results",
+        "Overparameterization specific to setup"
+      ],
+      "alternative_explanations": [
+        "Norm might be proxy for another factor",
+        "MNIST results may not generalize to other datasets"
+      ],
+      "weakest_link": "Correlational collapse not causal",
+      "best_additional_test": {
+        "description": "Test on diverse real-world datasets with varied nuisance structures",
+        "runnable_small_sim": false,
+        "what_it_would_show": "Generalizability of adaptivity-norm relationship across datasets"
+      },
+      "overall_verdict": "plausible_but_underpowered"
+    },
+    "13_lottery_ticket": {
+      "confounds": [
+        "Limited dataset (MNIST)",
+        "Small network architectures",
+        "Few random seeds",
+        "Single sparsity level"
+      ],
+      "alternative_explanations": [
+        "Effect of initialization noise",
+        "Impact of specific pruning strategy",
+        "Role of learning rate and schedule"
+      ],
+      "weakest_link": "Generalizing results from MNIST to other datasets and architectures.",
+      "best_additional_test": {
+        "description": "Test on larger datasets (CIFAR-10, ImageNet) with varied architectures (ResNet, VGG).",
+        "runnable_small_sim": false,
+        "what_it_would_show": "Generalizability of mask and sign effects across datasets and architectures."
+      },
+      "overall_verdict": "plausible_but_underpowered"
+    },
+    "14_critical_brain": {
+      "confounds": [
+        "Finite avalanche ranges may bias results",
+        "Toy generators may not reflect neural dynamics",
+        "Subsampling may not capture real-world noise"
+      ],
+      "alternative_explanations": [
+        "Mismatch due to parameter tuning",
+        "Shape collapse sensitive to generator specifics"
+      ],
+      "weakest_link": "Reliance on toy models limits generalizability to real neural data.",
+      "best_additional_test": {
+        "description": "Test on real neural data with known critical and non-critical states.",
+        "runnable_small_sim": false,
+        "what_it_would_show": "Demonstrate applicability to actual neural systems and validate separation capability."
+      },
+      "overall_verdict": "plausible_but_underpowered"
+    }
+  }
+}
