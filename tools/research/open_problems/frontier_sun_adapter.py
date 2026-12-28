@@ -88,14 +88,14 @@ def evaluate_candidate(
 
     Required candidate fields:
       hypothesis_id, claim_status, promotion, index_write, proposed_clause,
-      evidence=[{document_id, quote, start, end, source_sha256, scope?}]
+      evidence=[{document_id, quote, start, end, chunk_sha256, scope?}]
 
     Optional fields:
       assumptions=[ground-clause strings], scope={...}, corpus_snapshot_sha256.
 
-    The offsets are Python Unicode character offsets into the exact full source
-    text supplied in corpus. A caller must not convert PDF byte offsets to
-    character offsets without an explicit, validated mapping.
+    The corpus mapping is chunk_id -> exact ingested chunk_text. The offsets
+    are Python Unicode character offsets into that exact chunk. A caller must
+    not convert PDF byte offsets to character offsets without a validated map.
     """
     if not isinstance(candidate, Mapping) or not isinstance(corpus, Mapping):
         return _invalid(candidate if isinstance(candidate, Mapping) else {}, "candidate_or_corpus_not_mapping")
@@ -134,9 +134,9 @@ def evaluate_candidate(
         if not isinstance(doc_id, str) or doc_id not in corpus:
             return _invalid(candidate, "source_not_in_snapshot", evidence_index=index)
         source = corpus[doc_id]
-        source_hash = _digest(source)
-        if item.get("source_sha256") != source_hash:
-            return _invalid(candidate, "source_hash_mismatch", evidence_index=index, document_id=doc_id)
+        chunk_hash = _digest(source)
+        if item.get("chunk_sha256") != chunk_hash:
+            return _invalid(candidate, "chunk_hash_mismatch", evidence_index=index, document_id=doc_id)
         start, end, quote = item.get("start"), item.get("end"), item.get("quote")
         if type(start) is not int or type(end) is not int or not 0 <= start < end <= len(source):
             return _invalid(candidate, "source_offsets_invalid", evidence_index=index, document_id=doc_id)
@@ -152,12 +152,17 @@ def evaluate_candidate(
             "start": start,
             "end": end,
             "quote_sha256": _digest(quote),
-            "source_sha256": source_hash,
+            "chunk_sha256": chunk_hash,
             "scope": deepcopy(dict(scope)),
             "scope_compatible": scope_ok,
             "scope_gaps": missing_scope,
         })
         parsed_sources.append((parsed, scope_ok, doc_id))
+
+    declared_source_ids = candidate.get("source_ids")
+    if declared_source_ids is not None:
+        if not isinstance(declared_source_ids, list) or set(declared_source_ids) != {row["document_id"] for row in verified}:
+            return _invalid(candidate, "source_id_citation_set_mismatch")
 
     proposed = candidate.get("proposed_clause")
     target = _parse_ground_clause(proposed)
