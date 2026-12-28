@@ -101,6 +101,8 @@ Do not repeat V1's aggressive lexical deletion, which removed large amounts of u
 
 SUN is a separate evaluator, not a hypothesis generator and not an automatic filter that deletes candidates.
 
+**Integration status:** the current `semantic_understanding_node.py` is an opt-in, post-engine specialist for unresolved request/scenario inputs, enabled by `CPU_LLM_SEMANTIC_NODE=1`. It is **not currently wired to accept Frontier hypothesis receipts directly**. The evaluation below therefore requires a dedicated research adapter and test harness. Do not claim SUN evaluated Frontier candidates until that adapter has been implemented, source-scoped, and run. The adapter must use the existing SUN entry points and strict provenance checks; it must not call the production answer route as a shortcut or weaken the current eligibility gates.
+
 For each frozen Frontier candidate:
 1. Convert only explicit source-supported relations into typed propositions, preserving subject/object direction, modality, negation, quantifiers, conditions, time, workload, hardware, and measurement boundary.
 2. Keep source facts separate from assumptions and proposed bridge premises.
