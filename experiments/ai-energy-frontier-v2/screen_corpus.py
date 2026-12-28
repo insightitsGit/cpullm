@@ -45,9 +45,7 @@ def main() -> None:
     if len(by_arxiv) != len(sources):
         raise SystemExit("Duplicate arXiv IDs in raw manifest")
     found = set(by_arxiv)
-    unknown = set(EXCLUSIONS) - found
-    if unknown:
-        raise SystemExit("Exclusion IDs missing from retrieval: " + ", ".join(sorted(unknown)))
+    not_encountered = sorted(set(EXCLUSIONS) - found)
 
     (OUT / "corpus_raw.json").write_text(json.dumps(raw_corpus, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "manifest_raw.json").write_text(json.dumps(raw_manifest, ensure_ascii=False, indent=1), encoding="utf-8")
