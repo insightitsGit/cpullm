@@ -98,7 +98,26 @@ knob, not an optimizer identity), while <b>weight decay</b> (AdamW) is one real 
 The productive reframing is to stop asking "which optimizer generalizes better" and instead ask "which solution norm does
 my optimizer&ndash;regularizer pair select" &mdash; that is the quantity that moves test error.</p>
 
-<h2>5. Limitations</h2>
+<h2>5. Hardening</h2>
+<p>Three stress tests (Figure 2) confirm the discovery. <b>H1 (real MNIST):</b> a real MLP on MNIST in a
+small-sample, label-noise regime reproduces the gap and the mediation &mdash; test accuracy falls 0.876&rarr;0.793
+from SGD to Adam while the weight norm climbs 12&rarr;166, with correlation +0.94 between test error and the norm
+across all runs. The collapse is not an artifact of the synthetic problems. <b>H2 (norm-matching, the falsifiable
+test):</b> if the norm is the mediator, controlling it should close the gap &mdash; adding an explicit L2 penalty
+to full Adam drives the norm 3.11&rarr;1.63 and the test MSE 2.92&rarr;0.307, matching SGD's 0.303; over-penalizing
+past SGD's norm raises test error again, so the optimum is exactly where Adam's norm equals SGD's. (This also
+explains why decoupled weight decay barely moved the norm in the discovery, whereas a loss-coupled penalty shrinks
+it effectively.) <b>H3 (mini-batch):</b> with stochastic mini-batch gradients the adaptivity dial still produces
+the collapse, test MSE rising 0.048&rarr;0.735 as adaptivity goes 0&rarr;1 with correlation +1.00 to the norm. The
+conclusion survives on a real network, under a falsifiable norm-control intervention, and under mini-batch
+noise.</p>
+<figure><img src="fig_adam_harden.png" alt="three hardening panels: real MNIST, norm-matching, mini-batch">
+<figcaption><b>Figure 2 (hardening).</b> <i>H1:</i> on real MNIST the gap is real and the weight norm tracks it
+(corr +0.94). <i>H2:</i> adding an explicit L2 penalty to Adam drives its test MSE down to the SGD reference &mdash;
+controlling the norm closes the gap. <i>H3:</i> the adaptivity&ndash;norm&ndash;test collapse survives mini-batch
+noise (corr +1.00).</figcaption></figure>
+
+<h2>6. Limitations</h2>
 <p>Two minimal models (an overparameterized linear regression and a small MLP), full-batch training, and synthetic
 nuisance-feature structure deliberately chosen to expose adaptivity's cost; mini-batch noise, convolutional/transformer
 inductive structure, and realistic data could shift the balance. The "test error &sim; solution norm" collapse is a
