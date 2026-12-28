@@ -21,8 +21,29 @@ ROOT = Path(__file__).resolve().parents[2]
 TOPIC = "AI energy bottlenecks"
 TAG = "ai-energy-v2"
 PER_BUCKET = 40
+BUCKET_DOC_TARGET = 105
 MAX_DOCS = 120
 API = "https://export.arxiv.org/api/query"
+
+# Curated empirical/measurement seeds recovered during the literature review.
+# They supplement relevance-ranked bucket search rather than replacing it.
+SEED_BUCKETS = {
+    "2601.22076": "inference_energy_serving",
+    "2608.28044": "inference_energy_serving",
+    "2509.20241": "inference_energy_serving",
+    "2607.26571": "inference_energy_serving",
+    "2610.14389": "inference_energy_serving",
+    "2605.30571": "inference_energy_serving",
+    "2508.06978": "memory_data_movement",
+    "2609.11542": "training_power_distributed",
+    "2606.25098": "grid_energy_supply",
+    "2601.08113": "thermal_facility",
+    "2609.39131": "memory_data_movement",
+    "2612.17137": "memory_data_movement",
+    "2609.25782": "memory_data_movement",
+    "2605.23389": "memory_data_movement",
+    "2605.14714": "grid_energy_supply",
+}
 NS = {
     "a": "http://www.w3.org/2005/Atom",
     "arxiv": "http://arxiv.org/schemas/atom",
@@ -108,6 +129,56 @@ def fetch(query: str, max_results: int) -> list[dict]:
     return docs
 
 
+def fetch_seed_ids(seed_ids: list[str]) -> list[dict]:
+    params = urllib.parse.urlencode({"id_list": ",".join(seed_ids), "max_results": len(seed_ids)})
+    url = f"{API}?{params}"
+    last_error = None
+    root = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "cpullm-ai-energy-research/1.0"})
+            with urllib.request.urlopen(req, timeout=60) as response:
+                root = ET.fromstring(response.read())
+            break
+        except Exception as error:
+            last_error = error
+            if attempt < 3:
+                time.sleep(3 * (attempt + 1))
+    if root is None:
+        raise RuntimeError(f"arXiv seed-ID query failed after retries: {last_error}")
+
+    docs = []
+    for entry in root.findall("a:entry", NS):
+        raw_id = entry.findtext("a:id", default="", namespaces=NS)
+        if not raw_id:
+            continue
+        aid, versioned = canonical_id(raw_id)
+        title = " ".join((entry.findtext("a:title", default="", namespaces=NS) or "").split())
+        abstract = " ".join((entry.findtext("a:summary", default="", namespaces=NS) or "").split())
+        if not title or not abstract:
+            continue
+        authors = [
+            " ".join((node.findtext("a:name", default="", namespaces=NS) or "").split())
+            for node in entry.findall("a:author", NS)
+        ]
+        categories = sorted({node.get("term", "") for node in entry.findall("a:category", NS) if node.get("term")})
+        primary = entry.find("arxiv:primary_category", NS)
+        docs.append({
+            "arxiv_id": aid,
+            "versioned_id": versioned,
+            "title": title,
+            "abstract": abstract,
+            "published": entry.findtext("a:published", default="", namespaces=NS),
+            "updated": entry.findtext("a:updated", default="", namespaces=NS),
+            "authors": authors,
+            "categories": categories,
+            "primary_category": primary.get("term", "") if primary is not None else "",
+            "url": f"https://arxiv.org/abs/{aid}",
+            "curated_seed": True,
+        })
+    return docs
+
+
 def main() -> None:
     by_bucket: dict[str, list[dict]] = {}
     for index, (bucket, query) in enumerate(QUERIES.items()):
@@ -137,8 +208,23 @@ def main() -> None:
                     selected[aid]["buckets"] = buckets
             else:
                 selected[aid] = {**row, "buckets": [bucket]}
-            if len(selected) >= MAX_DOCS:
+            if len(selected) >= BUCKET_DOC_TARGET:
                 break
+        if len(selected) >= BUCKET_DOC_TARGET:
+            break
+
+    seed_docs = fetch_seed_ids(list(SEED_BUCKETS))
+    found_seed_ids = {row["arxiv_id"] for row in seed_docs}
+    missing_seed_ids = sorted(set(SEED_BUCKETS) - found_seed_ids)
+    for row in seed_docs:
+        aid = row["arxiv_id"]
+        bucket = SEED_BUCKETS[aid]
+        if aid in selected:
+            selected[aid]["curated_seed"] = True
+            if bucket not in selected[aid]["buckets"]:
+                selected[aid]["buckets"].append(bucket)
+        else:
+            selected[aid] = {**row, "buckets": [bucket]}
         if len(selected) >= MAX_DOCS:
             break
 
@@ -166,11 +252,14 @@ def main() -> None:
         "bucket_counts": dict(bucket_counts),
         "category_counts": dict(category_counts),
         "query_results": {bucket: len(rows) for bucket, rows in by_bucket.items()},
+        "curated_seed_ids": sorted(found_seed_ids),
+        "missing_seed_ids": missing_seed_ids,
         "queries": QUERIES,
         "sources": docs,
     }
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\nWrote {len(docs)} unique abstracts to {out}")
+    print(f"Curated seeds found: {len(found_seed_ids)}/{len(SEED_BUCKETS)}; missing: {missing_seed_ids}")
     print(f"Bucket coverage: {dict(bucket_counts)}")
     print(f"arXiv category coverage: {dict(category_counts)}")
     if len(docs) < 80:
