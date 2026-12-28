@@ -95,7 +95,27 @@ BN's gift is well-conditioned, well-scaled gradients that permit a large stable 
 is incidental. This reframes a decade-old dispute as a ranking against a single operational target &mdash; the stable step
 size &mdash; rather than a clash of narratives.</p>
 
-<h2>5. Limitations</h2>
+<h2>5. Hardening</h2>
+<p>Three stress tests (Figure 2) probe the claim, with an honest mixed outcome. <b>H1 (architecture
+robustness):</b> comparing plain versus BN across four architectures &mdash; depth 5, depth 9, width 128, and a
+tanh activation &mdash; BN is faster in <i>every</i> one (e.g. 330&rarr;85 and 825&rarr;70 steps) and reaches a
+higher max stable learning rate in every one, so the benefit is not an artifact of a single architecture.
+<b>H2 (alternative conditioner):</b> a falsifiable prediction &mdash; if <i>generic</i> gradient conditioning
+carried the benefit, a different normalizer should also train fast at high LR. LayerNorm does <i>not</i> on this
+MLP (plain 675, BN 65, LayerNorm 535 steps), which honestly <b>refines</b> the claim: BN's advantage here is
+substantially specific to its per-feature batch-statistics standardization, not generic normalization.
+<b>H3 (decoy):</b> detuning the initialization gain of a plain network &mdash; a pure conditioning knob that
+barely touches ICS &mdash; moves optimization speed strongly, and that speed tracks the max stable learning rate
+(correlation &minus;0.84), supporting conditioning as the causal lever (the relationship is non-monotone, with an
+intermediate gain best). The surviving robust statements: BN's faster-training / larger-stable-LR benefit holds
+across architectures, and speed tracks gradient conditioning; the refinement is that this conditioning is
+largely specific to BN's batch standardization rather than to normalization in general.</p>
+<figure><img src="fig_bn_harden.png" alt="three hardening panels: architecture robustness, LayerNorm, init-gain decoy">
+<figcaption><b>Figure 2 (hardening).</b> <i>H1:</i> BN is faster than plain in all four architectures. <i>H2:</i>
+LayerNorm only mildly helps (max-LR 0.1) versus BN (max-LR 1.0) &mdash; conditioning is partly batch-specific.
+<i>H3:</i> detuning the init gain moves speed, which tracks the max stable LR (corr &minus;0.84).</figcaption></figure>
+
+<h2>6. Limitations</h2>
 <p>This is a minimal study: one architecture (a deep MLP), one dataset (MNIST), sharpness and ICS estimated by sampling
 rather than full spectra, and a noise instrument that couples ICS with smoothness (so the ICS manipulation is clean only in
 the moderate regime). The conclusion is a ranking of correlations within a controlled ensemble, not a causal proof, and
