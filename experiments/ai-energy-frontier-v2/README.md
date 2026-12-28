@@ -108,7 +108,14 @@ SUN is a separate evaluator, not a hypothesis generator and not an automatic fil
 
 `tools/research/open_problems/frontier_sun_adapter.py` is a research-only v0 boundary. It verifies the immutable corpus snapshot, exact source quote offsets, source hashes, Frontier status, and scope fields. It then uses the existing `semantic_atoms.parse_clause` grammar for direct proposition and explicit-condition matching. It does **not** call the production SUN route, execute the deductive node, prove arbitrary multi-hop chains, or infer transitivity. A candidate needing an unapproved bridge remains unsupported or under-specified. `proof_replayed=false` is explicit on direct matches.
 
-The 24 synthetic safety tests are in `tests/research/test_frontier_sun_adapter.py`. They have been authored but have **not yet been executed** in the CPULLM runtime. This v0 is a provenance and abstention gate, not yet the full SUN semantic proof adapter.
+The Frontier runner now exports the exact ingested chunks and their hashes as `source_chunks.json`. The normalizer `tools/research/open_problems/normalize_frontier_for_sun.py` binds raw Frontier citations to that chunk bundle and produces `sun_evaluation.json` plus a status summary. Run it after each Frontier pass:
+
+```bash
+python tools/research/open_problems/normalize_frontier_for_sun.py \
+  --run-dir output/open_problems/frontier_AI_energy_bottlenecks_ai-energy-v2-r1
+```
+
+The 24 synthetic safety tests are in `tests/research/test_frontier_sun_adapter.py`. GitHub Actions has run them successfully once on the initial implementation. The chunk-hash alignment and normalizer changes are newer and must pass the next CI run before we treat the adapter as validated. This v0 is a provenance and abstention gate, not yet the full SUN semantic proof adapter.
 
 **Integration status:** the current `semantic_understanding_node.py` is an opt-in, post-engine specialist for unresolved request/scenario inputs, enabled by `CPU_LLM_SEMANTIC_NODE=1`. It is **not currently wired to accept Frontier hypothesis receipts directly**. The evaluation below therefore requires a dedicated research adapter and test harness. Do not claim SUN evaluated Frontier candidates until that adapter has been implemented, source-scoped, and run. The adapter must use the existing SUN entry points and strict provenance checks; it must not call the production answer route as a shortcut or weaken the current eligibility gates.
 
