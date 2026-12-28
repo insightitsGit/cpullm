@@ -45,6 +45,7 @@ def _result(candidate: Mapping[str, Any], status: str, **extra: Any) -> dict[str
         "schema": SCHEMA,
         "run_id": candidate.get("run_id"),
         "corpus_snapshot_sha256": candidate.get("corpus_snapshot_sha256"),
+        "source_manifest_sha256": candidate.get("source_manifest_sha256"),
         "frontier_code_revision": candidate.get("frontier_code_revision"),
         "sun_code_revision": candidate.get("sun_code_revision"),
         "grammar": "ground-clause-v1",
@@ -110,6 +111,9 @@ def evaluate_candidate(
                         actual_snapshot_sha256=actual_snapshot)
     if candidate.get("corpus_snapshot_sha256") != actual_snapshot:
         return _invalid(candidate, "candidate_snapshot_hash_mismatch")
+    manifest_hash = candidate.get("source_manifest_sha256")
+    if not isinstance(manifest_hash, str) or len(manifest_hash) != 64 or any(ch not in "0123456789abcdef" for ch in manifest_hash.lower()):
+        return _invalid(candidate, "source_manifest_hash_missing_or_malformed")
     for field in ("run_id", "frontier_code_revision", "sun_code_revision"):
         if not isinstance(candidate.get(field), str) or not candidate[field].strip():
             return _invalid(candidate, field + "_missing")
