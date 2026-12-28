@@ -16,7 +16,7 @@ usage: python tools/research/open_problems/frontier_discovery.py TOPIC QUERY [N_
 env:  VECTORPRISM_PG_DSN (default local 5433)
 """
 from __future__ import annotations
-import json, os, sys, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import hashlib, json, os, sys, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -130,14 +130,28 @@ def main():
         gate_thr = 0.70
 
     from cpu_llm.pipeline import Appliance
-    from cpu_llm.documents import SourceDocument
+    from cpu_llm.documents import SourceDocument, chunks_for, open_source
     ns = "frontier_" + topic.replace(" ", "")[:24] + (tag if tag else "")
     state = out / "state"
+    chunk_bundle = {}
     with Appliance(namespace=ns, state_dir=str(state)) as app:
         for pmid, title, parts in arts:
             doc = SourceDocument(f"pmid{pmid}", tuple([title, *parts]) if title else tuple(parts))
+            checked = open_source(doc)[0]
+            for chunk_id, chunk_text in chunks_for(checked):
+                chunk_bundle[chunk_id] = {
+                    "source_id": f"pmid{pmid}",
+                    "text": chunk_text,
+                    "chunk_sha256": hashlib.sha256(chunk_text.encode("utf-8")).hexdigest(),
+                }
             app.ingest(doc)
-        print(f"ingested {len(arts)} docs into namespace {ns}; validating KB (coverage gate)...")
+        (out / "source_chunks.json").write_text(json.dumps({
+            "schema": "frontier-source-chunk-bundle-v1",
+            "topic": topic,
+            "namespace": ns,
+            "chunks": chunk_bundle,
+        }, ensure_ascii=False, indent=1))
+        print(f"ingested {len(arts)} docs / {len(chunk_bundle)} chunks into namespace {ns}; validating KB (coverage gate)...")
 
         # --- KB validation gate: Frontier is starved when the corpus is off-topic (see KB_VALIDATION). ---
         rep = app.validate_kb(topic)
