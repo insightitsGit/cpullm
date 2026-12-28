@@ -1,31 +1,46 @@
 #!/usr/bin/env python3
-"""Run one V2 Frontier pass only against the reviewed multi-bucket cache.
+"""Run one immutable V2 Frontier pass against the reviewed multi-bucket cache.
 
-The wrapper refuses to fall back to a one-query fetch. It requires the corpus
-and manifest produced by prepare_corpus.py, checks their record counts, then
-delegates ingestion and the existing coverage gate to frontier_discovery.py.
+Usage:
+  python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r1
+  python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r2
+  python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r3
+  python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r1 "Inference energy"
+
+Each run gets its own copied corpus cache, output directory, namespace, and state.
+The wrapper refuses to fall back to a one-query fetch or overwrite an earlier run.
 """
 from __future__ import annotations
 
+import argparse
 import json
+import re
+import shutil
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-TOPIC = "AI energy bottlenecks"
-TAG = "ai-energy-v2"
-OUT = ROOT / "output" / "open_problems" / f"frontier_{TOPIC.replace(' ', '_')[:40]}_{TAG}"
-CORPUS = OUT / "corpus.json"
-MANIFEST = OUT / "manifest.json"
+ROOT = Path(__file__).resolve().parents[2]
+BASE_TOPIC = "AI energy bottlenecks"
+BASE_TAG = "ai-energy-v2"
+BASE_OUT = ROOT / "output" / "open_problems" / f"frontier_{BASE_TOPIC.replace(' ', '_')[:40]}_{BASE_TAG}"
 
 
 def main() -> int:
-    if not CORPUS.is_file() or not MANIFEST.is_file():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run-id", required=True, help="Unique immutable run suffix, e.g. r1")
+    parser.add_argument("topic", nargs="?", default=BASE_TOPIC)
+    args = parser.parse_args()
+    if not re.fullmatch(r"[a-zA-Z0-9-]{1,24}", args.run_id):
+        parser.error("--run-id must contain only letters, digits, and hyphens (max 24 chars)")
+
+    source_corpus = BASE_OUT / "corpus.json"
+    source_manifest = BASE_OUT / "manifest.json"
+    if not source_corpus.is_file() or not source_manifest.is_file():
         print("Missing V2 corpus cache or manifest. Run prepare_corpus.py first.", file=sys.stderr)
         return 2
     try:
-        corpus = json.loads(CORPUS.read_text(encoding="utf-8"))
-        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        corpus = json.loads(source_corpus.read_text(encoding="utf-8"))
+        manifest = json.loads(source_manifest.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
         print(f"Cannot read V2 corpus/manifest: {error}", file=sys.stderr)
         return 2
@@ -39,18 +54,27 @@ def main() -> int:
         print("Unexpected source content mode; refusing to run.", file=sys.stderr)
         return 2
 
+    tag = f"{BASE_TAG}-{args.run_id}"
+    slug = args.topic.replace(" ", "_")[:40]
+    out = ROOT / "output" / "open_problems" / f"frontier_{slug}_{tag}"
+    if out.exists():
+        print(f"Run directory already exists; refusing to overwrite: {out}", file=sys.stderr)
+        return 2
+    out.mkdir(parents=True)
+    shutil.copy2(source_corpus, out / "corpus.json")
+    shutil.copy2(source_manifest, out / "manifest.json")
+
     sys.path.insert(0, str(ROOT / "tools" / "research" / "open_problems"))
     import frontier_discovery
 
-    # A cache hit is mandatory. The query is intentionally inert when the
-    # prepared corpus exists; n is set to the reviewed corpus count.
+    # The runner must hit the copied cache. Query text is inert on a cache hit.
     sys.argv = [
         str(ROOT / "tools" / "research" / "open_problems" / "frontier_discovery.py"),
-        TOPIC,
+        args.topic,
         "all:AI AND all:energy",
         str(len(corpus)),
         "--arxiv",
-        f"--tag={TAG}",
+        f"--tag={tag}",
     ]
     frontier_discovery.main()
     return 0
