@@ -110,6 +110,18 @@ def main() -> int:
         f"--tag={tag}",
     ]
     frontier_discovery.main()
+    gate_path = out / "gate.json"
+    if not gate_path.is_file():
+        print("Frontier runner did not produce a KB coverage gate.", file=sys.stderr)
+        return 4
+    gate = json.loads(gate_path.read_text(encoding="utf-8"))
+    if not gate.get("pass"):
+        print("KB coverage gate failed; Frontier was not executed. See " + str(gate_path), file=sys.stderr)
+        return 3
+    for required_output in ("frontier_raw.json", "source_chunks.json"):
+        if not (out / required_output).is_file():
+            print(f"Frontier run is incomplete; missing {required_output}.", file=sys.stderr)
+            return 4
     return 0
 
 
