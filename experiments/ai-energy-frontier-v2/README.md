@@ -66,7 +66,20 @@ Include contrary evidence and negative results. In particular, do not let the co
 6. Run the KB coverage gate. Require `topic_document_share >= 0.70`, then inspect category balance and `scoped_edges`; coverage alone does not prove useful relational density. If the gate fails, tighten retrieval. Do not force a starved corpus.
 7. Save corpus, manifest, gate, raw Frontier receipts, timing, parser choice, relation counts, and environment metadata.
 
-The current runner's `--tag=<slug>` isolates output and namespace. Its built-in fetcher accepts one arXiv query. For a balanced multi-bucket corpus, merge deduplicated query results into the run's cached `corpus.json` before the single ingestion/Frontier process. Do not run separate query buckets into unrelated namespaces and then claim Frontier saw their union.
+Use the prepared multi-bucket fetcher first:
+
+```bash
+python experiments/ai-energy-frontier-v2/prepare_corpus.py
+```
+
+It writes title/abstract-only records and a detailed query/source manifest to the exact cache directory expected by the existing runner. Review the manifest and remove off-topic records before running the engine. Then run one isolated Frontier process against that cached corpus:
+
+```bash
+python tools/research/open_problems/frontier_discovery.py \
+  "AI energy bottlenecks" "all:AI AND all:energy" 0 --arxiv --inspect --tag=ai-energy-v2
+```
+
+The cached `corpus.json` is reused; the query and zero limit are not used to fetch a second corpus. The tag gives this run its own output directory, namespace, and state. Do not run separate query buckets into unrelated namespaces and then claim Frontier saw their union.
 
 ## Frontier evaluation
 
