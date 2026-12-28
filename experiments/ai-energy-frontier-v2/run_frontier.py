@@ -55,6 +55,10 @@ def main() -> int:
     if manifest.get("unique_documents") != len(corpus) or len(manifest.get("sources", [])) != len(corpus):
         print("Corpus/manifest counts differ. Update the manifest after every manual exclusion.", file=sys.stderr)
         return 2
+    screening = manifest.get("screening") or {}
+    if screening.get("retained_documents") != len(corpus):
+        print("Corpus has not passed the auditable title/abstract screen. Run screen_corpus.py first.", file=sys.stderr)
+        return 2
     if manifest.get("content_mode") != "title_and_abstract_only":
         print("Unexpected source content mode; refusing to run.", file=sys.stderr)
         return 2
