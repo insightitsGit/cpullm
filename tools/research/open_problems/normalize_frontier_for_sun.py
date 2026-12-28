@@ -61,6 +61,13 @@ def main() -> int:
     bundle = _read(required["chunks"])
     run_manifest = _read(required["run"])
     source_manifest = _read(required["sources"])
+    import hashlib
+    if hashlib.sha256(required["sources"].read_bytes()).hexdigest() != run_manifest.get("source_manifest_sha256"):
+        print("Source manifest hash does not match the immutable run manifest.", file=sys.stderr)
+        return 2
+    if hashlib.sha256((run_dir / "corpus.json").read_bytes()).hexdigest() != run_manifest.get("corpus_file_sha256"):
+        print("Corpus cache hash does not match the immutable run manifest.", file=sys.stderr)
+        return 2
     if bundle.get("schema") != "frontier-source-chunk-bundle-v1":
         print("Unexpected source chunk bundle schema.", file=sys.stderr)
         return 2
@@ -75,7 +82,6 @@ def main() -> int:
             print(f"Malformed chunk record: {chunk_id}", file=sys.stderr)
             return 2
         corpus[chunk_id] = row["text"]
-        import hashlib
         actual = hashlib.sha256(row["text"].encode("utf-8")).hexdigest()
         if row.get("chunk_sha256") != actual:
             print(f"Chunk bundle hash mismatch: {chunk_id}", file=sys.stderr)
@@ -122,6 +128,7 @@ def main() -> int:
             "frontier_code_revision": run_manifest.get("frontier_code_revision"),
             "sun_code_revision": run_manifest.get("sun_code_revision"),
             "corpus_snapshot_sha256": snapshot,
+            "source_manifest_sha256": run_manifest.get("source_manifest_sha256"),
             "hypothesis_id": hypothesis.get("id"),
             "claim_status": hypothesis.get("claim_status"),
             "promotion": hypothesis.get("promotion", frontier.get("promotion")),
