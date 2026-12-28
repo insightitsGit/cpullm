@@ -49,12 +49,17 @@ class FrontierSunNormalizerTests(unittest.TestCase):
                     }
                 },
             }), encoding="utf-8")
+            corpus_bytes = json.dumps([["doc-1", "synthetic title", [clause]]]).encode("utf-8")
+            (run_dir / "corpus.json").write_bytes(corpus_bytes)
+            source_manifest_bytes = json.dumps({"sources": []}).encode("utf-8")
+            (run_dir / "manifest.json").write_bytes(source_manifest_bytes)
             (run_dir / "run_manifest.json").write_text(json.dumps({
                 "run_id": "synthetic-r1",
                 "frontier_code_revision": "frontier-sha",
                 "sun_code_revision": "sun-sha",
+                "corpus_file_sha256": hashlib.sha256(corpus_bytes).hexdigest(),
+                "source_manifest_sha256": hashlib.sha256(source_manifest_bytes).hexdigest(),
             }), encoding="utf-8")
-            (run_dir / "manifest.json").write_text(json.dumps({"sources": []}), encoding="utf-8")
 
             with patch.object(sys, "argv", ["normalize_frontier_for_sun.py", "--run-dir", str(run_dir)]):
                 self.assertEqual(normalize_frontier_for_sun.main(), 0)
