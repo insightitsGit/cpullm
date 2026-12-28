@@ -1,0 +1,47 @@
+name: Prepare AI Energy Frontier V2 corpus
+
+on:
+  push:
+    branches:
+      - research/ai-energy-frontier-v2
+    paths:
+      - "experiments/ai-energy-frontier-v2/prepare_corpus.py"
+      - "experiments/ai-energy-frontier-v2/SOURCES.md"
+      - ".github/workflows/prepare-ai-energy-corpus.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch and deduplicate five arXiv query buckets
+        run: python experiments/ai-energy-frontier-v2/prepare_corpus.py
+      - name: Validate corpus and manifest
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("output/open_problems/frontier_AI_energy_bottlenecks_ai-energy-v2")
+          corpus = json.loads((root / "corpus.json").read_text(encoding="utf-8"))
+          manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+          assert 80 <= len(corpus) <= 120, f"expected 80–120 records, got {len(corpus)}"
+          assert manifest["unique_documents"] == len(corpus)
+          assert len(manifest["sources"]) == len(corpus)
+          print(f"Validated {len(corpus)} unique arXiv abstracts.")
+          print("Bucket coverage:", manifest["bucket_counts"])
+          print("Categories:", manifest["category_counts"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-energy-frontier-v2-corpus
+          path: output/open_problems/frontier_AI_energy_bottlenecks_ai-energy-v2/
+          if-no-files-found: error
+          retention-days: 14
