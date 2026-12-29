@@ -68,7 +68,7 @@ SUN produced 19 correct verified proofs out of 26 answerable cases and abstained
 - two named-witness cases involving “my colleague Neda” rejected as `unresolved_language` (the positive case and the case with an additional compatible customer role);
 - one future-eligibility case rejected as `unresolved` despite enabling the documented modal-binding flag.
 
-Main and B0 abstained on all 25 answerable challenge cases. SUN's misses were safe abstentions, not false proofs. The named-witness and future-modality results are useful targets for future evaluation, but SUN remains frozen for this benchmark.
+Main and B0 abstained on all 26 answerable challenge cases. SUN's misses were safe abstentions, not false proofs. The named-witness and future-modality results are useful targets for future evaluation, but SUN remains frozen for this benchmark.
 
 ## 5. What the comparison says
 
