@@ -31,14 +31,22 @@ def _evidence_ok(evidence, source):
     if not evidence:
         return False
     digest = sha256(source.encode()).hexdigest()
-    for item in evidence:
-        start, end = item.get("start"), item.get("end")
-        if (type(start) is not int or type(end) is not int
-                or not 0 <= start < end <= len(source)
-                or source[start:end] != item.get("quote")
-                or item.get("source_sha256", item.get("chunk_sha256")) != digest):
+
+    def check(item):
+        if not isinstance(item, dict):
             return False
-    return True
+        spans = (item.get("structural_group") or {}).get("spans") or []
+        if spans:
+            return all(check(span) for span in spans)
+        start, end = item.get("start"), item.get("end")
+        return (
+            type(start) is int and type(end) is int
+            and 0 <= start < end <= len(source)
+            and source[start:end] == item.get("quote")
+            and item.get("source_sha256", item.get("chunk_sha256")) == digest
+        )
+
+    return all(check(item) for item in evidence)
 
 
 def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypatch):
