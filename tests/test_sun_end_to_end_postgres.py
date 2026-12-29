@@ -142,6 +142,12 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
         report["index_snapshot_unchanged"] = before == after
         report["summary"] = {
             "exact_decisions": sum(row["decision"] == row["expected"] for row in report["cases"]),
+            "main_answer_status_counts": {
+                status: sum(row["main_answer_status"] == status for row in report["cases"])
+                for status in sorted({row["main_answer_status"] for row in report["cases"]})
+            },
+            "main_audited_answers": sum(row["main_audit_passed"] is True for row in report["cases"]),
+            "main_cases_with_evidence": sum(bool(row["main_evidence_ids"]) for row in report["cases"]),
             "proofs": sum(row["proof_replayed"] for row in report["cases"]),
             "false_positive_proofs": len(report["false_positive_proofs"]),
             "evidence_integrity_failures": len(report["evidence_integrity_failures"]),
