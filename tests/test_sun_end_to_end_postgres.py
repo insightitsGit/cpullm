@@ -171,7 +171,9 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
 
         # Exercise the actual post-engine app.ask hook. Compare the public answer
         # before and after enabling SUN; only a shadow receipt may be added.
-        hook_case = next(case for case in cases if case["id"] == "heldout-appeal_positive")
+        # This case is unresolved/partial in Main, so it is eligible for the
+        # post-engine shadow hook (unlike protected needs_clarification cases).
+        hook_case = next(case for case in cases if case["id"] == "heldout-reviewer_ability_question")
         hook_index = next(i for i, case in enumerate(cases) if case is hook_case)
         hook_doc = docs[hook_index][0]
         hook_caller = CallerContext.make(
@@ -191,6 +193,7 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
             "receipt_index_write": (shadow.get("semantic_understanding") or {}).get("index_write"),
         }
         report["summary"]["post_engine_public_answer_unchanged"] = report["post_engine_hook"]["public_answer_unchanged"]
+        report["summary"]["post_engine_receipt_attached"] = report["post_engine_hook"]["receipt_status"] in {"candidate_ready", "no_evidence"}
         out = Path("artifacts/sun-postgres-e2e")
         out.mkdir(parents=True, exist_ok=True)
         (out / "results.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
@@ -200,6 +203,7 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
         assert not report["invalid_receipt_statuses"], report["invalid_receipt_statuses"]
         assert report["index_snapshot_unchanged"] is True
         assert report["summary"]["post_engine_public_answer_unchanged"] is True
+        assert report["summary"]["post_engine_receipt_attached"] is True, report["post_engine_hook"]
         assert all(row["promotion"] == "blocked" and row["index_write"] is False
                    for row in report["cases"])
     finally:
