@@ -1,0 +1,57 @@
+{
+ "tid": 10,
+ "topic": "inference energy efficiency",
+ "query": "abs:(energy) AND abs:inference AND (abs:efficiency OR abs:\"test-time scaling\" OR abs:token)",
+ "n_docs": 60,
+ "grade": "B",
+ "topic_document_share": 1.0,
+ "relations": 101,
+ "weak_relation_share": 0.317,
+ "status": "shortage",
+ "candidates_generated": 29,
+ "candidates_passed": {
+  "abductive": 28,
+  "deductive": 28,
+  "pre_thinker": 20
+ },
+ "n_hypotheses": 4,
+ "leads": [
+  {
+   "text": "CHIME heterogeneous memory and combined effect of prediction mechanism may jointly drive energy efficiency, and their effects may compound.",
+   "lead_status": null,
+   "citations": [
+    "{'document_id': 'arxiv2601-19908v1-p0002', 'quote': \"Compared to the M3D DRAM-only design, CHIME's heterogeneous memory further improves energy efficiency by 7% and performance by 2.4x.\", 'start': 1411, 'end': 1543, 'chunk_sha256': 'cbbbd8a688228396e3508a06c078527de5b599b9b7e1661e59080b8064cac30a', 'relation': 'increases', 'subject': 'CHIME heterogeneous memory', 'object': 'energy efficiency', 'hedged': False, 'origin': 'dependency_parse'}",
+    "{'document_id': 'arxiv2606-15453v1-p0002', 'quote': 'The combined effect of the prediction mechanism with the supporting hardware significantly improves MoE inference performance and energy efficiency while preserving model inference accuracy.', 'start': 1598, 'end': 1788, 'chunk_sha256': 'fa4e21f2d45f55774aaa6965077b19d5fc2dca8604096286b4ac081be857c9fb', 'relation': 'increases', 'subject': 'combined effect of prediction mechanism', 'object': 'energy efficiency', 'hedged': False, 'origin': 'dependency_parse'}"
+   ],
+   "novelty": null
+  },
+  {
+   "text": "CHIME heterogeneous memory and pure GainCell cache hierarchy may jointly drive energy efficiency, and their effects may compound.",
+   "lead_status": null,
+   "citations": [
+    "{'document_id': 'arxiv2601-19908v1-p0002', 'quote': \"Compared to the M3D DRAM-only design, CHIME's heterogeneous memory further improves energy efficiency by 7% and performance by 2.4x.\", 'start': 1411, 'end': 1543, 'chunk_sha256': 'cbbbd8a688228396e3508a06c078527de5b599b9b7e1661e59080b8064cac30a', 'relation': 'increases', 'subject': 'CHIME heterogeneous memory', 'object': 'energy efficiency', 'hedged': False, 'origin': 'dependency_parse'}",
+    "{'document_id': 'arxiv2611-40538v1-p0002', 'quote': 'A pure GainCell cache hierarchy reduces inference energy by up to 2.15x, improves efficiency (tokens/s/(W-mm2)) by up to 2.83x-though at the cost of up to 1.21x slower inference than SRAM-based designs.', 'start': 1159, 'end': 1361, 'chunk_sha256': '85513b88696e5d01973f3666b91f2773a79670938c876361a0e00fbc24c457c0', 'relation': 'increases', 'subject': 'pure GainCell cache hierarchy', 'object': 'efficiency', 'hedged': False, 'origin': 'dependency_parse'}"
+   ],
+   "novelty": null
+  },
+  {
+   "text": "CHIME heterogeneous memory and dependence may interact in their effect on energy efficiency.",
+   "lead_status": null,
+   "citations": [
+    "{'document_id': 'arxiv2601-19908v1-p0002', 'quote': \"Compared to the M3D DRAM-only design, CHIME's heterogeneous memory further improves energy efficiency by 7% and performance by 2.4x.\", 'start': 1411, 'end': 1543, 'chunk_sha256': 'cbbbd8a688228396e3508a06c078527de5b599b9b7e1661e59080b8064cac30a', 'relation': 'increases', 'subject': 'CHIME heterogeneous memory', 'object': 'energy efficiency', 'hedged': False, 'origin': 'dependency_parse'}",
+    "{'document_id': 'arxiv2612-05664v1-p0002', 'quote': 'This dependence limits energy efficiency during generation.', 'start': 576, 'end': 635, 'chunk_sha256': 'ace8da5706178cd1f91834ec521c6541e1dbea5bc210c0fa41797635a7b3daf8', 'relation': 'constrains', 'subject': 'dependence', 'object': 'energy efficiency', 'hedged': False, 'origin': 'dependency_parse'}"
+   ],
+   "novelty": null
+  },
+  {
+   "text": "combined effect of prediction mechanism and dependence may interact in their effect on energy efficiency.",
+   "lead_status": null,
+   "citations": [
+    "{'document_id': 'arxiv2606-15453v1-p0002', 'quote': 'The combined effect of the prediction mechanism with the supporting hardware significantly improves MoE inference performance and energy efficiency while preserving model inference accuracy.', 'start': 1598, 'end': 1788, 'chunk_sha256': 'fa4e21f2d45f55774aaa6965077b19d5fc2dca8604096286b4ac081be857c9fb', 'relation': 'increases', 'subject': 'combined effect of prediction mechanism', 'object': 'energy efficiency', 'hedged': False, 'origin': 'dependency_parse'}",
+    "{'document_id': 'arxiv2612-05664v1-p0002', 'quote': 'This dependence limits energy efficiency during generation.', 'start': 576, 'end': 635, 'chunk_sha256': 'ace8da5706178cd1f91834ec521c6541e1dbea5bc210c0fa41797635a7b3daf8', 'relation': 'constrains', 'subject': 'dependence', 'object': 'energy efficiency', 'hedged': False, 'origin': 'dependency_parse'}"
+   ],
+   "novelty": null
+  }
+ ],
+ "seconds": 32.0
+}

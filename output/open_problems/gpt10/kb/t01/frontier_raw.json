@@ -1,0 +1,1137 @@
+{
+ "message": "Frontier: long-horizon agent reliability.",
+ "tenant_id": "gpt10_t1",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "arxiv2609-39507v1-p0002",
+   "quote": "Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format.",
+   "start": 1023,
+   "end": 1139,
+   "chunk_sha256": "f0030636f02225a9f82fdc6a5103c7f3311f54c4312dcfb5dd03783bc7a72e8c",
+   "relation": "constrains",
+   "subject": "agent",
+   "object": "demonstration benefits",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "arxiv2610-35150v1-p0002",
+   "quote": "Long-horizon web search requires LLM-based agents to integrate information across web pages through extended interactions under task-specific constraints.",
+   "start": 0,
+   "end": 154,
+   "chunk_sha256": "495fec38aed6ccbed70fb9e0a60776fd607daa3e9ed2ddd73bec28194ae889eb",
+   "relation": "constrains",
+   "subject": "LLM based agents",
+   "object": "Long horizon web search",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "arxiv2609-39507v1-p0002",
+   "quote": "Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format.",
+   "start": 1023,
+   "end": 1139,
+   "chunk_sha256": "f0030636f02225a9f82fdc6a5103c7f3311f54c4312dcfb5dd03783bc7a72e8c",
+   "relation": "constrains",
+   "subject": "agent",
+   "object": "demonstration benefits",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "arxiv2608-30672v1-p0002",
+   "quote": "Experiments on Earth-Agent Benchmark and ThinkGeo show that HiRS-Agent substantially improves long-horizon tool-use capability and final-task correctness, demonstrating the effectiveness of structured multi-agent collaboration for reliable RS agents.",
+   "start": 1149,
+   "end": 1399,
+   "chunk_sha256": "b33ee252eca195974441d92476392e47c7065031717f5733dcc566a6b60d53ca",
+   "relation": "increases",
+   "subject": "HiRS Agent",
+   "object": "final task correctness",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "arxiv2605-06078v1-p0002",
+   "quote": "While long-horizon agentic tasks require language agents to perform dozens of sequential decisions, training such agents with reinforcement learning remains challenging.",
+   "start": 0,
+   "end": 169,
+   "chunk_sha256": "77a5155e5e30e81905fcc28528f62ac6233d91bec33b4d25817ab41065595103",
+   "relation": "constrains",
+   "subject": "language agents",
+   "object": "long horizon agentic tasks",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "arxiv2606-31422v3-p0002",
+   "quote": "Long-horizon language agents enable autonomous decision-making in complex environments by planning and executing sequences of interdependent actions.",
+   "start": 0,
+   "end": 149,
+   "chunk_sha256": "e7e8de8cf4ef8f322d448101b0ed58336502b13f6fa5dc3eef68fc2ffbb35947",
+   "relation": "increases",
+   "subject": "Long horizon language agents",
+   "object": "autonomous decision making",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "arxiv2609-22258v1-p0002",
+   "quote": "These results demonstrate that learning from environmental feedback can improve lightweight agents and narrow their performance gap with larger models in long-horizon RS tasks.",
+   "start": 1214,
+   "end": 1390,
+   "chunk_sha256": "1f574cdc0691df88ef047bc6fbdd778dec6617e67b61bb07c7df704148d8fa2b",
+   "relation": "increases",
+   "subject": "learning from environmental feedback",
+   "object": "lightweight agents",
+   "hedged": true,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "arxiv2609-39507v1-p0002",
+   "quote": "Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format.",
+   "start": 1023,
+   "end": 1139,
+   "chunk_sha256": "f0030636f02225a9f82fdc6a5103c7f3311f54c4312dcfb5dd03783bc7a72e8c",
+   "relation": "constrains",
+   "subject": "agent",
+   "object": "demonstration benefits",
+   "hedged": false,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for long-horizon agent reliability. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 110. Passed abductive check: 54; deductive check: 54; pre-thinker validation: 17.\nScreened: 9 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. demonstration benefits and Long horizon web search may move together because both depend on agent.\n[arxiv2609-39507v1-p0002] Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format.\n[arxiv2610-35150v1-p0002] Long-horizon web search requires LLM-based agents to integrate information across web pages through extended interactions under task-specific constraints.\nFalsification test: Track demonstration benefits and Long horizon web search across periods where agent changes and where it does not. The hypothesis fails if they co-vary just as strongly when agent is held fixed.\nDeepen check: all links supported (agent -> demonstration benefits: supported, agent -> Long horizon web search: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.55, novelty 0.67.\n\n2. demonstration benefits and final task correctness may move together because both depend on agent.\n[arxiv2609-39507v1-p0002] Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format.\n[arxiv2608-30672v1-p0002] Experiments on Earth-Agent Benchmark and ThinkGeo show that HiRS-Agent substantially improves long-horizon tool-use capability and final-task correctness, demonstrating the effectiveness of structured multi-agent collaboration for reliable RS agents.\nFalsification test: Track demonstration benefits and final task correctness across periods where agent changes and where it does not. The hypothesis fails if they co-vary just as strongly when agent is held fixed.\nDeepen check: all links supported (agent -> demonstration benefits: supported, agent -> final task correctness: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.55, novelty 0.65.\n\n3. long horizon agentic tasks and autonomous decision making may move together because both depend on language agents.\n[arxiv2605-06078v1-p0002] While long-horizon agentic tasks require language agents to perform dozens of sequential decisions, training such agents with reinforcement learning remains challenging.\n[arxiv2606-31422v3-p0002] Long-horizon language agents enable autonomous decision-making in complex environments by planning and executing sequences of interdependent actions.\nFalsification test: Track long horizon agentic tasks and autonomous decision making across periods where language agents changes and where it does not. The hypothesis fails if they co-vary just as strongly when language agents is held fixed.\nDeepen check: all links supported (language agents -> long horizon agentic tasks: supported, language agents -> autonomous decision making: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.54, novelty 0.66.\n\n4. learning from environmental feedback may affect demonstration benefits through lightweight agents (read as agent).\n[arxiv2609-22258v1-p0002] These results demonstrate that learning from environmental feedback can improve lightweight agents and narrow their performance gap with larger models in long-horizon RS tasks.\n[arxiv2609-39507v1-p0002] Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format.\nFalsification test: Compare settings where learning from environmental feedback differs while other inputs are matched. The hypothesis fails if demonstration benefits does not change with learning from environmental feedback, or if fixing lightweight agents (read as agent) removes no part of the effect.\nDeepen check: all links supported (learning from environmental feedback -> lightweight agents: supported, lightweight agents -> demonstration benefits: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.56, novelty 0.60.\n\nOnly 4 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for long-horizon agent reliability. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 110. Passed abductive check: 54; deductive check: 54; pre-thinker validation: 17.\nScreened: 9 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. demonstration benefits and Long horizon web search may move together because both depend on agent.\n[arxiv2609-39507v1-p0002] Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format.\n[arxiv2610-35150v1-p0002] Long-horizon web search requires LLM-based agents to integrate information across web pages through extended interactions under task-specific constraints.\nFalsification test: Track demonstration benefits and Long horizon web search across periods where agent changes and where it does not. The hypothesis fails if they co-vary just as strongly when agent is held fixed.\nDeepen check: all links supported (agent -> demonstration benefits: supported, agent -> Long horizon web search: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.55, novelty 0.67.\n\n2. demonstration benefits and final task correctness may move together because both depend on agent.\n[arxiv2609-39507v1-p0002] Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format.\n[arxiv2608-30672v1-p0002] Experiments on Earth-Agent Benchmark and ThinkGeo show that HiRS-Agent substantially improves long-horizon tool-use capability and final-task correctness, demonstrating the effectiveness of structured multi-agent collaboration for reliable RS agents.\nFalsification test: Track demonstration benefits and final task correctness across periods where agent changes and where it does not. The hypothesis fails if they co-vary just as strongly when agent is held fixed.\nDeepen check: all links supported (agent -> demonstration benefits: supported, agent -> final task correctness: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.55, novelty 0.65.\n\n3. long horizon agentic tasks and autonomous decision making may move together because both depend on language agents.\n[arxiv2605-06078v1-p0002] While long-horizon agentic tasks require language agents to perform dozens of sequential decisions, training such agents with reinforcement learning remains challenging.\n[arxiv2606-31422v3-p0002] Long-horizon language agents enable autonomous decision-making in complex environments by planning and executing sequences of interdependent actions.\nFalsification test: Track long horizon agentic tasks and autonomous decision making across periods where language agents changes and where it does not. The hypothesis fails if they co-vary just as strongly when language agents is held fixed.\nDeepen check: all links supported (language agents -> long horizon agentic tasks: supported, language agents -> autonomous decision making: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.54, novelty 0.66.\n\n4. learning from environmental feedback may affect demonstration benefits through lightweight agents (read as agent).\n[arxiv2609-22258v1-p0002] These results demonstrate that learning from environmental feedback can improve lightweight agents and narrow their performance gap with larger models in long-horizon RS tasks.\n[arxiv2609-39507v1-p0002] Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format.\nFalsification test: Compare settings where learning from environmental feedback differs while other inputs are matched. The hypothesis fails if demonstration benefits does not change with learning from environmental feedback, or if fixing lightweight agents (read as agent) removes no part of the effect.\nDeepen check: all links supported (learning from environmental feedback -> lightweight agents: supported, lightweight agents -> demonstration benefits: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.55, deductive relevance 0.56, novelty 0.60.\n\nOnly 4 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "long-horizon agent reliability",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 120,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 8
+  },
+  "topic_terms": [
+   "long-horizon",
+   "agent",
+   "reliability"
+  ],
+  "focus_terms": [
+   "long-horizon",
+   "agent",
+   "reliability"
+  ],
+  "chunk_count": 120,
+  "candidate_search_complete": true,
+  "deepened": 4,
+  "leading_check": {
+   "requested": 4,
+   "checked": 4,
+   "complete": true,
+   "stop_reason": null
+  },
+  "focus_fallback": true,
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 33,
+  "folded_pairs": 4,
+  "hub_deferred": 0,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 9,
+   "dropped_ids": [
+    "4624049d3e08",
+    "6e9b56ec4e2f",
+    "ea949e24087f",
+    "4e9b52c1ab82",
+    "1d9b41bdb7ec",
+    "bd75e3360a6f",
+    "d185f737a691",
+    "f80cd5192287",
+    "5937a3740ab8"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "agent",
+    "long-horizon",
+    "reliability"
+   ],
+   "matched_chunks": 105,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "44e83e09468a",
+    "text": "demonstration benefits and Long horizon web search may move together because both depend on agent.",
+    "pattern": "divergent",
+    "relation": "common_driver",
+    "anchors": [
+     "demonstration benefits",
+     "Long horizon web search",
+     "agent"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "arxiv2609-39507v1-p0002",
+     "arxiv2610-35150v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "arxiv2609-39507v1-p0002",
+      "quote": "Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format.",
+      "start": 1023,
+      "end": 1139,
+      "chunk_sha256": "f0030636f02225a9f82fdc6a5103c7f3311f54c4312dcfb5dd03783bc7a72e8c",
+      "relation": "constrains",
+      "subject": "agent",
+      "object": "demonstration benefits",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "arxiv2610-35150v1-p0002",
+      "quote": "Long-horizon web search requires LLM-based agents to integrate information across web pages through extended interactions under task-specific constraints.",
+      "start": 0,
+      "end": 154,
+      "chunk_sha256": "495fec38aed6ccbed70fb9e0a60776fd607daa3e9ed2ddd73bec28194ae889eb",
+      "relation": "constrains",
+      "subject": "LLM based agents",
+      "object": "Long horizon web search",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.552,
+     "novelty": 0.668
+    },
+    "falsification_test": "Track demonstration benefits and Long horizon web search across periods where agent changes and where it does not. The hypothesis fails if they co-vary just as strongly when agent is held fixed.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "agent",
+    "similar_pairs": [
+     {
+      "id": "7f7a62ce2f9b",
+      "anchors": [
+       "demonstration benefits",
+       "long horizon tool use capability",
+       "agent"
+      ],
+      "text": "demonstration benefits and long horizon tool use capability may move together because both depend on agent."
+     },
+     {
+      "id": "d5d08d386a8a",
+      "anchors": [
+       "demonstration benefits",
+       "autonomous decision making",
+       "agent"
+      ],
+      "text": "demonstration benefits and autonomous decision making may move together because both depend on agent."
+     },
+     {
+      "id": "c6f377d59cf7",
+      "anchors": [
+       "demonstration benefits",
+       "long horizon agentic tasks",
+       "agent"
+      ],
+      "text": "demonstration benefits and long horizon agentic tasks may move together because both depend on agent."
+     },
+     {
+      "id": "b9b6e028626e",
+      "anchors": [
+       "demonstration benefits",
+       "setting",
+       "agent"
+      ],
+      "text": "demonstration benefits and setting may move together because both depend on agent."
+     }
+    ],
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "common_driver",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "agent",
+        "source_term": "LLM based agents",
+        "citation": {
+         "document_id": "arxiv2610-35150v1-p0002",
+         "quote": "Long-horizon web search requires LLM-based agents to integrate information across web pages through extended interactions under task-specific constraints.",
+         "start": 0,
+         "end": 154,
+         "chunk_sha256": "495fec38aed6ccbed70fb9e0a60776fd607daa3e9ed2ddd73bec28194ae889eb",
+         "relation": "constrains",
+         "subject": "LLM based agents",
+         "object": "Long horizon web search",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 1,
+        "citation": {
+         "document_id": "arxiv2610-35150v1-p0002",
+         "quote": "Long-horizon web search requires LLM-based agents to integrate information across web pages through extended interactions under task-specific constraints.",
+         "start": 0,
+         "end": 154,
+         "chunk_sha256": "495fec38aed6ccbed70fb9e0a60776fd607daa3e9ed2ddd73bec28194ae889eb",
+         "relation": "constrains",
+         "subject": "LLM based agents",
+         "object": "Long horizon web search",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "agent",
+       "target": "demonstration benefits",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "agent",
+       "target": "Long horizon web search",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 0.0,
+     "chain_strength": 0.0,
+     "not_applicable": 4,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no parallel single-link chain to map against"
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "applied",
+       "value": 1.0,
+       "label": "nearest prior candidate by outcome",
+       "detail": {
+        "like": "demonstration benefits and final task correctness may move together because both depend on agent."
+       }
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 0.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 0.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "needs a single driver to intervene on"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 0.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 0.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 0.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 0
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 0.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 1
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 0.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 0.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 3
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.3333,
+     "by_family": {
+      "logic": {
+       "mean": 0.4,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.2222,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.4444,
+       "n": 3
+      }
+     },
+     "applied": 14,
+     "support": {
+      "high": [
+       "abductive",
+       "argumentation",
+       "case_based",
+       "nonmonotonic"
+      ],
+      "low": [
+       "causal",
+       "compositional",
+       "deductive",
+       "evidential",
+       "fuzzy",
+       "inductive",
+       "modal",
+       "possibilistic",
+       "probabilistic",
+       "rough_set"
+      ],
+      "spread": 1.0
+     },
+     "conflict": true,
+     "rationale": "supported by abductive, argumentation, case_based, nonmonotonic; but weak on causal, compositional, deductive, evidential, fuzzy, inductive, modal, possibilistic, probabilistic, rough_set; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.40, uncertainty 0.22, structural 0.44.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    }
+   },
+   {
+    "id": "aae016209c1e",
+    "text": "demonstration benefits and final task correctness may move together because both depend on agent.",
+    "pattern": "divergent",
+    "relation": "common_driver",
+    "anchors": [
+     "demonstration benefits",
+     "final task correctness",
+     "agent"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "arxiv2609-39507v1-p0002",
+     "arxiv2608-30672v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "arxiv2609-39507v1-p0002",
+      "quote": "Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format.",
+      "start": 1023,
+      "end": 1139,
+      "chunk_sha256": "f0030636f02225a9f82fdc6a5103c7f3311f54c4312dcfb5dd03783bc7a72e8c",
+      "relation": "constrains",
+      "subject": "agent",
+      "object": "demonstration benefits",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "arxiv2608-30672v1-p0002",
+      "quote": "Experiments on Earth-Agent Benchmark and ThinkGeo show that HiRS-Agent substantially improves long-horizon tool-use capability and final-task correctness, demonstrating the effectiveness of structured multi-agent collaboration for reliable RS agents.",
+      "start": 1149,
+      "end": 1399,
+      "chunk_sha256": "b33ee252eca195974441d92476392e47c7065031717f5733dcc566a6b60d53ca",
+      "relation": "increases",
+      "subject": "HiRS Agent",
+      "object": "final task correctness",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.552,
+     "novelty": 0.65
+    },
+    "falsification_test": "Track demonstration benefits and final task correctness across periods where agent changes and where it does not. The hypothesis fails if they co-vary just as strongly when agent is held fixed.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "agent",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "common_driver",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "agent",
+        "source_term": "HiRS Agent",
+        "citation": {
+         "document_id": "arxiv2608-30672v1-p0002",
+         "quote": "Experiments on Earth-Agent Benchmark and ThinkGeo show that HiRS-Agent substantially improves long-horizon tool-use capability and final-task correctness, demonstrating the effectiveness of structured multi-agent collaboration for reliable RS agents.",
+         "start": 1149,
+         "end": 1399,
+         "chunk_sha256": "b33ee252eca195974441d92476392e47c7065031717f5733dcc566a6b60d53ca",
+         "relation": "increases",
+         "subject": "HiRS Agent",
+         "object": "final task correctness",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "agent",
+       "target": "demonstration benefits",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "agent",
+       "target": "final task correctness",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   },
+   {
+    "id": "76fe6ca3d65e",
+    "text": "long horizon agentic tasks and autonomous decision making may move together because both depend on language agents.",
+    "pattern": "divergent",
+    "relation": "common_driver",
+    "anchors": [
+     "long horizon agentic tasks",
+     "autonomous decision making",
+     "language agents"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "arxiv2605-06078v1-p0002",
+     "arxiv2606-31422v3-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "arxiv2605-06078v1-p0002",
+      "quote": "While long-horizon agentic tasks require language agents to perform dozens of sequential decisions, training such agents with reinforcement learning remains challenging.",
+      "start": 0,
+      "end": 169,
+      "chunk_sha256": "77a5155e5e30e81905fcc28528f62ac6233d91bec33b4d25817ab41065595103",
+      "relation": "constrains",
+      "subject": "language agents",
+      "object": "long horizon agentic tasks",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "arxiv2606-31422v3-p0002",
+      "quote": "Long-horizon language agents enable autonomous decision-making in complex environments by planning and executing sequences of interdependent actions.",
+      "start": 0,
+      "end": 149,
+      "chunk_sha256": "e7e8de8cf4ef8f322d448101b0ed58336502b13f6fa5dc3eef68fc2ffbb35947",
+      "relation": "increases",
+      "subject": "Long horizon language agents",
+      "object": "autonomous decision making",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.541,
+     "novelty": 0.658
+    },
+    "falsification_test": "Track long horizon agentic tasks and autonomous decision making across periods where language agents changes and where it does not. The hypothesis fails if they co-vary just as strongly when language agents is held fixed.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "language agent",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "common_driver",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "language agents",
+        "source_term": "Long horizon language agents",
+        "citation": {
+         "document_id": "arxiv2606-31422v3-p0002",
+         "quote": "Long-horizon language agents enable autonomous decision-making in complex environments by planning and executing sequences of interdependent actions.",
+         "start": 0,
+         "end": 149,
+         "chunk_sha256": "e7e8de8cf4ef8f322d448101b0ed58336502b13f6fa5dc3eef68fc2ffbb35947",
+         "relation": "increases",
+         "subject": "Long horizon language agents",
+         "object": "autonomous decision making",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "language agents",
+       "target": "long horizon agentic tasks",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "language agents",
+       "target": "autonomous decision making",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   },
+   {
+    "id": "983913f0b05b",
+    "text": "learning from environmental feedback may affect demonstration benefits through lightweight agents (read as agent).",
+    "pattern": "chain",
+    "relation": "affects",
+    "anchors": [
+     "learning from environmental feedback",
+     "demonstration benefits"
+    ],
+    "via": [
+     "lightweight agents (read as agent)"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "arxiv2609-22258v1-p0002",
+     "arxiv2609-39507v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "arxiv2609-22258v1-p0002",
+      "quote": "These results demonstrate that learning from environmental feedback can improve lightweight agents and narrow their performance gap with larger models in long-horizon RS tasks.",
+      "start": 1214,
+      "end": 1390,
+      "chunk_sha256": "1f574cdc0691df88ef047bc6fbdd778dec6617e67b61bb07c7df704148d8fa2b",
+      "relation": "increases",
+      "subject": "learning from environmental feedback",
+      "object": "lightweight agents",
+      "hedged": true,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "arxiv2609-39507v1-p0002",
+      "quote": "Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format.",
+      "start": 1023,
+      "end": 1139,
+      "chunk_sha256": "f0030636f02225a9f82fdc6a5103c7f3311f54c4312dcfb5dd03783bc7a72e8c",
+      "relation": "constrains",
+      "subject": "agent",
+      "object": "demonstration benefits",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.55,
+     "deductive_relevance": 0.564,
+     "novelty": 0.6
+    },
+    "falsification_test": "Compare settings where learning from environmental feedback differs while other inputs are matched. The hypothesis fails if demonstration benefits does not change with learning from environmental feedback, or if fixing lightweight agents (read as agent) removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "lightweight agent",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "affects",
+      "status": "consistent",
+      "observed": [
+       "affects"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "lightweight agents",
+        "source_term": "agent",
+        "citation": {
+         "document_id": "arxiv2609-39507v1-p0002",
+         "quote": "Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format.",
+         "start": 1023,
+         "end": 1139,
+         "chunk_sha256": "f0030636f02225a9f82fdc6a5103c7f3311f54c4312dcfb5dd03783bc7a72e8c",
+         "relation": "constrains",
+         "subject": "agent",
+         "object": "demonstration benefits",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "arxiv2609-22258v1-p0002",
+         "quote": "These results demonstrate that learning from environmental feedback can improve lightweight agents and narrow their performance gap with larger models in long-horizon RS tasks.",
+         "start": 1214,
+         "end": 1390,
+         "chunk_sha256": "1f574cdc0691df88ef047bc6fbdd778dec6617e67b61bb07c7df704148d8fa2b",
+         "relation": "increases",
+         "subject": "learning from environmental feedback",
+         "object": "lightweight agents",
+         "hedged": true,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "learning from environmental feedback",
+       "target": "lightweight agents",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "lightweight agents",
+       "target": "demonstration benefits",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    }
+   }
+  ],
+  "survivors": 13,
+  "candidates_generated": 110,
+  "candidates_passed": {
+   "abductive": 54,
+   "deductive": 54,
+   "pre_thinker": 17
+  },
+  "candidates_rejected": {
+   "abductive:unrelated_bridge": 56,
+   "pre_thinker:artefact": 16,
+   "pre_thinker:malformed": 10,
+   "pre_thinker:single_source": 11
+  },
+  "relation_edges": 91,
+  "scoped_edges": 60,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 110,
+   "edges": 94,
+   "bytes": 59812,
+   "seconds": 0.438
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 4,
+   "target_min": 8,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1798554074,
+   "chunk_count": 120
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "long-horizon agent reliability",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [
+    {
+     "question": "Could the relation 'constrains' connect 'long-horizon agent reliability' to 'research'?",
+     "subject": "long-horizon agent reliability",
+     "relation": "constrains",
+     "object": "research",
+     "status": "candidate",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "evidence": [
+      {
+       "document_id": "arxiv2512-19799v2-p0002",
+       "quote": "Advances in LLM reasoning and tool use have enabled agentic science, yet frontier theoretical and computational physics remains challenging because research requires deep domain expertise, long-horizon reasoning, and reliable numerical computation.",
+       "start": 0,
+       "end": 248,
+       "chunk_sha256": "2b9be1985daa15e78c467d345531cf81dd6d6ca3f7db5483e302972809c7e254"
+      },
+      {
+       "document_id": "arxiv2512-19799v2-p0002",
+       "quote": "Advances in LLM reasoning and tool use have enabled agentic science, yet frontier theoretical and computational physics remains challenging because research requires deep domain expertise, long-horizon reasoning, and reliable numerical computation.",
+       "start": 0,
+       "end": 248,
+       "chunk_sha256": "2b9be1985daa15e78c467d345531cf81dd6d6ca3f7db5483e302972809c7e254"
+      }
+     ],
+     "counterevidence": [],
+     "rotation": 0
+    }
+   ],
+   "rotations": [
+    {
+     "rotation": [
+      "analogical",
+      "abductive",
+      "argumentation"
+     ],
+     "mapping": {
+      "source_subject": "long horizon reasoning",
+      "source_object": "research",
+      "target_subject": "long-horizon agent reliability",
+      "target_object": "research",
+      "relation": "constrains",
+      "premise_ids": [
+       "ec72a18d1dfaca9f",
+       "2ae97995cb1077c8"
+      ],
+      "alignment": 0.8821691192254808
+     },
+     "relative_fit": 1.0,
+     "argumentation": {
+      "accepted": [
+       "proposal"
+      ],
+      "rejected": [],
+      "query": "proposal",
+      "query_accepted": true
+     }
+    }
+   ],
+   "status": "completed",
+   "stop_reason": "rotation_complete",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 68,
+    "edges": 16,
+    "bytes": 10404
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 16,
+    "alignments_checked": 52,
+    "best_alignment": 0.8821691192254808,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 6
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 6,
+   "flagged_chunks": 0,
+   "flagged_hypotheses": 0,
+   "by_issue": {}
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: long-horizon agent reliability.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "arxiv2609-39507v1-p0002",
+    "excerpt": "Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format.",
+    "role": "answer",
+    "start": 1023,
+    "end": 1139,
+    "chunk_sha256": "f0030636f02225a9f82fdc6a5103c7f3311f54c4312dcfb5dd03783bc7a72e8c"
+   },
+   {
+    "document_id": "arxiv2610-35150v1-p0002",
+    "excerpt": "Long-horizon web search requires LLM-based agents to integrate information across web pages through extended interactions under task-specific constraints.",
+    "role": "answer",
+    "start": 0,
+    "end": 154,
+    "chunk_sha256": "495fec38aed6ccbed70fb9e0a60776fd607daa3e9ed2ddd73bec28194ae889eb"
+   },
+   {
+    "document_id": "arxiv2608-30672v1-p0002",
+    "excerpt": "Experiments on Earth-Agent Benchmark and ThinkGeo show that HiRS-Agent substantially improves long-horizon tool-use capability and final-task correctness, demonstrating the effectiveness of structured multi-agent collaboration for reliable RS agents.",
+    "role": "answer",
+    "start": 1149,
+    "end": 1399,
+    "chunk_sha256": "b33ee252eca195974441d92476392e47c7065031717f5733dcc566a6b60d53ca"
+   },
+   {
+    "document_id": "arxiv2605-06078v1-p0002",
+    "excerpt": "While long-horizon agentic tasks require language agents to perform dozens of sequential decisions, training such agents with reinforcement learning remains challenging.",
+    "role": "answer",
+    "start": 0,
+    "end": 169,
+    "chunk_sha256": "77a5155e5e30e81905fcc28528f62ac6233d91bec33b4d25817ab41065595103"
+   },
+   {
+    "document_id": "arxiv2606-31422v3-p0002",
+    "excerpt": "Long-horizon language agents enable autonomous decision-making in complex environments by planning and executing sequences of interdependent actions.",
+    "role": "answer",
+    "start": 0,
+    "end": 149,
+    "chunk_sha256": "e7e8de8cf4ef8f322d448101b0ed58336502b13f6fa5dc3eef68fc2ffbb35947"
+   },
+   {
+    "document_id": "arxiv2609-22258v1-p0002",
+    "excerpt": "These results demonstrate that learning from environmental feedback can improve lightweight agents and narrow their performance gap with larger models in long-horizon RS tasks.",
+    "role": "answer",
+    "start": 1214,
+    "end": 1390,
+    "chunk_sha256": "1f574cdc0691df88ef047bc6fbdd778dec6617e67b61bb07c7df704148d8fa2b"
+   }
+  ],
+  "calculations": []
+ }
+}

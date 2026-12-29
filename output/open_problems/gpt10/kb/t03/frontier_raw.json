@@ -1,0 +1,536 @@
+{
+ "message": "Frontier: agent evaluation reliability.",
+ "tenant_id": "gpt10_t3",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "arxiv2603-29020v1-p0002",
+   "quote": "Reliable evaluation of AI agents operating in complex, real-world environments requires methodologies that are robust, transparent, and contextually aligned with the tasks agents are intended to perform.",
+   "start": 0,
+   "end": 203,
+   "chunk_sha256": "b4f03e65387e3aad99b8c4cef166a7a8b4a9e2954ad932b8daf566e30f156595",
+   "relation": "constrains",
+   "subject": "methodologies",
+   "object": "Reliable evaluation of AI agents",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "arxiv2509-09207v2-p0002",
+   "quote": "Recent work has explored AI-driven pentesting agents, but their evaluation relies on oversimplified capture-the-flag (CTF) settings that embed prior knowledge and reduce complexity, leading to performance estimates far from real-world practice.",
+   "start": 187,
+   "end": 431,
+   "chunk_sha256": "e7fbaa47386370d4fbe3c9624c22daf9532c26eb8edd808ef4f3c1886f234ece",
+   "relation": "constrains",
+   "subject": "oversimplified capture the flag CTF settings",
+   "object": "evaluation",
+   "hedged": false,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for agent evaluation reliability. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 52. Passed abductive check: 48; deductive check: 48; pre-thinker validation: 40.\nScreened: 10 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. methodologies and oversimplified capture the flag CTF settings may jointly constrain Reliable evaluation of AI agents, so relieving one may shift the bottleneck to the other.\n[arxiv2603-29020v1-p0002] Reliable evaluation of AI agents operating in complex, real-world environments requires methodologies that are robust, transparent, and contextually aligned with the tasks agents are intended to perform.\n[arxiv2509-09207v2-p0002] Recent work has explored AI-driven pentesting agents, but their evaluation relies on oversimplified capture-the-flag (CTF) settings that embed prior knowledge and reduce complexity, leading to performance estimates far from real-world practice.\nFalsification test: Relieve methodologies alone while measuring Reliable evaluation of AI agents. The hypothesis fails if Reliable evaluation of AI agents keeps improving without oversimplified capture the flag CTF settings becoming the binding limit, or if relieving oversimplified capture the flag CTF settings alone has no effect.\nDeepen check: all links supported (methodologies -> Reliable evaluation of AI agents: supported, oversimplified capture the flag CTF settings -> Reliable evaluation of AI agents: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.61, novelty 0.69.\n\nOnly 1 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for agent evaluation reliability. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 52. Passed abductive check: 48; deductive check: 48; pre-thinker validation: 40.\nScreened: 10 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. methodologies and oversimplified capture the flag CTF settings may jointly constrain Reliable evaluation of AI agents, so relieving one may shift the bottleneck to the other.\n[arxiv2603-29020v1-p0002] Reliable evaluation of AI agents operating in complex, real-world environments requires methodologies that are robust, transparent, and contextually aligned with the tasks agents are intended to perform.\n[arxiv2509-09207v2-p0002] Recent work has explored AI-driven pentesting agents, but their evaluation relies on oversimplified capture-the-flag (CTF) settings that embed prior knowledge and reduce complexity, leading to performance estimates far from real-world practice.\nFalsification test: Relieve methodologies alone while measuring Reliable evaluation of AI agents. The hypothesis fails if Reliable evaluation of AI agents keeps improving without oversimplified capture the flag CTF settings becoming the binding limit, or if relieving oversimplified capture the flag CTF settings alone has no effect.\nDeepen check: all links supported (methodologies -> Reliable evaluation of AI agents: supported, oversimplified capture the flag CTF settings -> Reliable evaluation of AI agents: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.61, novelty 0.69.\n\nOnly 1 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "agent evaluation reliability",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 120,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 8
+  },
+  "topic_terms": [
+   "agent",
+   "evaluation",
+   "reliability"
+  ],
+  "focus_terms": [
+   "evaluation",
+   "reliability"
+  ],
+  "chunk_count": 120,
+  "candidate_search_complete": true,
+  "deepened": 1,
+  "leading_check": {
+   "requested": 1,
+   "checked": 1,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 8,
+  "folded_pairs": 29,
+  "hub_deferred": 4,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 10,
+   "dropped_ids": [
+    "2316ffc918f8",
+    "eabb0283b0ad",
+    "0d8799aa178a",
+    "df9826fe96bf",
+    "f359833cd6a5",
+    "2f144d537996",
+    "5a4db0c6fc90",
+    "37f6c0e8f9ca",
+    "219f528e811e",
+    "8b69a8a11b98"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "evaluation",
+    "reliability"
+   ],
+   "matched_chunks": 58,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "fce73c6055d0",
+    "text": "methodologies and oversimplified capture the flag CTF settings may jointly constrain Reliable evaluation of AI agents, so relieving one may shift the bottleneck to the other.",
+    "pattern": "convergent",
+    "relation": "co_constrain",
+    "anchors": [
+     "methodologies",
+     "oversimplified capture the flag CTF settings",
+     "Reliable evaluation of AI agents"
+    ],
+    "via": [],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "arxiv2603-29020v1-p0002",
+     "arxiv2509-09207v2-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "arxiv2603-29020v1-p0002",
+      "quote": "Reliable evaluation of AI agents operating in complex, real-world environments requires methodologies that are robust, transparent, and contextually aligned with the tasks agents are intended to perform.",
+      "start": 0,
+      "end": 203,
+      "chunk_sha256": "b4f03e65387e3aad99b8c4cef166a7a8b4a9e2954ad932b8daf566e30f156595",
+      "relation": "constrains",
+      "subject": "methodologies",
+      "object": "Reliable evaluation of AI agents",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "arxiv2509-09207v2-p0002",
+      "quote": "Recent work has explored AI-driven pentesting agents, but their evaluation relies on oversimplified capture-the-flag (CTF) settings that embed prior knowledge and reduce complexity, leading to performance estimates far from real-world practice.",
+      "start": 187,
+      "end": 431,
+      "chunk_sha256": "e7fbaa47386370d4fbe3c9624c22daf9532c26eb8edd808ef4f3c1886f234ece",
+      "relation": "constrains",
+      "subject": "oversimplified capture the flag CTF settings",
+      "object": "evaluation",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.606,
+     "novelty": 0.694
+    },
+    "falsification_test": "Relieve methodologies alone while measuring Reliable evaluation of AI agents. The hypothesis fails if Reliable evaluation of AI agents keeps improving without oversimplified capture the flag CTF settings becoming the binding limit, or if relieving oversimplified capture the flag CTF settings alone has no effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "reliable evaluation of ai agent",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "co_constrain",
+      "status": "unspecified",
+      "observed": []
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "Reliable evaluation of AI agents",
+        "source_term": "evaluation",
+        "citation": {
+         "document_id": "arxiv2509-09207v2-p0002",
+         "quote": "Recent work has explored AI-driven pentesting agents, but their evaluation relies on oversimplified capture-the-flag (CTF) settings that embed prior knowledge and reduce complexity, leading to performance estimates far from real-world practice.",
+         "start": 187,
+         "end": 431,
+         "chunk_sha256": "e7fbaa47386370d4fbe3c9624c22daf9532c26eb8edd808ef4f3c1886f234ece",
+         "relation": "constrains",
+         "subject": "oversimplified capture the flag CTF settings",
+         "object": "evaluation",
+         "hedged": false,
+         "endpoint_match": "contained"
+        },
+        "status": "requires_review",
+        "kind": "modifier",
+        "reason": "Changed endpoint modifiers; check the direction and scope they imply."
+       }
+      ],
+      "qualifications": [],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "untested",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "methodologies",
+       "target": "Reliable evaluation of AI agents",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "oversimplified capture the flag CTF settings",
+       "target": "Reliable evaluation of AI agents",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 1.0,
+     "chain_strength": 1.0,
+     "not_applicable": 5,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no parallel single-link chain to map against"
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no prior candidates to compare"
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 1.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "needs a single driver to intervene on"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 1.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 1.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.6,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 2
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 3
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 3
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.9179,
+     "by_family": {
+      "logic": {
+       "mean": 1.0,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.9333,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.6666,
+       "n": 2
+      }
+     },
+     "applied": 13,
+     "support": {
+      "high": [
+       "abductive",
+       "argumentation",
+       "causal",
+       "compositional",
+       "deductive",
+       "evidential",
+       "fuzzy",
+       "modal",
+       "nonmonotonic",
+       "possibilistic",
+       "probabilistic"
+      ],
+      "low": [
+       "rough_set"
+      ],
+      "spread": 0.6667
+     },
+     "conflict": true,
+     "rationale": "supported by abductive, argumentation, causal, compositional, deductive, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on rough_set; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 1.00, uncertainty 0.93, structural 0.67.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    }
+   }
+  ],
+  "survivors": 11,
+  "candidates_generated": 52,
+  "candidates_passed": {
+   "abductive": 48,
+   "deductive": 48,
+   "pre_thinker": 40
+  },
+  "candidates_rejected": {
+   "abductive:unrelated_bridge": 4,
+   "pre_thinker:malformed": 6,
+   "pre_thinker:single_source": 2
+  },
+  "relation_edges": 45,
+  "scoped_edges": 19,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 52,
+   "edges": 45,
+   "bytes": 59936,
+   "seconds": 0.153
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 1,
+   "target_min": 8,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1798554140,
+   "chunk_count": 120
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "agent evaluation reliability",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [],
+   "rotations": [],
+   "status": "insufficient_evidence",
+   "stop_reason": "no_structural_mapping",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 33,
+    "edges": 9,
+    "bytes": 4460
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 9,
+    "alignments_checked": 20,
+    "best_alignment": 0.7292398709270702,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 0
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 2,
+   "flagged_chunks": 0,
+   "flagged_hypotheses": 0,
+   "by_issue": {}
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: agent evaluation reliability.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "arxiv2603-29020v1-p0002",
+    "excerpt": "Reliable evaluation of AI agents operating in complex, real-world environments requires methodologies that are robust, transparent, and contextually aligned with the tasks agents are intended to perform.",
+    "role": "answer",
+    "start": 0,
+    "end": 203,
+    "chunk_sha256": "b4f03e65387e3aad99b8c4cef166a7a8b4a9e2954ad932b8daf566e30f156595"
+   },
+   {
+    "document_id": "arxiv2509-09207v2-p0002",
+    "excerpt": "Recent work has explored AI-driven pentesting agents, but their evaluation relies on oversimplified capture-the-flag (CTF) settings that embed prior knowledge and reduce complexity, leading to performance estimates far from real-world practice.",
+    "role": "answer",
+    "start": 187,
+    "end": 431,
+    "chunk_sha256": "e7fbaa47386370d4fbe3c9624c22daf9532c26eb8edd808ef4f3c1886f234ece"
+   }
+  ],
+  "calculations": []
+ }
+}

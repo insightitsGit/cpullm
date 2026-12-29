@@ -1,0 +1,955 @@
+{
+ "message": "Frontier: world model prediction.",
+ "tenant_id": "gpt10_t5",
+ "status": "shortage",
+ "answer_status": "shortage",
+ "answer": null,
+ "audit_passed": false,
+ "answer_evidence": [
+  {
+   "document_id": "arxiv2612-19163v1-p0002",
+   "quote": "On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.",
+   "start": 1540,
+   "end": 1665,
+   "chunk_sha256": "89d176b1c65bb888ce61c892211733fa4b7756d90f462b4a7d80d305549d04fb",
+   "relation": "increases",
+   "subject": "motion rewards",
+   "object": "action relevant prediction",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "arxiv2612-13170v1-p0002",
+   "quote": "Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.",
+   "start": 78,
+   "end": 213,
+   "chunk_sha256": "ac4ac511768441285970f096f2055915c0a905429dc0942e0dfcd3b2f0ebcf36",
+   "relation": "constrains",
+   "subject": "faithful action conditioned visual predictions",
+   "object": "Applications",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "arxiv2612-19163v1-p0002",
+   "quote": "On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.",
+   "start": 1540,
+   "end": 1665,
+   "chunk_sha256": "89d176b1c65bb888ce61c892211733fa4b7756d90f462b4a7d80d305549d04fb",
+   "relation": "increases",
+   "subject": "motion rewards",
+   "object": "action relevant prediction",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "arxiv2612-13170v1-p0002",
+   "quote": "Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.",
+   "start": 78,
+   "end": 213,
+   "chunk_sha256": "ac4ac511768441285970f096f2055915c0a905429dc0942e0dfcd3b2f0ebcf36",
+   "relation": "constrains",
+   "subject": "faithful action conditioned visual predictions",
+   "object": "policy evaluation",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "arxiv2612-19163v1-p0002",
+   "quote": "On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.",
+   "start": 1540,
+   "end": 1665,
+   "chunk_sha256": "89d176b1c65bb888ce61c892211733fa4b7756d90f462b4a7d80d305549d04fb",
+   "relation": "increases",
+   "subject": "motion rewards",
+   "object": "action relevant prediction",
+   "hedged": false,
+   "origin": "dependency_parse"
+  },
+  {
+   "document_id": "arxiv2612-13170v1-p0002",
+   "quote": "Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.",
+   "start": 78,
+   "end": 213,
+   "chunk_sha256": "ac4ac511768441285970f096f2055915c0a905429dc0942e0dfcd3b2f0ebcf36",
+   "relation": "constrains",
+   "subject": "faithful action conditioned visual predictions",
+   "object": "motion planning",
+   "hedged": false,
+   "origin": "dependency_parse"
+  }
+ ],
+ "reply": {
+  "text": "Frontier hypotheses for world model prediction. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 50. Passed abductive check: 23; deductive check: 23; pre-thinker validation: 8.\nScreened: 5 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. motion rewards may affect Applications through action relevant prediction (read as faithful action conditioned visual predictions).\n[arxiv2612-19163v1-p0002] On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.\n[arxiv2612-13170v1-p0002] Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.\nFalsification test: Compare settings where motion rewards differs while other inputs are matched. The hypothesis fails if Applications does not change with motion rewards, or if fixing action relevant prediction (read as faithful action conditioned visual predictions) removes no part of the effect.\nDeepen check: all links supported (motion rewards -> action relevant prediction: supported, action relevant prediction -> Applications: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.73, novelty 0.64.\n\n2. motion rewards may affect policy evaluation through action relevant prediction (read as faithful action conditioned visual predictions).\n[arxiv2612-19163v1-p0002] On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.\n[arxiv2612-13170v1-p0002] Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.\nFalsification test: Compare settings where motion rewards differs while other inputs are matched. The hypothesis fails if policy evaluation does not change with motion rewards, or if fixing action relevant prediction (read as faithful action conditioned visual predictions) removes no part of the effect.\nDeepen check: all links supported (motion rewards -> action relevant prediction: supported, action relevant prediction -> policy evaluation: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.74, novelty 0.62.\n\n3. motion rewards may affect motion planning through action relevant prediction (read as faithful action conditioned visual predictions).\n[arxiv2612-19163v1-p0002] On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.\n[arxiv2612-13170v1-p0002] Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.\nFalsification test: Compare settings where motion rewards differs while other inputs are matched. The hypothesis fails if motion planning does not change with motion rewards, or if fixing action relevant prediction (read as faithful action conditioned visual predictions) removes no part of the effect.\nDeepen check: all links supported (motion rewards -> action relevant prediction: supported, action relevant prediction -> motion planning: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.72, novelty 0.64.\n\nOnly 3 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs.",
+  "body": "Frontier hypotheses for world model prediction. Each one is an unverified hypothesis built from relations across the authorized sources; none is stated by a single source.\nCandidates generated: 50. Passed abductive check: 23; deductive check: 23; pre-thinker validation: 8.\nScreened: 5 generic entries dropped; ranked by 0.6 x deductive_relevance + 0.4 x novelty; the first 15 are checked with Deepen and its novelty review.\n\n1. motion rewards may affect Applications through action relevant prediction (read as faithful action conditioned visual predictions).\n[arxiv2612-19163v1-p0002] On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.\n[arxiv2612-13170v1-p0002] Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.\nFalsification test: Compare settings where motion rewards differs while other inputs are matched. The hypothesis fails if Applications does not change with motion rewards, or if fixing action relevant prediction (read as faithful action conditioned visual predictions) removes no part of the effect.\nDeepen check: all links supported (motion rewards -> action relevant prediction: supported, action relevant prediction -> Applications: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.73, novelty 0.64.\n\n2. motion rewards may affect policy evaluation through action relevant prediction (read as faithful action conditioned visual predictions).\n[arxiv2612-19163v1-p0002] On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.\n[arxiv2612-13170v1-p0002] Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.\nFalsification test: Compare settings where motion rewards differs while other inputs are matched. The hypothesis fails if policy evaluation does not change with motion rewards, or if fixing action relevant prediction (read as faithful action conditioned visual predictions) removes no part of the effect.\nDeepen check: all links supported (motion rewards -> action relevant prediction: supported, action relevant prediction -> policy evaluation: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.74, novelty 0.62.\n\n3. motion rewards may affect motion planning through action relevant prediction (read as faithful action conditioned visual predictions).\n[arxiv2612-19163v1-p0002] On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.\n[arxiv2612-13170v1-p0002] Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.\nFalsification test: Compare settings where motion rewards differs while other inputs are matched. The hypothesis fails if motion planning does not change with motion rewards, or if fixing action relevant prediction (read as faithful action conditioned visual predictions) removes no part of the effect.\nDeepen check: all links supported (motion rewards -> action relevant prediction: supported, action relevant prediction -> motion planning: supported).\nLead status: needs semantic resolution.\nComposition: requires review; plan readiness: needs input.\nScores: source support 0.80, deductive relevance 0.72, novelty 0.64.\n\nOnly 3 hypotheses survived the filters (target at least 8). The list is not padded.\n\nInvention note. Proposals from the invention node are hypotheses. They may contain errors and can vary between runs."
+ },
+ "needs_clarification": false,
+ "judgment": {
+  "outcome": "shortage",
+  "complete": false
+ },
+ "routing": {
+  "schema": "flag-routing-contract-v1",
+  "executed_nodes": [],
+  "post_stages": [
+   "frontier_snapshot",
+   "frontier_generate",
+   "frontier_abductive",
+   "frontier_deductive",
+   "frontier_pre_thinker",
+   "frontier_rank"
+  ]
+ },
+ "frontier": {
+  "schema": "frontier-v1",
+  "triggered": true,
+  "topic": "world model prediction",
+  "claim_status": "UNVERIFIED_HYPOTHESIS",
+  "promotion": "blocked",
+  "index_write": false,
+  "potentially_nondeterministic": true,
+  "limits": {
+   "max_rounds": 1000,
+   "max_candidates": 200000,
+   "max_edges": 50000,
+   "max_bytes": 67108864,
+   "max_seconds": 120,
+   "batch_size": 256,
+   "max_path_edges": 2,
+   "max_results": 40,
+   "min_results": 8
+  },
+  "topic_terms": [
+   "world",
+   "model",
+   "prediction"
+  ],
+  "focus_terms": [
+   "prediction"
+  ],
+  "chunk_count": 120,
+  "candidate_search_complete": true,
+  "deepened": 3,
+  "leading_check": {
+   "requested": 3,
+   "checked": 3,
+   "complete": true,
+   "stop_reason": null
+  },
+  "parser": "en_core_web_lg",
+  "bridge_check": "encoder",
+  "encoded_terms": 12,
+  "folded_pairs": 0,
+  "hub_deferred": 0,
+  "screen": {
+   "applied": true,
+   "shortlist": 15,
+   "dropped_generic": 5,
+   "dropped_ids": [
+    "95072737b089",
+    "9e01ae36d8a4",
+    "f7a53166c58c",
+    "af9483df200e",
+    "e242b09cd10f"
+   ],
+   "rank": "0.6 x deductive_relevance + 0.4 x novelty",
+   "generic_rule": "no term names the topic, or an off-topic term appears in at least 8% of chunks; and relevance below 0.8"
+  },
+  "topic_match": {
+   "focus_terms": [
+    "prediction"
+   ],
+   "matched_chunks": 52,
+   "on_topic_share": 1.0,
+   "drift_warning": null
+  },
+  "status": "shortage",
+  "hypotheses": [
+   {
+    "id": "8ff73326c24f",
+    "text": "motion rewards may affect Applications through action relevant prediction (read as faithful action conditioned visual predictions).",
+    "pattern": "chain",
+    "relation": "affects",
+    "anchors": [
+     "motion rewards",
+     "Applications"
+    ],
+    "via": [
+     "action relevant prediction (read as faithful action conditioned visual predictions)"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "arxiv2612-19163v1-p0002",
+     "arxiv2612-13170v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "arxiv2612-19163v1-p0002",
+      "quote": "On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.",
+      "start": 1540,
+      "end": 1665,
+      "chunk_sha256": "89d176b1c65bb888ce61c892211733fa4b7756d90f462b4a7d80d305549d04fb",
+      "relation": "increases",
+      "subject": "motion rewards",
+      "object": "action relevant prediction",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "arxiv2612-13170v1-p0002",
+      "quote": "Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.",
+      "start": 78,
+      "end": 213,
+      "chunk_sha256": "ac4ac511768441285970f096f2055915c0a905429dc0942e0dfcd3b2f0ebcf36",
+      "relation": "constrains",
+      "subject": "faithful action conditioned visual predictions",
+      "object": "Applications",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.732,
+     "novelty": 0.642
+    },
+    "falsification_test": "Compare settings where motion rewards differs while other inputs are matched. The hypothesis fails if Applications does not change with motion rewards, or if fixing action relevant prediction (read as faithful action conditioned visual predictions) removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "action relevant prediction",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "affects",
+      "status": "consistent",
+      "observed": [
+       "affects"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "action relevant prediction",
+        "source_term": "faithful action conditioned visual predictions",
+        "citation": {
+         "document_id": "arxiv2612-13170v1-p0002",
+         "quote": "Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.",
+         "start": 78,
+         "end": 213,
+         "chunk_sha256": "ac4ac511768441285970f096f2055915c0a905429dc0942e0dfcd3b2f0ebcf36",
+         "relation": "constrains",
+         "subject": "faithful action conditioned visual predictions",
+         "object": "Applications",
+         "hedged": false,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "arxiv2612-19163v1-p0002",
+         "quote": "On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.",
+         "start": 1540,
+         "end": 1665,
+         "chunk_sha256": "89d176b1c65bb888ce61c892211733fa4b7756d90f462b4a7d80d305549d04fb",
+         "relation": "increases",
+         "subject": "motion rewards",
+         "object": "action relevant prediction",
+         "hedged": false,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "motion rewards",
+       "target": "action relevant prediction",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "action relevant prediction",
+       "target": "Applications",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "reasoning": {
+     "schema": "synthesis-reasoning-panel-v1",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "promotion": "blocked",
+     "index_write": false,
+     "coverage": 1.0,
+     "chain_strength": 1.0,
+     "not_applicable": 2,
+     "nodes": [
+      {
+       "node": "abductive",
+       "status": "applied",
+       "value": 1.0,
+       "label": "share vs competing drivers",
+       "detail": {
+        "competing": 0
+       }
+      },
+      {
+       "node": "analogical",
+       "status": "applied",
+       "value": 0.7193,
+       "label": "best relation-parallel chain in the population",
+       "detail": {
+        "like": "motion rewards may affect policy evaluation through action relevant prediction (read as faithful action conditioned visual predictions)."
+       }
+      },
+      {
+       "node": "argumentation",
+       "status": "applied",
+       "value": 1.0,
+       "label": "accepted in grounded extension",
+       "detail": {
+        "attackers": 0
+       }
+      },
+      {
+       "node": "case_based",
+       "status": "applied",
+       "value": 0.7896,
+       "label": "nearest prior candidate by outcome",
+       "detail": {
+        "like": "motion rewards may affect policy evaluation through action relevant prediction (read as faithful action conditioned visual predictions)."
+       }
+      },
+      {
+       "node": "causal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "strongest directed-path strength"
+      },
+      {
+       "node": "compositional",
+       "status": "applied",
+       "value": 1.0,
+       "label": "composed chain truth"
+      },
+      {
+       "node": "counterfactual",
+       "status": "applied",
+       "value": 0.3333,
+       "label": "normalised twin-network response"
+      },
+      {
+       "node": "deductive",
+       "status": "applied",
+       "value": 0.0,
+       "label": "modus-ponens derivability of the conclusion"
+      },
+      {
+       "node": "evidential",
+       "status": "applied",
+       "value": 1.0,
+       "label": "Dempster-Shafer belief over links"
+      },
+      {
+       "node": "fuzzy",
+       "status": "applied",
+       "value": 1.0,
+       "label": "chain membership (fuzzy-AND)"
+      },
+      {
+       "node": "inductive",
+       "status": "applied",
+       "value": 0.6,
+       "label": "support from distinct sources",
+       "detail": {
+        "sources": 2
+       }
+      },
+      {
+       "node": "modal",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity across source worlds",
+       "detail": {
+        "worlds": 3
+       }
+      },
+      {
+       "node": "nonmonotonic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "holds unless a source defeater is known",
+       "detail": {
+        "defeated": false
+       }
+      },
+      {
+       "node": "possibilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "necessity the chain holds"
+      },
+      {
+       "node": "probabilistic",
+       "status": "applied",
+       "value": 1.0,
+       "label": "posterior from link coverage"
+      },
+      {
+       "node": "rough_set",
+       "status": "applied",
+       "value": 0.5,
+       "label": "conceptual tightness of the chain's terms",
+       "detail": {
+        "granules": 2
+       }
+      },
+      {
+       "node": "spatial",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no spatial regions in a relation chain"
+      },
+      {
+       "node": "temporal",
+       "status": "not_applicable",
+       "value": null,
+       "reason": "no temporal intervals or trace in a relation chain"
+      }
+     ],
+     "consensus": 0.8089,
+     "by_family": {
+      "logic": {
+       "mean": 0.8,
+       "n": 5
+      },
+      "uncertainty": {
+       "mean": 0.9333,
+       "n": 6
+      },
+      "structural": {
+       "mean": 0.6684,
+       "n": 5
+      }
+     },
+     "applied": 16,
+     "support": {
+      "high": [
+       "abductive",
+       "analogical",
+       "argumentation",
+       "case_based",
+       "causal",
+       "compositional",
+       "evidential",
+       "fuzzy",
+       "modal",
+       "nonmonotonic",
+       "possibilistic",
+       "probabilistic"
+      ],
+      "low": [
+       "counterfactual",
+       "deductive"
+      ],
+      "spread": 1.0
+     },
+     "conflict": true,
+     "rationale": "supported by abductive, analogical, argumentation, case_based, causal, compositional, evidential, fuzzy, modal, nonmonotonic, possibilistic, probabilistic; but weak on counterfactual, deductive; the modes disagree (strong support and strong doubt coexist), so treat with caution; by family: logic 0.80, uncertainty 0.93, structural 0.67.",
+     "consensus_note": "mean of applicable modes; a display aid, not a probability of truth"
+    },
+    "source_warnings": [
+     "arxiv2612-19163v1-p0002: merged_words"
+    ]
+   },
+   {
+    "id": "66b1c6cc561a",
+    "text": "motion rewards may affect policy evaluation through action relevant prediction (read as faithful action conditioned visual predictions).",
+    "pattern": "chain",
+    "relation": "affects",
+    "anchors": [
+     "motion rewards",
+     "policy evaluation"
+    ],
+    "via": [
+     "action relevant prediction (read as faithful action conditioned visual predictions)"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "arxiv2612-19163v1-p0002",
+     "arxiv2612-13170v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "arxiv2612-19163v1-p0002",
+      "quote": "On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.",
+      "start": 1540,
+      "end": 1665,
+      "chunk_sha256": "89d176b1c65bb888ce61c892211733fa4b7756d90f462b4a7d80d305549d04fb",
+      "relation": "increases",
+      "subject": "motion rewards",
+      "object": "action relevant prediction",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "arxiv2612-13170v1-p0002",
+      "quote": "Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.",
+      "start": 78,
+      "end": 213,
+      "chunk_sha256": "ac4ac511768441285970f096f2055915c0a905429dc0942e0dfcd3b2f0ebcf36",
+      "relation": "constrains",
+      "subject": "faithful action conditioned visual predictions",
+      "object": "policy evaluation",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.739,
+     "novelty": 0.619
+    },
+    "falsification_test": "Compare settings where motion rewards differs while other inputs are matched. The hypothesis fails if policy evaluation does not change with motion rewards, or if fixing action relevant prediction (read as faithful action conditioned visual predictions) removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "action relevant prediction",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "affects",
+      "status": "consistent",
+      "observed": [
+       "affects"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "action relevant prediction",
+        "source_term": "faithful action conditioned visual predictions",
+        "citation": {
+         "document_id": "arxiv2612-13170v1-p0002",
+         "quote": "Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.",
+         "start": 78,
+         "end": 213,
+         "chunk_sha256": "ac4ac511768441285970f096f2055915c0a905429dc0942e0dfcd3b2f0ebcf36",
+         "relation": "constrains",
+         "subject": "faithful action conditioned visual predictions",
+         "object": "policy evaluation",
+         "hedged": false,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "arxiv2612-19163v1-p0002",
+         "quote": "On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.",
+         "start": 1540,
+         "end": 1665,
+         "chunk_sha256": "89d176b1c65bb888ce61c892211733fa4b7756d90f462b4a7d80d305549d04fb",
+         "relation": "increases",
+         "subject": "motion rewards",
+         "object": "action relevant prediction",
+         "hedged": false,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "motion rewards",
+       "target": "action relevant prediction",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "action relevant prediction",
+       "target": "policy evaluation",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "source_warnings": [
+     "arxiv2612-19163v1-p0002: merged_words"
+    ]
+   },
+   {
+    "id": "a5481725f7fb",
+    "text": "motion rewards may affect motion planning through action relevant prediction (read as faithful action conditioned visual predictions).",
+    "pattern": "chain",
+    "relation": "affects",
+    "anchors": [
+     "motion rewards",
+     "motion planning"
+    ],
+    "via": [
+     "action relevant prediction (read as faithful action conditioned visual predictions)"
+    ],
+    "claim_status": "UNVERIFIED_HYPOTHESIS",
+    "promotion": "blocked",
+    "source_ids": [
+     "arxiv2612-19163v1-p0002",
+     "arxiv2612-13170v1-p0002"
+    ],
+    "citations": [
+     {
+      "document_id": "arxiv2612-19163v1-p0002",
+      "quote": "On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.",
+      "start": 1540,
+      "end": 1665,
+      "chunk_sha256": "89d176b1c65bb888ce61c892211733fa4b7756d90f462b4a7d80d305549d04fb",
+      "relation": "increases",
+      "subject": "motion rewards",
+      "object": "action relevant prediction",
+      "hedged": false,
+      "origin": "dependency_parse"
+     },
+     {
+      "document_id": "arxiv2612-13170v1-p0002",
+      "quote": "Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.",
+      "start": 78,
+      "end": 213,
+      "chunk_sha256": "ac4ac511768441285970f096f2055915c0a905429dc0942e0dfcd3b2f0ebcf36",
+      "relation": "constrains",
+      "subject": "faithful action conditioned visual predictions",
+      "object": "motion planning",
+      "hedged": false,
+      "origin": "dependency_parse"
+     }
+    ],
+    "scores": {
+     "source_support": 0.8,
+     "deductive_relevance": 0.718,
+     "novelty": 0.642
+    },
+    "falsification_test": "Compare settings where motion rewards differs while other inputs are matched. The hypothesis fails if motion planning does not change with motion rewards, or if fixing action relevant prediction (read as faithful action conditioned visual predictions) removes no part of the effect.",
+    "assumptions": "Assumes each cited relation holds in the same setting and that effects carry across the shared term. It also assumes that terms with the same head noun name the same quantity.",
+    "supporting_paths": 1,
+    "rule_verdict": null,
+    "hub": "action relevant prediction",
+    "check": {
+     "verdict": "all_links_supported",
+     "lead_status": "needs_semantic_resolution",
+     "incomplete": false,
+     "direction_check": {
+      "requested": "affects",
+      "status": "consistent",
+      "observed": [
+       "affects"
+      ],
+      "assumption": "Cited effects compose across the same setting; this is not empirical validation."
+     },
+     "composition": {
+      "status": "requires_review",
+      "bridges": [
+       {
+        "link": 1,
+        "requested": "action relevant prediction",
+        "source_term": "faithful action conditioned visual predictions",
+        "citation": {
+         "document_id": "arxiv2612-13170v1-p0002",
+         "quote": "Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.",
+         "start": 78,
+         "end": 213,
+         "chunk_sha256": "ac4ac511768441285970f096f2055915c0a905429dc0942e0dfcd3b2f0ebcf36",
+         "relation": "constrains",
+         "subject": "faithful action conditioned visual predictions",
+         "object": "motion planning",
+         "hedged": false,
+         "endpoint_match": "similar"
+        },
+        "status": "requires_review",
+        "kind": "meaning",
+        "reason": "Different terms joined by similarity; similarity is not identity."
+       }
+      ],
+      "qualifications": [
+       {
+        "link": 0,
+        "citation": {
+         "document_id": "arxiv2612-19163v1-p0002",
+         "quote": "On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.",
+         "start": 1540,
+         "end": 1665,
+         "chunk_sha256": "89d176b1c65bb888ce61c892211733fa4b7756d90f462b4a7d80d305549d04fb",
+         "relation": "increases",
+         "subject": "motion rewards",
+         "object": "action relevant prediction",
+         "hedged": false,
+         "endpoint_match": "exact"
+        },
+        "instruction": "Retain this full qualified statement; do not treat it as universal."
+       }
+      ],
+      "source_contexts": [],
+      "scope_differences": [],
+      "context_coverage": "not_recorded",
+      "interaction": {
+       "status": "not_applicable",
+       "reason": "Individual effects do not establish a joint interaction."
+      },
+      "assumptions": [
+       "Source terms denote compatible quantities and settings.",
+       "Composed source relationships are not causal identification."
+      ],
+      "scientific_validity": "not_established"
+     },
+     "plan_readiness": "needs_input",
+     "design": "resolve_first",
+     "novelty_kb": "no_overlap_found_in_snapshot",
+     "links": [
+      {
+       "source": "motion rewards",
+       "target": "action relevant prediction",
+       "status": "supported",
+       "counter": []
+      },
+      {
+       "source": "action relevant prediction",
+       "target": "motion planning",
+       "status": "supported",
+       "counter": []
+      }
+     ]
+    },
+    "source_warnings": [
+     "arxiv2612-19163v1-p0002: merged_words"
+    ]
+   }
+  ],
+  "survivors": 8,
+  "candidates_generated": 50,
+  "candidates_passed": {
+   "abductive": 23,
+   "deductive": 23,
+   "pre_thinker": 8
+  },
+  "candidates_rejected": {
+   "abductive:polysemous_hub": 4,
+   "abductive:unrelated_bridge": 23,
+   "pre_thinker:artefact": 6,
+   "pre_thinker:circular": 1,
+   "pre_thinker:single_source": 8
+  },
+  "relation_edges": 87,
+  "scoped_edges": 32,
+  "budget_used": {
+   "rounds": 1,
+   "candidates": 50,
+   "edges": 92,
+   "bytes": 50249,
+   "seconds": 0.381
+  },
+  "incomplete": false,
+  "stop_reason": null,
+  "shortage": {
+   "returned": 3,
+   "target_min": 8,
+   "reason": "Fewer candidates survived the filters than the target; the list is not padded."
+  },
+  "snapshot": {
+   "as_of": 1798554201,
+   "chunk_count": 120
+  },
+  "conceptual_frontier": {
+   "schema": "conceptual-frontier-v1",
+   "topic": "world model prediction",
+   "claim_status": "UNVERIFIED_HYPOTHESIS",
+   "promotion": "blocked",
+   "index_write": false,
+   "candidates": [
+    {
+     "question": "Could the relation 'constrains' connect 'world model prediction' to 'performance'?",
+     "subject": "world model prediction",
+     "relation": "constrains",
+     "object": "performance",
+     "status": "candidate",
+     "claim_status": "UNVERIFIED_HYPOTHESIS",
+     "evidence": [
+      {
+       "document_id": "arxiv2605-15477v3-p0002",
+       "quote": "Egocentric world models present a promising direction for enabling agents to predict and plan, but their performance is constrained by the limited availability of egocentric data and its inherent partial observability of humans' physical actions.",
+       "start": 0,
+       "end": 246,
+       "chunk_sha256": "7acb92a6833f6b47337587a26d368db82598c4d20c25f2325be46239eb004132"
+      },
+      {
+       "document_id": "arxiv2605-15477v3-p0002",
+       "quote": "Egocentric world models present a promising direction for enabling agents to predict and plan, but their performance is constrained by the limited availability of egocentric data and its inherent partial observability of humans' physical actions.",
+       "start": 0,
+       "end": 246,
+       "chunk_sha256": "7acb92a6833f6b47337587a26d368db82598c4d20c25f2325be46239eb004132"
+      }
+     ],
+     "counterevidence": [],
+     "rotation": 0
+    }
+   ],
+   "rotations": [
+    {
+     "rotation": [
+      "analogical",
+      "abductive",
+      "argumentation"
+     ],
+     "mapping": {
+      "source_subject": "limited availability of egocentric data",
+      "source_object": "performance",
+      "target_subject": "world model prediction",
+      "target_object": "performance",
+      "relation": "constrains",
+      "premise_ids": [
+       "807d039534744849",
+       "eb99eecb106a37a2"
+      ],
+      "alignment": 0.7911622568141488
+     },
+     "relative_fit": 1.0,
+     "argumentation": {
+      "accepted": [
+       "proposal"
+      ],
+      "rejected": [],
+      "query": "proposal",
+      "query_accepted": true
+     }
+    }
+   ],
+   "status": "completed",
+   "stop_reason": "rotation_complete",
+   "budget_usage": {
+    "rounds": 0,
+    "candidates": 122,
+    "edges": 18,
+    "bytes": 8985
+   },
+   "diagnostics": {
+    "source_rows": 24,
+    "relation_edges": 18,
+    "alignments_checked": 104,
+    "best_alignment": 0.7911622568141488,
+    "minimum_alignment": 0.75,
+    "accepted_mappings": 1
+   }
+  },
+  "source_quality": {
+   "checked_chunks": 2,
+   "flagged_chunks": 1,
+   "flagged_hypotheses": 3,
+   "by_issue": {
+    "merged_words": 1
+   }
+  }
+ },
+ "response_plan": {
+  "schema": "response-plan-v1",
+  "detail": "standard",
+  "explicit": false,
+  "mode": "existing_task",
+  "format": "prose",
+  "output_media": "text/markdown",
+  "sentence_budget": 3,
+  "item_budget": 8,
+  "requested_limits": {},
+  "content_query": "Frontier: world model prediction.",
+  "retrieval_budget": 5,
+  "flags": {
+   "long_response": false,
+   "expand_retrieval": false,
+   "extended_overview": false,
+   "table": false,
+   "bullets": false,
+   "numbered": false,
+   "report": false,
+   "html": false,
+   "markdown": true,
+   "template_requested": false
+  },
+  "reasons": [],
+  "budget_scope": "optional overview/list sentences; required proof is preserved",
+  "word_limit_enforced": false
+ },
+ "evidence_panel": {
+  "schema": "evidence-panel-v1",
+  "sources": [
+   {
+    "document_id": "arxiv2612-19163v1-p0002",
+    "excerpt": "On EgoDex, motion rewards improve action-relevant prediction over real-only training and naive generated-latent distillation.",
+    "role": "answer",
+    "start": 1540,
+    "end": 1665,
+    "chunk_sha256": "89d176b1c65bb888ce61c892211733fa4b7756d90f462b4a7d80d305549d04fb"
+   },
+   {
+    "document_id": "arxiv2612-13170v1-p0002",
+    "excerpt": "Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions.",
+    "role": "answer",
+    "start": 78,
+    "end": 213,
+    "chunk_sha256": "ac4ac511768441285970f096f2055915c0a905429dc0942e0dfcd3b2f0ebcf36"
+   }
+  ],
+  "calculations": []
+ }
+}

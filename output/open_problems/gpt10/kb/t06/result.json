@@ -1,0 +1,30 @@
+{
+ "tid": 6,
+ "topic": "adaptive inference compute",
+ "query": "(abs:\"test-time\" OR abs:\"inference-time\") AND (abs:compute OR abs:reasoning) AND (abs:adaptive OR abs:budget)",
+ "n_docs": 60,
+ "grade": "B",
+ "topic_document_share": 0.95,
+ "relations": 77,
+ "weak_relation_share": 0.273,
+ "status": "shortage",
+ "candidates_generated": 134,
+ "candidates_passed": {
+  "abductive": 83,
+  "deductive": 83,
+  "pre_thinker": 64
+ },
+ "n_hypotheses": 1,
+ "leads": [
+  {
+   "text": "increasing compute budget may affect Existing adaptive stopping methods through confidence.",
+   "lead_status": null,
+   "citations": [
+    "{'document_id': 'arxiv2502-13962v2-p0002', 'quote': 'We find that increasing compute budget at inference time not only helps models answer more questions correctly, but also increases confidence in correct responses.', 'start': 518, 'end': 681, 'chunk_sha256': '0cb8b15c8d11be5ed7f403e0c07dfa65f453bdc83ffc88c232fb4036f83f37b7', 'relation': 'increases', 'subject': 'increasing compute budget', 'object': 'confidence', 'hedged': False, 'origin': 'dependency_parse'}",
+    "{'document_id': 'arxiv2608-27964v1-p0002', 'quote': 'Existing adaptive stopping methods commonly rely on confidence, agreement, or answer stability, implicitly assuming that stronger current evidence indicates that further computation is unnecessary.', 'start': 185, 'end': 382, 'chunk_sha256': '995e244a518b76e94a52614f11d6bda46c89033ebf1bdc0bfcd9f8acf7b13918', 'relation': 'constrains', 'subject': 'confidence', 'object': 'Existing adaptive stopping methods', 'hedged': False, 'origin': 'dependency_parse'}"
+   ],
+   "novelty": null
+  }
+ ],
+ "seconds": 28.9
+}
