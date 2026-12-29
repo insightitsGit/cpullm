@@ -47,7 +47,7 @@ def build_cases():
     ("negative",neg+".",SENTINEL,"no"),
     ("if_satisfied",f"{pos} if {fact}.",fact+". "+SENTINEL,"yes"),
     ("if_contradicted",f"{pos} if {fact}.",negfact+". "+SENTINEL,None),
-    ("if_unknown",f"{pos} if {fact}.",SENTINEL,None),
+    ("if_unknown",f"{pos} if {fact}.",SENTINEL,"conditional"),
     ("negative_conditional",f"{neg} if {fact}.",fact+". "+SENTINEL,"no"),
     ("leading_if",f"If {fact}, {pos}.",fact+". "+SENTINEL,"yes"),
     ("only_if_not_converse",f"{pos} only if {fact}.",fact+". "+SENTINEL,None),
@@ -55,7 +55,7 @@ def build_cases():
     ("unless_defeated",f"{pos} unless {fact}.",fact+". "+SENTINEL,None),
     ("unless_unknown",f"{pos} unless {fact}.",SENTINEL,None),
     ("and_satisfied",f"{pos} if {fact} and {secondfact}.",fact+". "+secondfact+".","yes"),
-    ("and_missing",f"{pos} if {fact} and {secondfact}.",fact+". "+SENTINEL,None),
+    ("and_missing",f"{pos} if {fact} and {secondfact}.",fact+". "+SENTINEL,"conditional"),
     ("two_rule_chain",f"{pos} if {fact}. {fact} if {bridgefact}.",bridgefact+". "+SENTINEL,"yes"),
     ("contradiction",pos+". "+neg+".",SENTINEL,None),
    ]
