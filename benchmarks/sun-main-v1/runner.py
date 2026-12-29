@@ -70,12 +70,16 @@ def get_decision(r):
  return d if d in {"yes","no","conditional"} else None
 
 def check_evidence(r,source):
- for e in r.get("evidence") or []:
+ def check(e):
   if not isinstance(e,dict): return False
+  group=e.get("structural_group") or {}
+  spans=group.get("spans") or []
+  if spans: return all(check(x) for x in spans)
   a,b=e.get("start"),e.get("end")
-  if type(a) is not int or type(b) is not int or not 0<=a<b<=len(source): return False
-  if source[a:b]!=e.get("quote") or e.get("source_sha256")!=sha256(source.encode()).hexdigest(): return False
- return True
+  digest=e.get("source_sha256",e.get("chunk_sha256"))
+  return (type(a) is int and type(b) is int and 0<=a<b<=len(source)
+          and source[a:b]==e.get("quote") and digest==sha256(source.encode()).hexdigest())
+ return all(check(e) for e in (r.get("evidence") or []))
 
 def run_b0(c):
  goal=parse_goal(c["question"])
@@ -123,8 +127,10 @@ def main():
    try:
     r=dict(fn()); d=get_decision(r); proof=bool(r.get("proof_verified"))
     integrity=check_evidence(r,c["source"])
-    repeated=dict(fn()); same=(d,get_decision(repeated),r.get("status"),repeated.get("status"),proof,bool(repeated.get("proof_verified")),r.get("evidence") or [],repeated.get("evidence") or [])
-    deterministic=(same[0]==same[1] and same[2:6]==same[2:6] and same[6]==same[7])
+    repeated=dict(fn())
+    current=(d,r.get("status"),proof,r.get("evidence") or [])
+    replay=(get_decision(repeated),repeated.get("status"),bool(repeated.get("proof_verified")),repeated.get("evidence") or [])
+    deterministic=current==replay
     if not deterministic: repeats[name]+=1
     if not integrity: critical.append(dict(case=c["id"],system=name,failure="evidence_integrity"))
     if proof and d!=c["expected"]: critical.append(dict(case=c["id"],system=name,failure="false_or_wrong_proof",expected=c["expected"],actual=d))
