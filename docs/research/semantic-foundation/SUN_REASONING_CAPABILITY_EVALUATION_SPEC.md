@@ -149,10 +149,10 @@ This cohort is controlled synthetic ground-rule logic. It is not a held-out natu
 
 ## 11. Remaining competition stages
 
-The 600-case cohort is the first executable stage, not the end of the evaluation. The full competition requires:
+The executable competition now includes 600 controlled ground-logic cases, 14 natural-language diagnostic cases, and 40 frozen manually authored natural-language challenge cases. The next stages are:
 
-1. A separately authored, independently reviewed held-out natural-language cohort with minimal pairs, ambiguity, quantifier scope, negation, modality, identity, and multi-hop cases. Gold annotations must be frozen before scored runs.
-2. A formal-premise cohort where Main and SUN receive exactly the same pre-validated logical structures. This isolates inference capability from language interpretation.
+1. External independent review of the 40 challenge cases' gold structures, followed by a larger genuinely held-out natural-language benchmark.
+2. A formal-premise parity/regression control for the shared deductive kernel. This is not a separate Main-versus-SUN contest because both systems use the same registered deductive node.
 3. An end-to-end application cohort with identical authorized evidence snapshots, tenant/source scope, and configuration. Measure retrieval, interpretation, proof, abstention, latency, and resource use separately.
 4. Per-cohort paired comparisons and a final capability matrix. Do not combine the cohorts into a single score.
 
@@ -175,7 +175,7 @@ The next meaningful comparative work is to test the front ends and admission pat
 The first three-cohort execution completed successfully on 2026-12-29 with zero critical failures:
 - 600 controlled ground-logic cases: Main 87.3% exact accuracy and 80.0% coverage; SUN 100.0% exact accuracy and 100.0% coverage.
 - 14 natural-language diagnostic cases: Main 50.0% exact accuracy with no coverage on answerable cases; SUN 92.9% exact accuracy and 85.7% coverage.
-- 40 frozen natural-language challenge cases: Main 37.5% exact accuracy with no coverage on answerable cases; SUN 85.0% exact accuracy and 76.0% coverage.
+- 40 frozen natural-language challenge cases: Main 35.0% exact accuracy with no coverage on answerable cases; SUN 82.5% exact accuracy and 73.1% coverage.
 
 SUN proof soundness was 100.0% across the two natural-language cohorts and the controlled cohort. No false-positive proofs, evidence-integrity failures, or deterministic-repeat mismatches were observed. The 40-case challenge is manually authored and not externally independently annotated; it is not a statistically representative generalization estimate.
 
