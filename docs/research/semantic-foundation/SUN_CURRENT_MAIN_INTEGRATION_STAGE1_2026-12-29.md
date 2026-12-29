@@ -58,3 +58,22 @@ Verified in that run:
 The first contextual-binding CI attempt failed at collection because `semantic_hops` was not yet ported. Its missing dependencies were added, and the subsequent full stage-2 run passed. The failure and correction are preserved in CI history rather than hidden.
 
 Stage 3 now adds the post-engine semantic-node shadow adapter and its eligibility/integrity tests. That stage remains pending its own CI result.
+
+## Stage 3 update
+
+The post-engine SUN semantic-understanding adapter and its candidate-integrity tests are now ported. The current-main pipeline has the opt-in attachment point; the existing answer remains authoritative and SUN receipts remain `promotion=blocked`, `index_write=false`.
+
+Successful CI run: https://github.com/insightitsGit/cpullm/actions/runs/52544630186
+
+Verified:
+- compiler smoke tests passed;
+- logical compiler and contextual binding tests passed;
+- SUN semantic-node eligibility, source-integrity, and shadow-contract tests passed;
+- existing condition-binding and reasoning-context regressions passed;
+- pipeline import smoke test passed.
+
+One earlier stage-3 CI attempt included the entire `tests/test_pipeline.py` suite without its required PostgreSQL service. It produced 9 passes and 24 environment-related storage errors. This was not a SUN failure. The workflow now runs the existing DB-independent regression suites plus a pipeline import smoke test. A proper full pipeline run still needs the project's PostgreSQL test service configured.
+
+## Current decision
+
+The SUN compiler, scoped binding, and post-engine shadow adapter now build and pass the targeted current-main CI checks. The request route remains opt-in: no default flag was changed and no SUN candidate is promoted to the public answer. Before enabling it by default, add a matched end-to-end test with PostgreSQL and explicit protected-path coverage, then measure the runtime/resource impact. This is intentionally not a production-default switch.
