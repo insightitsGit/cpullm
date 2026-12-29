@@ -6,9 +6,9 @@ Status: first full three-cohort execution completed. Both production implementat
 
 - Repository: `insightitsGit/cpullm`
 - Branch: `research/sun-reasoning-evaluation`
-- Successful run: [GitHub Actions run #21](https://github.com/insightitsGit/cpullm/actions/runs/52538529925)
-- Run commit: `3fba1f7c124ea41a2cd9412950d682e4e9073ccf`
-- Artifact: [sun-main-competition-v1](https://github.com/insightitsGit/cpullm/actions/runs/52538529925/artifacts/18152905108)
+- Successful final run: [GitHub Actions run #24](https://github.com/insightitsGit/cpullm/actions/runs/52538713011)
+- Run commit: `48f66c3c2d5c4448a7712f426c5a06afcb4b1af0`
+- Artifact: [sun-main-competition-v1](https://github.com/insightitsGit/cpullm/actions/runs/52538713011/artifacts/18150369701)
 - Existing SUN regression controls: 75 passed, 659 subtests passed.
 - Competition runner: completed successfully; 0 critical failures.
 - Each arm was run twice per case. All repeats were deterministic.
@@ -54,18 +54,18 @@ SUN produced six correct verified proofs and abstained correctly on all seven ca
 
 | Metric | B0 direct-match | Main (M) | SUN (S) |
 |---|---:|---:|---:|
-| Exact decision accuracy | 37.5% | 37.5% | **85.0%** |
-| Coverage on 25 decidable cases | 0.0% | 0.0% | **76.0%** |
+| Exact decision accuracy | 35.0% | 35.0% | **82.5%** |
+| Coverage on 26 decidable cases | 0.0% | 0.0% | **73.1%** |
 | Proof soundness | n/a | n/a | **100.0%** |
-| Proof completeness | 0.0% | 0.0% | **76.0%** |
+| Proof completeness | 0.0% | 0.0% | **73.1%** |
 | False-positive proofs | 0 | 0 | 0 |
-| Correct abstentions | 15/15 | 15/15 | 15/15 |
+| Correct abstentions | 14/14 | 14/14 | 14/14 |
 | Repeat mismatches | 0 | 0 | 0 |
 
-SUN produced 19 correct verified proofs out of 25 answerable cases and abstained on all 15 cases where abstention was expected. The six misses were:
+SUN produced 19 correct verified proofs out of 26 answerable cases and abstained on all 14 cases where abstention was expected. The seven misses were:
 - three dispatcher/route/cargo cases rejected as `unresolved_source_language`;
 - one conditional appeal case where an irrelevant but unsupported scenario sentence caused `unresolved_language`;
-- one positive named-witness case involving “my colleague Neda” rejected as `unresolved_language`;
+- two named-witness cases involving “my colleague Neda” rejected as `unresolved_language` (the positive case and the case with an additional compatible customer role);
 - one future-eligibility case rejected as `unresolved` despite enabling the documented modal-binding flag.
 
 Main and B0 abstained on all 25 answerable challenge cases. SUN's misses were safe abstentions, not false proofs. The named-witness and future-modality results are useful targets for future evaluation, but SUN remains frozen for this benchmark.
