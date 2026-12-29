@@ -155,3 +155,9 @@ The 600-case cohort is the first executable stage, not the end of the evaluation
 2. A formal-premise cohort where Main and SUN receive exactly the same pre-validated logical structures. This isolates inference capability from language interpretation.
 3. An end-to-end application cohort with identical authorized evidence snapshots, tenant/source scope, and configuration. Measure retrieval, interpretation, proof, abstention, latency, and resource use separately.
 4. Per-cohort paired comparisons and a final capability matrix. Do not combine the cohorts into a single score.
+
+## 12. First competition result
+
+The first paired run completed successfully on 2026-12-29. The 600-case controlled cohort scored 87.3% exact decision accuracy for Main and 100.0% for SUN. Main covered 80.0% of the 380 decidable cases; SUN covered 100.0%. Both systems had 100.0% proof soundness among emitted proofs, zero false-positive proofs, zero evidence-integrity failures, and deterministic repeated outputs. SUN's 14-case natural-language diagnostic cohort scored 92.9% exact accuracy with 85.7% coverage on decidable cases and one safe abstention on a named-identity case. Main scored 50.0% and abstained on all seven answerable diagnostic cases. These natural-language results are diagnostic only, not a held-out generalization estimate.
+
+The comparison shows SUN's current incremental advantage is primarily richer semantic compilation and reasoning admission. Main and SUN share the lower-level proof verification routine and registered deductive node. The full audit, metrics, and limitations are documented in [SUN_MAIN_COMPETITION_AUDIT_2026-12-29.md](SUN_MAIN_COMPETITION_AUDIT_2026-12-29.md).
