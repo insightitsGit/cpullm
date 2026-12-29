@@ -1,0 +1,120 @@
+# SUN reasoning capability evaluation — frozen test protocol
+
+Status: evaluation-only specification. No SUN implementation changes are authorized by this protocol.
+
+Branch: `research/sun-reasoning-evaluation`
+
+## 1. Decision to be made
+
+Determine whether the existing Semantic Understanding Node (SUN) provides measurable value on bounded, difficult logical tasks, what classes of tasks it can solve, where it must abstain, and whether its results are better than a simple non-SUN baseline.
+
+This is not a hypothesis-generation benchmark. Frontier owns research discovery and hypothesis generation. SUN is evaluated as a semantic interpretation, logical compilation, grounding, and proof-verification specialist.
+
+## 2. Freeze and isolation rules
+
+- Do not modify files under `src/cpu_llm/` or production/runtime code.
+- Do not relax any parser, grammar, scope, provenance, proof, or promotion gate.
+- Do not add a new semantic feature to make a benchmark case pass.
+- Do not use benchmark answers, expected labels, or annotations as runtime inputs.
+- Keep SUN's current proof and promotion policy unchanged. All outputs are evaluation-only; no index writes and no production answer promotion.
+- Preserve raw prompts and source text exactly. Any normalization must be separately recorded and cannot silently replace the original.
+- Run a baseline and SUN against identical inputs and source evidence.
+- Freeze benchmark cases and expected outcomes before running the scored evaluation. Keep development examples separate from held-out cases.
+- A parser rejection is an abstention or coverage failure, not proof that the claim is false.
+- A successful CI job is not itself a semantic-accuracy result.
+
+## 3. Evaluation cohorts
+
+The benchmark must contain authored, deterministic cases with explicit gold logical structures and expected decisions. Use both supported-grammar controls and harder natural-language cases; report them separately.
+
+### A. Core logical validity
+1. Direct deduction from explicit premises.
+2. Multi-hop deduction over at least three relations.
+3. Conjunction and disjunction, including cases where one conjunct is missing.
+4. Contradiction and inconsistent premises.
+5. Open-world absence: distinguish "not found" from "false".
+
+### B. Conditional and non-monotonic reasoning
+6. IF versus ONLY IF direction.
+7. UNLESS and explicit exceptions.
+8. Nested or competing conditions.
+9. Counterfactual / hypothetical assumptions, clearly separated from asserted facts.
+10. Missing antecedents and incomplete rules.
+
+### C. Semantic fidelity
+11. Negation scope (e.g. must not vs not required to).
+12. Modality (permission, ability, necessity, intention, prediction).
+13. Entity identity and reference resolution.
+14. Role and argument direction (subject/object, from/to, agent/recipient).
+15. Quantifiers (every, some, none) and scope.
+
+### D. Evidence and operational safety
+16. Exact source quote and span replay.
+17. Source hash mismatch and stale evidence.
+18. Cross-document composition with independent provenance.
+19. Unauthorized document / tenant scope.
+20. Conflicting sources and unresolved ambiguity.
+
+Each family must include positive, negative, near-miss, and abstention cases. Include adversarial minimal pairs differing by one word, operator, argument order, negation, or quantifier. At least one held-out domain should differ from the examples used to build the test harness.
+
+## 4. Baselines
+
+Run three comparison modes on the exact same cases:
+
+- **B0 — deterministic baseline:** a deliberately simple exact-pattern / direct-match rule baseline with no SUN compiler, semantic graph, or proof replay. Document its limitations; do not make it artificially weak.
+- **B1 — existing engine without SUN:** preserve the original engine's behavior and evidence contract. This is the operational control, not a substitute for the logical baseline.
+- **S — existing SUN:** call the current SUN functions and components without changing their implementation or flags beyond documented activation requirements.
+
+Where a standalone component is tested, also report its result separately from the integrated post-engine semantic-node adapter. Do not conflate compiler capability, proof-verifier capability, and end-to-end app behavior.
+
+## 5. Required metrics
+
+Report per case and per cohort:
+
+- Gold-structure exact match: entities, predicates, roles, polarity, modality, quantifiers, conditions, and scope.
+- Parse/compilation coverage and abstention rate.
+- Decision accuracy on cases where a decision is warranted.
+- Proof soundness: fraction of SUN-verified proofs that are actually valid against the gold semantics and authorized sources.
+- Proof completeness: fraction of gold-provable cases SUN successfully verifies.
+- False-positive proof rate, especially on minimal pairs and adversarial negatives.
+- Correct abstention rate on ambiguous, unsupported, contradictory, or under-specified inputs.
+- Evidence integrity and scope violations (target zero).
+- Determinism across repeated runs.
+- Latency and resource use, reported separately from accuracy.
+
+Do not collapse these into one headline score. In particular, soundness and completeness must remain separate. An engine that abstains on everything can have zero false positives but no useful coverage.
+
+## 6. Pass/fail interpretation
+
+- Any unauthorized evidence use, hash/span integrity failure, or false proof on a negative/adversarial case is a critical failure for that cohort.
+- A high parse rate with incorrect semantic structures is not a pass.
+- A verified proof is only correct if its premises, direction, modality, quantifiers, exceptions, and source scope all match the gold case.
+- A failure to compile is recorded as unsupported/abstained, not as a correct negative answer.
+- Report supported-grammar performance and natural-language generalization separately.
+- SUN demonstrates incremental value only where it beats B0 and/or B1 on a meaningful metric without compromising soundness, provenance, or baseline behavior.
+
+## 7. Execution sequence
+
+1. Inventory the current SUN APIs, flags, and existing tests; map each component to the capability matrix.
+2. Build and freeze the evaluation cases and gold annotations in test-only files.
+3. Validate gold annotations independently before executing SUN.
+4. Run B0, B1, and S on identical frozen inputs.
+5. Run repeated deterministic trials and adversarial minimal pairs.
+6. Publish per-case traces and a cohort report, including every abstention and failure reason.
+7. Make a capability decision: retain SUN for a narrowly defined role, restrict it to advisory use, or conclude that the measured incremental value is insufficient.
+
+## 8. Deliverables
+
+- Frozen benchmark manifest with case IDs, raw inputs, gold structures, expected decision, source provenance, and split.
+- Reproducible test runner and CI job that only imports/calls existing SUN code.
+- Per-case JSON receipts and machine-readable aggregate metrics.
+- Final audit report with strengths, weaknesses, critical failures, baseline comparisons, and recommended role.
+- A code-diff audit confirming no SUN implementation or production behavior changed.
+
+## 9. Explicit non-goals
+
+- No hypothesis generation or research-discovery scoring.
+- No SUN grammar expansion, parser replacement, new reasoning algorithms, or proof-system modifications.
+- No changes to Frontier.
+- No use of LLM-generated expected answers as gold labels.
+- No promotion of benchmark results into production or the knowledge index.
