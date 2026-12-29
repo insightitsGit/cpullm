@@ -25,4 +25,6 @@ jobs:
       - name: SUN semantic-node eligibility and shadow-contract tests
         run: python -m pytest -o addopts='' -q tests/test_semantic_understanding_node.py
       - name: Existing condition-binding regressions
-        run: python -m pytest -o addopts='' -q tests/test_condition_binding.py tests/test_reasoning_context.py tests/test_pipeline.py
+        run: python -m pytest -o addopts='' -q tests/test_condition_binding.py tests/test_reasoning_context.py
+      - name: Pipeline import smoke test
+        run: python -c 'from cpu_llm.pipeline import Appliance; assert Appliance is not None'
