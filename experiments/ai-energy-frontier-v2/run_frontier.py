@@ -126,6 +126,10 @@ def main() -> int:
     # Complete the research pipeline in one invocation: freeze the Frontier
     # receipt, then run the provenance-first SUN evaluator against the same
     # immutable run directory. The adapter is read-only and research-only.
+    # Make the repository package import explicit when this file is run
+    # directly by path (Python otherwise places only this script directory
+    # at sys.path[0]).
+    sys.path.insert(0, str(ROOT))
     from tools.research.open_problems import normalize_frontier_for_sun
     sys.argv = [
         "normalize_frontier_for_sun.py",
