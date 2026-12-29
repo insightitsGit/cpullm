@@ -3,10 +3,20 @@
 Re-run the 2x2 factorial (selection bias x finite sampling) from the GMM prototype on a real
 generative model, reusing the Discovery #5 VAE/MNIST recursive-collapse harness.
 
-  A selection bias  (off/on): on = when forming the next generation, keep only the lower-half
-                               reconstruction-error (=VAE-"likely") synthetic samples.
-  B finite sampling (off/on): on = small per-generation set (M_small) vs off (M_big). Replacement
-                               regime (no fresh real data) in all cells, matching the prototype.
+  A replacement pressure (off/on): on = gamma=0 (replace); off = gamma=GAMMA_ANCHOR fresh-real each
+                               generation. (Canonical VAE collapse driver, Disc#5.)
+  B finite sampling      (off/on): on = small per-generation set (M_small); off = M_big.
+
+Design notes (why this differs from the GMM prototype's selection x finite-sampling pair):
+ - MATCHED gen-0: ALL cells train generation 0 on the SAME M_big real sample, so every cell starts
+   from the same diversity; accelerators act only from gen 1. (Removes the finite-sampling gen-0
+   confound: a small-M VAE starts already undersampled.)
+ - The prototype's "selection bias (keep low-reconstruction-error samples)" does NOT transfer: in a
+   VAE those are the clean digit prototypes, so that filter PRESERVES modes (wrong sign). We instead
+   cross the two accelerators that are genuine collapse drivers in a VAE with the correct sign:
+   replacement pressure and finite sampling. This tests whether the saturation thesis GENERALIZES
+   across model classes and accelerator pairs, not whether the identical pair reproduces.
+ - GAMMA_ANCHOR is set so the no-accelerator baseline stays stable (headroom to measure).
 
 Collapse metric: effective digit modes = exp(entropy of frozen-classifier class distribution),
 measured on KGEN generated samples; collapse = eff(gen0) - eff(genLast). Interaction =
@@ -30,11 +40,12 @@ import vae_collapse as vc   # reuse VAE, train_vae, sample_vae, Clf, train_class
 OUT = ROOT / "output" / "open_problems" / "gpt10" / "collapse_interaction"
 DEV = "cpu"
 
-M_BIG = 3000
-M_SMALL = 600
-GEN = 8
-EPOCHS = 12
+M_BIG = 4000
+M_SMALL = 800
+GEN = 7
+EPOCHS = 16
 KGEN = 2000
+GAMMA_ANCHOR = 0.15   # fresh-real anchor when replacement-pressure is OFF (keeps baseline stable)
 SEEDS = [1, 2, 3, 4, 5, 6]
 
 
@@ -49,24 +60,23 @@ def eff_modes(metrics):
     return float(np.exp(metrics["entropy"]))   # entropy already over the 10 classes
 
 
-def run(selection, small_sample, X, clf, seed):
+def run(replace_pressure, small_sample, X, clf, seed):
     rng = np.random.default_rng(seed)
-    m = M_SMALL if small_sample else M_BIG
-    data = X[rng.choice(len(X), m, replace=False)]
+    gamma = 0.0 if replace_pressure else GAMMA_ANCHOR
+    m_next = M_SMALL if small_sample else M_BIG     # per-generation size from gen 1
+    data = X[rng.choice(len(X), M_BIG, replace=False)]   # MATCHED gen-0: all cells start identical
     traj = []
     for g in range(GEN):
         vae = vc.train_vae(data, EPOCHS, seed * 100 + g)
         samp = vc.sample_vae(vae, KGEN, seed * 100 + g)
         traj.append(eff_modes(vc.collapse_metrics(clf, samp)))
-        factor = 3 if selection else 1
-        syn = vc.sample_vae(vae, m * factor, seed * 100 + g + 1)
-        if selection:
-            err = recon_error(vae, syn)
-            keep = np.argsort(err)[: m]          # lowest reconstruction error = VAE-"likely"
-            syn = syn[keep]
+        syn = vc.sample_vae(vae, m_next, seed * 100 + g + 1)
+        nr = int(round(gamma * m_next))             # fresh-real anchor
+        if nr > 0:
+            real = X[rng.choice(len(X), nr, replace=False)]
+            data = np.concatenate([real, syn[: m_next - nr]])
         else:
-            syn = syn[:m]
-        data = syn                                # pure replacement
+            data = syn                               # replacement pressure on
     return traj
 
 
@@ -78,42 +88,56 @@ def main():
     cells = {"neither": (False, False), "A_only": (True, False),
              "B_only": (False, True), "both": (True, True)}
     res = {"meta": dict(M_big=M_BIG, M_small=M_SMALL, GEN=GEN, EPOCHS=EPOCHS, KGEN=KGEN,
-                        seeds=SEEDS, A="selection_bias(low_recon_err)", B="finite_sampling",
+                        seeds=SEEDS, gamma_anchor=GAMMA_ANCHOR, matched_gen0=True,
+                        A="replacement_pressure(gamma0)", B="finite_sampling",
                         metric="eff_modes=exp(entropy of frozen-clf classes)"), "runs": {}}
-    lost = {c: [] for c in cells}
+    # two collapse metrics per cell per seed:
+    #   endpoint = eff(gen0) - eff(genLast)   [floor-bounded once a cell fully collapses]
+    #   aucloss  = eff(gen0) - mean(eff over gens 1..end)   [trajectory/rate; floor-robust]
+    endp = {c: [] for c in cells}
+    aucl = {c: [] for c in cells}
     for c, (sel, low) in cells.items():
         res["runs"][c] = []
         for s in SEEDS:
             traj = run(sel, low, X, clf, s)
             res["runs"][c].append(traj)
-            lost[c].append(traj[0] - traj[-1])
-            print(f"  {c} seed{s}: eff {traj[0]:.2f}->{traj[-1]:.2f}  lost={traj[0]-traj[-1]:.2f}  "
-                  f"({time.time()-t0:.0f}s)", flush=True)
+            endp[c].append(traj[0] - traj[-1])
+            aucl[c].append(traj[0] - float(np.mean(traj[1:])))
+            print(f"  {c} seed{s}: eff {traj[0]:.2f}->{traj[-1]:.2f}  endp={endp[c][-1]:.2f} "
+                  f"aucloss={aucl[c][-1]:.2f}  ({time.time()-t0:.0f}s)", flush=True)
             (OUT / "VAE_HARDEN.json").write_text(json.dumps(res))
-        print(f"  == {c}: mean eff_lost={np.mean(lost[c]):.2f}  ({time.time()-t0:.0f}s)", flush=True)
-    base = np.array(lost["neither"], float)
-    dA = np.array(lost["A_only"], float) - base
-    dB = np.array(lost["B_only"], float) - base
-    dAB = np.array(lost["both"], float) - base
-    inter = dAB - (dA + dB)
-    rng = np.random.default_rng(0)
-    boot = [inter[rng.integers(0, len(inter), len(inter))].mean() for _ in range(5000)]
-    ci = (float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5)))
+        print(f"  == {c}: endp={np.mean(endp[c]):.2f} aucloss={np.mean(aucl[c]):.2f}  "
+              f"({time.time()-t0:.0f}s)", flush=True)
+
+    def interaction(metric):
+        base = np.array(metric["neither"], float)
+        dA = np.array(metric["A_only"], float) - base
+        dB = np.array(metric["B_only"], float) - base
+        dAB = np.array(metric["both"], float) - base
+        inter = dAB - (dA + dB)
+        rng = np.random.default_rng(0)
+        boot = [inter[rng.integers(0, len(inter), len(inter))].mean() for _ in range(5000)]
+        ci = (float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5)))
+        return dict(means={c: float(np.mean(metric[c])) for c in cells},
+                    dA=float(dA.mean()), dB=float(dB.mean()), dAB=float(dAB.mean()),
+                    additive_prediction=float(dA.mean() + dB.mean()),
+                    interaction_mean=float(inter.mean()), interaction_ci95=ci,
+                    verdict=("super-additive (overturns prototype)" if ci[0] > 0 else
+                             "sub-additive (confirms prototype)" if ci[1] < 0 else "additive/null"))
+
     res["summary"] = dict(
-        mean_eff_lost={c: float(np.mean(lost[c])) for c in cells},
-        dA=float(dA.mean()), dB=float(dB.mean()), dAB=float(dAB.mean()),
-        additive_prediction=float(dA.mean() + dB.mean()),
-        interaction_mean=float(inter.mean()), interaction_ci95=ci,
-        verdict=("super-additive (overturns prototype)" if ci[0] > 0 else
-                 "sub-additive (confirms prototype)" if ci[1] < 0 else "additive/null"),
+        primary="aucloss (trajectory; floor-robust)",
+        endpoint=interaction(endp), aucloss=interaction(aucl),
         n_seeds=len(SEEDS), runtime_s=round(time.time() - t0, 1))
     (OUT / "VAE_HARDEN.json").write_text(json.dumps(res, indent=1))
-    s = res["summary"]
-    print("\n=== VAE/MNIST INTERACTION ===", flush=True)
-    print(f"  dA={s['dA']:.2f} dB={s['dB']:.2f} additive_pred={s['additive_prediction']:.2f} "
-          f"dAB={s['dAB']:.2f}", flush=True)
-    print(f"  interaction={s['interaction_mean']:.2f} 95%CI {s['interaction_ci95']}", flush=True)
-    print(f"  VERDICT: {s['verdict']}  ({s['runtime_s']}s)", flush=True)
+    for name in ("endpoint", "aucloss"):
+        s = res["summary"][name]
+        print(f"\n=== VAE/MNIST INTERACTION [{name}] ===", flush=True)
+        print(f"  dA={s['dA']:.2f} dB={s['dB']:.2f} additive_pred={s['additive_prediction']:.2f} "
+              f"dAB={s['dAB']:.2f}", flush=True)
+        print(f"  interaction={s['interaction_mean']:.2f} 95%CI {s['interaction_ci95']}  "
+              f"VERDICT: {s['verdict']}", flush=True)
+    print(f"  (runtime {res['summary']['runtime_s']}s)", flush=True)
 
 
 if __name__ == "__main__":
