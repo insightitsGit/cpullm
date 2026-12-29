@@ -128,6 +128,10 @@ def main():
         gate_thr = float(next(a.split("=", 1)[1] for a in sys.argv if a.startswith("--gate=")))
     except StopIteration:
         gate_thr = 0.70
+    try:
+        validation_topic = next(a.split("=", 1)[1] for a in sys.argv if a.startswith("--validation-topic="))
+    except StopIteration:
+        validation_topic = topic
 
     from cpu_llm.pipeline import Appliance
     from cpu_llm.documents import SourceDocument, chunks_for, open_source
@@ -154,10 +158,11 @@ def main():
         print(f"ingested {len(arts)} docs / {len(chunk_bundle)} chunks into namespace {ns}; validating KB (coverage gate)...")
 
         # --- KB validation gate: Frontier is starved when the corpus is off-topic (see KB_VALIDATION). ---
-        rep = app.validate_kb(topic)
+        rep = app.validate_kb(validation_topic)
         er = rep["engine_readiness"]
         cov, rel = er["topic_document_share"], er["relations"]
-        gate = {"topic": topic, "query": query, "n": len(arts), "grade": rep["grade"],
+        gate = {"topic": topic, "validation_topic": validation_topic, "query": query,
+                "n": len(arts), "grade": rep["grade"],
                 "topic_document_share": cov, "relations": rel,
                 "weak_relation_share": er["weak_relation_share"], "threshold": gate_thr,
                 "pass": bool(cov is not None and cov >= gate_thr), "forced": force}
