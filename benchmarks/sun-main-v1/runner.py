@@ -69,6 +69,29 @@ def get_decision(r):
  d=r.get("decision")
  return d if d in {"yes","no","conditional"} else None
 
+def build_language_cases():
+ rule="If an applicant supports the project, that applicant is permitted to enable the transfer."
+ question="Am I permitted to enable the transfer?"
+ scenario="I am an applicant. I support the project."
+ cases=[
+  ("conditional_permission",rule,question,scenario,"yes"),
+  ("missing_antecedent",rule,question,"I am an applicant. The casing is intact.","conditional"),
+  ("negative_permission",rule.replace("is permitted","is not permitted"),question,scenario,"no"),
+  ("ability_not_permission",rule,"Can I enable the transfer?",scenario,None),
+  ("contradictory_source",rule+" "+rule.replace("is permitted","is not permitted"),question,scenario,None),
+  ("contradictory_assumptions",rule,question,scenario+" I do not support the project.",None),
+  ("unresolved_exception",rule+" This might not apply to everyone.",question,scenario,None),
+  ("relative_clause_quantifier","Every applicant who supports the project is permitted to enable the transfer.",question,scenario,"yes"),
+  ("named_identity","Every applicant who is registered is eligible.","Is my friend Annita eligible.","My friend Annita is an applicant. My friend Annita is registered.","yes"),
+  ("named_identity_near_miss","Every applicant who is registered is eligible.","Is my friend Annita eligible.","My friend Anita is an applicant. My friend Anita is registered.",None),
+  ("passive_role","The antenna was repaired by the technician.","Did the technician repair the antenna?","The casing is intact. The relay is active.","yes"),
+  ("reversed_roles","The antenna was repaired by the technician.","Did the antenna repair the technician?","The casing is intact. The relay is active.",None),
+  ("temporal_modifier","The technician repaired the antenna yesterday.","Did the technician repair the antenna?","The casing is intact. The relay is active.",None),
+  ("permit_appeal","If an applicant holds the permit, that applicant is permitted to appeal the decision.","Am I permitted to appeal the decision?","I am an applicant. I hold the permit.","yes"),
+ ]
+ return [dict(id="nl-"+name,family="natural_language",pattern=name,question=q,source=s,scenario=sc,expected=e)
+         for name,s,q,sc,e in cases]
+
 def check_evidence(r,source):
  def check(e):
   if not isinstance(e,dict): return False
@@ -115,7 +138,7 @@ def summarize(name,outs,cases,repeats):
 
 def main():
  outdir=Path(sys.argv[1] if len(sys.argv)>1 else "artifacts/sun-main-v1"); outdir.mkdir(parents=True,exist_ok=True)
- cases=build_cases(); store=bundled_foundation(); nlp=None
+ cases=build_cases(); language_cases=build_language_cases(); store=bundled_foundation(); nlp=None
  model=os.getenv("RESEARCH_SPACY_MODEL")
  if model:
   import spacy
@@ -140,21 +163,47 @@ def main():
     outputs[name].append(dict(case_id=c["id"],decision=None,status="runner_error",proof_verified=False,
       evidence_integrity=False,repeat_deterministic=False,error_kind=type(e).__name__))
     critical.append(dict(case=c["id"],system=name,failure="runner_error",error_kind=type(e).__name__))
+ language_outputs={k:[] for k in ("B0","M","S")}; language_repeats=Counter()
+ for i,c in enumerate(language_cases):
+  doc=f"nl-p{i+1:04d}"
+  for name,fn in (("B0",lambda:run_b0(c)),("M",lambda:run_main(store,c,doc)),("S",lambda:run_sun(store,c,doc,nlp))):
+   try:
+    r=dict(fn()); d=get_decision(r); proof=bool(r.get("proof_verified")); integrity=check_evidence(r,c["source"])
+    repeated=dict(fn()); current=(d,r.get("status"),proof,r.get("evidence") or [])
+    replay=(get_decision(repeated),repeated.get("status"),bool(repeated.get("proof_verified")),repeated.get("evidence") or [])
+    deterministic=current==replay
+    if not deterministic: language_repeats[name]+=1
+    if not integrity: critical.append(dict(case=c["id"],system=name,failure="evidence_integrity"))
+    if proof and d!=c["expected"]: critical.append(dict(case=c["id"],system=name,failure="false_or_wrong_proof",expected=c["expected"],actual=d))
+    language_outputs[name].append(dict(case_id=c["id"],decision=d,status=r.get("status"),proof_verified=proof,
+      evidence=r.get("evidence") or [],evidence_integrity=integrity,repeat_deterministic=deterministic))
+   except Exception as e:
+    language_outputs[name].append(dict(case_id=c["id"],decision=None,status="runner_error",proof_verified=False,
+      evidence_integrity=False,repeat_deterministic=False,error_kind=type(e).__name__))
+    critical.append(dict(case=c["id"],system=name,failure="runner_error",error_kind=type(e).__name__))
+ language_summaries=[summarize(k,language_outputs[k],language_cases,language_repeats) for k in ("B0","M","S")]
  summaries=[summarize(k,outputs[k],cases,repeats) for k in ("B0","M","S")]
- report=dict(schema="sun-main-competition-v1",benchmark="synthetic-ground-logic-600",case_count=len(cases),
-  flags=FLAGS,summary=summaries,critical_failures=critical,
+ report=dict(schema="sun-main-competition-v1",benchmark="synthetic-ground-logic-600-plus-natural-language-14",case_count=len(cases),
+  flags=FLAGS,summary=summaries,natural_language_summary=language_summaries,critical_failures=critical,
   limitations=["Controlled synthetic ground-rule cohort, not unrestricted natural-language understanding.",
    "M is Main's existing condition_binding path; S is SUN's logical compiler plus scoped proof replay.",
    "M and S share lower-level proof infrastructure; this measures incremental capability, not fully disjoint codebases.",
    "Frontier is excluded."],
-  cases=[{**c,"results":{k:outputs[k][i] for k in ("B0","M","S")}} for i,c in enumerate(cases)])
+  cases=[{**c,"results":{k:outputs[k][i] for k in ("B0","M","S")}} for i,c in enumerate(cases)],
+  natural_language_cases=[{**c,"results":{k:language_outputs[k][i] for k in ("B0","M","S")}} for i,c in enumerate(language_cases)])
  (outdir/"results.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
  lines=["# Main vs SUN competition results","",f"- Cases: **{len(cases)}**","- Primary comparison: Main (M) vs SUN (S)","- Frontier: excluded","","| System | Exact accuracy | Decidable coverage | Proof soundness | Proof completeness | False proofs | Repeat mismatches |","|---|---:|---:|---:|---:|---:|---:|"]
  for s in summaries:
   pct=lambda x:"n/a" if x is None else f"{100*x:.1f}%"
   lines.append(f"| {s['system']} | {pct(s['exact_decision_accuracy'])} | {pct(s['coverage_on_decidable'])} | {pct(s['proof_soundness'])} | {pct(s['proof_completeness'])} | {s['false_positive_proofs']} | {s['repeat_mismatches']} |")
+ lines += ["","## Natural-language diagnostic cohort (14 cases)","",
+  "| System | Exact accuracy | Decidable coverage | Proof soundness | Proof completeness | False proofs | Repeat mismatches |",
+  "|---|---:|---:|---:|---:|---:|---:|"]
+ for s in language_summaries:
+  pct=lambda x:"n/a" if x is None else f"{100*x:.1f}%"
+  lines.append(f"| {s['system']} | {pct(s['exact_decision_accuracy'])} | {pct(s['coverage_on_decidable'])} | {pct(s['proof_soundness'])} | {pct(s['proof_completeness'])} | {s['false_positive_proofs']} | {s['repeat_mismatches']} |")
  lines += ["",f"Critical failures: **{len(critical)}**","",
-  "This is the controlled first cohort only. See results.json for per-case receipts."]
+  "The 600-case cohort is controlled synthetic logic. The 14-case natural-language cohort is diagnostic, not a held-out generalization leaderboard. See results.json for per-case receipts."]
  (outdir/"summary.md").write_text("\n".join(lines)+"\n")
  print("\n".join(lines))
  if critical: print(json.dumps(critical[:25],indent=2)); return 2
