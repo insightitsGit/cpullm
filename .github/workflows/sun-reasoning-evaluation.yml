@@ -52,7 +52,7 @@ jobs:
             tests/test_logical_compiler.py \
             tests/test_condition_binding.py \
             tests/test_semantic_query_graph.py
-      - name: Run paired Main vs SUN competition (600 controlled + 14 natural-language diagnostic cases)
+      - name: Run paired Main vs SUN competition (600 controlled + 14 diagnostic + 40 frozen challenge cases)
         run: |
           python benchmarks/sun-main-v1/runner.py artifacts/sun-main-v1
       - name: Upload per-case competition receipts
