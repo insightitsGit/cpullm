@@ -39,6 +39,30 @@ Relevant existing modules:
 
 These components are related but not interchangeable. In particular, channel activation is not node selection, a specialist candidate is not permission to execute, and a requested flag is not proof that its node ran.
 
+
+## 2A. Implementation boundary discovered during repository audit
+
+The existing `src/cpu_llm/semantic_understanding_node.py` is **not** the pre-routing semantic compiler described in this proposal. Its current integration has two distinct entry points:
+
+- `Appliance.semantic_understanding(...)` runs the trusted standalone specialist and returns a read-only shadow receipt.
+- `attach_semantic_understanding(...)` is called near the end of `Appliance.ask()`, after ordinary response finalization and any authorized fallback. It is eligible only for a narrow subset of unresolved, non-specialist turns. It does not participate in the initial request planner, trigger computation, or graph-node selection.
+
+The existing node's receipt validation, source-scope checks, proof replay, promotion block, and `index_write=False` invariants must remain intact. It must not be repurposed as a routing classifier or moved earlier in the pipeline merely to satisfy this design.
+
+Accordingly, the proposed typed request compiler is a **new, separate component** until the repository demonstrates an existing implementation with that exact contract. It must consume the already-admitted and normalized request, produce a deterministic typed interpretation without source retrieval or mutation, and return no execution authority. The routing adapter may consume only that validated interpretation and may only propose registered capabilities. The existing SUN specialist remains a separate post-engine evidence/verification path.
+
+This means the current repository is at the design stage for SUN-assisted routing: the semantic request schema, compiler, adapter, executable benchmark, and routing comparison have not yet been implemented. Existing SUN proof/receipt tests are not evidence that these routing components exist.
+
+## 2B. Required implementation sequence
+
+1. Specify and validate a versioned semantic-request schema independently of the current post-engine SUN receipt schema.
+2. Implement a deterministic, side-effect-free compiler interface with explicit abstention for ambiguity, unsupported scope, and malformed input. Do not call the existing retrieval/proof provider from this interface.
+3. Implement a versioned mapping from validated semantic intents to registered capability candidates. It may not create API options or bypass `FLAG_BINDINGS`, guard, ACL, strict-evidence, holds, or node-level authorization.
+4. Add unit tests for negation, quoted/fenced text, capability mentions, conditionals, exceptions, modality, quantifier scope, passive roles, temporal scope, compound dependencies, ambiguity, malformed receipts, and determinism.
+5. Build the offline three-arm benchmark before adding any pre-routing pipeline hook. First compare the compiler and mapping in isolation against a frozen, adjudicated corpus.
+6. Only after offline acceptance, add a feature-flagged shadow observation point after admission/normalization and before existing trigger evaluation. It must not modify the request, flags, graph, answer, or source index.
+7. Consider assisted routing only after a separate approval and a second set of tests proving that the existing flag contract remains the sole execution authority.
+
 ## 3. Proposed SUN semantic output
 
 SUN should produce a versioned semantic request representation. The initial schema should be conservative and explicit:
