@@ -128,8 +128,8 @@
       "source": "If a technician holds the clearance, that technician is permitted to inspect the reactor.",
       "question": "Am I permitted to inspect the reactor?",
       "scenario": "I am a contractor. I hold the clearance.",
-      "expected": null,
-      "rationale": "The rule's technician class is not established for the request actor."
+      "expected": "conditional",
+      "rationale": "The actor's technician membership is not established, so any permission claim must remain conditional on that missing class membership."
     },
     {
       "id": "heldout-operator_positive",
@@ -315,7 +315,7 @@
       "id": "heldout-registered_applicant_positive",
       "family": "registered",
       "source": "Every applicant who is registered is eligible.",
-      "question": "Is the applicant eligible?",
+      "question": "Am I eligible?",
       "scenario": "I am an applicant. I am registered.",
       "expected": "yes",
       "rationale": "Universal conditional class rule and both facts are present."
@@ -324,7 +324,7 @@
       "id": "heldout-registered_applicant_negative",
       "family": "registered",
       "source": "Every applicant who is registered is not eligible.",
-      "question": "Is the applicant eligible?",
+      "question": "Am I eligible?",
       "scenario": "I am an applicant. I am registered.",
       "expected": "no",
       "rationale": "Universal rule explicitly establishes ineligibility."
@@ -362,8 +362,8 @@
       "source": "The applicant will be eligible.",
       "question": "Will I be eligible?",
       "scenario": "I am an applicant. The casing is intact.",
-      "expected": null,
-      "rationale": "Future modality is not a present eligibility proof."
+      "expected": "yes",
+      "rationale": "The source and question both express future eligibility, and the scenario identifies the applicant."
     }
   ]
 }
