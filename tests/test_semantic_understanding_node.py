@@ -58,6 +58,17 @@ class SemanticNodeTests(unittest.TestCase):
         self.assertIs(self.run_node(options={'strict_evidence':True}), self.baseline)
         self.provider.assert_not_called()
 
+    def test_attach_parses_original_prompt_after_pipeline_query_rewrite(self):
+        # The app pipeline may reduce "Context: ... Questions: ..." to a
+        # retrieval-only question. The SUN hook must parse the original prompt.
+        rewritten = "Am I permitted to appeal the decision?"
+        result = attach_semantic_understanding(
+            self.app, MESSAGE, rewritten, self.baseline,
+            context=self.context, options={}, provider=self.provider
+        )
+        self.assertEqual(result["semantic_understanding"]["status"], "candidate_ready")
+        self.provider.assert_called_once()
+
     def test_candidate_replay_never_promoted_and_deeply_separate(self):
         baseline=deepcopy(self.baseline);candidate=deepcopy(self.candidate)
         result=self.run_node();self.provider.assert_called_once()
