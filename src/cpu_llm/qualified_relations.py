@@ -4,8 +4,10 @@ Keep the complete original predicate/argument surfaces and qualifications.
 A syntactic candidate is not a validated entailment or a normative rule.
 """
 import re
+import os
 from hashlib import sha256
-from cpu_llm.semantic_atoms import parse_clause, GRAMMAR
+from cpu_llm.semantic_atoms import GRAMMAR
+from cpu_llm.semantic_query_graph import source_clause
 
 # Explicit relation surfaces only; not a benchmark-specific vocabulary.
 _SURFACES = {
@@ -59,7 +61,7 @@ def extract_qualified(document_id, text, store, model_version=None):
         if not quote or len(quote)>1000 or quote.endswith("?") or re.search(r'["“”]|\b(?:claimed|allegedly|reportedly|rumou?r)\b',quote,re.I):
             continue
         start=span.start()+len(span.group())-len(span.group().lstrip())
-        compiled=parse_clause(quote)
+        compiled=source_clause(quote,enhanced=os.getenv("CPU_LLM_SEMANTIC_QUERY_GRAPH")=="1")
         if compiled and store.predicate(compiled["root"]["predicate"]):
             root=compiled["root"]
             # Store the reviewed typed representation alongside the original
@@ -92,7 +94,20 @@ def extract_qualified(document_id, text, store, model_version=None):
             # nested conditions. No attempted logical normalization.
             qualifications.append(dict(marker=trailing[0].casefold(),text=body[trailing.start():].strip()))
             body=body[:trailing.start()].rstrip(" ,;")
+        from cpu_llm.compositional_semantics import enabled,parse_modal_surface
+        modal_ir=parse_modal_surface(body) if enabled() else None
         match=_RELATION.fullmatch(body)
+        if modal_ir and "necessity" in modal_ir["operators"]:
+            subject,obj=modal_ir["subject"],modal_ir["action"]
+            if store.predicate("obligation") and endpoint_terms(subject+" "+obj):
+                ops=modal_ir["operators"]
+                polarity="negative" if ops[0]=="not" else "unresolved" if "not" in ops else "positive"
+                records.append(dict(document_id=document_id,subject=subject,predicate="obligation",object=obj,
+                    predicate_surface=modal_ir["surface"],polarity=polarity,modality=":".join(ops),modal_operators=ops,
+                    qualifications=qualifications,quote=quote,start=start,end=start+len(quote),source_sha256=digest,
+                    foundation_release=store.release,model_version=model_version,status="qualified_relation_candidate",reasoning_admission=False))
+            if len(records)>=64:break
+            continue
         if match:
             predicate=next(p for p in _SURFACES if match[p])
             surface=match["verb"]
@@ -138,3 +153,4 @@ def relevance(record, profile):
     if record.get("predicate") not in profile.get("predicates", ()):
         return 0
     return len(set(profile.get("terms",())).intersection(endpoint_terms(record["subject"]+" "+record["object"])))
+
