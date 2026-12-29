@@ -92,3 +92,18 @@ Therefore this is a pre-existing baseline failure, not a regression introduced b
 - continues to the PostgreSQL-backed SUN challenge and paired 654-case competition.
 
 The baseline defect remains an independent issue and is not being silently attributed to SUN or marked as fixed.
+
+## Matched PostgreSQL end-to-end protocol
+
+`tests/test_sun_end_to_end_postgres.py` runs the frozen 40-case natural-language challenge through the application with PostgreSQL/pgvector enabled.
+
+For each case it:
+1. Stores the source rule once in the test tenant.
+2. Restricts the caller to that exact source document.
+3. Runs Main through `app.ask` with the SUN post-engine flag disabled.
+4. Runs SUN through the authenticated `app.semantic_understanding` entry point using the same tenant, request, stored corpus, and source scope.
+5. Repeats SUN to check determinism.
+6. Replays source evidence hashes/spans, checks abstentions and false proofs, and compares the source-index snapshot before and after.
+7. Separately exercises the actual post-engine `app.ask` shadow hook and checks that enabling it does not change the public answer.
+
+The E2E report stores Main's answer status/text/audit/evidence alongside SUN's proof receipt for each case. The gold labels are only used by the evaluator.
