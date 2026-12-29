@@ -43,3 +43,18 @@ It runs:
 - No changes to PrismGuard, VectorPrism, PrismResonance, or the existing specialist node implementations.
 - No bypass of source ACLs, source hashes, proof replay, final auditing, clarification, strict evidence, temporal scope, or other protected request paths.
 - No production default change in stage 1.
+
+## Stage 2 update
+
+The current-main branch now also contains the scoped logical-binding adapter, the shared condition-binding evaluator extraction, qualified-relation/source-graph support, and the associated compiler/binding adversarial tests. These remain additive and feature-gated; the public answer path is not yet changed.
+
+Successful CI run: https://github.com/insightitsGit/cpullm/actions/runs/52543835985
+
+Verified in that run:
+- compiler shadow smoke tests passed;
+- logical compiler and contextual binding tests passed;
+- existing condition-binding and reasoning-context regressions passed.
+
+The first contextual-binding CI attempt failed at collection because `semantic_hops` was not yet ported. Its missing dependencies were added, and the subsequent full stage-2 run passed. The failure and correction are preserved in CI history rather than hidden.
+
+Stage 3 now adds the post-engine semantic-node shadow adapter and its eligibility/integrity tests. That stage remains pending its own CI result.
