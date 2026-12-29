@@ -15,7 +15,9 @@ from collections import Counter
 from pathlib import Path
 
 from cpu_llm.compound.intent import decompose
-from cpu_llm.classifier import (creative_writing_trigger, deep_search_trigger,\n    summary_trigger, explain_trigger, list_trigger, source_trigger, math_trigger, finance_trigger)\n
+from cpu_llm.classifier import (creative_writing_trigger, deep_search_trigger,
+    summary_trigger, explain_trigger, list_trigger, source_trigger, math_trigger, finance_trigger)
+
 ROOT = Path(__file__).resolve().parent
 CORPUS = ROOT / "corpus.jsonl"
 
