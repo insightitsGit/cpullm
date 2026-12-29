@@ -56,9 +56,9 @@ jobs:
         run: |
           python benchmarks/sun-main-v1/runner.py artifacts/sun-main-v1
       - name: Upload per-case competition receipts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: sun-main-competition-v1
           path: artifacts/sun-main-v1/
           if-no-files-found: warn
-          if: always()
