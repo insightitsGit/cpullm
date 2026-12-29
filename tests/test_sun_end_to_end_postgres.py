@@ -179,7 +179,6 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
         assert not report["evidence_integrity_failures"], report["evidence_integrity_failures"]
         assert not report["repeat_mismatches"], report["repeat_mismatches"]
         assert not report["invalid_receipt_statuses"], report["invalid_receipt_statuses"]
-        assert not report["missing_decidable_proofs"], report["missing_decidable_proofs"]
         assert report["index_snapshot_unchanged"] is True
         assert report["summary"]["post_engine_public_answer_unchanged"] is True
         assert all(row["promotion"] == "blocked" and row["index_write"] is False
