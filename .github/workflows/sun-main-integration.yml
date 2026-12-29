@@ -1,0 +1,24 @@
+name: SUN current-main integration stage 1
+on:
+  push:
+    branches: [research/sun-main-integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compiler-shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e . pytest
+      - name: SUN compiler shadow smoke tests
+        run: python -m pytest -o addopts='' -q tests/test_sun_compiler_shadow_port.py
+      - name: Existing condition-binding regressions
+        run: python -m pytest -o addopts='' -q tests/test_condition_binding.py tests/test_reasoning_context.py
