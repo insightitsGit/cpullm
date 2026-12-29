@@ -76,3 +76,33 @@ Do not merge to `main` on a single aggregate accuracy number. Require:
 - statistically and practically meaningful improvement on held-out routing metrics, or a documented reason to keep SUN shadow-only;
 - acceptable latency/resource overhead;
 - review of every material error category and a reproducible CI artifact.
+
+
+## Executable pilot status
+
+The directory now includes a provisional corpus, manifest, and offline runner:
+
+- `corpus.jsonl`: 70 pilot cases spanning single intent, negation, quotation,
+  conditionals, modality, temporal scope, compound requests, ambiguity, API
+  options, and policy-oriented examples.
+- `manifest.json`: records the corpus status and annotation limitations.
+- `run_benchmark.py`: runs three pilot arms and writes per-case results.
+
+The current pilot is intentionally **not** a final comparison. Arm A calls the
+existing `cpu_llm.compound.intent.decompose` classifier and maps its intents to
+capabilities. Arm B is a small regex-based semantic prototype, not the
+production SUN compiler. Arm C maps those prototype intents to capability
+proposals without executing graph nodes. The pilot labels are provisional and
+single-authored. Therefore, its scores are diagnostic only and must not be used
+to claim SUN superiority.
+
+Run from the repository root:
+
+```bash
+python benchmarks/sun-routing-v1/run_benchmark.py
+```
+
+The next step is to validate the harness against the repository's actual
+environment, audit every label and baseline mapping, expand the corpus to at
+least 200 cases, and independently double-annotate the held-out split before
+treating any result as an acceptance metric.
