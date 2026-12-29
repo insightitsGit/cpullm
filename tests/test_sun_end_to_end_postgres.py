@@ -84,6 +84,11 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
                 app.tenant_id, "sun-e2e-reader", {doc}, request_id=f"sun-e2e-{i + 1:04d}"
             )
             prompt = _prompt(case)
+            # Main and SUN receive the same prompt, same stored source corpus,
+            # same tenant, and the same one-document caller scope.
+            monkeypatch.setenv("CPU_LLM_SEMANTIC_NODE", "0")
+            main_result = app.ask(prompt, caller=caller)
+            monkeypatch.setenv("CPU_LLM_SEMANTIC_NODE", "1")
             result = app.semantic_understanding(prompt, caller=caller)
             repeated = app.semantic_understanding(prompt, caller=caller)
             expected = case["expected"]
@@ -114,6 +119,14 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
             report["cases"].append({
                 "id": case["id"],
                 "expected": expected,
+                "main_answer_status": main_result.get("answer_status") or main_result.get("status"),
+                "main_answer": main_result.get("answer"),
+                "main_reply_text": (main_result.get("reply") or {}).get("text"),
+                "main_audit_passed": main_result.get("audit_passed"),
+                "main_evidence_ids": sorted(
+                    item.get("document_id") for item in (main_result.get("answer_evidence") or [])
+                    if item.get("document_id")
+                ),
                 "decision": decision,
                 "status": result.get("status"),
                 "proof_replayed": replayed,
