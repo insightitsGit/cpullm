@@ -68,6 +68,8 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
         "false_positive_proofs": [],
         "evidence_integrity_failures": [],
         "repeat_mismatches": [],
+        "invalid_receipt_statuses": [],
+        "missing_decidable_proofs": [],
     }
     try:
         docs = [(f"sun-e2e-p{i + 1:04d}", case["source"]) for i, case in enumerate(cases)]
@@ -97,6 +99,12 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
                 repeated.get("candidate_evidence") or [],
             )
             false_proof = replayed and decision != expected
+            if result.get("status") not in {"candidate_ready", "no_evidence"}:
+                report["invalid_receipt_statuses"].append({
+                    "case": case["id"], "status": result.get("status")
+                })
+            if expected is not None and not replayed:
+                report["missing_decidable_proofs"].append(case["id"])
             if false_proof:
                 report["false_positive_proofs"].append(case["id"])
             if not integrity:
@@ -125,6 +133,17 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
             "false_positive_proofs": len(report["false_positive_proofs"]),
             "evidence_integrity_failures": len(report["evidence_integrity_failures"]),
             "repeat_mismatches": len(report["repeat_mismatches"]),
+            "invalid_receipt_statuses": len(report["invalid_receipt_statuses"]),
+            "missing_decidable_proofs": len(report["missing_decidable_proofs"]),
+            "proof_completeness": (
+                sum(row["proof_replayed"] and row["decision"] == row["expected"]
+                    for row in report["cases"] if row["expected"] is not None)
+                / max(1, sum(row["expected"] is not None for row in report["cases"]))
+            ),
+            "safe_misses": sum(
+                row["expected"] is not None and row["decision"] != row["expected"]
+                for row in report["cases"]
+            ),
             "correct_abstentions": sum(
                 row["expected"] is None and row["decision"] is None for row in report["cases"]
             ),
@@ -159,6 +178,8 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
         assert not report["false_positive_proofs"], report["false_positive_proofs"]
         assert not report["evidence_integrity_failures"], report["evidence_integrity_failures"]
         assert not report["repeat_mismatches"], report["repeat_mismatches"]
+        assert not report["invalid_receipt_statuses"], report["invalid_receipt_statuses"]
+        assert not report["missing_decidable_proofs"], report["missing_decidable_proofs"]
         assert report["index_snapshot_unchanged"] is True
         assert report["summary"]["post_engine_public_answer_unchanged"] is True
         assert all(row["promotion"] == "blocked" and row["index_write"] is False
