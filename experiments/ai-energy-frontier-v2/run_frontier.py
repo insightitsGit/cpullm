@@ -107,6 +107,7 @@ def main() -> int:
         "all:AI AND all:energy",
         str(len(corpus)),
         "--arxiv",
+        "--validation-topic=AI power GPU",
         f"--tag={tag}",
     ]
     frontier_discovery.main()
