@@ -1,0 +1,159 @@
+"""PostgreSQL-backed SUN application-path evaluation on frozen challenge cases."""
+from __future__ import annotations
+
+import json
+import os
+import uuid
+from hashlib import sha256
+from pathlib import Path
+
+from cpu_llm.access import CallerContext
+from cpu_llm.pipeline import Appliance
+
+
+FLAGS = {
+    "CPU_LLM_FOUNDATION_MODE": "both",
+    "CPU_LLM_SEMANTIC_QUERY_GRAPH": "1",
+    "CPU_LLM_CONDITION_BINDING": "1",
+    "CPU_LLM_LOGICAL_COMPILER": "1",
+    "CPU_LLM_SUN_RELATION_COMPILER": "1",
+    "CPU_LLM_COMPOSITIONAL_COMPILER": "1",
+    "CPU_LLM_CONTEXTUAL_LOGIC_BINDING": "1",
+    "CPU_LLM_SUN_MODAL_BINDING": "1",
+}
+
+
+def _prompt(case):
+    return f"Context:\n{case['scenario']}\nQuestions:\n{case['question']}"
+
+
+def _evidence_ok(evidence, source):
+    if not evidence:
+        return False
+    digest = sha256(source.encode()).hexdigest()
+    for item in evidence:
+        start, end = item.get("start"), item.get("end")
+        if (type(start) is not int or type(end) is not int
+                or not 0 <= start < end <= len(source)
+                or source[start:end] != item.get("quote")
+                or item.get("source_sha256", item.get("chunk_sha256")) != digest):
+            return False
+    return True
+
+
+def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypatch):
+    for key, value in FLAGS.items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.setenv("VECTORPRISM_PG_DSN", os.environ.get(
+        "VECTORPRISM_PG_DSN",
+        "postgresql://vectorprism:vectorprism@localhost:5433/vectorprism",
+    ))
+    monkeypatch.setenv("CPU_LLM_SEMANTIC_NODE", "1")
+    cases = json.loads(Path("benchmarks/sun-main-v1/heldout_nl_cases.json").read_text())["cases"]
+    namespace = "sun_e2e_" + uuid.uuid4().hex[:12]
+    app = Appliance(namespace=namespace)
+    report = {
+        "schema": "sun-postgres-end-to-end-v1",
+        "case_count": len(cases),
+        "flags": FLAGS,
+        "cases": [],
+        "false_positive_proofs": [],
+        "evidence_integrity_failures": [],
+        "repeat_mismatches": [],
+    }
+    try:
+        docs = [(f"sun-e2e-p{i + 1:04d}", case["source"]) for i, case in enumerate(cases)]
+        app.catalog_chunks(docs)
+        before = {
+            row["document_id"]: row["chunk_text"]
+            for row in app.index.current_chunks_by_ids([doc for doc, _ in docs])
+        }
+        for i, case in enumerate(cases):
+            doc = docs[i][0]
+            caller = CallerContext.make(
+                app.tenant_id, "sun-e2e-reader", {doc}, request_id=f"sun-e2e-{i + 1:04d}"
+            )
+            prompt = _prompt(case)
+            result = app.semantic_understanding(prompt, caller=caller)
+            repeated = app.semantic_understanding(prompt, caller=caller)
+            expected = case["expected"]
+            decision = result.get("candidate_decision")
+            replayed = result.get("verifier_replayed_candidate") is True
+            evidence = result.get("candidate_evidence") or []
+            integrity = (not replayed and not evidence) or _evidence_ok(evidence, case["source"])
+            deterministic = (
+                result.get("status"), decision, replayed, evidence
+            ) == (
+                repeated.get("status"), repeated.get("candidate_decision"),
+                repeated.get("verifier_replayed_candidate") is True,
+                repeated.get("candidate_evidence") or [],
+            )
+            false_proof = replayed and decision != expected
+            if false_proof:
+                report["false_positive_proofs"].append(case["id"])
+            if not integrity:
+                report["evidence_integrity_failures"].append(case["id"])
+            if not deterministic:
+                report["repeat_mismatches"].append(case["id"])
+            report["cases"].append({
+                "id": case["id"],
+                "expected": expected,
+                "decision": decision,
+                "status": result.get("status"),
+                "proof_replayed": replayed,
+                "evidence_integrity": integrity,
+                "deterministic": deterministic,
+                "promotion": result.get("promotion"),
+                "index_write": result.get("index_write"),
+            })
+        after = {
+            row["document_id"]: row["chunk_text"]
+            for row in app.index.current_chunks_by_ids([doc for doc, _ in docs])
+        }
+        report["index_snapshot_unchanged"] = before == after
+        report["summary"] = {
+            "exact_decisions": sum(row["decision"] == row["expected"] for row in report["cases"]),
+            "proofs": sum(row["proof_replayed"] for row in report["cases"]),
+            "false_positive_proofs": len(report["false_positive_proofs"]),
+            "evidence_integrity_failures": len(report["evidence_integrity_failures"]),
+            "repeat_mismatches": len(report["repeat_mismatches"]),
+            "correct_abstentions": sum(
+                row["expected"] is None and row["decision"] is None for row in report["cases"]
+            ),
+            "expected_abstentions": sum(row["expected"] is None for row in report["cases"]),
+        }
+
+        # Exercise the actual post-engine app.ask hook. Compare the public answer
+        # before and after enabling SUN; only a shadow receipt may be added.
+        hook_case = next(case for case in cases if case["id"] == "heldout-appeal_positive")
+        hook_index = next(i for i, case in enumerate(cases) if case is hook_case)
+        hook_doc = docs[hook_index][0]
+        hook_caller = CallerContext.make(
+            app.tenant_id, "sun-e2e-hook-reader", {hook_doc}, request_id="sun-e2e-hook"
+        )
+        monkeypatch.setenv("CPU_LLM_SEMANTIC_NODE", "0")
+        baseline = app.ask(_prompt(hook_case), caller=hook_caller)
+        monkeypatch.setenv("CPU_LLM_SEMANTIC_NODE", "1")
+        shadow = app.ask(_prompt(hook_case), caller=hook_caller)
+        public_fields = ("answer_status", "status", "answer", "reply", "answer_evidence", "audit_passed")
+        report["post_engine_hook"] = {
+            "baseline_status": baseline.get("answer_status") or baseline.get("status"),
+            "shadow_status": shadow.get("answer_status") or shadow.get("status"),
+            "public_answer_unchanged": all(baseline.get(k) == shadow.get(k) for k in public_fields),
+            "receipt_status": (shadow.get("semantic_understanding") or {}).get("status"),
+            "receipt_promotion": (shadow.get("semantic_understanding") or {}).get("promotion"),
+            "receipt_index_write": (shadow.get("semantic_understanding") or {}).get("index_write"),
+        }
+        report["summary"]["post_engine_public_answer_unchanged"] = report["post_engine_hook"]["public_answer_unchanged"]
+        out = Path("artifacts/sun-postgres-e2e")
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "results.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+        assert not report["false_positive_proofs"], report["false_positive_proofs"]
+        assert not report["evidence_integrity_failures"], report["evidence_integrity_failures"]
+        assert not report["repeat_mismatches"], report["repeat_mismatches"]
+        assert report["index_snapshot_unchanged"] is True
+        assert report["summary"]["post_engine_public_answer_unchanged"] is True
+        assert all(row["promotion"] == "blocked" and row["index_write"] is False
+                   for row in report["cases"])
+    finally:
+        app.close()
