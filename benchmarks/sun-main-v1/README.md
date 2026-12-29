@@ -13,7 +13,8 @@ Gold labels are used only by the evaluator after both systems return. The runner
 ## Cohorts
 
 1. **600 controlled cases:** 20 relation families × 2 synthetic domains × 15 patterns. Measures bounded ground-rule logic.
-2. **14 natural-language diagnostic cases:** conditional permission, missing antecedents, negation, modality, contradictions, exceptions, quantifiers, identity near-misses, passive roles, temporal modifiers, and permission questions. This is diagnostic, not a held-out or representative generalization set.
+2. **14 natural-language diagnostic cases:** known mechanism probes for conditional permission, missing antecedents, negation, modality, contradictions, exceptions, quantifiers, identity near-misses, passive roles, and temporal modifiers.
+3. **40 frozen natural-language challenge cases:** varied permission, quantifier, identity, passive/active role, conditional, exception, contradiction, temporal, and modality cases. Gold labels are frozen before execution. These are manually authored challenge cases, not a statistically representative or externally independently annotated benchmark.
 
 ## Run
 
@@ -26,4 +27,4 @@ CI uploads `results.json` and `summary.md` as a workflow artifact.
 
 ## Limits
 
-These cohorts do not establish unrestricted language understanding. M and S share lower-level proof infrastructure, so the comparison measures the incremental capability of their respective paths, not completely disjoint codebases. A held-out natural-language cohort, a formal-premise cohort, and a matched end-to-end application cohort remain necessary before making a broad architectural decision.
+These cohorts do not establish unrestricted language understanding. M and S share lower-level proof infrastructure, so the comparison measures the incremental capability of their respective paths, not completely disjoint codebases. A formal-premise cohort and a matched end-to-end application cohort remain necessary before making a broad architectural decision.
