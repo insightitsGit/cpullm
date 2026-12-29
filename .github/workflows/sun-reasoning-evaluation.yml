@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/sun-reasoning-evaluation.yml"
       - "docs/research/semantic-foundation/SUN_REASONING_CAPABILITY_EVALUATION_SPEC.md"
+      - "benchmarks/sun-main-v1/**"
   workflow_dispatch:
 
 permissions:
@@ -51,3 +52,12 @@ jobs:
             tests/test_logical_compiler.py \
             tests/test_condition_binding.py \
             tests/test_semantic_query_graph.py
+      - name: Run paired Main vs SUN competition (600 controlled cases)
+        run: |
+          python benchmarks/sun-main-v1/runner.py artifacts/sun-main-v1
+      - name: Upload per-case competition receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sun-main-competition-v1
+          path: artifacts/sun-main-v1/
+          if-no-files-found: error
