@@ -9,6 +9,7 @@ from pathlib import Path
 
 from cpu_llm.access import CallerContext
 from cpu_llm.pipeline import Appliance
+from cpu_llm.semantic_understanding_node import eligibility_rejection
 
 
 FLAGS = {
@@ -71,6 +72,7 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
         "invalid_receipt_statuses": [],
         "missing_decidable_proofs": [],
     }
+    eligible_hook_cases = []
     try:
         docs = [(f"sun-e2e-p{i + 1:04d}", case["source"]) for i, case in enumerate(cases)]
         app.catalog_chunks(docs)
@@ -88,6 +90,8 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
             # same tenant, and the same one-document caller scope.
             monkeypatch.setenv("CPU_LLM_SEMANTIC_NODE", "0")
             main_result = app.ask(prompt, caller=caller)
+            if eligibility_rejection(main_result, {"realization": "deterministic"}) is None:
+                eligible_hook_cases.append(case)
             monkeypatch.setenv("CPU_LLM_SEMANTIC_NODE", "1")
             result = app.semantic_understanding(prompt, caller=caller)
             repeated = app.semantic_understanding(prompt, caller=caller)
@@ -169,11 +173,13 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
             "expected_abstentions": sum(row["expected"] is None for row in report["cases"]),
         }
 
-        # Exercise the actual post-engine app.ask hook. Compare the public answer
-        # before and after enabling SUN; only a shadow receipt may be added.
-        # This case is unresolved/partial in Main, so it is eligible for the
-        # post-engine shadow hook (unlike protected needs_clarification cases).
-        hook_case = next(case for case in cases if case["id"] == "heldout-reviewer_ability_question")
+        # Exercise the actual post-engine app.ask hook with a case that passed
+        # the same production eligibility gate during the paired Main pass.
+        # An unresolved status alone is not sufficient: existing evidence,
+        # clarification, proof, compound-plan, and stateful-option guards remain
+        # authoritative and must not be weakened to satisfy this integration test.
+        assert eligible_hook_cases, "challenge cohort has no post-engine SUN-eligible baseline case"
+        hook_case = eligible_hook_cases[0]
         hook_index = next(i for i, case in enumerate(cases) if case is hook_case)
         hook_doc = docs[hook_index][0]
         hook_caller = CallerContext.make(
