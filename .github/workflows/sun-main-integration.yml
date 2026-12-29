@@ -22,5 +22,7 @@ jobs:
         run: python -m pytest -o addopts='' -q tests/test_sun_compiler_shadow_port.py
       - name: SUN logical compiler and contextual binding tests
         run: python -m pytest -o addopts='' -q tests/test_logical_compiler.py tests/test_contextual_logic_binding.py
+      - name: SUN semantic-node eligibility and shadow-contract tests
+        run: python -m pytest -o addopts='' -q tests/test_semantic_understanding_node.py
       - name: Existing condition-binding regressions
-        run: python -m pytest -o addopts='' -q tests/test_condition_binding.py tests/test_reasoning_context.py
+        run: python -m pytest -o addopts='' -q tests/test_condition_binding.py tests/test_reasoning_context.py tests/test_pipeline.py
