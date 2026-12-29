@@ -204,7 +204,8 @@ def main():
  heldout_summaries=[summarize(k,heldout_outputs[k],heldout_cases,heldout_repeats) for k in ("B0","M","S")]
  language_summaries=[summarize(k,language_outputs[k],language_cases,language_repeats) for k in ("B0","M","S")]
  summaries=[summarize(k,outputs[k],cases,repeats) for k in ("B0","M","S")]
- report=dict(schema="sun-main-competition-v1",benchmark="synthetic-ground-logic-600-plus-diagnostic-14-plus-frozen-challenge-40",case_count=len(cases),
+ report=dict(schema="sun-main-competition-v1",benchmark="synthetic-ground-logic-600-plus-diagnostic-14-plus-frozen-challenge-40",case_count=len(cases)+len(language_cases)+len(heldout_cases),
+  cohort_counts={"controlled_ground_logic":len(cases),"natural_language_diagnostic":len(language_cases),"frozen_natural_language_challenge":len(heldout_cases)},
   flags=FLAGS,summary=summaries,natural_language_summary=language_summaries,heldout_natural_language_summary=heldout_summaries,critical_failures=critical,
   limitations=["Controlled synthetic ground-rule cohort, not unrestricted natural-language understanding.",
    "M is Main's existing condition_binding path; S is SUN's logical compiler plus scoped proof replay.",
@@ -231,7 +232,7 @@ def main():
   pct=lambda x:"n/a" if x is None else f"{100*x:.1f}%"
   lines.append(f"| {s['system']} | {pct(s['exact_decision_accuracy'])} | {pct(s['coverage_on_decidable'])} | {pct(s['proof_soundness'])} | {pct(s['proof_completeness'])} | {s['false_positive_proofs']} | {s['repeat_mismatches']} |")
  lines += ["",f"Critical failures: **{len(critical)}**","",
-  "The 600-case cohort is controlled synthetic logic. The 14-case natural-language cohort is diagnostic, not a held-out generalization leaderboard. See results.json for per-case receipts."]
+  "The 600-case cohort is controlled synthetic logic. The 14-case cohort is diagnostic. The 40-case natural-language challenge is frozen and separately reported, but is still small and manually authored rather than a representative population benchmark. See results.json for per-case receipts."]
  (outdir/"summary.md").write_text("\n".join(lines)+"\n")
  print("\n".join(lines))
  if critical: print(json.dumps(critical[:25],indent=2)); return 2
