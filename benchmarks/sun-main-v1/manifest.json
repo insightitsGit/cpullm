@@ -1,6 +1,6 @@
 {
   "schema": "sun-main-competition-manifest-v1",
-  "benchmark_id": "synthetic-ground-logic-600",
+  "benchmark_id": "sun-main-v1-three-cohort",
   "version": "1.0.0",
   "generated_cases": 600,
   "generation": "20 explicit relation forms × 2 synthetic domains × 15 reasoning patterns",
@@ -29,8 +29,9 @@
   ],
   "limitations": [
     "Controlled synthetic ground-rule cohort, not unrestricted language understanding.",
+    "The 14-case natural-language cohort is diagnostic; the 40-case challenge is manually authored and not externally independently annotated.",
     "M and S share lower-level proof infrastructure; this measures incremental capability, not fully disjoint codebases.",
-    "A separate held-out natural-language cohort and formal-premise cohort remain necessary."
+    "External independent review, a larger genuinely held-out natural-language cohort, an end-to-end application cohort, and a shared-kernel parity control remain necessary."
   ],
   "natural_language_diagnostic_cases": 14,
   "natural_language_diagnostic_families": [
@@ -62,5 +63,7 @@
     "CPU_LLM_COMPOSITIONAL_COMPILER=1",
     "CPU_LLM_CONTEXTUAL_LOGIC_BINDING=1",
     "CPU_LLM_SUN_MODAL_BINDING=1"
-  ]
+  ],
+  "controlled_ground_logic_cases": 600,
+  "total_cases": 654
 }
