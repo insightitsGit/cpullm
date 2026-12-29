@@ -82,7 +82,7 @@ Do not merge to `main` on a single aggregate accuracy number. Require:
 
 The directory now includes a provisional corpus, manifest, and offline runner:
 
-- `corpus.jsonl`: 70 pilot cases spanning single intent, negation, quotation,
+- `corpus.jsonl`: 69 pilot cases spanning single intent, negation, quotation,
   conditionals, modality, temporal scope, compound requests, ambiguity, API
   options, and policy-oriented examples.
 - `manifest.json`: records the corpus status and annotation limitations.
