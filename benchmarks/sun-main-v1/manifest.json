@@ -1,0 +1,35 @@
+{
+  "schema": "sun-main-competition-manifest-v1",
+  "benchmark_id": "synthetic-ground-logic-600",
+  "version": "1.0.0",
+  "generated_cases": 600,
+  "generation": "20 explicit relation forms × 2 synthetic domains × 15 reasoning patterns",
+  "split": "All 600 are controlled benchmark cases; none are described as held-out natural-language generalization.",
+  "arms": {
+    "B0": "Deterministic direct-match reference with no chaining.",
+    "M": "Main's existing semantic_foundation + qualified_relations + condition_binding path.",
+    "S": "SUN's existing logical_compiler + logical_binding scoped replay path."
+  },
+  "contract": "All arms receive identical raw question, source clause(s), and scenario. Gold labels are consumed only by the evaluator after outputs are produced.",
+  "metrics": [
+    "exact_decision_accuracy",
+    "coverage_on_decidable",
+    "proof_soundness",
+    "proof_completeness",
+    "false_positive_proofs",
+    "correct_abstentions",
+    "deterministic_repeats",
+    "evidence_integrity"
+  ],
+  "exclusions": [
+    "Frontier",
+    "LLM-generated gold labels",
+    "production index writes",
+    "answer promotion"
+  ],
+  "limitations": [
+    "Controlled synthetic ground-rule cohort, not unrestricted language understanding.",
+    "M and S share lower-level proof infrastructure; this measures incremental capability, not fully disjoint codebases.",
+    "A separate held-out natural-language cohort and formal-premise cohort remain necessary."
+  ]
+}
