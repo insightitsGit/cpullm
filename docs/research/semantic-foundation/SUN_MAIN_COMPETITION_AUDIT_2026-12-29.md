@@ -14,7 +14,7 @@ Status: first paired execution completed. The implementation is frozen. This rep
 - Each arm was run twice per case. All repeats were deterministic.
 - No false-positive proofs or evidence-integrity failures were recorded.
 
-The earlier initial run is not the final result. It exposed a gold-label mistake: 76 SUN conditional conclusions were initially labeled as abstentions. The reviewed labels for `if_unknown` and `and_missing` were corrected to `conditional`. No SUN or Main source code was changed. See [ANNOTATION_AUDIT.md](../benchmarks/sun-main-v1/ANNOTATION_AUDIT.md).
+The earlier initial run is not the final result. It exposed a gold-label mistake: 76 SUN conditional conclusions were initially labeled as abstentions. The reviewed labels for `if_unknown` and `and_missing` were corrected to `conditional`. No SUN or Main source code was changed. See [ANNOTATION_AUDIT.md](../../../benchmarks/sun-main-v1/ANNOTATION_AUDIT.md).
 
 ## 2. Controlled ground-logic cohort
 
