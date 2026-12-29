@@ -108,15 +108,18 @@ def acc(model, ab, y):
         return (model(ab).argmax(1) == y).float().mean().item()
 
 
-def grad_vec(model, xb, yb):
-    """flat gradient of CE loss wrt matrix params (the Muon-optimized geometry)."""
+def grad_vec(model, xb, yb, idx=None):
+    """flat gradient of CE loss wrt matrix params (the Muon-optimized geometry).
+    idx: optional fixed subsample indices to keep the measure cheap."""
+    if idx is not None:
+        xb, yb = xb[idx], yb[idx]
     model.zero_grad(set_to_none=True)
     loss = F.cross_entropy(model(xb), yb)
     g = torch.autograd.grad(loss, model.matrix_params(), retain_graph=False, create_graph=False)
     return torch.cat([t.reshape(-1) for t in g]), loss.item()
 
 
-def run(opt_name, split, frac, seed, p=59, d=128, wd=1.0, steps=20000, lr=None, log_every=50):
+def run(opt_name, split, frac, seed, p=59, d=128, wd=1.0, steps=20000, lr=None, log_every=50, progress=None):
     torch.manual_seed(seed)
     xtr, ytr, xte, yte = make_data(p, frac, seed, split)
     if len(ytr) == 0 or len(yte) == 0:
@@ -131,9 +134,15 @@ def run(opt_name, split, frac, seed, p=59, d=128, wd=1.0, steps=20000, lr=None, 
         muon = Muon(model.matrix_params(), lr=lr, momentum=0.95, weight_decay=wd)
         opt = torch.optim.AdamW(model.other_params(), lr=1e-3, weight_decay=wd, betas=(0.9, 0.98))
 
+    # fixed subsamples for the (cheap) direct misalignment measure
+    gsub = torch.Generator().manual_seed(seed + 777); nsub = min(512, len(ytr), len(yte))
+    itr = torch.randperm(len(ytr), generator=gsub)[:nsub]
+    ite = torch.randperm(len(yte), generator=gsub)[:nsub]
+    cos_every = 200  # measure misalignment at most this often
+
     traj, grok_step, mem_step = [], None, None
     cos_window = []   # cos(grad_train, grad_val) during memorization window
-    t0 = time.time()
+    t0 = time.time(); prog = Path(progress) if progress else None
     for s in range(steps + 1):
         model.train(); opt.zero_grad()
         if muon: muon.zero_grad()
@@ -147,11 +156,13 @@ def run(opt_name, split, frac, seed, p=59, d=128, wd=1.0, steps=20000, lr=None, 
             traj.append(dict(step=s, train_acc=tra, test_acc=tea, train_loss=loss.item(), test_loss=tel))
             if mem_step is None and tra >= 0.99: mem_step = s
             if grok_step is None and tea >= 0.90: grok_step = s
-            # DIRECT misalignment: measure grad cosine during memorization (memorized but not grokked)
-            if tra >= 0.90 and tea < 0.90:
-                gt, _ = grad_vec(model, xtr, ytr); gv, _ = grad_vec(model, xte, yte)
-                cos = F.cosine_similarity(gt, gv, dim=0).item()
-                cos_window.append(cos)
+            # DIRECT misalignment: grad cosine during memorization (memorized, not grokked), cheap subsample
+            if tra >= 0.90 and tea < 0.90 and s % cos_every == 0:
+                gt, _ = grad_vec(model, xtr, ytr, itr); gv, _ = grad_vec(model, xte, yte, ite)
+                cos_window.append(F.cosine_similarity(gt, gv, dim=0).item())
+            if prog and s % 500 == 0:
+                prog.write_text(f"{opt_name} {split} seed{seed} step{s} tr{tra:.2f} te{tea:.2f} "
+                                f"grok{grok_step} mem{mem_step} {round(time.time()-t0)}s\n")
             if grok_step is not None and s >= grok_step + 300: break
     M_mean = (1 - sum(cos_window) / len(cos_window)) if cos_window else None  # higher = more misaligned
     M_min_cos = min(cos_window) if cos_window else None
@@ -177,8 +188,9 @@ if __name__ == "__main__":
     ap.add_argument("--steps", type=int, default=20000)
     ap.add_argument("--lr", type=float, default=None)
     ap.add_argument("--out", type=str, default=None)
+    ap.add_argument("--progress", type=str, default=None)
     a = ap.parse_args()
-    r = run(a.opt, a.split, a.frac, a.seed, p=a.p, wd=a.wd, steps=a.steps, lr=a.lr)
+    r = run(a.opt, a.split, a.frac, a.seed, p=a.p, wd=a.wd, steps=a.steps, lr=a.lr, progress=a.progress)
     print(json.dumps({k: v for k, v in r.items() if k != "trajectory"}, indent=1))
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
