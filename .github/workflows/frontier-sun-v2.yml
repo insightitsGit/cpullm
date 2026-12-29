@@ -1,4 +1,4 @@
-name: Frontier SUN V2 adapter tests
+name: Frontier SUN V2 experiment
 
 on:
   push:
@@ -7,54 +7,105 @@ on:
     paths:
       - "tools/research/open_problems/frontier_sun_adapter.py"
       - "tools/research/open_problems/normalize_frontier_for_sun.py"
-      - "experiments/ai-energy-frontier-v2/run_frontier.py"
-      - "experiments/ai-energy-frontier-v2/prepare_corpus.py"
-      - "experiments/ai-energy-frontier-v2/screen_corpus.py"
-      - "experiments/ai-energy-frontier-v2/fixtures/**"
+      - "tools/research/open_problems/frontier_discovery.py"
+      - "experiments/ai-energy-frontier-v2/**"
       - "tests/research/test_frontier_sun_adapter.py"
       - "tests/research/test_frontier_sun_normalizer.py"
       - "tests/research/test_ai_energy_corpus_fixture.py"
       - "src/cpu_llm/semantic_atoms.py"
       - "pyproject.toml"
       - ".github/workflows/frontier-sun-v2.yml"
-  pull_request:
-    branches:
-      - research/semantic-understanding-node
-    paths:
-      - "tools/research/open_problems/frontier_sun_adapter.py"
-      - "tools/research/open_problems/normalize_frontier_for_sun.py"
-      - "experiments/ai-energy-frontier-v2/run_frontier.py"
-      - "experiments/ai-energy-frontier-v2/prepare_corpus.py"
-      - "experiments/ai-energy-frontier-v2/screen_corpus.py"
-      - "experiments/ai-energy-frontier-v2/fixtures/**"
-      - "tests/research/test_frontier_sun_adapter.py"
-      - "tests/research/test_frontier_sun_normalizer.py"
-      - "tests/research/test_ai_energy_corpus_fixture.py"
-      - "src/cpu_llm/semantic_atoms.py"
-      - "pyproject.toml"
-      - ".github/workflows/frontier-sun-v2.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  adapter-tests:
+  v2-experiment:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 180
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: vectorprism
+          POSTGRES_PASSWORD: vectorprism
+          POSTGRES_DB: vectorprism
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd=pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      VECTORPRISM_PG_DSN: postgresql://vectorprism:vectorprism@localhost:5433/vectorprism
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      TOKENIZERS_PARALLELISM: "false"
+      PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
           cache: pip
-      - name: Install test runner
-        run: python -m pip install --upgrade pytest
+      - name: Install CPU runtime and CPULLM
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e .
+          python -m pip install spacy==3.8.7 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
       - name: Compile research scripts
-        run: >-
-          python -m compileall -q
-          experiments/ai-energy-frontier-v2
-          tools/research/open_problems/frontier_discovery.py
-          tools/research/open_problems/frontier_sun_adapter.py
-          tools/research/open_problems/normalize_frontier_for_sun.py
-      - name: Run provenance and semantic-abstention tests
-        run: python -m pytest tests/research/test_frontier_sun_adapter.py tests/research/test_frontier_sun_normalizer.py tests/research/test_ai_energy_corpus_fixture.py -q
+        run: |
+          python -m compileall -q experiments/ai-energy-frontier-v2 tools/research/open_problems/frontier_discovery.py tools/research/open_problems/frontier_sun_adapter.py tools/research/open_problems/normalize_frontier_for_sun.py
+      - name: Run adapter and frozen-corpus tests
+        run: |
+          python -m pip install pytest
+          python -m pytest tests/research/test_frontier_sun_adapter.py tests/research/test_frontier_sun_normalizer.py tests/research/test_ai_energy_corpus_fixture.py -q
+      - name: Verify database readiness
+        run: |
+          python - <<'PY'
+          import os, psycopg
+          with psycopg.connect(os.environ["VECTORPRISM_PG_DSN"], connect_timeout=10) as conn:
+              with conn.cursor() as cur:
+                  cur.execute("SELECT version()")
+                  print(cur.fetchone()[0])
+                  cur.execute("CREATE EXTENSION IF NOT EXISTS vector")
+                  cur.execute("SELECT extversion FROM pg_extension WHERE extname='vector'")
+                  print("pgvector", cur.fetchone()[0])
+          PY
+      - name: Run three isolated Frontier plus SUN replicates
+        run: |
+          python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r1
+          python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r2
+          python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r3
+      - name: Summarize replicate outputs
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("output/open_problems")
+          for run_id in ("r1", "r2", "r3"):
+              path = root / f"frontier_AI_energy_bottlenecks_ai-energy-v2-{run_id}"
+              print(f"\n=== {run_id} ===")
+              for name in ("gate.json", "sun_evaluation_summary.json"):
+                  p = path / name
+                  if p.exists():
+                      print(name, json.dumps(json.loads(p.read_text()), indent=2))
+                  else:
+                      print(name, "MISSING")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-sun-v2-results
+          if-no-files-found: warn
+          retention-days: 90
+          path: |
+            output/open_problems/frontier_AI_energy_bottlenecks_ai-energy-v2-r1/**
+            output/open_problems/frontier_AI_energy_bottlenecks_ai-energy-v2-r2/**
+            output/open_problems/frontier_AI_energy_bottlenecks_ai-energy-v2-r3/**
