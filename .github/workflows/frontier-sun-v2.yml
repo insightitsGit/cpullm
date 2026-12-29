@@ -1,0 +1,60 @@
+name: Frontier SUN V2 adapter tests
+
+on:
+  push:
+    branches:
+      - research/ai-energy-frontier-v2
+    paths:
+      - "tools/research/open_problems/frontier_sun_adapter.py"
+      - "tools/research/open_problems/normalize_frontier_for_sun.py"
+      - "experiments/ai-energy-frontier-v2/run_frontier.py"
+      - "experiments/ai-energy-frontier-v2/prepare_corpus.py"
+      - "experiments/ai-energy-frontier-v2/screen_corpus.py"
+      - "experiments/ai-energy-frontier-v2/fixtures/**"
+      - "tests/research/test_frontier_sun_adapter.py"
+      - "tests/research/test_frontier_sun_normalizer.py"
+      - "tests/research/test_ai_energy_corpus_fixture.py"
+      - "src/cpu_llm/semantic_atoms.py"
+      - "pyproject.toml"
+      - ".github/workflows/frontier-sun-v2.yml"
+  pull_request:
+    branches:
+      - research/semantic-understanding-node
+    paths:
+      - "tools/research/open_problems/frontier_sun_adapter.py"
+      - "tools/research/open_problems/normalize_frontier_for_sun.py"
+      - "experiments/ai-energy-frontier-v2/run_frontier.py"
+      - "experiments/ai-energy-frontier-v2/prepare_corpus.py"
+      - "experiments/ai-energy-frontier-v2/screen_corpus.py"
+      - "experiments/ai-energy-frontier-v2/fixtures/**"
+      - "tests/research/test_frontier_sun_adapter.py"
+      - "tests/research/test_frontier_sun_normalizer.py"
+      - "tests/research/test_ai_energy_corpus_fixture.py"
+      - "src/cpu_llm/semantic_atoms.py"
+      - "pyproject.toml"
+      - ".github/workflows/frontier-sun-v2.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  adapter-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install test runner
+        run: python -m pip install --upgrade pytest
+      - name: Compile research scripts
+        run: >-
+          python -m compileall -q
+          experiments/ai-energy-frontier-v2
+          tools/research/open_problems/frontier_discovery.py
+          tools/research/open_problems/frontier_sun_adapter.py
+          tools/research/open_problems/normalize_frontier_for_sun.py
+      - name: Run provenance and semantic-abstention tests
+        run: python -m pytest tests/research/test_frontier_sun_adapter.py tests/research/test_frontier_sun_normalizer.py tests/research/test_ai_energy_corpus_fixture.py -q
