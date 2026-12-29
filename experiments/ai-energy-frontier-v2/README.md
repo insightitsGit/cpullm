@@ -65,7 +65,7 @@ Include contrary evidence and negative results. In particular, do not let the co
 3. Apply the version-controlled title/abstract screen. The current snapshot retains 105 records from 116 retrieved; all exclusions and non-encountered exclusion rules are recorded in the manifest. Review these decisions before treating the corpus as scientifically complete.
 4. Add a manifest row for every retained source: stable ID, title, authors, date, URL, categories, source type, licence, content mode (abstract/full text), evidence class (measurement/model/simulation/survey/report), workload, hardware generation, and whether results are measured or projected.
 5. Ingest into a fresh namespace and state directory, never `ai_bottlenecks_frontier`. Do not write hypotheses or SUN annotations to the production index.
-6. Run the KB coverage gate. Require `topic_document_share >= 0.70`, then inspect category balance and `scoped_edges`; coverage alone does not prove useful relational density. If the gate fails, tighten retrieval. Do not force a starved corpus.
+6. Run the KB coverage gate. Require `topic_document_share >= 0.70`, then inspect category balance and `scoped_edges`; coverage alone does not prove useful relational density. For this intentionally multi-stratum corpus, the gate's validation scope is the broad domain anchor `AI power GPU`, while the actual Frontier discovery prompt remains `AI energy bottlenecks`. Keep these separate: a single narrow phrase would incorrectly label valid memory, facility, or grid papers as off-topic. If the broad scope gate fails, inspect the per-document report and revise the audited corpus or scope; do not force a starved corpus.
 7. Save corpus, manifest, gate, raw Frontier receipts, timing, parser choice, relation counts, and environment metadata.
 
 Use the prepared multi-bucket fetcher first:
@@ -85,7 +85,7 @@ python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r2
 python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r3
 ```
 
-For a narrower question on the same frozen corpus, pass a topic after the run ID, for example `--run-id=inference-r1 "Inference energy"`. Every run receives a copied corpus/manifest, separate output directory, namespace, and state. The wrapper refuses to overwrite an existing run or silently fall back to a one-query fetch. The existing Frontier runner performs the 0.70 topic-coverage gate before discovery. Do not force a failed gate.
+For a narrower question on the same frozen corpus, pass a topic after the run ID, for example `--run-id=inference-r1 "Inference energy"`. Every run receives a copied corpus/manifest, separate output directory, namespace, and state. The wrapper refuses to overwrite an existing run or silently fall back to a one-query fetch. The existing Frontier runner performs the 0.70 topic-coverage gate before discovery. For the multi-stratum V2 corpus it validates against `AI power GPU`, separately from the discovery prompt, `AI energy bottlenecks`. Do not force a failed gate.
 
 ## Frontier evaluation
 
