@@ -161,3 +161,10 @@ The 600-case cohort is the first executable stage, not the end of the evaluation
 The first paired run completed successfully on 2026-12-29. The 600-case controlled cohort scored 87.3% exact decision accuracy for Main and 100.0% for SUN. Main covered 80.0% of the 380 decidable cases; SUN covered 100.0%. Both systems had 100.0% proof soundness among emitted proofs, zero false-positive proofs, zero evidence-integrity failures, and deterministic repeated outputs. SUN's 14-case natural-language diagnostic cohort scored 92.9% exact accuracy with 85.7% coverage on decidable cases and one safe abstention on a named-identity case. Main scored 50.0% and abstained on all seven answerable diagnostic cases. These natural-language results are diagnostic only, not a held-out generalization estimate.
 
 The comparison shows SUN's current incremental advantage is primarily richer semantic compilation and reasoning admission. Main and SUN share the lower-level proof verification routine and registered deductive node. The full audit, metrics, and limitations are documented in [SUN_MAIN_COMPETITION_AUDIT_2026-12-29.md](SUN_MAIN_COMPETITION_AUDIT_2026-12-29.md).
+
+
+## 13. Shared formal inference kernel
+
+A source-level audit found that Main's `condition_binding.bind_conditions` and SUN's `logical_binding.bind_compiled` both call `evaluate_bound_groups`, which invokes the same registered `DeductiveNode` for goal and negated-goal verification. Therefore, a formal-premise-only contest is not an independent Main-versus-SUN comparison. It should be a shared-kernel parity/regression control. The architecture finding is documented in [SUN_MAIN_FORMAL_PREMISE_KERNEL_AUDIT_2026-12-29.md](SUN_MAIN_FORMAL_PREMISE_KERNEL_AUDIT_2026-12-29.md).
+
+The next meaningful comparative work is to test the front ends and admission paths on a larger frozen natural-language challenge set, then run a matched end-to-end application cohort. Do not attribute SUN's observed gains to a separate deductive engine.
