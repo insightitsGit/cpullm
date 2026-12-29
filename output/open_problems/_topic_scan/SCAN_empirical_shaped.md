@@ -52,8 +52,31 @@ Memory." Open residue: *"left open what remains retrievable beyond [capacity] li
 - Reservoir "why reservoirs learn / how to choose architectures" (2610.04343): too broad/philosophical.
 - HDC "embedding unstructured data remains open" (2609.28409): too vague.
 
-## Decision pending
-SAE candidate is best-posed but in a hot neighborhood (ceiling T1/T2); associative-memory
-candidate is quieter but needs a closure check. Awaiting direction: take the SAE
-optimization-path residue with eyes open, vet the associative-memory residue, or keep scanning
-for something quieter.
+## Round B — associative memory vetted: DECLINED
+arXiv:2612.00075's own abstract shows it *resolves* the residue analytically: proves max
+recall fraction -> 1/s above the perfect-recall threshold, equal-strength rank-truncation ->
+vanishing recall, preselected fraction r<1/s -> recall r, priority/frequency-ordered writing
+optimal. A theorem paper that closes "what remains retrievable past capacity." Nothing
+simulatable-and-open left.
+
+## Round C — keep scanning (futurework + listing in quieter cats): no quiet+sharp hit
+- Reservoir computing (2610.04343): quiet + CPU-simulatable, but open problems are
+  theory-building ("why reservoirs learn", "constructive theory of RC") — not a sharp
+  phenomenon to measure. Decline (form).
+- Self-assembling brain / emergent routing (2611.31629): developmental-neuro framing, vague. Decline.
+- LLM post-training merging arithmetic (2612.17722): not CPU-simulatable at scale + hot. Decline.
+- Connectome reservoirs (2606.09902): niche + needs connectome data + "optimize further"
+  (engineering, not characterization). Decline.
+- stat.ML "Open Problem:" listings are COLT-style theory (regret/bandit bounds) — theorem-shaped.
+
+**Pattern found:** sharp, simulatable, author-posed *empirical* open problems cluster in HOT
+areas (SAE interpretability); QUIET areas pose BROAD / theory-shaped open problems. This is the
+same tension the branch audits flagged.
+
+## Standing decision
+Best-posed empirical gap remains the SAE optimization-path residue (hot neighborhood, honest
+ceiling T2 diagnostic). Quiet alternative requires *constructing* a sharp question ourselves in
+reservoir computing (valid but less grounded in an author-posed problem). Recommendation: take
+the SAE optimization-path residue as an explicitly-labeled T2 diagnostic (it isolates an axis
+the amortization literature does NOT settle), rather than keep scanning or re-enter a hot area
+claiming more than T2.
