@@ -129,3 +129,29 @@ Do not collapse these into one headline score. In particular, soundness and comp
 - No changes to Frontier.
 - No use of LLM-generated expected answers as gold labels.
 - No promotion of benchmark results into production or the knowledge index.
+
+
+## 10. First executable competition cohort (v1)
+
+The first paired runner is located at `benchmarks/sun-main-v1/`.
+
+- **600 controlled cases:** 20 relation families × 2 synthetic domains × 15 patterns.
+- **B0:** direct-match reference with no chaining.
+- **M:** Main's existing semantic-foundation, qualified-relation extraction, and condition-binding path.
+- **S:** SUN's existing source logical compiler and scoped proof-replay path.
+- Each arm receives the same raw question, source clause(s), and scenario. Gold labels are read only by the evaluator after the system returns.
+- Every call is repeated with identical input to check deterministic behavior.
+- Returned evidence spans and source hashes are checked against the exact source text.
+- A false or wrong verified proof, evidence-integrity failure, or runner exception is a critical failure.
+- CI publishes machine-readable per-case receipts and an aggregate summary.
+
+This cohort is controlled synthetic ground-rule logic. It is not a held-out natural-language generalization test and must not be presented as a complete measure of general reasoning. M and S share lower-level proof infrastructure, so the first comparison measures the incremental capability of their respective interpretation/admission paths, not completely disjoint codebases.
+
+## 11. Remaining competition stages
+
+The 600-case cohort is the first executable stage, not the end of the evaluation. The full competition requires:
+
+1. A separately authored, independently reviewed held-out natural-language cohort with minimal pairs, ambiguity, quantifier scope, negation, modality, identity, and multi-hop cases. Gold annotations must be frozen before scored runs.
+2. A formal-premise cohort where Main and SUN receive exactly the same pre-validated logical structures. This isolates inference capability from language interpretation.
+3. An end-to-end application cohort with identical authorized evidence snapshots, tenant/source scope, and configuration. Measure retrieval, interpretation, proof, abstention, latency, and resource use separately.
+4. Per-cohort paired comparisons and a final capability matrix. Do not combine the cohorts into a single score.
