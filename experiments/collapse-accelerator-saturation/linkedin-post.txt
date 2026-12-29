@@ -18,7 +18,9 @@ Here, model collapse is the decay you get when a generative model is retrained o
 
 Nobody had actually run the 2×2. So I did.
 
-The result: they don't compound. They SATURATE. In a minimal model, two accelerators together caused LESS collapse than the sum of their separate effects — the combined damage just tracked the stronger one. Pre-registered falsification test, confidence interval entirely on the "sub-additive" side. The intuitive "it all stacks" story was falsified.
+The result: when both pressures are strong, they don't compound — they SATURATE. Two accelerators together caused LESS collapse than the sum of their separate effects; the combined damage tracked the stronger one. Pre-registered falsification test, confidence interval entirely on the "sub-additive" side. The intuitive "it all stacks" story was falsified in that regime.
+
+And I kept myself honest with a dose-response grid: the saturation is real where both accelerators bite hard, but fades to undetectable when either is weak. So the claim is scoped — "sub-additive when both are strong," not a universal law. (The reviewer who pushed me on this was right to.)
 
 Then the step I care about most: I hardened it on a REAL generative model (a small image model retrained on its own output). And it made me honest in a useful way — the exact "selection" knob from the toy didn't even transfer (in a real model, keeping the "likely" samples keeps the clean prototypes, which PRESERVES diversity). So I tested a different pair of accelerators on the real net. Same verdict: sub-additive, even more strongly. The finding survived a change of model AND a change of knobs — which is exactly what makes it worth trusting.
 

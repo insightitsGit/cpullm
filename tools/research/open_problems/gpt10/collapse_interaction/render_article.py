@@ -1,4 +1,4 @@
-"""Render the collapse-accelerator-saturation article (T3) to HTML + PDF via Chromium."""
+"""Render the collapse-accelerator-saturation article (T3, revised per review) to HTML + PDF."""
 from __future__ import annotations
 import base64, json, subprocess, sys
 from pathlib import Path
@@ -7,32 +7,39 @@ ROOT = Path(__file__).resolve().parents[5]
 OUT = ROOT / "output" / "open_problems" / "gpt10" / "collapse_interaction"
 EXP = ROOT / "experiments" / "collapse-accelerator-saturation"
 G = json.loads((OUT / "RESULT.json").read_text())["summary"]          # GMM prototype
+R = json.loads((OUT / "ROBUSTNESS.json").read_text())                 # robustness battery
 V = json.loads((OUT / "VAE_HARDEN.json").read_text())                 # VAE harden
 Va, Ve = V["summary"]["aucloss"], V["summary"]["endpoint"]
 gm = G["mean_eff_lost"]; gci = G["interaction_ci95"]
-vam = Va["means"]
+surf = R["dose_response_surface"]; mm = R["multi_metric"]["metrics"]
+jt = R["rare_mode_overlap"]["mean_jaccard_tail_modes"]
+ja = R["rare_mode_overlap"]["mean_jaccard_all_modes"]
 
 
 def img(name):
     return "data:image/png;base64," + base64.b64encode((OUT / name).read_bytes()).decode()
 
 
+def ci(d):
+    return f"{d['interaction']:+.2f} [{d['ci95'][0]:.2f}, {d['ci95'][1]:.2f}]"
+
+
 HTML = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>Model-collapse accelerators saturate, they do not compound</title>
+<title>Sub-additive interactions between model-collapse accelerators</title>
 <style>
 @page {{ size: A4; margin: 20mm 18mm 18mm 18mm;
-  @bottom-center {{ content: "Parva · Collapse accelerators saturate"; font-family: Georgia, serif; font-size: 8pt; color: #888; }}
+  @bottom-center {{ content: "Parva · Sub-additive interactions between collapse accelerators"; font-family: Georgia, serif; font-size: 8pt; color: #888; }}
   @bottom-right  {{ content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8pt; color: #888; }} }}
 body {{ font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; margin: 0; }}
-h1 {{ font-size: 17pt; line-height: 1.25; margin: 0 0 4pt; }}
-h2 {{ font-size: 12pt; margin: 16pt 0 5pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }}
+h1 {{ font-size: 16pt; line-height: 1.25; margin: 0 0 4pt; }}
+h2 {{ font-size: 12pt; margin: 15pt 0 5pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }}
 .sub {{ color: #444; font-size: 10pt; margin: 2pt 0 1pt; }}
 .meta {{ color: #666; font-size: 9pt; margin-bottom: 10pt; }}
 .abstract {{ background: #f6f7f9; border-left: 3px solid #0072B2; padding: 9pt 12pt; font-size: 10pt; margin: 10pt 0; }}
 figure {{ margin: 12pt 0; text-align: center; page-break-inside: avoid; }}
 figure img {{ max-width: 100%; border: 1px solid #eee; }}
 figcaption {{ font-size: 8.8pt; color: #555; margin-top: 4pt; text-align: left; }}
-table {{ border-collapse: collapse; width: 100%; font-size: 9.3pt; margin: 8pt 0; }}
+table {{ border-collapse: collapse; width: 100%; font-size: 9.1pt; margin: 8pt 0; }}
 th, td {{ border: 1px solid #ddd; padding: 3pt 7pt; text-align: left; }}
 th {{ background: #f0f2f4; }}
 code {{ background: #f0f2f4; padding: 0 3px; border-radius: 3px; font-size: 9pt; }}
@@ -40,116 +47,141 @@ code {{ background: #f0f2f4; padding: 0 3px; border-radius: 3px; font-size: 9pt;
 a {{ color: #0072B2; text-decoration: none; }}
 .key {{ background:#fff8f933; border-left:3px solid #D55E00; padding:7pt 11pt; margin:9pt 0; font-size:10pt; }}
 .tier {{ display:inline-block; background:#0072B2; color:#fff; font-size:8.5pt; padding:1pt 7pt; border-radius:3px; }}
+ul {{ margin: 5pt 0; }}
 </style></head><body>
 
-<h1>Model-collapse accelerators saturate — they do not compound</h1>
+<h1>Sub-additive interactions between model-collapse accelerators in recursive generative models</h1>
 <div class="sub"><b>Amin Parva</b> — Independent Researcher</div>
 <div class="meta">Correspondence: parvaamin@gmail.com · 29 December 2026 · <span class="tier">Tier T3 — scoped prototype interaction</span> · Preprint — unverified research hypothesis, tested in a minimal GMM and a small VAE/MNIST</div>
 
-<div class="abstract"><b>Abstract.</b> Recursive training on synthetic data causes <i>model collapse</i>, and several
-distinct <i>accelerators</i> of it are documented in isolation — finite sampling, a shrinking real-data
-fraction, selection toward high-likelihood ("least-surprising") samples. A natural assumption, and one a
-CPU-first evidence engine (CPU-LLM) surfaced verbatim from the literature as an <i>unverified</i> lead, is
-that these accelerators <b>compound</b> (super-additively) when combined. We test it with 2×2 factorial
-experiments. They do <b>not</b> compound. In a minimal recursive-GMM model, selection bias × finite sampling
-gives an interaction of {G['interaction_mean']:.2f} (95% CI [{gci[0]:.2f}, {gci[1]:.2f}], 40 seeds) — firmly
-<b>sub-additive</b> (saturating). A real-network hardening on a VAE/MNIST recursive-collapse harness, using a
-<i>different</i> accelerator pair (replacement pressure × finite sampling, matched generation-0, 6 seeds),
-reproduces it: interaction {Va['interaction_mean']:.2f} (95% CI [{Va['interaction_ci95'][0]:.2f},
-{Va['interaction_ci95'][1]:.2f}], floor-robust trajectory metric). Combined collapse tracks the <i>dominant</i>
-single accelerator, not the sum of the two. The practical reading: mitigating the dominant accelerator captures
-most of the achievable benefit; stacking mitigations of weaker ones yields diminishing returns.</div>
+<div class="abstract"><b>Abstract.</b> Several drivers of generative <i>model collapse</i> are documented in
+isolation — finite sampling, replacement pressure (low real-data fraction), and selection toward
+high-likelihood ("least-surprising") samples. Combined pressures are often described as <i>amplifying</i> or
+<i>compounding</i> collapse. We test that directly with 2×2 factorials and a dose-response grid, after a
+CPU-first evidence engine (CPU-LLM) surfaced the "compound" assumption as an <i>unverified</i> lead. When two
+accelerators both act <b>strongly</b>, their combination is <b>sub-additive</b> (they <i>saturate</i>): in a
+minimal recursive-GMM, I = dAB−(dA+dB) = {G['interaction_mean']:.2f} (95% CI [{gci[0]:.2f}, {gci[1]:.2f}],
+40 seeds); a VAE/MNIST hardening with a <i>different</i> pair (replacement × finite sampling, matched
+generation-0, 6 seeds) agrees, {Va['interaction_mean']:.2f} (95% CI [{Va['interaction_ci95'][0]:.2f},
+{Va['interaction_ci95'][1]:.2f}]). The effect is <b>dose-dependent</b> — only {surf['n_subadditive']}/{surf['n_total']}
+grid cells reach significance, those where both accelerators act strongly — and holds on three aggregate
+diversity metrics though not on a direct rare-mode count. The practical reading, as a hypothesis: the dominant
+accelerator dominates; mitigating it captures most of the benefit, while stacking mitigations of weaker ones
+yields diminishing returns.</div>
 
-<h2>1. The lead, and why it is worth testing</h2>
+<h2>1. The lead, and three novelty claims kept separate</h2>
 <p>When a generative model is retrained on its own output, diversity decays and rare modes vanish
-(Shumailov et al., 2024). Different mechanisms accelerate this: finite per-generation sampling, a small
-fresh-real fraction, and selection toward high-likelihood / low-perplexity samples (arXiv:2410.12341;
-arXiv:2606.13732). We ran <b>CPU-LLM</b>, a non-generative CPU-first evidence engine, over a ~60-paper arXiv
-corpus on model collapse. Its <i>Frontier</i> node repeatedly extracted leads of the form "two accelerators
-jointly drive collapse, and their effects may compound," and marked the <i>compounding</i> as unverified
-(<code>lead_status = needs_semantic_resolution</code>: the sources prove each single effect, not their joint
-behaviour). This article tests exactly that unverified piece.</p>
-<div class="key"><b>Novelty, honestly placed.</b> The single accelerators are published; the super-/sub-additive
-<i>interaction</i> framing is standard in ecology and epidemiology but, to our search, unapplied to model
-collapse (the closest ML use is a Dec-2026 mixture-of-experts quantization paper). The contribution is a clean,
-scoped <i>interaction</i> result — a measurement of how two accelerators combine — not a new mechanism or a
-discovery. Vocabulary is locked to Tier&nbsp;T3.</div>
+(Shumailov et al., 2024). We ran <b>CPU-LLM</b>, a non-generative CPU-first evidence engine, over a ~60-paper
+arXiv corpus on model collapse. Its <i>Frontier</i> node repeatedly extracted leads of the form "two
+accelerators jointly drive collapse, and their effects may compound," marking the compounding as unverified
+(<code>lead_status = needs_semantic_resolution</code>). This note tests that piece, and keeps three claims
+distinct and honestly ranked:</p>
+<ul>
+<li><b>(strong) the interaction measurement</b> — a controlled factorial of whether two accelerators combine
+super- or sub-additively; to our search, not previously reported;</li>
+<li><b>(weaker) the saturation reading</b> — that they saturate because they attack the same tail structure;
+our data are <i>consistent with</i> this but do not establish it;</li>
+<li><b>(weakest) the mitigation recommendation</b> — "fix the dominant accelerator first," a hypothesis that
+follows only if saturation generalizes.</li>
+</ul>
 
 <h2>2. Prototype: minimal recursive-GMM</h2>
-<p><b>Model.</b> Ground truth = mixture of 8 Gaussians in 2-D, 3 of them rare/tail modes. Each generation fits
-an 8-component GMM (EM) to the current data and generates the next generation (replacement). <b>A — selection
-bias</b>: keep only synthetic samples with fitted density ≥ median ("keep the likely ones"). <b>B — finite
-sampling</b>: small per-generation set (M=250) vs large (M=2000). Collapse = effective modes
-(exp-entropy of nearest-true-center assignment) lost over 15 generations, 40 seeds. <b>Interaction</b> =
-dAB − (dA + dB), baseline = neither, bootstrap 95% CI.</p>
+<p><b>Model.</b> Ground truth = mixture of 8 Gaussians in 2-D, 3 rare/tail modes. Each generation fits an
+8-component GMM (EM) and generates the next (replacement). <b>A — selection bias</b>: keep only synthetic
+samples with fitted density ≥ a quantile ("keep the likely ones"). <b>B — finite sampling</b>: small
+per-generation set (M=250) vs large (2000). Collapse = effective modes (exp-entropy of nearest-true-center
+assignment) lost over 15 generations, 40 seeds. <b>Interaction</b> I = dAB − (dA + dB), baseline = neither,
+computed per seed, bootstrap 95% CI.</p>
 <figure><img src="{img('fig_collapse_interaction.png')}">
-<figcaption><b>Figure 1.</b> <b>Left:</b> observed collapse per cell; the dashed line is the additive prediction,
-and "both" falls well below it. <b>Right:</b> the interaction estimate sits entirely below zero (95% CI excludes
-the additive null) — the two accelerators <i>saturate</i>.</figcaption></figure>
+<figcaption><b>Figure 1.</b> <b>Left:</b> collapse per cell; "both" falls below the additive prediction (dashed).
+<b>Right:</b> the interaction sits entirely below zero (CI excludes the additive null).</figcaption></figure>
 <table>
-<tr><th>cell</th><th>neither</th><th>selection only (A)</th><th>finite-samp only (B)</th><th>both</th><th>additive pred</th><th>interaction [95% CI]</th></tr>
+<tr><th>cell</th><th>neither</th><th>selection (A)</th><th>finite-samp (B)</th><th>both</th><th>additive pred</th><th>interaction [95% CI]</th></tr>
 <tr><td>eff modes lost</td><td>{gm['neither']:.2f}</td><td>{gm['A_only']:.2f}</td><td>{gm['B_only']:.2f}</td><td>{gm['both']:.2f}</td><td>{G['additive_prediction']+gm['neither']:.2f}</td><td><b>{G['interaction_mean']:.2f} [{gci[0]:.2f}, {gci[1]:.2f}]</b></td></tr>
 </table>
-<div class="small"><b>Table 1.</b> Both single accelerators have real positive effects (dA={G['dA']:.2f},
-dB={G['dB']:.2f}); their combination (dAB={G['dAB']:.2f}) is far below the additive sum — selection bias already
-destroys the tail modes, so adding finite sampling contributes little. (An earlier version used real-data
-fraction as B; it had negligible main effect in a well-specified GMM, making the interaction test
-uninformative, so B was changed to finite sampling, a genuine accelerator. Both runs are preserved.)</div>
+<div class="small"><b>Table 1.</b> Both single effects real (dA={G['dA']:.2f}, dB={G['dB']:.2f}); combined
+(dAB={G['dAB']:.2f}) is well below the additive sum. (An earlier version used real-data fraction as B; it had
+negligible main effect in a well-specified GMM, so B was changed to finite sampling. Both runs preserved.)</div>
 
-<h2>3. Pre-stated falsification</h2>
-<p>Before running we fixed: interaction CI <b>includes 0</b> → additive/null (Tier&nbsp;T1); <b>&gt; 0</b> →
-super-additive (the lead's "compound" conjecture); <b>&lt; 0</b> → sub-additive. The GMM outcome is CI entirely
-below zero → <b>sub-additive</b>. The "effects compound" conjecture is <b>falsified</b> in this setting; the
-supported statement is saturation.</p>
+<h2>3. Robustness: the effect is real but dose-dependent</h2>
+<p>We varied both accelerator strengths across a grid (selection keep-fraction ∈ {{0.75, 0.5, 0.25}} × sample
+size ∈ {{1000, 500, 250}}, 12 seeds) and recomputed the 2×2 interaction at every dose pair.</p>
+<figure><img src="{img('fig_robustness.png')}">
+<figcaption><b>Figure 2.</b> <b>Left:</b> interaction surface over the dose grid; only the strong-dose cells (★,
+95% CI&lt;0) are significantly sub-additive. <b>Right:</b> at the strong dose the interaction is sub-additive on
+three aggregate diversity metrics but additive on the direct rare-mode count; tail-mode overlap between the two
+accelerators (acting alone) is Jaccard {jt:.2f}.</figcaption></figure>
+<ul>
+<li><b>Dose-dependence.</b> {surf['n_subadditive']}/{surf['n_total']} grid cells reach significance, those where
+both accelerators act strongly (keep≤0.5, M=250). At larger M the finite-sampling main effect is small, so no
+interaction is resolvable — uninformative, not additive. Sub-additivity holds <i>where both accelerators
+meaningfully act</i>; it is not universal across strengths.</li>
+<li><b>Metric-robustness.</b> At the strong dose (24 seeds): effective modes {ci(mm['eff'])}, modes-covered
+{ci(mm['cov'])}, entropy {ci(mm['ent'])} — all sub-additive; the direct <b>rare-mode count is additive</b>
+({ci(mm['tail'])}).</li>
+<li><b>Mechanism probe.</b> Alone, selection and finite sampling lose largely the <i>same</i> tail modes
+(tail-mode Jaccard {jt:.2f}; all-modes {ja:.2f}). This is <b>consistent with</b> their attacking the same
+vulnerable structure — but, given the additive tail-count interaction, we do <b>not</b> assert that mechanism.</li>
+</ul>
+<div class="key"><b>Pre-stated falsification.</b> CI including 0 → additive; &gt;0 → super-additive (the lead's
+conjecture); &lt;0 → sub-additive. At strong doses the CI is entirely below zero → the "compound" conjecture is
+falsified there; the effect weakens and becomes unresolvable as either accelerator weakens.</div>
 
 <h2>4. Real-network hardening: VAE/MNIST</h2>
-<p>We repeated the factorial on a real generative model — the Discovery&nbsp;#5 recursive-collapse harness (a
-small VAE on MNIST), collapse measured as effective digit modes = exp(entropy) of a frozen classifier's class
-distribution, 6 seeds, <b>matched generation-0</b> (every cell starts from the same real sample; accelerators act
-from generation 1). Two deliberate changes keep the test honest: (i) the prototype's selection-by-reconstruction
-filter does not transfer — in a VAE the low-error samples are the clean digit prototypes, so that filter
-<i>preserves</i> modes (wrong sign); we therefore cross the two accelerators with the correct sign in a VAE,
-<b>replacement pressure</b> (γ=0 vs 0.15) × <b>finite sampling</b> (M=800 vs 4000); (ii) each single accelerator
-drives near-complete collapse (the endpoint hits a floor), so we report a <b>floor-robust trajectory metric</b>
-(diversity-decay AUC loss) as primary, alongside endpoint.</p>
+<p>We repeated the factorial on the Discovery&nbsp;#5 recursive-collapse harness (a small VAE on MNIST),
+collapse = effective digit modes = exp(entropy) of a frozen classifier's class distribution, 6 seeds,
+<b>matched generation-0</b> (every cell starts from the same real sample; accelerators act from generation 1).
+Two changes keep signs honest: (i) selection-by-reconstruction does not transfer to a VAE (low-error samples
+are the clean prototypes, so that filter <i>preserves</i> modes), so we cross the two accelerators with correct
+sign in a VAE — <b>replacement pressure</b> (γ=0 vs 0.15) × <b>finite sampling</b> (M=800 vs 4000), a different
+pair; (ii) each single accelerator nearly fully collapses the VAE (endpoint floor), so the primary metric is a
+<b>floor-robust trajectory</b> AUC loss.</p>
+<p class="small"><b>Statistics.</b> Seeds are paired across all four cells (identical gen-0 sample per seed); the
+interaction is computed per seed; the bootstrap (5000 draws) resamples those per-seed interaction values.</p>
 <figure><img src="{img('fig_vae_harden.png')}">
-<figcaption><b>Figure 2.</b> VAE/MNIST. <b>Left:</b> collapse per cell on the floor-robust trajectory metric;
-"both" again falls below the additive prediction. <b>Right:</b> the interaction is negative on <i>both</i>
-metrics (95% CIs exclude zero).</figcaption></figure>
+<figcaption><b>Figure 3.</b> VAE/MNIST. The interaction is negative on both metrics (95% CIs exclude zero). These
+cells are in the strong-dose regime, exactly where the GMM grid shows sub-additivity.</figcaption></figure>
 <table>
-<tr><th>metric</th><th>dA (replace)</th><th>dB (finite)</th><th>additive pred</th><th>dAB (both)</th><th>interaction [95% CI]</th><th>verdict</th></tr>
-<tr><td>aucloss (primary)</td><td>{Va['dA']:.2f}</td><td>{Va['dB']:.2f}</td><td>{Va['additive_prediction']:.2f}</td><td>{Va['dAB']:.2f}</td><td><b>{Va['interaction_mean']:.2f} [{Va['interaction_ci95'][0]:.2f}, {Va['interaction_ci95'][1]:.2f}]</b></td><td>sub-additive</td></tr>
-<tr><td>endpoint</td><td>{Ve['dA']:.2f}</td><td>{Ve['dB']:.2f}</td><td>{Ve['additive_prediction']:.2f}</td><td>{Ve['dAB']:.2f}</td><td><b>{Ve['interaction_mean']:.2f} [{Ve['interaction_ci95'][0]:.2f}, {Ve['interaction_ci95'][1]:.2f}]</b></td><td>sub-additive</td></tr>
+<tr><th>metric</th><th>dA (replace)</th><th>dB (finite)</th><th>additive pred</th><th>dAB (both)</th><th>interaction [95% CI]</th></tr>
+<tr><td>aucloss (primary)</td><td>{Va['dA']:.2f}</td><td>{Va['dB']:.2f}</td><td>{Va['additive_prediction']:.2f}</td><td>{Va['dAB']:.2f}</td><td><b>{Va['interaction_mean']:.2f} [{Va['interaction_ci95'][0]:.2f}, {Va['interaction_ci95'][1]:.2f}]</b></td></tr>
+<tr><td>endpoint</td><td>{Ve['dA']:.2f}</td><td>{Ve['dB']:.2f}</td><td>{Ve['additive_prediction']:.2f}</td><td>{Ve['dAB']:.2f}</td><td><b>{Ve['interaction_mean']:.2f} [{Ve['interaction_ci95'][0]:.2f}, {Ve['interaction_ci95'][1]:.2f}]</b></td></tr>
 </table>
-<div class="key"><b>The thesis generalizes.</b> The real net confirms saturation using a <i>different</i> accelerator
-pair than the prototype — so sub-additivity is not an artifact of the GMM or of one particular pair of knobs. In
-both model classes, combined collapse tracks the dominant single accelerator rather than the sum.</div>
+<div class="key"><b>What this does and does not show.</b> A different accelerator pair in a different model class
+gives the same strong-dose verdict — supporting generality of the <i>strong-dose</i> sub-additivity. It is one
+small VAE configuration with 6 seeds; it is not broad evidence about generative models generally, and says
+nothing about weak-dose regimes.</div>
 
-<h2>5. Discussion and scope</h2>
-<p>The intuitive picture — that collapse accelerators stack, so each additional pressure makes things
-proportionally worse — is wrong in these models. Accelerators <b>saturate</b>: they attack the same vulnerable
-structure (the rare/tail modes), so once the dominant one has acted, the others have little left to remove. The
-practical implication is actionable: <b>identify and mitigate the dominant accelerator</b>; stacking mitigations
-of secondary ones yields diminishing returns.</p>
-<p><b>Scope.</b> Two minimal models (a 2-D GMM and a small VAE/MNIST), CPU-only, with rank/bootstrap statistics
-over multiple seeds. This is a scoped interaction result (Tier&nbsp;T3), not a measurement on any deployed
-generative system, and not a novel single mechanism. A deployed-LLM factorial is the natural next tier-raiser and
-is left as future work. Nothing here is promoted beyond an unverified, prototype-tested hypothesis.</p>
+<h2>5. Scope and limitations</h2>
+<p><b>Tier T3.</b> Two minimal models (2-D GMM, small VAE/MNIST), CPU-only, rank/bootstrap statistics over
+multiple seeds. Not a T0 discovery: the single accelerators are published, and the super-/sub-additive framing
+is standard in ecology/epidemiology. Demonstrated for <b>two accelerator pairs</b> (not all pairings), in the
+<b>strong-dose</b> regime, on aggregate diversity metrics. The saturation mechanism is <i>consistent with</i>
+the data, not established. A deployed-LLM factorial, more VAE seeds/configurations, and a VAE dose-response are
+the natural tier-raisers and remain future work. Nothing here is promoted beyond an unverified hypothesis.</p>
 
-<h2>6. Reproducibility</h2>
-<p class="small">Prototype (<code>collapse_interaction.py</code>), VAE harden (<code>vae_interaction.py</code>),
-figures, raw per-seed results (<code>RESULT.json</code>, <code>VAE_HARDEN.json</code>) and the engine lead
-(<code>frontier_raw.json</code>, with citations) are released. GMM: 4 cells × 40 seeds × 15 generations. VAE:
-4 cells × 6 seeds × 7 generations, matched gen-0, ~{V['summary']['runtime_s']:.0f} s on 4 CPU cores. Hypothesis
-surfaced and grounded by the CPU-LLM evidence engine; tested by independent experiment.</p>
-
-<h2>References</h2>
+<h2>6. Related work</h2>
 <p class="small">
-Shumailov et al. (2024). <i>AI models collapse when trained on recursively generated data.</i> Nature.<br>
-<i>Model collapse and the curse of least-surprising (low-perplexity) samples.</i> arXiv:2410.12341.<br>
-<i>Siloed selection accelerates collapse in recursive training.</i> arXiv:2606.13732.<br>
-Super-/sub-additive interaction framework: standard in ecology / epidemiology (risk-difference scale).
+Shumailov et al. (2024). <i>AI models collapse when trained on recursively generated data.</i> Nature — recursive
+collapse in GMMs and VAEs; loss of distributional tails.<br>
+<i>When Sample Selection Bias Precipitates Model Collapse.</i> arXiv:2606.13732 — biased selection dominates and
+added synthetic volume fails to counteract it (consistent with our "dominant accelerator" reading; that sub-claim
+is therefore not novel).<br>
+<i>ForTIFAI: Fending Off Recursive Training Induced Failure.</i> arXiv:2509.08972 / Nature s44387 — collapse
+"amplified by approximation errors and finite sampling"; the loose compounding language our factorial refines.<br>
+<i>A Probabilistic Perspective on Model Collapse.</i> arXiv:2505.13947 — biased estimation accelerates collapse.<br>
+<i>Rate of Model Collapse in Recursive Training.</i> arXiv:2412.17646.<br>
+<i>Predicting Rare-Mode Collapse in Recursive Generative Training.</i> arXiv:2611.30897.<br>
+To our search, none reports a controlled factorial measuring the super-/sub-additive <i>interaction</i> of two
+accelerators — the contribution here.
 </p>
+
+<h2>7. Reproducibility</h2>
+<p class="small">Code (<code>collapse_interaction.py</code>, <code>collapse_robustness.py</code>,
+<code>vae_interaction.py</code>), raw per-seed data (<code>RESULT.json</code>, <code>ROBUSTNESS.json</code>,
+<code>VAE_HARDEN.json</code>), figures, and the engine lead (with citations) are released. GMM base 40 seeds;
+robustness grid 12 seeds/cell, multi-metric 24 seeds; VAE 4 cells × 6 seeds, matched gen-0,
+~{V['summary']['runtime_s']:.0f} s on 4 CPU cores. Hypothesis surfaced and grounded by the CPU-LLM evidence
+engine; tested by independent experiment.</p>
 <p class="small" style="color:#999;margin-top:10pt">Unverified research hypothesis. Prototype evidence in a minimal
 GMM and a small VAE/MNIST classifier only. Not a claim about deployed generative systems.</p>
 </body></html>"""
