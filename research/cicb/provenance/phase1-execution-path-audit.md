@@ -120,3 +120,38 @@ Human review must be held constant and blinded at the scoring stage. Simulation 
 ## Bottom line
 
 The repository supports a meaningful claim already: **CPU-LLM's discovery path is not simply an LLM wrapper.** The inspected Frontier/Deepen/Synthesis path uses source-backed relation structures, deterministic composition and explicit gates to produce unverified candidates. But whether those candidates materially changed the final article leads, and whether an LLM could have generated the same leads without them, remains an empirical counterfactual. This audit narrows the question; it does not answer it prematurely.
+
+
+## 7. Three-case artifact attribution follow-up (2026-12-29)
+
+A follow-up inspected the actual Frontier receipts and article sources for Grokking × Muon, epidemic behavioral synergy, and emergent abilities. Full findings and blob hashes are recorded in [three-case-attribution-audit.md](three-case-attribution-audit.md).
+
+### Grokking × Muon — direct candidate match
+
+- Frontier receipt: `output/open_problems/frontier_grokking/frontier_raw.json`, blob SHA `99d4d4a6467e697fbdd3e52b0e8a26bc59339501`.
+- Deepen receipt: `output/open_problems/frontier_grokking/DEEPEN.json`, blob SHA `1451b9b724b20470775902b81cba82742d931320`.
+- Frontier candidate #6 explicitly combines low-loss-region misalignment and the Muon optimizer as a jointly driving interaction for grokking.
+- The receipt cites the two component premises separately and provides a falsification test. Deepen records both links supported and `lead_status=testable`, while keeping promotion blocked.
+- Finding: CPU-LLM's production of this candidate is verified. Exclusive origin and superiority to an LLM-only baseline are not established.
+
+### Epidemic behavioral synergy — broad tension verified, exact pair not yet verified
+
+- The epidemic scan gate records 100 abstracts, topic share 1.0, and 64 relations.
+- Frontier receipt `output/open_problems/frontier_epidemic_threshold_scan_net/frontier_raw.json` reports 248 candidates and 40 surfaced leads.
+- `SCAN.md` records compound/super-additive and saturate/offset/overlap lead families.
+- However, the inspected receipt's examples do not establish the exact final awareness × adaptive-rewiring pair as the originating candidate. It contains other combinations involving awareness, adaptive contacts, shared nodes, memory, and transport.
+- Finding: CPU-LLM contribution to broad interaction-sign mining is verified; exact final-pair origin remains unknown pending a matching receipt or contemporaneous decision/prompt record.
+
+### Emergent abilities — negative case
+
+- Frontier receipt `output/open_problems/frontier_emergent_abilities_mirage/frontier_raw.json` records 16 candidates generated but zero surviving hypotheses, with `insufficient_evidence`.
+- The article states that the sharp question was taken from primary literature and CPU-LLM grounded the terrain only.
+- Finding: a verified negative CPU-LLM lead-generation case. Preserve it in CICB.
+
+### External LLM and human provenance
+
+No contemporaneous external-LLM prompt/response or dated human edit log was located in the inspected artifacts for these three cases. This is recorded as `not found in audited ref`, not proof that no such activity occurred elsewhere. The exact model, prompt, context, timing, and human decisions remain unknown for retrospective attribution.
+
+### Revised conclusion
+
+The three cases show that CPU-LLM can generate a source-grounded cross-paper candidate (Grokking) and surface a broad corpus tension (epidemic), while also producing no usable lead when coverage/semantic evidence is inadequate (emergent abilities). They do not prove that an LLM-only system could not reproduce those contributions. That requires the prospective, blinded, budget-matched CICB arms already specified in SPEC.md.
