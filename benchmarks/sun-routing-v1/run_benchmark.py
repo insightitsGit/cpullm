@@ -15,7 +15,7 @@ from collections import Counter
 from pathlib import Path
 
 from cpu_llm.compound.intent import decompose
-
+from cpu_llm.classifier import (creative_writing_trigger, deep_search_trigger,\n    summary_trigger, explain_trigger, list_trigger, source_trigger, math_trigger, finance_trigger)\n
 ROOT = Path(__file__).resolve().parent
 CORPUS = ROOT / "corpus.jsonl"
 
@@ -68,10 +68,24 @@ def semantic_compile(prompt: str) -> dict:
             "reason": None if intents else "no_supported_intent"}
 
 def _arm_a(prompt: str) -> list[str]:
+    """Current deterministic request classifier/trigger baseline, no execution."""
     specs, _ = decompose(prompt)
     caps = []
     for spec in specs:
         caps.extend(MAPPING_V1.get(spec.intent, ()))
+    trigger_checks = (
+        ("creative", creative_writing_trigger),
+        ("deep", deep_search_trigger),
+        ("summarize", summary_trigger),
+        ("explain", explain_trigger),
+        ("list", list_trigger),
+        ("sources", source_trigger),
+        ("math", math_trigger),
+        ("finance", finance_trigger),
+    )
+    for capability, trigger in trigger_checks:
+        if trigger(prompt):
+            caps.append(capability)
     return sorted(set(caps))
 
 def _arm_b(prompt: str) -> dict:
