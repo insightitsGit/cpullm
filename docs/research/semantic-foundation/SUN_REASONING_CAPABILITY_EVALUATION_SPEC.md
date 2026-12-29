@@ -57,15 +57,26 @@ The benchmark must contain authored, deterministic cases with explicit gold logi
 
 Each family must include positive, negative, near-miss, and abstention cases. Include adversarial minimal pairs differing by one word, operator, argument order, negation, or quantifier. At least one held-out domain should differ from the examples used to build the test harness.
 
-## 4. Baselines
+## 4. Independent comparison arms
 
-Run three comparison modes on the exact same cases:
+The primary comparison is **Main versus SUN as separate systems**, not whether SUN can be made to fit into Main.
 
-- **B0 — deterministic baseline:** a deliberately simple exact-pattern / direct-match rule baseline with no SUN compiler, semantic graph, or proof replay. Document its limitations; do not make it artificially weak.
-- **B1 — existing engine without SUN:** preserve the original engine's behavior and evidence contract. This is the operational control, not a substitute for the logical baseline.
-- **S — existing SUN:** call the current SUN functions and components without changing their implementation or flags beyond documented activation requirements.
+Run these arms on the exact same frozen cases and source evidence:
 
-Where a standalone component is tested, also report its result separately from the integrated post-engine semantic-node adapter. Do not conflate compiler capability, proof-verifier capability, and end-to-end app behavior.
+- **B0 — deterministic reference baseline:** a transparent exact-pattern / direct-match baseline with no SUN compiler, semantic graph, or proof replay. Document its limitations and keep it competent enough to catch trivial cases.
+- **M — Main alone:** the existing Main CPU-LLM engine, with SUN disabled and no SUN output or receipt passed into it. This is the operational baseline whose independent reasoning capability must be measured.
+- **S — SUN alone:** invoke the existing SUN standalone entry point and its current compiler, semantic binding, and proof-verification path without changing implementation. SUN receives the same raw prompt and source evidence as Main, not Main's intermediate interpretation or answer.
+- **M+S — optional integration diagnostic:** run only after M and S have independent results. This arm measures whether combining them adds value or introduces regressions. It is not used to inflate either system's standalone score.
+
+The primary leaderboard is M versus S, with B0 as a transparent floor/reference. M+S is reported separately. Frontier is explicitly excluded from all four arms: it remains a separate hypothesis-generation node and is not an input, baseline, judge, or scoring component.
+
+For each system, distinguish:
+1. raw-language interpretation and logical-structure extraction;
+2. inference/decision quality when the logical structure is available;
+3. evidence grounding and proof verification;
+4. end-to-end task completion and abstention.
+
+Where a component-level test is used, report it separately from end-to-end behavior. Do not give SUN gold structures or Main's parsed structures as input to the other system in the primary comparison. A separate controlled-reasoning cohort may provide both systems with the same pre-validated formal premises to isolate inference power from language interpretation, but those results must not be mixed with raw-language results.
 
 ## 5. Required metrics
 
