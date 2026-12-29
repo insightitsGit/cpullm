@@ -138,7 +138,9 @@ def summarize(name,outs,cases,repeats):
 
 def main():
  outdir=Path(sys.argv[1] if len(sys.argv)>1 else "artifacts/sun-main-v1"); outdir.mkdir(parents=True,exist_ok=True)
- cases=build_cases(); language_cases=build_language_cases(); store=bundled_foundation(); nlp=None
+ cases=build_cases(); language_cases=build_language_cases()
+ heldout_cases=json.loads(Path("benchmarks/sun-main-v1/heldout_nl_cases.json").read_text())["cases"]
+ store=bundled_foundation(); nlp=None
  model=os.getenv("RESEARCH_SPACY_MODEL")
  if model:
   import spacy
@@ -181,16 +183,36 @@ def main():
     language_outputs[name].append(dict(case_id=c["id"],decision=None,status="runner_error",proof_verified=False,
       evidence_integrity=False,repeat_deterministic=False,error_kind=type(e).__name__))
     critical.append(dict(case=c["id"],system=name,failure="runner_error",error_kind=type(e).__name__))
+ heldout_outputs={k:[] for k in ("B0","M","S")}; heldout_repeats=Counter()
+ for i,c in enumerate(heldout_cases):
+  doc=f"held-p{i+1:04d}"
+  for name,fn in (("B0",lambda:run_b0(c)),("M",lambda:run_main(store,c,doc)),("S",lambda:run_sun(store,c,doc,nlp))):
+   try:
+    r=dict(fn()); d=get_decision(r); proof=bool(r.get("proof_verified")); integrity=check_evidence(r,c["source"])
+    repeated=dict(fn()); current=(d,r.get("status"),proof,r.get("evidence") or [])
+    replay=(get_decision(repeated),repeated.get("status"),bool(repeated.get("proof_verified")),repeated.get("evidence") or [])
+    deterministic=current==replay
+    if not deterministic: heldout_repeats[name]+=1
+    if not integrity: critical.append(dict(case=c["id"],system=name,failure="evidence_integrity"))
+    if proof and d!=c["expected"]: critical.append(dict(case=c["id"],system=name,failure="false_or_wrong_proof",expected=c["expected"],actual=d))
+    heldout_outputs[name].append(dict(case_id=c["id"],decision=d,status=r.get("status"),proof_verified=proof,
+      evidence=r.get("evidence") or [],evidence_integrity=integrity,repeat_deterministic=deterministic))
+   except Exception as e:
+    heldout_outputs[name].append(dict(case_id=c["id"],decision=None,status="runner_error",proof_verified=False,
+      evidence_integrity=False,repeat_deterministic=False,error_kind=type(e).__name__))
+    critical.append(dict(case=c["id"],system=name,failure="runner_error",error_kind=type(e).__name__))
+ heldout_summaries=[summarize(k,heldout_outputs[k],heldout_cases,heldout_repeats) for k in ("B0","M","S")]
  language_summaries=[summarize(k,language_outputs[k],language_cases,language_repeats) for k in ("B0","M","S")]
  summaries=[summarize(k,outputs[k],cases,repeats) for k in ("B0","M","S")]
- report=dict(schema="sun-main-competition-v1",benchmark="synthetic-ground-logic-600-plus-natural-language-14",case_count=len(cases),
-  flags=FLAGS,summary=summaries,natural_language_summary=language_summaries,critical_failures=critical,
+ report=dict(schema="sun-main-competition-v1",benchmark="synthetic-ground-logic-600-plus-diagnostic-14-plus-frozen-challenge-40",case_count=len(cases),
+  flags=FLAGS,summary=summaries,natural_language_summary=language_summaries,heldout_natural_language_summary=heldout_summaries,critical_failures=critical,
   limitations=["Controlled synthetic ground-rule cohort, not unrestricted natural-language understanding.",
    "M is Main's existing condition_binding path; S is SUN's logical compiler plus scoped proof replay.",
    "M and S share lower-level proof infrastructure; this measures incremental capability, not fully disjoint codebases.",
    "Frontier is excluded."],
   cases=[{**c,"results":{k:outputs[k][i] for k in ("B0","M","S")}} for i,c in enumerate(cases)],
-  natural_language_cases=[{**c,"results":{k:language_outputs[k][i] for k in ("B0","M","S")}} for i,c in enumerate(language_cases)])
+  natural_language_cases=[{**c,"results":{k:language_outputs[k][i] for k in ("B0","M","S")}} for i,c in enumerate(language_cases)],
+  heldout_natural_language_cases=[{**c,"results":{k:heldout_outputs[k][i] for k in ("B0","M","S")}} for i,c in enumerate(heldout_cases)])
  (outdir/"results.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
  lines=["# Main vs SUN competition results","",f"- Cases: **{len(cases)}**","- Primary comparison: Main (M) vs SUN (S)","- Frontier: excluded","","| System | Exact accuracy | Decidable coverage | Proof soundness | Proof completeness | False proofs | Repeat mismatches |","|---|---:|---:|---:|---:|---:|---:|"]
  for s in summaries:
@@ -200,6 +222,12 @@ def main():
   "| System | Exact accuracy | Decidable coverage | Proof soundness | Proof completeness | False proofs | Repeat mismatches |",
   "|---|---:|---:|---:|---:|---:|---:|"]
  for s in language_summaries:
+  pct=lambda x:"n/a" if x is None else f"{100*x:.1f}%"
+  lines.append(f"| {s['system']} | {pct(s['exact_decision_accuracy'])} | {pct(s['coverage_on_decidable'])} | {pct(s['proof_soundness'])} | {pct(s['proof_completeness'])} | {s['false_positive_proofs']} | {s['repeat_mismatches']} |")
+ lines += ["","## Frozen natural-language challenge cohort (40 cases)","",
+  "| System | Exact accuracy | Decidable coverage | Proof soundness | Proof completeness | False proofs | Repeat mismatches |",
+  "|---|---:|---:|---:|---:|---:|---:|"]
+ for s in heldout_summaries:
   pct=lambda x:"n/a" if x is None else f"{100*x:.1f}%"
   lines.append(f"| {s['system']} | {pct(s['exact_decision_accuracy'])} | {pct(s['coverage_on_decidable'])} | {pct(s['proof_soundness'])} | {pct(s['proof_completeness'])} | {s['false_positive_proofs']} | {s['repeat_mismatches']} |")
  lines += ["",f"Critical failures: **{len(critical)}**","",
