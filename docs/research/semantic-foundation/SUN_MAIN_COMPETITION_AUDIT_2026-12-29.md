@@ -1,6 +1,6 @@
 # Main vs SUN competition audit — 2026-12-29
 
-Status: first full three-cohort execution completed. Both production implementations remained frozen. The competition evaluates Main's existing semantic path against SUN's existing logical compiler and proof-admission path. Frontier is excluded.
+Status: first full three-cohort execution completed: 654 paired cases across three cohorts. Both production implementations remained frozen. The competition evaluates Main's existing semantic path against SUN's existing logical compiler and proof-admission path. Frontier is excluded.
 
 ## 1. Execution provenance
 
