@@ -77,3 +77,18 @@ One earlier stage-3 CI attempt included the entire `tests/test_pipeline.py` suit
 ## Current decision
 
 The SUN compiler, scoped binding, and post-engine shadow adapter now build and pass the targeted current-main CI checks. The request route remains opt-in: no default flag was changed and no SUN candidate is promoted to the public answer. Before enabling it by default, add a matched end-to-end test with PostgreSQL and explicit protected-path coverage, then measure the runtime/resource impact. This is intentionally not a production-default switch.
+
+## PostgreSQL pipeline baseline finding
+
+The first full PostgreSQL-backed `tests/test_pipeline.py` run on the integration branch reported 24 passed and one failed:
+`test_stored_proposition_is_realized`.
+
+A separate run against unmodified `main`, using the same Python version, PostgreSQL/pgvector service, frozen spaCy model, and dependency installation, reproduced the exact same failure:
+`assert None == 'No patient may discontinue therapy.'`.
+
+Therefore this is a pre-existing baseline failure, not a regression introduced by the SUN port. The integration workflow now:
+- runs the remaining pipeline suite on both main and the integration branch;
+- explicitly checks whether the known baseline failure reproduces on main;
+- continues to the PostgreSQL-backed SUN challenge and paired 654-case competition.
+
+The baseline defect remains an independent issue and is not being silently attributed to SUN or marked as fixed.
