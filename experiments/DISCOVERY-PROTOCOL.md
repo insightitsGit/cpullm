@@ -23,6 +23,22 @@ topics.
   ```
 - `VECTORPRISM_PG_DSN=postgresql://vectorprism:vectorprism@localhost:5433/vectorprism`
 
+### Step 0.5 — Harvest a STATED open problem (the SOURCE — do not skip)
+**Bug this fixes (2026-12-29):** web search finds what EXISTS; it is blind to what is ABSENT, so it can
+novelty-check but it cannot problem-FIND. Reverse-engineering a hypothesis from hot topics only ever
+yields already-answered or re-derived claims (why the gate kept saying KNOWN). Do not invent the
+problem — **harvest one that an author explicitly declares unsolved.**
+```
+python tools/research/open_problems/open_problem_harvester.py --mode listing  --category cs.LG --max 25
+python tools/research/open_problems/open_problem_harvester.py --mode futurework --id <arxiv_id>   # pull "future work / remains open" sentences
+python tools/research/open_problems/open_problem_harvester.py --mode scan --query 'abs:"<topic>"'  # strict abstract scan
+```
+- Prefer the engine's Frontier node (Step 2) when Postgres is up; the harvester is the source when it is
+  not, and a cross-check when it is.
+- Take only **author-certified** gaps ("remains future work", "we leave…", "an open problem", unsolved
+  benchmark headroom). A hot discussion is NOT a source.
+- The anchor for Steps 1–2 is then the mechanism inside the harvested statement, not a topic you picked.
+
 ### Step 1 — Choose a tight, low-polysemy anchor + query
 - The anchor is one **relationally-active mechanism phrase**, not a broad label
   (lesson: `glioblastoma`→0 vs `temozolomide resistance`→40; `sharpness`→36 scoped vs
