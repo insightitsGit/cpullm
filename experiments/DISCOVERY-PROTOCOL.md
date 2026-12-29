@@ -37,6 +37,11 @@ python tools/research/open_problems/open_problem_harvester.py --mode scan --quer
   not, and a cross-check when it is.
 - Take only **author-certified** gaps ("remains future work", "we leave…", "an open problem", unsolved
   benchmark headroom). A hot discussion is NOT a source.
+- **"Unrun" ≠ "unknown" (2026-12-29 lesson, Tsetlin):** a "future work" statement splits into
+  (a) genuinely open (answer unknown) and (b) merely unsystematized (answer expected or designed-in,
+  nobody mapped it). Prefer (a). At Gate A/B always ask: *is the answer already implied by existing
+  results or the method's design rationale, even though the experiment was never run?* If yes, it is
+  CONVERGENT even though it is "unpublished" — a quantification, not a discovery.
 - The anchor for Steps 1–2 is then the mechanism inside the harvested statement, not a topic you picked.
 
 ### Step 1 — Choose a tight, low-polysemy anchor + query
