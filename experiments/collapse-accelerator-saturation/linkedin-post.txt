@@ -1,0 +1,37 @@
+We all assume bad things stack. Two forces pushing the same way should add up — or worse, compound. For AI "model collapse," I just tested that assumption. It's wrong.
+
+Short, reproducible preprint below. As always, the method is the real point, not the topic.
+
+I pair two very different kinds of AI:
+
+🔹 CPU-LLM — a CPU-first evidence engine that reads real papers and extracts cited, structured claims. It's good at surfacing what a literature assumes but hasn't actually checked.
+🔹 A reasoning LLM — which turns that into a sharp, testable question and builds a simulation to settle it.
+
+Then simulation decides, with confidence intervals and honest limits. The LLM proposes; the experiment is the authority.
+
+The steps:
+1️⃣ SEARCH — the engine reads the field and surfaces a real, cited open question.
+2️⃣ PROTOTYPE — build a minimal model and actually run it.
+3️⃣ ARTICLE — write it up honestly, then HARDEN it on a real network.
+
+Here, model collapse is the decay you get when a generative model is retrained on its own output — rare cases vanish, diversity drains away. The literature documents several separate "accelerators" of it: too-small samples each round, too little fresh real data, filtering toward the "likely"-looking samples. And reading across those papers, the engine kept extracting the same unchecked assumption: that these accelerators COMPOUND when you combine them.
+
+Nobody had actually run the 2×2. So I did.
+
+The result: they don't compound. They SATURATE. In a minimal model, two accelerators together caused LESS collapse than the sum of their separate effects — the combined damage just tracked the stronger one. Pre-registered falsification test, confidence interval entirely on the "sub-additive" side. The intuitive "it all stacks" story was falsified.
+
+Then the step I care about most: I hardened it on a REAL generative model (a small image model retrained on its own output). And it made me honest in a useful way — the exact "selection" knob from the toy didn't even transfer (in a real model, keeping the "likely" samples keeps the clean prototypes, which PRESERVES diversity). So I tested a different pair of accelerators on the real net. Same verdict: sub-additive, even more strongly. The finding survived a change of model AND a change of knobs — which is exactly what makes it worth trusting.
+
+Why it matters, in plain terms: if you're fighting model collapse, find and fix the DOMINANT accelerator. Stacking mitigations against the weaker ones buys you surprisingly little. Threats to diversity compete for the same victims (the rare modes); once one has done the damage, the others have little left to take.
+
+This builds on an earlier post of mine asking whether model collapse is inevitable (it isn't — it depends on the real-data trajectory). This is a different question: when multiple collapse pressures act at once, do they add up? No — they saturate.
+
+Two things I always keep honest:
+🔹 This is an UNVERIFIED hypothesis with a clear test attached — scoped to minimal models (a Gaussian mixture and a small MNIST image model), not a claim about any deployed system like a frontier LLM.
+🔹 Everything is reproducible: code, data, figures, and the engine's cited lead.
+
+Runs on CPU. No GPU cluster. And the pipeline travels — ecology, economics, public health, your field. My earlier posts on antibiotic cycling and epidemic precautions came out of the same three steps.
+
+If you'd like to try this in your own domain, message me — tell me the field and let's find an open question in it.
+
+#AIforScience #CPULLM #ModelCollapse #ComputationalScience #OpenScience
