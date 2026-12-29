@@ -216,7 +216,7 @@ def main():
   natural_language_cases=[{**c,"results":{k:language_outputs[k][i] for k in ("B0","M","S")}} for i,c in enumerate(language_cases)],
   heldout_natural_language_cases=[{**c,"results":{k:heldout_outputs[k][i] for k in ("B0","M","S")}} for i,c in enumerate(heldout_cases)])
  (outdir/"results.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
- lines=["# Main vs SUN competition results","",f"- Cases: **{len(cases)}**","- Primary comparison: Main (M) vs SUN (S)","- Frontier: excluded","","| System | Exact accuracy | Decidable coverage | Proof soundness | Proof completeness | False proofs | Repeat mismatches |","|---|---:|---:|---:|---:|---:|---:|"]
+ lines=["# Main vs SUN competition results","",f"- Cases: **{len(cases)+len(language_cases)+len(heldout_cases)}**","- Primary comparison: Main (M) vs SUN (S)","- Frontier: excluded","","| System | Exact accuracy | Decidable coverage | Proof soundness | Proof completeness | False proofs | Repeat mismatches |","|---|---:|---:|---:|---:|---:|---:|"]
  for s in summaries:
   pct=lambda x:"n/a" if x is None else f"{100*x:.1f}%"
   lines.append(f"| {s['system']} | {pct(s['exact_decision_accuracy'])} | {pct(s['coverage_on_decidable'])} | {pct(s['proof_soundness'])} | {pct(s['proof_completeness'])} | {s['false_positive_proofs']} | {s['repeat_mismatches']} |")
