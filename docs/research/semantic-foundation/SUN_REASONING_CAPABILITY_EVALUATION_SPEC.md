@@ -168,3 +168,15 @@ The comparison shows SUN's current incremental advantage is primarily richer sem
 A source-level audit found that Main's `condition_binding.bind_conditions` and SUN's `logical_binding.bind_compiled` both call `evaluate_bound_groups`, which invokes the same registered `DeductiveNode` for goal and negated-goal verification. Therefore, a formal-premise-only contest is not an independent Main-versus-SUN comparison. It should be a shared-kernel parity/regression control. The architecture finding is documented in [SUN_MAIN_FORMAL_PREMISE_KERNEL_AUDIT_2026-12-29.md](SUN_MAIN_FORMAL_PREMISE_KERNEL_AUDIT_2026-12-29.md).
 
 The next meaningful comparative work is to test the front ends and admission paths on a larger frozen natural-language challenge set, then run a matched end-to-end application cohort. Do not attribute SUN's observed gains to a separate deductive engine.
+
+
+## 14. Three-cohort competition outcome
+
+The first three-cohort execution completed successfully on 2026-12-29 with zero critical failures:
+- 600 controlled ground-logic cases: Main 87.3% exact accuracy and 80.0% coverage; SUN 100.0% exact accuracy and 100.0% coverage.
+- 14 natural-language diagnostic cases: Main 50.0% exact accuracy with no coverage on answerable cases; SUN 92.9% exact accuracy and 85.7% coverage.
+- 40 frozen natural-language challenge cases: Main 37.5% exact accuracy with no coverage on answerable cases; SUN 85.0% exact accuracy and 76.0% coverage.
+
+SUN proof soundness was 100.0% across the two natural-language cohorts and the controlled cohort. No false-positive proofs, evidence-integrity failures, or deterministic-repeat mismatches were observed. The 40-case challenge is manually authored and not externally independently annotated; it is not a statistically representative generalization estimate.
+
+The measured advantage is in richer semantic compilation and proof admission, not a separate deductive engine: Main and SUN share the same lower-level `evaluate_bound_groups` and registered deductive node. The full audit is in [SUN_MAIN_COMPETITION_AUDIT_2026-12-29.md](SUN_MAIN_COMPETITION_AUDIT_2026-12-29.md). The common-kernel finding is in [SUN_MAIN_FORMAL_PREMISE_KERNEL_AUDIT_2026-12-29.md](SUN_MAIN_FORMAL_PREMISE_KERNEL_AUDIT_2026-12-29.md).
