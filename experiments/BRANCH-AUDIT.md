@@ -47,6 +47,30 @@ Honest verification of every discovery/experiment on `claude/discovery-method-sp
 | **Discovery protocol / combined method** | the SEARCH→GATE→PROTOTYPE→HARDEN→GATE pipeline | Documented, iterated with each lesson |
 | **Reservoir-computing scan** | quiet-field candidate | **Gate-A FAIL** (Dambre 2012 conserved capacity) — correctly killed before building |
 
+## Cross-check vs an external (GPT) audit — 2026-12-29
+
+An independent LLM audit of 6 of these papers was run. **It converges with this ledger on the
+headline** (reproductions/extensions; narrow the claims; none is a clean discovery). Its four
+load-bearing prior-art citations were all verified as real papers:
+- **Model collapse** → Turgeman & Tirer (arXiv:2611.00259) + Barzilai–Shamir (arXiv:2505.19046,
+  NeurIPS 2025). The first is the paper this ledger *already* cited; confirms **LOW**. (Withdraw any
+  "independent Gaussian knife-edge theorem" framing — reposition around bias/finite-capacity thresholds.)
+- **Superposition** → Stevinson et al. (arXiv:2510.11709, ICML 2026). Already cited here; confirms
+  **LOW–MOD**. Our scoped bit (input-sparsity drives both speed & vulnerability, and does NOT transfer
+  to the capacity route) stands as a prototype limit, not a law.
+- **Reasoning collapse** → **TokenCliff (EMNLP 2026, 2026.emnlp-main.410) defines "budget elasticity"**
+  — a hit this ledger MISSED. The budget-elasticity term/idea is pre-empted; only the 2-D combo
+  (elasticity × perturbation sensitivity × explicit identifiability) is distinctive. **Revised ↓.**
+- **ICL = GD?** → anisotropic-covariance spectral analyses already exist (arXiv:2409.15582 trains
+  transformers vs structured ridge under anisotropy; arXiv:2503.12734 uses anisotropy to separate
+  preconditioned GD) — stronger prior art than the single Akyürek cite. The eigendirection fingerprint
+  needs a direct comparison to these before any novelty claim. **Revised ↓ to LOW.**
+
+Where the external audit is *more* generous (it calls grokking/ICL/reasoning "high / moderate–high
+potential"), that is **methodological potential after harder follow-ups** (direct misalignment
+geometry, a transformer, multi-model, larger samples) — not current novelty, which is what the gate
+scores. Net: no verdict moved up; two moved down. Two of its "new" hits were already in this ledger.
+
 ## Bottom line (honest)
 - **Empirically tested with a real net / real data / reference impl:** #2,3,4,5,6,7,11,13 (8 of 17).
 - **Genuinely novel enough to post as a discovery:** **0 of 17.** The closest-to-original is the
