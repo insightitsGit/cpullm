@@ -269,7 +269,11 @@ def _execute_receipt(app, raw_message, message, baseline, *, context, options,
         if guard is None or any(guard.check(s).decision != 'allow' for s in dict.fromkeys((raw_message, message))):
             return _receipt('guard_blocked', baseline) if standalone else None
         from cpu_llm.scenario_context import parse_scenario, execute_scenario, parse_standalone
-        plan = (parse_standalone if standalone else parse_scenario)(message)
+        # The public pipeline may rewrite its retrieval query before this
+        # post-engine hook. Scenario structure must be recovered from the
+        # authenticated original prompt, never from that lossy rewrite.
+        parse_input = message if standalone else raw_message
+        plan = (parse_standalone if standalone else parse_scenario)(parse_input)
         if plan is None:
             return _receipt('unsupported_request', baseline) if standalone else None
         foundation = getattr(app, 'foundation', None)
