@@ -79,9 +79,9 @@ jobs:
           PY
       - name: Run three isolated Frontier plus SUN replicates
         run: |
-          python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r1-gatefix
-          python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r2-gatefix
-          python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r3-gatefix
+          python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r1-final
+          python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r2-final
+          python experiments/ai-energy-frontier-v2/run_frontier.py --run-id=r3-final
       - name: Summarize replicate outputs
         if: always()
         run: |
