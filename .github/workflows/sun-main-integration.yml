@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: sun-main-integration-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   compiler-shadow-and-e2e:
     runs-on: ubuntu-latest
