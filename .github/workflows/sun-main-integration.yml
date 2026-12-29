@@ -102,5 +102,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -e . pytest
+      - name: Install the same frozen semantic parser
+        run: |
+          python -m pip install click==8.5.1 spacy==3.8.7 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+          echo "RESEARCH_SPACY_MODEL=$(python -c 'import en_core_web_sm; from pathlib import Path; print(Path(en_core_web_sm.__file__).parent / "en_core_web_sm-3.8.0")')" >> "$GITHUB_ENV"
       - name: Run full baseline PostgreSQL-backed pipeline regression suite
         run: python -m pytest -o addopts='' -q tests/test_pipeline.py
