@@ -176,6 +176,8 @@ def compile_semantic_request(prompt: Any) -> SemanticRequest:
         entities = tuple(dict.fromkeys(m.group(1).strip() for m in _ENTITY.finditer(visible_text)))
         if entities:
             unresolved = ()
+        if re.search(r"\\bthis hypothesis\\b[^.!?;]*:", visible_text, re.I):
+            unresolved = tuple(item for item in unresolved if item != "this")
         mentions = tuple(name for name, pattern in _CAPABILITY_MENTIONS if pattern.search(visible_text))
         relations = tuple(dict.fromkeys(m.group(0).casefold() for m in _RELATIONS.finditer(visible_text)))
         task_id = f"q{len(tasks) + 1}"
@@ -198,12 +200,12 @@ def compile_semantic_request(prompt: Any) -> SemanticRequest:
         ))
         previous_id = task_id
 
-    if tasks and not any(task.operations for task in tasks):
-        return SemanticRequest(status="abstain", source_sha256=digest, reason="no_supported_operation")
     if not tasks:
         return SemanticRequest(status="abstain", source_sha256=digest, reason="no_unquoted_request")
     if len(tasks) > MAX_TASKS:
         return SemanticRequest(status="abstain", source_sha256=digest, reason="too_many_tasks")
     if any(task.unresolved_references for task in tasks):
         return SemanticRequest(status="abstain", source_sha256=digest, reason="unresolved_reference")
+    if not any(task.operations for task in tasks):
+        return SemanticRequest(status="abstain", source_sha256=digest, reason="no_supported_operation")
     return SemanticRequest(status="compiled", source_sha256=digest, tasks=tuple(tasks))

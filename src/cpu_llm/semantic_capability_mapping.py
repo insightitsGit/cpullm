@@ -13,6 +13,7 @@ CAPABILITY_MAPPING_VERSION = "sun-capability-map-v1"
 # A mapped path is still only a proposal; the existing contract remains authoritative.
 OPERATION_TO_FLAG_PATH = {
     "frontier": ("request.frontier",),
+    "deep": ("state.deep",),
     "deepen": ("request.deepen",),
     "compare": ("state.compare",),
     "summarize": ("state.summarize",),
@@ -32,6 +33,7 @@ OPERATION_TO_FLAG_PATH = {
 
 RUN_MENTION_TO_FLAG_PATH = {
     "frontier": "request.frontier",
+    "deep": "state.deep",
     "deepen": "request.deepen",
     "compare": "state.compare",
     "math": "state.math",

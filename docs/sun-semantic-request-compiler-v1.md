@@ -25,8 +25,9 @@ not alter the public answer, planner, specialist classifier, graph, or flags.
 ## Safety contract
 
 A capability mention is not an execution request. For example, “Explain how
-Frontier works” maps to the explanation/brief capability, while “Do not run
-Frontier” is recorded as negated and creates no capability proposal. Quoted
+Frontier works” maps to the registered explanation flag. “Do not run
+Frontier” is retained as a negated proposal for audit and is not eligible for
+consideration. Quoted
 or fenced instructions are masked before interpretation.
 
 Conditional proposals are retained for audit but are not eligible for

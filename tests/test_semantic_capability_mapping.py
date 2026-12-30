@@ -56,3 +56,9 @@ def test_every_proposed_path_exists_in_authoritative_flag_contract():
         "Compare PostgreSQL and SQLite. Calculate 2 plus 2. Frontier: AI bottlenecks."
     ))
     assert {p["flag_path"] for p in mapped["proposals"]} <= registered
+
+def test_deep_search_maps_to_registered_deep_flag():
+    mapped = map_semantic_request(compile_semantic_request(
+        "Search all available chunks for retention policy."
+    ))
+    assert mapped["proposals"][0]["flag_path"] == "state.deep"

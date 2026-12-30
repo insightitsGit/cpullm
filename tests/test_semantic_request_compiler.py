@@ -118,3 +118,17 @@ def test_invalid_input_is_not_coerced_to_a_request():
     result = compile_semantic_request({"prompt": "Research this"})
     assert result.status == "invalid"
     assert result.reason == "input_not_text"
+
+def test_deep_search_and_find_hypotheses_have_distinct_operations():
+    deep = compile_semantic_request("Search all available chunks for retention policy.")
+    frontier = compile_semantic_request("Find new hypotheses about battery degradation.")
+    assert deep.tasks[0].operations == ("deep",)
+    assert frontier.tasks[0].operations == ("frontier",)
+
+
+def test_explicit_hypothesis_text_resolves_this_hypothesis_reference():
+    result = compile_semantic_request(
+        "Examine this hypothesis in depth: cooling reduces memory errors."
+    )
+    assert result.status == "compiled"
+    assert result.tasks[0].operations == ("deepen",)
