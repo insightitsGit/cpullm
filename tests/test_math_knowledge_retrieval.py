@@ -4,15 +4,16 @@ These tests exercise the deterministic graph sidecar independently of pgvector:
 the graph must return only extracted source facts and retain their source IDs.
 """
 from cpu_llm.knowledge_graph import KnowledgeGraph, extract_facts
+from cpu_llm.documents import chunks_for
 from cpu_llm.math_ingest import build_documents
 
 
 def _corpus_chunks():
     documents, _ = build_documents()
     return [
-        (f"{document.name}-p{index:04d}", paragraph)
+        chunk
         for document in documents
-        for index, paragraph in enumerate(document.paragraphs, start=1)
+        for chunk in chunks_for(document)
     ]
 
 
@@ -32,7 +33,7 @@ def test_math_ecdsa_graph_retrieves_curve_definition_with_provenance(tmp_path):
         and fact.relation == "is_a"
         and fact.object == "Weierstrass curve"
     )
-    assert curve_fact.document_id == "mathkb-facts_math-ref-math-field-01-p0001"
+    assert curve_fact.document_id == "mathkb-facts-math-ref-math-field-01-p0001"
     assert curve_fact.sentence == "secp256k1 is a Weierstrass curve."
 
 
@@ -47,7 +48,7 @@ def test_math_ecdsa_graph_retrieves_key_definition_and_source_id(tmp_path):
         and fact.relation == "is_a"
         and fact.object == "secret scalar"
     )
-    assert match.document_id == "mathkb-facts_math-ref-math-key-01-p0001"
+    assert match.document_id == "mathkb-facts-math-ref-math-key-01-p0001"
     assert match.sentence == "The private key is a secret scalar."
 
 
