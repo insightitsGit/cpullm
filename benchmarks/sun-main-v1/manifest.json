@@ -1,0 +1,69 @@
+{
+  "schema": "sun-main-competition-manifest-v1",
+  "benchmark_id": "sun-main-v1-three-cohort",
+  "version": "1.0.0",
+  "generated_cases": 600,
+  "generation": "20 explicit relation forms × 2 synthetic domains × 15 reasoning patterns",
+  "split": "All 600 are controlled benchmark cases; none are described as held-out natural-language generalization.",
+  "arms": {
+    "B0": "Deterministic direct-match reference with no chaining.",
+    "M": "Main's existing semantic_foundation + qualified_relations + condition_binding path.",
+    "S": "SUN's existing logical_compiler + logical_binding scoped replay path."
+  },
+  "contract": "All arms receive identical raw question, source clause(s), and scenario. Gold labels are consumed only by the evaluator after outputs are produced.",
+  "metrics": [
+    "exact_decision_accuracy",
+    "coverage_on_decidable",
+    "proof_soundness",
+    "proof_completeness",
+    "false_positive_proofs",
+    "correct_abstentions",
+    "deterministic_repeats",
+    "evidence_integrity"
+  ],
+  "exclusions": [
+    "Frontier",
+    "LLM-generated gold labels",
+    "production index writes",
+    "answer promotion"
+  ],
+  "limitations": [
+    "Controlled synthetic ground-rule cohort, not unrestricted language understanding.",
+    "The 14-case natural-language cohort is diagnostic; the 40-case challenge is manually authored and not externally independently annotated.",
+    "M and S share lower-level proof infrastructure; this measures incremental capability, not fully disjoint codebases.",
+    "External independent review, a larger genuinely held-out natural-language cohort, an end-to-end application cohort, and a shared-kernel parity control remain necessary."
+  ],
+  "natural_language_diagnostic_cases": 14,
+  "natural_language_diagnostic_families": [
+    "conditional permission",
+    "missing antecedent",
+    "negation",
+    "modality distinction",
+    "contradiction",
+    "exception uncertainty",
+    "relative-clause quantification",
+    "named identity and near-miss",
+    "passive role direction",
+    "temporal modifier",
+    "appeal permission"
+  ],
+  "natural_language_caveat": "These 14 cases are diagnostic examples, not a held-out or statistically representative generalization set.",
+  "frozen_natural_language_challenge_cases": 40,
+  "challenge_caveat": "The 40 cases are manually authored and frozen before execution. They are a challenge set, not a statistically representative or externally independently annotated benchmark.",
+  "cohorts": [
+    "600 controlled synthetic ground-logic cases",
+    "14 natural-language diagnostic cases",
+    "40 frozen natural-language challenge cases"
+  ],
+  "sun_activation_flags": [
+    "CPU_LLM_SEMANTIC_QUERY_GRAPH=1",
+    "CPU_LLM_CONDITION_BINDING=1",
+    "CPU_LLM_LOGICAL_COMPILER=1",
+    "CPU_LLM_SUN_RELATION_COMPILER=1",
+    "CPU_LLM_COMPOSITIONAL_COMPILER=1",
+    "CPU_LLM_CONTEXTUAL_LOGIC_BINDING=1",
+    "CPU_LLM_SUN_MODAL_BINDING=1"
+  ],
+  "controlled_ground_logic_cases": 600,
+  "total_cases": 654
+}

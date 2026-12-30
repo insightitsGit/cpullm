@@ -903,6 +903,22 @@ class Appliance:
         from cpu_llm.reasoning import describe
         return describe()
 
+    def semantic_understanding(self, message, *, caller):
+        """Run SUN independently on a trusted scoped caller, without app.ask.
+
+        This specialist returns a read-only shadow receipt, not a production
+        answer. Authentication is the host's responsibility, just as for ask.
+        """
+        from cpu_llm.semantic_understanding_node import run_semantic_understanding
+        context = _caller_for(self, caller)
+        return run_semantic_understanding(self, message, context=context)
+
+    def prism_wisdom(self, message, *, caller):
+        """Read-only, authenticated Wisdom specialist; never a production answer."""
+        from cpu_llm.prism_wisdom import run_prism_wisdom
+        context = _caller_for(self, caller)
+        return run_prism_wisdom(self, message, context=context)
+
     def conceptual_frontier(self, topic, *, caller=None, as_of=None, limits=None, strict_evidence=False):
         """Generate advisory hypotheses from a bounded scoped retrieval snapshot."""
         from time import time
@@ -986,8 +1002,7 @@ class Appliance:
             extra["theta"] = theta
         return reasoning_recovery(topic, rows, dense_encoder(pipeline), **extra)
 
-    def reason_about(self, subject, relation, object, *, via=(), premises=(), context=False, as_of=None,
-                     combine="aggregate", contested=False):
+    def reason_about(self, subject, relation, object, *, via=(), premises=(), context=False, as_of=None):
         """Reason about one claim with every applicable conceptual node (auto-routed).
 
         One call: the router selects the faithful modes, builds their payloads, runs them, and returns readings
@@ -1005,8 +1020,8 @@ class Appliance:
             encode = dense_encoder(pipeline)
             if context:
                 rows, _ = self.index.strict_source_rows(None, as_of=as_of)
-        foundation = getattr(self, "foundation", None)
-        if foundation is not None and getattr(self, "foundation_mode", "off") in {"both", "query"}:
+        foundation=getattr(self,"foundation",None)
+        if foundation is not None and getattr(self,"foundation_mode","off") in {"both","query"}:
             from cpu_llm.foundation_reasoning import packet_for_rows, evaluate_claim
             from cpu_llm.reasoning.aggregate import aggregate
             packet=packet_for_rows(rows or (), foundation, f"{subject} {relation} {object}")
@@ -1019,8 +1034,7 @@ class Appliance:
             else:
                 result=evaluate_claim(subject,relation,object,packet,encode=encode)
             return dict(result, **aggregate(result["nodes"]))
-        return reason_about(subject, relation, object, via=via, premises=premises, rows=rows, encode=encode,
-                            combine=combine, contested=contested)
+        return reason_about(subject, relation, object, via=via, premises=premises, rows=rows, encode=encode)
 
     def hypothesize(self, topic, *, max_claims=12):
         """Bring every generator, the eighteen reasoning nodes, and the math checker to one topic (one KB).
@@ -1442,7 +1456,16 @@ class Appliance:
         from time import perf_counter
 
         started = perf_counter()
-        result = dispatch_request(self, message, propositions, options)
+        # Only the public normal route may opt into context transport.
+        # Internal retries and specialist/stateful/recovery requests retain their paths.
+        context_handoff_allowed = (os.getenv("CPU_LLM_CONTEXT_HANDOFF") == "1"
+                                   and recovery is None and not specialist and prefix is None
+                                   and session_id is None and cycle_search is None
+                                   and not getattr(getattr(self, 'external_llm_fallback', None), 'enabled', False))
+        if context_handoff_allowed:
+            result = dispatch_request(self, message, propositions, options, allow_context_handoff=True)
+        else:
+            result = dispatch_request(self, message, propositions, options)
         if recovery is not None and not specialist and session_id is None and not any(
                 value is not None for value in (propositions, payment, authority, objective, hypothesis, causal_graph)):
             if recovery["staged"]:
@@ -1481,7 +1504,17 @@ class Appliance:
                 and not any((discover, imagine, deep, math, finance))
                 and self.guard.check(raw_message).decision == 'allow'):
             result = fallback.apply(raw_message, result)
-        return finish_invention_response(result)
+        result = finish_invention_response(result)
+        # Optional post-engine specialist: original response, verification and
+        # any authorized fallback have completed. Never replace their answer.
+        if (os.getenv('CPU_LLM_SEMANTIC_NODE') == '1' and recovery is None
+                and not specialist and propositions is None and session_id is None
+                and prefix is None and not any((discover, imagine, deep, math, finance))
+                and not (fallback is not None and fallback.enabled)):
+            from cpu_llm.semantic_understanding_node import attach_semantic_understanding
+            result = attach_semantic_understanding(self, raw_message, content, result,
+                                                   context=inference_context, options=options)
+        return result
 
     def _ask_single(
         self,

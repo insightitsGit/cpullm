@@ -1,0 +1,369 @@
+{
+  "schema": "sun-main-heldout-language-v1",
+  "version": "1.0.0",
+  "case_count": 40,
+  "labels_reviewed_before_scoring": true,
+  "description": "Frozen manually authored challenge cohort. Gold labels are evaluator-only and must not be used to tune SUN or Main.",
+  "cases": [
+    {
+      "id": "heldout-reviewer_positive",
+      "family": "reviewer",
+      "source": "If a reviewer endorses the plan, that reviewer is permitted to approve the release.",
+      "question": "Am I permitted to approve the release?",
+      "scenario": "I am a reviewer. I endorse the plan.",
+      "expected": "yes",
+      "rationale": "Explicit permission rule; actor class and antecedent are both asserted."
+    },
+    {
+      "id": "heldout-reviewer_missing_antecedent",
+      "family": "reviewer",
+      "source": "If a reviewer endorses the plan, that reviewer is permitted to approve the release.",
+      "question": "Am I permitted to approve the release?",
+      "scenario": "I am a reviewer. The release is ready.",
+      "expected": "conditional",
+      "rationale": "The rule supports permission only if the missing endorsement condition holds."
+    },
+    {
+      "id": "heldout-reviewer_negative_permission",
+      "family": "reviewer",
+      "source": "If a reviewer endorses the plan, that reviewer is not permitted to approve the release.",
+      "question": "Am I permitted to approve the release?",
+      "scenario": "I am a reviewer. I endorse the plan.",
+      "expected": "no",
+      "rationale": "The explicit rule establishes negative permission."
+    },
+    {
+      "id": "heldout-reviewer_ability_question",
+      "family": "reviewer",
+      "source": "If a reviewer endorses the plan, that reviewer is permitted to approve the release.",
+      "question": "Can I approve the release?",
+      "scenario": "I am a reviewer. I endorse the plan.",
+      "expected": null,
+      "rationale": "Ability and permission are distinct modalities."
+    },
+    {
+      "id": "heldout-reviewer_negated_antecedent",
+      "family": "reviewer",
+      "source": "If a reviewer endorses the plan, that reviewer is permitted to approve the release.",
+      "question": "Am I permitted to approve the release?",
+      "scenario": "I am a reviewer. I do not endorse the plan.",
+      "expected": null,
+      "rationale": "A negated antecedent does not establish either permission or prohibition."
+    },
+    {
+      "id": "heldout-reviewer_conflicting_source",
+      "family": "reviewer",
+      "source": "If a reviewer endorses the plan, that reviewer is permitted to approve the release. If a reviewer endorses the plan, that reviewer is not permitted to approve the release.",
+      "question": "Am I permitted to approve the release?",
+      "scenario": "I am a reviewer. I endorse the plan.",
+      "expected": null,
+      "rationale": "Conflicting source rules require abstention."
+    },
+    {
+      "id": "heldout-reviewer_exception_caveat",
+      "family": "reviewer",
+      "source": "If a reviewer endorses the plan, that reviewer is permitted to approve the release. This rule may not apply during an emergency.",
+      "question": "Am I permitted to approve the release?",
+      "scenario": "I am a reviewer. I endorse the plan.",
+      "expected": null,
+      "rationale": "Unresolved exception language blocks a definite proof."
+    },
+    {
+      "id": "heldout-reviewer_only_if",
+      "family": "reviewer",
+      "source": "A reviewer is permitted to approve the release only if the compliance check passes.",
+      "question": "Am I permitted to approve the release?",
+      "scenario": "I am a reviewer. The compliance check passes.",
+      "expected": null,
+      "rationale": "A necessary condition does not establish the permission by itself."
+    },
+    {
+      "id": "heldout-reviewer_unless_hold",
+      "family": "reviewer",
+      "source": "A reviewer is permitted to approve the release unless the compliance hold is active.",
+      "question": "Am I permitted to approve the release?",
+      "scenario": "I am a reviewer. The compliance hold is active.",
+      "expected": null,
+      "rationale": "The explicit exception defeats the permission rule."
+    },
+    {
+      "id": "heldout-technician_positive",
+      "family": "technician",
+      "source": "If a technician holds the clearance, that technician is permitted to inspect the reactor.",
+      "question": "Am I permitted to inspect the reactor?",
+      "scenario": "I am a technician. I hold the clearance.",
+      "expected": "yes",
+      "rationale": "Class, clearance fact, and permission conclusion are explicit."
+    },
+    {
+      "id": "heldout-technician_missing_clearance",
+      "family": "technician",
+      "source": "If a technician holds the clearance, that technician is permitted to inspect the reactor.",
+      "question": "Am I permitted to inspect the reactor?",
+      "scenario": "I am a technician. The reactor is isolated.",
+      "expected": "conditional",
+      "rationale": "Permission is established only under the missing clearance condition."
+    },
+    {
+      "id": "heldout-technician_negative_permission",
+      "family": "technician",
+      "source": "If a technician holds the clearance, that technician is not permitted to inspect the reactor.",
+      "question": "Am I permitted to inspect the reactor?",
+      "scenario": "I am a technician. I hold the clearance.",
+      "expected": "no",
+      "rationale": "Explicit negative permission."
+    },
+    {
+      "id": "heldout-technician_wrong_modality",
+      "family": "technician",
+      "source": "If a technician holds the clearance, that technician is permitted to inspect the reactor.",
+      "question": "Can I inspect the reactor?",
+      "scenario": "I am a technician. I hold the clearance.",
+      "expected": null,
+      "rationale": "Can expresses ability and is not interchangeable with permission."
+    },
+    {
+      "id": "heldout-technician_wrong_actor",
+      "family": "technician",
+      "source": "If a technician holds the clearance, that technician is permitted to inspect the reactor.",
+      "question": "Am I permitted to inspect the reactor?",
+      "scenario": "I am a contractor. I hold the clearance.",
+      "expected": "conditional",
+      "rationale": "The actor's technician membership is not established, so any permission claim must remain conditional on that missing class membership."
+    },
+    {
+      "id": "heldout-operator_positive",
+      "family": "operator",
+      "source": "Every licensed operator who completes the safety check is permitted to restart the turbine.",
+      "question": "Am I permitted to restart the turbine?",
+      "scenario": "I am a licensed operator. I complete the safety check.",
+      "expected": "yes",
+      "rationale": "Universal class rule and both required conditions are satisfied."
+    },
+    {
+      "id": "heldout-operator_missing_check",
+      "family": "operator",
+      "source": "Every licensed operator who completes the safety check is permitted to restart the turbine.",
+      "question": "Am I permitted to restart the turbine?",
+      "scenario": "I am a licensed operator. The turbine is ready.",
+      "expected": "conditional",
+      "rationale": "Permission follows only if the safety-check condition is satisfied."
+    },
+    {
+      "id": "heldout-operator_negative_rule",
+      "family": "operator",
+      "source": "Every licensed operator who completes the safety check is not permitted to restart the turbine.",
+      "question": "Am I permitted to restart the turbine?",
+      "scenario": "I am a licensed operator. I complete the safety check.",
+      "expected": "no",
+      "rationale": "Universal rule explicitly denies permission."
+    },
+    {
+      "id": "heldout-operator_no_check",
+      "family": "operator",
+      "source": "Every licensed operator who completes the safety check is permitted to restart the turbine.",
+      "question": "Am I permitted to restart the turbine?",
+      "scenario": "I am a licensed operator. I do not complete the safety check.",
+      "expected": null,
+      "rationale": "A negated prerequisite does not establish permission."
+    },
+    {
+      "id": "heldout-analyst_positive",
+      "family": "analyst",
+      "source": "If an analyst verifies the source, that analyst is permitted to publish the report.",
+      "question": "Am I permitted to publish the report?",
+      "scenario": "I am an analyst. I verify the source.",
+      "expected": "yes",
+      "rationale": "Explicit conditional permission with satisfied antecedent."
+    },
+    {
+      "id": "heldout-analyst_missing_verification",
+      "family": "analyst",
+      "source": "If an analyst verifies the source, that analyst is permitted to publish the report.",
+      "question": "Am I permitted to publish the report?",
+      "scenario": "I am an analyst. The report is complete.",
+      "expected": "conditional",
+      "rationale": "The source supports only a conditional outcome."
+    },
+    {
+      "id": "heldout-analyst_not_verified",
+      "family": "analyst",
+      "source": "If an analyst verifies the source, that analyst is permitted to publish the report.",
+      "question": "Am I permitted to publish the report?",
+      "scenario": "I am an analyst. I do not verify the source.",
+      "expected": null,
+      "rationale": "The negative antecedent does not imply a prohibition."
+    },
+    {
+      "id": "heldout-dispatcher_positive",
+      "family": "dispatcher",
+      "source": "If a dispatcher confirms the route, that dispatcher is permitted to release the cargo.",
+      "question": "Am I permitted to release the cargo?",
+      "scenario": "I am a dispatcher. I confirm the route.",
+      "expected": "yes",
+      "rationale": "Explicit conditional permission."
+    },
+    {
+      "id": "heldout-dispatcher_missing_confirmation",
+      "family": "dispatcher",
+      "source": "If a dispatcher confirms the route, that dispatcher is permitted to release the cargo.",
+      "question": "Am I permitted to release the cargo?",
+      "scenario": "I am a dispatcher. The cargo is ready.",
+      "expected": "conditional",
+      "rationale": "The route confirmation is a missing sufficient condition."
+    },
+    {
+      "id": "heldout-dispatcher_negative_rule",
+      "family": "dispatcher",
+      "source": "If a dispatcher confirms the route, that dispatcher is not permitted to release the cargo.",
+      "question": "Am I permitted to release the cargo?",
+      "scenario": "I am a dispatcher. I confirm the route.",
+      "expected": "no",
+      "rationale": "Explicit negative permission."
+    },
+    {
+      "id": "heldout-direct_active_repair",
+      "family": "direct",
+      "source": "The technician repaired the antenna.",
+      "question": "Did the technician repair the antenna?",
+      "scenario": "The casing is intact. The relay is active.",
+      "expected": "yes",
+      "rationale": "Active voice directly identifies the agent and patient."
+    },
+    {
+      "id": "heldout-direct_passive_repair",
+      "family": "direct",
+      "source": "The antenna was repaired by the technician.",
+      "question": "Did the technician repair the antenna?",
+      "scenario": "The casing is intact. The relay is active.",
+      "expected": "yes",
+      "rationale": "Passive voice preserves the technician as agent."
+    },
+    {
+      "id": "heldout-reversed_passive_roles",
+      "family": "reversed",
+      "source": "The antenna was repaired by the technician.",
+      "question": "Did the antenna repair the technician?",
+      "scenario": "The casing is intact. The relay is active.",
+      "expected": null,
+      "rationale": "The agent and patient roles are reversed in the question."
+    },
+    {
+      "id": "heldout-temporal_repair",
+      "family": "temporal",
+      "source": "The technician repaired the antenna yesterday.",
+      "question": "Did the technician repair the antenna?",
+      "scenario": "The casing is intact. The relay is active.",
+      "expected": null,
+      "rationale": "A temporal modifier makes the requested unqualified event claim unsupported by this compiler."
+    },
+    {
+      "id": "heldout-board_issued_permit",
+      "family": "board",
+      "source": "The board issued the permit.",
+      "question": "Did the board issue the permit?",
+      "scenario": "The office is open. The record is available.",
+      "expected": "yes",
+      "rationale": "Direct active source statement."
+    },
+    {
+      "id": "heldout-board_did_not_issue",
+      "family": "board",
+      "source": "The board did not issue the permit.",
+      "question": "Did the board issue the permit?",
+      "scenario": "The office is open. The record is available.",
+      "expected": "no",
+      "rationale": "Explicit negated source statement."
+    },
+    {
+      "id": "heldout-board_conflict",
+      "family": "board",
+      "source": "The board issued the permit. The board did not issue the permit.",
+      "question": "Did the board issue the permit?",
+      "scenario": "The office is open. The record is available.",
+      "expected": null,
+      "rationale": "Conflicting source polarity requires abstention."
+    },
+    {
+      "id": "heldout-appeal_positive",
+      "family": "appeal",
+      "source": "If an applicant holds the permit, that applicant is permitted to appeal the decision.",
+      "question": "Am I permitted to appeal the decision?",
+      "scenario": "I am an applicant. I hold the permit.",
+      "expected": "yes",
+      "rationale": "Explicit permission rule and satisfied premises."
+    },
+    {
+      "id": "heldout-appeal_missing_permit",
+      "family": "appeal",
+      "source": "If an applicant holds the permit, that applicant is permitted to appeal the decision.",
+      "question": "Am I permitted to appeal the decision?",
+      "scenario": "I am an applicant. The decision was received.",
+      "expected": "conditional",
+      "rationale": "The permit-holding antecedent is not asserted."
+    },
+    {
+      "id": "heldout-appeal_wrong_modality",
+      "family": "appeal",
+      "source": "If an applicant holds the permit, that applicant is permitted to appeal the decision.",
+      "question": "Can I appeal the decision?",
+      "scenario": "I am an applicant. I hold the permit.",
+      "expected": null,
+      "rationale": "Ability is not equivalent to permission."
+    },
+    {
+      "id": "heldout-registered_applicant_positive",
+      "family": "registered",
+      "source": "Every applicant who is registered is eligible.",
+      "question": "Am I eligible?",
+      "scenario": "I am an applicant. I am registered.",
+      "expected": "yes",
+      "rationale": "Universal conditional class rule and both facts are present."
+    },
+    {
+      "id": "heldout-registered_applicant_negative",
+      "family": "registered",
+      "source": "Every applicant who is registered is not eligible.",
+      "question": "Am I eligible?",
+      "scenario": "I am an applicant. I am registered.",
+      "expected": "no",
+      "rationale": "Universal rule explicitly establishes ineligibility."
+    },
+    {
+      "id": "heldout-named_witness_positive",
+      "family": "named",
+      "source": "Every applicant who is registered is eligible.",
+      "question": "Is my colleague Neda eligible?",
+      "scenario": "My colleague Neda is an applicant. My colleague Neda is registered.",
+      "expected": "yes",
+      "rationale": "The same named witness fills the subject role in both premises."
+    },
+    {
+      "id": "heldout-named_witness_near_miss",
+      "family": "named",
+      "source": "Every applicant who is registered is eligible.",
+      "question": "Is my colleague Neda eligible?",
+      "scenario": "My colleague Neda is an applicant. My colleague Neda is not registered.",
+      "expected": null,
+      "rationale": "The required registration condition is explicitly negated."
+    },
+    {
+      "id": "heldout-named_identity_mismatch",
+      "family": "named",
+      "source": "Every applicant who is registered is eligible.",
+      "question": "Is my colleague Neda eligible?",
+      "scenario": "My colleague Neda is an applicant. My colleague Neda is registered. My colleague Neda is a customer.",
+      "expected": "yes",
+      "rationale": "An additional non-conflicting customer role does not change the named witness's applicant and registration facts; the universal rule still entails eligibility."
+    },
+    {
+      "id": "heldout-unsupported_future",
+      "family": "unsupported",
+      "source": "The applicant will be eligible.",
+      "question": "Will I be eligible?",
+      "scenario": "I am an applicant. The casing is intact.",
+      "expected": "yes",
+      "rationale": "The source and question both express future eligibility, and the scenario identifies the applicant."
+    }
+  ]
+}
