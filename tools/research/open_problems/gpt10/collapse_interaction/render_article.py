@@ -9,6 +9,7 @@ EXP = ROOT / "experiments" / "collapse-accelerator-saturation"
 G = json.loads((OUT / "RESULT.json").read_text())["summary"]          # GMM prototype
 R = json.loads((OUT / "ROBUSTNESS.json").read_text())                 # robustness battery
 V = json.loads((OUT / "VAE_HARDEN.json").read_text())                 # VAE harden
+VM = json.loads((OUT / "VAE_MULTICONFIG.json").read_text())           # VAE multi-config robustness
 Va, Ve = V["summary"]["aucloss"], V["summary"]["endpoint"]
 gm = G["mean_eff_lost"]; gci = G["interaction_ci95"]
 surf = R["dose_response_surface"]; mm = R["multi_metric"]["metrics"]
@@ -151,13 +152,36 @@ gives the same strong-dose verdict — supporting generality of the <i>strong-do
 small VAE configuration with 6 seeds; it is not broad evidence about generative models generally, and says
 nothing about weak-dose regimes.</div>
 
+<h3 style="font-size:11pt;margin:12pt 0 4pt">4a. VAE robustness across capacity and seeds (reviewer response)</h3>
+<p>To test whether the VAE verdict depends on one architecture or seed set, we re-ran the full factorial at
+<b>three capacities</b> — small (hidden&nbsp;200, latent&nbsp;10), base (400/20), large (400/40) — with
+<b>{VM['n_seeds']} seeds each</b> ({VM['n_seeds']}&nbsp;seeds × 3&nbsp;configs × 4&nbsp;cells = {VM['n_seeds']*12}
+recursive-collapse runs).</p>
+<figure><img src="{img('fig_vae_multiconfig.png')}">
+<figcaption><b>Figure 4.</b> The interaction stays <b>sub-additive in every capacity</b> on both metrics; all
+95% CIs exclude zero. Magnitude shrinks with capacity (large VAE has more head-room before saturation), but the
+sign is stable.</figcaption></figure>
+<table>
+<tr><th>config</th><th>interaction (aucloss) [95% CI]</th><th>interaction (endpoint) [95% CI]</th><th>verdict</th></tr>
+{''.join(f"<tr><td>{c} (H{VM['configs'][c]['H']} Z{VM['configs'][c]['Z']})</td>"
+         f"<td>{VM['configs'][c]['aucloss']['interaction_mean']:.2f} "
+         f"[{VM['configs'][c]['aucloss']['interaction_ci95'][0]:.2f}, {VM['configs'][c]['aucloss']['interaction_ci95'][1]:.2f}]</td>"
+         f"<td>{VM['configs'][c]['endpoint']['interaction_mean']:.2f} "
+         f"[{VM['configs'][c]['endpoint']['interaction_ci95'][0]:.2f}, {VM['configs'][c]['endpoint']['interaction_ci95'][1]:.2f}]</td>"
+         f"<td>sub-additive</td></tr>" for c in VM['configs'])}
+</table>
+<div class="key">The strong-dose sub-additive verdict is <b>robust to VAE capacity and to {VM['n_seeds']} seeds</b>,
+not an artifact of one configuration. It remains one model class (VAE/MNIST) and one accelerator pair, in the
+strong-dose regime.</div>
+
 <h2>5. Scope and limitations</h2>
 <p><b>Tier T3.</b> Two minimal models (2-D GMM, small VAE/MNIST), CPU-only, rank/bootstrap statistics over
 multiple seeds. Not a T0 discovery: the single accelerators are published, and the super-/sub-additive framing
 is standard in ecology/epidemiology. Demonstrated for <b>two accelerator pairs</b> (not all pairings), in the
 <b>strong-dose</b> regime, on aggregate diversity metrics. The saturation mechanism is <i>consistent with</i>
-the data, not established. A deployed-LLM factorial, more VAE seeds/configurations, and a VAE dose-response are
-the natural tier-raisers and remain future work. Nothing here is promoted beyond an unverified hypothesis.</p>
+the data, not established. VAE robustness across capacity and seeds is now shown (§4a); a deployed-LLM factorial
+and a VAE dose-response remain the natural tier-raisers and future work. Nothing here is promoted beyond an
+unverified hypothesis.</p>
 
 <h2>6. Related work</h2>
 <p class="small">
@@ -177,10 +201,11 @@ accelerators — the contribution here.
 
 <h2>7. Reproducibility</h2>
 <p class="small">Code (<code>collapse_interaction.py</code>, <code>collapse_robustness.py</code>,
-<code>vae_interaction.py</code>), raw per-seed data (<code>RESULT.json</code>, <code>ROBUSTNESS.json</code>,
-<code>VAE_HARDEN.json</code>), figures, and the engine lead (with citations) are released. GMM base 40 seeds;
-robustness grid 12 seeds/cell, multi-metric 24 seeds; VAE 4 cells × 6 seeds, matched gen-0,
-~{V['summary']['runtime_s']:.0f} s on 4 CPU cores. Hypothesis surfaced and grounded by the CPU-LLM evidence
+<code>vae_interaction.py</code>, <code>vae_multiconfig.py</code>), raw per-seed data (<code>RESULT.json</code>,
+<code>ROBUSTNESS.json</code>, <code>VAE_HARDEN.json</code>, <code>VAE_MULTICONFIG.json</code>), figures, and the
+engine lead (with citations) are released. GMM base 40 seeds; robustness grid 12 seeds/cell, multi-metric 24
+seeds; VAE 4 cells × 6 seeds (matched gen-0, ~{V['summary']['runtime_s']:.0f} s); VAE multi-config 3 capacities
+× {VM['n_seeds']} seeds × 4 cells (~{VM['summary_runtime_s']:.0f} s) on 4 CPU cores. Hypothesis surfaced and grounded by the CPU-LLM evidence
 engine; tested by independent experiment.</p>
 <p class="small" style="color:#999;margin-top:10pt">Unverified research hypothesis. Prototype evidence in a minimal
 GMM and a small VAE/MNIST classifier only. Not a claim about deployed generative systems.</p>

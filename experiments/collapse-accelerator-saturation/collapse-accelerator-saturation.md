@@ -100,6 +100,23 @@ The VAE cells are in the **strong-dose regime** (γ=0, M=800) — exactly where 
 sub-additivity — so the two experiments agree, via a different accelerator pair and model class. This
 supports generality of the *strong-dose* sub-additivity; it is not evidence about weak-dose regimes.
 
+### VAE robustness across capacity and seeds (reviewer response)
+To check the VAE verdict is not an artifact of one architecture or seed set, we re-ran the full factorial at
+three capacities — small (hidden 200 / latent 10), base (400/20), large (400/40) — with **8 seeds each**
+(8 × 3 configs × 4 cells = 96 recursive-collapse runs).
+
+| config | interaction (aucloss) [95% CI] | interaction (endpoint) [95% CI] | verdict |
+|---|---|---|---|
+| small (H200 Z10) | −2.46 [−2.72, −2.24] | −3.62 [−4.01, −3.26] | sub-additive |
+| base (H400 Z20) | −2.93 [−3.30, −2.62] | −2.93 [−3.56, −2.37] | sub-additive |
+| large (H400 Z40) | −1.22 [−1.39, −1.05] | −0.20 [−0.34, −0.05] | sub-additive |
+
+![VAE multi-config robustness](fig_vae_multiconfig.png)
+
+The strong-dose sub-additive verdict is **robust to VAE capacity and to 8 seeds**; magnitude shrinks with
+capacity (a larger VAE has more head-room before saturating) but the sign is stable across all three. Still one
+model class and one accelerator pair, strong-dose regime.
+
 ## Tier and scope
 **Tier T3** (scoped prototype interaction). Two minimal models (2-D GMM, small VAE/MNIST), CPU-only, rank/
 bootstrap statistics over multiple seeds. **Not** a T0 discovery (single accelerators are published; the
