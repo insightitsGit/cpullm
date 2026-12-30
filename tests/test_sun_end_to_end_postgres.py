@@ -185,7 +185,7 @@ def test_frozen_challenge_through_postgres_backed_sun_application_path(monkeypat
         hook_caller = CallerContext.make(
             app.tenant_id, "sun-e2e-hook-reader", {hook_doc}, request_id="sun-e2e-hook"
         )
-        hook_prompt = "Context:\\nI am an applicant. I hold the permit.\\nQuestions:\\nAm I permitted to appeal the decision?"
+        hook_prompt = "Context:\nI am an applicant. I hold the permit.\nQuestions:\nAm I permitted to appeal the decision?"
         baseline = {
             "answer_status": "partial", "status": "partial", "answer": None,
             "answer_evidence": [], "audit_passed": False,
