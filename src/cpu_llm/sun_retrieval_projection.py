@@ -98,6 +98,10 @@ def project_semantic_request(semantic_request: SemanticRequest, resolved_request
     entity, obj = requested.get("entity"), requested.get("object")
     if relation not in _SUPPORTED_RELATIONS:
         return _abstain(request_hash, "unsupported_relation_predicate")
+    cue_compatibility = {"has": {"have", "has"}, "causes": {"causes"}}
+    expected_cues = cue_compatibility.get(relation)
+    if expected_cues and task.relation_cues and not (set(task.relation_cues) & expected_cues):
+        return _abstain(request_hash, "prompt_intent_semantic_disagreement")
     if direction != "subject" or not all(isinstance(v, str) and v.strip() for v in (entity, obj)):
         return _abstain(request_hash, "relation_subject_or_object_underspecified")
     subject, object_value = " ".join(entity.casefold().split()), " ".join(obj.casefold().split())
