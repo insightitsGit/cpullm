@@ -14,6 +14,8 @@ on:
       - "tests/test_knowledge_graph.py"
       - "tests/test_math_knowledge_retrieval.py"
       - "tests/test_math_knowledge_postgres.py"
+      - "src/cpu_llm/math_meta_node.py"
+      - "tests/test_math_meta_node.py"
       - ".github/workflows/math-knowledge-ingestion.yml"
   workflow_dispatch:
 
@@ -60,6 +62,11 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -e . pytest
+
+      - name: Run mathematical meta-node orchestration tests
+        env:
+          PYTHONPATH: src
+        run: python -m pytest -o addopts='' -q tests/test_math_meta_node.py
 
       - name: Verify source manifest without modifying the database
         run: |
