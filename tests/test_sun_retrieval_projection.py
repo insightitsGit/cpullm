@@ -71,6 +71,17 @@ def test_prompt_intent_disagreement_and_invalid_shape_abstain():
     assert result.abstention_reasons == ("relation_subject_or_object_underspecified",)
     assert project_semantic_request(compiled, prompt, {"schema": "wrong"}).status == "abstain"
 
+def test_conflicting_prompt_intent_relation_abstains():
+    prompt = "Does Ada have a passport?"
+    compiled = compile_semantic_request(prompt)
+    conflicting = {"schema": "prompt-intent-v1", "requested": {
+        "relation": "causes", "direction": "subject", "entity": "Ada", "object": "passport",
+    }}
+    result = project_semantic_request(compiled, prompt, conflicting)
+    assert result.status == "abstain"
+    assert result.abstention_reasons == ("prompt_intent_semantic_disagreement",)
+
+
 def test_projection_has_no_authority_bearing_fields():
     payload = _project("Does Ada have a passport?").to_dict()
     assert payload["schema"] == SUN_RETRIEVAL_PROJECTION_SCHEMA
