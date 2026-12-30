@@ -6,7 +6,9 @@ on:
       - research/mathematical-problems-engine-design
     paths:
       - "src/cpu_llm/math_meta_node.py"
+      - "src/cpu_llm/math_meta_adapters.py"
       - "tests/test_math_meta_node.py"
+      - "tests/test_math_meta_adapters.py"
       - ".github/workflows/math-meta-node-tests.yml"
   workflow_dispatch:
 
@@ -29,4 +31,4 @@ jobs:
       - name: Run isolated orchestration tests
         env:
           PYTHONPATH: src
-        run: python -m pytest -q -o addopts='' tests/test_math_meta_node.py
+        run: python -m pytest -q -o addopts='' tests/test_math_meta_node.py tests/test_math_meta_adapters.py
