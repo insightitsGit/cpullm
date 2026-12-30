@@ -105,6 +105,9 @@ def project_semantic_request(semantic_request: SemanticRequest, resolved_request
     if direction != "subject" or not all(isinstance(v, str) and v.strip() for v in (entity, obj)):
         return _abstain(request_hash, "relation_subject_or_object_underspecified")
     subject, object_value = " ".join(entity.casefold().split()), " ".join(obj.casefold().split())
+    task_text = " ".join(task.text.casefold().split())
+    if subject not in task_text or object_value not in task_text:
+        return _abstain(request_hash, "prompt_intent_arguments_not_grounded_in_task_text")
     predicate = _SUPPORTED_RELATIONS[relation]
     target = RetrievalRelationTarget(subject, predicate, object_value, direction, task.task_id)
     fields_used = ("prompt_intent.requested.relation", "prompt_intent.requested.direction",
