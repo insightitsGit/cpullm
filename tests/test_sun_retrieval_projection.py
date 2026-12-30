@@ -80,7 +80,7 @@ def test_projection_has_no_authority_bearing_fields():
                             "query_variants", "evidence_intents", "constraints", "abstention_reasons"}
 
 def test_compound_request_abstains_instead_of_flattening_tasks():
-    prompt = "Does Ada have a passport? Compare it with Grace's passport."
+    prompt = "Research PostgreSQL. Compare SQLite and MySQL."
     result = _project(prompt)
     assert result.status == "abstain"
     assert result.abstention_reasons == ("compound_request_requires_task_level_projection",)
