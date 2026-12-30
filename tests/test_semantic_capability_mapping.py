@@ -12,7 +12,7 @@ def test_explain_frontier_maps_to_brief_not_frontier():
 
 def test_negated_capability_has_no_eligible_proposal():
     request = compile_semantic_request("Do not run Frontier.")
-    # No operation is inferred from a negated mention alone.
+    # The explicit run operation is preserved, but negation blocks consideration.
     mapped = map_semantic_request(request)
     assert mapped["proposals"][0]["eligible_for_consideration"] is False
     assert mapped["proposals"][0]["reason"] == "negated_request"

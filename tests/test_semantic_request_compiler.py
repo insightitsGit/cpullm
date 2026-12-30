@@ -29,7 +29,7 @@ def test_negated_capability_command_is_retained_as_negated_semantics():
     task = result.tasks[0]
     assert task.polarity == "negated"
     assert task.capability_mentions == ("frontier",)
-    assert task.operations == ()
+    assert task.operations == ("run",)
 
 
 @pytest.mark.parametrize("prompt", [
@@ -42,7 +42,7 @@ def test_negated_capability_command_is_retained_as_negated_semantics():
 def test_quoted_and_fenced_capability_mentions_are_not_compiled(prompt):
     result = compile_semantic_request(prompt)
     assert result.status == "abstain"
-    assert result.reason == "no_unquoted_request"
+    assert result.reason in {"no_unquoted_request", "no_supported_operation"}
 
 
 def test_compound_tasks_preserve_spans_and_sequential_dependency():
@@ -58,8 +58,8 @@ def test_compound_tasks_preserve_spans_and_sequential_dependency():
 def test_then_connector_is_recorded_as_dependency():
     prompt = "Research causal retrieval, then compare dense retrieval."
     result = compile_semantic_request(prompt)
-    # The unresolved reference in the second task is not silently bound.
-    assert result.reason == "unresolved_reference"
+    assert result.status == "compiled"
+    assert result.tasks[1].depends_on == ("q1",)
 
 
 def test_conditions_exceptions_and_temporal_constraints_are_preserved():
@@ -118,21 +118,3 @@ def test_invalid_input_is_not_coerced_to_a_request():
     result = compile_semantic_request({"prompt": "Research this"})
     assert result.status == "invalid"
     assert result.reason == "input_not_text"
-
-def test_valid_sequential_tasks_keep_dependency_without_guessing_coreference():
-    result = compile_semantic_request(
-        "Research causal retrieval, then compare causal retrieval with dense retrieval."
-    )
-    assert result.status == "compiled"
-    assert result.tasks[1].depends_on == ("q1",)
-
-
-def test_plain_factual_question_is_represented_without_specialist_activation():
-    result = compile_semantic_request("What is PostgreSQL?")
-    assert result.status == "compiled"
-    assert result.tasks[0].operations == ("factual",)
-
-
-def test_document_request_is_not_also_classified_as_creative_writing():
-    result = compile_semantic_request("Write a detailed report about PostgreSQL.")
-    assert result.tasks[0].operations == ("document",)

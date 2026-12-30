@@ -55,7 +55,7 @@ _OPERATION_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
 _CAPABILITY_MENTIONS = (
     ("frontier", re.compile(r"\bfrontier\b", re.I)),
     ("deepen", re.compile(r"\bdeepen\b", re.I)),
-    ("research", re.compile(r"^\s*(?:please\s+)?(?:research|investigate|explore)\b|^\s*if\b[^.!?;]*?,\s*(?:please\s+)?(?:research|investigate|explore)\b|^\s*(?:you|we)\s+(?:must|should|may|can)\s+(?:research|investigate|explore)\b", re.I)),
+    ("research", re.compile(r"\bresearch\b", re.I)),
     ("compare", re.compile(r"\bcompar(?:e|ison)\b", re.I)),
     ("brief", re.compile(r"\bbrief\b", re.I)),
     ("math", re.compile(r"\bmath(?:ematics)?\b", re.I)),
@@ -162,6 +162,8 @@ def compile_semantic_request(prompt: Any) -> SemanticRequest:
             continue
         original_text = raw[left:right]
         visible_text = masked[left:right]
+        if not visible_text.strip():
+            continue
         if len(original_text) > MAX_TASK_CHARS:
             return SemanticRequest(status="abstain", source_sha256=digest, reason="task_too_long")
         conditions = tuple(m.group(0).strip() for m in _CONDITION.finditer(visible_text))
