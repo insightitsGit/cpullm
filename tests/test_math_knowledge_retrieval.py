@@ -27,7 +27,7 @@ def test_math_ecdsa_graph_retrieves_curve_definition_with_provenance(tmp_path):
     assert ("secp256k1", "is_a", "Weierstrass curve") in triples
     assert ("A Weierstrass curve", "is_a", "elliptic curve") in triples
     first = next(f for f in facts if f.subject == "secp256k1" and f.relation == "is_a")
-    assert first.document_id == "mathkb-facts_math-ref-math-field-01-p0001"
+    assert first.document_id == "mathkb-facts-ref-SEC2-secp256k1-01-p0001"
     assert first.sentence == "secp256k1 is a Weierstrass curve."
 
 
