@@ -1,17 +1,28 @@
 # A1 grokking-geometry: transformer falsification — RESULTS
 
-**Date:** 2026-12-30
-**Tier outcome:** **T1 — architecture boundary / honest negative result** (pre-registered downgrade path)
+**Date:** 2026-12-30 (updated same day after a fairness control)
 **Claim under test (A1, previously T3 on an MLP):** *Muon's grok-speed advantage over AdamW increases
 with the geometric misalignment M between the train and validation low-loss regions.*
 
-## Headline
+> ## ⚠️ CORRECTION (supersedes the original conclusion below)
+> The original run concluded a **T1 architecture boundary** ("Muon never groks the transformer"). A
+> follow-up **weight-decay/LR control** (`muon_lr_control.py`, `muon_lr/MUON_LR_CONTROL.json`) shows that
+> conclusion was **confounded by weight decay**. The sweep held wd=1.0 for both optimizers, but Muon's
+> grokking advantage is known (our own MLP §5.2) to live at **low** weight decay and to degrade at wd≥1.0.
+> At wd≤0.5 **Muon groks the transformer at all 8 tested (lr×wd) settings** (grok 1350–2600 steps, test
+> acc up to 0.98), often *faster* than AdamW did at wd=1.0.
+>
+> **Corrected verdict: there is NO architecture reversal and NO established boundary.** The A1 transformer
+> test was confounded (wd=1.0 handicaps Muon), so it does **not** settle whether the optimizer×misalignment
+> *interaction* holds on a transformer. That requires a **matched, optimizer-appropriate-wd** transformer
+> factorial, which is **future work**. The honest status of A1-on-transformers is **OPEN / not-yet-tested**,
+> not "falsified." The material below is kept for provenance; read it through this correction.
 
-On a **1-layer transformer** (modular addition mod p=59, d=128, wd=1.0, matched 15 000-step budget),
-the A1 claim **fails**. Muon shows **no grok-speed advantage at all** — it never groks within budget on
-any of 22 runs, while AdamW groks cleanly at sufficient data fraction. The relationship found on the MLP
-does **not transfer** to the transformer. This triggers the pre-registered **KILL → DOWNGRADE to T1**
-condition in `FALSIFICATION.md`.
+## Headline (ORIGINAL — see correction above)
+
+On a **1-layer transformer** (modular addition mod p=59, d=128, **wd=1.0**, matched 15 000-step budget),
+Muon never groks within budget on any of 22 runs, while AdamW groks cleanly at sufficient data fraction.
+**This turned out to be a weight-decay artifact (see correction), not an architecture boundary.**
 
 ## What was run
 
@@ -47,24 +58,28 @@ from step 10 000 to 15 000, so the censoring is informative, not merely budget-t
 (upper bounds −5 700 to −10 750 steps). Muon is strictly **slower**, not faster. A *positive* A–M
 association — the whole point of the T0 claim — is therefore impossible on this architecture. **KILL.**
 
-## Verdict and tier
+## Verdict and tier (CORRECTED)
 
-Per the pre-registered conditions decided before running:
+The original pre-registered reading fired a KILL at wd=1.0. The weight-decay control overturns that
+reading: wd=1.0 is a setting the MLP work already flagged as bad for Muon, so the "KILL" was measured on
+a **handicapped Muon**, not a fair comparison.
 
-- **KILL (claim false on transformer):** met — no positive A–M association; Muon has a *negative* advantage.
-- **Manipulation check:** passed (so the failure is a real finding, not an invalid design).
-- **Pre-registered path:** *"interaction holds on the MLP (old result) but NOT on the transformer →
-  architecture boundary, written honestly as such"* → **T1**.
+- **No architecture reversal.** Muon groks the transformer at wd≤0.5 across all tested LRs (control).
+- **No established boundary.** The A1 transformer factorial is confounded by weight decay and does not
+  settle whether the interaction holds on a transformer.
+- **Honest status: OPEN.** A1-on-transformers is **not yet tested** at matched, optimizer-appropriate
+  weight decay — that is the real next experiment, not a T0/T1 verdict.
 
-This is **not a T0 discovery** and is **not** published as one. It is a correctly-tiered honest negative:
-the optimizer-advantage-governed-by-geometry relationship is **MLP-specific** under these conditions and
-does not generalize to a 1-layer transformer.
+This is **not a T0 discovery**, and (after the control) **not** a clean negative either — it is an
+*inconclusive, confounded* test, reported as such. The one firm thing it adds: a cautionary methods point
+— **weight decay must be optimizer-appropriate before comparing optimizers for grokking**, or you will
+manufacture a spurious "Muon fails" result (exactly what happened here before the control).
 
 ## Honest limitations
 
-- **One LR per optimizer** (pilot-calibrated). Muon's plateau could be partly LR-dependent; it is flat and
-  stable rather than diverging, which argues against gross LR mis-tuning, but an LR sweep for Muon on the
-  transformer is not done. The claim is scoped to these LRs.
+- **The headline comparison was confounded by weight decay (wd=1.0).** The control (wd≤0.5) rescues Muon
+  fully. This is the dominant caveat and the reason the boundary claim was withdrawn.
+- **One LR per optimizer** in the main sweep (pilot-calibrated). The control added an LR×wd grid for Muon.
 - **15 000-step budget.** Muon is plateaued, not climbing, so a longer budget is unlikely to rescue a
   *speed* advantage, but very-long-horizon grokking is untested.
 - **One task / architecture / width** (modular addition mod 59, 1-layer transformer, d=128). The boundary
