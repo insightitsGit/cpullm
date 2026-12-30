@@ -7,8 +7,8 @@ overwrite the default appliance corpus.
 
 ## Included sources
 
-- The OpenStax-derived structured Derive KB, converted by the existing
-  `kb_documents` adapter, plus explicitly labelled maintainer-curated
+- The OpenStax-derived structured Derive KB, converted into stable, provenance-bearing records by the dedicated
+  mathematical ingestion adapter, plus explicitly labelled maintainer-curated
   representations.
 - The mathematical relations primer.
 - ECDSA descriptive facts and mathematical facts from
