@@ -50,6 +50,8 @@ jobs:
         run: python -m pytest -o addopts='' -q tests/test_sun_compiler_shadow_port.py
       - name: Pre-routing semantic request IR, compiler, and capability mapping tests
         run: python -m pytest -o addopts='' -q tests/test_semantic_request_compiler.py tests/test_semantic_capability_mapping.py
+      - name: SUN retrieval projection contract tests
+        run: python -m pytest -o addopts='' -q tests/test_sun_retrieval_projection.py
       - name: SUN logical compiler and contextual binding tests
         run: python -m pytest -o addopts='' -q tests/test_logical_compiler.py tests/test_contextual_logic_binding.py
       - name: SUN semantic-node eligibility and shadow-contract tests
