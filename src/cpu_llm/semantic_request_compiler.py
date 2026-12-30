@@ -102,9 +102,18 @@ def _split(masked: str) -> list[tuple[int, int, bool]]:
 
 
 def _operation_candidates(text: str) -> tuple[str, ...]:
+    # Strip only a leading negation marker for operation detection. Polarity is
+    # recorded independently, so "Do not run Frontier" retains a negated run
+    # operation rather than being mistaken for a factual question.
+    operation_text = re.sub(
+        r"^\s*(?:please\s+)?(?:do\s+not|don't|never|avoid|refrain\s+from|not\s+to)\s+",
+        "",
+        text,
+        flags=re.I,
+    )
     found = []
     for operation, pattern in _OPERATION_RULES:
-        if pattern.search(text):
+        if pattern.search(operation_text):
             found.append(operation)
     if "document" in found and "creative" in found:
         found.remove("creative")

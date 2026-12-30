@@ -132,3 +132,9 @@ def test_explicit_hypothesis_text_resolves_this_hypothesis_reference():
     )
     assert result.status == "compiled"
     assert result.tasks[0].operations == ("deepen",)
+
+def test_negated_supported_operation_is_retained_with_negated_polarity():
+    result = compile_semantic_request("Do not summarize the report.")
+    assert result.status == "compiled"
+    assert result.tasks[0].operations == ("summarize",)
+    assert result.tasks[0].polarity == "negated"
