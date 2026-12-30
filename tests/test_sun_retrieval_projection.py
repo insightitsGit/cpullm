@@ -82,6 +82,17 @@ def test_conflicting_prompt_intent_relation_abstains():
     assert result.abstention_reasons == ("prompt_intent_semantic_disagreement",)
 
 
+def test_prompt_intent_arguments_must_appear_in_compiled_task():
+    prompt = "Does Ada have a passport?"
+    compiled = compile_semantic_request(prompt)
+    unrelated = {"schema": "prompt-intent-v1", "requested": {
+        "relation": "has", "direction": "subject", "entity": "Grace", "object": "passport",
+    }}
+    result = project_semantic_request(compiled, prompt, unrelated)
+    assert result.status == "abstain"
+    assert result.abstention_reasons == ("prompt_intent_arguments_not_grounded_in_task_text",)
+
+
 def test_projection_has_no_authority_bearing_fields():
     payload = _project("Does Ada have a passport?").to_dict()
     assert payload["schema"] == SUN_RETRIEVAL_PROJECTION_SCHEMA
