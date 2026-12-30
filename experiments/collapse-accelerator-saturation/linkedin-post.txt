@@ -1,38 +1,39 @@
-We all assume bad things stack. Two forces pushing the same way should add up — or worse, compound. For AI "model collapse," I just tested that assumption. It's wrong.
+We all assume bad things stack. Two forces pushing the same way should add up — or compound. For AI "model collapse," I tested that assumption directly. It's wrong — at least where it matters most.
 
 Short, reproducible preprint below. As always, the method is the real point, not the topic.
 
 I pair two very different kinds of AI:
 
-🔹 CPU-LLM — a CPU-first evidence engine that reads real papers and extracts cited, structured claims. It's good at surfacing what a literature assumes but hasn't actually checked.
+🔹 CPU-LLM — a CPU-first evidence engine that reads real papers and extracts cited, structured claims. It's good at surfacing what a literature quietly assumes but never checked.
 🔹 A reasoning LLM — which turns that into a sharp, testable question and builds a simulation to settle it.
 
-Then simulation decides, with confidence intervals and honest limits. The LLM proposes; the experiment is the authority.
+Then the simulation decides, with confidence intervals and honest limits. The LLM proposes; the experiment is the authority.
 
 The steps:
 1️⃣ SEARCH — the engine reads the field and surfaces a real, cited open question.
 2️⃣ PROTOTYPE — build a minimal model and actually run it.
-3️⃣ ARTICLE — write it up honestly, then HARDEN it on a real network.
+3️⃣ HARDEN — repeat it on a real network, and report what breaks.
 
-Here, model collapse is the decay you get when a generative model is retrained on its own output — rare cases vanish, diversity drains away. The literature documents several separate "accelerators" of it: too-small samples each round, too little fresh real data, filtering toward the "likely"-looking samples. And reading across those papers, the engine kept extracting the same unchecked assumption: that these accelerators COMPOUND when you combine them.
+The question: model collapse is the decay you get when a generative model is retrained on its own output — rare cases vanish, diversity drains away. The literature names several separate "accelerators": too-small samples each round, too little fresh real data, filtering toward the "likely"-looking outputs. And across those papers, the engine kept extracting the same unchecked assumption — that these accelerators COMPOUND when combined.
 
-Nobody had actually run the 2×2. So I did.
+Nobody had run the 2×2. So I did.
 
-The result: when both pressures are strong, they don't compound — they SATURATE. Two accelerators together caused LESS collapse than the sum of their separate effects; the combined damage tracked the stronger one. Pre-registered falsification test, confidence interval entirely on the "sub-additive" side. The intuitive "it all stacks" story was falsified in that regime.
+The result: when both pressures are strong, they don't compound — they SATURATE. Two accelerators together did LESS damage than the sum of their separate effects; the combined collapse tracked the stronger one. Pre-registered falsification test, confidence interval entirely on the "sub-additive" side.
 
-And I kept myself honest with a dose-response grid: the saturation is real where both accelerators bite hard, but fades to undetectable when either is weak. So the claim is scoped — "sub-additive when both are strong," not a universal law. (The reviewer who pushed me on this was right to.)
+Then I tried hard to break my own result:
+🔹 A dose-response grid — the saturation is real where both accelerators bite hard, and fades to undetectable when either is weak. So the claim is SCOPED: "sub-additive when both are strong," not a universal law. (A reviewer pushed me on this. They were right.)
+🔹 A real generative model (a small image model retrained on its own output) — and it kept me honest: the exact "selection" knob from the toy didn't even transfer, so I tested a different pair of accelerators. Same verdict: sub-additive, even more strongly.
+🔹 Three model sizes, not one — the saturation held across all of them.
 
-Then the step I care about most: I hardened it on a REAL generative model (a small image model retrained on its own output). And it made me honest in a useful way — the exact "selection" knob from the toy didn't even transfer (in a real model, keeping the "likely" samples keeps the clean prototypes, which PRESERVES diversity). So I tested a different pair of accelerators on the real net. Same verdict: sub-additive, even more strongly. The finding survived a change of model AND a change of knobs — which is exactly what makes it worth trusting.
+A change of model, a change of knobs, a change of capacity — same answer. That's what makes it worth trusting.
 
-Why it matters, in plain terms: if you're fighting model collapse, find and fix the DOMINANT accelerator. Stacking mitigations against the weaker ones buys you surprisingly little. Threats to diversity compete for the same victims (the rare modes); once one has done the damage, the others have little left to take.
+Why it matters, plainly: if you're fighting model collapse, find and fix the DOMINANT accelerator. Stacking mitigations against the weaker ones buys surprisingly little — the threats compete for the same victims (the rare modes), and once one has done the damage, the others have little left to take.
 
-This builds on an earlier post of mine asking whether model collapse is inevitable (it isn't — it depends on the real-data trajectory). This is a different question: when multiple collapse pressures act at once, do they add up? No — they saturate.
-
-Two things I always keep honest:
-🔹 This is an UNVERIFIED hypothesis with a clear test attached — scoped to minimal models (a Gaussian mixture and a small MNIST image model), not a claim about any deployed system like a frontier LLM.
+Two things I keep honest:
+🔹 This is an UNVERIFIED hypothesis with a clear test attached — scoped to minimal models (a Gaussian mixture and a small MNIST image model), NOT a claim about any deployed system like a frontier LLM.
 🔹 Everything is reproducible: code, data, figures, and the engine's cited lead.
 
-Runs on CPU. No GPU cluster. And the pipeline travels — ecology, economics, public health, your field. My earlier posts on antibiotic cycling and epidemic precautions came out of the same three steps.
+Runs on CPU. No GPU cluster. And the pipeline travels — ecology, economics, public health, your field. My earlier posts on antibiotic cycling and epidemic precautions came from the same three steps.
 
 If you'd like to try this in your own domain, message me — tell me the field and let's find an open question in it.
 
