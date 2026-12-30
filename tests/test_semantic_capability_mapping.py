@@ -62,3 +62,4 @@ def test_deep_search_maps_to_registered_deep_flag():
         "Search all available chunks for retention policy."
     ))
     assert mapped["proposals"][0]["flag_path"] == "state.deep"
+    assert mapped["proposals"][0]["eligible_for_consideration"] is True
