@@ -19,7 +19,7 @@ not alter the public answer, planner, specialist classifier, graph, or flags.
   capability mentions, entity mentions, relation cues, and dependencies.
   Ambiguous references and resource-limit violations abstain.
 - `semantic_capability_mapping.py`: versioned mapping from interpreted
-  operations to existing capability identifiers. Every result explicitly sets
+  operations to exact registered flag paths from `FLAG_BINDINGS`. Every result explicitly sets
   `execution_authorized=false`.
 
 ## Safety contract
