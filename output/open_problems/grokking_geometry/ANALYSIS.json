@@ -1,0 +1,105 @@
+{
+  "budget_steps": 15000,
+  "grok_counts": {
+    "total": 22,
+    "grokked": 5,
+    "adamw_grokked": 5,
+    "muon_grokked": 0,
+    "random_grokked": 5,
+    "block_sum_grokked": 0
+  },
+  "manipulation_check": {
+    "M_random": {
+      "n": 18,
+      "mean": 1.0237,
+      "min": 0.9583,
+      "max": 1.0914
+    },
+    "M_block_sum": {
+      "n": 4,
+      "mean": 1.2088,
+      "min": 1.1076,
+      "max": 1.3677
+    },
+    "mannwhitney_U": 0.0,
+    "z": -3.065,
+    "p_two_sided": 0.0022,
+    "block_sum_raises_M": true
+  },
+  "pairs": [
+    {
+      "split": "random",
+      "frac": 0.45,
+      "seed": 0,
+      "grok_adamw": 7450,
+      "grok_muon": null,
+      "muon_censored": true,
+      "A_upper_bound": -7550,
+      "M": 1.0212
+    },
+    {
+      "split": "random",
+      "frac": 0.45,
+      "seed": 1,
+      "grok_adamw": 9300,
+      "grok_muon": null,
+      "muon_censored": true,
+      "A_upper_bound": -5700,
+      "M": 0.9887
+    },
+    {
+      "split": "random",
+      "frac": 0.55,
+      "seed": 0,
+      "grok_adamw": 6800,
+      "grok_muon": null,
+      "muon_censored": true,
+      "A_upper_bound": -8200,
+      "M": 1.0042
+    },
+    {
+      "split": "random",
+      "frac": 0.55,
+      "seed": 1,
+      "grok_adamw": 4250,
+      "grok_muon": null,
+      "muon_censored": true,
+      "A_upper_bound": -10750,
+      "M": 0.9754
+    },
+    {
+      "split": "random",
+      "frac": 0.55,
+      "seed": 2,
+      "grok_adamw": 7000,
+      "grok_muon": null,
+      "muon_censored": true,
+      "A_upper_bound": -8000,
+      "M": 1.0099
+    }
+  ],
+  "pairs_with_defined_adamw_grok": 5,
+  "all_muon_censored_in_pairs": true,
+  "A_upper_bound_all_negative": true,
+  "A_upper_bound_range": [
+    -10750,
+    -5700
+  ],
+  "spearman_A_vs_M": {
+    "rho": 0.4,
+    "ci95": [
+      -1.0,
+      1.0
+    ],
+    "n_pairs": 5,
+    "n_boot": 4992,
+    "note": "A is an UPPER BOUND (Muon censored); even so all A<0 => no positive advantage"
+  },
+  "verdict": {
+    "manipulation_check_passed": true,
+    "muon_ever_grokked_on_transformer": false,
+    "positive_A_M_association": false,
+    "outcome": "KILL on transformer: Muon shows NO grok-speed advantage (never groks within matched budget while AdamW does). Claim 'Muon advantage grows with M' falsified on this architecture. Pre-registered path: DOWNGRADE to T1 (architecture boundary).",
+    "tier": "T1 (architecture boundary / negative result)"
+  }
+}
