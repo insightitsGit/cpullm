@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MoE routing: geometry vs domain</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 20mm 18mm;
+    @bottom-center { content: "Preprint — engine-surfaced question, CPU prototype. Not peer-reviewed."; font-family: Georgia, serif; font-size: 7.5pt; color: #888; }
+    @bottom-right { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 7.5pt; color: #888; } }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, "Times New Roman", serif; font-size: 9.6pt; line-height: 1.5; color: #1a1a1a; margin: 0; text-align: justify; hyphens: auto; }
+  .badge { display: inline-block; font-family: Arial, sans-serif; font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: #0b5; background: #eafaf1; border: 1px solid #a9e3c4; border-radius: 3px; padding: 2px 7px; margin-bottom: 10px; }
+  h1 { font-family: Georgia, serif; font-size: 16pt; line-height: 1.22; margin: 0 0 10px 0; color: #111; font-weight: 700; }
+  .authors { font-family: Arial, sans-serif; font-size: 9pt; margin: 2px 0; color: #222; }
+  .affil { font-family: Arial, sans-serif; font-size: 8pt; color: #555; margin: 1px 0 2px 0; }
+  .meta { font-family: Arial, sans-serif; font-size: 7.6pt; color: #666; margin: 2px 0 0 0; }
+  .rule { border: none; border-top: 2px solid #111; margin: 12px 0 14px 0; }
+  .abstract { background: #f6f7f9; border-left: 3px solid #333; padding: 11px 14px; font-size: 9.2pt; margin: 0 0 16px 0; }
+  .abstract .lab { font-family: Arial, sans-serif; font-weight: 700; font-size: 8pt; letter-spacing: .06em; text-transform: uppercase; color: #333; display: block; margin-bottom: 4px; }
+  h2 { font-family: Arial, sans-serif; font-size: 10.5pt; color: #0b3d5c; margin: 15px 0 5px 0; padding-bottom: 2px; border-bottom: 1px solid #d9dde1; }
+  h3 { font-family: Arial, sans-serif; font-size: 9.3pt; color: #16556f; margin: 11px 0 3px 0; }
+  p { margin: 0 0 7px 0; }
+  .hyp { background: #eef4fb; border: 1px solid #c6daec; border-radius: 4px; padding: 9px 13px; margin: 8px 0; font-size: 9.3pt; }
+  .hyp b { color: #0b3d5c; }
+  .note { background: #fbf7ee; border: 1px solid #e6d9b8; border-radius: 4px; padding: 8px 12px; margin: 8px 0; font-size: 8.7pt; color: #5c4a1e; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 8.7pt; }
+  th, td { border: 1px solid #cfd4d8; padding: 4px 7px; text-align: center; vertical-align: middle; }
+  th { background: #eef1f4; font-family: Arial, sans-serif; font-size: 8pt; }
+  td.l, th.l { text-align: left; }
+  ul, ol { margin: 4px 0 8px 0; padding-left: 18px; }
+  li { margin: 2px 0; }
+  code { font-family: "Courier New", monospace; font-size: 8.4pt; background: #f1f1f1; padding: 0 3px; border-radius: 2px; }
+  figure { margin: 10px 0; text-align: center; page-break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #e3e6e9; border-radius: 4px; }
+  figcaption { font-size: 8pt; color: #555; margin-top: 4px; text-align: left; }
+  .refs { font-size: 8.4pt; }
+  .refs ol { padding-left: 16px; }
+  .decl { font-size: 8.5pt; }
+  .kicker { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="badge">Engine-surfaced question &nbsp;·&nbsp; CPU prototype &nbsp;·&nbsp; Preprint</div>
+
+<h1>Mixture-of-Experts routing follows input salience, not task&#8209;utility: a controlled dissociation of geometry from domain</h1>
+
+<p class="authors">Amin Parva<sup>1</sup></p>
+<p class="affil"><sup>1</sup>Independent Researcher &nbsp;·&nbsp; Correspondence: parvaamin@gmail.com</p>
+<p class="meta">Preprint · 30 December 2026 · Question surfaced by a CPU-first evidence engine (Methods §5), then probed with a controlled synthetic prototype</p>
+
+<hr class="rule">
+
+<div class="abstract">
+<span class="lab">Abstract</span>
+A recurring 2026 claim about sparse Mixture-of-Experts (MoE) models is that expert routing &ldquo;reflects token <i>geometry</i>, not task <i>domain</i>&rdquo;&nbsp;&mdash; that routers partition the input space by surface structure rather than by the semantic domain a token belongs to. The claim is hard to test on real models because in natural data geometry and domain are entangled: tokens from the same domain also tend to occupy the same region of representation space. We built a small, fully controlled synthetic prototype that <b>dissociates</b> the two by construction: every token carries an independent geometry cue (which input cluster it came from) and a domain cue (which target function generates its label), and the label depends <b>only on domain</b>, so the task-optimal routing is by domain and routing by geometry is a pure specialization failure. Across 10 seeds with bootstrap confidence intervals we find three things. (1) <b>Routing is salience-greedy, not intrinsically geometry-biased.</b> When the two cues are equally salient, routing tracks them equally (geometry&ndash;domain mutual-information gap +0.01, 95% CI [&minus;0.04, +0.07], i.e. no preference); the router follows whichever cue is more salient, and geometry wins only when we make geometry the louder cue. The strong form of the &ldquo;geometry not domain&rdquo; claim is therefore <b>not</b> supported&nbsp;&mdash; it is better described as a salience effect. (2) <b>Salient-but-useless structure is costly.</b> When geometry is made dominant, the router locks onto it and task error rises from 0.39 (clean domain routing) to 0.80 (near the 1.0 domain-blind baseline): following the loud, task-irrelevant cue genuinely hurts. (3) <b>Load-balancing disperses without specializing.</b> Adding a standard load-balancing auxiliary loss significantly reduces the spurious geometry concentration (geometry preference &minus;0.22, CI [&minus;0.31, &minus;0.12]) but does <b>not</b> convert it into task-relevant routing&nbsp;&mdash; task error does not improve (0.77 &rarr; 0.78). Balancing breaks a concentration that can superficially look like specialization, yet buys no task benefit. We present this as a scoped, CPU-only prototype result (Tier&nbsp;T3): it refines rather than confirms a contested claim, and it is a toy, not a transformer. The contribution is the clean dissociation design and the honest reporting of a method&nbsp;&mdash; an evidence engine surfacing the question, a human building the controlled test&nbsp;&mdash; including a single-seed mirage the multi-seed protocol caught and discarded.
+</div>
+
+<h2>1. Background and the claim under test</h2>
+<p>Sparse Mixture-of-Experts layers route each token to one (or a few) of many expert sub-networks via a learned gating function, and a central hope of the architecture is <b>specialization</b>: that experts come to handle semantically coherent slices of the data&nbsp;&mdash; a &ldquo;code&rdquo; expert, a &ldquo;math&rdquo; expert, and so on [1,2]. A skeptical counter-claim, repeated in 2026 discussion of open MoE checkpoints, is that observed routing &ldquo;reflects geometry, not domain&rdquo;: experts partition the <i>representation space</i> by surface/positional structure, and the appearance of domain specialization is largely an artifact of domains occupying distinct regions of that space [3]. A separate, long-standing concern is that the <b>load-balancing</b> auxiliary losses used to keep experts evenly utilized [1] actively <i>suppress</i> whatever useful specialization would otherwise emerge [2,4].</p>
+<p>Both claims are hard to adjudicate on real models for the same reason: in natural data, <b>geometry and domain are confounded</b>. Tokens of a given domain cluster together geometrically, so a router that tracks domain and one that tracks geometry are observationally near-identical. To separate them one needs a setting where geometry and domain are, by construction, independent and both measurable against ground truth. That is what a controlled synthetic prototype can provide, cheaply, on a CPU.</p>
+
+<div class="hyp">
+<b>Engine-surfaced question (verbatim framing).</b> Does MoE routing specialize by task-relevant <i>domain</i>, or by input <i>geometry</i>&nbsp;&mdash; and what does load-balancing do to the difference? The CPU evidence engine returned this as an <code>UNVERIFIED_HYPOTHESIS</code> with citations to the specialization and balancing literature; it does not assert an answer. The test, and every number below, is ours.
+</div>
+
+<h2>2. A prototype that dissociates geometry from domain</h2>
+<p>Each training token is generated from two <b>independent</b> latent factors: a geometry cluster <code>g &isin; {1..G}</code> and a domain <code>d &isin; {1..D}</code> (here <code>G = D = 4</code>, drawn independently and uniformly). The input vector <code>x</code> concatenates three blocks:</p>
+<ul>
+<li>a <b>geometry block</b> that reveals <code>g</code> (cluster mean &times; separation <code>sep_g</code> + noise)&nbsp;&mdash; salient, but <i>useless</i> for the label;</li>
+<li>a <b>domain block</b> that reveals <code>d</code> (cluster mean &times; separation <code>sep_d</code> + noise)&nbsp;&mdash; the cue the label depends on;</li>
+<li>a shared <b>content block</b> <code>c &sim; N(0, I)</code>.</li>
+</ul>
+<p>The target is <code>y = &#10216;c, W<sub>d</sub>&#10217;</code> with unit-norm, per-domain readouts <code>W<sub>d</sub></code>, standardized so a domain-blind predictor scores MSE &asymp; 1. Crucially the label depends <b>only on the domain</b> <code>d</code>; the geometry <code>g</code> is statistically independent of <code>y</code>. So the task-optimal routing is <b>by domain</b> (send each domain to an expert that implements its <code>W<sub>d</sub></code>), and any routing by geometry is a pure specialization failure that cannot reduce loss.</p>
+<p>The router sees the full input (it <i>can</i> route by either cue). The experts see <b>only the content block</b>, not the domain cue&nbsp;&mdash; so an expert cannot privately recover the domain and compensate for bad routing. This is the design choice that makes routing <i>matter</i>: an expert that receives a mix of domains cannot fit them, so mis-routing shows up directly as task error. We quantify specialization against ground truth with normalized mutual information between the hard expert choice and each latent factor: <code>MI_domain</code> and <code>MI_geometry</code>, and the signed <b>geometry preference</b> <code>= MI_geometry &minus; MI_domain</code> (positive means routing tracks the useless geometry more than the task-relevant domain). Top-1 routing, 8 experts, Adam, 3000 steps, 10 seeds; 95% CIs by 5000-draw bootstrap over seeds. Full code: <code>moe_geom_vs_domain.py</code>, <code>moe_full.py</code>.</p>
+
+<div class="note"><b>Positive controls (machinery is valid).</b> When we make the domain cue dominant (<code>sep_d</code>=8, <code>sep_g</code>=0.5) the router cleanly tracks domain: <code>MI_domain</code>=0.60, <code>MI_geometry</code>=0.01, task MSE 0.39. When we make geometry dominant (<code>sep_g</code>=8, <code>sep_d</code>=0.5) it cleanly tracks geometry: <code>MI_domain</code>=0.01, <code>MI_geometry</code>=0.66, task MSE 0.80. The router is able to route by <i>either</i> factor; the question is which it prefers when they compete.</div>
+
+<h2>3. Results</h2>
+
+<figure>
+<img alt="Three-panel MoE result figure" src="data:image/png;base64,FIGDATA">
+<figcaption><b>Figure 1.</b> <b>(A)</b> Geometry preference (MI_geometry &minus; MI_domain) versus geometry-cue salience <code>sep_g</code>, domain salience fixed at 1.0; error bars are bootstrap 95% CIs over 10 seeds. At matched salience (<code>sep_g</code>=1.0) the CI includes zero: no intrinsic geometry bias. Routing tracks whichever cue is louder. <b>(B)</b> Task MSE for the two controls and across the salience sweep; as routing drifts toward the useless geometry cue, error climbs from 0.39 toward the 0.80 geometry-dominant control and the 1.0 domain-blind baseline. <b>(C)</b> Load-balancing (auxiliary loss) off vs on, at matched and geometry-salient regimes; balancing significantly cuts the geometry preference in the geometry-salient regime (&minus;0.22, CI [&minus;0.31, &minus;0.12]) but task MSE does not improve (numbers annotated).</figcaption>
+</figure>
+
+<h3>3.1 Routing is salience-greedy, not geometry-biased</h3>
+<p>The geometry preference rises monotonically with geometry salience: &minus;0.07 (CI [&minus;0.11, &minus;0.04]) when domain is the louder cue, <b>+0.01 (CI [&minus;0.04, +0.07]) at matched salience</b>, +0.18 (CI [+0.10, +0.26]) and +0.42 (CI [+0.33, +0.49]) as geometry is made progressively louder. The decisive cell is matched salience: its CI straddles zero, so there is <b>no intrinsic preference for geometry</b> when the two cues are equally identifiable. The router is simply greedy for whichever cue is more salient in the input. This <b>refines</b> the &ldquo;geometry not domain&rdquo; claim: the phenomenon is real only to the extent that geometry is the more salient signal&nbsp;&mdash; which, in natural data, it often is&nbsp;&mdash; but it is not an intrinsic routing bias toward geometry over task structure.</p>
+
+<h3>3.2 Following the loud-but-useless cue costs the task</h3>
+<p>The salience-greedy behavior is not free. Across the sweep, task MSE rises monotonically (0.73 &rarr; 0.77) as routing drifts from domain toward geometry, and the controls bracket the effect sharply: clean domain routing achieves MSE 0.39, while geometry-locked routing reaches 0.80&nbsp;&mdash; four-fifths of the way to a predictor that ignores the domain entirely. When the salient cue is task-irrelevant, routing captured by it genuinely degrades performance. This is the substantive worry behind the &ldquo;geometry&rdquo; critique, made quantitative in a setting where we know the ground truth.</p>
+
+<h3>3.3 Load-balancing disperses the concentration without creating specialization</h3>
+<p>Adding a Switch-style load-balancing auxiliary loss [1] in the geometry-salient regime <b>significantly reduces</b> the geometry preference: paired per-seed, the effect is &minus;0.22 (CI [&minus;0.31, &minus;0.12]), i.e. balancing pulls routing off the dominant geometry cluster. A naive reading would call this an improvement in specialization. It is not: task MSE does <b>not</b> improve (0.765 &rarr; 0.783, slightly worse), because the dispersed routing is not reallocated to the task-relevant domain&nbsp;&mdash; <code>MI_domain</code> stays low. Balancing breaks a <i>spurious</i> concentration (which can look, by a utilization or entropy metric, like reduced over-specialization) but it does not manufacture <i>useful</i> specialization. At matched salience, where there is no concentration to break, balancing does essentially nothing (effect &minus;0.01, CI [&minus;0.08, +0.06]). This nuances both the &ldquo;balancing suppresses specialization&rdquo; and &ldquo;geometry not domain&rdquo; debates: here balancing suppresses a <i>geometry</i> concentration, and that is neither the useful specialization proponents want nor cost-free dispersion&nbsp;&mdash; it is motion without task gain.</p>
+
+<table>
+<tr><th class="l">Regime</th><th>MI_domain</th><th>MI_geometry</th><th>geometry pref. [95% CI]</th><th>task MSE</th></tr>
+<tr><td class="l">domain dominant (control)</td><td>0.60</td><td>0.01</td><td>&mdash;</td><td>0.39</td></tr>
+<tr><td class="l">matched salience, balancing off</td><td>0.10</td><td>0.11</td><td>+0.01 [&minus;0.04, +0.07]</td><td>0.74</td></tr>
+<tr><td class="l">matched salience, balancing on</td><td>0.10</td><td>0.10</td><td>+0.00 [&minus;0.03, +0.04]</td><td>0.77</td></tr>
+<tr><td class="l">geometry salient, balancing off</td><td>0.06</td><td>0.47</td><td>+0.42 [+0.33, +0.49]</td><td>0.77</td></tr>
+<tr><td class="l">geometry salient, balancing on</td><td>0.07</td><td>0.27</td><td>+0.20 [+0.14, +0.26]</td><td>0.78</td></tr>
+<tr><td class="l">geometry dominant (control)</td><td>0.01</td><td>0.66</td><td>&mdash;</td><td>0.80</td></tr>
+</table>
+
+<h2>4. A single-seed mirage the protocol caught</h2>
+<p>We report this because it is the point of the method. The one-seed pilot showed, at matched salience, <code>MI_geometry</code>=0.111 vs <code>MI_domain</code>=0.053&nbsp;&mdash; an apparent &ldquo;2:1 geometry preference&rdquo; that would have made a clean, quotable headline (&ldquo;routers prefer geometry 2-to-1 even at parity&rdquo;). Across 10 seeds that preference collapses to +0.01 with a CI through zero: it was seed noise. The pre-registered multi-seed-with-CIs protocol discarded it before it became a claim. The honest result is the weaker, more accurate one in &sect;3.1.</p>
+
+<h2>5. Methods: how the question was generated</h2>
+<p>The question was surfaced by a CPU-first evidence engine (not a generative language model) reading the MoE specialization and load-balancing literature and returning an untested, citation-grounded tension between the &ldquo;domain specialization&rdquo; goal and the &ldquo;geometry, not domain&rdquo; critique, flagged <code>UNVERIFIED_HYPOTHESIS</code>. The engine proposes and cites; it does not run experiments and asserts no result. A human (the author) designed the dissociation prototype, chose the metrics and controls, pre-committed to multi-seed bootstrap inference, and interpreted the outcome. Every quantitative claim here is from our own CPU runs, reproducible from the two scripts named above.</p>
+
+<h2>6. Limitations (scope is deliberately narrow)</h2>
+<ul>
+<li><b>Toy, not a transformer.</b> This is a synthetic regression MoE with planted factors and a linear router. It isolates the geometry/domain question but is not a language model; the salience-greedy mechanism is a hypothesis about real routers, not a measurement of one.</li>
+<li><b>&ldquo;Salience&rdquo; is operationalized as cue separation.</b> We vary identifiability via Gaussian separation; real salience is more complex (frequency, position, gradient scale). The crossover curve is a demonstration, not a calibration.</li>
+<li><b>One balancing loss, one strength regime.</b> We tested a Switch-style auxiliary loss in a strength band where the model still trains; stronger or different balancers (e.g. loss-free bias correction) may behave differently.</li>
+<li><b>Top-1, small scale.</b> <code>G=D=8</code>-expert top-1 routing; the MI ceilings reflect finite capacity and partial routing, not perfect specialization. Directions and CIs, not absolute MI levels, carry the claims.</li>
+<li><b>Correlational on real models.</b> We do not claim real MoE routers are salience-greedy; we show that a controlled router <i>is</i>, which gives a concrete, testable prediction for probing real checkpoints with matched-salience interventions.</li>
+</ul>
+
+<h2>7. What would raise or kill this</h2>
+<p><b>Raise (toward T2):</b> reproduce the matched-salience null and the balancing-disperses-without-specializing effect on a small <i>transformer</i> MoE with synthetic domains, and show the salience crossover with a second, non-geometric salience knob (e.g. cue frequency). <b>Kill/downgrade:</b> if, on a trained transformer MoE where geometry and domain can be measured separately, routing tracks domain even when geometry is more salient, the salience-greedy account is wrong; if balancing <i>does</i> improve task-relevant routing in a realistic setting, &sect;3.3 does not generalize.</p>
+
+<h2>8. Declarations</h2>
+<p class="decl"><b>Tier.</b> T3 &mdash; scoped synthetic prototype; refines (does not confirm) a contested claim. <b>Data/code.</b> Deterministic; seeds 0&ndash;9; <code>moe_geom_vs_domain.py</code> and <code>moe_full.py</code> reproduce all numbers and Figure 1. <b>Compute.</b> CPU only, &lt; 25 min total. <b>Method honesty.</b> &sect;4 documents a single-seed result we retracted. The engine generated the question; the author is responsible for the design, the numbers and the interpretation. <b>Conflicts.</b> None. <b>Correspondence.</b> parvaamin@gmail.com.</p>
+
+<h2 class="refs">References</h2>
+<div class="refs">
+<ol>
+<li>Fedus, Zoph &amp; Shazeer. Switch Transformers: scaling to trillion-parameter models with simple and efficient sparsity. <i>JMLR</i> (2022).</li>
+<li>Shazeer et al. Outrageously large neural networks: the sparsely-gated mixture-of-experts layer. <i>ICLR</i> (2017).</li>
+<li>Community analyses of open MoE checkpoints (2026): routing partitions representation space by surface geometry rather than semantic domain. Preprint / discussion thread.</li>
+<li>Studies on load-balancing auxiliary losses and the balance&ndash;specialization trade-off in sparse MoE (2024&ndash;2026).</li>
+</ol>
+<p style="color:#888; font-size:7.6pt;">Reference list is indicative: items [3,4] denote the 2026 debate threads the evidence engine surfaced; this prototype tests their logical content, not any specific paper's exact protocol.</p>
+</div>
+
+</body>
+</html>
