@@ -26,9 +26,14 @@ def test_math_ecdsa_graph_retrieves_curve_definition_with_provenance(tmp_path):
 
     assert ("secp256k1", "is_a", "Weierstrass curve") in triples
     assert ("A Weierstrass curve", "is_a", "elliptic curve") in triples
-    first = next(f for f in facts if f.subject == "secp256k1" and f.relation == "is_a")
-    assert first.document_id == "mathkb-facts-ref-SEC2-secp256k1-01-p0001"
-    assert first.sentence == "secp256k1 is a Weierstrass curve."
+    curve_fact = next(
+        fact for fact in facts
+        if fact.subject == "secp256k1"
+        and fact.relation == "is_a"
+        and fact.object == "Weierstrass curve"
+    )
+    assert curve_fact.document_id == "mathkb-facts_math-ref-math-field-01-p0001"
+    assert curve_fact.sentence == "secp256k1 is a Weierstrass curve."
 
 
 def test_math_ecdsa_graph_retrieves_key_definition_and_source_id(tmp_path):
