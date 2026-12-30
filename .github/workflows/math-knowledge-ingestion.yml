@@ -13,6 +13,7 @@ on:
       - "output/ecdsa/**"
       - "tests/test_knowledge_graph.py"
       - "tests/test_math_knowledge_retrieval.py"
+      - "tests/test_math_knowledge_postgres.py"
       - ".github/workflows/math-knowledge-ingestion.yml"
   workflow_dispatch:
 
@@ -78,10 +79,18 @@ jobs:
           python -m cpu_llm.math_ingest --namespace mathematical-knowledge \
             | tee artifacts/math-ingestion/first-ingestion.json
 
+      - name: Verify live pgvector and persisted graph retrieval
+        run: |
+          python -m pytest -o addopts='' -q tests/test_math_knowledge_postgres.py
+
       - name: Repeat ingestion to exercise stable-source replacement
         run: |
           python -m cpu_llm.math_ingest --namespace mathematical-knowledge \
             | tee artifacts/math-ingestion/second-ingestion.json
+
+      - name: Verify retrieval remains stable after repeat ingestion
+        run: |
+          python -m pytest -o addopts='' -q tests/test_math_knowledge_postgres.py
 
       - name: Upload ingestion and verification reports
         if: always()
