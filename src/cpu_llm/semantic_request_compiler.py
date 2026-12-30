@@ -133,7 +133,7 @@ def _modality(text: str, conditional: tuple[str, ...]) -> str:
     if re.search(r"\bshould\b", text, re.I):
         return "advisory"
     if re.match(r"^\s*(?:please\s+)?(?:run|execute|compare|summari[sz]e|explain|list|"
-                r"research|investigate|calculate|compute|write|draft|frontier|deepen)\b", text, re.I):
+                r"research|investigate|calculate|compute|write|draft|frontier|deepen|deep search|search all|search deeply|look everywhere|find|examine)\b", text, re.I):
         return "imperative"
     return "descriptive"
 
