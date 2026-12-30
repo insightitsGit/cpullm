@@ -14,8 +14,20 @@ jobs:
   ingest:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: vectorprism
+          POSTGRES_PASSWORD: vectorprism
+          POSTGRES_DB: vectorprism
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U vectorprism -d vectorprism"
+          --health-interval 5s --health-timeout 5s --health-retries 20
     env:
-      VECTORPRISM_PG_DSN: ${{ secrets.VECTORPRISM_PG_DSN }}
+      VECTORPRISM_PG_DSN: postgresql://vectorprism:vectorprism@localhost:5433/vectorprism
       OMP_NUM_THREADS: "2"
       MKL_NUM_THREADS: "2"
       TOKENIZERS_PARALLELISM: "false"
@@ -29,14 +41,6 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-
-      - name: Validate database secret is configured
-        shell: bash
-        run: |
-          if [ -z "${VECTORPRISM_PG_DSN:-}" ]; then
-            echo "::error::Repository secret VECTORPRISM_PG_DSN is not configured."
-            exit 1
-          fi
 
       - name: Install CPU runtime
         run: |
