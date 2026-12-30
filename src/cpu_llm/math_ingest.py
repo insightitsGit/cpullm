@@ -58,7 +58,7 @@ def _read_fact_file(path: Path) -> list[SourceDocument]:
 
 def _structured_math_docs() -> list[SourceDocument]:
     kb = load_kb()
-    docs = list(kb_documents(kb))
+    docs = [SourceDocument(f"mathkb-{doc.name}", doc.paragraphs) for doc in kb_documents(kb)]
     for item in kb.get("curated", []):
         concept = str(item.get("concept") or item.get("name") or "Curated mathematical representation")
         lhs, rhs = item.get("lhs"), item.get("rhs")
