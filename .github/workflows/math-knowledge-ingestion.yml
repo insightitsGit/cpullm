@@ -8,9 +8,11 @@ on:
       - "src/cpu_llm/math_ingest.py"
       - "src/cpu_llm/derive_kb.py"
       - "src/cpu_llm/data/**"
+      - "src/cpu_llm/knowledge_graph.py"
       - "tools/research/ecdsa/**"
       - "output/ecdsa/**"
       - "tests/test_knowledge_graph.py"
+      - "tests/test_math_knowledge_retrieval.py"
       - ".github/workflows/math-knowledge-ingestion.yml"
   workflow_dispatch:
 
@@ -64,10 +66,12 @@ jobs:
           python -m cpu_llm.math_ingest --namespace mathematical-knowledge --dry-run \
             | tee artifacts/math-ingestion/dry-run.json
 
-      - name: Run SQLite graph and deterministic math regressions
+      - name: Run graph retrieval and deterministic math regressions
         run: |
           python -m pytest -o addopts='' -q \
-            tests/test_knowledge_graph.py tests/test_math.py tests/test_math_node.py
+            tests/test_knowledge_graph.py \
+            tests/test_math_knowledge_retrieval.py \
+            tests/test_math.py tests/test_math_node.py
 
       - name: Ingest math and ECDSA sources into disposable PostgreSQL
         run: |
