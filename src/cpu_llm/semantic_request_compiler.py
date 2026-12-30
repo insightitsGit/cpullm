@@ -177,7 +177,7 @@ def compile_semantic_request(prompt: Any) -> SemanticRequest:
         entities = tuple(dict.fromkeys(m.group(1).strip() for m in _ENTITY.finditer(visible_text)))
         if entities:
             unresolved = ()
-        if re.search(r"\\bthis hypothesis\\b[^.!?;]*:", visible_text, re.I):
+        if re.search(r"\bthis hypothesis\b[^.!?;]*:", visible_text, re.I):
             unresolved = tuple(item for item in unresolved if item != "this")
         mentions = tuple(name for name, pattern in _CAPABILITY_MENTIONS if pattern.search(visible_text))
         relations = tuple(dict.fromkeys(m.group(0).casefold() for m in _RELATIONS.finditer(visible_text)))
