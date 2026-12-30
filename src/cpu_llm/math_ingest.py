@@ -14,7 +14,7 @@ import os
 from pathlib import Path
 from typing import Any
 
-from cpu_llm.derive_kb import kb_documents, load_kb
+from cpu_llm.derive_kb import load_kb
 from cpu_llm.documents import SourceDocument
 from cpu_llm.pipeline import Appliance
 
@@ -58,7 +58,27 @@ def _read_fact_file(path: Path) -> list[SourceDocument]:
 
 def _structured_math_docs() -> list[SourceDocument]:
     kb = load_kb()
-    docs = [SourceDocument(f"mathkb-{doc.name}", doc.paragraphs) for doc in kb_documents(kb)]
+    docs: list[SourceDocument] = []
+    for entry in kb.get("entries", []):
+        source = entry.get("source") or {}
+        record_id = str(entry.get("id") or "")
+        if not record_id:
+            raise ValueError("a structured mathematical entry has no stable id")
+        lhs, rhs = entry.get("lhs"), entry.get("rhs")
+        statement = f"Formal statement: {lhs} = {rhs}." if lhs is not None and rhs is not None else ""
+        fields = [
+            f"Mathematical knowledge record {record_id}.",
+            f"Type: {entry.get('kind', 'unspecified')}.",
+            f"Concept: {entry.get('concept', 'unspecified')}.",
+            statement,
+            f"Symbols: {json.dumps(entry.get('symbols', {}), sort_keys=True)}.",
+            f"Conditions: {json.dumps(entry.get('conditions', []), ensure_ascii=False, sort_keys=True)}.",
+            f"Verification record: {json.dumps(entry.get('check', {}), ensure_ascii=False, sort_keys=True)}.",
+            f"Source: {source.get('book', 'unspecified')}; section: {source.get('section', 'unspecified')}; "
+            f"module: {source.get('module', 'unspecified')}; licence: {source.get('licence', entry.get('licence', 'unspecified'))}.",
+            f"Source context: {source.get('quote', '')}",
+        ]
+        docs.append(SourceDocument(f"mathkb-openstax-{record_id}", (" ".join(x for x in fields if x),)))
     for item in kb.get("curated", []):
         concept = str(item.get("concept") or item.get("name") or "Curated mathematical representation")
         lhs, rhs = item.get("lhs"), item.get("rhs")
