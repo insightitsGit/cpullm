@@ -46,13 +46,23 @@ path with `consolidate="end"` and `validate="report"`. Re-running replaces
 the same source documents instead of intentionally appending a second copy.
 The namespace isolates this work from the default corpus.
 
-## Important boundary
+## Retrieval and graph boundary
 
-This first ingestion adapter persists searchable text chunks and their
-VectorPrism embeddings through the existing pgvector pipeline. It does **not**
-yet create a separate normalized PostgreSQL theorem/definition/relation schema.
-Structured JSON remains the version-controlled source of truth, while the
-ingested chunks preserve source IDs and provenance text for retrieval.
+Ingestion writes the searchable text chunks and VectorPrism embeddings to
+PostgreSQL/pgvector. The existing `Appliance.catalog_chunks` path also
+rebuilds the source-backed `KnowledgeGraph` sidecar in the appliance's local
+state directory. That graph is SQLite-backed, not a normalized PostgreSQL
+theorem or relation schema. In deployment, the state directory must therefore
+be persisted alongside the pgvector namespace if graph retrieval is expected
+to survive process or host replacement.
+
+The graph extractor intentionally accepts a bounded set of explicit affirmative
+sentence patterns. It preserves the exact source sentence and document ID;
+graph paths are evidence-discovery hints, not proofs. Statements outside the
+supported grammar (for example, some "requires" and "produces" constructions)
+are not silently converted into graph facts. Improving that coverage requires
+separate parser design and adversarial tests, not weakening the extraction
+boundary.
 
 The ECDSA corpus is research and explanatory knowledge, not a complete formal
 cryptographic specification. It contains statements about curve arithmetic,
@@ -62,16 +72,25 @@ to a theorem or treat research hypotheses as verified facts. The existing
 verification receipt covers seven specific arithmetic/algebra checks; it is
 not proof of every ECDSA claim.
 
-## Required post-ingestion checks
+## Acceptance checks
 
-- Compare the command's source and stored chunk counts.
-- Run retrieval probes for the ECDSA definition, curve equation, field prime,
-  group order, public-key derivation, signing equation, verification equation,
-  nonce reuse, biased/partial nonce leakage, HNP, and mitigations.
-- Confirm returned chunks preserve the stable source identifiers and provenance.
-- Run the command a second time and confirm the stored count remains stable.
-- Inspect namespace isolation and confirm no other tenant or source prefix changed.
+The branch workflow now checks four distinct layers:
 
-A successful local dry-run is not evidence of a successful PostgreSQL write.
-The command must complete against the user's actual database before the KB can
-be reported as ingested.
+1. Deterministic math and existing graph regressions.
+2. Corpus-to-graph retrieval with exact source sentence and stable document ID.
+3. PostgreSQL/pgvector retrieval of the ingested math source chunks, plus
+   retrieval through the persisted graph sidecar.
+4. Repeat ingestion followed by the same retrieval checks, to catch stale or
+   duplicate graph facts as well as chunk-count drift.
+
+The PostgreSQL service in GitHub Actions is disposable. A passing CI run proves
+the pipeline against that test database; it does not provision or validate the
+user's long-lived production database.
+
+The next acceptance expansion should add query probes for the curve equation,
+field prime, group order, public-key derivation, signing and verification
+equations, nonce reuse, biased/partial nonce leakage, HNP, and mitigations.
+Each probe should state whether it expects a direct source chunk, a graph path,
+or a deterministic mathematical verification result. Keep those evidence
+classes separate.
+
