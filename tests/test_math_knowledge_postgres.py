@@ -43,7 +43,7 @@ def test_persisted_graph_retrieves_connected_curve_facts(math_appliance):
     assert ("secp256k1", "is_a", "Weierstrass curve") in triples
     assert ("A Weierstrass curve", "is_a", "elliptic curve") in triples
     assert any(
-        fact.document_id.startswith("mathkb-facts_math-ref-math-field-")
+        fact.document_id.startswith("mathkb-facts-math-ref-math-field-")
         and fact.sentence == "secp256k1 is a Weierstrass curve."
         for fact in facts
     )
