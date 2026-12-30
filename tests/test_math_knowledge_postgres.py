@@ -31,7 +31,7 @@ def test_pgvector_retrieves_math_source_chunks_with_provenance(math_appliance):
     ]
     assert matching, "pgvector did not retrieve the source chunk defining secp256k1"
     assert any(
-        str(hit.get("document_id", "")).startswith("mathkb-facts_math-ref-math-field-01")
+        str(hit.get("document_id", "")).startswith("mathkb-facts-math-ref-math-field-01")
         for hit in matching
     ), "retrieved math chunk lost its stable source identifier"
 
