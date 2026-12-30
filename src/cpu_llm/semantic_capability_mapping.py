@@ -79,6 +79,8 @@ def map_semantic_request(request: SemanticRequest) -> dict[str, Any]:
                     eligible, reason = False, "negated_request"
                 elif task.modality == "conditional":
                     eligible, reason = False, "conditional_request"
+                elif task.modality in {"permissive", "advisory", "descriptive", "unknown"}:
+                    eligible, reason = False, "non_directive_modality"
                 elif task.unresolved_references:
                     eligible, reason = False, "unresolved_reference"
                 else:

@@ -42,3 +42,8 @@ def test_explicit_run_command_maps_named_capability():
     mapped = map_semantic_request(compile_semantic_request("Run Frontier."))
     assert [p["capability"] for p in mapped["proposals"]] == ["frontier"]
     assert mapped["proposals"][0]["execution_authorized"] is False
+
+def test_permission_language_does_not_create_an_eligible_proposal():
+    mapped = map_semantic_request(compile_semantic_request("You may research PostgreSQL."))
+    assert mapped["proposals"][0]["eligible_for_consideration"] is False
+    assert mapped["proposals"][0]["reason"] == "non_directive_modality"
