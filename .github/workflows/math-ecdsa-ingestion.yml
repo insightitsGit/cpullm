@@ -1,0 +1,63 @@
+name: Mathematical and ECDSA knowledge ingestion
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: math-ecdsa-ingestion
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VECTORPRISM_PG_DSN: ${{ secrets.VECTORPRISM_PG_DSN }}
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Validate database secret is configured
+        shell: bash
+        run: |
+          if [ -z "${VECTORPRISM_PG_DSN:-}" ]; then
+            echo "::error::Repository secret VECTORPRISM_PG_DSN is not configured."
+            exit 1
+          fi
+
+      - name: Install CPU runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e .
+
+      - name: Build and validate source manifest
+        run: |
+          mkdir -p artifacts/math-ecdsa-ingestion
+          python -m cpu_llm.math_ingest --dry-run | tee artifacts/math-ecdsa-ingestion/dry-run.json
+
+      - name: Ingest mathematical and ECDSA knowledge
+        run: |
+          set -o pipefail
+          python -m cpu_llm.math_ingest --namespace mathematical-knowledge | tee artifacts/math-ecdsa-ingestion/ingestion.json
+
+      - name: Upload ingestion reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: math-ecdsa-ingestion-report
+          path: artifacts/math-ecdsa-ingestion/
+          if-no-files-found: warn
