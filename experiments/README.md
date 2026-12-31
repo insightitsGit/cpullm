@@ -38,6 +38,7 @@ links to its code (in `tools/research/open_problems/`) and raw run-data (in
 | [nfat5-salt-glucose-vsmc-senescence](nfat5-salt-glucose-vsmc-senescence/) | Biomedicine | **Unverified hypothesis** — salt × hyperglycemia may compound on VSMC senescence via NFAT5; novelty survived web check | PDF + LinkedIn |
 | [superposition-double-edge](superposition-double-edge/) | AI / interpretability | **Empirical finding (toy)** — feature sparsity jointly drives faster training AND adversarial vulnerability via superposition; the engine bridged two separate literatures, prototype confirmed | PDF + LinkedIn |
 | [ai-training-dynamics-scan](ai-training-dynamics-scan/) | AI / training dynamics | **Honest negative + method** — gated per-topic re-runs; coverage gate validated; 4 convergent re-derivations logged as engine-validity wins | README |
+| [cpu-llm-independent-evaluation](cpu-llm-independent-evaluation/) | Software evaluation | **Reproduction / boundary (T1)** — frozen 60-case test: strict mode reliable in its documented form; ordinary mode answered 0 of 16 natural questions on real abstracts, and spelling correction can answer a different question | README + data |
 
 ### Supporting runs & negative results (raw data in `output/open_problems/`)
 These earned their keep by mapping where the engine works and where it does not:
