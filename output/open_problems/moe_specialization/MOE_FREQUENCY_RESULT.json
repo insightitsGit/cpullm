@@ -1,0 +1,126 @@
+{
+ "meta": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "steps": 1500,
+  "f_d": 0.5,
+  "design": "matched separation (sep_g=sep_d=1.0); sweep geometry frequency f_g at f_d=0.5"
+ },
+ "frequency_sweep": {
+  "0.0": {
+   "geom_pref": {
+    "mean": -0.1082,
+    "ci95": [
+     -0.1354,
+     -0.0762
+    ]
+   },
+   "MI_domain": 0.1082,
+   "MI_geometry": 0.0,
+   "task_mse": {
+    "mean": 0.5143,
+    "ci95": [
+     0.4468,
+     0.572
+    ]
+   }
+  },
+  "0.25": {
+   "geom_pref": {
+    "mean": -0.0677,
+    "ci95": [
+     -0.0904,
+     -0.0379
+    ]
+   },
+   "MI_domain": 0.1093,
+   "MI_geometry": 0.0416,
+   "task_mse": {
+    "mean": 0.5165,
+    "ci95": [
+     0.4474,
+     0.5746
+    ]
+   }
+  },
+  "0.5": {
+   "geom_pref": {
+    "mean": -0.0703,
+    "ci95": [
+     -0.0971,
+     -0.0428
+    ]
+   },
+   "MI_domain": 0.1058,
+   "MI_geometry": 0.0355,
+   "task_mse": {
+    "mean": 0.5148,
+    "ci95": [
+     0.4455,
+     0.5739
+    ]
+   }
+  },
+  "0.75": {
+   "geom_pref": {
+    "mean": -0.082,
+    "ci95": [
+     -0.1129,
+     -0.0492
+    ]
+   },
+   "MI_domain": 0.1163,
+   "MI_geometry": 0.0344,
+   "task_mse": {
+    "mean": 0.5158,
+    "ci95": [
+     0.4466,
+     0.5744
+    ]
+   }
+  },
+  "1.0": {
+   "geom_pref": {
+    "mean": -0.0734,
+    "ci95": [
+     -0.1086,
+     -0.0386
+    ]
+   },
+   "MI_domain": 0.1072,
+   "MI_geometry": 0.0338,
+   "task_mse": {
+    "mean": 0.5157,
+    "ci95": [
+     0.4472,
+     0.5737
+    ]
+   }
+  }
+ },
+ "verdict": {
+  "geom_pref_at_fg1.0": {
+   "mean": -0.0734,
+   "ci95": [
+    -0.1086,
+    -0.0386
+   ]
+  },
+  "geom_pref_at_matched_fg0.5": {
+   "mean": -0.0703,
+   "ci95": [
+    -0.0971,
+    -0.0428
+   ]
+  },
+  "frequency_shifts_routing": 0.0348,
+  "note": "positive frequency_shifts_routing + rising pref => salience-greedy generalizes to frequency"
+ },
+ "runtime_s": 631.4
+}
