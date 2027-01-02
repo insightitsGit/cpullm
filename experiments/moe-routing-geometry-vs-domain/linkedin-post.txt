@@ -1,0 +1,44 @@
+We want Mixture-of-Experts models to build real specialists — a "code" expert, a "math" expert. A loud 2026 claim says they don't: that routing just tracks surface GEOMETRY (where a token sits in representation space), not the task DOMAIN it belongs to. I tested it.
+
+Short, reproducible preprint below. As always, the method is the real point, not the topic.
+
+I pair two very different kinds of AI:
+
+🔹 CPU-LLM — a CPU-first evidence engine that reads real papers and extracts cited, structured claims. It's good at surfacing what a literature argues about but never cleanly tests.
+🔹 A reasoning LLM — which turns that into a sharp, testable question and builds a simulation to settle it.
+
+Then the simulation decides, with confidence intervals and honest limits. The LLM proposes; the experiment is the authority.
+
+The steps:
+1️⃣ SEARCH — the engine reads the field and surfaces a real, contested open question.
+2️⃣ PROTOTYPE — build a minimal model and actually run it.
+3️⃣ HARDEN — repeat it on a genuine transformer, and report what breaks.
+
+Why the "geometry vs domain" fight is hard to settle: in real data, geometry and domain are tangled — tokens from the same domain also sit in the same region of space, so a router tracking domain and one tracking geometry look identical. You can't tell them apart.
+
+So I built a toy where they're INDEPENDENT by construction: every token carries a geometry cue AND a domain cue, drawn separately — and the label depends ONLY on the domain. That makes routing-by-geometry a pure, measurable failure: following it cannot help the task.
+
+The result — not what either camp claimed:
+
+Routing isn't intrinsically biased toward geometry. It's SALIENCE-GREEDY — it follows whichever cue is louder. When geometry and domain are equally salient, there's no geometry preference at all (confidence interval through zero; in the transformer it even leans slightly toward the task-relevant domain). Geometry only captures routing when you make it the louder signal — which, in natural data, it often is. So the strong "geometry, not domain" claim is REFINED, not confirmed: it's a salience effect, not a law of routers.
+
+Two more findings:
+🔹 Chasing the loud-but-useless cue is costly. When geometry fully hijacks routing, task error jumps from near-perfect (0.003) to near-failure (0.68).
+🔹 Load-balancing — the standard fix for lopsided experts — breaks the spurious geometry concentration but does NOT create useful specialization. Task error doesn't improve. "Balanced load" can look like healthy specialization while being nothing of the kind.
+
+Then I tried hard to break my own result:
+🔹 A genuine 1-layer transformer MoE (attention + real top-1 router), not just the toy — the salience-greedy pattern replicated, and the anti-"geometry" conclusion got STRONGER.
+🔹 Honest nuance I'm not hiding: in the transformer the task cost is threshold-like — attention lets the model tolerate MILD geometry capture, so the damage shows only when geometry strongly dominates. A change of architecture changed that detail; the core story held.
+🔹 And a confession: my very first single-seed run showed a tempting "routers prefer geometry 2-to-1" headline. Across 10 seeds it vanished — it was noise. The protocol caught the mirage before it became a claim. That's the discipline, not a footnote.
+
+Why it matters, plainly: if you read an MoE's routing map and see experts that look domain-specialized, check whether they're tracking meaning or just the loudest surface feature — and don't read "balanced experts" as "specialized experts." The two come apart.
+
+Two things I keep honest:
+🔹 This is a SCOPED result — a controlled toy and a small transformer, synthetic domains — NOT a measurement of a deployed frontier MoE. It gives a concrete, testable prediction for probing real checkpoints, not a verdict on one.
+🔹 Everything is reproducible: code, figures, and the engine's cited lead.
+
+Runs on CPU. No GPU cluster. And the pipeline travels — ecology, economics, public health, your field. My earlier posts on grokking, model collapse, antibiotic cycling and epidemic precautions came from the same three steps.
+
+If you'd like to try this in your own domain, message me — tell me the field and let's find an open question in it.
+
+#AIforScience #CPULLM #MixtureOfExperts #MoE #ComputationalScience #OpenScience
